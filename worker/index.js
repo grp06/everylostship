@@ -1,7 +1,6 @@
 import { proof } from './github.js'
 import { cases, missions } from '../public/cases.js'
 
-const site = 'https://everylostship.com'
 const pick = (id) => missions.find((m) => m.id === id)
 const uuid = () => crypto.randomUUID().replaceAll('-', '')
 const digest = async (s) =>
@@ -368,8 +367,6 @@ async function api(req, env, path) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url)
-    if (u.hostname === 'www.everylostship.com')
-      return Response.redirect(site + u.pathname + u.search, 308)
     try {
       if (u.pathname.startsWith('/api/')) return await api(req, env, u.pathname)
       if (!['GET', 'HEAD'].includes(req.method)) return data({ error: 'Method not allowed.' }, 405)

@@ -60,7 +60,7 @@ Send JSON with `Content-Type: application/json`. Protected routes require `Autho
 
 ## Hosting
 
-Vercel serves the static `public/` directory. A Cloudflare Worker serves the same-origin API, forwards page requests to Vercel and redirects www to the primary domain. The site and Worker both import the case list. Deploy **both** when the cases change.
+Vercel serves the static `public/` directory. A Cloudflare Worker serves the same-origin API and forwards page requests to Vercel. Both `everylostship.com` and `www.everylostship.com` serve the site directly. They share one database. Browser storage is separate, so return to the hostname where you started your search. The site and Worker both import the case list. Deploy **both** when the cases change.
 
 To run a separate installation, first replace the production URLs in the site and Worker, including the agent instructions. Configure your own domains and D1 database ID in [wrangler.toml](wrangler.toml). Set `FRONTEND` to your Vercel origin. Use your own authenticated CLI contexts and check their account scopes before deploying.
 

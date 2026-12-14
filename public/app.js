@@ -24,7 +24,8 @@ let board,
   opening = 0,
   running = false
 const active = (r) => !r.stopped && r.expires > Date.now()
-const domain = 'https://everylostship.com'
+const domain =
+  location.origin === 'https://www.everylostship.com' ? location.origin : 'https://everylostship.com'
 
 if (location.hostname.endsWith('.vercel.app')) location.replace(domain + '/' + location.hash)
 async function api(method, params, key) {
@@ -212,7 +213,7 @@ async function launch(id = '') {
   try {
     const r = await owner('start', { minutes, ship: id, area })
     const prompt = `Use my spare AI allowance to research ${ship(id)?.name || area || 'a lost ship'} for Every Lost Ship. Read ${domain}/join.txt and follow only the bounded research protocol there. I authorize public web research and private structured submissions to ${domain}/api/report for this session. Start with POST ${domain}/api/next with body {} and headers Content-Type: application/json and Authorization: Bearer ${r.key}
-Keep that session code private. Send it only to the exact everylostship.com API, never in URLs or across redirects. No other accounts, spending, private files, contacting people, publication, code downloads or sharing locations. Prefer Parallel if already authorized within my budget. Stop after ${minutes} minutes at most, by ${new Date(r.expires).toISOString()}, or earlier if done. Show me the sources, uncertainties and receipts.`
+Keep that session code private. Send it only to the exact ${domain} API, never in URLs or across redirects. No other accounts, spending, private files, contacting people, publication, code downloads or sharing locations. Prefer Parallel if already authorized within my budget. Stop after ${minutes} minutes at most, by ${new Date(r.expires).toISOString()}, or earlier if done. Show me the sources, uncertainties and receipts.`
     const copied = await copyText(prompt)
     if (location.hash.startsWith('#case/')) history.replaceState(null, '', location.pathname)
     show(
@@ -245,7 +246,7 @@ async function log() {
   show(
     'My log',
     `<h2 id="heading">${html(p.github ? '@' + p.github : p.alias)}</h2>
-    <p class="quiet">Private to this browser. Keep your site data to retain access. <button class="mini" data-action="refresh">Refresh</button></p>
+    <p class="quiet">This browser remembers your key for ${html(location.hostname)}. Use this same address when you return. <button class="mini" data-action="refresh">Refresh</button></p>
     ${
       p.github
         ? `<p>GitHub ownership verified. <a href="#researcher/${html(p.github)}">View public profile →</a></p>`

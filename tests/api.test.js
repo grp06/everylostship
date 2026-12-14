@@ -162,3 +162,29 @@ test('when GitHub limits API requests, a verified proof still requires a matchin
   owner = login
   assert.equal((await call('github', p.key, { gist })).github, login)
 })
+
+test('both public hosts serve the site and API without redirects', async (t) => {
+  const env = { DB: database(), FRONTEND: 'https://everylostship.vercel.app' }
+  t.mock.method(globalThis, 'fetch', async (url) => new Response(url.href))
+  for (const origin of ['https://everylostship.com', 'https://www.everylostship.com']) {
+    for (const resource of ['/', '/join.txt']) {
+      const page = await worker.fetch(new Request(origin + resource), env)
+      assert.equal(page.status, 200)
+      assert.equal(await page.text(), env.FRONTEND + resource)
+    }
+    const board = await worker.fetch(new Request(origin + '/api/board'), env)
+    assert.equal(board.status, 200)
+    assert.equal((await board.json()).totals.reports, 0)
+    const post = (from) =>
+      worker.fetch(
+        new Request(origin + '/api/join', {
+          method: 'POST',
+          headers: { Origin: from, 'Content-Type': 'application/json' },
+          body: '{}',
+        }),
+        env,
+      )
+    assert.equal((await post(origin)).status, 201)
+    assert.equal((await post('https://example.com')).status, 403)
+  }
+})
