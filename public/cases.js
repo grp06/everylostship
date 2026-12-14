@@ -290,7 +290,7 @@ export const cases = [
         ? 'When did the ships collide?'
         : c.id === cargo
           ? 'Can a rescue photo tell us which ship sank?'
-          : 'What happened around ' + c.date + '?',
+          : 'Which ship matches the ' + c.type.toLowerCase() + ' reported on ' + c.date + '? Check ' + (c.details?.join(' and ') || 'the voyage') + ' against another record.',
     sources: [['UK Hydrographic Office · October 2026', archive]],
     claims: [],
   })),
@@ -337,7 +337,8 @@ export const missions = cases.flatMap((c) =>
     region: c.region,
     type: c.type,
     lane,
-    question: c.date ? 'Can you identify the unnamed vessel or correct the loss record?' : c.title,
+    question: c.title,
+    topic: c.date ? 'identity' : 'connection',
     anchors: c.anchors || [c.name, ...(additionalAnchors[c.id] || [])],
     story: c.story,
     recorded: c.date,

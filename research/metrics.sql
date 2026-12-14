@@ -21,13 +21,13 @@ SELECT COUNT(*) AS started,COUNT(*) FILTER(WHERE used>0) AS requested_work,
 FROM contributors;
 
 -- Agent sessions only. A session start is a request for a time limit, not
--- measured compute time. Count each catalog page once at its current status.
+-- measured compute time. Count each case once at its current status.
 WITH agent_runs AS (
   SELECT id FROM runs WHERE allowance>0
 ), answers AS (
   SELECT DISTINCT n.ship FROM notebook n JOIN work w ON n.id=w.id
   JOIN agent_runs r ON w.run=r.id
-  WHERE n.ship LIKE 'w:%' AND n.field='answer' AND n.starter=0
+  WHERE n.ship NOT LIKE 'p:%' AND n.is_main=1 AND n.starter=0
 ), totals AS (
   SELECT (SELECT COUNT(*) FROM agent_runs) AS starts,
     (SELECT COUNT(DISTINCT w.run) FROM work w JOIN agent_runs r ON w.run=r.id WHERE w.finished IS NOT NULL) AS reporting_sessions,

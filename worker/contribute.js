@@ -1,4 +1,5 @@
-import { brief, investigations } from './questions.js'
+import { recognition, claimJoin, replay, methods } from './history.js'
+import { brief, investigations, leads, reviewed } from './questions.js'
 import redirects from '../catalog/redirects.json' with { type: 'json' }
 import { cases, missions, paths, studies } from '../public/cases.js'
 import { normalize, safeValue } from './evidence.js'
@@ -53,6 +54,7 @@ export async function subject(env, ship) {
     if (!c) return null
     return {
       ...c,
+      topic: c.date ? 'identity' : 'connection',
       anchors: [
         ...missions.find((m) => m.ship === ship).anchors,
         ...(studies[ship] ? [studies[ship].candidate] : []),
@@ -79,9 +81,16 @@ function asSubject(ship, row, extra, others = []) {
   const { question: title, topic } = proposal
     ? { question: 'Can an independent account confirm what happened?' }
     : brief(row, extra, others)
+  const lead = leads.get(row.slug)
   const trial = investigations.get(row.slug)
+  const check = reviewed.get(row.slug)
   const anchors = []
-  for (const s of [name, ...(extra.aliases || []), bareName(name)]) {
+  for (const s of [
+    name,
+    ...(extra.aliases || []),
+    bareName(name),
+    ...(row.slug === 'atlantic-conveyor-1982-a502d70b3841' ? ['ACO'] : []),
+  ]) {
     if (
       typeof s === 'string' &&
       s.length >= 3 &&
@@ -101,8 +110,17 @@ function asSubject(ship, row, extra, others = []) {
     anchors,
     title,
     topic,
-    story: extra.summary || [name, year, region, row.kind].filter(Boolean).join(' · '),
-    sources: [...(extra.links || []), ...(trial?.links || [])],
+    story:
+      [lead?.reason, lead?.summary].filter(Boolean).join(' ') ||
+      check?.summary ||
+      extra.summary ||
+      [name, year, region, row.kind].filter(Boolean).join(' · '),
+    sources: [
+      ...(extra.links || []),
+      ...(lead?.links || []),
+      ...(trial?.links || []),
+      ...(check?.url ? [['Casualty return', check.url]] : []),
+    ],
     claims: [],
   }
 }
@@ -129,7 +147,7 @@ export function tasks(c) {
   }))
 }
 
-export const bylines = `SELECT n.id,n.ship,n.mission,n.role,n.github,n.alias,n.points,n.starter,n.finished,n.verdict,n.record,n.archive,n.field,n.val,n.anchor,n.gap,n.predecessor,s.name,s.kind,s.linked AS related FROM notebook n LEFT JOIN submission s ON s.id=n.id`
+export const bylines = `SELECT n.id,n.ship,n.mission,n.role,n.github,n.alias,n.points,n.starter,n.finished,n.verdict,n.record,n.archive,n.field,n.val,n.anchor,n.gap,n.predecessor,s.name,s.kind,s.linked AS related,${recognition} FROM notebook n LEFT JOIN submission s ON s.id=n.id ${claimJoin}`
 export async function entries(env, ship) {
   return (await query(env, bylines + ' WHERE n.ship=? ORDER BY n.finished DESC LIMIT 100', ship).all())
     .results
@@ -172,17 +190,7 @@ export async function manual(env, person, b, { check, clean, sourceURL, digest, 
       'This receipt belongs to a different submission. Use a fresh key.',
       409,
     )
-    const row = await one('SELECT points FROM notebook WHERE id=?', id)
-    return data({
-      receipt: id,
-      recorded: true,
-      posted: !!row,
-      points: row?.points ?? 0,
-      duplicate: prior.state === 'duplicate',
-      check: prior.state,
-      repeat: true,
-      ship: prior.ship,
-    })
+    return data(await replay(one, id))
   }
   check(b.share === undefined || typeof b.share === 'boolean', 'Invalid sharing preference.')
   const notes = ['collection', 'site'].includes(b.ship)
@@ -213,9 +221,17 @@ export async function manual(env, person, b, { check, clean, sourceURL, digest, 
   } else {
     c = await subject(env, b.ship)
     check(c, 'No such case.', 404)
-    check(['lead', 'supports', 'challenges'].includes(b.verdict), 'Choose the kind of contribution.')
-    check(b.field !== 'answer' || c.topic, 'Choose a question on a catalog page.')
-    check(safeValue(b.field, b.value), 'Enter a single fact in the expected format.')
+    if (b.verdict === 'inconclusive') {
+      check(
+        Object.hasOwn(methods, b.attempted) && !b.related && !b.target && !b.field && !b.value,
+        'Choose one search method.',
+      )
+      clean(b, 'reasoning', 15, 1200)
+    } else {
+      check(['lead', 'supports', 'challenges'].includes(b.verdict), 'Choose the kind of contribution.')
+      check(b.field !== 'answer' || c.topic, 'Choose a question on a catalog page.')
+      check(safeValue(b.field, b.value), 'Enter a single fact in the expected format.')
+    }
   }
   if (b.related != null) {
     const linked =
@@ -245,7 +261,15 @@ export async function manual(env, person, b, { check, clean, sourceURL, digest, 
     )
   }
   const kind =
-    notes || isNew ? b.ship : b.related ? 'link' : b.verdict === 'challenges' ? 'correction' : 'evidence'
+    b.verdict === 'inconclusive'
+      ? 'attempt'
+      : notes || isNew
+        ? b.ship
+        : b.related
+          ? 'link'
+          : b.verdict === 'challenges'
+            ? 'correction'
+            : 'evidence'
   const role = 'manual'
   return {
     body: b,

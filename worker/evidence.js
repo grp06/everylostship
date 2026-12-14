@@ -1,3 +1,4 @@
+import volumes from '../research/trial-volumes.json' with { type: 'json' }
 import { fields } from '../public/cases.js'
 import { safeAnswer, answerMatches } from './questions.js'
 
@@ -164,9 +165,119 @@ const protocols = [
   ['www.peoplescollection.wales', /^\/items\/\d{3,10}\/?$/, 'People’s Collection Wales'],
 ]
 
+// Lloyd’s physical PDF pages have page-indexed OCR at the Internet Archive.
+// Keep this path separate from arbitrary submissions and the full-volume text
+// lookup. Check the document and both offset endpoints before taking a slice.
+const annual = /^https:\/\/archive\.org\/download\/HECCR1890\/(197[5-9]|198[0-5])\.pdf$/
+const inquiry =
+  'https://falklandstimeline.wordpress.com/wp-content/uploads/2024/03/ss-atlantic-conveyor-board-of-inquiry-report.pdf'
+const conveyor = 'w:atlantic-conveyor-1982-a502d70b3841'
+async function inquiryPage(bytes, page) {
+  if (page !== 3) return
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+  const hash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
+  if (hash !== 'b321033f461759e602e06f56a796bcdde287ca77909031ba5ad05d3502131172') return
+  // This scan has no text layer. Transcribed from PDF p. 3, end of §13 and
+  // beginning of §14. PDF p. 2 expands ACO as SS Atlantic Conveyor.
+  return 'Listing and settling, the burnt-out midships and stern section finally sank under tow at 0350Z 28 May. ADEQUACY OF MATERIAL 14. ACO was subject to Lloyds Register of Shipping continuous surveys of Hull and Machinery'
+}
+async function readBytes(stream, limit) {
+  let n = 0
+  const chunks = []
+  for await (const b of stream) {
+    if ((n += b.byteLength) > limit) throw new Error('Document exceeds size limit')
+    chunks.push(b)
+  }
+  const bytes = new Uint8Array(n)
+  let offset = 0
+  for (const b of chunks) {
+    bytes.set(b, offset)
+    offset += b.byteLength
+  }
+  return bytes
+}
+
+async function annualPage(year, page) {
+  const count = year === '1975' ? 83 : volumes[year]?.pages
+  if (!count || !page || page > count) return
+  const base = 'https://archive.org/download/HECCR1890/' + year + '_hocr_'
+  const [json, text] = await Promise.all([
+    retrieve(base + 'pageindex.json.gz', null, 16000),
+    retrieve(base + 'searchtext.txt.gz', null, 500000),
+  ])
+  if (!json || !text) return
+  const pages = JSON.parse(json)
+  if (!Array.isArray(pages) || pages.length !== count) return
+  // Offsets are Unicode code points. All current volumes contain only BMP
+  // characters. Reject an incompatible edition rather than shifting pages.
+  let previous = 0
+  for (const [start, end] of pages) {
+    if (start !== previous || !Number.isInteger(end) || end < start || end - start > 50000) return
+    previous = end
+  }
+  if (previous !== text.length || /[\uD800-\uDFFF]/.test(text)) return
+  const [start, end] = pages[page - 1]
+  return text.slice(start, end)
+}
+
+// Exact documents, not an entire site or a visitor-selected destination.
+const articles = new Map([
+  [
+    'https://24kurier.pl/aktualnosci/wiadomosci/mija-40-lat-od-zatoniecia-ms-busko-zdroj',
+    'Kurier Szczeciński',
+  ],
+  [
+    'https://adevarul.ro/stiri-locale/constanta/istoria-unui-naufragiu-scandalos-cum-a-sfarsit-1737237.html',
+    'Adevărul',
+  ],
+  ['https://cmlcmidatabase.org/kruger-inc-v-baltic-shipping-co', 'CMI maritime law database'],
+  [
+    'https://cmlcmidatabase.org/ronning-v-societe-navale-chargeurs-delmas-vieljeux-francois-vieljeux',
+    'CMI maritime law database',
+  ],
+  ['https://healthygulf.org/oil-disasters-through-history-fifth-of-ten', 'Healthy Gulf'],
+  ['https://reviews.ipmsusa.org/review/iran-iraq-naval-war-volume-2-convoy-battles-1981-1984', 'IPMS USA'],
+  ['https://submerged.co.uk/fylrix', 'Submerged'],
+  [
+    'https://www.edinburghlive.co.uk/news/edinburgh-news/edinburgh-rnli-volunteer-who-helped-33519303',
+    'Edinburgh Live',
+  ],
+  ['https://www.i-law.com/ilaw/doc/view.htm?id=369357', 'Lloyd’s Maritime and Commercial Law Quarterly'],
+  [
+    'https://www.jta.org/archive/master-owners-of-mezada-blamed-for-fatal-sinking',
+    'Jewish Telegraphic Agency',
+  ],
+  ['https://www.latimes.com/archives/la-xpm-1985-12-19-mn-30384-story.html', 'Los Angeles Times'],
+  ['https://www.navysite.de/ships/lsd30.htm', 'Navysite'],
+  ['https://www.offshoreradio.co.uk/car711a.htm', 'The Pirate Radio Hall of Fame'],
+  ['https://www.scottishshipwrecks.com/craigantlet', 'Scottish Shipwrecks'],
+  ['https://www.wired-gov.net/wg/wg-news-1.nsf/0/9F1530A22946050E802572DF005EBE78', 'WiredGov'],
+  [
+    'https://www.wsfp.co.uk/news/rescue-of-sinking-pleasure-cruiser-passengers-remembered-in-45th-anniversary-year-925456',
+    'West Somerset Free Press',
+  ],
+])
+
 // PDFs are opt-in, one document and one physical page at a time. A submitted
 // URL ending in ".pdf" is never enough to enable the parser.
 const reports = new Map([
+  [inquiry, 'Atlantic Conveyor Board of Inquiry'],
+  ['https://cestat.gov.in/weborders/file/mumbai/159280', 'Indian customs appellate tribunal'],
+  [
+    'https://vigipol.org/wp-content/uploads/2021/03/20210305_Vigipol_Pool-Experts_EAM_Bilan-des-informations-sur-le-Gino.pdf',
+    'Vigipol',
+  ],
+  [
+    'https://www.brasilmergulho.com/wp-content/uploads/1980/09/Cavo-Artemidi.pdf',
+    'Brazilian Maritime Tribunal',
+  ],
+  ['https://www.cargo-vessels-international.at/ALKMINI__IMO7033886.pdf', 'Cargo Vessels International'],
+  [
+    'https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull27-1/27104592832.pdf',
+    'IAEA Bulletin',
+  ],
+  ['https://www.icrwhale.org/eng/history.pdf', 'Institute of Cetacean Research'],
+
   ['https://www.titanicinquiry.org/downloads/LusitaniaInquiry.pdf', 'Titanic Inquiry Project'],
   ['https://asset.library.wisc.edu/1711.dl/27SDBX5PQW3WN8M/E/file-747d3.pdf?dl=', 'University of Wisconsin'],
   ['https://www.commsmuseum.co.uk/publications/rmsqueenmary.pdf', 'Royal Navy Communications Museum'],
@@ -187,6 +298,10 @@ export function allowed(url) {
   const u = new URL(url)
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return
   u.hash = ''
+  if (annual.test(u.href))
+    return { record: u.href.replace('.pdf', '_djvu.txt'), archive: 'Lloyd’s casualty returns' }
+  const article = u.href.replace(/\/$/, '')
+  if (articles.has(article)) return { record: article, archive: articles.get(article) }
   if (reports.has(u.href)) return { record: u.href, archive: reports.get(u.href) }
   const match = protocols.find(([host, re]) => host === u.hostname && re.test(u.pathname + u.search))
   if (match) {
@@ -248,7 +363,7 @@ function visibleText(html) {
       return cp <= 0x10ffff ? String.fromCodePoint(cp) : token
     })
 }
-async function retrieve(url, page) {
+async function retrieve(url, page, gzipLimit) {
   let target = url
   const timeout = AbortSignal.timeout(8000)
   for (let hop = 0; hop <= 3; hop++) {
@@ -274,7 +389,9 @@ async function retrieve(url, page) {
         new URL(url).hostname === 'archive.org' &&
         /^(?:ia\d+\.us\.archive\.org|ia\d+\.archive\.org|dn\d+\.ca\.archive\.org)$/.test(dest.hostname) &&
         !dest.search &&
-        /^\/\d+\/items\/HECCR1890\/\d{4}_djvu\.txt$/.test(dest.pathname) &&
+        /^\/\d+\/items\/HECCR1890\/\d{4}_(?:djvu\.txt|hocr_(?:searchtext\.txt|pageindex\.json)\.gz)$/.test(
+          dest.pathname,
+        ) &&
         dest.pathname.endsWith('/' + url.split('/').at(-1))
       ))
         return
@@ -283,21 +400,18 @@ async function retrieve(url, page) {
     }
     const type = res.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
     const pdf = reports.has(url)
-    if (!res.ok || !(pdf ? type === 'application/pdf' : type === 'text/plain' || type === 'text/html')) return
+    if (!res.ok) return
+    if (gzipLimit) {
+      if (!['application/octet-stream', 'application/gzip', 'application/x-gzip'].includes(type)) return
+      const compressed = await readBytes(res.body, gzipLimit)
+      const stream = new Response(compressed).body.pipeThrough(new DecompressionStream('gzip'))
+      return new TextDecoder('utf-8', { fatal: true }).decode(await readBytes(stream, gzipLimit))
+    }
+    if (!(pdf ? type === 'application/pdf' : type === 'text/plain' || type === 'text/html')) return
     const limit = pdf ? 5_000_000 : 2_000_000
     if (Number(res.headers.get('content-length')) > limit) return
-    let n = 0
-    const chunks = []
-    for await (const b of res.body) {
-      if ((n += b.byteLength) > limit) return
-      chunks.push(b)
-    }
-    const bytes = new Uint8Array(n)
-    let offset = 0
-    for (const b of chunks) {
-      bytes.set(b, offset)
-      offset += b.byteLength
-    }
+    const bytes = await readBytes(res.body, limit)
+    if (url === inquiry) return inquiryPage(bytes, page)
     if (pdf) return readPage(bytes, page)
     const text = new TextDecoder().decode(bytes)
     return type === 'text/html' ? visibleText(text) : text
@@ -433,16 +547,40 @@ export async function inspect(b, task, previous) {
       ))
   )
     return privateOnly('name too general')
+  const vessel = (task.ship || task.id) === conveyor
+  if ((src.record === inquiry && !vessel) || (vessel && anchor === 'aco' && src.record !== inquiry))
+    return privateOnly('connection missing')
+  const original = new URL(b.url)
+  const fragment = original.hash
+  original.hash = ''
+  const year = annual.exec(original.href)?.[1]
   const page = pdfPage(b.page)
-  if (reports.has(src.record) && !page) return privateOnly('PDF page required')
+  if (year || reports.has(src.record)) {
+    if (!page) return privateOnly('PDF page required')
+    if (fragment && fragment !== '#page=' + page) return privateOnly('PDF page mismatch')
+  }
   let body
   try {
-    body = await retrieve(src.record, page)
+    body = year ? await annualPage(year, page) : await retrieve(src.record, page)
   } catch {
     return privateOnly('archive unavailable')
   }
   if (!body) return privateOnly('archive unavailable')
   if (answer && !verbatim(body).includes(verbatim(b.excerpt))) return privateOnly('excerpt not found')
-  if (!contains(normalize(body), excerpt)) return privateOnly('excerpt not found')
-  return { ...src, state: 'text matched' }
+  const context = ' ' + normalize(body) + ' '
+  const index = context.indexOf(' ' + excerpt + ' ')
+  if (index === -1) return privateOnly('excerpt not found')
+  const attribution = context.slice(Math.max(0, index - 100), index)
+  const reprint =
+    /\b(?:reprinted|copied|syndicated|reproduced|transcribed|excerpt from|press association|reuters|associated press|united press|upi|lloyd s list)\b/.test(
+      attribution,
+    )
+  // Only reconstruct the validated page number. Never echo a volunteer's page label.
+  const citation = year || reports.has(src.record) ? original.href + '#page=' + page : undefined
+  return {
+    ...src,
+    state: 'text matched',
+    ...(citation ? { citation } : {}),
+    ...(reprint ? { isReprint: true } : {}),
+  }
 }

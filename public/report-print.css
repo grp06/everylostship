@@ -1,0 +1,48 @@
+/* The printed brief keeps its sources even when the reader is offline. */
+@page {
+  margin: 16mm;
+}
+header,
+footer,
+.report-tools {
+  display: none;
+}
+body,
+.catalog .story,
+.catalog p,
+.catalog a,
+.catalog .quiet {
+  color: black;
+  background: white;
+  font:
+    10pt/1.35 Georgia,
+    serif;
+}
+.catalog,
+.catalog .story,
+.catalog p {
+  max-width: none;
+  width: auto;
+  margin: 0 0 8pt;
+}
+.catalog h1,
+.catalog h2,
+.catalog h3 {
+  font:
+    bold 14pt/1.2 Georgia,
+    serif;
+  margin: 12pt 0 5pt;
+  break-after: avoid;
+}
+.catalog h1 {
+  font-size: 18pt;
+}
+.catalog li,
+.catalog p {
+  break-inside: avoid;
+}
+.catalog a[href^='https://']::after {
+  content: ' (' attr(href) ')';
+  overflow-wrap: anywhere;
+  font-size: 8pt;
+}

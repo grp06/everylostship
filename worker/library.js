@@ -1,4 +1,8 @@
 import { normalize } from './evidence.js'
+import { investigations } from './questions.js'
+import prospective from '../research/prospective/results.json' with { type: 'json' }
+import { cases, studies } from '../public/cases.js'
+import { caseAliases } from '../public/connections.js'
 import featureRows from '../catalog/features.json' with { type: 'json' }
 
 export const features = new Map(featureRows.map((f) => [f.slug, f]))
@@ -51,7 +55,7 @@ export async function comparisonPage(env, page) {
 
 // A second stream indexes later words. Each key records the shortest query
 // that does not hit the same ship earlier. This also works across page breaks.
-async function range(env, section, term, after, take) {
+async function range(env, section, term, after, take, promoted) {
   const prefix = section + term
   let lower = after ? section + after + '!' : prefix
   const rows = []
@@ -64,7 +68,7 @@ async function range(env, section, term, after, take) {
       .all()
     for (const { hi, payload } of results) {
       for (const [key, card, minimum = 0] of JSON.parse(payload)) {
-        if (key >= lower && key.startsWith(prefix) && letters >= minimum)
+        if (key >= lower && key.startsWith(prefix) && letters >= minimum && !promoted.has(card[0]))
           rows.push([key.slice(section.length), unpack(card)])
         if (rows.length === take) return rows
       }
@@ -119,14 +123,94 @@ async function fixture(env, region, year, q) {
   return rows.sort(([a], [b]) => (a < b ? -1 : 1))
 }
 
-export async function search(env, { q = '', year, region = '', after = '', limit = 30 } = {}) {
+// Search the small editorial collection before the immutable name index. This
+// keeps new investigations searchable without rebuilding the whole catalog.
+// Region, source and record count always come from the original catalog entry.
+const reports = [
+  ...investigations.values(),
+  ...prospective.cases.filter((row) => row.built && row.page && row.url && !investigations.has(row.slug)),
+].map(({ slug, name, year }) => ({
+  slug,
+  year,
+  term: fold(name),
+  plain: fold(name.replace(/\s*\((probably|possibly|stern section)\)$/i, '')),
+}))
+const questions = cases.map(({ id, name, year, region, type, title, anchors = [] }) => {
+  const candidate = studies[id]?.candidate
+  const terms = [name, candidate, ...(caseAliases[id] || []), ...anchors.filter((a) => /\p{L}{3}/u.test(a))]
+  return {
+    terms: terms.filter(Boolean).map(fold),
+    titles: [title, studies[id]?.title].filter(Boolean).map(fold),
+    item: {
+      caseId: id,
+      name,
+      year,
+      region,
+      kind: type,
+      ...(candidate ? { candidate } : {}),
+      url: '/case/' + id,
+    },
+  }
+})
+
+async function highlights(env, matches, term, year, region, includeCases) {
+  if (!term && !year) return []
+  const rows = await Promise.all(
+    matches.map(async ({ slug }) => {
+      const row = await record(env, slug)
+      if (!row || (region && row.region !== region)) return null
+      const { sources = [], redirect } = JSON.parse(row.detail)
+      if (redirect) return null
+      return {
+        slug,
+        name: row.name,
+        year: row.year,
+        region: row.region,
+        kind: row.kind,
+        source: sources[0]?.id || '',
+        records: sources.length,
+        study: true,
+      }
+    }),
+  )
+  const items = rows.filter(Boolean)
+  if (includeCases) {
+    const partial = []
+    for (const { terms, titles, item } of questions) {
+      if ((year && item.year !== year) || (region && item.region !== region)) continue
+      if (!term || terms.includes(term) || titles.includes(term)) items.push(item)
+      else if (term.length >= 3 && terms.some((s) => s.startsWith(term) || s.includes(' ' + term)))
+        partial.push(item)
+    }
+    items.push(...partial)
+  }
+  return items
+}
+
+export async function search(
+  env,
+  { q = '', year, region = '', after = '', limit = 30, includeCases = false } = {},
+) {
   const folded = fold(q)
   const term = folded.replaceAll(' ', '_')
-  const cursor = after.replaceAll(' ', '_')
+  limit = Math.min(50, Math.max(1, limit))
+  const matches = reports.filter(
+    (r) => (!year || r.year === year) && (folded ? r.term === folded || r.plain === folded : !!year),
+  )
+  const promoted = new Set(matches.map((r) => r.slug))
+  // A reserved cursor never collides with packed keys, whose rank always
+  // precedes the slug. It also works on a year-only page with no name.
+  const index = after.match(/^research!(\d+)$/)?.[1]
+  const offset = index ? Number(index) : 0
+  const top = after && !index ? [] : await highlights(env, matches, folded, year, region, includeCases)
+  const first = top.slice(offset, offset + limit)
+  if (offset + first.length < top.length && first.length === limit)
+    return { items: first, after: 'research!' + (offset + first.length) }
+  const cursor = index ? '' : after.replaceAll(' ', '_')
   const secondary = cursor.startsWith('~')
   const start = secondary ? cursor.slice(1) : cursor
   if (start && !start.startsWith(term)) return { items: [], after: null }
-  limit = Math.min(50, Math.max(1, limit))
+  const remaining = limit - first.length
   let rows
   if (env.PACKED) {
     const section = region
@@ -136,18 +220,32 @@ export async function search(env, { q = '', year, region = '', after = '', limit
       : year
         ? 'y|' + year + '|'
         : 'n|'
-    rows = secondary ? [] : await range(env, section, term, start, limit + 1)
-    // One lookahead across both streams also handles an exact full page of
-    // names followed by surnames. The cursor always points at a displayed row.
-    if (term.length >= 3 && rows.length <= limit) {
-      const more = await range(env, 'w|' + section, term, secondary ? start : '', limit + 1 - rows.length)
+    rows = secondary ? [] : await range(env, section, term, start, remaining + 1, promoted)
+    // One lookahead across all streams also handles a full page of studies
+    // or names, followed by more register matches or surnames.
+    if (term.length >= 3 && rows.length <= remaining) {
+      const more = await range(
+        env,
+        'w|' + section,
+        term,
+        secondary ? start : '',
+        remaining + 1 - rows.length,
+        promoted,
+      )
       rows.push(...more.map(([key, card]) => ['~' + key, card]))
     }
   } else {
-    rows = (await fixture(env, region, year, folded)).filter(([key]) => key > cursor)
+    rows = (await fixture(env, region, year, folded)).filter(
+      ([key, card]) => key > cursor && !promoted.has(card.slug),
+    )
   }
   return {
-    items: rows.slice(0, limit).map(([, card]) => card),
-    after: rows.length > limit ? rows[limit - 1][0].replaceAll('_', ' ') : null,
+    items: first.concat(rows.slice(0, remaining).map(([, card]) => card)),
+    after:
+      rows.length <= remaining
+        ? null
+        : remaining
+          ? rows[remaining - 1][0].replaceAll('_', ' ')
+          : 'research!' + (offset + first.length),
   }
 }

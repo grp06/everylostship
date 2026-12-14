@@ -1,4 +1,9 @@
-import { brief, investigations } from './questions.js'
+import experiment from '../research/prospective/results.json' with { type: 'json' }
+import { institutions, reportLinks } from './institutions.js'
+import { casesForSlug } from '../public/connections.js'
+import { studies } from '../public/cases.js'
+import { attempts, pastSearches, claimTable } from './history.js'
+import { brief, investigations, leads, paired, reviewed } from './questions.js'
 import regions from '../catalog/regions.json' with { type: 'json' }
 import redirects from '../catalog/redirects.json' with { type: 'json' }
 import { features, record, search, block, comparisonPage, fold } from './library.js'
@@ -66,16 +71,29 @@ function item(url, name, details, aside = '') {
   )
 }
 const titleRow = (x) =>
-  item(
-    '/wrecks/' + x.slug,
-    x.name,
-    [x.kind, x.region || info(x.source)].filter(Boolean).join(' · '),
-    x.date || x.year || 'Undated',
-  )
+  x.caseId
+    ? item(
+        x.url,
+        [x.candidate, x.name].filter(Boolean).join(' · '),
+        x.candidate ? 'Possible identification' : 'Open investigation',
+        x.year,
+      )
+    : item(
+        '/wrecks/' + x.slug,
+        x.name,
+        [
+          x.study ? 'Archive study' : leads.has(x.slug) ? 'Conflicting records' : '',
+          x.kind,
+          x.region || info(x.source),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        x.date || x.year || 'Undated',
+      )
 const areaLink = (r) => '/regions/' + r[0]
 const add = more('/contribute?ship=new', 'Add a missing ship')
 const keyFor = (s) => 'w:' + s
-const css = '/style.css?v=3'
+const css = '/style.css?v=4'
 function response(req, body, type, cache = 'private, no-store', status = 200) {
   return new Response(req.method === 'HEAD' ? null : body, {
     status,
@@ -114,12 +132,12 @@ function html(
  <title>${esc(title)} · Every Lost Ship</title><meta name="description" content="${esc(desc)}">
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/clipper.png">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
- <link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=2"><link rel="icon" href="/mark.svg">
- ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=2"><script type="module" src="/contribute.js?v=2"></script>' : ''}</head><body>
+ <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=3"><link rel="icon" href="/mark.svg">
+ ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=3"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
  <nav><a href="/wrecks">Shipwrecks</a><a href="/regions">Regions</a><a href="/investigations">Investigations</a><a href="/discoveries">Discoveries</a></nav><a class="log" href="/#log">My log</a></header>
  <main class="${contribute ? '' : 'catalog'}">${body}</main>
- <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/contribute">Contribute</a><a href="/sources">Sources &amp; data</a><a href="/#leaderboard">Leaderboard</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
+ <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/contribute">Contribute</a><a href="/sources">Sources &amp; data</a><a href="/institutions">For archives</a><a href="/#leaderboard">Leaderboard</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
  </body></html>`,
     'text/html',
     staticPage ? 'public, max-age=300, s-maxage=3600' : 'private, no-store',
@@ -199,7 +217,7 @@ async function browse(req, env, u, api = false) {
   if (!args) return api ? json(req, { error: 'Check name, year, region or cursor.' }, 400) : missing(req)
   const { q, region, year, after } = args
   const empty = !q && !region && !year && !after
-  const data = empty && !api ? null : await search(env, args)
+  const data = empty && !api ? null : await search(env, { ...args, includeCases: true })
   if (api) return json(req, data)
   const title = empty ? 'Search shipwrecks' : 'Search results'
   const lead = empty ? num(counts.total) + ' catalog entries. Some ships appear in several archives.' : null
@@ -327,7 +345,7 @@ function evidence(e, single = true) {
   return `<article class="finding" id="finding-${e.id}"><div class="small">${e.verdict === 'challenges' ? 'Challenge' : e.verdict === 'supports' ? 'Supporting clue' : 'Lead'} · ${esc(new Date(e.finished).toISOString().slice(0, 10))}</div>
  <h3>${single ? '' : '<a href="' + hrefFor(e.ship) + '">' + esc(e.name || cases.find((c) => c.id === e.ship)?.name || 'See record') + '</a> · '}${esc(fields[e.field])} · ${esc(e.val)}</h3>
  <p>${ext(e.record, e.archive)} mentions “${esc(e.val)}” and “${esc(e.anchor)}” together. ${esc(gaps[e.gap])}.</p>${related}
- <p class="quiet">Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
+ <p class="quiet">${e.milestone ? esc(e.milestone) + ' · ' : ''}Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
  <div class="routes">${more(response, 'Add evidence')}${more(response + '&verdict=challenges', 'Challenge')}${more(response + '&mode=agent', 'Ask your agent')}</div></article>`
 }
 function contribute(ship, question, rows, status = 'open', outcome) {
@@ -361,6 +379,9 @@ function researchPage(req) {
     desc,
     heading('Every Lost Ship · Archive study', 'What the records missed', desc) +
       '<div class="routes">' +
+      more('/experiment', 'The blind study') +
+      more('/leads', 'Help check the records') +
+      '</div><div class="routes">' +
       groups.map(({ key, label, rows }) => more('#' + key, rows.length + ' · ' + label)).join('') +
       '</div>' +
       '<section><h2>Two dates, one collision</h2><p>Yellowstone collided with Ibn Batouta on June 12. They stayed locked together overnight. Yellowstone sank on June 13, after the ships came apart.</p>' +
@@ -397,16 +418,19 @@ function report(t) {
 }
 
 function reading(status, rows, question) {
-  const answers = rows.filter((e) => e.field === 'answer')
+  const answers = rows
+    .filter((e) => e.is_main || e.field === 'answer')
+    .sort((a, b) => Number(b.is_main && b.status === status) - Number(a.is_main && a.status === status))
   if (!answers.length) return ''
   const label = {
+    open: 'A possible answer',
     candidate: 'A possible answer',
     disputed: 'Accounts differ',
     corroborated: 'A second search found the same answer',
   }[status]
   const note =
     status === 'corroborated'
-      ? 'A blind search found the same wording in a different archive. The accounts may share an earlier source.'
+      ? 'A blind search found supporting evidence in another record series. The accounts may share an earlier source.'
       : status === 'disputed'
         ? 'The readings differ or someone challenged the evidence. Check the original passages below.'
         : 'We checked the wording in the source. A separate search can help test this reading.'
@@ -455,10 +479,31 @@ async function detailPage(req, env, slug, api) {
   const matches = await Promise.all((d.possible || []).map((id) => record(env, id)))
   const others = matches.filter(Boolean).map((x) => ({ ...x, source: JSON.parse(x.detail).sources[0] }))
   const research = await entries(env, keyFor(slug))
-  const status = research.some((e) => e.field === 'answer')
+  const prior = await attempts(
+    async (sql, ...args) =>
+      (
+        await env.DB.prepare(sql)
+          .bind(...args)
+          .all()
+      ).results,
+    keyFor(slug),
+  )
+  const relatedCases = casesForSlug(slug).map((id) => cases.find((c) => c.id === id))
+  const lead = leads.get(slug),
+    otherLead = paired.get(slug)
+  const counterpart = lead ? await record(env, lead.related) : null
+  const studyLinks = others.filter((other) => investigations.has(other.slug))
+  const relatedInfo = relatedCases.map((c) => ({
+    id: c.id,
+    question: c.title,
+    summary: studies[c.id]?.summary || c.story,
+    url: hrefFor(c.id),
+  }))
+  const status = research.some((e) => e.is_main || e.field === 'answer')
     ? (await env.DB.prepare('SELECT status FROM progress WHERE ship=?').bind(keyFor(slug)).first())?.status ||
       'open'
     : 'open'
+  const check = reviewed.get(slug)
   const study = investigations.get(slug)
   const { question: q } = brief(row, d, others)
   if (api)
@@ -471,6 +516,12 @@ async function detailPage(req, env, slug, api) {
       ...d,
       question: q,
       study,
+      experiment: check,
+      lead,
+      pairedWith: otherLead?.slug,
+      relatedInvestigations: relatedInfo,
+      relatedStudies: studyLinks.map((s) => s.slug),
+      attempts: prior,
       status,
       research,
       url: origin + '/wrecks/' + slug,
@@ -481,9 +532,13 @@ async function detailPage(req, env, slug, api) {
     ? name + ' shipwreck (' + year + ')'
     : study
       ? label(row) + ' · ' + study.question
-      : d.comparison
-        ? name + ' · ' + dateText(src[0].date) + ' · Compare the records'
-        : label(row) + ' · Archive entry'
+      : check?.url
+        ? label(row) + ' · Casualty return and register comparison'
+        : lead
+          ? label(row) + ' · ' + lead.question.split('?')[0] + '?'
+          : d.comparison
+            ? name + ' · ' + dateText(src[0].date) + ' · Compare the records'
+            : label(row) + ' · Archive entry'
   const comparison = others.length > 0
   const fact = src[0] || {}
   const wiki = src.find((x) => x.id === 'wiki') || others.find((x) => x.source.id === 'wiki')?.source
@@ -507,21 +562,23 @@ async function detailPage(req, env, slug, api) {
         '. Is it the same vessel?'
       : ''
   const intro =
+    check?.summary ||
+    lead?.reason ||
     d.summary ||
     comparisonLead ||
     (comparison
       ? [
-          info(fact.id) + ' lists ' + fact.name + ' on ' + dateText(fact.date) + '.',
+          fact.name + ' appears in ' + info(fact.id) + ' on ' + dateText(fact.date) + '.',
           others.map((x) => info(x.source.id)).join(' and ') +
             ' ' +
             (others.length === 1 ? 'has' : 'have') +
             ' an entry with a matching name and date. Did they record the same incident?',
         ].join(' ')
       : [
-          info(fact.id) +
-            ' lists ' +
-            name +
-            (fact.date ? ' in its records for ' + dateText(fact.date) : ' without a date') +
+          name +
+            ' appears in ' +
+            info(fact.id) +
+            (fact.date ? ' for ' + dateText(fact.date) : ' without a date') +
             '.',
           fact.cause ? 'The recorded incident is “' + fact.cause + '”.' : '',
           fact.id === 'wiki'
@@ -530,6 +587,36 @@ async function detailPage(req, env, slug, api) {
         ]
           .filter(Boolean)
           .join(' '))
+  const relatedSection =
+    relatedInfo
+      .map(
+        (c) =>
+          '<section><div class="small">Related investigation · Possible link</div><h2>' +
+          esc(c.question) +
+          '</h2><p>' +
+          esc(c.summary) +
+          '</p>' +
+          more(c.url, 'Read the investigation and add evidence') +
+          '</section>',
+      )
+      .join('') +
+    studyLinks
+      .map(
+        (s) =>
+          '<section><h2>A possible match in our archive study</h2><p>' +
+          esc(investigations.get(s.slug).summary) +
+          '</p>' +
+          more('/wrecks/' + s.slug, 'Check the evidence') +
+          '</section>',
+      )
+      .join('') +
+    (otherLead
+      ? '<section><h2>Another record may tell a different story</h2><p>' +
+        esc(otherLead.reason) +
+        '</p>' +
+        more('/wrecks/' + otherLead.slug, 'Compare the records and investigate') +
+        '</section>'
+      : '')
   const timeline = d.timeline?.length
     ? `<section><h2>What happened</h2><dl class="timeline">${d.timeline.map(([when, text]) => '<div><dt>' + esc(when) + '</dt><dd>' + esc(text) + '</dd></div>').join('')}</dl></section>
  <section><h2>What the records tell us</h2><p>${esc(d.insight)}</p><div class="routes">${d.links.map(([title, url]) => ext(url, title)).join('')}</div></section>`
@@ -545,8 +632,17 @@ async function detailPage(req, env, slug, api) {
           ? 'These are possible matches. The entries stay separate until their histories can be linked.'
           : ''
   const kindLabel = [region, kind, year || 'Undated'].filter(Boolean).join(' · ')
-  const othersSection = others.length
-    ? '<h3>Possible matches</h3>' + others.map((x) => sourceRow(x.source, x.slug)).join('')
+  const separate = others.filter((x) => x.slug !== lead?.related)
+  const othersSection = separate.length
+    ? '<h3>Possible matches</h3>' + separate.map((x) => sourceRow(x.source, x.slug)).join('')
+    : ''
+  const crossCheck = counterpart
+    ? '<h3>Compare with this entry</h3>' +
+      sourceRow(JSON.parse(counterpart.detail).sources[0], counterpart.slug) +
+      (lead?.summary
+        ? ''
+        : '<p class="quiet">The names and years agree. These could be separate vessels or different events in the same voyage.</p>') +
+      more('/leads', 'See other leads')
     : ''
   const primary = parent ? [areaLink(parent), parent[1]] : ['/wrecks', 'Shipwrecks']
   const neighbor = allFeatures
@@ -557,17 +653,25 @@ async function detailPage(req, env, slug, api) {
  ${heading(kindLabel, name, study?.summary || intro)}
  ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
  <p class="routes"><a href="#records">View sources ↓</a><a href="#research">Help investigate ↓</a></p>
+ ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
+ ${relatedSection}
  ${reading(status, research, q)}
+ ${claimTable(research)}
  ${report(study)}
+ ${check ? '<section id="experiment"><div class="small">Blind archive study</div><h2>Can we recover the name?</h2><p>We hid the name and gave the researchers the date, flag, type and gross tonnage (' + num(check.gross) + ' tons). ' + esc(studyAnswer(check)) + '</p>' + (check.built ? '<p>Our reading of the scan gives a build year of ' + check.built + '. A register could help rule out a namesake.</p>' : '') + '<div class="routes">' + (check.url ? ext(check.url, 'Lloyd’s casualty returns · PDF p. ' + check.page) : '') + more('/experiment#test-' + check.id, 'Compare the two searches') + '</div></section>' : ''}
  ${timeline}
  <section id="records"><h2>Sources</h2>${original || d.links?.map(([t, url]) => ext(url, t)).join(' · ') || ''}
- ${othersSection}${notes ? '<p class="quiet">' + esc(notes) + '</p>' : ''}<p class="quiet">For historical research only. Please keep exact locations private.</p></section>
- ${contribute(keyFor(slug), q, research, status, study?.outcome)}
+ ${othersSection}${crossCheck}${notes ? '<p class="quiet">' + esc(notes) + '</p>' : ''}<p class="quiet">For historical research only. Please keep exact locations private.</p></section>
+ ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
+ ${!otherLead || research.length ? contribute(keyFor(slug), q, research, status, study?.outcome) : ''}
+ ${pastSearches(prior)}
+ ${reportLinks(keyFor(slug))}
  <section><h2>Keep looking</h2><div class="routes">${more('/wrecks?q=' + encodeURIComponent(row.search), 'Similar names')}${year ? more('/wrecks?year=' + year, 'Other entries for ' + year) : ''}</div>
  ${neighbor.length ? list(neighbor.map(titleRow)) : ''}</section></article>`
   return html(req, title, study?.summary || intro, body, {
     parent: primary,
-    index: isFeature || !!d.comparison || !!study || status === 'corroborated',
+    index:
+      isFeature || !!check?.url || !!d.comparison || !!study || !!counterpart || status === 'corroborated',
   })
 }
 function sources(req) {
@@ -628,6 +732,10 @@ async function sitemaps(req, env, path) {
       '/sources',
       '/discoveries',
       '/research',
+      '/experiment',
+      '/institutions',
+      '/leads',
+
       ...regions.map(areaLink),
       ...allFeatures.map((x) => '/wrecks/' + x.slug),
       ...cases.map((c) => '/case/' + c.id),
@@ -640,11 +748,18 @@ async function sitemaps(req, env, path) {
     // Remove overlap with precomputed comparison sitemaps. Recompute
     // eligibility from visible, checked answers whenever the map is read.
     const automatic = (
-      await env.DB.prepare("SELECT ship FROM progress WHERE status='corroborated' ORDER BY ship LIMIT 40000")
+      await env.DB.prepare(
+        "SELECT ship FROM progress WHERE ship LIKE 'w:%' AND status='corroborated' ORDER BY ship LIMIT 40000",
+      )
         .bind()
         .all()
     ).results
-    const extra = new Set([...investigations.keys(), ...automatic.map((r) => r.ship.slice(2))])
+    const extra = new Set([
+      ...investigations.keys(),
+      ...[...reviewed.values()].filter((x) => x.url).map((x) => x.slug),
+      ...leads.keys(),
+      ...automatic.map((r) => r.ship.slice(2)),
+    ])
     for (let n = 1; n <= pages; n++) for (const slug of await block(env, 'sitemap|' + n)) extra.delete(slug)
     for (const slug of extra)
       if (!features.has(slug) && !Object.hasOwn(redirects, slug)) urls.push('/wrecks/' + slug)
@@ -700,6 +815,8 @@ async function community(req, env, u) {
       desc,
       heading('Research together', title, desc) +
         '<div class="routes">' +
+        more('/leads', 'Investigate conflicting records') +
+        more('/institutions', 'For archives') +
         more('/#search', 'Get a research prompt') +
         more('/#skill', 'Install the skill') +
         more('/research', 'Explore the archive study') +
@@ -732,7 +849,11 @@ async function community(req, env, u) {
         more('/#leaderboard', 'Leaderboard') +
         '</div>' +
         '<h2>From our research</h2>' +
-        more('/research', 'What we learned from 100 investigations') +
+        '<div class="routes">' +
+        more('/research', '100 archive investigations') +
+        more('/experiment', 'The blind study') +
+        more('/findings.atom', 'Follow new evidence') +
+        '</div>' +
         list([
           item(
             '/case/loss-19831121',
@@ -800,11 +921,16 @@ async function community(req, env, u) {
 export async function catalog(req, env) {
   const u = new URL(req.url),
     path = u.pathname
+  const handoff = await institutions(req, env, html)
+  if (handoff) return handoff
   if (path === '/contribute')
     return html(req, 'Contribute', 'Add a ship, share a source or investigate a loss.', form(), {
       index: false,
       contribute: true,
     })
+  if (path === '/leads' || path === '/api/leads') return leadList(req, u, path.startsWith('/api/'))
+  if (path === '/experiment') return experimentPage(req)
+  if (path === '/api/experiment') return json(req, experiment)
   if (path === '/sources') return sources(req)
   if (path === '/research') return researchPage(req)
   if (path === '/regions') return directory(req)
@@ -823,4 +949,162 @@ export async function catalog(req, env) {
   if (page) return detailPage(req, env, page[2], !!page[1])
   if (path.startsWith('/wrecks/') || path.startsWith('/comparisons/')) return missing(req)
   return null
+}
+
+function leadList(req, u, api) {
+  const requested = u.searchParams.get('region') || ''
+  const region = regions.find((r) => [r[0], r[1].toLowerCase()].includes(requested.toLowerCase()))
+  const topic = u.searchParams.get('topic') || ''
+  const topics = { date: 'Different dates', registry: 'Different flags', connection: 'Possible namesakes' }
+  const cursor = u.searchParams.get('after') || '0'
+  const start = Number(cursor)
+  if (
+    (requested && !region) ||
+    (topic && !Object.hasOwn(topics, topic)) ||
+    !/^\d{1,6}$/.test(cursor) ||
+    start % 30
+  )
+    return api ? json(req, { error: 'Check the region, topic or cursor.' }, 400) : missing(req)
+  const selection = [...leads.values()].filter(
+    (x) => (!region || region[1] === x.region) && (!topic || x.topic === topic),
+  )
+  if (start && start >= selection.length)
+    return api ? json(req, { error: 'No further leads.' }, 404) : missing(req)
+  const items = selection.slice(start, start + 30)
+  const after = start + items.length < selection.length ? String(start + items.length) : null
+  if (api) return json(req, { items, total: selection.length, after })
+  const title = 'When the records disagree'
+  const desc =
+    'Two records share a name and year. A different date or flag could point to another ship, or another chapter in the same story.'
+  const filters =
+    '<form class="lookup lead-filters" action="/leads"><select aria-label="Region" name="region"><option value="">All regions</option>' +
+    regions
+      .filter((r) => [...leads.values()].some((x) => x.region === r[1]))
+      .map(
+        (r) =>
+          '<option value="' + r[0] + '"' + (r === region ? ' selected' : '') + '>' + esc(r[1]) + '</option>',
+      )
+      .join('') +
+    '</select><select aria-label="Question" name="topic"><option value="">All topics</option>' +
+    Object.entries(topics)
+      .map(([k, v]) => '<option value="' + k + '"' + (k === topic ? ' selected' : '') + '>' + v + '</option>')
+      .join('') +
+    '</select><button class="cta">Filter</button></form>'
+  const step = (dir, label) => {
+    const p = new URLSearchParams(u.searchParams)
+    p.set('after', String(dir))
+    return more('/leads?' + p, label)
+  }
+  const body =
+    heading('Open investigations', title, desc) +
+    (!requested && !topic && !start
+      ? '<p>Why do two dates turn up for HMS Falmouth? ' +
+        more('/wrecks/falmouth-1916-62f182a5f09c', 'See what the naval history says') +
+        '</p>'
+      : '') +
+    filters +
+    '<p class="quiet">' +
+    (selection.length
+      ? start +
+        1 +
+        ' to ' +
+        (start + items.length) +
+        ' of ' +
+        selection.length +
+        ' leads. Start with the strongest comparisons.'
+      : 'No leads match both filters. Try another region.') +
+    '</p>' +
+    list(items.map((x) => item('/wrecks/' + x.slug, x.name, x.reason, topics[x.topic]))) +
+    '<div class="routes">' +
+    (start ? step(start - 30, 'Previous leads') : '') +
+    (after ? step(after, 'Next leads') : '') +
+    more('/investigations', 'All investigations') +
+    '</div>' +
+    '<p class="quiet">We compare the UK Hydrographic Office inventory with Wikipedia shipwreck lists. Dates can refer to the first incident, sinking or report. ' +
+    ext('https://github.com/grp06/everylostship/blob/main/catalog/anomalies.py', 'How we rank leads') +
+    '</p>'
+  return html(req, title, desc, body, { index: !requested && !start && !topic, canonical: '/leads' })
+}
+
+function studyAnswer(c) {
+  if (c.solo.result === 'correct' && c.team.result === 'correct')
+    return 'Both searches recovered the name in the UK record.'
+  if (c.solo.result === 'abstain' && c.team.result === 'abstain') return 'Both searches left the name open.'
+  if (c.solo.name && c.solo.name === c.team.name)
+    return 'Both searches proposed ' + c.solo.name + '. The UK record gives ' + c.name + '.'
+  const label = (x) =>
+    x.result === 'correct'
+      ? 'matched the UK record'
+      : x.result === 'abstain'
+        ? 'left the name open'
+        : 'proposed ' + x.name
+  return 'The solo researcher ' + label(c.solo) + '. The pair ' + label(c.team) + '.'
+}
+
+function experimentPage(req) {
+  const { solo, team, cases: rows } = experiment
+  const title = 'Can two researchers beat one?'
+  const desc =
+    'We hid the names of ' +
+    rows.length +
+    ' ships from UK records. Could the researchers work them out from the date, vessel type, flag and tonnage?'
+  const result = (who, x) =>
+    '<div class="pair"><b>' +
+    who +
+    '</b><span>' +
+    x.correct +
+    ' matched · ' +
+    x.wrong +
+    ' differed · ' +
+    x.abstain +
+    ' left open</span></div>'
+  const difference = team.score - solo.score
+  const verdict =
+    difference === 0
+      ? 'Both approaches scored ' + solo.score + ' points.'
+      : (difference > 0 ? 'The pair' : 'The solo researcher') +
+        ' finished ' +
+        Math.abs(difference) +
+        ' point' +
+        (Math.abs(difference) === 1 ? '' : 's') +
+        ' ahead.'
+  const reviewedCount = rows.filter((c) => c.built && c.url).length
+  const body =
+    heading('Blind archive study · 1976 to 1985', title, desc) +
+    '<p>One AI researcher could search two versions of the same casualty returns. Two others worked separately, one on each version. Each side could check up to two scanned pages per ship.</p>' +
+    '<section><h2>' +
+    verdict +
+    '</h2>' +
+    result('One researcher', solo) +
+    result('Two researchers', team) +
+    '<p class="quiet">A matching name scored one point. A different name cost one. Leaving the question open scored zero. When the pair proposed different names, we left their answer open.</p>' +
+    '<p>The two independent readers agreed on 40 names, including all six that differed from the UK record. Both chose Erik Boye for a ship listed as Peter Sif. The tonnage fit, but the collision happened ten days too early. ' +
+    more('/wrecks/peter-sif-1979-2925dd3f0674', 'Compare the two records') +
+    '</p><p>We also checked the scans for build years. We found ' +
+    reviewedCount +
+    ' we could cite. Those dates give the next researcher a way to check for namesakes.</p></section>' +
+    '<section><h2>How to read the results</h2><p>The ship names came from the UK Hydrographic Office. The researchers used Lloyd’s casualty returns. A different spelling counts against the score, even when the records may refer to the same vessel.</p>' +
+    '<p>Both sides had the same page limit. The solo researcher reported 21 page checks and the pair reported 78. We didn’t measure time or token use. All three searched the same archive. A useful next test would give each reader a different archive. This study can’t tell us how often volunteers would identify an unknown wreck.</p><div class="routes">' +
+    ext(
+      'https://github.com/grp06/everylostship/tree/main/research/prospective',
+      'See the protocol and scoring',
+    ) +
+    more('/api/experiment', 'Download results') +
+    more('/leads', 'Try a real case') +
+    '</div></section>' +
+    '<section><h2>All ' +
+    rows.length +
+    ' cases</h2>' +
+    rows
+      .map(
+        (c) =>
+          '<div id="test-' +
+          c.id +
+          '">' +
+          item('/wrecks/' + c.slug, c.name, studyAnswer(c), c.year) +
+          '</div>',
+      )
+      .join('') +
+    '</section>'
+  return html(req, title, desc, body, { staticPage: true })
 }

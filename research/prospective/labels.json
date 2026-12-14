@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "slug": "ming-chung-1979-08e392bab9f8",
+    "name": "MING CHUNG"
+  },
+  {
+    "id": 2,
+    "slug": "garnet-1985-25ed802f4e54",
+    "name": "GARNET"
+  },
+  {
+    "id": 3,
+    "slug": "jenson-iii-1981-82a7ae25f75c",
+    "name": "JENSON III"
+  },
+  {
+    "id": 4,
+    "slug": "pericles-g-c-1983-863ede2464df",
+    "name": "PERICLES G C"
+  },
+  {
+    "id": 5,
+    "slug": "adhiguna-meranti-1981-4c3840f8f69d",
+    "name": "ADHIGUNA MERANTI"
+  },
+  {
+    "id": 6,
+    "slug": "southern-pioneer-ii-1976-3c3f7b577b90",
+    "name": "SOUTHERN PIONEER II"
+  },
+  {
+    "id": 7,
+    "slug": "majorca-1982-d8b9eb340341",
+    "name": "MAJORCA"
+  },
+  {
+    "id": 8,
+    "slug": "islas-malvinas-i-1980-d9efe63ea815",
+    "name": "ISLAS MALVINAS I"
+  },
+  {
+    "id": 9,
+    "slug": "kebon-agung-1980-25770d53400d",
+    "name": "KEBON AGUNG"
+  },
+  {
+    "id": 10,
+    "slug": "agios-nicolaos-1978-9391f9c90214",
+    "name": "AGIOS NICOLAOS"
+  },
+  {
+    "id": 11,
+    "slug": "sheba-1978-117fea60c9fa",
+    "name": "SHEBA"
+  },
+  {
+    "id": 12,
+    "slug": "apollon-delios-1982-7e920ed22c03",
+    "name": "APOLLON DELIOS"
+  },
+  {
+    "id": 13,
+    "slug": "trans-saphire-1978-bac3f7de0aa5",
+    "name": "TRANS SAPHIRE"
+  },
+  {
+    "id": 14,
+    "slug": "bravo-nek-1981-5790033b3d1e",
+    "name": "BRAVO NEK"
+  },
+  {
+    "id": 15,
+    "slug": "karla-1979-edb5b2414e32",
+    "name": "KARLA"
+  },
+  {
+    "id": 16,
+    "slug": "sinne-nordfisk-1978-ec4627e1c961",
+    "name": "SINNE NORDFISK"
+  },
+  {
+    "id": 17,
+    "slug": "ben-heilem-1978-4f6b9dd82a7b",
+    "name": "BEN HEILEM"
+  },
+  {
+    "id": 18,
+    "slug": "glaros-1976-fe600930cd81",
+    "name": "GLAROS"
+  },
+  {
+    "id": 19,
+    "slug": "bonita-1981-dbc7994a8186",
+    "name": "BONITA"
+  },
+  {
+    "id": 20,
+    "slug": "sinar-jaya-1983-5c2351b146c9",
+    "name": "SINAR JAYA"
+  },
+  {
+    "id": 21,
+    "slug": "sea-coral-1977-176876d44e8c",
+    "name": "SEA CORAL"
+  },
+  {
+    "id": 22,
+    "slug": "martin-fierro-1978-9e8be677b7c7",
+    "name": "MARTIN FIERRO"
+  },
+  {
+    "id": 23,
+    "slug": "mansco-iii-1984-ab45f03010a3",
+    "name": "MANSCO III"
+  },
+  {
+    "id": 24,
+    "slug": "ken-lung-1977-47c6556e6ad4",
+    "name": "KEN LUNG"
+  },
+  {
+    "id": 25,
+    "slug": "peter-sif-1979-2925dd3f0674",
+    "name": "PETER SIF"
+  },
+  {
+    "id": 26,
+    "slug": "austral-1982-27277f8ee65d",
+    "name": "AUSTRAL"
+  },
+  {
+    "id": 27,
+    "slug": "sumber-mulia-1983-323a9bd28a7c",
+    "name": "SUMBER MULIA"
+  },
+  {
+    "id": 28,
+    "slug": "rio-carcarana-1982-d02ed392bfa8",
+    "name": "RIO CARCARANA"
+  },
+  {
+    "id": 29,
+    "slug": "athens-sky-1979-61010fc4b959",
+    "name": "ATHENS SKY"
+  },
+  {
+    "id": 30,
+    "slug": "monte-emerald-1985-82444e79304d",
+    "name": "MONTE EMERALD"
+  },
+  {
+    "id": 31,
+    "slug": "petro-m-bao-1984-6f1a63a109c8",
+    "name": "PETRO M'BAO"
+  },
+  {
+    "id": 32,
+    "slug": "juan-bautista-1976-66d9bc22369d",
+    "name": "JUAN BAUTISTA"
+  },
+  {
+    "id": 33,
+    "slug": "l-esparadon-1980-e23232489402",
+    "name": "L'Esparadon"
+  },
+  {
+    "id": 34,
+    "slug": "femke-1978-a097f0b46b6c",
+    "name": "FEMKE"
+  },
+  {
+    "id": 35,
+    "slug": "nektarios-1978-04090d2f0bcf",
+    "name": "NEKTARIOS"
+  },
+  {
+    "id": 36,
+    "slug": "mona-tide-1979-dff04332c28c",
+    "name": "MONA TIDE"
+  },
+  {
+    "id": 37,
+    "slug": "carmencita-1976-e890f0344136",
+    "name": "CARMENCITA"
+  },
+  {
+    "id": 38,
+    "slug": "glomar-java-sea-1983-73b6bfe99d44",
+    "name": "GLOMAR JAVA SEA"
+  },
+  {
+    "id": 39,
+    "slug": "jaya-rani-1977-97bc5875e428",
+    "name": "JAYA RANI"
+  },
+  {
+    "id": 40,
+    "slug": "guaicamacuto-1985-45c853504179",
+    "name": "GUAICAMACUTO"
+  },
+  {
+    "id": 41,
+    "slug": "jal-sea-condor-1978-f76262b9345b",
+    "name": "JAL SEA CONDOR"
+  },
+  {
+    "id": 42,
+    "slug": "lady-odile-1984-a927b8dd4947",
+    "name": "LADY ODILE"
+  },
+  {
+    "id": 43,
+    "slug": "siri-maria-1981-83cff73ba691",
+    "name": "SIRI MARIA"
+  },
+  {
+    "id": 44,
+    "slug": "hero-1977-729a2858e6bb",
+    "name": "HERO"
+  },
+  {
+    "id": 45,
+    "slug": "kumala-1979-778a510b1ba4",
+    "name": "KUMALA"
+  },
+  {
+    "id": 46,
+    "slug": "maguli-1984-b3ecfd3930b1",
+    "name": "MAGULI"
+  },
+  {
+    "id": 47,
+    "slug": "despoula-k-1982-074eb8f77b5b",
+    "name": "DESPOULA K"
+  },
+  {
+    "id": 48,
+    "slug": "horngdar-marine-1978-2aecef5b1ed4",
+    "name": "HORNGDAR MARINE"
+  },
+  {
+    "id": 49,
+    "slug": "deccan-pioneer-1985-ba945c985b29",
+    "name": "DECCAN PIONEER"
+  },
+  {
+    "id": 50,
+    "slug": "puerto-de-villajoyosa-1979-64a17817e793",
+    "name": "PUERTO DE VILLAJOYOSA"
+  }
+]

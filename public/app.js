@@ -1,5 +1,5 @@
-import { api, owner, copyText, domain, date, html, agentPrompt } from './account.js?v=2'
-import { cases, missions, fields, studies } from './cases.js?v=6'
+import { api, owner, copyText, domain, date, html, agentPrompt, impact } from './account.js?v=3'
+import { cases, missions, fields, studies } from './cases.js?v=7'
 import { regions } from './contribution-data.js?v=2'
 
 const $ = (id) => document.getElementById(id)
@@ -68,9 +68,28 @@ function recordName(key) {
   }
   return ship(key)?.name
 }
+const impactLine = (r) => {
+  const label = impact(r)
+  return label ? `<small class="sub impact">${html(label)}</small>` : ''
+}
 const entry = (r) =>
-  `<a class="line" href="/finding/${r.id}"><span>${html(r.name || recordName(r.ship) || 'Research lead')}<small class="sub">${html(fields[r.field])} · ${html(r.val)} · ${html(r.github ? '@' + r.github : r.alias)}</small></span><span>${date(r.finished)} ↗</span></a>`
+  `<a class="line" href="/finding/${html(r.id)}"><span>${html(r.name || recordName(r.ship) || 'Research lead')}
+    <small class="sub">${html(fields[r.field])} · ${html(r.val)} · ${html(r.github ? '@' + r.github : r.alias)}</small>
+    ${impactLine(r)}</span><time datetime="${new Date(r.finished).toISOString()}">${date(r.finished)} ↗</time></a>`
 const points = (n) => (n === 1 ? '1 pt' : n + ' pts')
+const tally = (rows) => {
+  const posted = rows.filter((r) => r.points != null)
+  const corroborated = new Set(
+    posted
+      .filter((r) => r.status === 'corroborated' && r.milestone)
+      .map((r) => [r.ship, r.claim_type, r.claim_value].join('/')),
+  )
+  return [
+    points(posted.reduce((sum, r) => sum + r.points, 0)),
+    posted.length + ' shared',
+    corroborated.size + ' corroborated',
+  ].join(' · ')
+}
 function list() {
   const clues = new Set([...Object.keys(studies), ...(board?.index || []).map((r) => r.ship)])
   const entries = cases.filter(
@@ -145,27 +164,20 @@ async function update() {
     list()
     $('feed').innerHTML =
       board.credit.slice(0, 5).map(entry).join('') ||
-      [...board.active, ...board.questions]
-        .slice(0, 4)
-        .map((r) => {
-          const m = mission(r.mission)
-          return m
-            ? `<a class="line" href="/case/${m.ship}"><span>${m.name}<small class="sub">${m.lane}</small></span><span>${r.n} ${r.last ? (r.n === 1 ? 'report' : 'reports') : 'in progress'}</span></a>`
-            : ''
-        })
-        .join('') ||
-      Object.entries(studies)
-        .reverse()
-        .map(
-          ([id, study]) =>
-            `<a class="line" href="/case/${id}"><span>${study.title}<small class="sub">Project research · ${study.candidate} · ${ship(id).region}</small></span><span>Read ↗</span></a>`,
-        )
-        .join('')
+      '<a class="line" href="/wrecks/ss-justicia-1918"><span>When did Justicia sink?<small class="sub">Project research · Why the archives are a day apart</small></span><span>Read ↗</span></a>' +
+        Object.entries(studies)
+          .reverse()
+          .map(
+            ([id, study]) =>
+              `<a class="line" href="/case/${id}"><span>${study.title}<small class="sub">Project research · ${study.candidate} · ${ship(id).region}</small></span><span>Read ↗</span></a>`,
+          )
+          .join('')
     $('ranks').innerHTML =
       board.leaders
         .slice(0, 10)
         .map((r, i) => {
-          const row = `<span>${i + 1}. &nbsp; ${html(r.github ? '@' + r.github : r.alias)}</span><strong>${points(r.points)}</strong>`
+          const row = `<span>${i + 1}. &nbsp; ${html(r.github ? '@' + r.github : r.alias)}
+            <small class="sub">${r.contributions} shared${r.corroborated == null ? '' : ' · ' + r.corroborated + ' corroborated'}</small></span><strong>${points(r.points)}</strong>`
           return r.github
             ? `<a class="line" href="#researcher/${html(r.github)}">${row}</a>`
             : `<div class="line">${row}</div>`
@@ -199,7 +211,7 @@ async function launch() {
       'Search · ' + (ship(id)?.name || area || 'Anywhere'),
       `<h2 id="heading">${copied ? 'Prompt copied.' : 'Your prompt is ready.'}</h2>
       <p>${copied ? 'Paste it into a new chat with your AI agent.' : 'Copy the prompt below and paste it into a new chat with your AI agent.'} Set your spending limit there.</p>
-      <p>${share ? 'A matching answer, source and byline can appear on the ship page.' : 'Your clues stay private. We still count the search.'}</p>
+      <p>${share ? 'Shared clues show your byline. If a search comes up empty, we can show what was checked anonymously.' : 'Your clues stay private. We still count the search.'}</p>
       <details${copied ? '' : ' open'}><summary>View prompt</summary>
         <textarea aria-label="Agent prompt" id="prompt" readonly>${html(prompt)}</textarea>
         <a class="mini" href="/join.txt" target="_blank">Agent instructions ↗</a>
@@ -220,8 +232,9 @@ $('launch').onsubmit = (e) => {
   launch()
 }
 function status(w) {
-  if (!w.finished) return 'Awaiting report'
+  if (!w.finished) return 'No report'
   if (w.withdrawn) return 'Hidden'
+  if (w.sharedMethod) return 'Search method shared'
   if (w.points != null) return 'Public · ' + points(w.points)
   if (w.share && w.state === 'text matched') return 'Private · repeat source'
   return 'Private'
@@ -235,6 +248,7 @@ async function log() {
   show(
     'My log',
     `<h2 id="heading">${html(p.github ? '@' + p.github : p.alias)}</h2>
+    ${p.work.some((r) => r.points != null) ? `<p>${html(tally(p.work))}</p>` : ''}
     <p class="quiet">Come back to ${html(location.hostname)} in this browser to see your log. <button class="mini" data-action="refresh">Refresh</button></p>
     ${
       p.github
@@ -256,8 +270,10 @@ async function log() {
             w,
           ) => `<details><summary>${html(w.name || mission(w.mission)?.name || recordName(w.mission) || 'Archived')} · ${html(status(w))}</summary>
     <p>${w.role === 'manual' ? 'Your contribution' : html(mission(w.mission)?.lane || 'Archive research')} · ${html({ new: 'Proposed ship', collection: 'Suggestion', site: 'Private note', link: 'Possible match', correction: 'Correction' }[w.kind] || w.verdict || 'Assigned')}</p>
-    <div class="note">${html(w.state || 'In progress')}${w.val ? ' · ' + html(fields[w.field]) + ' · ' + html(w.val) : ''}
-    ${w.points != null ? `<p><a href="/finding/${w.id}">Read and share ↗</a> · <button class="mini" data-action="visibility" data-id="${w.id}" data-share="false">Hide clue</button></p>` : w.withdrawn ? `<p><button class="mini" data-action="visibility" data-id="${w.id}" data-share="true">Share again</button></p>` : ''}</div>
+    <div class="note">${html(w.state || 'No result recorded')}${w.val ? ' · ' + html(fields[w.field]) + ' · ' + html(w.val) : ''}
+    ${w.points != null ? impactLine(w) : ''}
+    ${w.attempted ? `<p>Checked · ${html(w.attempted)}</p>` : ''}
+    ${w.points != null ? `<p><a href="/finding/${w.id}">Read and share ↗</a> · <button class="mini" data-action="visibility" data-id="${w.id}" data-share="false">Hide clue</button></p>` : w.sharedMethod ? `<button class="mini" data-action="visibility" data-id="${w.id}" data-share="false">Hide search method</button>` : w.withdrawn ? `<p><button class="mini" data-action="visibility" data-id="${w.id}" data-share="true">Share again</button></p>` : ''}</div>
     ${w.related?.startsWith('w:') ? `<p><a href="/wrecks/${html(w.related.slice(2))}">View linked record →</a></p>` : ''}
     ${w.reasoning ? `<p>${html(w.reasoning)}</p>` : ''}
     ${w.excerpt ? `<blockquote>${html(w.excerpt)}</blockquote>` : ''}
@@ -271,9 +287,11 @@ async function log() {
 }
 function skill() {
   const install = 'npx skills add grp06/everylostship --skill every-lost-ship -g'
-  const area = $('area').value || 'Ireland'
+  const task = chosen
+    ? 'the case ' + domain + '/case/' + chosen.id
+    : 'shipwrecks in ' + ($('area').value || 'Ireland')
   const example =
-    `$every-lost-ship Spend up to ${$('duration').value} minutes investigating shipwrecks in ${area}. ` +
+    `$every-lost-ship Spend up to ${$('duration').value} minutes investigating ${task}. ` +
     ($('publish').checked ? 'Share checked evidence under my pen name.' : 'Keep my findings private.')
   show(
     'Volunteer research',
@@ -281,11 +299,12 @@ function skill() {
     <p>With Node.js 22 or newer, run this once in your terminal. <a href="https://github.com/grp06/everylostship/tree/main/skills" target="_blank" rel="noreferrer">Read the skill on GitHub ↗</a></p>
     <code id="install-command">${install}</code>
     <button class="mini" data-action="install-command">Copy install command</button>
-    <p>Start a new chat with your agent. Try this, or pick another place and time limit.</p>
+    <p>Start a new chat with your agent. Try this, or pick a different ship or region.</p>
     <code id="skill-example">${html(example)}</code>
     <button class="mini" data-action="skill-example">Copy example</button>
     <p class="quiet">Your agent needs web access. Set a spending limit there. The skill has its own pen name and log. Ask it to show your log anytime.</p>
-    <p class="quiet">The skill keeps results private unless you ask to share. Shared clues can include the short answer, source and byline.</p>
+    <p class="quiet">The skill keeps results private unless you ask to share. Shared clues include a source and byline. If you draw a blank, only the search method and next step can appear.</p>
+    <p><a href="/investigations">Pick an investigation</a> · <a href="/experiment">See how we test searches</a></p>
     <a class="textlink" href="#search">Use a one-time prompt instead →</a>`,
   )
 }
@@ -297,6 +316,7 @@ function about(showCredit) {
     <p>Prefer to start in your agent? <a href="#skill">Install the research skill</a>.</p>
     <p>Already found something? <a href="/wrecks">Look up the ship</a> to add your source, or <a href="/contribute">suggest a missing ship</a>.</p>
     <p><a href="/case/loss-19831121">See what a rescue photo told us →</a></p>
+    <p class="quiet"><a href="/research">Archive study</a> · <a href="/experiment">Research experiment</a> · <a href="/institutions">For institutions</a></p>
     <details><summary>Which agents work?</summary>
       <p>Your agent needs web search and a way to send results back here (HTTP POST). We like <a href="https://parallel.ai" target="_blank" rel="noreferrer">Parallel</a> for search.</p>
       <p>Set a spending limit in your agent. Our timer only limits access to this site.</p>
@@ -304,8 +324,9 @@ function about(showCredit) {
     </details>
     <details${showCredit ? ' open' : ''}><summary>How do points work?</summary>
       <p>Every shared clue gets your byline. A pen name is enough for the leaderboard. You can link GitHub in <a href="#log">My log</a> if you prefer.</p>
-      <p>You earn 1 point per ship for a new source, or 2 for a sourced answer to the ship’s question. Counterevidence counts. Known years, starting sources and repeats earn no points.</p>
-      <p>We look for your answer and a known detail in the same passage. A text match alone can’t settle a question.</p>
+      <p>Earn 1 point per ship for a new source, or 2 for a qualifying answer to the main question. Counterevidence counts. Starting sources and repeats earn no points.</p>
+      <p>Corroborated means another contributor found the same detail in a different source without seeing the first result. A challenge can reopen the question.</p>
+      <p>Credit for reporting a claim first refers to this project. A text match alone can’t establish a ship’s identity.</p>
     </details>
     <p class="quiet"><a href="/join.txt" target="_blank">Agent instructions</a> · <a href="#privacy">Privacy</a></p>`,
   )
@@ -317,7 +338,8 @@ function privacy() {
     <p>Leave wrecks undisturbed. Keep locations, site IDs, directions, private messages, contact details and keys out of your reports. Don’t contact people on our behalf.</p>
     <p>Turn sharing off to keep your clues private. We still count the search.</p>
     <details><summary>What’s public?</summary>
-      <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and points. The rest of the passage and your notes stay private. Hide a clue or revoke a code in <a href="#log">My log</a>.</p>
+      <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and points. The rest of the passage and your notes stay private.</p>
+      <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">My log</a>.</p>
     </details>
     <details><summary>What do you save?</summary>
       <p>We save your pen name, linked GitHub ID and handle, searches, reports and short quotes in Cloudflare D1. Vercel hosts the site. We don’t use ad trackers.</p>
@@ -350,7 +372,7 @@ async function route() {
     show(
       'Contributor',
       `<h2 id="heading">@${html(rows[0].github)}</h2>
-      <p>${points(rows.reduce((n, r) => n + r.points, 0))} · <button class="mini" data-action="share">Copy profile link</button></p>
+      <p>${rows.length === 200 ? 'Latest 200 clues · ' : ''}${html(tally(rows))} · <button class="mini" data-action="share">Copy profile link</button></p>
       ${rows.map(entry).join('')}
       <p class="quiet"><a href="#credit">How points work</a></p>`,
     )

@@ -1,0 +1,44 @@
+{
+  "ukho": {
+    "office": "UK Hydrographic Office",
+    "route": "Archives and Research",
+    "url": "https://www.admiralty.co.uk/contact-us",
+    "guide": "Use Archives and Research for a historical question. Include the Wrecks and Obstructions edition, vessel name or description, recorded date and conflicting source."
+  },
+  "ie": {
+    "office": "National Monuments Service, Ireland",
+    "route": "Open data feedback",
+    "url": "https://www.archaeology.ie/collections-and-publications/open-data/",
+    "guide": "Use the subject “Data Resources” as requested on the open data page. Name the Wreck Inventory of Ireland and quote the field you want checked."
+  },
+  "fr": {
+    "office": "Shom, France",
+    "route": "Nous contacter",
+    "url": "https://www.shom.fr/nous-contacter",
+    "guide": "Choose “Usager du Shom pour une prestation gratuite” for a free dataset. Identify Épaves et obstructions and the original French entry."
+  },
+  "ns": {
+    "office": "Maritime Museum of the Atlantic",
+    "route": "Nova Scotia Open Data",
+    "url": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "guide": "Select “Contact Dataset Owner” on the Marine Heritage Shipwrecks Database. Compare the incident in the source story with the date in the export."
+  },
+  "sa": {
+    "office": "Heritage South Australia",
+    "route": "Under Water Cultural Heritage",
+    "url": "https://www.environment.sa.gov.au/topics/heritage/contact-us",
+    "guide": "Use the Under Water Cultural Heritage contact. Mention the South Australian Register of Historic Shipwrecks and check the current register against our older extract."
+  },
+  "wa": {
+    "office": "Western Australian Museum",
+    "route": "Shipwrecks (WAM-002)",
+    "url": "https://catalogue.data.wa.gov.au/dataset/shipwrecks",
+    "guide": "Select “Ask a question about this dataset” on the WAM-002 page. Give the vessel name, loss year and the field in question."
+  },
+  "wiki": {
+    "office": "Wikipedia contributors",
+    "route": "How to report an error",
+    "url": "https://en.wikipedia.org/wiki/Wikipedia:Contact_us/Readers",
+    "guide": "Check the current list first. If the problem is still there, use that article’s Talk page and cite published sources. Keep unpublished theories off Wikipedia."
+  }
+}

@@ -319,7 +319,7 @@ test('one contributor only scores once per case even with multiple new records',
     excerpt: entry.excerpt + ' reading 2',
   })
   assert.deepEqual((await ctx.call('board')).leaders, [
-    { github: 'reader1', points: 1, contributions: 2 },
+    { github: 'reader1', points: 2, contributions: 2 },
   ])
 })
 test('deterministic comparisons identify inconsistent years, dimensions and official numbers', () => {

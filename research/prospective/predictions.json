@@ -1,0 +1,1752 @@
+[
+  {
+    "id": 1,
+    "first": {
+      "name": "Ming Chung",
+      "built": 1954,
+      "page": 0,
+      "line": 14123,
+      "viewed": 0,
+      "reason": "Ming Chung is listed under Panama at 7,066 gross on 19 July, while the other Panamanian motor cargo vessel that day was just 310 tons."
+    },
+    "solo": {
+      "name": "Ming Chung",
+      "built": 1954,
+      "page": 37,
+      "line": 14123,
+      "viewed": 0,
+      "reason": "The PDF groups Ming Chung, 1954, 7,066 gross and the Panamanian flag in a single motor cargo entry, and the OCR gives 19 July."
+    },
+    "a": {
+      "name": "Ming Chung",
+      "built": 1954,
+      "page": 0,
+      "line": 14123,
+      "viewed": 0,
+      "reason": "Ming Chung matches 7,066 tons, Panamanian registry, motor cargo service and 19 July, while the adjacent Panamanian casualty on that date was only 310 tons."
+    },
+    "b": {
+      "name": "Ming Chung",
+      "built": 1954,
+      "page": 37,
+      "line": 0,
+      "viewed": 0,
+      "reason": "The third-quarter foundering table lists Ming Chung as a Panamanian motor cargo ship of 7,066 gross tons, although the text separates the dates from the names."
+    }
+  },
+  {
+    "id": 2,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 13798,
+      "viewed": 0,
+      "reason": "The 9 September casualty at this line is Argentine and only 2,122 gross, and no convincing Panamanian match surfaced."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 33,
+      "line": 13798,
+      "viewed": 0,
+      "reason": "Tunghsiung is Panamanian with the right date but only 2,705 gross, and the two 9,416 figures on page 51 lack corroborating casualty evidence."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 33,
+      "line": 14933,
+      "viewed": 33,
+      "reason": "Tung Hsiung fits the Panamanian flag and 9 September date but measures only 2,705 tons against 9,416."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 51,
+      "line": 0,
+      "viewed": 51,
+      "reason": "Both vessels listed at 9,416 gross tons are Korean ships recorded for breakup, and the Panamanian September casualties have different tonnages."
+    }
+  },
+  {
+    "id": 3,
+    "first": {
+      "name": "Jensen III",
+      "built": 1966,
+      "page": 0,
+      "line": 2146,
+      "viewed": 0,
+      "reason": "The Singapore cargo vessel Jensen III has the exact 7 February casualty date and differs by just one gross ton at 1,583."
+    },
+    "solo": {
+      "name": "Jensen III",
+      "built": 1966,
+      "page": 9,
+      "line": 2146,
+      "viewed": 0,
+      "reason": "Jensen III is a Singapore motor cargo ship in a 7 February collision, with the register giving 1,583 gross against 1,584 in the question."
+    },
+    "a": {
+      "name": "Jensen III",
+      "built": 1966,
+      "page": 0,
+      "line": 2146,
+      "viewed": 0,
+      "reason": "The Singapore motor cargo ship matches 7 February and differs by just one ton at 1,583."
+    },
+    "b": {
+      "name": "Jensen III",
+      "built": 1966,
+      "page": 9,
+      "line": 0,
+      "viewed": 9,
+      "reason": "Jensen III is a Singaporean motor cargo ship lost in a collision on 7 February, with 1,583 gross tons just one below the supplied figure."
+    }
+  },
+  {
+    "id": 4,
+    "first": {
+      "name": "Pericles G. C.",
+      "built": 1967,
+      "page": 0,
+      "line": 20825,
+      "viewed": 0,
+      "reason": "The Greek combination carrier Pericles G. C. matches the unusual 38,915 gross figure in both entry and quarterly summary."
+    },
+    "solo": {
+      "name": "Pericles G. C.",
+      "built": 1967,
+      "page": 62,
+      "line": 20825,
+      "viewed": 0,
+      "reason": "The quarterly summary identifies the Greek ore, bulk and oil carrier Pericles G.C. at exactly 38,915 gross and gives 1967 as its build year."
+    },
+    "a": {
+      "name": "Pericles G. C.",
+      "built": 1967,
+      "page": 68,
+      "line": 20821,
+      "viewed": 68,
+      "reason": "The Greek combination ore, bulk and oil carrier matches 38,915 tons and the scan records a 13 December sinking."
+    },
+    "b": {
+      "name": "Pericles G.C.",
+      "built": 1967,
+      "page": 62,
+      "line": 0,
+      "viewed": 62,
+      "reason": "The December quarterly summary identifies Pericles G.C. as a Greek ore, bulk and oil carrier of 38,915 gross tons."
+    }
+  },
+  {
+    "id": 5,
+    "first": {
+      "name": "Adhiguna Meranti",
+      "built": 1964,
+      "page": 83,
+      "line": 23944,
+      "viewed": 83,
+      "reason": "The Indonesian 2,909 gross cargo loss on 15 November ends in Meranti, with the first word reconstructed from the damaged entry and index at line 40926."
+    },
+    "solo": {
+      "name": "Adhiguna Meranti",
+      "built": 1964,
+      "page": 83,
+      "line": 23944,
+      "viewed": 0,
+      "reason": "The 15 November Indonesian cargo entry matches 2,909 gross, and the index on PDF page 128 resolves the clipped name as Adhiguna Meranti."
+    },
+    "a": {
+      "name": "Adhiguna Meranti",
+      "built": 1964,
+      "page": 83,
+      "line": 23933,
+      "viewed": 83,
+      "reason": "The Indonesian cargo entry matches 2,909 tons and 15 November, with the partly obscured name reconstructed using the index at line 40926."
+    },
+    "b": {
+      "name": "Adhiguna Meranti",
+      "built": 1964,
+      "page": 83,
+      "line": 0,
+      "viewed": 83,
+      "reason": "The 15 November wreck entry matches the Indonesian flag and 2,909 gross tons, and the index on PDF page 128 clarifies the obscured name Adhiguna Meranti."
+    }
+  },
+  {
+    "id": 6,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 1654,
+      "viewed": 0,
+      "reason": "Southern Pioneer matches the Kenyan flag, tanker type and 498 gross, but its January fire and sinking are ten months too early."
+    },
+    "solo": {
+      "name": "Southern Pioneer",
+      "built": 1956,
+      "page": 6,
+      "line": 0,
+      "viewed": 0,
+      "reason": "Southern Pioneer matches the distinctive 498 gross Kenyan tanker entry, but the fire was in January and the register leaves the later sinking undated."
+    },
+    "a": {
+      "name": "Southern Pioneer",
+      "built": 1956,
+      "page": 0,
+      "line": 1652,
+      "viewed": 0,
+      "reason": "This Kenyan motor tanker uniquely matches 498 tons, although the entry dates the fire to 31 January and gives no November date."
+    },
+    "b": {
+      "name": "Southern Pioneer",
+      "built": 1956,
+      "page": 6,
+      "line": 0,
+      "viewed": 6,
+      "reason": "Southern Pioneer matches the Kenyan flag, tanker trade and 498 gross tons, though the register dates the fire to 31 January and leaves the later sinking undated."
+    }
+  },
+  {
+    "id": 7,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 66,
+      "line": 22535,
+      "viewed": 66,
+      "reason": "Ocean Challenger matches Panama and 18 September but is 2,149 gross, while the 493 gross tanker at line 57673 was damaged in August."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 66,
+      "line": 22535,
+      "viewed": 0,
+      "reason": "Ocean Challenger is the Panamanian cargo loss on 18 September but has 2,149 gross, too far from 493 for a confident match."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 66,
+      "line": 22518,
+      "viewed": 66,
+      "reason": "Ocean Challenger matches the Panamanian flag and 18 September but measures 2,149 tons, while the 493-ton Majorca has Irish registry."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 63,
+      "line": 0,
+      "viewed": 63,
+      "reason": "The 493-ton carrier Majorca appears under the Irish flag, and I could not tie a Panamanian ship of that size to 18 September."
+    }
+  },
+  {
+    "id": 8,
+    "first": {
+      "name": "Islas Malvinas I",
+      "built": 1971,
+      "page": 0,
+      "line": 2853,
+      "viewed": 0,
+      "reason": "The Argentine trawler Islas Malvinas I matches 1,382 gross and sank on 8 February after an earlier fire, two days later than requested."
+    },
+    "solo": {
+      "name": "Islas Malvinas I",
+      "built": 1971,
+      "page": 8,
+      "line": 2853,
+      "viewed": 0,
+      "reason": "Islas Malvinas I matches the Argentine flag, trawler type and 1,382 gross, with sinking on 8 February versus 6 February requested."
+    },
+    "a": {
+      "name": "Islas Malvinas I",
+      "built": 1971,
+      "page": 0,
+      "line": 2853,
+      "viewed": 0,
+      "reason": "The Argentine trawler matches 1,382 tons, with the 30 January fire and 8 February sinking bracketing the report date."
+    },
+    "b": {
+      "name": "Islas Malvinas I",
+      "built": 1971,
+      "page": 8,
+      "line": 0,
+      "viewed": 8,
+      "reason": "Islas Malvinas I matches the Argentine flag, trawler type and 1,382 gross tons, though its recorded sinking on 8 February is two days later."
+    }
+  },
+  {
+    "id": 9,
+    "first": {
+      "name": "Kebon Agung",
+      "built": 1948,
+      "page": 0,
+      "line": 36380,
+      "viewed": 0,
+      "reason": "Kebon Agung is an Indonesian motor passenger and cargo vessel of 2,194 gross with the 8 August date."
+    },
+    "solo": {
+      "name": "Kebon Agung",
+      "built": 1948,
+      "page": 97,
+      "line": 36380,
+      "viewed": 0,
+      "reason": "Kebon Agung combines the exact 2,194 gross with Indonesian registry, motor propulsion and an 8 August casualty."
+    },
+    "a": {
+      "name": "Kebon Agung",
+      "built": 1948,
+      "page": 0,
+      "line": 36380,
+      "viewed": 0,
+      "reason": "The 2,194-ton Indonesian motor passenger and cargo ship is dated 8 August."
+    },
+    "b": {
+      "name": "Kebon Agung",
+      "built": 1948,
+      "page": 97,
+      "line": 0,
+      "viewed": 97,
+      "reason": "Kebon Agung appears as an Indonesian passenger and cargo motor ship of 2,194 gross tons wrecked on 8 August."
+    }
+  },
+  {
+    "id": 10,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 9496,
+      "viewed": 0,
+      "reason": "The 29 May casualty Perina was a South African fishing vessel and the Greek cargo vessel at line 9298 has a different tonnage and date."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 26,
+      "line": 9496,
+      "viewed": 0,
+      "reason": "The 29 May sinking is a South African fishing vessel, and the nearby 1,910 gross Greek entry fails to establish a 1,988 gross match."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 26,
+      "line": 9296,
+      "viewed": 26,
+      "reason": "The Greek motor ship Friendship Beginning measures 1,910 tons and is dated 3 June, while the 29 May loss is a South African fishing vessel."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 26,
+      "line": 0,
+      "viewed": 26,
+      "reason": "The entry for 29 May is a 206-ton South African fishing vessel, and neither Greek ship on this page has the requested tonnage."
+    }
+  },
+  {
+    "id": 11,
+    "first": {
+      "name": "Sheba",
+      "built": 1976,
+      "page": 30,
+      "line": 10836,
+      "viewed": 30,
+      "reason": "The scan restores Sheba to the 433 gross UAE motor cargo entry dated 30 May."
+    },
+    "solo": {
+      "name": "Sheba",
+      "built": 1976,
+      "page": 30,
+      "line": 10836,
+      "viewed": 0,
+      "reason": "The first scan links Sheba to a UAE motor cargo vessel of 433 gross wrecked on 30 May, and the PDF index on page 115 confirms the spelling."
+    },
+    "a": {
+      "name": "Sheba",
+      "built": 1976,
+      "page": 30,
+      "line": 10836,
+      "viewed": 30,
+      "reason": "The scan supplies the missing name for the 433-ton UAE motor cargo ship lost on 30 May."
+    },
+    "b": {
+      "name": "Sheba",
+      "built": 1976,
+      "page": 30,
+      "line": 0,
+      "viewed": 30,
+      "reason": "Sheba is the 433-ton UAE motor cargo ship listed as wrecked on 30 May."
+    }
+  },
+  {
+    "id": 12,
+    "first": {
+      "name": "Apollon Delios",
+      "built": 1965,
+      "page": 0,
+      "line": 28802,
+      "viewed": 0,
+      "reason": "Apollon Delios matches Cyprus and 3,927 gross in the last quarter, although the OCR separates the date."
+    },
+    "solo": {
+      "name": "Apollon Delios",
+      "built": 1965,
+      "page": 85,
+      "line": 28802,
+      "viewed": 0,
+      "reason": "The last-quarter list aligns Apollon Delios with the Cypriot 3,927 gross refrigerated cargo entry, although the day is unclear in extraction."
+    },
+    "a": {
+      "name": "Apollon Delios",
+      "built": 1965,
+      "page": 85,
+      "line": 28802,
+      "viewed": 85,
+      "reason": "The last quarter lists this Cypriot motor cargo ship at 3,927 tons, although the date column is obscured."
+    },
+    "b": {
+      "name": "Apollon Delios",
+      "built": 1965,
+      "page": 85,
+      "line": 0,
+      "viewed": 85,
+      "reason": "The last quarter lists Apollon Delios as a Cypriot motor cargo ship of 3,927 gross tons, though the scan cuts off the date."
+    }
+  },
+  {
+    "id": 13,
+    "first": {
+      "name": "Trans Sapphire",
+      "built": 1952,
+      "page": 0,
+      "line": 25034,
+      "viewed": 0,
+      "reason": "Trans Sapphire matches Panama, bulk carrier, 12,206 gross and the precise 14 October casualty date."
+    },
+    "solo": {
+      "name": "Trans Sapphire",
+      "built": 1952,
+      "page": 67,
+      "line": 25034,
+      "viewed": 0,
+      "reason": "Trans Sapphire is the 12,206 gross Panamanian bulk carrier that broke apart after a typhoon, with a 14 October casualty date."
+    },
+    "a": {
+      "name": "Trans Sapphire",
+      "built": 1952,
+      "page": 0,
+      "line": 25034,
+      "viewed": 0,
+      "reason": "The Panamanian bulk carrier matches both 12,206 tons and 14 October."
+    },
+    "b": {
+      "name": "Trans Sapphire",
+      "built": 1952,
+      "page": 67,
+      "line": 0,
+      "viewed": 67,
+      "reason": "Trans Sapphire is the Panamanian bulk carrier of 12,206 gross tons recorded on 14 October."
+    }
+  },
+  {
+    "id": 14,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 23781,
+      "viewed": 0,
+      "reason": "Bravo Nek is a Greek cargo ship but reads as 8,313 gross and its collision date is unclear."
+    },
+    "solo": {
+      "name": "Bravo Nek",
+      "built": 1962,
+      "page": 82,
+      "line": 0,
+      "viewed": 82,
+      "reason": "Bravo Nek is a Greek cargo loss dated the 27th in the last quarter, but the month is obscured at the margin and 8,313 gross differs by one digit."
+    },
+    "a": {
+      "name": "Bravo Nek",
+      "built": 1962,
+      "page": 82,
+      "line": 23781,
+      "viewed": 82,
+      "reason": "The Greek cargo ship has a last-quarter collision dated the 27th with the month partly obscured and a one-digit difference at 8,313 tons."
+    },
+    "b": {
+      "name": "Bravo Nek",
+      "built": 1962,
+      "page": 82,
+      "line": 0,
+      "viewed": 82,
+      "reason": "Bravo Nek matches the Greek flag and 27 December collision date, although the entry gives 8,313 gross tons against the requested 8,813."
+    }
+  },
+  {
+    "id": 15,
+    "first": {
+      "name": "Karla",
+      "built": 1954,
+      "page": 0,
+      "line": 22113,
+      "viewed": 0,
+      "reason": "Karla is the 500 gross Greek cargo ship involved in a collision on 30 October and recorded as sinking on 31 October."
+    },
+    "solo": {
+      "name": "Karla",
+      "built": 1954,
+      "page": 56,
+      "line": 22113,
+      "viewed": 56,
+      "reason": "The scan distinguishes Karla’s 30 October collision from its sinking on 31 October and confirms the Greek flag and 500 gross."
+    },
+    "a": {
+      "name": "Karla",
+      "built": 1954,
+      "page": 56,
+      "line": 22113,
+      "viewed": 56,
+      "reason": "The Greek 500-ton motor cargo ship collided on 30 October and sank on 31 October."
+    },
+    "b": {
+      "name": "Karla",
+      "built": 1954,
+      "page": 56,
+      "line": 0,
+      "viewed": 56,
+      "reason": "Karla is the Greek 500-ton motor cargo ship that collided on 30 October and sank on 31 October."
+    }
+  },
+  {
+    "id": 16,
+    "first": {
+      "name": "Sinne Nordfisk",
+      "built": null,
+      "page": 114,
+      "line": 2603,
+      "viewed": 114,
+      "reason": "The Danish fishing loss of 131 gross on 28 February has a damaged name ending in dfisk consistent with Sinne Nordfisk in the index at line 47280."
+    },
+    "solo": {
+      "name": "Sinne Nordfisk",
+      "built": null,
+      "page": 9,
+      "line": 2603,
+      "viewed": 9,
+      "reason": "The scan shows Sinne Nordfisk built in 1959 with the exact Danish flag, 131 gross, fishing type and 28 February collision date."
+    },
+    "a": {
+      "name": "Sinne Nordfisk",
+      "built": 1959,
+      "page": 9,
+      "line": 2603,
+      "viewed": 9,
+      "reason": "The scan identifies the 131-ton Danish fishing vessel in the 28 February collision."
+    },
+    "b": {
+      "name": "Sinne Nordfisk",
+      "built": 1959,
+      "page": 9,
+      "line": 0,
+      "viewed": 9,
+      "reason": "The 28 February collision lists Sinne Nordfisk as a 131-ton Danish motor fishing vessel."
+    }
+  },
+  {
+    "id": 17,
+    "first": {
+      "name": "Ben Heilem",
+      "built": 1961,
+      "page": 0,
+      "line": 2743,
+      "viewed": 0,
+      "reason": "The British 372 gross trawler Ben Heilem was beached on 28 January and sank the next day."
+    },
+    "solo": {
+      "name": "Ben Heilem",
+      "built": 1961,
+      "page": 9,
+      "line": 2743,
+      "viewed": 9,
+      "reason": "The printed entry for Ben Heilem confirms the 372 gross British trawler struck an object on 28 January and sank the following day."
+    },
+    "a": {
+      "name": "Ben Heilem",
+      "built": 1961,
+      "page": 9,
+      "line": 2743,
+      "viewed": 9,
+      "reason": "The British 372-ton trawler struck an object on 28 January and sank the following day."
+    },
+    "b": {
+      "name": "Ben Heilem",
+      "built": 1961,
+      "page": 9,
+      "line": 0,
+      "viewed": 9,
+      "reason": "The British trawler Ben Heilem measured 372 gross tons and struck an object on 28 January before sinking the next day."
+    }
+  },
+  {
+    "id": 18,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 17093,
+      "viewed": 0,
+      "reason": "The 17 November loss found here is a Korean tanker of 948 gross with no support for a Greek carrier of 4,986 gross."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 50,
+      "line": 17093,
+      "viewed": 0,
+      "reason": "The 17 November entry identifies a Korean tanker rather than a Greek carrier, and the 4,986 gross clue yielded no reliable loss entry."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 50,
+      "line": 17215,
+      "viewed": 50,
+      "reason": "Glaros is Greek and dated 16 November, but the scan shows only 498 tons against 4,986."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 50,
+      "line": 0,
+      "viewed": 50,
+      "reason": "The Greek freighter Glaros sank on 16 November but measured only 498 gross tons, and the 17 November wreck was a Korean tanker."
+    }
+  },
+  {
+    "id": 19,
+    "first": {
+      "name": "Bonita",
+      "built": 1970,
+      "page": 0,
+      "line": 22961,
+      "viewed": 0,
+      "reason": "Bonita is the Ecuadorian refrigerated cargo ship of 6,682 gross in the fourth quarter, although the adjacent dates are misaligned."
+    },
+    "solo": {
+      "name": "Bonita",
+      "built": 1970,
+      "page": 80,
+      "line": 22961,
+      "viewed": 0,
+      "reason": "Bonita aligns with the Ecuadorian 6,682 gross refrigerated cargo row, but the date appears to be 13 December and the explicit 14 December sinking belongs to the preceding row."
+    },
+    "a": {
+      "name": "Bonita",
+      "built": 1970,
+      "page": 80,
+      "line": 22961,
+      "viewed": 80,
+      "reason": "The Ecuadorian motor cargo ship matches 6,682 tons and the scan dates its loss to 13 December, one day earlier."
+    },
+    "b": {
+      "name": "Bonita",
+      "built": 1970,
+      "page": 80,
+      "line": 0,
+      "viewed": 80,
+      "reason": "Bonita matches the Ecuadorian flag, cargo trade and 6,682 gross tons, though the table gives 13 December, one day earlier."
+    }
+  },
+  {
+    "id": 20,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 7373,
+      "viewed": 0,
+      "reason": "The Malaysian total supports one ship at 422 gross but Jupiter A at line 8412 carries the Panamanian flag."
+    },
+    "solo": {
+      "name": "Sinar Jaya",
+      "built": null,
+      "page": 27,
+      "line": 0,
+      "viewed": 27,
+      "reason": "The scan shows a Malaysian cargo ship of 422 gross lost on 10 April, and the index on PDF page 136 resolves the obscured name as Sinar Jaya."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 28,
+      "line": 8412,
+      "viewed": 28,
+      "reason": "The 422-ton Jupiter A was Panamanian, and the Malaysian summary at line 7369 does not identify a vessel."
+    },
+    "b": {
+      "name": "Sinar Jaya",
+      "built": null,
+      "page": 27,
+      "line": 0,
+      "viewed": 27,
+      "reason": "The 422-ton Malaysian cargo ship recorded on 10 April has a blurred name and build year, but the index on PDF page 136 supplies Sinar Jaya."
+    }
+  },
+  {
+    "id": 21,
+    "first": {
+      "name": "Sea Coral",
+      "built": 1951,
+      "page": 0,
+      "line": 17036,
+      "viewed": 0,
+      "reason": "Sea Coral was a Greek motor cargo ship of 500 gross wrecked on 23 November, one day after the query."
+    },
+    "solo": {
+      "name": "Sea Coral",
+      "built": 1951,
+      "page": 52,
+      "line": 17036,
+      "viewed": 0,
+      "reason": "Sea Coral fits the Greek flag, motor cargo type and 500 gross but the register dates the wreck to 23 November, one day later."
+    },
+    "a": {
+      "name": "Sea Coral",
+      "built": 1951,
+      "page": 0,
+      "line": 17036,
+      "viewed": 0,
+      "reason": "The Greek cargo ship matches 500 tons with a 23 November date one day after the report."
+    },
+    "b": {
+      "name": "Sea Coral",
+      "built": 1951,
+      "page": 52,
+      "line": 0,
+      "viewed": 52,
+      "reason": "Sea Coral was a 500-ton Greek motor cargo ship wrecked on 23 November, one day later than the report."
+    }
+  },
+  {
+    "id": 22,
+    "first": {
+      "name": "Martin Fierro",
+      "built": 1966,
+      "page": 0,
+      "line": 1688,
+      "viewed": 0,
+      "reason": "Martin Fierro is an Argentine trawler of exactly 188 gross in the first quarter, though the date column is separated."
+    },
+    "solo": {
+      "name": "Martin Fierro",
+      "built": 1966,
+      "page": 6,
+      "line": 1688,
+      "viewed": 6,
+      "reason": "The printed line for Martin Fierro shows an Argentine trawler of 188 gross lost on 11 March."
+    },
+    "a": {
+      "name": "Martin Fierro",
+      "built": 1966,
+      "page": 6,
+      "line": 1688,
+      "viewed": 6,
+      "reason": "The Argentine trawler matches 188 tons and the scan places the loss on 11 March."
+    },
+    "b": {
+      "name": "Martin Fierro",
+      "built": 1966,
+      "page": 6,
+      "line": 0,
+      "viewed": 6,
+      "reason": "The Argentine trawler Martin Fierro is listed at 188 gross tons with a foundering date of 11 March."
+    }
+  },
+  {
+    "id": 23,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 13058,
+      "viewed": 0,
+      "reason": "The UAE cargo ship in this entry was 299 gross and lost in April, with no corroborating December loss at 347 gross."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 23,
+      "line": 13058,
+      "viewed": 0,
+      "reason": "A UAE cargo loss here was on 30 August and the one on page 31 was a 299 gross ship in April, leaving no persuasive December match."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 13056,
+      "viewed": 0,
+      "reason": "The identifiable UAE motor cargo entry gives 299 tons and 26 April, inconsistent with 347 tons and 21 December."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 23,
+      "line": 0,
+      "viewed": 23,
+      "reason": "The UAE cargo ship on this page is listed at 478 tons in August and the other UAE casualty I found on PDF page 31 measured 299 tons in April."
+    }
+  },
+  {
+    "id": 24,
+    "first": {
+      "name": "Ken Lung",
+      "built": 1948,
+      "page": 0,
+      "line": 11132,
+      "viewed": 0,
+      "reason": "Ken Lung is the Panamanian 11,502 gross bulk carrier recorded as sinking on 3 July."
+    },
+    "solo": {
+      "name": "Ken Lung",
+      "built": 1948,
+      "page": 33,
+      "line": 11132,
+      "viewed": 0,
+      "reason": "The Panamanian bulk carrier Ken Lung is listed at 11,502 gross with a 3 July sinking."
+    },
+    "a": {
+      "name": "Ken Lung",
+      "built": 1948,
+      "page": 0,
+      "line": 11132,
+      "viewed": 0,
+      "reason": "The Panamanian motor bulk carrier matches 11,502 tons and 3 July."
+    },
+    "b": {
+      "name": "Ken Lung",
+      "built": 1948,
+      "page": 33,
+      "line": 0,
+      "viewed": 33,
+      "reason": "Ken Lung was a Panamanian bulk carrier of 11,502 gross tons that sank on 3 July."
+    }
+  },
+  {
+    "id": 25,
+    "first": {
+      "name": "Erik Boye",
+      "built": 1966,
+      "page": 0,
+      "line": 22019,
+      "viewed": 0,
+      "reason": "The 499 gross Danish motor cargo entry appears as Erik Boye in the index at line 43572, but its collision is dated 6 November rather than 16 November."
+    },
+    "solo": {
+      "name": "Erik Boye",
+      "built": 1966,
+      "page": 56,
+      "line": 22019,
+      "viewed": 56,
+      "reason": "The scan confirms Erik Boye as the 499 gross Danish cargo ship, with the collision dated 6 November, ten days earlier than the query."
+    },
+    "a": {
+      "name": "Erik Boye",
+      "built": 1966,
+      "page": 56,
+      "line": 22019,
+      "viewed": 56,
+      "reason": "The scan confirms the 499-ton Danish cargo ship but records the collision on 6 November, ten days earlier."
+    },
+    "b": {
+      "name": "Erik Boye",
+      "built": 1966,
+      "page": 56,
+      "line": 0,
+      "viewed": 56,
+      "reason": "Erik Boye matches the Danish flag, motor cargo type and 499 gross tons, although the collision table gives 6 November, ten days earlier."
+    }
+  },
+  {
+    "id": 26,
+    "first": {
+      "name": "Austral",
+      "built": 1964,
+      "page": 0,
+      "line": 1569,
+      "viewed": 0,
+      "reason": "Austral matches Ghana, fishing and 245 gross in the first quarter but the day is damaged in transcription."
+    },
+    "solo": {
+      "name": "Austral",
+      "built": 1964,
+      "page": 6,
+      "line": 1569,
+      "viewed": 0,
+      "reason": "Austral is the Ghanaian fishing vessel of 245 gross and the first-quarter entry shows day 10 with the month partly obscured."
+    },
+    "a": {
+      "name": "Austral",
+      "built": 1964,
+      "page": 0,
+      "line": 1569,
+      "viewed": 0,
+      "reason": "The 245-ton Ghanaian fishing entry matches flag and type, although the month is unclear in the OCR."
+    },
+    "b": {
+      "name": "Austral",
+      "built": 1964,
+      "page": 6,
+      "line": 0,
+      "viewed": 6,
+      "reason": "The first quarter records Austral as a Ghanaian fishing vessel of 245 gross tons that foundered."
+    }
+  },
+  {
+    "id": 27,
+    "first": {
+      "name": "Sumber Mulia",
+      "built": null,
+      "page": 102,
+      "line": 35095,
+      "viewed": 102,
+      "reason": "The 174 gross Indonesian collision on 5 June has a clipped name ending in Mulia and the index at line 52395 gives Sumber Mulia."
+    },
+    "solo": {
+      "name": "Sumber Mulia",
+      "built": null,
+      "page": 102,
+      "line": 35095,
+      "viewed": 0,
+      "reason": "The first scan matches a 174 gross Indonesian ship on 5 June, and the index on page 137 gives Sumber Mulia for that printed page."
+    },
+    "a": {
+      "name": "Sumber Mulia",
+      "built": null,
+      "page": 102,
+      "line": 35095,
+      "viewed": 102,
+      "reason": "The Indonesian 174-ton cargo loss matches 5 June and the index at line 52395 supplies the cropped name for printed page 113."
+    },
+    "b": {
+      "name": "Sumber Mulia",
+      "built": null,
+      "page": 102,
+      "line": 0,
+      "viewed": 102,
+      "reason": "The Indonesian 174-ton cargo ship sank in a collision on 5 June, and PDF page 137 confirms the name Sumber Mulia while the build year is obscured."
+    }
+  },
+  {
+    "id": 28,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 13014,
+      "viewed": 0,
+      "reason": "The Argentine cargo vessel Isla de los Estados was 1,541 gross, far below 8,482, and I found no corresponding tonnage."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 38,
+      "line": 13014,
+      "viewed": 0,
+      "reason": "The listed Argentine losses Isla de los Estados and Narwal are both below 2,000 gross, with no 8,482 gross cargo loss established."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 38,
+      "line": 13013,
+      "viewed": 38,
+      "reason": "The Argentine war losses Isla de los Estados and Narwal measure 1,541 and 1,398 tons, both far short of 8,482."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 38,
+      "line": 0,
+      "viewed": 38,
+      "reason": "The Argentine ships recorded in the second-quarter war losses measured 1,541 and 1,398 gross tons, both far below 8,482."
+    }
+  },
+  {
+    "id": 29,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 34745,
+      "viewed": 0,
+      "reason": "Athens Sky matches the Greek flag and 7,115 gross but its entry is dated 10 March, while the late-year Aeolian Sky was 10,715 gross."
+    },
+    "solo": {
+      "name": "Athens Sky",
+      "built": 1959,
+      "page": 84,
+      "line": 0,
+      "viewed": 84,
+      "reason": "Athens Sky matches the Greek motor cargo ship at exactly 7,115 gross, but 10 March dates the fire and the later sinking has no date to confirm October."
+    },
+    "a": {
+      "name": "Athens Sky",
+      "built": 1959,
+      "page": 84,
+      "line": 34745,
+      "viewed": 84,
+      "reason": "The Greek motor cargo ship matches 7,115 tons exactly, although the scan dates the fire to 10 March and leaves the subsequent sinking undated."
+    },
+    "b": {
+      "name": "Athens Sky",
+      "built": 1959,
+      "page": 84,
+      "line": 0,
+      "viewed": 84,
+      "reason": "Athens Sky matches the Greek flag, motor cargo trade and 7,115 gross tons, but the fire is dated 10 March and the later sinking has no date."
+    }
+  },
+  {
+    "id": 30,
+    "first": {
+      "name": "Monte Emerald",
+      "built": 1981,
+      "page": 0,
+      "line": 10257,
+      "viewed": 0,
+      "reason": "The Panamanian container ship Monte Emerald accounts for the 4,499 gross loss, although the exact day is missing from this row."
+    },
+    "solo": {
+      "name": "Monte Emerald",
+      "built": 1981,
+      "page": 22,
+      "line": 10257,
+      "viewed": 0,
+      "reason": "Monte Emerald is a Panamanian container ship at exactly 4,499 gross, with day 3 legible but the month obscured."
+    },
+    "a": {
+      "name": "Monte Emerald",
+      "built": 1981,
+      "page": 0,
+      "line": 10257,
+      "viewed": 0,
+      "reason": "The Panamanian container ship matches 4,499 tons, whereas another vessel of that size at line 12355 carried general cargo under a different flag."
+    },
+    "b": {
+      "name": "Monte Emerald",
+      "built": 1981,
+      "page": 22,
+      "line": 0,
+      "viewed": 22,
+      "reason": "The foundering table lists Monte Emerald as a Panamanian container ship of 4,499 gross tons."
+    }
+  },
+  {
+    "id": 31,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 49902,
+      "viewed": 0,
+      "reason": "The 2,198 gross figure is attached to Despina K. in a list that gives no evidence of a Senegalese tanker casualty in July."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 96,
+      "line": 49902,
+      "viewed": 0,
+      "reason": "Despina K. is adjacent to 2,198 in a separate list, with no corroboration for a Senegalese tanker casualty on 14 July."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 49900,
+      "viewed": 0,
+      "reason": "Despina K matches 2,198 tons but the listing provides no corroborating Senegalese registry, tanker type or July loss."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 96,
+      "line": 0,
+      "viewed": 96,
+      "reason": "Despina K. appears at 2,198 gross tons in a list of ships sold for breakup with no evidence of a Senegalese tanker loss in July."
+    }
+  },
+  {
+    "id": 32,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 16231,
+      "viewed": 0,
+      "reason": "The 21 December loss Pipipo is Spanish and only 136 gross, with no supporting Ecuadorian tanker entry found."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 47,
+      "line": 16231,
+      "viewed": 0,
+      "reason": "The 21 December candidate is the small Spanish fishing vessel Pipipo, and I could not verify an Ecuadorian tanker at 775 gross."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 16219,
+      "viewed": 0,
+      "reason": "The 21 December entry is a 136-ton Spanish fishing vessel and I found no corroborated 775-ton Ecuadorian tanker."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 47,
+      "line": 0,
+      "viewed": 47,
+      "reason": "The 21 December foundering on this page involved a Spanish fishing vessel, and I could not verify a 775-ton Ecuadorian tanker casualty."
+    }
+  },
+  {
+    "id": 33,
+    "first": {
+      "name": "L'Espadon",
+      "built": 1957,
+      "page": 0,
+      "line": 3083,
+      "viewed": 0,
+      "reason": "The French trawler L'Espadon was 143 gross and sank following a collision on 11 January."
+    },
+    "solo": {
+      "name": "L'Espadon",
+      "built": 1957,
+      "page": 8,
+      "line": 3083,
+      "viewed": 0,
+      "reason": "L'Espadon is the 143 gross French trawler recorded in a collision and sinking on 11 January."
+    },
+    "a": {
+      "name": "L'Espadon",
+      "built": 1957,
+      "page": 0,
+      "line": 3083,
+      "viewed": 0,
+      "reason": "The French motor trawler matches 143 tons and 11 January."
+    },
+    "b": {
+      "name": "L'Espadon",
+      "built": 1957,
+      "page": 8,
+      "line": 0,
+      "viewed": 8,
+      "reason": "The collision on 11 January lists L'Espadon as a 143-ton French trawler."
+    }
+  },
+  {
+    "id": 34,
+    "first": {
+      "name": "Femke",
+      "built": 1957,
+      "page": 0,
+      "line": 36720,
+      "viewed": 0,
+      "reason": "Femke is a Cypriot motor cargo ship with the exact 407 gross and 23 April collision date."
+    },
+    "solo": {
+      "name": "Femke",
+      "built": 1957,
+      "page": 97,
+      "line": 36720,
+      "viewed": 0,
+      "reason": "Femke matches the Cypriot 407 gross motor cargo loss and the collision is dated 23 April."
+    },
+    "a": {
+      "name": "Femke",
+      "built": 1957,
+      "page": 0,
+      "line": 36720,
+      "viewed": 0,
+      "reason": "The Cypriot motor cargo ship matches both 407 tons and 23 April."
+    },
+    "b": {
+      "name": "Femke",
+      "built": 1957,
+      "page": 97,
+      "line": 0,
+      "viewed": 97,
+      "reason": "The printed collision row confirms Femke as a Cypriot cargo vessel of 407 gross tons lost on 23 April, resolving a misplaced flag in the PDF text."
+    }
+  },
+  {
+    "id": 35,
+    "first": {
+      "name": "Nektarios",
+      "built": 1947,
+      "page": 30,
+      "line": 10772,
+      "viewed": 30,
+      "reason": "The scan clearly reads Nektarios for the 1,531 gross Cypriot cargo loss of 16 April."
+    },
+    "solo": {
+      "name": "Nektarios",
+      "built": 1947,
+      "page": 30,
+      "line": 10772,
+      "viewed": 0,
+      "reason": "The first scan identifies Nektarios as the Cypriot 1,531 gross motor ship wrecked on 16 April and page 114 confirms the spelling."
+    },
+    "a": {
+      "name": "Nektarios",
+      "built": 1947,
+      "page": 30,
+      "line": 10768,
+      "viewed": 30,
+      "reason": "The scan resolves the corrupted name for the 1,531-ton Cypriot motor cargo ship dated 16 April."
+    },
+    "b": {
+      "name": "Nektarios",
+      "built": 1947,
+      "page": 30,
+      "line": 0,
+      "viewed": 30,
+      "reason": "The wreck table shows Nektarios under the Cypriot flag at 1,531 gross tons on 16 April."
+    }
+  },
+  {
+    "id": 36,
+    "first": {
+      "name": "Mona Tide",
+      "built": 1967,
+      "page": 0,
+      "line": 35934,
+      "viewed": 0,
+      "reason": "Mona Tide is a Panamanian supply ship lost on exactly 19 June, although its listed 640 gross differs from 456."
+    },
+    "solo": {
+      "name": "Mona Tide",
+      "built": 1967,
+      "page": 88,
+      "line": 35934,
+      "viewed": 0,
+      "reason": "Mona Tide is a Panamanian supply ship lost on 19 June, a specific match despite the 640 gross listing against 456 requested."
+    },
+    "a": {
+      "name": "Mona Tide",
+      "built": 1967,
+      "page": 88,
+      "line": 35934,
+      "viewed": 88,
+      "reason": "The scan identifies a Panamanian supply vessel lost on 19 June, though Lloyd’s gives 640 tons against 456."
+    },
+    "b": {
+      "name": "Mona Tide",
+      "built": 1967,
+      "page": 88,
+      "line": 0,
+      "viewed": 88,
+      "reason": "Mona Tide matches the Panamanian flag, supply role and 19 June date, but the printed tonnage is 640 against the supplied 456."
+    }
+  },
+  {
+    "id": 37,
+    "first": {
+      "name": "Carmencita",
+      "built": 1946,
+      "page": 0,
+      "line": 6606,
+      "viewed": 0,
+      "reason": "Carmencita matches as the Italian motor cargo ship of 858 gross that sank on 4 May."
+    },
+    "solo": {
+      "name": "Carmencita",
+      "built": 1946,
+      "page": 20,
+      "line": 6606,
+      "viewed": 0,
+      "reason": "The Italian motor cargo vessel Carmencita matches 858 gross and the 4 May sinking after an explosion."
+    },
+    "a": {
+      "name": "Carmencita",
+      "built": 1946,
+      "page": 0,
+      "line": 6606,
+      "viewed": 0,
+      "reason": "The 858-ton Italian cargo ship matches the 4 May date."
+    },
+    "b": {
+      "name": "Carmencita",
+      "built": 1946,
+      "page": 20,
+      "line": 0,
+      "viewed": 20,
+      "reason": "Carmencita was an Italian motor cargo ship of 858 gross tons that sank following an explosion on 4 May."
+    }
+  },
+  {
+    "id": 38,
+    "first": {
+      "name": "Glomar Java Sea",
+      "built": 1975,
+      "page": 0,
+      "line": 19999,
+      "viewed": 0,
+      "reason": "Glomar Java Sea is the US drilling ship of 5,930 gross, with build year confirmed in the summary at line 17937."
+    },
+    "solo": {
+      "name": "Glomar Java Sea",
+      "built": 1975,
+      "page": 62,
+      "line": 19999,
+      "viewed": 0,
+      "reason": "The register calls Glomar Java Sea a US drilling ship built in 1975 and gives exactly 5,930 gross."
+    },
+    "a": {
+      "name": "Glomar Java Sea",
+      "built": 1975,
+      "page": 0,
+      "line": 19995,
+      "viewed": 0,
+      "reason": "The American drilling ship matches 5,930 tons and is also named in the annual summary at line 25701."
+    },
+    "b": {
+      "name": "Glomar Java Sea",
+      "built": 1975,
+      "page": 62,
+      "line": 0,
+      "viewed": 62,
+      "reason": "The quarterly summary names Glomar Java Sea as a US drilling ship of 5,930 gross tons that capsized and sank."
+    }
+  },
+  {
+    "id": 39,
+    "first": {
+      "name": "Jaya Rani",
+      "built": 1976,
+      "page": 0,
+      "line": 25872,
+      "viewed": 0,
+      "reason": "The Indian trawler Jaya Rani is listed at 185 gross with a sinking on 21 September."
+    },
+    "solo": {
+      "name": "Jaya Rani",
+      "built": 1976,
+      "page": 75,
+      "line": 25872,
+      "viewed": 75,
+      "reason": "The scan reads Jaya Rani and confirms the 185 gross Indian trawler capsized on 21 September."
+    },
+    "a": {
+      "name": "Jaya Rani",
+      "built": 1976,
+      "page": 0,
+      "line": 25872,
+      "viewed": 0,
+      "reason": "The Indian motor trawler matches 185 tons and 21 September."
+    },
+    "b": {
+      "name": "Jaya Rani",
+      "built": 1976,
+      "page": 75,
+      "line": 0,
+      "viewed": 75,
+      "reason": "Jaya Rani is the 185-ton Indian motor trawler in the foundering table that records a fishing casualty on 21 September."
+    }
+  },
+  {
+    "id": 40,
+    "first": {
+      "name": "Guaicamacuto",
+      "built": null,
+      "page": 0,
+      "line": 13919,
+      "viewed": 0,
+      "reason": "Guaicamacuto matches Venezuela and 3,955 gross with stranding on 20 December and sinking the day after, but its year is distorted."
+    },
+    "solo": {
+      "name": "Guaicamacuto",
+      "built": 1960,
+      "page": 31,
+      "line": 13919,
+      "viewed": 0,
+      "reason": "Guaicamacuto matches Venezuela, 3,955 gross and a 20 December stranding, with the PDF text preserving the last three digits of the 1960 build year."
+    },
+    "a": {
+      "name": "Guaicamacuto",
+      "built": 1960,
+      "page": 31,
+      "line": 13919,
+      "viewed": 31,
+      "reason": "The Venezuelan cargo ship matches 3,955 tons and stranded on 20 December before sinking a day later."
+    },
+    "b": {
+      "name": "Guaicamacuto",
+      "built": 1960,
+      "page": 31,
+      "line": 0,
+      "viewed": 31,
+      "reason": "The 3,955-ton Venezuelan cargo ship Guaicamacuto stranded on 20 December and sank the next day."
+    }
+  },
+  {
+    "id": 41,
+    "first": {
+      "name": "Condor",
+      "built": 1958,
+      "page": 0,
+      "line": 16452,
+      "viewed": 0,
+      "reason": "The Panamanian motor cargo vessel Condor is 8,276 gross and sprang a leak on 6 July, though the name margin is damaged."
+    },
+    "solo": {
+      "name": "Jal Sea Condor",
+      "built": 1958,
+      "page": 43,
+      "line": 0,
+      "viewed": 43,
+      "reason": "The scan restores the full name Jal Sea Condor for the Panamanian 8,276 gross motor cargo ship with a 6 July casualty date."
+    },
+    "a": {
+      "name": "Jal Sea Condor",
+      "built": 1958,
+      "page": 43,
+      "line": 16452,
+      "viewed": 43,
+      "reason": "The scan and index at line 44486 resolve the name for the 8,276-ton Panamanian ship dated 6 July."
+    },
+    "b": {
+      "name": "Jal Sea Condor",
+      "built": 1958,
+      "page": 43,
+      "line": 0,
+      "viewed": 43,
+      "reason": "The foundering table lists Jal Sea Condor under the Panamanian flag as a motor cargo ship of 8,276 gross tons."
+    }
+  },
+  {
+    "id": 42,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 9446,
+      "viewed": 0,
+      "reason": "Lady Odiel has the right 487 gross but the entry says Gibraltar and I could not align the date with 20 October."
+    },
+    "solo": {
+      "name": "Lady Odiel",
+      "built": 1957,
+      "page": 22,
+      "line": 0,
+      "viewed": 22,
+      "reason": "Lady Odiel is the 487 gross motor cargo loss with a partly visible date beginning in 2, though the flag is Gibraltar and the month is obscured."
+    },
+    "a": {
+      "name": "Lady Odiel",
+      "built": 1957,
+      "page": 22,
+      "line": 9446,
+      "viewed": 22,
+      "reason": "The 487-ton motor cargo vessel has Gibraltar registry, which could explain the broader British code, though the scan obscures the date."
+    },
+    "b": {
+      "name": "Lady Odiel",
+      "built": 1957,
+      "page": 22,
+      "line": 0,
+      "viewed": 22,
+      "reason": "Lady Odiel matches the 487 gross tons and motor cargo trade, but the flag is Gibraltar and the date column is partly obscured."
+    }
+  },
+  {
+    "id": 43,
+    "first": {
+      "name": "Siri Maria",
+      "built": 1939,
+      "page": 0,
+      "line": 11441,
+      "viewed": 0,
+      "reason": "Siri Maria matches a Danish cargo loss at 346 gross in the second quarter, with a displaced year and unclear day."
+    },
+    "solo": {
+      "name": "Siri Maria",
+      "built": 1939,
+      "page": 40,
+      "line": 11441,
+      "viewed": 0,
+      "reason": "Siri Maria matches the Danish cargo vessel of 346 gross in the second quarter, with the date starting 27 and the year shown as 1939."
+    },
+    "a": {
+      "name": "Siri Maria",
+      "built": 1939,
+      "page": 40,
+      "line": 11441,
+      "viewed": 40,
+      "reason": "The scan pairs the 346-ton Danish cargo ship with a second-quarter casualty on the 27th and confirms the displaced build year."
+    },
+    "b": {
+      "name": "Siri Maria",
+      "built": 1939,
+      "page": 40,
+      "line": 0,
+      "viewed": 40,
+      "reason": "Siri Maria is listed among second-quarter losses as a Danish motor cargo ship of 346 gross tons."
+    }
+  },
+  {
+    "id": 44,
+    "first": {
+      "name": "Hero",
+      "built": 1972,
+      "page": 0,
+      "line": 15784,
+      "viewed": 0,
+      "reason": "Hero matches the British flag, 13 November and a trailer cargo indicative of roll-on roll-off service, but the entry lists 4,493 gross."
+    },
+    "solo": {
+      "name": "Hero",
+      "built": 1972,
+      "page": 49,
+      "line": 15784,
+      "viewed": 0,
+      "reason": "Hero is British and carried trailers and containers on the exact 13 November loss date, though the register gives 4,493 gross against 3,468."
+    },
+    "a": {
+      "name": "Hero",
+      "built": 1972,
+      "page": 0,
+      "line": 15784,
+      "viewed": 0,
+      "reason": "The British ship carried trailers and containers and sank on 13 November, although Lloyd’s gives 4,493 tons against 3,468."
+    },
+    "b": {
+      "name": "Hero",
+      "built": 1972,
+      "page": 49,
+      "line": 0,
+      "viewed": 49,
+      "reason": "The British ship Hero foundered on 13 November carrying trailers and containers, consistent with the requested trade despite its larger 4,493-ton figure."
+    }
+  },
+  {
+    "id": 45,
+    "first": {
+      "name": "Kumala",
+      "built": 1954,
+      "page": 0,
+      "line": 2438,
+      "viewed": 0,
+      "reason": "The Indonesian cargo vessel Kumala is 607 gross and its collision is recorded on 16 March, one day earlier."
+    },
+    "solo": {
+      "name": "Kumala",
+      "built": 1954,
+      "page": 7,
+      "line": 2438,
+      "viewed": 0,
+      "reason": "Kumala matches the 607 gross Indonesian cargo casualty, with collision recorded on 16 March rather than 17 March."
+    },
+    "a": {
+      "name": "Kumala",
+      "built": 1954,
+      "page": 0,
+      "line": 2438,
+      "viewed": 0,
+      "reason": "The 607-ton Indonesian motor cargo vessel matches the flag and tonnage with the collision dated one day earlier on 16 March."
+    },
+    "b": {
+      "name": "Kumala",
+      "built": 1954,
+      "page": 7,
+      "line": 0,
+      "viewed": 7,
+      "reason": "The collision table pairs Kumala with the Indonesian flag and 607 gross tons but dates the loss to 16 March, one day earlier."
+    }
+  },
+  {
+    "id": 46,
+    "first": {
+      "name": "Maguli",
+      "built": 1949,
+      "page": 0,
+      "line": 11475,
+      "viewed": 0,
+      "reason": "The Maltese 794 gross cargo fire on 13 August has a clipped name matching Maguli in the duplicate name column at line 11097."
+    },
+    "solo": {
+      "name": "Maguli",
+      "built": 1949,
+      "page": 27,
+      "line": 11475,
+      "viewed": 27,
+      "reason": "The Maltese 794 gross fire and sinking on 13 August align with Maguli, whose clipped name is restored by the index on page 85."
+    },
+    "a": {
+      "name": "Maguli",
+      "built": 1949,
+      "page": 27,
+      "line": 11471,
+      "viewed": 27,
+      "reason": "The Maltese 794-ton cargo entry matches 13 August and the intact name and build year appear at line 11097."
+    },
+    "b": {
+      "name": "Maguli",
+      "built": 1949,
+      "page": 27,
+      "line": 0,
+      "viewed": 27,
+      "reason": "Maguli matches the Maltese flag, 794 gross tons and 13 August fire, with its name and build year also visible in the adjacent text on PDF page 26."
+    }
+  },
+  {
+    "id": 47,
+    "first": {
+      "name": "Despoula K",
+      "built": 1960,
+      "page": 66,
+      "line": 22634,
+      "viewed": 66,
+      "reason": "The scan ties Despoula K to the Greek 8,497 gross cargo ship stranded on 2 September while under tow."
+    },
+    "solo": {
+      "name": "Despoula K",
+      "built": 1960,
+      "page": 66,
+      "line": 22634,
+      "viewed": 0,
+      "reason": "The first scan confirms Despoula K as the Greek cargo ship of 8,497 gross stranded on 2 September, with spelling supported by the index on page 142."
+    },
+    "a": {
+      "name": "Despoula K",
+      "built": 1960,
+      "page": 66,
+      "line": 22634,
+      "viewed": 66,
+      "reason": "The scan identifies the Greek 8,497-ton cargo ship stranded on 2 September."
+    },
+    "b": {
+      "name": "Despoula K",
+      "built": 1960,
+      "page": 66,
+      "line": 0,
+      "viewed": 66,
+      "reason": "The third-quarter wreck table lists Despoula K as a Greek motor cargo vessel of 8,497 gross tons."
+    }
+  },
+  {
+    "id": 48,
+    "first": {
+      "name": "Horngdar Marine",
+      "built": 1962,
+      "page": 0,
+      "line": 1584,
+      "viewed": 0,
+      "reason": "Horngdar Marine is a Panamanian motor cargo ship of 3,078 gross in the first quarter, with the date separated from the name."
+    },
+    "solo": {
+      "name": "Horngdar Marine",
+      "built": 1962,
+      "page": 6,
+      "line": 1584,
+      "viewed": 6,
+      "reason": "Horngdar Marine appears in a single printed row with 3,078 gross, Panama registry, motor cargo type and the 22 January date."
+    },
+    "a": {
+      "name": "Horngdar Marine",
+      "built": 1962,
+      "page": 6,
+      "line": 1584,
+      "viewed": 6,
+      "reason": "The 3,078-ton Panamanian cargo ship matches the 22 January date in the scan."
+    },
+    "b": {
+      "name": "Horngdar Marine",
+      "built": 1962,
+      "page": 6,
+      "line": 0,
+      "viewed": 6,
+      "reason": "Horngdar Marine appears as a Panamanian cargo ship of 3,078 gross tons that foundered on 22 January."
+    }
+  },
+  {
+    "id": 49,
+    "first": {
+      "name": "Deccan Pioneer",
+      "built": 1972,
+      "page": 21,
+      "line": 9330,
+      "viewed": 21,
+      "reason": "The scan links Deccan Pioneer to the 2,988 gross Indian cargo loss on 12 November, one day later than requested."
+    },
+    "solo": {
+      "name": "Deccan Pioneer",
+      "built": 1972,
+      "page": 21,
+      "line": 9330,
+      "viewed": 0,
+      "reason": "Deccan Pioneer is the 2,988 gross Indian cargo vessel on the first scan and in the index on page 99, but the printed date is 12 November, one day late."
+    },
+    "a": {
+      "name": "Deccan Pioneer",
+      "built": 1972,
+      "page": 21,
+      "line": 9330,
+      "viewed": 21,
+      "reason": "The Indian motor cargo ship matches 2,988 tons, though the scan gives 12 November rather than the 11th."
+    },
+    "b": {
+      "name": "Deccan Pioneer",
+      "built": 1972,
+      "page": 21,
+      "line": 0,
+      "viewed": 21,
+      "reason": "Deccan Pioneer matches the Indian flag, motor cargo type and 2,988 gross tons, though its entry is dated 12 November, one day later."
+    }
+  },
+  {
+    "id": 50,
+    "first": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 2920,
+      "viewed": 0,
+      "reason": "The 26 March loss Gismatallah was a Saudi cargo ship and the apparent 258 in Nam Hai at line 34408 is a vessel number."
+    },
+    "solo": {
+      "name": "",
+      "built": null,
+      "page": 8,
+      "line": 2920,
+      "viewed": 0,
+      "reason": "The 26 March casualty was a Saudi cargo ship and the 258 on page 83 belongs to a Korean fishing vessel name, leaving no Spanish trawler match."
+    },
+    "a": {
+      "name": "",
+      "built": null,
+      "page": 0,
+      "line": 7218,
+      "viewed": 0,
+      "reason": "The Spanish trawler Masso 18 measured 167 tons and was lost on 19 April, and neither 26 March entry fits a 258-ton trawler."
+    },
+    "b": {
+      "name": "",
+      "built": null,
+      "page": 8,
+      "line": 0,
+      "viewed": 8,
+      "reason": "The 26 March wreck was a 1,454-ton tanker, and the Spanish casualty on this page was a 310-ton cargo ship in January."
+    }
+  }
+]

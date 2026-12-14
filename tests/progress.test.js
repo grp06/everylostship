@@ -97,9 +97,10 @@ test('a second source changes the page, and challenge or withdrawal removes elig
     ...first,
     assignment: assignment.assignment,
     verdict: 'supports',
-    url: 'https://www.rmg.co.uk/collections/objects/rmgc-object-200',
-    excerpt: 'The ferry Clearwater was refloated the next morning after her grounding.',
-    reasoning: 'The museum describes how the ferry was recovered after the grounding.',
+    url: 'https://www.courtlistener.com/opinion/12345/clearwater/',
+    value: 'was refloated the following morning',
+    excerpt: 'The ferry Clearwater was refloated the following morning after her grounding.',
+    reasoning: 'The court describes how the ferry was recovered after the grounding.',
     caveat: 'The accounts may repeat the original report.',
   }
   sources.set(b.url, b.excerpt)

@@ -267,3 +267,12 @@
     flex-basis: 160px;
   }
 }
+@media (max-width: 620px) {
+  .lead-filters select {
+    flex-basis: 100%;
+  }
+  .lead-filters button {
+    flex: 1;
+    margin: 0;
+  }
+}

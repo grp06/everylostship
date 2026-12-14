@@ -18,17 +18,23 @@
     />
     <meta name="theme-color" content="#f9f8f2" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css?v=3" />
+    <link rel="stylesheet" href="/style.css?v=4" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="Every Lost Ship findings"
+      href="/findings.atom"
+    />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
     <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js?v=6"></script>
+    <script type="module" src="/app.js?v=7"></script>
   </head>
   <body class="home">
     <header>
       <a class="brand" href="/"><img src="/mark.svg" alt="" height="37" width="37" />Every Lost Ship</a>
       <nav aria-label="Main">
         <a href="/wrecks">Shipwrecks</a>
-        <a href="#investigations">Investigations</a>
+        <a href="/investigations">Investigations</a>
         <a href="/discoveries">Discoveries</a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#about">How it works</a>
@@ -86,9 +92,11 @@
         <div>
           <div class="eyebrow">Join the search</div>
           <h2 id="help-title">Give a lost ship <em>back its name.</em></h2>
-          <p>Put your spare AI credits to work. Shared finds carry your pen name.</p>
-          <a class="mini" href="#skill">Install the research skill</a>
-          <a class="textlink" href="/contribute?ship=new">Add a missing ship →</a>
+          <p>Have your agent check a ship’s story against the archives. Shared clues carry your name.</p>
+          <div class="flex">
+            <a class="textlink" href="/investigations">Pick an investigation →</a>
+            <a class="textlink" href="#skill">Install the research skill</a>
+          </div>
         </div>
         <div>
           <form id="launch">
@@ -112,7 +120,7 @@
               >
             </div>
             <label class="consent"
-              ><input type="checkbox" id="publish" checked />Share checked clues under my byline</label
+              ><input type="checkbox" id="publish" checked />Share checked clues and search methods</label
             >
             <button class="cta" id="start" disabled>
               Copy prompt
@@ -138,26 +146,26 @@
         >Turn on JavaScript to run an AI search. You can still
         <a href="/wrecks">browse the archive</a>.</noscript
       >
-      <section class="stories" aria-label="From the archives">
+      <section class="stories" aria-label="Research and open questions">
+        <a href="/case/loss-19831121">
+          <span class="label">Possible match · 1983</span>
+          <h2>Was it Dai Lung?</h2>
+          <p>A rescue photo gives us a name. Can a ship register link it to the unnamed timber carrier?</p>
+        </a>
         <a href="/research">
           <span class="label">Archive study</span>
           <h2>100 lost ships</h2>
-          <p>We checked the records. In 24 cases, the accounts disagree.</p>
+          <p>In 24 cases, the accounts disagree. See where the dates, names and stories diverge.</p>
         </a>
-        <a href="/wrecks/ss-justicia-1918">
-          <span class="label">1918</span>
-          <h2>SS Justicia</h2>
-          <p>Why do two archives give different dates for the same sinking?</p>
-        </a>
-        <a href="/case/loss-19760712">
-          <span class="label">1976</span>
-          <h2>The timber ship</h2>
-          <p>The record names the ship she hit. Can we find her name too?</p>
+        <a href="/leads">
+          <span class="label">Open leads</span>
+          <h2>Compare the records</h2>
+          <p>Was a ship hit one day and lost the next? Check a pair of dates against the crew’s account.</p>
         </a>
       </section>
       <section id="investigations">
         <div class="sectionhead">
-          <h2><a href="/investigations">Open investigations</a> <sup id="quantity"></sup></h2>
+          <h2>Case files <sup id="quantity"></sup></h2>
           <input
             id="filter"
             type="search"
@@ -176,9 +184,12 @@
       </section>
       <section class="split" id="activity">
         <div>
-          <h2>Recent activity</h2>
+          <h2>Research updates</h2>
           <div id="feed" aria-live="polite">Loading…</div>
-          <a class="textlink" href="/discoveries">View discoveries →</a>
+          <div class="flex">
+            <a class="textlink" href="/discoveries">View discoveries →</a>
+            <a class="textlink" href="/findings.atom">Follow via Atom</a>
+          </div>
         </div>
         <div id="leaderboard">
           <h2>Leaderboard</h2>
@@ -190,7 +201,9 @@
     <footer>
       <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
       <div>Started by George Pickett · Open source</div>
-      <a href="/contribute">Contribute</a>
+      <a href="/contribute?ship=new">Add a missing ship</a>
+      <a href="/institutions">For institutions</a>
+      <a href="/experiment">Research experiment</a>
       <a href="/sources">Sources &amp; data</a>
       <a href="https://github.com/grp06/everylostship">GitHub ↗</a>
       <a href="#privacy">Privacy</a>

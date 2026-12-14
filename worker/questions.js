@@ -1,6 +1,11 @@
+import experiment from '../research/prospective/results.json' with { type: 'json' }
+export const reviewed = new Map(experiment.cases.map((item) => [item.slug, item]))
 // The page, form and agent use the same historical question. A test for relevant
 // words is a screen for a candidate passage. It cannot determine historical truth.
 import trial from '../research/trial.json' with { type: 'json' }
+import anomalies from '../catalog/anomalies.json' with { type: 'json' }
+export const leads = new Map(anomalies.map((entry) => [entry.slug, entry]))
+export const paired = new Map(anomalies.map((entry) => [entry.related, entry]))
 export const investigations = new Map(trial.map((entry) => [entry.slug, entry]))
 
 const time =
@@ -53,6 +58,8 @@ const featured = {
 const shipping = ['the reported incident', casualty]
 export function brief(row, d, others = []) {
   const { name, slug, year } = row
+  const lead = leads.get(slug)
+  if (lead) return { question: lead.outstanding || lead.question, topic: lead.nextTopic || lead.topic }
   const study = investigations.get(slug)
   if (study) {
     const question = study.question
@@ -73,37 +80,98 @@ export function brief(row, d, others = []) {
                   : 'incident'
     return { question, topic }
   }
+  const check = reviewed.get(slug)
+  if (check)
+    return {
+      question: check.built
+        ? 'Can another register confirm that ' +
+          name +
+          ' was built in ' +
+          check.built +
+          '? Check the flag and tonnage against the casualty return.'
+        : 'Which register entry fits ' +
+          name +
+          ' in ' +
+          year +
+          '? Look for ' +
+          check.gross.toLocaleString('en-US') +
+          ' gross tons and check the flag.',
+      topic: check.built ? 'build' : 'registry',
+    }
   if (d.question) return { question: d.question, topic: slug }
   const cause =
     [...(d.sources || []), ...others.map((x) => x.source)].find((s) => s?.id === 'wiki')?.cause || ''
+  const original = d.sources?.[0] || {}
+  const recorded =
+    original.date && /^\d{4}-\d{2}-\d{2}$/.test(original.date)
+      ? new Date(original.date + 'T00:00:00Z').toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        })
+      : ''
+  const when = recorded ? ' on ' + recorded : year ? ' in ' + year : ''
   let question,
     topic = 'incident'
   if (/ground|strand|reef/i.test(cause)) {
     question =
-      'Did ' + name + ' get back afloat? Look for a salvage notice or a later arrival under the same master.'
+      'Did ' +
+      name +
+      ' get back afloat after the incident reported' +
+      when +
+      '? Look for a salvage notice or a later arrival under the same master.'
     topic = 'refloat'
   } else if (/collision/i.test(cause)) {
-    question =
-      'Which ship collided with ' + name + '? Compare the other crew’s account with the reported date.'
+    question = 'Which ship collided with ' + name + when + '? Compare the dates in both crews’ accounts.'
     topic = 'collision'
   } else if (/torpedo|submarine|mine/i.test(cause)) {
     question =
       'Can a wartime casualty return or convoy report tie ' +
       name +
       ' to this incident? Check the vessel’s flag and tonnage.'
+  } else if (/founder|sunk|sank|capsiz|scuttl|burn|fire|explosion|abandon/i.test(cause) && recorded) {
+    question =
+      'Did ' +
+      name +
+      ' sink on ' +
+      recorded +
+      '? Check the date of the first incident against the date of the final loss.'
+    topic = 'date'
   } else if (others.length) {
     question =
       'Can a contemporary account connect these records? Check the route, master or owner against the names and dates.'
     topic = 'connection'
   } else {
-    question = year
-      ? 'Can you find an independent account of what happened to ' + name + ' in ' + year + '?'
-      : 'When was ' + name + ' lost? Look for a dated register entry or newspaper report.'
+    if (recorded) {
+      question =
+        'What happened to ' +
+        name +
+        ' on ' +
+        recorded +
+        '? Check the event date against the publication date in a casualty report.'
+      topic = 'date'
+    } else if (year && original.flag) {
+      question =
+        'Which flag did ' +
+        name +
+        ' fly in ' +
+        year +
+        '? Check a dated register for a change of owner or flag.'
+      topic = 'registry'
+    } else
+      question = year
+        ? 'Can you find an independent account of what happened to ' + name + ' in ' + year + '?'
+        : 'When was ' + name + ' lost? Look for a dated register entry or newspaper report.'
   }
   return { question, topic }
 }
 const topics = {
   ...featured,
+  identity: [
+    'an identification or the incident',
+    /aboard|cargo|ship|crew|steamer|ton|built|register|sank|struck|lost|collision|rescued|wrecked/i,
+  ],
   refloat: ['the outcome of salvage or refloating', afloat],
   tow: ['an account of the tow', tow],
   collision: ['the other vessel', collision],
@@ -115,6 +183,7 @@ const topics = {
     'a cargo or voyage entry',
     /cargo|carry|carried|bound|sailed|voyage|carrying|passengers|laden| from /i,
   ],
+  build: ['a shipbuilding record', /\b(?:built|launch\w*|construct\w*|shipyard|shipbuilder)\b/i],
   registry: [
     'a register description',
     /register|flag|owned|tonnage|built|vessel|trawl|container|steamer|motor|cargo|tanker|ferry|passenger|carrier|roll.on|ship|tons/i,
@@ -127,6 +196,8 @@ const topics = {
 }
 export function answerHint(topic) {
   if (!topic) return undefined
+  if (topic === 'identity')
+    return 'Use the vessel field for a proposed name. Include a separate clue from the brief in the same passage. Use answer for supporting context.'
   const [description] = topics[topic] || shipping
   return (
     'Quote ' +

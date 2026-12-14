@@ -1,6 +1,9 @@
-import { block } from './library.js'
+import { block, record } from './library.js'
 import regions from '../catalog/regions.json' with { type: 'json' }
-import { answerHint } from './questions.js'
+import { claimStatement } from './claims.js'
+import { methods, attempts, claimJoin, recognition, replay, receipt, sharedMethod } from './history.js'
+import { casesForSlug, slugsForCase } from '../public/connections.js'
+import { answerHint, leads, paired, reviewed } from './questions.js'
 import { catalog } from './catalog.js'
 import {
   bylines,
@@ -92,12 +95,17 @@ function store(db) {
 }
 const forbidden =
   /[°º′″]|\bels_[ap]_[a-f\d]{32}\b|\b(?:UKHO|survey|wreck|chart|site)[ _-]*(?:id|no|number|#)?[\s.:_-]*\d{3,}\b|\b(?:bearer|access[_-]token|refresh[_-]token|signature|auth[_-]token|client[_-]secret|x-amz-signature|x-goog-signature)\b|\b(?:lat(?:itude)?|lon(?:gitude)?|chart id|survey id|wreck id|ukho id|site id|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}\.\d+\s*[NSEW]\b|\b\d{1,3}\.\d+\s*[,/ ]\s*-?\d{1,3}\.\d+|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
-// A public catalog reference whose DOI happens to resemble a position.
-const isDOI = (s) => s === 'https://link.springer.com/article/10.1007/s11457-020-09268-8'
+// The exact citations below contain a DOI and the Polish word for years (lat).
+const isReviewedURL = (s) =>
+  s === 'https://link.springer.com/article/10.1007/s11457-020-09268-8' ||
+  s === 'https://24kurier.pl/aktualnosci/wiadomosci/mija-40-lat-od-zatoniecia-ms-busko-zdroj'
 function clean(b, k, min, max) {
   const s = typeof b[k] === 'string' ? b[k].trim() : ''
   check(s.length >= min && s.length <= max, k + ' must contain ' + min + ' to ' + max + ' characters.')
-  check((k === 'url' && isDOI(s)) || !forbidden.test(s), 'Remove sensitive information from ' + k + '.')
+  check(
+    (k === 'url' && isReviewedURL(s)) || !forbidden.test(s),
+    'Remove sensitive information from ' + k + '.',
+  )
   return s
 }
 function sourceURL(raw) {
@@ -120,7 +128,7 @@ function sourceURL(raw) {
   )
   try {
     check(
-      (isDOI(raw) || !forbidden.test(decodeURIComponent(raw))) &&
+      (isReviewedURL(raw) || !forbidden.test(decodeURIComponent(raw))) &&
         !Array.from(u.searchParams.keys()).some((k) =>
           /^(?:sig|signature|auth|password|key|api_key|access_token|code)$/i.test(k),
         ),
@@ -153,7 +161,10 @@ export async function validate(b, mission, fromForm = false) {
     ['lead', 'supports', 'challenges', 'inconclusive'].includes(b.verdict),
     'Use lead, supports, challenges or inconclusive.',
   )
-  const reasoning = fromForm && !b.reasoning ? null : clean(b, 'reasoning', 50, 1200)
+  const reasoning =
+    fromForm && !b.reasoning
+      ? null
+      : clean(b, 'reasoning', fromForm && b.verdict === 'inconclusive' ? 15 : 50, 1200)
   if (b.verdict === 'inconclusive') return [b.verdict, null, null, null, reasoning, null]
   const url = clean(b, 'url', 12, 850),
     u = sourceURL(url)
@@ -172,6 +183,14 @@ export async function validate(b, mission, fromForm = false) {
   return [b.verdict, url, page, excerpt, reasoning, caveat]
 }
 
+function linksFor(ship) {
+  if (ship.startsWith('w:')) {
+    const slug = ship.slice(2)
+    const other = leads.get(slug)?.related || paired.get(slug)?.slug
+    return [...casesForSlug(slug), ...(other ? ['w:' + other] : [])]
+  }
+  return slugsForCase(ship).map((s) => 'w:' + s)
+}
 async function api(req, env, path) {
   const { one, all, run, q } = store(env.DB)
   const t = now()
@@ -199,7 +218,7 @@ async function api(req, env, path) {
       const c = await subject(env, ship)
       check(c, 'No such case.', 404)
       const searched = await all(
-        "SELECT mission,COUNT(*) AS n FROM work w JOIN evidence e ON w.id=e.id WHERE e.ship=? AND w.finished IS NOT NULL AND w.role!='manual' GROUP BY mission",
+        "SELECT mission,COUNT(*) AS n FROM work w JOIN evidence e ON w.id=e.id JOIN preferences pr ON pr.run=w.run WHERE pr.share=1 AND e.withdrawn=0 AND e.ship=? AND w.finished IS NOT NULL AND w.role!='manual' GROUP BY mission",
         ship,
       )
       return data({
@@ -212,6 +231,14 @@ async function api(req, env, path) {
         answerHint: answerHint(c.topic),
         fields: publicFields(c),
         entries: await entries(env, ship),
+        status: (await one('SELECT status FROM progress WHERE ship=?', ship))?.status || 'open',
+        claims: await all(
+          'SELECT * FROM claim_progress WHERE ship=? ORDER BY is_main DESC,readings DESC',
+          ship,
+        ),
+        methods,
+        attempts: await attempts(all, ship),
+        related: linksFor(ship),
         searched,
       })
     }
@@ -219,14 +246,18 @@ async function api(req, env, path) {
       'SELECT COUNT(*) AS reports, COUNT(DISTINCT person) AS people FROM work WHERE finished IS NOT NULL',
     )
     const active = await all(
-      `SELECT mission,COUNT(*) AS n FROM work JOIN runs ON work.run=runs.id WHERE finished IS NULL AND expires>? AND stopped=0 AND mission NOT LIKE 'p:%' GROUP BY mission LIMIT 200`,
+      `SELECT mission,COUNT(*) AS n FROM work JOIN runs ON work.run=runs.id JOIN preferences pr ON pr.run=runs.id WHERE pr.share=1 AND finished IS NULL AND expires>? AND stopped=0 AND mission NOT LIKE 'p:%' GROUP BY mission LIMIT 200`,
       t,
     )
     const questions = await all(
-      `SELECT mission,COUNT(*) AS n,MAX(finished) AS last FROM work WHERE finished IS NOT NULL AND role!='manual' AND mission NOT LIKE 'p:%' GROUP BY mission ORDER BY last DESC LIMIT 360`,
+      `SELECT mission,COUNT(*) AS n,MAX(finished) AS last FROM work JOIN preferences pr ON pr.run=work.run JOIN evidence e ON e.id=work.id WHERE pr.share=1 AND e.withdrawn=0 AND finished IS NOT NULL AND role!='manual' AND mission NOT LIKE 'p:%' GROUP BY mission ORDER BY last DESC LIMIT 360`,
     )
     const leaders = await all(
-      'SELECT github,alias,SUM(points) AS points,COUNT(*) AS contributions FROM notebook GROUP BY person HAVING SUM(points)>0 ORDER BY points DESC,COALESCE(github,alias) LIMIT 100',
+      `SELECT n.github,n.alias,SUM(n.points) AS points,COUNT(*) AS contributions,
+          COUNT(DISTINCT CASE WHEN cp.status='corroborated' AND n.id IN (cp.first_id,cp.blind_id)
+              THEN json_array(n.ship,n.claim_type,n.claim_value) END) AS corroborated
+       FROM notebook n ${claimJoin} GROUP BY n.person
+       HAVING SUM(n.points)>0 ORDER BY points DESC,COALESCE(n.github,n.alias) LIMIT 100`,
     )
     const credit = await all(bylines + ' ORDER BY finished DESC LIMIT 100')
     const index = await all(
@@ -236,7 +267,11 @@ async function api(req, env, path) {
       totals,
       active,
       questions,
-      leaders: leaders.map(({ github, alias, ...r }) => (github ? { github, ...r } : { alias, ...r })),
+      leaders: leaders.map(({ github, alias, corroborated, ...r }) => ({
+        ...r,
+        ...(github ? { github } : { alias }),
+        ...(corroborated ? { corroborated } : {}),
+      })),
       credit,
       index,
       findings: [],
@@ -272,34 +307,53 @@ async function api(req, env, path) {
     const shipID = current ? current.mission.slice(0, current.mission.lastIndexOf(':')) : r.ship
     let catalogCase = catalogShip(shipID) ? await subject(env, shipID) : null
     if (catalogShip(shipID)) check(catalogCase, 'This record is no longer public.', 409)
-    // On an unrestricted volunteer run, give one newly published catalog clue
+    let queuedCase
+    // On a regional or unrestricted run, give one open finding
     // to a different researcher for a blind check. Never put findings in the brief.
     if (!current && path === '/api/next' && !r.ship && settings?.mode === 'discover') {
       const queued = await one(
         `SELECT n.ship FROM notebook n JOIN submission s ON n.id=s.id
-        WHERE n.ship LIKE 'w:%' AND NOT EXISTS (
-          SELECT 1 FROM notebook mine WHERE mine.ship=n.ship AND mine.person=?
+        WHERE n.ship NOT LIKE 'p:%' AND NOT EXISTS (
+          SELECT 1 FROM work mine WHERE mine.mission LIKE n.ship||':%' AND mine.person=?
         ) AND (?='' OR s.region=?)
           AND NOT EXISTS(SELECT 1 FROM work WHERE run=?)
-          AND (n.field='answer' OR NOT EXISTS(SELECT 1 FROM notebook x WHERE x.ship=n.ship AND x.field='answer'))
+          AND (n.is_main=1 OR NOT EXISTS(SELECT 1 FROM notebook x WHERE x.ship=n.ship AND x.is_main=1))
+          AND NOT EXISTS (SELECT 1 FROM claim_progress cp WHERE cp.ship=n.ship AND cp.is_main=n.is_main AND cp.status='corroborated')
           AND NOT EXISTS(SELECT 1 FROM work w JOIN runs r ON r.id=w.run
              WHERE w.mission LIKE n.ship||':%' AND w.role='blind'
-               AND w.assigned>=n.finished AND (w.finished IS NOT NULL OR (r.stopped=0 AND r.expires>?)))
-        GROUP BY n.ship HAVING COUNT(*)=1 AND
-          (SELECT COUNT(*) FROM notebook x WHERE x.ship=n.ship AND (n.field!='answer' OR x.field='answer'))=1
-        ORDER BY n.field='answer' DESC,n.finished LIMIT 1`,
+               AND w.assigned>=n.finished AND w.finished IS NULL AND r.stopped=0 AND r.expires>?)
+        GROUP BY n.ship
+        ORDER BY (SELECT COUNT(*) FROM work w WHERE w.mission LIKE n.ship||':%' AND w.role='blind'),
+                 MAX(n.is_main) DESC, MIN(n.finished) LIMIT 1`,
         r.person,
         r.area,
         r.area,
         r.id,
         t,
       )
-      if (queued) catalogCase = await subject(env, queued.ship)
+      if (queued && catalogShip(queued.ship)) catalogCase = await subject(env, queued.ship)
+      else if (queued) queuedCase = queued.ship
     }
-    const regional = !catalogCase && !r.ship && env.CATALOG ? regionalSubjects(r.area) : []
+    const regional = !queuedCase && !catalogCase && !r.ship && env.CATALOG ? regionalSubjects(r.area) : []
     // Draw a small rotating selection from the immutable regional queue. A
     // resumed assignment is always looked up by its stored ID, even after a refresh.
-    if (!catalogCase && !r.ship && env.PACKED && path === '/api/next') {
+    if (!queuedCase && !catalogCase && !r.ship && env.PACKED && path === '/api/next') {
+      // Prefer unexplored contradictions. Include a rotating window so a
+      // large region is not starved behind its first few popular leads.
+      const leadsHere = [...leads.values()].filter((x) => !r.area || r.area === x.region)
+      const eligibleLeads = await all(
+        `SELECT value AS ship FROM json_each(?)
+        WHERE NOT EXISTS (SELECT 1 FROM progress p WHERE p.ship=value AND p.status='corroborated')
+        AND NOT EXISTS(SELECT 1 FROM work w WHERE w.person=? AND w.mission LIKE value||':%' AND w.finished IS NOT NULL)
+        ORDER BY (SELECT COUNT(*) FROM work w WHERE w.mission LIKE value||':%' AND w.finished IS NOT NULL), CAST(key AS INTEGER) LIMIT 24`,
+        JSON.stringify(leadsHere.map((l) => 'w:' + l.slug)),
+        r.person,
+      )
+      const offset = Math.floor(Math.random() * Math.min(eligibleLeads.length, 8))
+      const flagged = await Promise.all(
+        eligibleLeads.slice(offset, offset + 3).map((x) => subject(env, x.ship)),
+      )
+      regional.push(...flagged.filter((x) => x?.anchors.length))
       const pool = await block(env, 'pool|' + (r.area || 'any'))
       if (pool?.length) {
         const offset = Math.floor(Math.random() * pool.length)
@@ -311,12 +365,14 @@ async function api(req, env, path) {
         regional.push(...picks.filter((x) => x?.anchors.length))
       }
     }
-    const options = catalogCase
-      ? tasks(catalogCase)
-      : [
-          ...regional.flatMap(tasks),
-          ...missions.filter((m) => (!r.area || r.area === m.region) && (!r.ship || r.ship === m.ship)),
-        ]
+    const options = queuedCase
+      ? missions.filter((m) => m.ship === queuedCase)
+      : catalogCase
+        ? tasks(catalogCase)
+        : [
+            ...regional.flatMap(tasks),
+            ...missions.filter((m) => (!r.area || r.area === m.region) && (!r.ship || r.ship === m.ship)),
+          ]
     const findTask = (id) => options.find((m) => m.id === id)
     if (path === '/api/next') {
       const assigned = async (w) => {
@@ -333,11 +389,12 @@ async function api(req, env, path) {
         const tried = blind
           ? []
           : await all(
-              "SELECT mission,COUNT(*) AS attempts,SUM(CASE WHEN verdict='inconclusive' THEN 1 ELSE 0 END) AS inconclusive FROM work w JOIN evidence e ON e.id=w.id WHERE e.ship=? AND w.role!='manual' GROUP BY mission",
+              "SELECT mission,COUNT(*) AS attempts,SUM(CASE WHEN verdict='inconclusive' THEN 1 ELSE 0 END) AS inconclusive FROM work w JOIN evidence e ON e.id=w.id JOIN preferences pr ON pr.run=w.run WHERE pr.share=1 AND e.withdrawn=0 AND e.ship=? AND w.role!='manual' GROUP BY mission",
               m.ship,
             )
         const c = catalogCase || regional.find((c) => c.id === m.ship) || cases.find((c) => c.id === m.ship)
         return data({
+          methods,
           assignment: w.id,
           role: w.role,
           deadline: new Date(r.expires).toISOString(),
@@ -347,6 +404,12 @@ async function api(req, env, path) {
             ? {}
             : {
                 anchors: studies[c.id] ? [...m.anchors, studies[c.id].candidate] : m.anchors,
+                attempts: await attempts(all, m.ship),
+                related: linksFor(m.ship),
+                claims: await all(
+                  'SELECT * FROM claim_progress WHERE ship=? ORDER BY is_main DESC,readings DESC LIMIT 20',
+                  m.ship,
+                ),
                 notebook: clues.map((e) => ({ ...e, comparison: compare(e.field, e.val, m) })),
                 coverage: tried.map((a) => ({ ...a, lane: findTask(a.mission)?.lane })),
                 followUp: settings?.target || null,
@@ -356,8 +419,9 @@ async function api(req, env, path) {
           fields: publicFields(m),
           answerHint: answerHint(m.topic),
           gaps,
-          archiveHint:
-            !m.year || m.year < 1891 || m.year > 2000
+          archiveHint: blind
+            ? 'Seek a separate source. Try a contemporary inquiry, court opinion, official notice or ship register. Trace reprints back to the original.'
+            : !m.year || m.year < 1891 || m.year > 2000
               ? 'Look for contemporary reporting and compare original records.'
               : 'Search casualty returns for the named year and adjacent editions. Earlier records can appear in later supplements. Cross-check the scan. https://archive.org/download/HECCR1890/' +
                 m.year +
@@ -376,14 +440,25 @@ async function api(req, env, path) {
       )
       const stats = new Map(counts.map((x) => [x.mission, x]))
       const visited = new Set(prior.map((x) => x.mission.slice(0, x.mission.lastIndexOf(':'))))
+      // A stopped run or an empty result can still have shown this person the answer.
+      const subjects = JSON.stringify([...new Set(options.map((m) => m.ship))])
+      const exposed = new Set(
+        (
+          await all(
+            "SELECT value AS ship FROM json_each(?) WHERE EXISTS (SELECT 1 FROM work w WHERE w.person=? AND w.mission LIKE value||':%')",
+            subjects,
+            r.person,
+          )
+        ).map((x) => x.ship),
+      )
       const linked = await all(
         `SELECT ship,COUNT(*) AS hits, SUM(CASE WHEN person=? THEN 1 ELSE 0 END) AS mine FROM notebook WHERE ship IN (SELECT value FROM json_each(?)) GROUP BY ship`,
         r.person,
-        JSON.stringify([...new Set(options.map((m) => m.ship))]),
+        subjects,
       )
       const eligible = options.filter(
         (m) =>
-          (settings?.mode !== 'blind' || !visited.has(m.ship)) &&
+          (settings?.mode !== 'blind' || !exposed.has(m.ship)) &&
           !stats.get(m.id)?.mine &&
           !prior.some((x) => x.mission === m.id),
       )
@@ -394,6 +469,7 @@ async function api(req, env, path) {
         coverage.set(ship, (coverage.get(ship) || 0) + row.total)
       }
       const rank = (m) =>
+        (!r.ship && leads.has(m.ship.slice(2)) ? (prior.length % 2 ? 2 : -3) : 0) +
         (r.area && regional.length && !m.ship.startsWith('w:') ? 1 : 0) +
         (visited.has(m.ship) && !r.ship ? 100000 : 0) +
         (stats.get(m.id)?.total || 0) * 100 +
@@ -408,7 +484,12 @@ async function api(req, env, path) {
       let role = mode
       if (mode === 'discover') {
         role = previous || studies[m.ship] ? 'extend' : 'explore'
-        if (!prior.length && !previous?.mine && (previous?.hits === 1 || (catalogCase && !r.ship)))
+        if (
+          !prior.length &&
+          !previous?.mine &&
+          !exposed.has(m.ship) &&
+          (previous?.hits === 1 || queuedCase || (catalogCase && !r.ship))
+        )
           role = 'blind'
       }
       await run(
@@ -426,27 +507,17 @@ async function api(req, env, path) {
     }
     check(path === '/api/report', 'Agent session only supports next and report.', 403)
     check(typeof b.assignment === 'string', 'Missing assignment.')
+    check(
+      b.share === undefined || b.share === !!settings?.share,
+      'Sharing differs from your session. Start a new search to change it.',
+      409,
+    )
     const done = await one(
       'SELECT id,finished FROM work WHERE id=? AND run=? AND finished IS NOT NULL',
       b.assignment,
       r.id,
     )
-    if (done) {
-      const result = await one(
-        'SELECT e.state,e.ship,n.points FROM evidence e LEFT JOIN notebook n ON n.id=e.id WHERE e.id=?',
-        done.id,
-      )
-      return data({
-        receipt: done.id,
-        recorded: true,
-        repeat: true,
-        check: result?.state,
-        ship: result?.ship,
-        posted: result?.points != null,
-        points: result?.points ?? 0,
-        duplicate: result?.state === 'duplicate',
-      })
-    }
+    if (done) return data(await replay(one, done.id))
     check(current && current.id === b.assignment, 'Wrong active assignment.', 409)
     const task = findTask(current.mission)
     check(task, 'Start a new search to use the updated cases.', 409)
@@ -473,13 +544,16 @@ async function api(req, env, path) {
   if (path === '/api/share') {
     check(typeof b.id === 'string' && typeof b.share === 'boolean', 'Specify the report and visibility.')
     const entry = await one(
-      "SELECT e.id,w.run FROM evidence e JOIN work w ON e.id=w.id JOIN preferences pr ON pr.run=w.run WHERE e.id=? AND w.person=? AND e.state='text matched' AND pr.share=1",
+      "SELECT e.id,w.run FROM evidence e JOIN work w ON e.id=w.id JOIN preferences pr ON pr.run=w.run WHERE e.id=? AND w.person=? AND (e.state='text matched' OR EXISTS (SELECT 1 FROM attempts a WHERE a.id=e.id)) AND pr.share=1",
       b.id,
       person.id,
     )
     check(entry, 'Only a matched reading can be shared.', 409)
     await run('UPDATE evidence SET withdrawn=? WHERE id=?', b.share ? 0 : 1, b.id)
-    return data({ posted: !!(await one('SELECT id FROM notebook WHERE id=?', b.id)) })
+    return data({
+      posted: !!(await one('SELECT id FROM notebook WHERE id=?', b.id)),
+      sharedMethod: (await receipt(one, b.id)).sharedMethod,
+    })
   }
 
   if (path === '/api/me') {
@@ -488,7 +562,7 @@ async function api(req, env, path) {
       person.id,
     )
     const work = await all(
-      'SELECT s.kind,s.name,e.ship,s.linked AS related,w.id,w.mission,w.role,w.assigned,w.finished,w.verdict,w.url,w.page,w.excerpt,w.reasoning,w.caveat,w.run,e.val,e.field,e.state,e.withdrawn,pr.share,n.points FROM work w LEFT JOIN submission s ON s.id=w.id LEFT JOIN evidence e ON e.id=w.id LEFT JOIN preferences pr ON pr.run=w.run LEFT JOIN notebook n ON n.id=w.id WHERE w.person=? ORDER BY assigned DESC',
+      `SELECT s.kind,s.name,e.ship,s.linked AS related,w.id,w.mission,w.role,w.assigned,w.finished,w.verdict,w.url,w.page,w.excerpt,w.reasoning,w.caveat,w.run,e.val,e.field,e.state,e.withdrawn,pr.share,n.points,a.attempted,${sharedMethod} AS sharedMethod,${recognition} FROM work w LEFT JOIN submission s ON s.id=w.id LEFT JOIN evidence e ON e.id=w.id LEFT JOIN preferences pr ON pr.run=w.run LEFT JOIN notebook n ON n.id=w.id LEFT JOIN attempts a ON a.id=w.id ${claimJoin} WHERE w.person=? ORDER BY assigned DESC`,
       person.id,
     )
     return data({
@@ -595,6 +669,11 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
         null,
       ]
     : await validate(b, task, !!submission)
+  if (b.attempted !== undefined)
+    check(
+      b.verdict === 'inconclusive' && typeof b.attempted === 'string' && Object.hasOwn(methods, b.attempted),
+      'Choose a valid search method for an inconclusive report.',
+    )
   const gap = b.gap ?? 'primary'
   check(typeof gap === 'string' && Object.hasOwn(gaps, gap), 'Select a valid next question.')
   const hasFact =
@@ -635,24 +714,18 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
   const alreadyKnown =
     matched &&
     ((b.field === 'lost' && Number(b.value) === task.year) ||
-      (b.field === 'built' && task.story?.includes('built in ' + b.value)))
+      (b.field === 'built' &&
+        (task.story?.includes('built in ' + b.value) ||
+          reviewed.get(task.ship.slice(2))?.built === Number(b.value))))
   const starter =
     matched &&
     ((!!studies[task.ship] &&
-      result.record === 'https://archive.org/download/HECCR1890/' + task.year + '_djvu.txt') ||
+      publication(new URL(result.record)) ===
+        'https://archive.org/download/HECCR1890/' + task.year + '_djvu.txt') ||
       task.sources.some(([, url]) => publication(new URL(url)) === publication(new URL(result.record))))
   const fingerprint = matched ? await digest(normalize(b.excerpt)) : null
 
-  const priorHit =
-    matched &&
-    (await one(
-      'SELECT n.id FROM notebook n JOIN evidence e ON e.id=n.id WHERE n.ship=? AND (n.record=? OR e.fingerprint=?) LIMIT 1',
-      task.ship,
-      result.record,
-      fingerprint,
-    ))
-  // A repeated record stays in the owner's log but cannot create a second public byline.
-  // Private and duplicate readings cannot reserve an archive for the rest of the site.
+  // The notebook deduplicates claims and passages in the write transaction.
   const at = now()
   const submitted = submission
     ? [
@@ -726,6 +799,17 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       current.id,
       at,
     ),
+    ...(matched ? [claimStatement(q, current.id, at, b, task, result)] : []),
+    ...(b.attempted
+      ? [
+          q(
+            'INSERT OR IGNORE INTO attempts(id,attempted) SELECT id,? FROM work WHERE id=? AND finished=?',
+            b.attempted,
+            current.id,
+            at,
+          ),
+        ]
+      : []),
     // Do this inside the write transaction. A reading the contributor saw
     // saved privately must not become public if the original is withdrawn.
     ...(matched && settings?.share
@@ -743,19 +827,19 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
     'Duplicate reading or expired search. Try another record or mark inconclusive.',
     409,
   )
-  const publicRow =
-    matched && settings?.share && (await one('SELECT points FROM notebook WHERE id=?', current.id))
-  const posted = !!publicRow
+  const { state, points, ...details } = await receipt(one, current.id)
+  const posted = points != null
   return data({
+    ...details,
     receipt: current.id,
     ship: task.ship,
     recorded: true,
-    check: matched && settings?.share && !posted ? 'duplicate' : result.state,
+    check: state,
     posted,
-    points: publicRow?.points || 0,
+    points: points ?? 0,
     alreadyKnown,
     starter,
-    duplicate: !!priorHit || !!(matched && settings?.share && !posted),
+    duplicate: state === 'duplicate',
     notice: 'A match locates text only. Ship identities remain provisional.',
   })
 }
@@ -799,6 +883,7 @@ export default {
             (id.includes(':manual:')
               ? { ...pick(id.split(':')[0] + ':open'), lane: 'Submitted by a reader' }
               : null),
+          (slug) => record(env, slug),
         )
         if (u.pathname.startsWith('/finding/')) result.headers.set('X-Robots-Tag', 'noindex')
         return result

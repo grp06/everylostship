@@ -1,6 +1,6 @@
 import { regions } from './contribution-data.js?v=2'
-import { api, owner, copyText, date, html, agentPrompt } from './account.js?v=2'
-import { fields, gaps } from './cases.js?v=6'
+import { api, owner, copyText, date, html, agentPrompt, impact } from './account.js?v=3'
+import { fields, gaps } from './cases.js?v=7'
 
 const $ = (id) => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -41,6 +41,18 @@ const question = () =>
     ? `<div class="inset"><p>${html(record.question)}</p>${record.answerHint ? `<p class="hint">${html(record.answerHint)}</p>` : ''}</div>`
     : ''
 
+function methods() {
+  if (!record?.attempts?.length) return ''
+  return `<details><summary>What people have already checked</summary>
+    <ul class="inline-list">${record.attempts
+      .map(
+        (a) =>
+          `<li>${html(record.methods[a.attempted])} · ${html(a.n)} ${a.n === 1 ? 'search' : 'searches'} · ${html(gaps[a.gap])}</li>`,
+      )
+      .join('')}</ul>
+    <p class="hint">These searches were inconclusive. Another edition or spelling may help.</p></details>`
+}
+
 function shipFields() {
   return `<label>Ship name<input name="name" required minlength="3" maxlength="40" autocomplete="off"></label>
     <div class="columns">
@@ -51,16 +63,11 @@ function shipFields() {
 }
 
 function evidenceFields(parent, anchors) {
-  const verdict = params.get('verdict') || (parent ? 'supports' : 'lead')
   const choices = { ...(record.fields || fields) }
   if (!record.fields) delete choices.answer
-  const selected = parent?.field || (choices.answer ? 'answer' : 'built')
-  return `${question()}
-    ${parent ? `<p>Following up on <a href="/finding/${html(parent.id)}">${html(fields[parent.field])} · ${html(parent.val)}</a></p>` : ''}
-    <div class="columns">
-      <label>What are you adding?<select name="verdict">${options(verdicts, verdict)}</select></label>
-      <label>Detail<select name="field">${options(choices, selected)}</select></label>
-    </div>
+  const selected =
+    parent?.field || (ship.startsWith('loss-') ? 'vessel' : choices.answer ? 'answer' : 'built')
+  return `<label>Detail<select name="field">${options(choices, selected)}</select></label>
     <label><span id="fact-label">What the source says</span>
       <textarea id="fact" name="value" required rows="1" maxlength="40"></textarea>
       <small id="fact-help" hidden>Copy 3 to 140 characters exactly as printed. Keep the matching clue outside your answer.</small>
@@ -86,7 +93,17 @@ function evidenceForm() {
   const anchors = [...new Set(record?.anchors)]
   if (parent && ['vessel', 'alias', 'number'].includes(parent.field) && !anchors.includes(parent.val))
     anchors.unshift(parent.val)
-  return `${adding ? shipFields() : evidenceFields(parent, anchors)}
+  const canLog = record?.methods && !target && mode !== 'link'
+  const kinds = canLog ? { ...verdicts, inconclusive: 'I searched but couldn’t tell' } : verdicts
+  const verdict = params.get('verdict') || (parent ? 'supports' : 'lead')
+  const header = adding
+    ? ''
+    : `${question()}${methods()}
+    ${parent ? `<p>Following up on <a href="/finding/${html(parent.id)}">${html(fields[parent.field])} · ${html(parent.val)}</a></p>` : ''}
+    <label>What are you adding?<select name="verdict">${options(kinds, verdict)}</select></label>`
+  return `${header}
+    <div id="reading">
+    ${adding ? shipFields() : evidenceFields(parent, anchors)}
     <div class="columns">
       ${source}
       <label>Page, issue or item<input name="page" required minlength="2" maxlength="120" placeholder="e.g. Page 38"></label>
@@ -101,8 +118,21 @@ function evidenceForm() {
       <label>How does it fit?<textarea name="reasoning" minlength="50" maxlength="1200" rows="3"></textarea><small>At least 50 characters if included.</small></label>
       <label>What’s uncertain?<textarea name="caveat" minlength="15" maxlength="500" rows="2"></textarea><small>At least 15 characters if included.</small></label>
     </details>
+    ${adding || anchors.length ? share : ''}
+    </div>
+    ${
+      canLog
+        ? `<div id="attempt" hidden>
+      <label>Where did you look?<select name="attempted" required>${options({ '': 'Choose a source type', ...record.methods })}</select></label>
+      <label>Private notes<textarea name="attemptNotes" required minlength="15" maxlength="1200" rows="3" placeholder="What did you try? What’s missing?"></textarea>
+      <small>At least 15 characters. Only you can see this note.</small></label>
+      <label><input type="checkbox" name="shareMethod">Share the search method and next step anonymously
+      <small>Other researchers will see what you tried. Inconclusive searches don’t earn points.</small></label>
+    </div>`
+        : ''
+    }
     ${adding ? '' : `<label>What should we check next?<select name="gap">${options(gaps, 'primary')}</select></label>`}
-    ${caution}${adding || anchors.length ? share : ''}
+    ${caution}
     <button>Review contribution →</button>`
 }
 
@@ -115,10 +145,11 @@ function agentForm() {
         challenge: 'Test another explanation',
       }
   if (target && !record.entries.some((e) => e.id === target)) throw Error('This clue is no longer visible.')
-  return `${question()}
+  return `${question()}${methods()}
     <label>Research approach<select name="mode">${options(roles, params.get('verdict') === 'challenges' ? 'challenge' : params.get('role'))}</select></label>
     <label>Time limit<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
     ${share}
+    <p class="hint">If you share an inconclusive search, only the method and next step appear.</p>
     <p class="hint">You’ll use your own AI account. Set a spending limit there. We only limit how long the code works.</p>
     <button>Copy prompt</button>
     <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/#skill">Install the skill for future searches</a></p>`
@@ -145,7 +176,12 @@ async function setup() {
   const [heading, intro] = agent
     ? ['Research this ship', 'Copy the prompt and paste it into a new chat with your AI agent.']
     : existing
-      ? ['Add evidence', 'Use a passage from a public record. You’ll choose what to share.']
+      ? [
+          'Add evidence',
+          record.methods && !target && mode !== 'link'
+            ? 'Add a sourced clue or log an inconclusive search.'
+            : 'Use a passage from a public record. You’ll choose what to share.',
+        ]
       : ship === 'collection'
         ? [
             'Suggest a collection',
@@ -172,6 +208,19 @@ async function setup() {
     form.elements.namedItem('name').addEventListener('input', findMatches)
     form.elements.year.addEventListener('input', findMatches)
   } else if (existing && !agent) {
+    if ($('attempt')) {
+      const selector = form.elements.verdict
+      selector.onchange = () => {
+        for (const id of ['reading', 'attempt']) {
+          const section = $(id)
+          section.hidden =
+            id === 'reading' ? selector.value === 'inconclusive' : selector.value !== 'inconclusive'
+          for (const input of section.querySelectorAll('input,select,textarea'))
+            input.disabled = section.hidden
+        }
+      }
+      selector.onchange()
+    }
     const field = form.elements.field
     field.onchange = () => {
       const examples = {
@@ -295,6 +344,16 @@ function otherSlug(raw) {
 }
 
 async function preview(data) {
+  const attempt = data.verdict === 'inconclusive'
+  if (attempt) {
+    data = {
+      verdict: data.verdict,
+      attempted: data.attempted,
+      gap: data.gap,
+      reasoning: data.attemptNotes,
+      share: data.shareMethod,
+    }
+  }
   data.ship = ship
   data.share = !privateOnly && !!data.share
   if (adding) data.year = Number(data.year)
@@ -302,7 +361,7 @@ async function preview(data) {
   if (!requestID) requestID = crypto.randomUUID()
   data.idempotency = requestID
   let relation = ''
-  if (existing && $('other').value) {
+  if (existing && !attempt && $('other').value) {
     const slug = otherSlug($('other').value)
     data.related = 'w:' + slug
     const linked = await api('case/' + data.related)
@@ -312,7 +371,7 @@ async function preview(data) {
     ship === 'collection'
       ? 'Your suggestion goes to the project privately.'
       : 'This will stay private. We won’t publish it or contact anyone.'
-  if (data.share && (!data.excerpt || data.excerpt.length < 32))
+  if (data.share && !attempt && (!data.excerpt || data.excerpt.length < 32))
     throw Error('Include at least 32 characters in the passage or turn off sharing.')
   if (data.share && data.field === 'answer') {
     if (!data.value || !data.excerpt.includes(data.value))
@@ -324,7 +383,10 @@ async function preview(data) {
     )
       throw Error('Choose a matching clue that appears in the passage separately from the answer.')
   }
-  if (data.share) {
+  if (data.share && attempt) {
+    notice =
+      'Only the source type and next step will appear on the ship page. Your byline and notes stay private.'
+  } else if (data.share) {
     const profile = await owner('me')
     const author = profile.github ? '@' + profile.github : profile.alias
     notice = `If we find the passage, these details may appear under <strong>${html(author)}</strong> with the archive link and date. The rest of the passage and your notes stay private.`
@@ -337,7 +399,9 @@ async function preview(data) {
           ? ''
           : adding
             ? `<p>${html(data.name)} · ${data.year} · ${html(data.region)}</p><p>Next step · ${html(gaps.primary)}</p>`
-            : `<p>${html(record.name)} · ${html(verdicts[data.verdict])}</p>
+            : attempt
+              ? `<p>${html(record.name)} · Inconclusive</p><p>${html(record.methods[data.attempted])}</p><p>Next step · ${html(gaps[data.gap])}</p>`
+              : `<p>${html(record.name)} · ${html(verdicts[data.verdict])}</p>
            ${data.field === 'answer' ? `<p>${html(record.question)}</p>` : ''}
            <p>${html(fields[data.field])} · <strong>${html(data.value)}</strong>${data.anchor ? ' with “' + html(data.anchor) + '”' : ''}</p>
            <p>Next step · ${html(gaps[data.gap])}</p>
@@ -347,7 +411,7 @@ async function preview(data) {
       ${data.share ? '' : `<p>${html(data.reasoning || data.excerpt)}</p>`}
     </div>
     <p>${notice}</p>
-    <button id="submit-report">${data.share ? 'Check and share' : ship === 'collection' ? 'Send suggestion' : 'Save privately'}</button>
+    <button id="submit-report">${data.share ? (attempt ? 'Share anonymously' : 'Check and share') : ship === 'collection' ? 'Send suggestion' : 'Save privately'}</button>
     <button id="edit-report" class="secondary">Edit</button>`
   $('submit-report').onclick = save
   $('edit-report').onclick = () => {
@@ -395,6 +459,7 @@ function publicResult(response) {
           ? 'Your byline is public. This contribution earned no points.'
           : 'Your byline is public. Check your score in My log.'
   return `<p>${credit} <a href="/#credit">How points work</a></p>
+    ${impact(response) ? `<p class="inset">${html(impact(response))}</p>` : ''}
     <p>We found the passage. Other researchers can check the interpretation.</p>
     <p><a href="/finding/${html(response.receipt)}">View your contribution →</a></p>`
 }
@@ -402,13 +467,14 @@ async function save() {
   const submit = $('submit-report')
   const edit = $('edit-report')
   submit.disabled = edit.disabled = true
-  submit.textContent = privateOnly ? 'Saving…' : 'Checking the source…'
+  submit.textContent = privateOnly || pending.attempted ? 'Saving…' : 'Checking the source…'
   warning.replaceChildren()
   try {
     const response = await owner('contribute', pending)
-    const revise = pending.share && !response.posted && !response.duplicate
-    result.innerHTML = `<h2>${response.posted ? 'Your contribution is public.' : 'Saved privately.'}</h2>
-      ${response.posted ? publicResult(response) : `<p>${privateReason(response)}</p>`}
+    const revise = pending.share && !pending.attempted && !response.posted && !response.duplicate
+    const sharedMethod = pending.attempted && response.sharedMethod
+    result.innerHTML = `<h2>${sharedMethod ? 'Search method shared.' : response.posted ? 'Your contribution is public.' : 'Saved privately.'}</h2>
+      ${sharedMethod ? `<p>Your notes stay private. <a href="${html(recordPath(ship))}">Return to the ship →</a></p>` : response.posted ? publicResult(response) : `<p>${privateReason(response)}</p>`}
       ${revise ? '<button id="revise">Try another passage</button>' : ''}
       <p class="receipt">Receipt · ${html(response.receipt)}</p>
       <p><a href="/#log">Open My log</a> to see your notes${response.posted ? ', hide your clue or link GitHub' : ''}.</p>`

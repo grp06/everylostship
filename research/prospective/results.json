@@ -1,0 +1,1116 @@
+{
+  "solo": {
+    "correct": 35,
+    "wrong": 6,
+    "abstain": 9,
+    "score": 29
+  },
+  "team": {
+    "correct": 35,
+    "wrong": 6,
+    "abstain": 9,
+    "score": 29
+  },
+  "cases": [
+    {
+      "id": 1,
+      "slug": "ming-chung-1979-08e392bab9f8",
+      "name": "MING CHUNG",
+      "date": "1979-07-19",
+      "flag": "PA",
+      "gross": 7066,
+      "type": "motor vessel",
+      "page": 37,
+      "built": 1954,
+      "summary": "The casualty return lists Ming Chung as a Panamanian motor cargo ship of 7,066 gross tons.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=37",
+      "solo": {
+        "name": "Ming Chung",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Ming Chung",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "garnet-1985-25ed802f4e54",
+      "name": "GARNET",
+      "date": "1985-09-09",
+      "flag": "PA",
+      "gross": 9416,
+      "type": "motor vessel",
+      "page": null,
+      "built": null,
+      "summary": "The September 1985 report still needs a matching casualty entry.",
+      "year": 1985,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "jenson-iii-1981-82a7ae25f75c",
+      "name": "JENSON III",
+      "date": "1981-02-07",
+      "flag": "SG",
+      "gross": 1584,
+      "type": "motor vessel",
+      "page": 9,
+      "built": null,
+      "summary": "Lloyd’s prints Jensen III with 1,583 gross tons. The UK record spells the name Jenson III and gives 1,584. A registry entry could resolve both differences.",
+      "year": 1981,
+      "url": "https://archive.org/download/HECCR1890/1981.pdf#page=9",
+      "solo": {
+        "name": "Jensen III",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "Jensen III",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "pericles-g-c-1983-863ede2464df",
+      "name": "PERICLES G C",
+      "date": "1983-12-13",
+      "flag": "GR",
+      "gross": 38915,
+      "type": "bulk carrier",
+      "page": 68,
+      "built": 1967,
+      "summary": "Lloyd’s gives the Greek ship a more specific trade. It was an ore, bulk and oil carrier.",
+      "year": 1983,
+      "url": "https://archive.org/download/HECCR1890/1983.pdf#page=68",
+      "solo": {
+        "name": "Pericles G. C.",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Pericles G. C.",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "adhiguna-meranti-1981-4c3840f8f69d",
+      "name": "ADHIGUNA MERANTI",
+      "date": "1981-11-15",
+      "flag": "ID",
+      "gross": 2909,
+      "type": "carrier",
+      "page": 83,
+      "built": null,
+      "summary": "The printed tonnage and Indonesian flag fit. The scan cuts off part of Adhiguna Meranti’s name and year near the binding.",
+      "year": 1981,
+      "url": "https://archive.org/download/HECCR1890/1981.pdf#page=83",
+      "solo": {
+        "name": "Adhiguna Meranti",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Adhiguna Meranti",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "southern-pioneer-ii-1976-3c3f7b577b90",
+      "name": "SOUTHERN PIONEER II",
+      "date": "1976-11-26",
+      "flag": "KE",
+      "gross": 498,
+      "type": "tanker",
+      "page": 6,
+      "built": null,
+      "summary": "Lloyd’s lists Southern Pioneer as a Kenyan tanker of 498 gross tons. Its fire is dated 31 January. The UK name includes II and the November loss date remains unexplained.",
+      "year": 1976,
+      "url": "https://archive.org/download/HECCR1890/1976.pdf#page=6",
+      "solo": {
+        "name": "Southern Pioneer",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "Southern Pioneer",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "majorca-1982-d8b9eb340341",
+      "name": "MAJORCA",
+      "date": "1982-09-18",
+      "flag": "PA",
+      "gross": 493,
+      "type": "carrier",
+      "page": 63,
+      "built": null,
+      "summary": "The ship name and 493 gross tons match. The flag codes differ. A register entry from 1982 could settle the question.",
+      "year": 1982,
+      "url": "https://archive.org/download/HECCR1890/1982.pdf#page=63",
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "islas-malvinas-i-1980-d9efe63ea815",
+      "name": "ISLAS MALVINAS I",
+      "date": "1980-02-06",
+      "flag": "AR",
+      "gross": 1382,
+      "type": "fishing vessel",
+      "page": 8,
+      "built": 1971,
+      "summary": "The Argentine trawler Islas Malvinas I caught fire under tow on 30 January. Lloyd’s reports the sinking on 8 February, two days after the UK date.",
+      "year": 1980,
+      "url": "https://archive.org/download/HECCR1890/1980.pdf#page=8",
+      "solo": {
+        "name": "Islas Malvinas I",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Islas Malvinas I",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "kebon-agung-1980-25770d53400d",
+      "name": "KEBON AGUNG",
+      "date": "1980-08-08",
+      "flag": "ID",
+      "gross": 2194,
+      "type": "motor vessel",
+      "page": 97,
+      "built": 1948,
+      "summary": "The Indonesian ship Kebon Agung carried passengers as well as cargo, according to its entry.",
+      "year": 1980,
+      "url": "https://archive.org/download/HECCR1890/1980.pdf#page=97",
+      "solo": {
+        "name": "Kebon Agung",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Kebon Agung",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "agios-nicolaos-1978-9391f9c90214",
+      "name": "AGIOS NICOLAOS",
+      "date": "1978-05-29",
+      "flag": "GR",
+      "gross": 1988,
+      "type": "motor vessel",
+      "page": 44,
+      "built": null,
+      "summary": "The scan lists a Greek cargo ship with the same name, but gives 1,192 gross tons and a date in August. The UK entry gives 1,988 and a May loss.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=44",
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "sheba-1978-117fea60c9fa",
+      "name": "SHEBA",
+      "date": "1978-05-30",
+      "flag": "AE",
+      "gross": 433,
+      "type": "motor vessel",
+      "page": 30,
+      "built": 1976,
+      "summary": "The casualty table identifies Sheba as a motor cargo ship of 433 gross tons under the UAE flag.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=30",
+      "solo": {
+        "name": "Sheba",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Sheba",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "apollon-delios-1982-7e920ed22c03",
+      "name": "APOLLON DELIOS",
+      "date": "1982-12-10",
+      "flag": "CY",
+      "gross": 3927,
+      "type": "motor vessel",
+      "page": 85,
+      "built": 1965,
+      "summary": "The entry for Apollon Delios gives 3,927 gross tons and describes a Cypriot cargo ship.",
+      "year": 1982,
+      "url": "https://archive.org/download/HECCR1890/1982.pdf#page=85",
+      "solo": {
+        "name": "Apollon Delios",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Apollon Delios",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "trans-saphire-1978-bac3f7de0aa5",
+      "name": "TRANS SAPHIRE",
+      "date": "1978-10-14",
+      "flag": "PA",
+      "gross": 12206,
+      "type": "bulk carrier",
+      "page": 67,
+      "built": null,
+      "summary": "The register spells the name Trans Sapphire, with a second p. The 12,206 gross tons and Panamanian flag agree with the UK record.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=67",
+      "solo": {
+        "name": "Trans Sapphire",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "Trans Sapphire",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "bravo-nek-1981-5790033b3d1e",
+      "name": "BRAVO NEK",
+      "date": "1981-12-27",
+      "flag": "GR",
+      "gross": 8813,
+      "type": "motor vessel",
+      "page": 82,
+      "built": null,
+      "summary": "Lloyd’s reports that Bravo Nek sank after a collision with Wu Men. The name, flag and day fit, but the return gives 8,313 gross tons. The UK figure is 8,813.",
+      "year": 1981,
+      "url": "https://archive.org/download/HECCR1890/1981.pdf#page=82",
+      "solo": {
+        "name": "Bravo Nek",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Bravo Nek",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "karla-1979-edb5b2414e32",
+      "name": "KARLA",
+      "date": "1979-10-31",
+      "flag": "GR",
+      "gross": 500,
+      "type": "motor vessel",
+      "page": 56,
+      "built": 1954,
+      "summary": "The Greek motor cargo ship Karla collided with Meonja on 30 October. It was taken in tow and sank the next day, matching the date in the UK record.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=56",
+      "solo": {
+        "name": "Karla",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Karla",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 16,
+      "slug": "sinne-nordfisk-1978-ec4627e1c961",
+      "name": "SINNE NORDFISK",
+      "date": "1978-02-28",
+      "flag": "DK",
+      "gross": 131,
+      "type": "fishing vessel",
+      "page": 9,
+      "built": 1959,
+      "summary": "The collision table lists a Danish fishing vessel of 131 gross tons under the name Sinne Nordfisk.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=9",
+      "solo": {
+        "name": "Sinne Nordfisk",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Sinne Nordfisk",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "ben-heilem-1978-4f6b9dd82a7b",
+      "name": "BEN HEILEM",
+      "date": "1978-01-28",
+      "flag": "GB",
+      "gross": 372,
+      "type": "fishing vessel",
+      "page": 9,
+      "built": 1961,
+      "summary": "The British trawler Ben Heilem hit an unidentified object on 28 January. It was beached and sank on 29 January. The UK record gives the earlier date.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=9",
+      "solo": {
+        "name": "Ben Heilem",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Ben Heilem",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "glaros-1976-fe600930cd81",
+      "name": "GLAROS",
+      "date": "1976-11-17",
+      "flag": "GR",
+      "gross": 4986,
+      "type": "carrier",
+      "page": 50,
+      "built": null,
+      "summary": "The scan lists Glaros at 498 gross tons on 16 November, while the UK entry gives 4,986 and the next day. These differences need checking.",
+      "year": 1976,
+      "url": "https://archive.org/download/HECCR1890/1976.pdf#page=50",
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "bonita-1981-dbc7994a8186",
+      "name": "BONITA",
+      "date": "1981-12-14",
+      "flag": "EC",
+      "gross": 6682,
+      "type": "carrier",
+      "page": 80,
+      "built": 1970,
+      "summary": "The Ecuadorean cargo ship Bonita developed a list in heavy weather. Lloyd’s gives 13 December, a day before the UK date.",
+      "year": 1981,
+      "url": "https://archive.org/download/HECCR1890/1981.pdf#page=80",
+      "solo": {
+        "name": "Bonita",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Bonita",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "sinar-jaya-1983-5c2351b146c9",
+      "name": "SINAR JAYA",
+      "date": "1983-04-10",
+      "flag": "MY",
+      "gross": 422,
+      "type": "motor vessel",
+      "page": 27,
+      "built": null,
+      "summary": "A Malaysian dry cargo ship of 422 gross tons appears in the foundering table. The binding obscures part of its name and year.",
+      "year": 1983,
+      "url": "https://archive.org/download/HECCR1890/1983.pdf#page=27",
+      "solo": {
+        "name": "Sinar Jaya",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Sinar Jaya",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 21,
+      "slug": "sea-coral-1977-176876d44e8c",
+      "name": "SEA CORAL",
+      "date": "1977-11-22",
+      "flag": "GR",
+      "gross": 500,
+      "type": "motor vessel",
+      "page": 52,
+      "built": 1951,
+      "summary": "Sea Coral was carrying clay when it broke in two after encountering heavy weather. Lloyd’s dates the incident to 23 November, one day after the UK date.",
+      "year": 1977,
+      "url": "https://archive.org/download/HECCR1890/1977.pdf#page=52",
+      "solo": {
+        "name": "Sea Coral",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Sea Coral",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "martin-fierro-1978-9e8be677b7c7",
+      "name": "MARTIN FIERRO",
+      "date": "1978-03-11",
+      "flag": "AR",
+      "gross": 188,
+      "type": "fishing vessel",
+      "page": 6,
+      "built": 1966,
+      "summary": "Lloyd’s specifies a motor trawler of 188 gross tons under the Argentine flag.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=6",
+      "solo": {
+        "name": "Martin Fierro",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Martin Fierro",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 23,
+      "slug": "mansco-iii-1984-ab45f03010a3",
+      "name": "MANSCO III",
+      "date": "1984-12-21",
+      "flag": "AE",
+      "gross": 347,
+      "type": "motor vessel",
+      "page": null,
+      "built": null,
+      "summary": "The name in the UK record includes III. A shorter name in a ship index would need corroboration before the two could be linked.",
+      "year": 1984,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 24,
+      "slug": "ken-lung-1977-47c6556e6ad4",
+      "name": "KEN LUNG",
+      "date": "1977-07-03",
+      "flag": "PA",
+      "gross": 11502,
+      "type": "bulk carrier",
+      "page": 33,
+      "built": 1948,
+      "summary": "The return names Ken Lung as a Panamanian bulk carrier of 11,502 gross tons.",
+      "year": 1977,
+      "url": "https://archive.org/download/HECCR1890/1977.pdf#page=33",
+      "solo": {
+        "name": "Ken Lung",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Ken Lung",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 25,
+      "slug": "peter-sif-1979-2925dd3f0674",
+      "name": "PETER SIF",
+      "date": "1979-11-16",
+      "flag": "DK",
+      "gross": 499,
+      "type": "motor vessel",
+      "page": 53,
+      "built": null,
+      "summary": "Lloyd’s gives 1,599 gross tons for Peter Sif and dates the incident to 15 November. The UK record gives 499 gross tons and 16 November. The discrepancy makes a match difficult.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=53",
+      "solo": {
+        "name": "Erik Boye",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "Erik Boye",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 26,
+      "slug": "austral-1982-27277f8ee65d",
+      "name": "AUSTRAL",
+      "date": "1982-03-10",
+      "flag": "GH",
+      "gross": 245,
+      "type": "fishing vessel",
+      "page": 6,
+      "built": 1964,
+      "summary": "The 245 gross ton Ghanaian ship Austral appears as a side-fishing vessel.",
+      "year": 1982,
+      "url": "https://archive.org/download/HECCR1890/1982.pdf#page=6",
+      "solo": {
+        "name": "Austral",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Austral",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 27,
+      "slug": "sumber-mulia-1983-323a9bd28a7c",
+      "name": "SUMBER MULIA",
+      "date": "1983-06-05",
+      "flag": "ID",
+      "gross": 174,
+      "type": "motor vessel",
+      "page": 102,
+      "built": null,
+      "summary": "The Indonesian cargo ship in this entry matches the tonnage. The binding obscures the start of the name and the year.",
+      "year": 1983,
+      "url": "https://archive.org/download/HECCR1890/1983.pdf#page=102",
+      "solo": {
+        "name": "Sumber Mulia",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Sumber Mulia",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 28,
+      "slug": "rio-carcarana-1982-d02ed392bfa8",
+      "name": "RIO CARCARANA",
+      "date": "1982-05-16",
+      "flag": "AR",
+      "gross": 8482,
+      "type": "motor vessel",
+      "page": null,
+      "built": null,
+      "summary": "The available annual return did not establish a build year for the Argentine ship. A wartime record or ship register could help.",
+      "year": 1982,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 29,
+      "slug": "athens-sky-1979-61010fc4b959",
+      "name": "ATHENS SKY",
+      "date": "1979-10-31",
+      "flag": "GR",
+      "gross": 7115,
+      "type": "motor vessel",
+      "page": 84,
+      "built": 1959,
+      "summary": "The Athens Sky entry dates an engine room fire to 10 March. It describes a tow and a later sinking but does not explain the October date in the UK record.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=84",
+      "solo": {
+        "name": "Athens Sky",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Athens Sky",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 30,
+      "slug": "monte-emerald-1985-82444e79304d",
+      "name": "MONTE EMERALD",
+      "date": "1985-09-03",
+      "flag": "PA",
+      "gross": 4499,
+      "type": "container ship",
+      "page": 22,
+      "built": 1981,
+      "summary": "The entry describes Monte Emerald as a Panamanian container ship with fixed guides.",
+      "year": 1985,
+      "url": "https://archive.org/download/HECCR1890/1985.pdf#page=22",
+      "solo": {
+        "name": "Monte Emerald",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Monte Emerald",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 31,
+      "slug": "petro-m-bao-1984-6f1a63a109c8",
+      "name": "PETRO M'BAO",
+      "date": "1984-07-14",
+      "flag": "SN",
+      "gross": 2198,
+      "type": "tanker",
+      "page": null,
+      "built": null,
+      "summary": "A matching loss entry for the Senegalese tanker remains open. A port record or register could help check the spelling.",
+      "year": 1984,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 32,
+      "slug": "juan-bautista-1976-66d9bc22369d",
+      "name": "JUAN BAUTISTA",
+      "date": "1976-12-21",
+      "flag": "EC",
+      "gross": 775,
+      "type": "tanker",
+      "page": null,
+      "built": null,
+      "summary": "The December 1976 loss still needs an entry that ties the Ecuadorian tanker’s name to its tonnage.",
+      "year": 1976,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    },
+    {
+      "id": 33,
+      "slug": "l-esparadon-1980-e23232489402",
+      "name": "L'Esparadon",
+      "date": "1980-01-11",
+      "flag": "FR",
+      "gross": 143,
+      "type": "trawler",
+      "page": 8,
+      "built": null,
+      "summary": "Lloyd’s spells the French trawler’s name L’Espadon. The UK entry adds an r. The flag and 143 gross tons agree.",
+      "year": 1980,
+      "url": "https://archive.org/download/HECCR1890/1980.pdf#page=8",
+      "solo": {
+        "name": "L'Espadon",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "L'Espadon",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 34,
+      "slug": "femke-1978-a097f0b46b6c",
+      "name": "FEMKE",
+      "date": "1978-04-23",
+      "flag": "CY",
+      "gross": 407,
+      "type": "carrier",
+      "page": 97,
+      "built": 1957,
+      "summary": "Lloyd’s identifies Femke as a Cypriot motor cargo ship of 407 gross tons.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=97",
+      "solo": {
+        "name": "Femke",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Femke",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 35,
+      "slug": "nektarios-1978-04090d2f0bcf",
+      "name": "NEKTARIOS",
+      "date": "1978-04-16",
+      "flag": "CY",
+      "gross": 1531,
+      "type": "motor vessel",
+      "page": 30,
+      "built": 1947,
+      "summary": "The casualty table lists Nektarios under the Cypriot flag and gives 1,531 gross tons.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=30",
+      "solo": {
+        "name": "Nektarios",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Nektarios",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 36,
+      "slug": "mona-tide-1979-dff04332c28c",
+      "name": "MONA TIDE",
+      "date": "1979-06-19",
+      "flag": "PA",
+      "gross": 456,
+      "type": "supply vessel",
+      "page": 88,
+      "built": null,
+      "summary": "The Panamanian supply ship Mona Tide struck an oil platform and sank on 19 June. The date and name agree. The scan gives 640 gross tons, while the UK record gives 456.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=88",
+      "solo": {
+        "name": "Mona Tide",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Mona Tide",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 37,
+      "slug": "carmencita-1976-e890f0344136",
+      "name": "CARMENCITA",
+      "date": "1976-05-04",
+      "flag": "IT",
+      "gross": 858,
+      "type": "carrier",
+      "page": 20,
+      "built": 1946,
+      "summary": "Lloyd’s lists the Italian motor cargo ship Carmencita under fire losses and records 858 gross tons.",
+      "year": 1976,
+      "url": "https://archive.org/download/HECCR1890/1976.pdf#page=20",
+      "solo": {
+        "name": "Carmencita",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Carmencita",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 38,
+      "slug": "glomar-java-sea-1983-73b6bfe99d44",
+      "name": "GLOMAR JAVA SEA",
+      "date": "1983-10-25",
+      "flag": "US",
+      "gross": 5930,
+      "type": "drill vessel/rig",
+      "page": 66,
+      "built": 1975,
+      "summary": "Lloyd’s describes Glomar Java Sea as a US drilling ship and gives 5,930 gross tons.",
+      "year": 1983,
+      "url": "https://archive.org/download/HECCR1890/1983.pdf#page=66",
+      "solo": {
+        "name": "Glomar Java Sea",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Glomar Java Sea",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 39,
+      "slug": "jaya-rani-1977-97bc5875e428",
+      "name": "JAYA RANI",
+      "date": "1977-09-21",
+      "flag": "IN",
+      "gross": 185,
+      "type": "trawler",
+      "page": 75,
+      "built": 1976,
+      "summary": "The scan identifies Jaya Rani as an Indian motor trawler of 185 gross tons.",
+      "year": 1977,
+      "url": "https://archive.org/download/HECCR1890/1977.pdf#page=75",
+      "solo": {
+        "name": "Jaya Rani",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Jaya Rani",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 40,
+      "slug": "guaicamacuto-1985-45c853504179",
+      "name": "GUAICAMACUTO",
+      "date": "1985-12-20",
+      "flag": "VE",
+      "gross": 3955,
+      "type": "carrier",
+      "page": 31,
+      "built": null,
+      "summary": "Lloyd’s gives the date of stranding as 20 December and the sinking as 21 December. The UK record gives the earlier date. Part of the build year is lost in the fold.",
+      "year": 1985,
+      "url": "https://archive.org/download/HECCR1890/1985.pdf#page=31",
+      "solo": {
+        "name": "Guaicamacuto",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Guaicamacuto",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 41,
+      "slug": "jal-sea-condor-1978-f76262b9345b",
+      "name": "JAL SEA CONDOR",
+      "date": "1978-07-06",
+      "flag": "PA",
+      "gross": 8276,
+      "type": "motor vessel",
+      "page": 43,
+      "built": 1958,
+      "summary": "The name appears near the binding. The Panamanian motor cargo ship Jal Sea Condor is listed at 8,276 gross tons.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=43",
+      "solo": {
+        "name": "Jal Sea Condor",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Jal Sea Condor",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 42,
+      "slug": "lady-odile-1984-a927b8dd4947",
+      "name": "LADY ODILE",
+      "date": "1984-10-20",
+      "flag": "GB",
+      "gross": 487,
+      "type": "motor vessel",
+      "page": 22,
+      "built": null,
+      "summary": "The scan lists Lady Odiel, 487 gross tons, under the Gibraltar flag. The UK record gives Lady Odile and a British flag. A register could help clarify the spelling.",
+      "year": 1984,
+      "url": "https://archive.org/download/HECCR1890/1984.pdf#page=22",
+      "solo": {
+        "name": "Lady Odiel",
+        "result": "wrong"
+      },
+      "team": {
+        "name": "Lady Odiel",
+        "result": "wrong"
+      }
+    },
+    {
+      "id": 43,
+      "slug": "siri-maria-1981-83cff73ba691",
+      "name": "SIRI MARIA",
+      "date": "1981-04-27",
+      "flag": "DK",
+      "gross": 346,
+      "type": "motor vessel",
+      "page": 40,
+      "built": 1939,
+      "summary": "The 346 gross ton Danish ship Siri Maria appears in the return as a dry cargo vessel.",
+      "year": 1981,
+      "url": "https://archive.org/download/HECCR1890/1981.pdf#page=40",
+      "solo": {
+        "name": "Siri Maria",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Siri Maria",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 44,
+      "slug": "hero-1977-729a2858e6bb",
+      "name": "HERO",
+      "date": "1977-11-13",
+      "flag": "GB",
+      "gross": 3468,
+      "type": "roll on-roll off",
+      "page": 49,
+      "built": null,
+      "summary": "Lloyd’s describes a British cargo ship called Hero that took on water in heavy weather while carrying trailers and containers. It gives 4,493 gross tons against the UK figure of 3,468.",
+      "year": 1977,
+      "url": "https://archive.org/download/HECCR1890/1977.pdf#page=49",
+      "solo": {
+        "name": "Hero",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Hero",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 45,
+      "slug": "kumala-1979-778a510b1ba4",
+      "name": "KUMALA",
+      "date": "1979-03-17",
+      "flag": "ID",
+      "gross": 607,
+      "type": "motor vessel",
+      "page": 7,
+      "built": 1954,
+      "summary": "The Indonesian cargo ship Kumala sank after a collision during machinery repairs. Lloyd’s dates the accident to 16 March, one day before the UK date.",
+      "year": 1979,
+      "url": "https://archive.org/download/HECCR1890/1979.pdf#page=7",
+      "solo": {
+        "name": "Kumala",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Kumala",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 46,
+      "slug": "maguli-1984-b3ecfd3930b1",
+      "name": "MAGULI",
+      "date": "1984-08-13",
+      "flag": "MT",
+      "gross": 794,
+      "type": "motor vessel",
+      "page": 27,
+      "built": null,
+      "summary": "The Maltese cargo ship’s 794 gross tons fit the record. The margin obscures the name and build year.",
+      "year": 1984,
+      "url": "https://archive.org/download/HECCR1890/1984.pdf#page=27",
+      "solo": {
+        "name": "Maguli",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Maguli",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 47,
+      "slug": "despoula-k-1982-074eb8f77b5b",
+      "name": "DESPOULA K",
+      "date": "1982-09-02",
+      "flag": "GR",
+      "gross": 8497,
+      "type": "carrier",
+      "page": 66,
+      "built": 1960,
+      "summary": "The scan identifies Despoula K as a Greek dry cargo ship measuring 8,497 gross tons.",
+      "year": 1982,
+      "url": "https://archive.org/download/HECCR1890/1982.pdf#page=66",
+      "solo": {
+        "name": "Despoula K",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Despoula K",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 48,
+      "slug": "horngdar-marine-1978-2aecef5b1ed4",
+      "name": "HORNGDAR MARINE",
+      "date": "1978-01-22",
+      "flag": "PA",
+      "gross": 3078,
+      "type": "carrier",
+      "page": 6,
+      "built": 1962,
+      "summary": "The return lists Horngdar Marine as a Panamanian motor cargo ship measuring 3,078 gross tons.",
+      "year": 1978,
+      "url": "https://archive.org/download/HECCR1890/1978.pdf#page=6",
+      "solo": {
+        "name": "Horngdar Marine",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Horngdar Marine",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 49,
+      "slug": "deccan-pioneer-1985-ba945c985b29",
+      "name": "DECCAN PIONEER",
+      "date": "1985-11-11",
+      "flag": "IN",
+      "gross": 2988,
+      "type": "motor vessel",
+      "page": 21,
+      "built": null,
+      "summary": "The Indian cargo ship Deccan Pioneer sprang a leak and sank during a monsoon. Lloyd’s gives 12 November, one day after the UK date.",
+      "year": 1985,
+      "url": "https://archive.org/download/HECCR1890/1985.pdf#page=21",
+      "solo": {
+        "name": "Deccan Pioneer",
+        "result": "correct"
+      },
+      "team": {
+        "name": "Deccan Pioneer",
+        "result": "correct"
+      }
+    },
+    {
+      "id": 50,
+      "slug": "puerto-de-villajoyosa-1979-64a17817e793",
+      "name": "PUERTO DE VILLAJOYOSA",
+      "date": "1979-03-26",
+      "flag": "ES",
+      "gross": 258,
+      "type": "trawler",
+      "page": null,
+      "built": null,
+      "summary": "The ship’s name and the loss of a Spanish fishing vessel in March 1979 still need a matching casualty report.",
+      "year": 1979,
+      "url": null,
+      "solo": {
+        "name": "",
+        "result": "abstain"
+      },
+      "team": {
+        "name": "",
+        "result": "abstain"
+      }
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+import { reportLinks } from './institutions.js'
+import { slugsForCase } from '../public/connections.js'
+import { attempts, pastSearches, claimTable, claimJoin, recognition } from './history.js'
 import { compare, normalize } from './evidence.js'
 import { cases, studies, gaps, fields } from '../public/cases.js'
 
@@ -9,7 +12,7 @@ const esc = (value) =>
 const link = (title, url) => `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(title)} ↗</a>`
 const byline = (e) =>
   e.github ? `<a href="/#researcher/${esc(e.github)}">@${esc(e.github)}</a>` : esc(e.alias)
-export async function page(req, { one, all }, pick) {
+export async function page(req, { one, all }, pick, lookup) {
   const { pathname } = new URL(req.url)
   const [, kind, slug, extra] = pathname.split('/')
   const finding = kind === 'finding'
@@ -17,9 +20,30 @@ export async function page(req, { one, all }, pick) {
     finding && /^[a-f0-9]{32}$/.test(slug) ? await one('SELECT * FROM notebook WHERE id=?', slug) : null
   const c = cases.find((x) => x.id === (finding ? focus?.ship : slug))
   if (!c || extra != null) return new Response('This page is unavailable.', { status: 404 })
-  const rows = await all('SELECT * FROM notebook WHERE ship=? ORDER BY finished DESC', c.id)
+  const rows = await all(
+    `SELECT n.*,${recognition} FROM notebook n ${claimJoin} WHERE n.ship=? ORDER BY n.finished DESC`,
+    c.id,
+  )
+  const history = await attempts(all, c.id)
+  const tied = await Promise.all(
+    slugsForCase(c.id).map(async (slug) => {
+      const row = await lookup(slug)
+      return {
+        slug,
+        title: row
+          ? [row.name, row.year, row.kind].filter(Boolean).join(' · ')
+          : slug.replace(/-[a-f0-9]{12}$/, '').replaceAll('-', ' '),
+      }
+    }),
+  )
+  const investigationStatus = (await one('SELECT status FROM progress WHERE ship=?', c.id))?.status
+  if (focus)
+    Object.assign(
+      focus,
+      rows.find((r) => r.id === focus.id),
+    )
   const tried = await all(
-    "SELECT mission,COUNT(*) AS n,SUM(CASE WHEN verdict='inconclusive' THEN 1 ELSE 0 END) AS gaps FROM work w JOIN evidence e ON w.id=e.id WHERE ship=? GROUP BY w.mission",
+    "SELECT mission,COUNT(*) AS n,SUM(CASE WHEN verdict='inconclusive' THEN 1 ELSE 0 END) AS gaps FROM work w JOIN evidence e ON w.id=e.id JOIN preferences pr ON pr.run=w.run WHERE pr.share=1 AND e.withdrawn=0 AND ship=? GROUP BY w.mission",
     c.id,
   )
   const example = studies[c.id]
@@ -42,26 +66,21 @@ export async function page(req, { one, all }, pick) {
   const evidence = (e) => {
     const anchor = c.anchors?.find((a) => normalize(a) === e.anchor) || e.anchor
     const comparison = compare(e.field, e.val, pick(e.mission))
-    const contrary = rows.some(
-      (r) =>
-        r.field === e.field &&
-        (r.value_key !== e.value_key || (e.verdict === 'challenges') !== (r.verdict === 'challenges')),
-    )
+    const contrary = e.status === 'disputed'
     const repeated = rows.some(
       (r) =>
-        r.field === e.field &&
-        r.value_key === e.value_key &&
+        r.id !== e.id &&
         r.person !== e.person &&
         r.archive !== e.archive &&
-        (r.finished >= e.finished ? r.role === 'blind' : e.role === 'blind') &&
-        r.verdict !== 'challenges' &&
-        e.verdict !== 'challenges',
+        r.claim_type === e.claim_type &&
+        r.claim_value === e.claim_value &&
+        (r.role === 'blind' || e.role === 'blind'),
     )
     return `<article class="entry">
  <div class="meta">${e.verdict === 'challenges' ? 'Challenge' : e.role === 'blind' ? 'Blind search' : 'Clue'} · Text matched</div>
  ${focus?.id === e.id ? '' : `<h3><a href="/finding/${e.id}">${fields[e.field]} · ${esc(e.val)}</a></h3>`}
- <div class="quiet">Found by ${byline(e)} · ${new Date(e.finished).toISOString().slice(0, 10)} · ${esc(pick(e.mission)?.lane)}</div>
- <p>${link(e.archive, e.record)} mentions “${esc(e.val)}” and “${esc(anchor)}” together. ${esc(comparison)} ${contrary ? 'Other readings differ. What do the originals say?' : repeated ? 'A separate blind search found the same thing in another archive. Both could trace back to one source.' : 'Is it the same ship?'}</p>
+ <div class="quiet">${e.milestone ? esc(e.milestone) + ' · ' : ''}Found by ${byline(e)} · ${new Date(e.finished).toISOString().slice(0, 10)} · ${esc(pick(e.mission)?.lane)}</div>
+ <p>${link(e.archive, e.record)} mentions “${esc(e.val)}” and “${esc(anchor)}” together. ${esc(comparison)} ${contrary ? 'Other readings differ. What do the originals say?' : repeated ? 'A separate blind search reported this claim. Both accounts could trace back to one source.' : 'Is it the same ship?'}</p>
  ${e.predecessor && rows.some((r) => r.id === e.predecessor) ? `<a class="mini" href="/finding/${e.predecessor}">Earlier lead ↗</a>` : ''}
  <p><strong>Next step</strong> · ${gaps[e.gap]}</p>
  <div class="flex">${action('extend', 'Follow this clue', e.id)}${action('challenge', 'Challenge it', e.id)}</div></article>`
@@ -79,13 +98,19 @@ export async function page(req, { one, all }, pick) {
  <meta name="description" content="${esc(intro)}">
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(intro)}">
  <meta property="og:image" content="https://everylostship.com/clipper.png"><link rel="canonical" href="https://everylostship.com${pathname}">
- <link rel="stylesheet" href="/style.css?v=3"><link rel="icon" href="/mark.svg"><script defer src="/share.js?v=3"></script></head>
+ <link rel="stylesheet" href="/style.css?v=4"><link rel="icon" href="/mark.svg"><script defer src="/share.js?v=3"></script></head>
  <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/wrecks">Shipwrecks</a><a href="/investigations">Investigations</a><a href="/#leaderboard">Leaderboard</a><a href="/#about">How it works</a></nav><a class="log" href="/#log">My log</a></header>
  <main class="dossier"><div class="eyebrow">${esc(c.region)} · ${esc(c.type)} · ${c.year}</div>
  <h1>${esc(title)}</h1><p class="standfirst">${esc(intro)}</p>
  <div class="quiet">${focus ? `<a href="/case/${c.id}">${esc(c.name)} →</a>` : featured ? 'Possible match' : c.date ? 'Unnamed in the UK Hydrographic Office record' : 'Research by George Pickett'} · <button class="mini" id="share" disabled>Copy link</button></div>
  ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Take this case')}<a class="mini" href="/contribute?ship=${c.id}">Add evidence</a>${action('blind', 'Search without past clues')}</div>`}
+ ${!focus && c.date ? '<h2>' + esc(c.title) + '</h2>' : ''}
+ ${investigationStatus ? '<div class="note"><b>' + { candidate: 'Evidence under review', disputed: 'Accounts differ', corroborated: 'A blind search found supporting evidence' }[investigationStatus] + '</b><p>Each identification remains provisional.</p></div>' : ''}
  ${editorial}
+ ${tied.length ? '<section><h2>Related catalog records</h2><p>These entries may concern the same incident. Check namesakes and dates.</p>' + tied.map((s) => '<p><a href="/wrecks/' + s.slug + '">' + esc(s.title) + ' →</a></p>').join('') + '</section>' : ''}
+ ${claimTable(rows)}
+ ${pastSearches(history)}
+ ${reportLinks(c.id)}
  ${
    !featured
      ? `<section><h2>${c.date ? 'The starting record' : esc(c.title)}</h2>

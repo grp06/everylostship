@@ -6,10 +6,15 @@ import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'
 
 const site = 'https://everylostship.com'
-const usage = `regions | find "Name or name and year"
+const usage = `regions | find "Name or name and year" | leads [--region "North Atlantic"] [--topic date|registry|connection] [--after CURSOR]
 start [--minutes 15|30|60|120|480] [--region Ireland | --ship w:ss-justicia-1918] [--share]
 next | report [--share] < reading.json | stop | receipts | log
 hide RECEIPT | restore RECEIPT | challenge | link GIST_ID`
+// Omit private commentary, excerpts, URLs and all authentication fields.
+const logFields =
+  'id ship verdict state withdrawn points attempted sharedMethod status claim_type claim_value is_main origin milestone'.split(
+    ' ',
+  )
 const id = /^[a-f0-9]{32}$/
 const secret = /els_[ap]_[a-f0-9]{32}/i
 class Problem extends Error {}
@@ -39,31 +44,40 @@ async function request(route, key, body) {
 
 const post = (route, key, body = {}) => request(route, key, body)
 
-function settings(args) {
+async function choices(route) {
+  const page = await request(route)
+  return {
+    ...page,
+    items: page.items.map((item) => ({ ...item, ship: item.caseId || 'w:' + item.slug })),
+  }
+}
+
+function flags(args, extra) {
   let values
   try {
-    values = parseArgs({
-      args,
-      options: {
-        region: { type: 'string' },
-        ship: { type: 'string' },
-        minutes: { type: 'string' },
-        share: { type: 'boolean' },
-      },
-    }).values
+    values = parseArgs({ args, options: { region: { type: 'string' }, ...extra } }).values
   } catch {
     throw new Problem(usage)
   }
+  requireThat(values.region === undefined || /^[\p{L}][\p{L} .’'-]{1,69}$/u.test(values.region))
+  return values
+}
+
+function settings(args) {
+  const values = flags(args, {
+    ship: { type: 'string' },
+    minutes: { type: 'string' },
+    share: { type: 'boolean' },
+  })
   const { region: area = '', ship = '', share = false } = values
   const minutes = Number(values.minutes ?? 15)
   requireThat([15, 30, 60, 120, 480].includes(minutes) && !(area && ship))
-  requireThat(!area || /^[\p{L}][\p{L} .’'-]{1,69}$/u.test(area))
   requireThat(!ship || /^(?:w:|p:)?[a-z0-9-]{1,180}$/.test(ship))
   requireThat(!secret.test(ship))
   return { minutes, area, ship, share }
 }
 
-function reading(input, assignment) {
+function reading(input, { assignment, methods }) {
   requireThat(
     input && Buffer.byteLength(input) <= 12000 && !secret.test(input),
     'Check report size and remove credentials.',
@@ -78,11 +92,18 @@ function reading(input, assignment) {
     assignment && data?.assignment === assignment,
     'Use the exact current assignment. Check log or run next.',
   )
-  const fields = 'assignment verdict gap reasoning url page excerpt caveat field value anchor'.split(' ')
+  const fields =
+    'assignment verdict gap reasoning url page excerpt caveat field value anchor attempted'.split(' ')
   requireThat(
     Object.entries(data).every(([k, v]) => fields.includes(k) && typeof v === 'string' && !secret.test(v)),
     'Invalid report fields.',
   )
+  if (data.attempted !== undefined) {
+    requireThat(
+      data.verdict === 'inconclusive' && methods?.includes(data.attempted) && data.gap,
+      'Use attempted only for an inconclusive report, with a category from methods and a gap.',
+    )
+  }
   return data
 }
 
@@ -92,9 +113,18 @@ export async function volunteer(args, input) {
   const [command, arg, ...rest] = args
   if (!command || command === '--help') return usage
   if (command === 'regions' && args.length === 1) return request('regions')
+  if (command === 'leads') {
+    const params = flags(args.slice(1), { after: { type: 'string' }, topic: { type: 'string' } })
+    if (params.topic !== undefined) requireThat(['date', 'registry', 'connection'].includes(params.topic))
+    if (params.after !== undefined)
+      requireThat(/^\d{1,6}$/.test(params.after) && Number(params.after) % 30 === 0)
+    const query = new URLSearchParams(params)
+    return choices('leads' + (query.size ? '?' + query : ''))
+  }
   if (command === 'find') {
-    requireThat(args.length === 2 && /^[\p{L}\d][\p{L}\d .’'&-]{0,79}$/u.test(arg))
-    return request('wrecks?q=' + encodeURIComponent(arg))
+    requireThat(args.length === 2 && /^[\p{L}\d][\p{L}\d .’'&()-]{0,89}$/u.test(arg))
+    const name = arg.trim().replace(/\s*\(([12]\d{3})\)$/, ' $1')
+    return choices('wrecks?q=' + encodeURIComponent(name))
   }
   const start = command === 'start' ? settings(args.slice(1)) : null
   if (!start) {
@@ -146,14 +176,7 @@ export async function volunteer(args, input) {
       alias,
       github,
       runs,
-      work: work.map(({ id, ship, verdict, state, withdrawn, points }) => ({
-        id,
-        ship,
-        verdict,
-        state,
-        withdrawn,
-        points,
-      })),
+      work: work.map((row) => Object.fromEntries(logFields.map((key) => [key, row[key]]))),
     }
   }
   if (command === 'link') return post('github', owner, { gist: arg })
@@ -186,7 +209,7 @@ export async function volunteer(args, input) {
       run.share === (arg === '--share'),
       'Sharing must agree with the session. Stop if the user did not opt in.',
     )
-    const body = reading(input, run.assignment)
+    const body = reading(input, run)
     const result = await post('report', run.key, body)
     requireThat(result.recorded && result.receipt === run.assignment, 'Check log for delivery.')
     if (!state.receipts.some((r) => r.receipt === result.receipt)) {
@@ -205,6 +228,7 @@ export async function volunteer(args, input) {
       'Assignment or sharing mismatch. Stop research.',
     )
     run.assignment = task.assignment
+    run.methods = Object.keys(task.methods || {})
   }
   save()
   return task

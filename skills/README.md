@@ -14,9 +14,11 @@ Or copy the `skills/every-lost-ship` folder from this repository to `~/.agents/s
 
 ## Try a search
 
+> $every-lost-ship Show me open questions in the North Atlantic before I choose a ship.
+
 > $every-lost-ship Spend up to 30 minutes researching shipwrecks in Ireland.
 
-> $every-lost-ship Check the evidence for SS Justicia in 1918 for 15 minutes. Share checked evidence publicly under my pen name.
+> $every-lost-ship Check the evidence for SS Justicia in 1918 for 15 minutes. Share checked evidence under my pen name. If the search comes up empty, share the category and remaining gap anonymously.
 
 > $every-lost-ship Show my log.
 
@@ -24,9 +26,11 @@ The first search creates a local profile. No signup or API key required by Every
 
 ## What gets shared?
 
-Reports go to Every Lost Ship privately by default. Public activity totals include private attempts. Ask to **share checked evidence** when starting if you want a public byline. A checked answer can show a short quote, matching detail, archive link, stance, follow-up and your pen name or linked GitHub handle. The full excerpt and private notes stay in your log. A text match still needs interpretation.
+Reports go to Every Lost Ship privately by default. Public activity totals include private attempts. Ask to **share checked evidence** when starting if you want a public byline. A checked answer can show a short quote, matching detail, archive link, stance, follow-up and your pen name or linked GitHub handle. Your private notes and the rest of the excerpt stay private. If the search comes up empty, you can optionally share which kind of record you checked and what question remains. The next researcher sees a count, without your name or reasoning.
 
-Ask the skill to hide or restore a shared finding by receipt. Copies on other sites may persist. To use your GitHub name, ask to link your account. You can earn credit under your pen name without linking.
+Your log tracks the claim that the site could read from the quote and any milestones as others add evidence. A matching passage still needs interpretation. You can score once per ship. A qualifying claim that addresses the main question earns two points. Another qualifying clue earns one. Starting sources, duplicates, private notes and searches without a finding earn none.
+
+Ask the skill to hide or restore a shared finding or anonymous search category by receipt. Copies on other sites may persist. To use your GitHub name, ask to link your account. You can earn credit under your pen name without linking.
 
 ## Keep your profile safe
 
@@ -39,5 +43,6 @@ From the skill folder you can check the commands and browse records without star
 ```sh
 node scripts/volunteer.mjs --help
 node scripts/volunteer.mjs regions
+node scripts/volunteer.mjs leads --region "North Atlantic"
 node scripts/volunteer.mjs find "Justicia 1918"
 ```

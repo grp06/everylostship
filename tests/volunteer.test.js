@@ -9,7 +9,7 @@ import worker from '../worker/index.js'
 import { database } from './local.js'
 
 const archive = 'https://www.thegazette.co.uk/notice/1234'
-const passage = 'The liner Justicia was taken in tow by Sonia in the afternoon.'
+const passage = 'The liner Justicia was taken in tow by Sonia at 14:30.'
 const ship = 'w:ss-justicia-1918'
 const entry = (assignment) =>
   JSON.stringify({
@@ -20,10 +20,10 @@ const entry = (assignment) =>
     page: 'Item 1234',
     excerpt: passage,
     field: 'answer',
-    value: 'taken in tow by Sonia in the afternoon',
+    value: 'taken in tow by Sonia at 14:30',
     anchor: 'Justicia',
     reasoning: 'The account names both vessels in the same sentence and gives the time of day.',
-    caveat: 'The account gives no precise time for the transfer.',
+    caveat: 'The time zone is unclear from this account.',
   })
 
 function setup(t) {
@@ -58,8 +58,8 @@ function setup(t) {
 
 test('a private skill session resumes across calls, survives a repeated report, then closes', async (t) => {
   const { home, requests } = setup(t)
-  const search = await volunteer(['find', 'Justicia 1918'])
-  assert(search.items.some((item) => 'w:' + item.slug === ship))
+  const search = await volunteer(['find', 'Justicia (1918)'])
+  assert(search.items.some((item) => item.ship === ship))
   assert((await volunteer(['regions'])).regions.includes('Ireland'))
   assert.deepEqual(requests, ['wrecks', 'regions'])
   const task = await volunteer(['start', '--region', 'Ireland'])
@@ -71,6 +71,8 @@ test('a private skill session resumes across calls, survives a repeated report, 
   const body = JSON.stringify({
     assignment: task.assignment,
     verdict: 'inconclusive',
+    attempted: 'press',
+    gap: 'dates',
     reasoning: 'The two index entries do not distinguish the vessel from a later namesake in the same year.',
   })
   await assert.rejects(volunteer(['report', '--share'], body), /Sharing/)
@@ -82,6 +84,9 @@ test('a private skill session resumes across calls, survives a repeated report, 
   await assert.rejects(volunteer(['next']), /No active/)
   const log = await volunteer(['log'])
   assert.equal(log.work[0].id, result.receipt)
+  assert.equal(log.work[0].attempted, 'press')
+  assert(!log.work[0].sharedMethod)
+  await assert.rejects(volunteer(['restore', result.receipt]), /HTTP 409/)
   assert(!JSON.stringify(log).includes('els_'))
   const dir = join(home, '.every-lost-ship')
   const file = join(dir, 'profile.json')
@@ -112,6 +117,12 @@ test('sharing requires opt-in at both steps and supports withdrawal', async (t) 
   assert.equal(result.points, 2)
   const log = await volunteer(['log'])
   assert.equal(log.work[0].points, 2)
+  assert.equal(log.work[0].claim_type, 'tow_time')
+  assert.equal(log.work[0].claim_value, '14:30')
+  assert.equal(log.work[0].is_main, 1)
+  assert.equal(log.work[0].status, 'candidate')
+  assert(result.milestone)
+  assert.equal(log.work[0].milestone, result.milestone)
   assert(log.alias && !log.github)
   assert.equal(result.url, 'https://everylostship.com/finding/' + result.receipt)
   assert(!(await volunteer(['hide', result.receipt])).posted)
@@ -129,6 +140,10 @@ test('invalid inputs make no requests, and account linking requires a separate u
     ['start', '--url', 'https://example.com'],
     ['start', '--ship', 'https://example.com'],
     ['find', 'https://example.com'],
+    ['leads', '--region', 'https://example.com'],
+    ['leads', '--after', 'els_p_' + 'f'.repeat(32)],
+    ['leads', '--share'],
+    ['leads', '--topic', 'anything'],
     ['link', 'https://example.com'],
     ['report', '--share'],
     ['log'],
@@ -138,4 +153,64 @@ test('invalid inputs make no requests, and account linking requires a separate u
   const { challenge } = await volunteer(['challenge'])
   assert.match(challenge, /^everylostship\.com\/verify\/[a-f0-9]{32}$/)
   assert.deepEqual(requests, ['join', 'me'])
+})
+
+test('browse open questions by region and start an original case by ID', async (t) => {
+  const { requests } = setup(t)
+  const dates = await volunteer(['leads', '--topic', 'date'])
+  assert(dates.items.length && dates.items.every((item) => item.topic === 'date'))
+  const first = await volunteer(['leads', '--region', 'North Atlantic'])
+  assert(first.items.length > 0 && first.after)
+  const second = await volunteer(['leads', '--region', 'North Atlantic', '--after', String(first.after)])
+  const combined = [...first.items, ...second.items]
+  assert(
+    combined.every(
+      (item) => item.region === 'North Atlantic' && item.question && item.ship === 'w:' + item.slug,
+    ),
+  )
+  assert.equal(new Set(combined.map((item) => item.slug)).size, combined.length)
+  const found = await volunteer(['find', 'Albert Soper'])
+  const item = found.items.find((x) => x.caseId === 'soper')
+  assert.equal(item.url, '/case/soper')
+  assert.deepEqual(requests, ['leads', 'leads', 'leads', 'wrecks'])
+  assert.equal(item.ship, item.caseId)
+  const task = await volunteer(['start', '--ship', item.ship])
+  assert.equal(task.ship, item.caseId)
+  assert((await volunteer(['stop'])).stopped)
+})
+
+test('a shared inconclusive attempt exposes only a count, category and gap, and can be withdrawn', async (t) => {
+  const { env } = setup(t)
+  const task = await volunteer(['start', '--ship', ship, '--share'])
+  assert.equal(task.methods.registry, 'Ship registers')
+  const body = {
+    assignment: task.assignment,
+    verdict: 'inconclusive',
+    reasoning: 'These private search notes explain why the registry could not give a time for the tow.',
+    attempted: 'registry',
+    gap: 'dates',
+  }
+  const submit = (patch) => volunteer(['report', '--share'], JSON.stringify({ ...body, ...patch }))
+  await assert.rejects(submit({ attempted: 'private search details' }), /attempted/)
+  await assert.rejects(submit({ verdict: 'supports' }), /attempted/)
+  await assert.rejects(submit({ claim_type: 'tow_time' }), /fields/)
+  const result = await submit()
+  assert(result.recorded && !result.posted && !result.url)
+  const log = await volunteer(['log'])
+  assert.equal(log.work[0].sharedMethod, 1)
+  assert.equal(result.points, 0)
+  const publicLog = async () => {
+    const res = await worker.fetch(new Request('https://everylostship.com/api/case/' + ship), env)
+    const data = await res.json()
+    for (const hidden of [result.receipt, log.alias, body.reasoning])
+      assert(!JSON.stringify(data).includes(hidden))
+    return data.attempts
+  }
+  const expected = [{ attempted: 'registry', gap: 'dates', n: 1 }]
+  assert.deepEqual(await publicLog(), expected)
+  await volunteer(['hide', result.receipt])
+  assert.deepEqual(await publicLog(), [])
+  assert(!(await volunteer(['log'])).work[0].sharedMethod)
+  await volunteer(['restore', result.receipt])
+  assert.deepEqual(await publicLog(), expected)
 })

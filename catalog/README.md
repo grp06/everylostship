@@ -60,6 +60,7 @@ python3 -B catalog/build.py \
   --extras "$extras" --out "$out"
 python3 -B catalog/pack.py "$out"
 python3 -B catalog/export.py "$out/catalog.sqlite" --edition 2026-12-14 --out "$root/downloads"
+python3 -B catalog/anomalies.py "$out/catalog.sqlite" --check
 cmp "$out/fixture.sql" catalog/fixture.sql
 cmp "$out/manifest.json" catalog/manifest.json
 cmp "$out/counts.json" catalog/counts.json
@@ -91,6 +92,20 @@ A changed download fails before publication. Review the publisher's terms, editi
 `--previous` records added, changed and removed slugs in `diff.json`. A missing slug stops the build after writing the diff. Compare those records offline. Reordering repeated identical labels can change which observation carries a suffix. For a verified correction, map the **newly generated public slug to the old public slug** in `KEEP_SLUG` in `build.py`. Re-run with `--previous`. The corrected row should now appear as changed. A stale exception or a duplicate primary key fails. Preserve the original slug for an edited feature, add former names to its aliases and keep source matches exact. Never reuse a retired slug for a different incident. When creating a feature from existing pages, add the old slugs to its `redirects` array. Check all changed destinations and contributor history before release.
 
 When adding a collection, add the pinned input and parser, a reviewed broad region, reuse terms, attribution, source-specific tests and a new export entry. Ensure the catalog and download allowlists agree. Verify one example through search and export before processing the complete file. Check the public projection offline for identifiers or locations embedded in labels, even when the field looks safe. Keep private material out of tests.
+
+## Find research questions
+
+[anomalies.py](anomalies.py) compares the public UK Hydrographic Office and Wikipedia list records for 1891 through 2000, the years covered by our Lloyd’s casualty return searches. It takes a name and year only when each collection has a single eligible entry. It skips featured ships, the project’s archive study, redirected or grouped entries, unclear names, incomplete dates and unrecognized flags.
+
+- A date question needs matching flags and dates one to seven days apart. A difference can mean the first report and the final loss describe different events.
+- A flag question needs matching dates and two different national flag labels after harmonizing common spellings. A registry, an owner and a wartime operator can come from three different countries.
+- A possible namesake needs different flags, dates at least 30 days apart and different broad regions. The records remain separate in every case.
+
+[anomalies.json](anomalies.json) lists pairs in descending priority. The score rewards agreement on the region, distinctive names, a specific vessel type, a narrow date gap or a specific event to look up. It only sets the order of work. The two public slugs identify the pages to compare. Each slug occurs once across the entire queue. For the first edition the script found 336 date questions, 42 flag differences and four potential namesakes.
+
+[HMS Falmouth](https://everylostship.com/wrecks/falmouth-1916-62f182a5f09c) shows how a lead can change. [Newbolt’s naval history](https://www.naval-history.net/WW1Book-RN4a.htm) describes the cruiser still moving overnight. [The U-boat attack table](https://uboat.net/wwi/ships_hit/2116.html) dates the damage to 19 August 1916 and the sinking to 20 August. That chronology fits both dates. We still don’t know why each cataloger chose one. The project reading keeps the original comparison, cites both sources and asks for the time of the first tow. Recheck it if either record changes.
+
+Run `python3 -B catalog/anomalies.py "$out/catalog.sqlite"` to update the queue after a catalog or study change. Review the diff and run `python3 -B -m unittest catalog.test_anomalies`. This checks every published question against both public downloads. It cannot settle which source is right. Look for independent records before drawing conclusions.
 
 ## Verify and release a new edition
 

@@ -17,3 +17,5 @@ jobs:
       - run: python3 -B -m unittest discover -s catalog
       - run: python3 -B -m unittest discover -s tests
       - run: python3 -B research/trial.py
+      - run: python3 -B -m unittest discover -s research/prospective
+      - run: python3 -B research/prospective/score.py

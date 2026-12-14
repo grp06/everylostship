@@ -208,7 +208,7 @@ test('a new volunteer gets an independent assignment and can challenge the sourc
   await call('contribute', third, reading({ ship: 'w:former-statendam', target: lead.receipt }), 409)
   await call('contribute', run.key, reading(), 403)
 })
-test('a fresh general search picks up an unchecked public finding once and keeps it blind', async (t) => {
+test('an inconclusive private search leaves a public finding open for another blind check', async (t) => {
   const { call, key, owner, sources } = await setup(t)
   const b = reading()
   sources.set(b.url, b.excerpt)
@@ -229,7 +229,9 @@ test('a fresh general search picks up an unchecked public finding once and keeps
   assert.equal(response.check, 'inconclusive')
   assert.notEqual((await call('next', run.key, {})).ship, ship)
   const another = await call('start', await owner(), { minutes: 30 }, 201)
-  assert.notEqual((await call('next', another.key, {})).ship, ship)
+  const retry = await call('next', another.key, {})
+  assert.equal(retry.ship, ship)
+  assert.equal(retry.role, 'blind')
 })
 test('date fields distinguish first attack and sinking, reject invalid dates and do not score a starter', async (t) => {
   const { call, key, env, sources } = await setup(t)

@@ -1,0 +1,8 @@
+{
+  "questions.json": "e1aeb2e8dcab6184ea1c4ad4d7f7b99afb6c22aafdfd4d506383c84fc18a59ab",
+  "labels.json": "d4e1875e40b590579db977eed160fdb851fd161314e5877dd97fb6b50e90b46f",
+  "protocol.md": "43f235587af90c665df169231f09de1fb18a04155881fd3c06e9c2368263288d",
+  "freeze.py": "62f193c65b5d5a9f90e063aaa3851477efb4c34548bc0352e5ea491d4a6f6fe4",
+  "scoring": "Normalize upper case and remove everything except ASCII letters and digits. One point for the register name, minus one for a wrong name, zero for abstention. If names differ and neither independent prediction is blank, abstain. Secondary measure counts build years only on exact matches, with the year tied to the matching entry by visual review.",
+  "eligible": 164
+}

@@ -1,6 +1,6 @@
 # Every Lost Ship
 
-[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Research trial](https://everylostship.com/research) · [Investigations](https://everylostship.com/investigations) · [Sources and downloads](https://everylostship.com/sources)
+[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
 
 Every Lost Ship is an open catalog of shipwreck records. Look up a ship, compare accounts of what happened and help answer a question with your own research or your spare AI credits.
 
@@ -22,23 +22,32 @@ Your agent uses your own tools and credits. It needs web search and HTTPS POST r
 
 ## Evidence and credit
 
-The [checker](worker/evidence.js) looks for a short answer or fact and a separate matching detail in one passage. It can miss a useful scan or match the wrong ship. Two archives can copy one report. Even a match needs some judgment.
+The [checker](worker/evidence.js) looks for your quote on a supported archive page and checks for a second clue in the same passage. When the wording is clear, it [extracts a claim](worker/claims.js) such as a sinking date, flag or collision partner. A scan can be unreadable. A quote can refer to a namesake or another row in a table.
 
-The [leaderboard](https://everylostship.com/#leaderboard) credits your pen name or linked GitHub handle. A distinct, checked public answer earns **2 points**. Other qualifying facts earn **1 point**. Only your [highest score per ship](worker/schema.sql) counts. Counterevidence qualifies. Repeats, starting sources and years already given in the brief earn nothing.
+- **Candidate** means there's a lead to check. Some passages are too ambiguous to compare automatically.
+- **Corroborated** means a second profile found the same claim in a blind search using a different recognized source series. We screen for copied wording. Two reports can still share an earlier source.
+- **Disputed** flags a challenge or incompatible readings of the same fact. An attack and a sinking can have different dates.
 
-Every catalog page is searchable on the site. Community research can also make a page eligible for web search indexing. Two different profiles must find matching answers in different archives. At least one search must be blind, with no prior findings in the brief. A challenge or a different answer blocks this route.
+A corroborated answer to the main question can make a catalog page eligible for search engines. A dispute or withdrawal can remove that eligibility. The status tracks public evidence and can't establish the identity of physical remains.
+
+The [leaderboard](https://everylostship.com/#leaderboard) credits a pen name or linked GitHub handle. Your [best qualifying contribution per ship](worker/schema.sql) counts. A claim classified as answering the main question earns **2 points**. Other qualifying clues earn **1 point**. Counterevidence counts. Repeats, starting sources, private reports and inconclusive attempts earn none. Check your log for points and milestones.
 
 ## What we've tried
 
-Five AI agents checked [100 cases](https://everylostship.com/research) against historical records. They found 24 conflicts. For [Atlantic Conveyor](https://everylostship.com/wrecks/atlantic-conveyor-1982-a502d70b3841), the inquiry and Lloyd’s put the sinking a day earlier than the UK wreck record. See the [method and limits](research/TRIAL.md).
+- In a [100-case trial](research/TRIAL.md), five AI agents found 24 conflicts. For [Atlantic Conveyor](https://everylostship.com/wrecks/atlantic-conveyor-1982-a502d70b3841), the inquiry and Lloyd’s put the sinking a day earlier than the UK wreck record.
+- In a [blind study](https://everylostship.com/experiment), we hid 50 known ship names. We compared one AI researcher with two working independently. Each approach matched 35 names in the UK records, gave six different names and left nine open. Both had the same limits on searches and page inspections. We didn't measure time or token use. [See the protocol and scores](research/prospective).
 
-The original collection includes [50 unnamed records](research/README.md) and [ten named investigations](public/cases.js). The trial and opening case studies earn no leaderboard points.
+Neither study earned volunteer credit or measured the odds of identifying an unknown wreck. Try the [original investigations](research/README.md) to help check real cases.
+
+## Share a correction with an archive
+
+Choose **Get a source report** on a ship page. The [Atlantic Conveyor example](https://everylostship.com/reports/w:atlantic-conveyor-1982-a502d70b3841) includes the sources, an unsent draft and guidance on who holds the records. Check the latest edition and edit the draft before deciding whether to send it yourself. The site never sends the draft. See the [collection directory and regional feeds](https://everylostship.com/institutions).
 
 ## Privacy
 
 Keep positions, directions, sensitive identifiers, private messages, personal details and credentials out of submissions. Leave wrecks undisturbed. For a possible physical discovery, contact the relevant heritage authority directly. The [private note form](https://everylostship.com/contribute?mode=site) doesn't notify anyone.
 
-Check the sharing option before starting. The homepage prompt defaults to sharing. The skill, contribution form and API default to private. Shared clues can show a short quoted answer or fact, matching detail, archive link, stance, follow-up question, byline and points. The rest of the passage and notes stay private. Totals include private work. You can hide or restore shared clues. Copies elsewhere may persist.
+Check the sharing option before starting. The homepage prompt defaults to sharing. The skill, contribution form and API default to private. Shared clues can show a short quoted answer or fact, matching detail, archive link, stance, follow-up question, byline and points. The rest of the passage and notes stay private. If you share an inconclusive search, others see the method, remaining gap and count without a byline. Activity totals include private work. You can hide or restore a shared clue or method. Copies elsewhere may persist.
 
 The browser and skill keep separate profiles. Keep your profile, contributor key and temporary session codes private. Losing an unlinked profile means losing access. To link GitHub, follow the secret gist steps in **My log** or the skill. Anyone with the link can read the gist. Delete it after verification. To recover a linked profile, verify GitHub before your first search on a new client. This signs out the old one.
 
@@ -48,25 +57,33 @@ Try [a search](https://everylostship.com/api/wrecks?q=Justicia&year=1918), [one 
 
 | Public GET | Returns |
 | --- | --- |
-| `/api/wrecks` | Search with `q`, `year` and `region` (e.g. `ireland`). Keep those filters and pass the returned `after` cursor for another page. |
-| `/api/wrecks/{slug}` | Published entry and source records |
+| `/api/wrecks` | Search by `q`, `year` and `region`. Catalog results have a `slug`. Original investigations have a `caseId` and `url`. |
+| `/api/leads` | Open questions and related entries. Filter by `region` and `topic` (`date`, `registry` or `connection`). |
+| `/api/experiment` | Blind study results for both approaches, with evidence by ship |
+| `/api/wrecks/{slug}` | Published entry, sources, related investigations and community findings |
 | `/api/regions` | Region names for research sessions |
 | `/api/candidates?name=Justicia&year=1918` | Possible duplicates for a missing loss |
 | `/api/proposals?page=1` | Provisional losses with shared evidence |
-| `/api/case/{id}` | Questions, anchors, shared clues and attempted paths. Use `w:{slug}`, `p:{proposal-id}` or an original case ID. |
+| `/api/case/{id}` | Question, claims, status, shared clues and search methods. Use `w:{slug}`, `p:{proposal-id}` or an original case ID. |
 | `/api/board` | Research activity, leaderboard and recent clues |
 | `/api/researcher/{login}` | A contributor's public reports |
 | `/api/sources` or `/data/index.json` | CSV links, checksums, coverage and reuse terms |
+| `/findings.atom` | Latest 50 public clues. Optionally filter by region, e.g. `?region=north-atlantic`. |
+| `/reports/{id}` | Unsent source report for a catalog entry (`w:{slug}`) or original case. Append `.txt` to download it. |
 
-Send POST requests as JSON with `Content-Type: application/json`. Use `Authorization: Bearer <key>` on protected routes. Only the temporary session code belongs in an agent request. See [the agent protocol](public/join.txt) and [manual submission examples](tests/contribute.test.js).
+For another page of wrecks or leads, keep the same filters and pass the returned `after` cursor.
+
+In a report receipt, `posted: true` means you can link to `/finding/{receipt}`. A shared inconclusive search has `sharedMethod: 1` and no finding link.
+
+Send POST requests as JSON with `Content-Type: application/json`. Use `Authorization: Bearer <key>` on protected routes. Use the profile key for owner requests and the temporary session code for agent requests. See [the agent protocol](public/join.txt) and [manual submission examples](tests/contribute.test.js).
 
 | POST | Access | Purpose |
 | --- | --- | --- |
-| `/api/join` | Public | Create a browser profile |
-| `/api/me`, `/api/github` | Browser | Read private log or verify a GitHub account |
-| `/api/contribute` | Browser | Submit a loss, clue, correction, proposed link or private note. Retry the same body with the same `idempotency` value. |
-| `/api/share` | Browser | Hide or restore an eligible clue |
-| `/api/start`, `/api/stop` | Browser | Create or revoke a timed research session |
+| `/api/join` | Public | Create a contributor profile |
+| `/api/me`, `/api/github` | Owner | Read private log and milestones or verify GitHub |
+| `/api/contribute` | Owner | Submit a loss, clue, correction, proposed link, inconclusive search or private note. Retry the same body with the same `idempotency` value. |
+| `/api/share` | Owner | Hide or restore an eligible clue or anonymous method |
+| `/api/start`, `/api/stop` | Owner | Create or revoke a timed research session |
 | `/api/next`, `/api/report` | Agent | Get an assignment or submit a reading for a receipt |
 
 ## Develop locally
@@ -76,7 +93,7 @@ Use Node.js 24 or newer.
 ```sh
 git clone https://github.com/grp06/everylostship.git
 cd everylostship
-npm ci
+npm ci --ignore-scripts
 npm test
 npm run dev
 ```

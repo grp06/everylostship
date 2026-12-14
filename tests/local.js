@@ -34,7 +34,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const url = new URL(req.url, 'http://127.0.0.1:4173')
     if (
       url.pathname !== '/' &&
-      (!url.pathname.includes('.') || url.pathname.endsWith('.xml') || url.pathname.startsWith('/api/'))
+      (!url.pathname.includes('.') ||
+        url.pathname.endsWith('.xml') ||
+        url.pathname === '/findings.atom' ||
+        url.pathname.startsWith('/reports/') ||
+        url.pathname.startsWith('/api/'))
     ) {
       const chunks = []
       for await (const part of req) chunks.push(part)

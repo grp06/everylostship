@@ -7,14 +7,29 @@ import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { database } from './local.js'
 import { block, fold, record, search } from '../worker/library.js'
+import { cases, studies } from '../public/cases.js'
+import { caseAliases, connections, casesForSlug, slugsForCase } from '../public/connections.js'
+import { investigations } from '../worker/questions.js'
+import prospective from '../research/prospective/results.json' with { type: 'json' }
 import worker from '../worker/index.js'
 
 // Build an actual edition. No network requests, raw publisher files or live database.
-function edition(t) {
+function edition(t, reports = []) {
   const dir = mkdtempSync(join(tmpdir(), 'ship-search-'))
   const db = new DatabaseSync(join(dir, 'catalog.sqlite'))
   db.exec(readFileSync('catalog/fixture.sql', 'utf8'))
   const add = db.prepare('INSERT INTO wrecks VALUES(?,?,?,?,?,?,?)')
+  for (const { slug, name, year } of reports) {
+    add.run(
+      slug,
+      name,
+      year,
+      'North Atlantic',
+      'Ship',
+      fold(name),
+      JSON.stringify({ sources: [{ id: 'ukho' }] }),
+    )
+  }
   const put = (slug, name, detail = {}) =>
     add.run(
       slug,
@@ -111,4 +126,56 @@ test('redirects keep their old URLs out of search, comparisons and assignment po
     assert(!pool.includes('old') && !pool.includes('story'))
     assert.equal(pool.length, new Set(pool).size)
   }
+})
+
+test('archive studies come before namesakes and remain unique across page sizes', async (t) => {
+  const extra = prospective.cases.filter((r) => r.built && r.page && r.url && !investigations.has(r.slug))
+  const reports = [...investigations.values(), ...extra]
+  const env = edition(t, reports)
+  for (const { slug, name, year } of reports) {
+    for (const q of [name, name.replace(/\s*\(.+\)$/, '')]) {
+      const hits = await search(env, { q, year })
+      assert.equal(hits.items[0].slug, slug)
+      assert.equal(hits.items[0].source, 'ukho')
+      assert(hits.items[0].study)
+      assert.equal(hits.items.length, 1)
+    }
+  }
+  const find = async (limit) => {
+    const items = []
+    let after = ''
+    do {
+      const page = await search(env, { year: 1978, includeCases: true, limit, after })
+      items.push(...page.items.map((item) => item.slug || item.caseId))
+      after = page.after
+    } while (after && items.length < 200)
+    assert.equal(new Set(items).size, items.length)
+    return items
+  }
+  const expected = await find(50)
+  assert.deepEqual(await find(1), expected)
+  assert.deepEqual(await find(7), expected)
+  assert.equal(
+    expected.length,
+    reports.filter((r) => r.year === 1978).length + cases.filter((c) => c.year === 1978).length,
+  )
+})
+
+test('investigations can be found by candidate, alias or brief but cannot stand in for a registered loss', async (t) => {
+  const env = edition(t)
+  for (const { id, year, name } of cases) {
+    for (const q of [name, studies[id]?.candidate, ...(caseAliases[id] || [])].filter(Boolean)) {
+      const unified = await search(env, { q, year, includeCases: true })
+      assert.equal(unified.items[0].caseId, id, q)
+      assert.equal(unified.items[0].url, '/case/' + id)
+      assert(!unified.items[0].slug)
+      assert(!(await search(env, { q, year })).items.some((x) => x.caseId))
+    }
+  }
+  for (const [id, slugs] of Object.entries(connections)) {
+    assert(cases.some((c) => c.id === id))
+    assert.deepEqual(slugsForCase(id), slugs)
+    for (const slug of slugs) assert(casesForSlug(slug).includes(id))
+  }
+  assert.deepEqual(casesForSlug('hebe-1916-2a8152269a7d'), []) // October namesake
 })
