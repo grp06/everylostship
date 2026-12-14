@@ -140,7 +140,8 @@ export const cases = [
     story:
       'A Blackpool excursion steamer was taken into naval service and lost in 1917. Civilian plans preserve the machinery layout. Wartime changes could make that layout misleading. The ship carried the British official number 104238.',
     sources: [
-      ['Mercantile Navy List', 'https://www.crewlist.org.uk/images/MNL1915/MNL1915_0481.gif'],
+      ['1910 register, p. 416', 'https://www.crewlist.org.uk/images/MNL1910/MNL1910_0416.gif'],
+      ['1915 register, p. 481', 'https://www.crewlist.org.uk/images/MNL1915/MNL1915_0481.gif'],
       [
         'Engineering drawing',
         'https://archive.org/details/sim_engineer_july-5-december-27-1895_80/page/n460/mode/1up',
@@ -155,7 +156,7 @@ export const cases = [
       [
         'power',
         'The ship’s registered engine power before requisition was 350 nominal horsepower.',
-        'Compare 1915 registry with contemporary descriptions of Laird Brothers yard 605. Separate nominal and indicated power.',
+        'The 1910 register gives “350 Pa.” Can a contemporary source explain what the rating means? Check Laird Brothers yard 605 and distinguish nominal from indicated horsepower.',
       ],
     ],
   },
