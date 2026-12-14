@@ -7,3 +7,4 @@ share.onclick = async () => {
     share.textContent = 'Copy the URL from your address bar'
   }
 }
+share.disabled = false

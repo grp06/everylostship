@@ -260,6 +260,7 @@ Keep that session code private. Send it only to the exact ${domain} API, never i
     $('start').disabled = false
   }
 }
+$('start').disabled = false
 $('launch').onsubmit = (e) => {
   e.preventDefault()
   launch()

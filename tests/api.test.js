@@ -2,7 +2,7 @@ import { compare } from '../worker/evidence.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { database } from './local.js'
-import worker from '../worker/index.js'
+import worker, { validate } from '../worker/index.js'
 import { cases, missions } from '../public/cases.js'
 function setup() {
   const DB = database()
@@ -36,13 +36,17 @@ const sample = (assignment, n, verdict = 'supports') => ({
   reasoning: 'Primary record contains the hull number as well as a date and shipyard.',
   caveat: 'The book gives only the date entered.',
 })
-test('each brief and source is identifiable', () => {
+test('each brief and source is identifiable', async () => {
   assert.equal(new Set(missions.map((m) => m.id)).size, missions.length)
   assert.equal(new Set(cases.map((c) => c.id)).size, cases.length)
   assert(cases.filter((c) => c.date).length >= 50)
   for (const c of cases) {
     assert.equal(missions.filter((m) => m.ship === c.id).length, 6)
     assert(missions.find((m) => m.ship === c.id).anchors.length)
+    await validate(
+      sample('test', 1),
+      missions.find((m) => m.ship === c.id),
+    )
     for (const a of c.sources) assert.equal(new URL(a[1]).protocol, 'https:')
   }
 })
