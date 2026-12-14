@@ -1,0 +1,9 @@
+.vercel/
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+.DS_Store
+coverage/
+*.sqlite*
+*.log

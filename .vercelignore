@@ -1,0 +1,14 @@
+.env*
+.git
+.dev.vars*
+.wrangler
+.github
+worker
+tests
+wrangler.toml
+node_modules
+package*.json
+README.md
+CONTRIBUTING.md
+LICENSE
+CREDITS.md

@@ -1,0 +1,19 @@
+name = "everylostship"
+main = "worker/index.js"
+compatibility_date = "2026-05-01"
+workers_dev = false
+routes = [ { pattern = "everylostship.com", custom_domain = true }, { pattern = "www.everylostship.com", custom_domain = true } ]
+preview_urls = false
+
+[vars]
+FRONTEND = "https://everylostship.vercel.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "everylostship"
+database_id = "ee0ae609-787c-449b-ac01-f4d14cb8c883"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "625381"
+simple = { limit = 60, period = 60 }
