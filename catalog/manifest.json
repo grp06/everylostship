@@ -1,0 +1,90 @@
+{
+  "fr": {
+    "accepted": 2066,
+    "credit": "Shom, https://dx.doi.org/10.17183/EPAVES_OBSTRUCTIONS. Adapted selection with normalized dates and vessel types.",
+    "edition": "2026-02-17",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "scope": "French waters including overseas territories. Wrecks layer only. Aircraft and unnamed sites excluded. Dates come from event descriptions.",
+    "selected": 2085,
+    "sha256": "9cfbc9f9503f263102ef355973d306e328da15a223c3be960a06f614ddd34a79",
+    "title": "Épaves et obstructions",
+    "total": 4787,
+    "url": "https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales/epaves.html"
+  },
+  "ie": {
+    "accepted": 12623,
+    "credit": "© Government of Ireland, National Monuments Service, Department of Housing, Local Government and Heritage. Names and dates normalized. Positions omitted.",
+    "edition": "June 2024",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Irish inventory of recorded and potential losses. Some entries draw on UKHO.",
+    "sha256": "ad657d26eb8a43824976ea1751538226c1af34626f680715667f255f108f2f0d",
+    "title": "Wreck Inventory of Ireland",
+    "total": 17981,
+    "url": "https://data.gov.ie/dataset/national-monuments-service-wreck-inventory-of-ireland"
+  },
+  "ns": {
+    "accepted": 4906,
+    "credit": "Maritime Museum of the Atlantic. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "edition": "2024-07-05",
+    "license": "Open Government Licence – Nova Scotia",
+    "licenseUrl": "https://novascotia.ca/opendata/licence.asp",
+    "scope": "Nova Scotia. Includes strandings and damage. January 1 is shown as a year only where the day may be a placeholder.",
+    "selected": 4909,
+    "sha256": "057579cc53bc3679cfac1c9ac24c6a6e94f1d4fc0f327902c673ba3ff8f6b8b3",
+    "title": "Marine Heritage Shipwrecks Database",
+    "total": 4939,
+    "url": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk"
+  },
+  "sa": {
+    "accepted": 685,
+    "credit": "Government of South Australia, Department for Environment and Water. Adapted from the Maritime Register XML.",
+    "edition": "2017-05-18",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "South Australia and adjacent waters. The extract includes relics. Only named vessels outside marked protected zones are selected.",
+    "selected": 685,
+    "sha256": "fc9cf9605d07a0f2294b76083a03303078dcb0da7fdc4463484327a55da75ff5",
+    "title": "South Australian Register of Historic Shipwrecks",
+    "total": 751,
+    "url": "https://data.sa.gov.au/data/dataset/maritime-register-relic-images"
+  },
+  "ukho": {
+    "accepted": 26253,
+    "credit": "Contains public sector information licensed under the Open Government Licence v3.0. UKHO does not endorse this project. Never use for navigation.",
+    "edition": "October 2026",
+    "license": "OGL v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "scope": "Worldwide wreck-category rows in the wrecks and obstructions file. Survey status describes the record, not the fate of the ship.",
+    "sha256": "9d02a418f08582dbd9eabd0b8821ec8a877649dfeb9c8a93f514491a01fa04cf",
+    "title": "UK Hydrographic Office",
+    "total": 69426,
+    "url": "https://www.admiralty.co.uk/access-data/marine-data"
+  },
+  "wa": {
+    "accepted": 142,
+    "credit": "Western Australian Museum. Adapted historical fields from the public WAM-002 service.",
+    "edition": "2026-12-14 snapshot",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Western Australia. A subset of the museum register. Only named, dated ship records from the public map service are included.",
+    "selected": 142,
+    "sha256": "1f1cd778516cd551bd32785752e9282566dab7e517803d5d56be11bf910010ad",
+    "title": "Shipwrecks (WAM-002)",
+    "total": 305,
+    "url": "https://catalogue.data.wa.gov.au/dataset/shipwrecks"
+  },
+  "wiki": {
+    "accepted": 221523,
+    "credit": "Wikipedia contributors, via Tristan Hotham’s World Shipwrecks extract. Names and dates normalized. Cause labels come from the extract.",
+    "edition": "1700–2025",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "scope": "Historical incidents including groundings, with strong 19th-century British coverage. Inclusion does not imply a total loss.",
+    "sha256": "8aae324cf67b1a2bdd7011ab09e9ef7834c0262047e82eb57450cd1cb40e29b8",
+    "title": "Wikipedia shipwreck lists",
+    "total": 243071,
+    "url": "https://github.com/Tristan-Hotham/world-shipwrecks"
+  }
+}

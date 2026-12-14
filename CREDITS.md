@@ -13,6 +13,24 @@ An original exquisitely detailed 19th-century steel engraving, a majestic three-
 
 </details>
 
+## Catalog sources and reuse
+
+The [Apache 2.0 license](LICENSE) applies to the software. Each catalog collection carries its own terms. The [downloads](https://everylostship.com/sources), [release manifest](public/data/index.json) and [data guide](public/data/README.txt) include attribution and license links. Use the [source manifest](catalog/manifest.json) for input editions and checksums.
+
+Every Lost Ship selected and normalized names, dates and historical fields, added broad regions where available and supplied page slugs. The downloads omit positions, source identifiers and raw notes. Retain the original credits, license links and modification notices. Share adaptations of CC BY-SA material under the same or a compatible license.
+
+| Collection | Credit and terms |
+| --- | --- |
+| [Lists of shipwrecks](https://en.wikipedia.org/wiki/Lists_of_shipwrecks) | Wikipedia contributors via Tristan Hotham’s [World Shipwrecks](https://github.com/Tristan-Hotham/world-shipwrecks) extract ([2026 release](https://doi.org/10.5281/zenodo.23850289)). Adapted list data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
+| [Wrecks and obstructions](https://www.admiralty.co.uk/access-data/marine-data) | UK Hydrographic Office. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). |
+| [Wreck Inventory of Ireland](https://data.gov.ie/dataset/national-monuments-service-wreck-inventory-of-ireland) | © Government of Ireland, National Monuments Service, Department of Housing, Local Government and Heritage. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| [Marine Heritage Shipwrecks Database](https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk) | Maritime Museum of the Atlantic. Contains information licensed under the [Open Government Licence – Nova Scotia](https://novascotia.ca/opendata/licence.asp). |
+| [Épaves et obstructions](https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales/epaves.html) | Shom, [doi:10.17183/EPAVES_OBSTRUCTIONS](https://dx.doi.org/10.17183/EPAVES_OBSTRUCTIONS). Adapted wreck selection under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
+| [South Australian Register of Historic Shipwrecks](https://data.sa.gov.au/data/dataset/maritime-register-relic-images) | Government of South Australia, Department for Environment and Water. Adapted from the Maritime Register XML under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| [Shipwrecks (WAM-002)](https://catalogue.data.wa.gov.au/dataset/shipwrecks) | Western Australian Museum. Adapted public historical fields under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+
+[Featured histories](catalog/features.json) cite their own sources. Historical research only. Never use these records for navigation. No endorsement by the source publishers is implied.
+
 ## The opening records
 
 The 50 [unnamed loss briefs](public/inventory.js) are adapted from the UK Hydrographic Office [Wrecks and Obstructions Text File](https://datahub.admiralty.co.uk/portal/home/item.html?id=60c0908526b844a68494c038a457e1a7), October 2026. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Historical research only. The UK Hydrographic Office does not endorse this project. Do not use these briefs for navigation.

@@ -1,0 +1,1239 @@
+[
+  {
+    "slug": "ss-justicia-1918",
+    "name": "SS Justicia",
+    "year": 1918,
+    "region": "Ireland",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Justicia",
+      "Statendam",
+      "HMT Justicia"
+    ],
+    "summary": "Justicia sank on July 20, 1918, a day after the first torpedo struck. A tug had taken the damaged liner in tow before another attack the next morning.",
+    "timeline": [
+      [
+        "9 July 1914",
+        "Harland & Wolff launched the ship in Belfast as Statendam. Britain requisitioned the unfinished liner and completed her as Justicia in 1917."
+      ],
+      [
+        "19 July 1918",
+        "On the voyage from Liverpool to New York, the liner came under attack. The tug Sonia took her in tow."
+      ],
+      [
+        "20 July 1918",
+        "Two more torpedoes struck in the morning. Justicia sank stern first shortly after noon. Sixteen crew members died."
+      ]
+    ],
+    "insight": "Ireland’s inventory gives July 19 as the loss date. The UK Hydrographic Office gives July 20 as the sinking date. A sketch in Greenwich shows the ship under tow, and the museum’s account puts each date in its place.",
+    "question": "When did Sonia take up the tow? Look for a dated entry in the tug’s log or an escort’s report.",
+    "links": [
+      [
+        "Royal Museums Greenwich",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-118103"
+      ],
+      [
+        "US Naval Institute, October 1918",
+        "https://www.usni.org/magazines/proceedings/1918/october/international-notes-naval-war-notes"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Justicia (SS)",
+        "1918-07-19"
+      ],
+      [
+        "ukho",
+        "JUSTICIA",
+        "1918-07-20"
+      ],
+      [
+        "wiki",
+        "Justicia",
+        "1918-07-19"
+      ]
+    ]
+  },
+  {
+    "slug": "rms-lusitania-1915",
+    "name": "RMS Lusitania",
+    "year": 1915,
+    "region": "Ireland",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Lusitania"
+    ],
+    "summary": "Lusitania sank in 18 minutes on May 7, 1915. A German torpedo hit the liner on her voyage from New York to Liverpool. People aboard felt a second explosion.",
+    "timeline": [
+      [
+        "1 May 1915",
+        "Captain William Turner took Lusitania out of New York with nearly 2,000 people aboard."
+      ],
+      [
+        "7 May 1915",
+        "U-20 fired on the liner. A second blast followed the impact. Imperial War Museums estimates that about 1,200 people died."
+      ]
+    ],
+    "insight": "The UK register includes two ships called Lusitania lost in 1915 alone. The May crossing, Turner’s name and the passenger liner’s route distinguish this ship from the November entry. Historians still debate what caused the second blast.",
+    "question": "Which witnesses at the inquiry described two separate sounds? Compare where they stood aboard the ship and the time they put between the sounds.",
+    "links": [
+      [
+        "Imperial War Museums",
+        "https://www.iwm.org.uk/history/18-minutes-that-shocked-the-world"
+      ],
+      [
+        "Board of Trade inquiry transcript",
+        "https://www.titanicinquiry.org/downloads/LusitaniaInquiry.pdf"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Lusitania (RMS)",
+        "1915-05-07"
+      ],
+      [
+        "ukho",
+        "LUSITANIA",
+        "1915-05-07"
+      ]
+    ]
+  },
+  {
+    "slug": "rms-carpathia-1918",
+    "name": "RMS Carpathia",
+    "year": 1918,
+    "region": "Ireland",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Carpathia"
+    ],
+    "summary": "Six years after bringing Titanic survivors to New York, Carpathia needed her own rescue. Three torpedoes hit the liner on July 17, 1918.",
+    "timeline": [
+      [
+        "18 April 1912",
+        "Carpathia arrived in New York with Titanic survivors and 13 of the lost liner’s lifeboats."
+      ],
+      [
+        "17 July 1918",
+        "The German submarine U-55 sank Carpathia during an Atlantic crossing."
+      ],
+      [
+        "20 July 1918",
+        "A New York newspaper reported that every passenger survived, but three firemen and two trimmers died in the engine room."
+      ]
+    ],
+    "insight": "Lloyd’s Register Foundation describes the sinking as having no loss of life. The contemporary newspaper separates passengers from crew. That distinction changes the answer to a deceptively simple question about who made it off the ship.",
+    "question": "Can a crew agreement or casualty return identify the five engine room workers reported killed?",
+    "links": [
+      [
+        "Lloyd’s Register Foundation",
+        "https://heritage.lrfoundation.org.uk/blogs/carpathia-the-ship-that-saved-titanic-survivors"
+      ],
+      [
+        "New York press report, Library of Congress",
+        "https://www.loc.gov/resource/sn83030431/1918-07-20/ed-1?sp=3"
+      ],
+      [
+        "Captain’s statements, University of Southern Maine",
+        "https://digitalcommons.usm.maine.edu/oml-morse-collection-gallery/357"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Carpathia (RMS)",
+        "1918-07-17"
+      ],
+      [
+        "ukho",
+        "CARPATHIA",
+        "1918-07-17"
+      ]
+    ]
+  },
+  {
+    "slug": "hms-curacoa-1942",
+    "name": "HMS Curacoa",
+    "year": 1942,
+    "region": "Ireland",
+    "kind": "Light cruiser",
+    "aliases": [
+      "Curacoa"
+    ],
+    "summary": "On October 2, 1942, the troopship Queen Mary collided with her escort, HMS Curacoa. The much larger liner cut the cruiser in two.",
+    "timeline": [
+      [
+        "Before the voyage",
+        "Queen Mary, a luxury liner in peacetime, had been painted grey for wartime service as a troopship."
+      ],
+      [
+        "2 October 1942",
+        "Queen Mary was zigzagging to evade attack as she caught up with Curacoa. The ships collided as the liner overtook her escort."
+      ],
+      [
+        "After the collision",
+        "Other vessels came to the rescue. Wartime secrecy delayed public reporting of the loss."
+      ]
+    ],
+    "insight": "Ireland’s wreck inventory has two entries for Curacoa on the same day. One describes the bow, the other the stern. Counting those entries as two shipwrecks would count the same crew twice.",
+    "question": "Which escort first picked up survivors? Compare its log with the time given in a survivor’s account.",
+    "links": [
+      [
+        "Naval Historical Society of Australia",
+        "https://navyhistory.au/ss-queen-mary-the-loss-of-hms-curacoa-1942"
+      ],
+      [
+        "Naval communications museum, collision account",
+        "https://www.commsmuseum.co.uk/publications/rmsqueenmary.pdf"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Curacoa (HMS) - bow",
+        "1942-10-02"
+      ],
+      [
+        "wiki",
+        "Curacoa",
+        "1942-10-02"
+      ],
+      [
+        "ie",
+        "Curacoa (HMS) - stern",
+        "1942-10-02"
+      ]
+    ]
+  },
+  {
+    "slug": "hms-laurentic-1917",
+    "name": "HMS Laurentic",
+    "year": 1917,
+    "region": "Ireland",
+    "kind": "Armed merchant cruiser",
+    "aliases": [
+      "Laurentic",
+      "SS Laurentic",
+      "Alberta"
+    ],
+    "summary": "The first White Star liner named Laurentic struck mines in January 1917 while carrying 3,211 gold bars to Halifax. Two different dates appear in the same Irish record.",
+    "timeline": [
+      [
+        "1909",
+        "Laurentic made her first crossing from Liverpool to Canada. The ship had been called Alberta while under construction."
+      ],
+      [
+        "1914",
+        "Canada took her into service as a troop transport. She later became an armed merchant cruiser."
+      ],
+      [
+        "25 January 1917",
+        "National Museums Liverpool dates the loss to this day. The ship sank in under an hour. The museum records 354 deaths."
+      ]
+    ],
+    "insight": "The UK and Irish date fields both say January 23. But the Irish entry’s own account puts Laurentic’s departure and loss on January 25, agreeing with the museum. Ireland draws on UK records, so the matching fields may share one source.",
+    "question": "What date appears in the first Admiralty loss report? Can a local rescue log independently date the sinking?",
+    "links": [
+      [
+        "National Museums Liverpool",
+        "https://www.liverpoolmuseums.org.uk/stories/centenary-of-sinking-of-white-star-lines-laurentic"
+      ],
+      [
+        "GG Archives, both White Star liners",
+        "https://www.ggarchives.com/OT/Ships/Laurentic.html"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Laurentic (SS)",
+        "1917-01-23"
+      ],
+      [
+        "ukho",
+        "HMS LAURENTIC",
+        "1917-01-23"
+      ],
+      [
+        "wiki",
+        "HMS Laurentic",
+        "1917-01-25"
+      ]
+    ]
+  },
+  {
+    "slug": "hms-laurentic-1940",
+    "name": "HMS Laurentic",
+    "year": 1940,
+    "region": "Ireland",
+    "kind": "Armed merchant cruiser",
+    "aliases": [
+      "Laurentic",
+      "SS Laurentic"
+    ],
+    "summary": "The Laurentic lost in November 1940 was the second White Star liner of that name. A distress call from the freighter Casanare brought her into the path of the same submarine.",
+    "timeline": [
+      [
+        "1927",
+        "A new Laurentic was launched ten years after the loss of her namesake. Passenger lists show the later ship carrying travelers between Liverpool and Canada."
+      ],
+      [
+        "1939",
+        "The passenger ship became an armed merchant cruiser."
+      ],
+      [
+        "3 November 1940",
+        "Laurentic responded to a call from Casanare. The submarine U-99 torpedoed both ships."
+      ]
+    ],
+    "insight": "Even a passenger list that gives the ship’s name and route can be ambiguous. GG Archives has lists for Laurentic sailing from Liverpool to Canada in both 1913 and 1928. The sailing date tells us which ship carried each passenger.",
+    "question": "Did the final torpedo hit before or after midnight? Look for the time and time zone recorded by a rescue ship.",
+    "links": [
+      [
+        "GG Archives",
+        "https://www.ggarchives.com/OT/Ships/Laurentic.html"
+      ],
+      [
+        "The Great Ocean Liners, Laurentic II",
+        "https://thegreatoceanliners.com/articles/laurentic-ii"
+      ],
+      [
+        "Naval History, British losses by date",
+        "https://www.naval-history.net/WW2BritishLossesbyDate1.htm"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Laurentic (SS)",
+        "1940-11-03"
+      ],
+      [
+        "wiki",
+        "Laurentic",
+        "1940-11-03"
+      ]
+    ]
+  },
+  {
+    "slug": "hms-audacious-1914",
+    "name": "HMS Audacious",
+    "year": 1914,
+    "region": "Ireland",
+    "kind": "Battleship",
+    "aliases": [
+      "Audacious"
+    ],
+    "summary": "A mine disabled HMS Audacious on October 27, 1914. The battleship stayed afloat long enough for the crew to leave and for the passenger liner Olympic to try to save the ship.",
+    "timeline": [
+      [
+        "Morning",
+        "Floodwater spread through the engine spaces. By 10 a.m. the engines had stopped."
+      ],
+      [
+        "Afternoon",
+        "Olympic took Audacious in tow, briefly. By 5 p.m. only 50 men remained aboard the battleship."
+      ],
+      [
+        "Evening",
+        "The last men left at 6.15 p.m. The ship capsized about two and a half hours later. An explosion sent debris onto the cruiser Liverpool, killing a petty officer."
+      ]
+    ],
+    "insight": "The loss remained an official secret until after the war. Royal Museums Greenwich thinks William Wyllie painted his rescue scene around the time the news finally became public. A date in the title of a painting can be years earlier than the work itself.",
+    "question": "Did an Olympic passenger record the tow that day? Compare a dated diary or photograph with the times in the rescue account.",
+    "links": [
+      [
+        "Royal Museums Greenwich",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-125966"
+      ],
+      [
+        "Imperial War Museums, photograph of the sinking",
+        "https://www.iwm.org.uk/collections/item/object/205196615"
+      ],
+      [
+        "November 1914 press report, Library of Congress",
+        "https://www.loc.gov/resource/sn85038485/1914-11-16/ed-1?sp=2"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Audacious (HMS)",
+        "1914-10-27"
+      ],
+      [
+        "ukho",
+        "HMS AUDACIOUS",
+        "1914-10-27"
+      ],
+      [
+        "wiki",
+        "Audacious",
+        "1914-10-27"
+      ]
+    ]
+  },
+  {
+    "slug": "tayleur-1854",
+    "name": "Tayleur",
+    "year": 1854,
+    "region": "Ireland",
+    "kind": "Clipper",
+    "aliases": [
+      "RMS Tayleur"
+    ],
+    "summary": "Tayleur left Liverpool for Melbourne on her first voyage. Two days later the iron clipper struck rocks in a storm and sank off Ireland.",
+    "timeline": [
+      [
+        "19 January 1854",
+        "Captain John Noble sailed with emigrants bound for Australia. The Irish inventory lists farm equipment and 40,000 roofing slates among the cargo."
+      ],
+      [
+        "21 January 1854",
+        "The crew’s estimate of the ship’s position proved wrong. In fog and heavy weather, they could not turn the clipper clear of danger."
+      ]
+    ],
+    "insight": "The University of Liverpool account gives 652 people aboard. Ireland’s inventory lists 458 passengers, 56 crew and 14 stewards. Even counting every steward separately gives only 528. A total from either account deserves a note about who it includes.",
+    "question": "Can you find the final embarkation list? Check whether children and stewards were counted separately from adults and crew.",
+    "links": [
+      [
+        "University of Liverpool",
+        "https://www.liverpool.ac.uk/~cmi//books/emigrant/tayleur.html"
+      ],
+      [
+        "Irish Maritime History, loss of Tayleur",
+        "https://lugnad.ie/tayleur-was-lost-at-lambay"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Tayleur",
+        "1854-01-21"
+      ],
+      [
+        "ukho",
+        "TAYLEUR",
+        "1854-01-21"
+      ]
+    ]
+  },
+  {
+    "slug": "rms-leinster-1918",
+    "name": "RMS Leinster",
+    "year": 1918,
+    "region": "Ireland",
+    "kind": "Mail steamer",
+    "aliases": [
+      "Leinster"
+    ],
+    "summary": "Leinster carried a working post office across the Irish Sea. On October 10, 1918, a torpedo struck the sorting room. Twenty-one postal workers died.",
+    "timeline": [
+      [
+        "1896",
+        "The City of Dublin Steam Packet Company’s mail steamer was built for the service between Kingstown, now Dún Laoghaire, and Holyhead."
+      ],
+      [
+        "10 October 1918",
+        "The first torpedo missed. The next hit the post office, and another hit the ship as people fled. The Postal Museum puts the time from first impact to sinking at twelve minutes."
+      ]
+    ],
+    "insight": "The Irish inventory lists 501 deaths among 771 people aboard. The Postal Museum warns that the official toll may be low. The National Maritime Museum of Ireland now lists 567 deaths among 806 people. Neither total belongs to the cutter Leinster, lost in 1868.",
+    "question": "Who was on duty in the sorting room? Compare the postal service’s staff roll with the ship’s casualty list.",
+    "links": [
+      [
+        "The Postal Museum",
+        "https://www.postalmuseum.org/blog/the-centenary-of-the-sinking-of-rms-leinster"
+      ],
+      [
+        "National Maritime Museum of Ireland",
+        "https://www.mariner.ie/Exhibition/rsm-leinster"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Leinster (RMS)",
+        "1918-10-10"
+      ],
+      [
+        "ukho",
+        "LEINSTER",
+        "1918-10-10"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-arabic-1915",
+    "name": "SS Arabic",
+    "year": 1915,
+    "region": "Ireland",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Arabic"
+    ],
+    "summary": "The White Star liner Arabic sank on August 19, 1915, one day into a voyage from Liverpool to New York. A passenger on B deck described seeing the track of a torpedo before hearing any warning.",
+    "timeline": [
+      [
+        "18 August 1915",
+        "Arabic sailed from Liverpool."
+      ],
+      [
+        "19 August 1915",
+        "Newspapers reported the loss while the fate of many aboard remained uncertain."
+      ],
+      [
+        "23 August 1915",
+        "The US ambassador in London sent Washington a summary that included an eyewitness statement and the company’s report of two American deaths."
+      ]
+    ],
+    "insight": "The date on the diplomatic cable is four days later than the sinking. The witness inside that document dates the sighting to about 9.30 a.m. on August 19. The report contains both a later official account and a much earlier moment on deck.",
+    "question": "Which independent witnesses gave a time for the first warning? Compare their signed statements with the B deck account.",
+    "links": [
+      [
+        "US Office of the Historian",
+        "https://history.state.gov/historicaldocuments/frus1915Supp/d752"
+      ],
+      [
+        "August 19 edition, Library of Congress",
+        "https://www.loc.gov/resource/sn85038411/1915-08-19/ed-1?sp=1"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Arabic (SS)",
+        "1915-08-19"
+      ],
+      [
+        "ukho",
+        "ARABIC",
+        "1915-08-19"
+      ],
+      [
+        "wiki",
+        "Arabic",
+        "1915-08-19"
+      ]
+    ]
+  },
+  {
+    "slug": "empress-of-britain-1940",
+    "name": "Empress of Britain",
+    "year": 1940,
+    "region": "Ireland",
+    "kind": "Ocean liner",
+    "aliases": [
+      "RMS Empress of Britain",
+      "SS Empress of Britain"
+    ],
+    "summary": "Empress of Britain survived an air attack and was taken in tow. A submarine sank the liner two days later, on October 28, 1940.",
+    "timeline": [
+      [
+        "26 October 1940",
+        "An aircraft bombed the ship at about 8.30 a.m. The liner caught fire."
+      ],
+      [
+        "28 October 1940",
+        "A U-boat torpedoed the damaged liner early in the morning. The British authorities announced the sinking that afternoon."
+      ],
+      [
+        "6 November 1940",
+        "A minister in the House of Commons set out the sequence of events and explained when the announcement was made."
+      ]
+    ],
+    "insight": "The parliamentary answer distinguishes three dates that can appear in searches for this ship. October 26 marks the fire, October 28 the sinking and November 6 the public explanation in Parliament.",
+    "question": "Which vessel first took the liner in tow, and when? Look for a dated entry in a tug or escort log.",
+    "links": [
+      [
+        "UK Parliament",
+        "https://api.parliament.uk/historic-hansard/commons/1940/nov/06/loss-of-steamship-empress-of-britain"
+      ],
+      [
+        "Polish Naval Museum, the rescue by Burza",
+        "https://muzeummw.pl/orp-burza-ratuje-ludzi-z-empress-of-britain"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Empress of Britain (SS)",
+        "1940-10-28"
+      ],
+      [
+        "ukho",
+        "EMPRESS OF BRITAIN",
+        "1940-10-28"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-falaba-1915",
+    "name": "SS Falaba",
+    "year": 1915,
+    "region": "Ireland",
+    "kind": "Passenger steamer",
+    "aliases": [
+      "Falaba"
+    ],
+    "summary": "On March 28, 1915, a torpedo hit Falaba while the crew was lowering the last lifeboat. The ship sank in under ten minutes. How much warning the passengers received became a matter of dispute.",
+    "timeline": [
+      [
+        "27 March 1915",
+        "The Elder Dempster passenger steamer left Liverpool for Sierra Leone."
+      ],
+      [
+        "28 March 1915",
+        "The submarine U-28 surfaced and issued warnings. Falaba’s crew began to abandon ship. National Museums Liverpool records 104 deaths."
+      ],
+      [
+        "May 1915",
+        "The body of American passenger Leon Thrasher was recovered after Lusitania sank. At first he was thought to have been aboard that later ship."
+      ]
+    ],
+    "insight": "Germany said passengers had 23 minutes to get off the ship. Britain said five. A US telegram records a steward’s account of a ten-minute warning by megaphone. The time promised and the time people actually had may have been quite different.",
+    "question": "Which event starts each estimate in the inquiry testimony? Find a timed account from someone aboard Falaba.",
+    "links": [
+      [
+        "National Museums Liverpool",
+        "https://www.liverpoolmuseums.org.uk/artifact/falaba"
+      ],
+      [
+        "US consul’s telegram, April 9, 1915",
+        "https://history.state.gov/historicaldocuments/frus1915Supp/d520"
+      ]
+    ],
+    "match": [
+      [
+        "ie",
+        "Falaba (SS)",
+        "1915-03-28"
+      ],
+      [
+        "ukho",
+        "FALABA",
+        "1915-03-28"
+      ],
+      [
+        "wiki",
+        "Falaba",
+        "1915-03-28"
+      ]
+    ]
+  },
+  {
+    "slug": "edmund-fitzgerald-1975",
+    "name": "Edmund Fitzgerald",
+    "year": 1975,
+    "region": "Great Lakes",
+    "kind": "Lake freighter",
+    "aliases": [
+      "SS Edmund Fitzgerald"
+    ],
+    "summary": "Edmund Fitzgerald disappeared in a Lake Superior storm on November 10, 1975. No one heard a distress call. All 29 people aboard died.",
+    "timeline": [
+      [
+        "9 November",
+        "The freighter left Superior, Wisconsin, for Detroit with 26,116 long tons of iron ore pellets. Captain Ernest McSorley kept in radio contact with another freighter, Arthur M. Anderson."
+      ],
+      [
+        "10 November, afternoon",
+        "McSorley reported a damaged rail, trouble with two vents and a list to one side."
+      ],
+      [
+        "10 November, about 7.15 p.m. EST",
+        "The freighter sank on Lake Superior. The US National Transportation Safety Board records no distress call heard by ships or shore stations."
+      ]
+    ],
+    "insight": "There was radio contact before the loss. The silence came when other ships might have expected a call for help. The messages tell us the crew knew about damage. They leave open how quickly the situation changed.",
+    "question": "Which entries in the Anderson’s log record damage reported directly by McSorley? Compare the original wording with later testimony.",
+    "links": [
+      [
+        "Great Lakes Shipwreck Historical Society",
+        "https://shipwreckmuseum.com/the-fateful-journey"
+      ],
+      [
+        "US National Transportation Safety Board",
+        "https://www.ntsb.gov/investigations/Pages/DCA76AM001.aspx"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Edmund Fitzgerald",
+        "1975-11-10"
+      ]
+    ]
+  },
+  {
+    "slug": "carl-d-bradley-1958",
+    "name": "Carl D. Bradley",
+    "year": 1958,
+    "region": "Great Lakes",
+    "kind": "Lake freighter",
+    "aliases": [
+      "SS Carl D. Bradley"
+    ],
+    "summary": "Carl D. Bradley broke apart on Lake Michigan on November 18, 1958. Four men climbed onto a life raft. Only two were still aboard when a Coast Guard crew found it the next morning.",
+    "timeline": [
+      [
+        "17 November",
+        "The freighter left Gary, Indiana, for Calcite, Michigan, in ballast. The forecast warned of a gale."
+      ],
+      [
+        "18 November",
+        "As the forward section rolled, four men jumped into the lake and surfaced beside a raft that had floated free."
+      ],
+      [
+        "19 November",
+        "The crew of the Coast Guard cutter Sundew spotted the raft and helped the two survivors aboard."
+      ]
+    ],
+    "insight": "A nearby ship saw a flash and its crew thought the Bradley had exploded. The raft survivors saw the hull break. Those are two different views of the same few moments, and the flash alone can’t establish what broke the ship.",
+    "question": "When did the crew on the other ship see the flash? Compare their testimony with the survivors’ sequence of events.",
+    "links": [
+      [
+        "US Coast Guard inquiry",
+        "https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/INV/docs/boards/carlbradley.pdf"
+      ],
+      [
+        "Presque Isle County Historical Museum",
+        "https://pichmuseum.org/carldbradley"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Carl D. Bradley",
+        "1958-11-18"
+      ]
+    ]
+  },
+  {
+    "slug": "daniel-j-morrell-1966",
+    "name": "Daniel J. Morrell",
+    "year": 1966,
+    "region": "Great Lakes",
+    "kind": "Lake freighter",
+    "aliases": [
+      "SS Daniel J. Morrell"
+    ],
+    "summary": "Daniel J. Morrell broke in two on Lake Huron in the early hours of November 29, 1966. The Coast Guard first heard the ship was overdue more than a day later. One man survived.",
+    "timeline": [
+      [
+        "28 November",
+        "The freighter entered Lake Huron on what was meant to be the last trip of the season. The ship was sailing in ballast from Buffalo to Minnesota."
+      ],
+      [
+        "29 November, about 2 a.m.",
+        "The hull broke in the storm. No distress message went out. Neither lifeboat was launched."
+      ],
+      [
+        "30 November, 12.15 p.m.",
+        "The Coast Guard’s rescue center in Cleveland received its first alert."
+      ]
+    ],
+    "insight": "The inquiry gives a gap of about 34 hours between the ship breaking up and the first alarm. The surviving watchman remembered a rough but otherwise ordinary evening watch. His account describes the hours before the rescue from the other side of that gap.",
+    "question": "What report was the Morrell expected to make next? Check company dispatch records against the time the Coast Guard received the alarm.",
+    "links": [
+      [
+        "Marine Board of Investigation, University of Wisconsin",
+        "https://asset.library.wisc.edu/1711.dl/27SDBX5PQW3WN8M/E/file-747d3.pdf?dl="
+      ],
+      [
+        "The survivor’s account, National Museum of the Great Lakes",
+        "https://nmgl.org/survivor-summer-1995"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Daniel J. Morrell",
+        "1966-11-29"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-eastland-1915",
+    "name": "SS Eastland",
+    "year": 1915,
+    "region": "Great Lakes",
+    "kind": "Passenger steamer",
+    "aliases": [
+      "Eastland",
+      "USS Wilmette"
+    ],
+    "summary": "Eastland capsized in the Chicago River on July 24, 1915, as passengers gathered for a company picnic across Lake Michigan. More than 800 people died. The same ship later served in the US Navy.",
+    "timeline": [
+      [
+        "24 July 1915",
+        "Western Electric employees and their families were setting out for Michigan City, Indiana. Eastland rolled onto her side in Chicago."
+      ],
+      [
+        "21 November 1917",
+        "The US Navy acquired the former excursion steamer."
+      ],
+      [
+        "1918",
+        "Renamed Wilmette in February, the vessel entered service as a gunboat in September and trained sailors."
+      ]
+    ],
+    "insight": "This shipwreck has two very different paper trails. Court transcripts filed under Eastland cover the disaster. Naval service records filed under Wilmette pick up the story after the hull was raised.",
+    "question": "Which document records the hull’s transfer after the 1915 disaster? Look for an earlier sale or refit between the court proceedings and the Navy purchase.",
+    "links": [
+      [
+        "US National Archives, Chicago",
+        "https://www.archives.gov/chicago/holdings/eastland"
+      ],
+      [
+        "US Naval History and Heritage Command",
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wilmette.html"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Eastland",
+        "1915-07-24"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-kamloops-1927",
+    "name": "SS Kamloops",
+    "year": 1927,
+    "region": "Great Lakes",
+    "kind": "Lake freighter",
+    "aliases": [
+      "Kamloops"
+    ],
+    "summary": "Kamloops disappeared during a December 1927 blizzard on Lake Superior. A search began within days. Almost 50 years passed before divers saw the ship again.",
+    "timeline": [
+      [
+        "7–8 December 1927",
+        "A storm brought plunging temperatures and a blizzard. Kamloops failed to arrive at Fort William."
+      ],
+      [
+        "12 December 1927",
+        "The search began in earnest. One early hope was that the ship was trapped in ice."
+      ],
+      [
+        "May 1928",
+        "Fishermen reported finding bodies. Newspapers described pieces of the ship and a flag with her name on it."
+      ],
+      [
+        "August 1977",
+        "Divers located the wreck during a systematic search."
+      ]
+    ],
+    "insight": "The loss list gives December 7. The National Park Service describes a storm spanning two days and a search that started later. The date in a list gives us a place to start looking for the last sighting.",
+    "question": "Which ship last saw Kamloops under way? Compare the date in its log with the interview the captain of Quedoc gave that December.",
+    "links": [
+      [
+        "National Park Service, search and newspaper accounts",
+        "https://www.nps.gov/articles/000/ss-kamloops-wreck-event.htm"
+      ],
+      [
+        "Isle Royale National Park, rediscovery",
+        "https://www.nps.gov/isro/learn/historyculture/ss-kamloops.htm"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Kamloops",
+        "1927-12-07"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-mont-blanc-1917",
+    "name": "SS Mont-Blanc",
+    "year": 1917,
+    "region": "Nova Scotia",
+    "kind": "Freighter",
+    "aliases": [
+      "Mont-Blanc",
+      "Mont Blanc"
+    ],
+    "summary": "On December 6, 1917, two ships collided in Halifax Harbour. A fire broke out on Mont-Blanc, the French ship carrying explosives. The crew escaped in lifeboats. About twenty minutes later, the ship exploded.",
+    "timeline": [
+      [
+        "7.30 a.m.",
+        "Mont-Blanc was heading to join a convoy. The Norwegian ship Imo was leaving to collect relief supplies for Belgium."
+      ],
+      [
+        "Just before 9.05 a.m.",
+        "After the collision with Imo and a fire aboard Mont-Blanc, the explosion devastated part of Halifax."
+      ],
+      [
+        "December 1918",
+        "Officials closed a special register of deaths linked to the explosion. It contained 1,631 entries."
+      ]
+    ],
+    "insight": "The register included people who died later from injuries and illness. The provincial archives have since combined it with other evidence and public corrections. The number of names in one ledger tells us how officials counted deaths at the time.",
+    "question": "What did witnesses on Imo report between the collision and the explosion? Compare their inquiry testimony with accounts from Mont-Blanc.",
+    "links": [
+      [
+        "Maritime Museum of the Atlantic",
+        "https://maritimemuseum.novascotia.ca/what-see-do/halifax-explosion/halifax-explosion-infosheet"
+      ],
+      [
+        "Nova Scotia Archives, register of fatalities",
+        "https://archives.novascotia.ca/remembrance"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Mont-Blanc",
+        "1917-12-06"
+      ],
+      [
+        "ns",
+        "Mont Blanc",
+        "1917-12-06"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-atlantic-1873",
+    "name": "SS Atlantic",
+    "year": 1873,
+    "region": "Nova Scotia",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Atlantic"
+    ],
+    "summary": "The White Star liner Atlantic was bound for New York when her captain decided to put in at Halifax for coal. The ship ran ashore before she reached the port, early on April 1, 1873.",
+    "timeline": [
+      [
+        "20 March 1873",
+        "Atlantic sailed from Liverpool for New York."
+      ],
+      [
+        "31 March 1873",
+        "Concerned about how much coal was left, the captain diverted to Halifax."
+      ],
+      [
+        "1 April 1873",
+        "The ship wrecked on the Nova Scotia coast. Hundreds of passengers and crew died."
+      ]
+    ],
+    "insight": "Two captions in the Nova Scotia Archives give different death tolls. The entry for a Currier and Ives print gives 565. A caption for a photograph of the aftermath gives 547. Both describe the White Star liner, but neither explains the difference of 18.",
+    "question": "Can a passenger manifest and a separate crew return explain the gap between 547 and 565? Look for any groups omitted from one count.",
+    "links": [
+      [
+        "Nova Scotia Archives, Currier and Ives print",
+        "https://archives.novascotia.ca/shipwrecks/archives?ID=6"
+      ],
+      [
+        "Nova Scotia Archives, Notman Studio photograph",
+        "https://archives.novascotia.ca/shipwrecks/archives?ID=9"
+      ]
+    ],
+    "match": [
+      [
+        "ns",
+        "SS Atlantic",
+        "1873-04-01"
+      ]
+    ]
+  },
+  {
+    "slug": "ss-admella-1859",
+    "name": "SS Admella",
+    "year": 1859,
+    "region": "South Australia",
+    "kind": "Steamship",
+    "aliases": [
+      "Admella"
+    ],
+    "summary": "Admella struck a reef on August 6, 1859, on a voyage from Adelaide to Melbourne. Survivors clung to the remains of the steamer for days while word of the wreck traveled by foot, horse and telegraph.",
+    "timeline": [
+      [
+        "6 August 1859",
+        "The iron steamer struck the reef. Two seamen reached land and set out to find help."
+      ],
+      [
+        "The following week",
+        "The steamers Corio and Ladybird joined the rescue effort. A lifeboat called Portland eventually broke through the heavy seas to reach survivors."
+      ],
+      [
+        "27 August 1859",
+        "The first relief fund opened. Committees in South Australia and Victoria collected money for survivors and rescuers."
+      ]
+    ],
+    "insight": "The South Australian register records 89 deaths. The State Library’s account includes rescuers in that figure. A passenger list alone can’t tell the full story of who died.",
+    "question": "Which rescuers are included in the death toll? Compare relief fund payments to families with the casualty list for the voyage.",
+    "links": [
+      [
+        "State Library of South Australia, relief fund",
+        "https://www.slsa.sa.gov.au/admella-shipwreck-reward-and-relief-fund"
+      ],
+      [
+        "State Library of South Australia, rescue sketch",
+        "https://collections.slsa.sa.gov.au/resource/B+485"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Admella",
+        "1859-08-06"
+      ],
+      [
+        "sa",
+        "Admella",
+        "1859-08-06"
+      ]
+    ]
+  },
+  {
+    "slug": "star-of-greece-1888",
+    "name": "Star of Greece",
+    "year": 1888,
+    "region": "South Australia",
+    "kind": "Sailing ship",
+    "aliases": [],
+    "summary": "Star of Greece sailed from Port Adelaide with 16,000 bags of wheat for Britain. On July 13, 1888, people on shore watched the ship break up in heavy seas without the equipment to reach the crew.",
+    "timeline": [
+      [
+        "June 1888",
+        "The ship arrived in South Australia carrying a 22-ton gun. For the return voyage, the hold was loaded with wheat."
+      ],
+      [
+        "13 July 1888",
+        "Eleven crew members survived. They received care at the Seaview Hotel."
+      ],
+      [
+        "After the loss",
+        "More than a thousand people protested in Port Adelaide over cuts to rescue equipment and services."
+      ]
+    ],
+    "insight": "The state register leaves the number of deaths open at 17 or 18. The South Australian Maritime Museum counts 28 aboard and 11 survivors. Those figures support 17 deaths, the same number the History Trust gives.",
+    "question": "Does the crew agreement list 28 people at departure? Check the master’s name against the list to see whether the count includes him.",
+    "links": [
+      [
+        "History Trust of South Australia",
+        "https://collections.history.sa.gov.au/nodes/view/44145"
+      ],
+      [
+        "South Australian Maritime Museum, cargo",
+        "https://maritime.history.sa.gov.au/blog/part-one-dark-things-in-dark-places-a-grecian-beauty"
+      ],
+      [
+        "South Australian Maritime Museum, survivors",
+        "https://maritime.history.sa.gov.au/blog/shelter-at-the-seaview"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Star of Greece",
+        "1888-07-13"
+      ],
+      [
+        "sa",
+        "Star Of Greece",
+        "1888-07-13"
+      ]
+    ]
+  },
+  {
+    "slug": "lancastria-1940",
+    "name": "Lancastria",
+    "year": 1940,
+    "region": "French waters",
+    "kind": "Troopship",
+    "aliases": [
+      "RMS Lancastria",
+      "HMT Lancastria",
+      "HMS Lancastria"
+    ],
+    "summary": "Lancastria sank during the evacuation of western France on June 17, 1940. Thousands of troops and civilians had boarded the ship. The exact number remains uncertain.",
+    "timeline": [
+      [
+        "17 June, morning and afternoon",
+        "The former Cunard liner took on evacuees at Saint-Nazaire. She waited for other ships to finish loading so they could leave under escort."
+      ],
+      [
+        "About 3.45 p.m.",
+        "A German bomber attacked Lancastria. National Museums Liverpool describes four bombs hitting the ship."
+      ],
+      [
+        "Shortly after 4 p.m.",
+        "The ship sank. Many evacuees had only minutes to get clear."
+      ]
+    ],
+    "insight": "The liner was designed for 2,200 passengers. National Museums Liverpool estimates that at least 5,000 people had boarded, perhaps as many as 9,000. A ship’s passenger capacity is a poor guide to how many people she carried in an evacuation.",
+    "question": "Which units can be placed aboard from records made before the attack? Check embarkation notes against unit diaries and surviving roll calls.",
+    "links": [
+      [
+        "National Museums Liverpool, evacuation and captain’s report",
+        "https://www.liverpoolmuseums.org.uk/stories/hmt-lancastria-remembered"
+      ],
+      [
+        "National Museums Liverpool, wartime history",
+        "https://www.liverpoolmuseums.org.uk/stories/hmt-lancastria-remembered-75-years"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "HMS Lancastria",
+        "1940-06-17"
+      ],
+      [
+        "fr",
+        "LANCASTRIA",
+        ""
+      ]
+    ]
+  },
+  {
+    "slug": "olympic-bravery-1976",
+    "name": "Olympic Bravery",
+    "year": 1976,
+    "region": "French waters",
+    "kind": "Oil tanker",
+    "aliases": [],
+    "summary": "Olympic Bravery carried no cargo when she ran aground off Brittany in January 1976. When the tanker broke apart in March, oil still reached the shore. It came from the ship’s own fuel tanks.",
+    "timeline": [
+      [
+        "January 1976",
+        "The tanker left Brest for Norway. Repeated engine failures preceded the grounding. Tugs failed to refloat her."
+      ],
+      [
+        "12 March 1976",
+        "The owner agreed to have the fuel pumped out."
+      ],
+      [
+        "13 March 1976",
+        "A gale broke the ship apart. Fuel washed onto about four kilometers of coast."
+      ],
+      [
+        "May 1976",
+        "Crews heated the remaining fuel so it could be pumped out."
+      ]
+    ],
+    "insight": "The Finistère archives say 1,200 tonnes were aboard and 800 spilled. Cedre, the French pollution response center, gives 1,200 tonnes spilled and another 400 pumped out. The two accounts differ on how much fuel the ship carried to begin with.",
+    "question": "Can a fueling receipt from Brest or a salvage contractor’s pumping log settle how many tonnes were aboard at departure?",
+    "links": [
+      [
+        "Cedre, incident report",
+        "https://cedre.fr/en/resources/incident-information-sheets/olympic-bravery"
+      ],
+      [
+        "Archives départementales du Finistère",
+        "https://archives.finistere.fr/histoires-animees/expositions-numeriques/aff-mar-la-une/perte-de-lolympic-bravery-et-du-bohlen"
+      ]
+    ],
+    "match": [
+      [
+        "wiki",
+        "Olympic Bravery",
+        "1976-01-26"
+      ]
+    ]
+  },
+  {
+    "slug": "batavia-1629",
+    "name": "Batavia",
+    "year": 1629,
+    "region": "Western Australia",
+    "kind": "East Indiaman",
+    "aliases": [],
+    "summary": "The Dutch East India Company ship Batavia struck a reef on June 4, 1629. While a small party sailed for help, a group led by Jeronimus Cornelisz murdered more than a hundred survivors.",
+    "timeline": [
+      [
+        "4 June 1629",
+        "The ship was wrecked off Western Australia. Commander Francisco Pelsaert and other officers left in a small boat in search of water and help."
+      ],
+      [
+        "After 33 days",
+        "The party reached the city of Batavia, now Jakarta. Pelsaert was sent back aboard the rescue ship Sardam."
+      ],
+      [
+        "On their return",
+        "The rescuers learned of the killings. Pelsaert convened a court to try those accused."
+      ]
+    ],
+    "insight": "The Western Australian Museum gives 33 days for the outward trip in the small boat and 63 for Sardam to find the survivors. Getting a ship back to them took nearly twice as long as getting help.",
+    "question": "Which entries in the Sardam voyage records explain the delay? Compare the captain’s dates with Pelsaert’s journal.",
+    "links": [
+      [
+        "Western Australian Museum, history of Batavia",
+        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/batavia"
+      ],
+      [
+        "Australian National Maritime Museum",
+        "https://www.sea.museum/en/article/the-batavia-shipwreck-disaster"
+      ]
+    ],
+    "match": [
+      [
+        "wa",
+        "Batavia",
+        "1629-06-04"
+      ]
+    ]
+  },
+  {
+    "slug": "zeewijk-1727",
+    "name": "Zeewijk",
+    "year": 1727,
+    "region": "Western Australia",
+    "kind": "East Indiaman",
+    "aliases": [],
+    "summary": "When the Dutch ship Zeewijk wrecked in 1727, the survivors sent a longboat for help. It disappeared. They built another vessel from the wreck’s timbers and local wood and sailed it to Java.",
+    "timeline": [
+      [
+        "7 November 1726",
+        "Zeewijk left the Netherlands on her first voyage, with 208 people aboard."
+      ],
+      [
+        "9 June 1727",
+        "The ship ran aground off Western Australia. Much of the hull stayed intact for months."
+      ],
+      [
+        "March 1728",
+        "Eighty-eight people set out on the new vessel, Sloepie. Six died during the passage."
+      ],
+      [
+        "April 1728",
+        "Eighty-two people reached Batavia, now Jakarta."
+      ]
+    ],
+    "insight": "The museum’s account gives 88 survivors. The Dutch Australian Cultural Centre gives 82 arrivals. Counting people at departure and again after a month at sea explains the difference.",
+    "question": "Which date does the port register give for Sloepie’s arrival? Compare it with the day the survivors reported going ashore.",
+    "links": [
+      [
+        "Western Australian Museum, voyage and rescue",
+        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/zeewijk"
+      ],
+      [
+        "Dutch Australian Cultural Centre",
+        "https://dutchaustralianculturalcentre.com.au/archive/dutch-australian-history/maritime-history/voc-ship-the-zeewijk-1727"
+      ],
+      [
+        "Journal of Maritime Archaeology",
+        "https://link.springer.com/article/10.1007/s11457-020-09268-8"
+      ]
+    ],
+    "match": [
+      [
+        "wa",
+        "Zeewijk",
+        "1727-06-09"
+      ],
+      [
+        "wiki",
+        "Zeewijk",
+        ""
+      ]
+    ]
+  }
+]

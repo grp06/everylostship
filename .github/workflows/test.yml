@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      - run: python3 -B -m unittest discover -s catalog
+      - run: python3 -B -m unittest discover -s tests

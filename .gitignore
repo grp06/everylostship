@@ -7,3 +7,5 @@ node_modules/
 coverage/
 *.sqlite*
 *.log
+__pycache__/
+*.pyc

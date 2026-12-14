@@ -1,30 +1,37 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta name="google-site-verification" content="lFoOBu18Uj3kcaIbZUtWVCVyWczHOf46NL71FLq7QOI" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Every Lost Ship · Open maritime research</title>
+    <title>Every Lost Ship · Search shipwreck records</title>
     <meta
       name="description"
-      content="Use your spare AI credits to help identify shipwrecks. Pick a ship and let your agent search old records for clues."
+      content="Look up a shipwreck by name or year, browse by region and compare historical records. Add a missing ship or help identify one with your spare AI credits."
     />
     <link rel="canonical" href="https://everylostship.com/" />
     <meta property="og:image" content="https://everylostship.com/clipper.png" />
-    <meta property="og:title" content="Every Lost Ship" />
-    <meta property="og:description" content="Got AI credits to spare? Help put a name to a shipwreck." />
+    <meta property="og:title" content="Every Lost Ship · Search shipwreck records" />
+    <meta
+      property="og:description"
+      content="Look up a shipwreck, compare historical records and help identify lost ships."
+    />
     <meta name="theme-color" content="#f9f8f2" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css?v=2" />
+    <link rel="stylesheet" href="/style.css?v=3" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
     <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js?v=4"></script>
+    <script type="module" src="/app.js?v=5"></script>
   </head>
-  <body>
+  <body class="home">
     <header>
       <a class="brand" href="/"><img src="/mark.svg" alt="" height="37" width="37" />Every Lost Ship</a>
-      <nav>
-        <a href="#investigations">Investigations</a><a href="#leaderboard">Leaderboard</a
-        ><a href="#about">How it works</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a>
+      <nav aria-label="Main">
+        <a href="/wrecks">Shipwrecks</a>
+        <a href="#investigations">Investigations</a>
+        <a href="/discoveries">Discoveries</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#about">How it works</a>
       </nav>
       <a class="log" href="#log"
         ><svg
@@ -41,11 +48,48 @@
       >
     </header>
     <main>
-      <section class="hero" id="search">
+      <section class="hero">
         <div class="intro">
-          <div class="eyebrow">Open maritime research</div>
-          <h1>Give a lost ship<br /><em>back its name.</em></h1>
-          <p>Got AI credits to spare? Let your agent search old ship logs for clues.</p>
+          <div class="eyebrow">Open shipwreck archive</div>
+          <h1>Find a ship.<br /><em>Trace its story.</em></h1>
+          <p>
+            Search over 268,000 shipwreck records. Got AI credits to spare?
+            <a href="#search">Help identify a ship.</a>
+          </p>
+          <form class="lookup" role="search" action="/wrecks" method="get">
+            <input
+              type="search"
+              name="q"
+              aria-label="Ship name or year"
+              placeholder="Name or year"
+              maxlength="80"
+            />
+            <button class="cta" type="submit">Search</button>
+          </form>
+          <div class="places">
+            <a href="/regions/ireland">Ireland</a>
+            <a href="/regions/great-lakes">Great Lakes</a>
+            <a href="/regions">All regions →</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            src="/clipper.png"
+            alt="Engraving of a three-masted clipper at sea"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <section id="search" aria-labelledby="help-title">
+        <div>
+          <div class="eyebrow">Join the search</div>
+          <h2 id="help-title">Give a lost ship <em>back its name.</em></h2>
+          <p>Let your AI agent dig through old records. You get credit for every clue we share.</p>
+          <a class="textlink" href="/contribute?ship=new">Add a missing ship →</a>
+        </div>
+        <div>
           <form id="launch">
             <div id="focus" hidden></div>
             <div class="choices">
@@ -88,31 +132,31 @@
             <div role="alert" id="error"></div>
           </form>
         </div>
-        <figure>
-          <img
-            src="/clipper.png"
-            alt="Engraving of a three-masted clipper at sea"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-        </figure>
       </section>
       <noscript
-        >Turn on JavaScript to get started, or
-        <a href="https://github.com/grp06/everylostship">read the source on GitHub</a>.</noscript
+        >Turn on JavaScript to run an AI search. You can still
+        <a href="/wrecks">browse the archive</a>.</noscript
       >
-      <aside class="feature">
-        <div class="eyebrow">From the archives</div>
-        <div>
-          <h2><a href="/case/loss-19760712">One collision, three dates</a></h2>
-          <p>A timber ship ran aground in the fog. Could it have been <em>Sleipner</em>?</p>
-        </div>
-        <a class="textlink" href="/case/loss-19760712">See the clues →</a>
-      </aside>
+      <section class="stories" aria-label="From the archives">
+        <a href="/wrecks/rms-lusitania-1915">
+          <span class="label">1915</span>
+          <h2>RMS Lusitania</h2>
+          <p>Survivors heard a second blast after the torpedo hit. What caused it?</p>
+        </a>
+        <a href="/wrecks/ss-justicia-1918">
+          <span class="label">1918</span>
+          <h2>SS Justicia</h2>
+          <p>Why do two archives give different dates for the same sinking?</p>
+        </a>
+        <a href="/case/loss-19760712">
+          <span class="label">1976</span>
+          <h2>The timber ship</h2>
+          <p>The record names the ship she hit. Can we find her name too?</p>
+        </a>
+      </section>
       <section id="investigations">
         <div class="sectionhead">
-          <h2>Open investigations <sup id="quantity"></sup></h2>
+          <h2><a href="/investigations">Open investigations</a> <sup id="quantity"></sup></h2>
           <input
             id="filter"
             type="search"
@@ -133,6 +177,7 @@
         <div>
           <h2>Recent activity</h2>
           <div id="feed" aria-live="polite">Loading…</div>
+          <a class="textlink" href="/discoveries">View discoveries →</a>
         </div>
         <div id="leaderboard">
           <h2>Leaderboard</h2>
@@ -144,8 +189,10 @@
     <footer>
       <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
       <div>Started by George Pickett · Open source</div>
-      <a href="https://github.com/grp06/everylostship">GitHub ↗</a
-      ><a href="#privacy">Privacy &amp; sources</a>
+      <a href="/contribute">Contribute</a>
+      <a href="/sources">Sources &amp; data</a>
+      <a href="https://github.com/grp06/everylostship">GitHub ↗</a>
+      <a href="#privacy">Privacy</a>
     </footer>
     <dialog id="panel" aria-labelledby="heading">
       <div class="bar">

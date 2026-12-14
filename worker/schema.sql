@@ -54,3 +54,26 @@ SELECT *, CASE WHEN github_id IS NOT NULL AND starter=0 AND edition=1
  AND ROW_NUMBER() OVER(PARTITION BY ship,person ORDER BY starter,edition,finished,rowid_key)=1
  THEN 1 ELSE 0 END AS points
 FROM unique_clues;
+
+-- Save brief metadata alongside the original receipt, never in the mutable catalog.
+-- Manual submissions get a closed run. Their deterministic IDs prevent duplicate writes.
+CREATE TABLE IF NOT EXISTS submission (
+  id TEXT PRIMARY KEY REFERENCES work ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  name TEXT NOT NULL,
+  year INTEGER,
+  region TEXT NOT NULL,
+  linked TEXT,
+  payload_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS submission_kind ON submission(kind,year);
+-- Only build a provisional page while public evidence for the proposal remains.
+CREATE VIEW IF NOT EXISTS proposals AS
+WITH ranked AS (
+  SELECT n.ship,substr(n.ship,3) AS id,s.name,s.year,s.region,n.id AS receipt,
+         n.finished,n.github,n.alias,
+         ROW_NUMBER() OVER(PARTITION BY n.ship ORDER BY n.finished,n.rowid_key) AS rn
+  FROM submission s JOIN notebook n ON n.id=s.id
+  WHERE s.kind='new' AND n.ship LIKE 'p:%'
+)
+SELECT id,ship,name,year,region,receipt,finished,github,alias FROM ranked WHERE rn=1;

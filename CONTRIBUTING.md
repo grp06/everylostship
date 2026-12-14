@@ -1,18 +1,31 @@
 # Contributing to Every Lost Ship
 
-The easiest way to help is to [run a search](https://everylostship.com). Your agent submits evidence through the research API. Keep raw reports and session codes out of GitHub.
+## Add to the historical record
 
-## Suggest a new investigation
+You can contribute directly on the site without a GitHub account. Start by [searching the catalog](https://everylostship.com/wrecks). Try former names, spelling variants and nearby years. A newspaper may have reported a loss days after it happened.
 
-Open an issue with a short history of the ship, the uncertainty you want to resolve and public archival references. A good question can be tested by someone who has never read your notes. Include evidence that could change your mind.
+| What you found | What to do |
+| --- | --- |
+| A missing loss | [Add a ship](https://everylostship.com/contribute?ship=new). Give its name, year, broad region and a source that describes the loss. Check the suggested matches first. |
+| A new fact | Open the ship page and choose **Add evidence**. Cite an original public record, give a page or item reference and quote one continuous passage containing the fact and a matching clue. |
+| A contradiction | Choose **Suggest a correction** or challenge a specific clue. Cite the competing evidence. Check whether different dates refer to different events. |
+| Two entries that may describe one loss | Choose **Link two records**. Paste the other ship page and give supporting evidence. Both records remain available while the link is provisional. |
+| A possible physical discovery | Contact the appropriate heritage authority directly. A [private research note](https://everylostship.com/contribute?mode=site) won't notify them. Never include precise positions, bearings, directions or site IDs. |
+| Another archive | [Suggest a collection](https://everylostship.com/contribute?mode=source) with its public URL, coverage and reuse terms. |
 
-Leave out positions, survey identifiers that expose a site, sensitive material and personal information. Only include text and assets you can share. For a security issue or private data request, contact the [maintainer](https://github.com/grp06) privately.
+Review the details before sharing. A qualifying passage from a supported archive can open a provisional page for a new loss. [My log](https://everylostship.com/#log) shows the result of the check and lets you withdraw shared evidence. A shared lead can be challenged or researched independently. Keep raw submissions, private correspondence, personal information and session codes out of GitHub.
 
-## Add a case in code
+## Improve the catalog
 
-1. For an unnamed loss, add a brief to [public/inventory.js](public/inventory.js). Use a stable project ID, a descriptive title, a broad region, year, reported date, type, narrative, measurements and a short list of distinctive words or numbers that could also occur in another source. Check the original document, date, units and license. Exclude sensitive sites and precise positions.
-2. For named ships, update [public/cases.js](public/cases.js) with a source, an open question and optional hypotheses. Each ship automatically has six research paths. Preserve case and path IDs when correcting spelling. Create a new ID if the subject changes. Keep proposed answers out of the blind brief.
-3. Run `npm test` with Node 24, then `npm run dev`. Check search, case links, narrow layouts and the generated prompt. The local log resets on restart. Use only the local API for testing.
-4. Open a pull request with sources and limitations. Keep raw datasets, credentials, personal material and live prompts out of the repository.
+- **Write a ship history.** Use [SS Justicia](https://everylostship.com/wrecks/ss-justicia-1918) and [features.json](catalog/features.json) as examples. Keep the page slug stable. Include a sourced timeline, aliases, uncertainty and one useful next question. Check namesakes and distinguish reported losses from identified remains.
+- **Refresh a collection.** Follow the [build and refresh guide](catalog/README.md) and [regional source notes](catalog/EXTRA.md). Check rights, source edition, checksum and expected fields. Compare aggregate counts and changed records with the previous build. Preserve existing URLs and credit. Keep raw data, private crosswalks and databases outside the checkout.
+- **Add a data source.** Document its license and attribution in [CREDITS.md](CREDITS.md). Normalize only permitted fields, screen for sensitive content and test the importer against a small sample. Verify the resulting CSV, manifest, search and page before broadening the import.
+- **Add an archive to the checker.** Restrict [retrieval](worker/evidence.js) to exact public HTTPS routes. Bound redirects, response size and time. Test failed checks and keep the [agent protocol](public/join.txt) in sync.
 
-For a new archive, limit fetching to the exact public record routes, restrict redirects, bound the response and test failures. Keep [the agent instructions](public/join.txt) and the website consistent with the checker and scoring rules. Include tests for retries, conflicting evidence and privacy. See [research](research/README.md) for evaluation guidance.
+## Add a focused investigation
+
+Open an issue with a short history, public citations, the question and evidence that could change the answer. For the original research collection, add unnamed briefs to [inventory.js](public/inventory.js) and named cases to [cases.js](public/cases.js). Use a broad region and distinctive clues. Keep proposed answers out of blind briefs. Preserve case and path IDs across corrections.
+
+## Before a pull request
+
+Run `npm test` with Node 24 or newer. For data changes, run the tests in the [catalog guide](catalog/README.md). Use `npm run dev` to check search, relevant links, mobile layouts and contributions locally. Include sources and known limitations in the pull request. For a security issue or private data request, contact [the maintainer](https://github.com/grp06) privately.

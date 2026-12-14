@@ -738,27 +738,6 @@ figure img {
 .selected .choices {
   grid-template-columns: 1fr;
 }
-.feature {
-  display: grid;
-  grid-template-columns: 22% 1fr auto;
-  align-items: center;
-  gap: 22px;
-  padding: 34px 0;
-  border-top: 1px solid var(--ink);
-}
-.feature h2 {
-  font-size: 33px;
-}
-.feature h2 a {
-  text-decoration: none;
-}
-.feature p {
-  margin: 7px 0 0;
-  line-height: 1.5;
-  color: var(--soft);
-  max-width: 540px;
-  font-size: 15px;
-}
 #tabs {
   gap: 11px 22px;
   margin: 0 0 22px;
@@ -834,28 +813,7 @@ figure img {
 .dossier .cta {
   display: inline-flex;
 }
-@media (max-width: 950px) {
-  .feature {
-    grid-template-columns: 1fr auto;
-    gap: 12px 20px;
-  }
-  .feature .eyebrow {
-    grid-column: 1/-1;
-  }
-}
 @media (max-width: 770px) {
-  .feature {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    padding: 26px 0;
-  }
-  .feature h2 {
-    font-size: 29px;
-  }
-  .feature p {
-    font-size: 15px;
-  }
   .dossier {
     margin: 40px auto 60px;
   }
@@ -886,5 +844,177 @@ figure img {
   }
   nav {
     font-size: 12px;
+  }
+}
+
+/* Ship archive homepage */
+.home .hero {
+  padding: clamp(44px, 4vw, 62px) 0;
+}
+.home .intro > p,
+.home #search h2,
+.home #search p,
+.home .stories p {
+  text-wrap: balance;
+}
+.home .intro > p a {
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+}
+.home .intro > p a:hover {
+  color: var(--rust);
+}
+.home .lookup {
+  max-width: min(94%, 460px);
+  display: flex;
+  gap: 8px;
+}
+.home .lookup input {
+  flex: 1;
+  background: var(--white) url(/lens.svg) no-repeat left 15px center;
+  padding: 12px 10px 12px 43px;
+}
+.home .lookup button {
+  margin: 0;
+  width: auto;
+  padding: 14px 25px;
+}
+.home .places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 21px;
+  margin-top: 17px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.home #search {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  border-top: 1px solid var(--ink);
+  padding: 38px 0;
+}
+.home #search h2 {
+  margin-top: 19px;
+}
+.home #search p {
+  max-width: 425px;
+  color: var(--soft);
+  margin: 12px 0;
+  font-size: 17px;
+}
+.home #launch {
+  max-width: 100%;
+}
+.home .stories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  border-top: 1px solid var(--ink);
+  padding: 32px 0;
+}
+.home .stories a,
+.home .sectionhead h2 a {
+  text-decoration: none;
+}
+.home .stories a + a {
+  border-left: 1px solid var(--rule);
+  padding-left: 9%;
+}
+.home .stories h2 {
+  margin: 10px 0 7px;
+  font-size: clamp(26px, 2.5vw, 33px);
+}
+.home .stories h2::after {
+  content: ' →';
+  font-size: 0.7em;
+}
+.home .stories p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--soft);
+  font-size: 15px;
+}
+@media (min-width: 771px) and (max-width: 985px) {
+  .home footer {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1020px) {
+  .home nav a:last-child {
+    display: inline;
+  }
+  .home nav a[href='/discoveries'] {
+    display: none;
+  }
+}
+@media (max-width: 365px), (min-width: 771px) and (max-width: 895px) {
+  .home nav a[href='/wrecks'] {
+    display: none;
+  }
+}
+@media (max-width: 770px) {
+  .home .hero {
+    padding: 32px 0;
+  }
+  .home .lookup {
+    max-width: none;
+  }
+  .home .lookup button {
+    padding: 13px 17px;
+  }
+  .home .places {
+    order: 1;
+    margin-top: 13px;
+  }
+  .home #search {
+    grid-template-columns: 1fr;
+    padding: 28px 0;
+    gap: 22px;
+  }
+  .home #search p {
+    font-size: 16px;
+  }
+  .home #launch select {
+    font-size: 16px;
+  }
+  .home footer .brand {
+    width: 100%;
+  }
+  .home .stories {
+    display: block;
+    padding: 8px 0;
+  }
+  .home .stories a {
+    display: grid;
+    grid-template-columns: 47px 1fr;
+    gap: 5px 8px;
+    padding: 20px 0;
+  }
+  .home .stories a + a {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+  }
+  .home .stories .label {
+    padding-top: 3px;
+  }
+  .home .stories h2 {
+    margin: 0;
+  }
+  .home .stories p {
+    grid-column: 2;
+    max-width: none;
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .home #launch select {
+    background-position: right 7px center;
+    padding-right: 24px;
+    font-size: 15px;
   }
 }

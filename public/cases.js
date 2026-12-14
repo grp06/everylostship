@@ -351,6 +351,8 @@ export const fields = {
   alias: 'Former name',
   built: 'Year built',
   lost: 'Year of loss',
+  attack: 'Attack date',
+  sinking: 'Sinking date',
   tons: 'Gross tons',
   length: 'Length in metres',
   number: 'Official number',

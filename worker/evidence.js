@@ -2,6 +2,27 @@ import { fields } from '../public/cases.js'
 
 // Only retrieve fixed public archive routes. Never open arbitrary submission URLs.
 const protocols = [
+  ['www.rmg.co.uk', /^\/collections\/objects\/rmgc-object-\d{1,10}\/?$/, 'Royal Museums Greenwich'],
+  ['www.iwm.org.uk', /^\/history\/[a-z0-9-]{3,130}\/?$/, 'Imperial War Museums'],
+  [
+    'www.liverpoolmuseums.org.uk',
+    /^\/(?:stories|artifact)\/[a-z0-9-]{3,130}\/?$/,
+    'National Museums Liverpool',
+  ],
+  ['www.postalmuseum.org', /^\/blog\/[a-z0-9-]{3,130}\/?$/, 'The Postal Museum'],
+  [
+    'www.nps.gov',
+    /^\/(?:articles\/(?:\d{3}\/)?|[a-z]{4}\/learn\/historyculture\/)[a-z0-9-]{3,130}\.htm$/,
+    'National Park Service',
+  ],
+  ['history.state.gov', /^\/historicaldocuments\/frus[\w-]{4,40}\/d\d{1,6}$/, 'US Office of the Historian'],
+  ['archives.novascotia.ca', /^\/shipwrecks\/archives\?ID=\d{1,6}$/, 'Nova Scotia Archives'],
+  [
+    'api.parliament.uk',
+    /^\/historic-hansard\/(?:commons|lords)\/\d{4}\/[a-z]{3}\/\d{1,2}\/[a-z0-9-]{3,140}\/?$/,
+    'UK Parliament',
+  ],
+  ['heritage.lrfoundation.org.uk', /^\/blogs\/[a-z0-9-]{3,130}\/?$/, 'Lloyd’s Register Foundation'],
   ['archive.org', /^\/download\/HECCR1890\/(?:18|19|20)\d\d_djvu\.txt$/, 'Lloyd’s casualty returns'],
   ['www.naval-history.net', /^\/(?:WW1|WW2|OWShips)[a-z0-9_.-]{1,110}\.htm[l]?$/i, 'Naval History'],
   [
@@ -12,11 +33,7 @@ const protocols = [
   ['www.ibiblio.org', /^\/hyperwar\/[a-z0-9_./-]{1,180}\.html?$/i, 'HyperWar'],
   ['heritage.lrfoundation.org.uk', /^\/collections\/archive\/\d{4,14}$/, 'Lloyd’s Register Foundation'],
   ['www.crewlist.org.uk', /^\/data\/vesselsnum\?officialnumber=\d{3,9}$/, 'Crew List Index Project'],
-  [
-    'www.gutenberg.org',
-    /^\/(?:cache\/epub\/\d+\/pg\d+|files\/\d+\/\d+)(?:-0)?\.txt$/,
-    'Project Gutenberg',
-  ],
+  ['www.gutenberg.org', /^\/(?:cache\/epub\/\d+\/pg\d+|files\/\d+\/\d+)(?:-0)?\.txt$/, 'Project Gutenberg'],
   ['www.thegazette.co.uk', /^\/notice\/\d+$/, 'The Gazette'],
   ['trove.nla.gov.au', /^\/newspaper\/article\/\d+$/, 'Trove'],
   ['paperspast.natlib.govt.nz', /^\/newspapers\/[\w.-]{3,70}$/, 'Papers Past'],
@@ -49,11 +66,18 @@ async function retrieve(url) {
     if ([301, 302, 303, 307, 308].includes(res.status)) {
       const dest = new URL(res.headers.get('location'), target)
       if (dest.protocol !== 'https:' || dest.port || dest.username || dest.password) return
+      if (
+        allowed(dest.href)?.archive === allowed(url)?.archive &&
+        dest.hostname === new URL(url).hostname &&
+        dest.pathname.replace(/\/$/, '') === new URL(url).pathname.replace(/\/$/, '') &&
+        dest.search === new URL(url).search
+      ) {
+        target = dest.href
+        continue
+      }
       if (!(
         new URL(url).hostname === 'archive.org' &&
-        /^(?:ia\d+\.us\.archive\.org|ia\d+\.archive\.org|dn\d+\.ca\.archive\.org)$/.test(
-          dest.hostname,
-        ) &&
+        /^(?:ia\d+\.us\.archive\.org|ia\d+\.archive\.org|dn\d+\.ca\.archive\.org)$/.test(dest.hostname) &&
         !dest.search &&
         /^\/\d+\/items\/HECCR1890\/\d{4}_djvu\.txt$/.test(dest.pathname) &&
         dest.pathname.endsWith('/' + url.split('/').at(-1))
@@ -78,7 +102,31 @@ async function retrieve(url) {
       .replace(/&(?:nbsp|amp|quot|apos|#\d+);/gi, ' ')
   }
 }
+const months = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+]
+function validDate(value) {
+  const parts = /^(?:(\d{1,2}) ([A-Za-z]+)|([A-Za-z]+) (\d{1,2}),?) ((?:1[5-9]|20)\d{2})$/.exec(value)
+  if (!parts) return false
+  const month = months.indexOf((parts[2] || parts[3]).toLowerCase())
+  const day = Number(parts[1] || parts[4])
+  const date = new Date(Date.UTC(Number(parts[5]), month, day))
+  return month !== -1 && date.getUTCMonth() === month && date <= new Date()
+}
 const rules = {
+  attack: { test: validDate },
+  sinking: { test: validDate },
   vessel: /^[\p{L}][\p{L} .’'-]{1,38}[\p{L}.]$/u,
   built: /^(?:1[5-9]|20)\d\d$/,
   tons: /^[1-9]\d{1,5}$/,
@@ -90,6 +138,7 @@ rules.lost = rules.built
 export const safeValue = (field, v) =>
   typeof field === 'string' &&
   Object.hasOwn(fields, field) &&
+  Object.hasOwn(rules, field) &&
   typeof v === 'string' &&
   v === v.trim() &&
   rules[field].test(v) &&
@@ -99,12 +148,14 @@ export const safeValue = (field, v) =>
   )
 
 export function compare(field, value, task) {
+  if (field === 'attack' || field === 'sinking')
+    return 'Check whether the source dates the first incident or the final loss.'
   const n = Number(value)
-  if (field === 'lost')
+  if (field === 'lost' && task.year)
     return n === task.year
       ? 'The reported year agrees with the brief.'
       : 'The reported year differs from the brief. Distinguish a casualty from its reporting date.'
-  if (field === 'built' && n > task.year)
+  if (field === 'built' && task.year && n > task.year)
     return 'The build year is later than the recorded loss. Check for a namesake or an error in the dates.'
   if (field === 'number') {
     const known = task.story.match(/official number (\d+)/i)?.[1]
@@ -151,7 +202,9 @@ export async function inspect(b, task, previous) {
   if (
     excerpt.length < 32 ||
     !contains(excerpt, value) ||
-    (/^\d/.test(b.value) && !b.excerpt.match(/\d+(?:\.\d+)?/g)?.includes(b.value))
+    (!['attack', 'sinking'].includes(b.field) &&
+      /^\d/.test(b.value) &&
+      !b.excerpt.match(/\d+(?:\.\d+)?/g)?.includes(b.value))
   )
     return privateOnly('value missing from excerpt')
   const anchor = normalize(b.anchor || '')

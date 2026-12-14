@@ -6,6 +6,7 @@ routes = [ { pattern = "everylostship.com", custom_domain = true }, { pattern = 
 preview_urls = false
 
 [vars]
+PACKED = "1"
 FRONTEND = "https://everylostship.vercel.app"
 
 [[d1_databases]]
@@ -17,3 +18,8 @@ database_id = "ee0ae609-787c-449b-ac01-f4d14cb8c883"
 name = "LIMIT"
 namespace_id = "625381"
 simple = { limit = 60, period = 60 }
+
+[[d1_databases]]
+binding = "CATALOG"
+database_name = "everylostship-catalog-v1"
+database_id = "3be09a2c-8cd3-46f6-83c9-daf0d66b3ab9"

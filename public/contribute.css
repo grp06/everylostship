@@ -1,0 +1,187 @@
+.contribute {
+  width: min(100%, 660px);
+  margin: clamp(28px, 5vw, 64px) auto;
+  overflow-wrap: anywhere;
+}
+.contribute [hidden] {
+  display: none !important;
+}
+.contribute h1,
+.contribute h2 {
+  margin: 24px 0 10px;
+  font:
+    400 clamp(40px, 5vw, 60px)/1.04 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  white-space: normal;
+}
+.contribute h2 {
+  font-size: 34px;
+}
+.contribute p {
+  margin: 8px 0 16px;
+  color: var(--soft);
+}
+.contribute a,
+.contribute summary,
+.contribute button {
+  color: var(--rust);
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.contribute a:hover,
+.contribute summary:hover {
+  color: var(--ink);
+}
+.contribute fieldset,
+.contribute form {
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.contribute fieldset,
+.contribute .footer-links {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.contribute label {
+  display: block;
+  margin: 0 0 18px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 550;
+}
+.contribute input,
+.contribute select,
+.contribute textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 45px;
+  margin: 5px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #b9c3c6;
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--white);
+  font:
+    400 16px/1.4 Sans,
+    Arial,
+    sans-serif;
+}
+.contribute select {
+  padding-right: 35px;
+  background: var(--white) url(/down.svg) no-repeat right 12px center;
+}
+.contribute textarea {
+  resize: vertical;
+}
+.contribute label small,
+.contribute .hint,
+.contribute .footer-links,
+.contribute #return-link {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.contribute label small {
+  display: block;
+  margin-top: 6px;
+}
+.contribute input[type='checkbox'] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0 8px 0 0;
+  vertical-align: -4px;
+  accent-color: var(--ink);
+}
+.contribute .columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.contribute details {
+  margin: 12px 0 22px;
+}
+.contribute details[open] summary {
+  margin-bottom: 12px;
+}
+.contribute button {
+  color: var(--white);
+  font:
+    550 16px/1.4 Sans,
+    Arial,
+    sans-serif;
+  background: var(--ink);
+  border: 0;
+  border-radius: 5px;
+  padding: 12px 22px;
+  min-height: 46px;
+}
+.contribute button:hover {
+  background: var(--rust);
+}
+.contribute button.secondary {
+  background: transparent;
+  color: var(--rust);
+}
+.contribute button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.contribute :focus-visible {
+  outline: 3px solid #b75c32;
+  outline-offset: 3px;
+}
+.contribute [tabindex='-1']:focus {
+  outline: none;
+}
+.contribute #form-error:not(:empty) {
+  color: var(--rust);
+  margin: 16px 0;
+}
+.contribute #prompt {
+  font:
+    13px/1.6 Mono,
+    monospace;
+}
+.contribute .inset {
+  padding: 14px 18px;
+  border-left: 2px solid var(--rust);
+  background: var(--white);
+  margin: 18px 0;
+  color: var(--ink);
+}
+.contribute .inset > :first-child {
+  margin-top: 0;
+}
+.contribute .inset > :last-child {
+  margin-bottom: 0;
+}
+.contribute .receipt {
+  font:
+    12px/1.6 Mono,
+    monospace;
+  color: var(--soft);
+}
+.contribute .inline-list {
+  padding-left: 20px;
+}
+.contribute .inline-list li {
+  padding: 3px 0;
+}
+@media (max-width: 560px) {
+  .contribute .columns {
+    grid-template-columns: 1fr;
+  }
+  .contribute button {
+    width: 100%;
+  }
+}

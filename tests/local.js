@@ -25,10 +25,17 @@ export function database() {
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const DB = database()
+  const DB = database(),
+    CATALOG = database()
+  const PACKED = !!process.env.CATALOG_FILE
+  if (PACKED) CATALOG.db.prepare('ATTACH DATABASE ? AS catalog').run(process.env.CATALOG_FILE)
+  else CATALOG.db.exec(readFileSync('catalog/fixture.sql', 'utf8'))
   createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1:4173')
-    if (/^\/(?:api|case|finding)\//.test(url.pathname)) {
+    if (
+      url.pathname !== '/' &&
+      (!url.pathname.includes('.') || url.pathname.endsWith('.xml') || url.pathname.startsWith('/api/'))
+    ) {
       const chunks = []
       for await (const part of req) chunks.push(part)
       const a = await worker.fetch(
@@ -37,7 +44,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           headers: req.headers,
           body: chunks.length ? Buffer.concat(chunks) : undefined,
         }),
-        { DB },
+        { DB, CATALOG, PACKED },
       )
       res.writeHead(a.status, Object.fromEntries(a.headers))
       res.end(Buffer.from(await a.arrayBuffer()))
@@ -51,6 +58,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         html: 'text/html',
         css: 'text/css',
         png: 'image/png',
+        gz: 'application/gzip',
+        json: 'application/json',
         svg: 'image/svg+xml',
         webp: 'image/webp',
         woff2: 'font/woff2',
@@ -62,5 +71,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       res.writeHead(404)
       res.end()
     }
-  }).listen(4173, '127.0.0.1', () => console.log('http://127.0.0.1:4173'))
+  }).listen(Number(process.env.PORT) || 4173, '127.0.0.1', () =>
+    console.log('http://127.0.0.1:' + (process.env.PORT || 4173)),
+  )
 }

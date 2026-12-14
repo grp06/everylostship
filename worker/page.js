@@ -79,12 +79,12 @@ export async function page(req, { one, all }, pick) {
  <meta name="description" content="${esc(intro)}">
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(intro)}">
  <meta property="og:image" content="https://everylostship.com/clipper.png"><link rel="canonical" href="https://everylostship.com${pathname}">
- <link rel="stylesheet" href="/style.css?v=2"><link rel="icon" href="/mark.svg"><script defer src="/share.js?v=3"></script></head>
- <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/#investigations">All investigations</a><a href="/#leaderboard">Leaderboard</a><a href="/#about">How it works</a></nav><a class="log" href="/#log">My log</a></header>
+ <link rel="stylesheet" href="/style.css?v=3"><link rel="icon" href="/mark.svg"><script defer src="/share.js?v=3"></script></head>
+ <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/wrecks">Shipwrecks</a><a href="/investigations">Investigations</a><a href="/#leaderboard">Leaderboard</a><a href="/#about">How it works</a></nav><a class="log" href="/#log">My log</a></header>
  <main class="dossier"><div class="eyebrow">${esc(c.region)} · ${esc(c.type)} · ${c.year}</div>
  <h1>${esc(title)}</h1><p class="standfirst">${esc(intro)}</p>
  <div class="quiet">${focus ? `<a href="/case/${c.id}">${esc(c.name)} →</a>` : featured ? 'Possible match' : c.date ? 'Unnamed in the UK Hydrographic Office record' : 'Research by George Pickett'} · <button class="mini" id="share" disabled>Copy link</button></div>
- ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Take this case')}${action('blind', 'Search without past clues')}</div>`}
+ ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Take this case')}<a class="mini" href="/contribute?ship=${c.id}">Add evidence</a>${action('blind', 'Search without past clues')}</div>`}
  ${editorial}
  ${
    !featured
@@ -101,7 +101,7 @@ export async function page(req, { one, all }, pick) {
  ${tried.length ? `<h3>Searches so far</h3>${tried.map((t) => `<div class="pair"><span>${esc(pick(t.mission)?.lane)}</span><span class="quiet">${t.n} ${t.n === 1 ? 'report' : 'reports'} · ${t.gaps} inconclusive</span></div>`).join('')}` : ''}
  <p class="quiet">A text match is a clue. It can’t confirm a ship’s identity. Keep locations private and leave wrecks undisturbed.</p>
  ${focus ? '' : `<div class="flex">${action('extend', 'Follow a lead')}${action('challenge', 'Test another explanation')}</div>`}</section></main>
- <footer><a href="/#investigations">← All investigations</a><a href="/#privacy">Privacy &amp; sources</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
+ <footer><a href="/investigations">← All investigations</a><a href="/#privacy">Privacy &amp; sources</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
   return new Response(req.method === 'HEAD' ? null : out, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
