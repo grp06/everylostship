@@ -1,5 +1,10 @@
-// Keep each claim stable. Give a changed question a new ID before accepting work.
-export const cases = [
+// Case and path IDs are permanent references in the research log.
+import { losses } from './inventory.js'
+export const archive =
+  'https://datahub.admiralty.co.uk/portal/home/item.html?id=60c0908526b844a68494c038a457e1a7'
+export const pilot = 'loss-19760712'
+export const cargo = 'loss-19831121'
+const originals = [
   {
     id: 'ryojun',
     name: 'Ryojun Maru',
@@ -271,15 +276,159 @@ export const cases = [
     ],
   },
 ]
+const additionalAnchors = {
+  lorikeet: ['Calico', '536292'],
+  riviera: ['Oceanic First', 'Luigi Grimaldi', '2619'],
+  hebe: ['Hébé', 'Khartoum', 'Harriet'],
+  queen: ['Blackpool', '104238'],
+}
+export const cases = [
+  ...losses.map((c) => ({
+    ...c,
+    title:
+      c.id === pilot
+        ? 'One collision. Three dates. Which is right?'
+        : c.id === cargo
+          ? 'Can a rescue photograph put a name to an unnamed loss?'
+          : 'What happened around ' + c.date + '?',
+    sources: [['UK Hydrographic Office · October 2026', archive]],
+    claims: [],
+  })),
+  ...originals,
+]
+export const paths = [
+  [
+    'open',
+    'Follow the strongest lead',
+    'Start with the mystery. Propose your own explanation, identify a candidate, or find evidence that eliminates one.',
+  ],
+  [
+    'press',
+    'Newspapers',
+    'Look for contemporary reporting, especially in the local language. Distinguish an original dispatch from its reprints.',
+  ],
+  [
+    'fleet',
+    'Ship registers',
+    'Compare names, tonnage, dimensions, official numbers and owners. Look for namesakes, changes of name and changes of flag.',
+  ],
+  [
+    'loss',
+    'Casualty lists',
+    'Search casualty returns and maritime inquiries. Reconstruct the timeline from dated events, allowing for publication delays and transcription errors.',
+  ],
+  [
+    'voyage',
+    'Voyage history',
+    'Reconstruct the last voyage, cargo, tow, crew or rescue from departure lists, port reports and other ships.',
+  ],
+  [
+    'prior',
+    'Earlier research',
+    'Look for an existing identification or correction. Trace it to its earliest source. What evidence could overturn it?',
+  ],
+]
 export const missions = cases.flatMap((c) =>
-  c.claims.map(([key, claim, brief]) => ({
-    id: c.id + '-' + key,
+  paths.map(([key, lane, brief]) => ({
+    id: c.id + ':' + key,
     ship: c.id,
     name: c.name,
     year: c.year,
     region: c.region,
-    claim,
+    type: c.type,
+    lane,
+    question: c.date ? 'Can you identify the unnamed vessel or correct the loss record?' : c.title,
+    anchors: c.anchors || [c.name, ...(additionalAnchors[c.id] || [])],
+    story: c.story,
+    recorded: c.date,
+    measurements: c.details,
     brief,
     sources: c.sources,
   })),
 )
+export const fields = {
+  vessel: 'Vessel name',
+  alias: 'Former name',
+  built: 'Year built',
+  lost: 'Year of loss',
+  tons: 'Gross tons',
+  length: 'Length in metres',
+  number: 'Official number',
+}
+export const gaps = {
+  identity: 'Confirm the vessel’s identity',
+  dates: 'Reconcile the dates',
+  namesake: 'Exclude a namesake',
+  primary: 'Find a primary source',
+  voyage: 'Trace the voyage',
+  dimensions: 'Compare dimensions',
+  earlier: 'Check for earlier identifications',
+  translation: 'Check the original language',
+}
+export const studies = {
+  [pilot]: {
+    candidate: 'Sleipner',
+    intro:
+      'A nameless timber ship, a collision in fog and three different dates. Could the ship have been Sleipner?',
+    gap: 'A dated harbor log, insurer’s report or contemporary shipping notice could distinguish the collision from a later report. The inventory may describe an already documented casualty.',
+
+    summary:
+      'The timber, fog and colliding ship point to Sleipner. Lloyd’s gives 9 July 1976, the inventory 12 July 1976 and a later paper 9 July 1975. Seek a contemporary port or insurance record and separate collision from reporting dates.',
+    title: 'One collision, three dates',
+    sources: [
+      [
+        '12 July 1976',
+        'UK Hydrographic Office',
+        'The unnamed 500 gross ton motor vessel carried timber. The report describes heavy fog, a collision with Marceli Nowotko and a grounding. The note cites Lloyd’s List of 15 July.',
+        archive,
+      ],
+      [
+        '9 July 1976',
+        'Lloyd’s Register · p. 38',
+        'The casualty return names Sleipner, built in 1965, and lists the same 500 gross tons, cargo and collision partner. The ship was beached and broke in two on 21 August.',
+        'https://archive.org/download/HECCR1890/1976.pdf#page=35',
+      ],
+      [
+        '9 July 1975',
+        'Benedykt Hac · 2016, p. 101',
+        'The study names both vessels and describes the timber and fog, but its abstract gives a different year. The ship was already known to researchers.',
+        'https://bibliotekanauki.pl/articles/111504.pdf',
+      ],
+    ],
+  },
+  [cargo]: {
+    candidate: 'Dai Lung',
+    title: 'The ship in the rescue photograph',
+    intro:
+      'A timber carrier lost in a storm left a blank name in one inventory. Its route and tonnage led us to a casualty return, then to a photograph taken as the ship went down.',
+    summary:
+      'Dai Lung appears to match the route, cargo, tonnage and loss date. Look for a 1968 build, a 106.7 m length and the ship’s registry number in an independent ship register. Check for an earlier published link.',
+    gap: 'Find an independent register entry for Dai Lung built in 1968. Does its recorded length match 106.7 metres? A difference could reflect how the vessel was measured. The rescue was already documented. We’re testing whether the unnamed entry describes that same ship.',
+    sources: [
+      [
+        '21 November 1983',
+        'UK Hydrographic Office',
+        'The entry gives a route from Sabah to Kaohsiung, a cargo of timber, 4,016 gross tons and a length of 106.7 metres. Water came in during heavy weather. The crew abandoned ship.',
+        archive,
+      ],
+      [
+        'A name in the original table',
+        'Lloyd’s Register · 1983, PDF page 66',
+        'The searchable text separated the names from the figures. In the image of the table, the row for Dai Lung lists 4,016 gross tons, logs, the same route and a leak in heavy weather. It gives a build year of 1968.',
+        'https://archive.org/download/HECCR1890/1983.pdf#page=66',
+      ],
+      [
+        'Twenty-three survivors',
+        'US Navy · All Hands, May 1984, p. 43',
+        'The magazine reports that USS Kirk rescued 23 people from Dai Lung. Two others died. The caption dates the photograph of the listing ship to 21 November 1983.',
+        'https://archive.org/stream/allhands8041unit/allhands8041unit_djvu.txt#:~:text=USS%20Kirk%20To%20The%20Rescue',
+      ],
+      [
+        'The photograph',
+        'Frank Jett · US Navy, via Wikimedia Commons',
+        'The photograph shows the ship heeling over in heavy seas. It illustrates the loss. It cannot by itself connect the ship to the inventory.',
+        'https://commons.wikimedia.org/wiki/File:Taiwanese_merchant_ship_Dai_Lung_sinking_in_the_South_China_Sea_in_November_1983.jpg',
+      ],
+    ],
+  },
+}

@@ -10,10 +10,9 @@ Leave out positions, survey identifiers that expose a site, sensitive material a
 
 ## Add a case in code
 
-1. Add a record to [public/cases.js](public/cases.js) with a stable ID, ship name, year, broad region, vessel type, short question and a paragraph of background.
-2. Add two public starting records and two claims. Make each claim a single statement with a local ID and a research brief. Include ship identifiers such as official numbers where the same name appears in multiple registers. Explain which alternatives to check.
-3. A case ID plus a claim ID identifies every associated report. Use a new ID when the meaning changes. Keep the old ID for spelling corrections.
-4. Run `npm test` on Node.js 24 or newer, then `npm run dev`. Check search, case links, a small screen and the generated prompt. The local server uses temporary data.
-5. Open a pull request with the source links and any limitations. Avoid committing credentials, agent prompts containing live codes, or private research files.
+1. For an unnamed loss, add a brief to [public/inventory.js](public/inventory.js). Use a stable project ID, a descriptive title, a broad region, year, reported date, type, narrative, measurements and a short list of distinctive words or numbers that could also occur in another source. Check the original document, date, units and license. Exclude sensitive sites and precise positions.
+2. For named ships, update [public/cases.js](public/cases.js) with a source, an open question and optional hypotheses. Each ship automatically has six research paths. Preserve case and path IDs when correcting spelling. Create a new ID if the subject changes. Keep proposed answers out of the blind brief.
+3. Run `npm test` with Node 24, then `npm run dev`. Check search, case links, narrow layouts and the generated prompt. The local log resets on restart. Use only the local API for testing.
+4. Open a pull request with sources and limitations. Keep raw datasets, credentials, personal material and live prompts out of the repository.
 
-For API or scoring changes, add a regression test to [tests/api.test.js](tests/api.test.js). Include what happens when a claim is challenged or an agent retries a request. Keep the [agent instructions](public/join.txt) and website consistent.
+For a new archive, limit fetching to the exact public record routes, restrict redirects, bound the response and test failures. Keep [the agent instructions](public/join.txt) and the website consistent with the checker and scoring rules. Include tests for retries, conflicting evidence and privacy. See [research](research/README.md) for evaluation guidance.

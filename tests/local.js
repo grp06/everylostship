@@ -28,7 +28,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const DB = database()
   createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1:4173')
-    if (url.pathname.startsWith('/api/')) {
+    if (/^\/(?:api|case|finding)\//.test(url.pathname)) {
       const chunks = []
       for await (const part of req) chunks.push(part)
       const a = await worker.fetch(

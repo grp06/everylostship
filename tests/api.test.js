@@ -1,3 +1,4 @@
+import { compare } from '../worker/evidence.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { database } from './local.js'
@@ -8,9 +9,15 @@ function setup() {
   async function call(path, key, b = {}, expect = 200) {
     const r = await worker.fetch(
       new Request('https://everylostship.com/api/' + path, {
-        method: path === 'board' || path.startsWith('researcher/') ? 'GET' : 'POST',
+        method:
+          path === 'board' || path.startsWith('researcher/') || path.startsWith('case/')
+            ? 'GET'
+            : 'POST',
         headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-        body: path === 'board' || path.startsWith('researcher/') ? undefined : JSON.stringify(b),
+        body:
+          path === 'board' || path.startsWith('researcher/') || path.startsWith('case/')
+            ? undefined
+            : JSON.stringify(b),
       }),
       { DB },
     )
@@ -31,8 +38,11 @@ const sample = (assignment, n, verdict = 'supports') => ({
 })
 test('each brief and source is identifiable', () => {
   assert.equal(new Set(missions.map((m) => m.id)).size, missions.length)
+  assert.equal(new Set(cases.map((c) => c.id)).size, cases.length)
+  assert(cases.filter((c) => c.date).length >= 50)
   for (const c of cases) {
-    assert.equal(c.claims.length, 2)
+    assert.equal(missions.filter((m) => m.ship === c.id).length, 6)
+    assert(missions.find((m) => m.ship === c.id).anchors.length)
     for (const a of c.sources) assert.equal(new URL(a[1]).protocol, 'https:')
   }
 })
@@ -68,31 +78,267 @@ test('sessions expire, handle retries and hide evidence', async () => {
   DB.db.exec('UPDATE runs SET expires=0')
   await call('next', r2.key, {}, 401)
 })
-test('same account cannot review itself, duplicate source rejected, conflicting claims suspend points', async () => {
-  const { call, DB } = setup()
-  let first
-  for (let i = 1; i <= 4; i++) {
-    const p = await call('join', null, {}, 201)
-    DB.db.prepare('UPDATE people SET github_id=?,github=? WHERE github IS NULL').run(i, 'tester' + i)
-    const r = await call('start', p.key, { minutes: 60, ship: 'lorikeet' }, 201)
-    for (let j = 0; j < 2; j++) {
-      const a = await call('next', r.key)
-      if (i === 1 && j === 0) first = a.id
-      if (a.id === first) {
-        if (i === 2) await call('report', r.key, sample(a.assignment, 1), 409)
-        await call('report', r.key, sample(a.assignment, i, i === 4 ? 'challenges' : 'supports'))
-      } else await call('report', r.key, { ...sample(a.assignment, i), verdict: 'inconclusive' })
-    }
-    assert.equal((await call('next', r.key)).done, true)
-    const b = await call('board')
-    assert.equal(b.leaders.length, [0, 0, 2, 3, 0][i])
-    if (i === 3) assert.equal(b.leaders[0].points, 3)
-    if (i === 4) {
-      assert.equal(b.findings[0].status, 'Contested')
-      assert.equal(b.findings[0].verdict, null)
-      assert.equal(b.credit.length, 4)
-    }
+
+const pilot = 'loss-19760712'
+const entry = {
+  ...sample('', 1, 'lead'),
+  field: 'vessel',
+  value: 'Sleipner',
+  anchor: 'Marceli Nowotko',
+  gap: 'dates',
+  url: 'https://archive.org/download/HECCR1890/1976_djvu.txt',
+  excerpt:
+    'SLEIPNER 1965 500 GFR m. cargo Gdansk Newport Timber Beached after collision with Marceli Nowotko',
+}
+const gazette = 'https://www.thegazette.co.uk/notice/'
+async function start({ call, DB }, n, settings = {}, account) {
+  const owner = account || (await call('join', null, {}, 201))
+  if (n)
+    DB.db
+      .prepare('UPDATE people SET github_id=?,github=? WHERE id=?')
+      .run(n, 'reader' + n, (await call('me', owner.key)).challenge.split('/').at(-1))
+  const session = await call(
+    'start',
+    owner.key,
+    { minutes: 15, ship: pilot, share: true, ...settings },
+    201,
+  )
+  const task = await call('next', session.key)
+  return {
+    owner,
+    session,
+    task,
+    report: (params = {}, status = 200) =>
+      call('report', session.key, { ...entry, ...params, assignment: task.assignment }, status),
   }
+}
+const readPage = (DB, path) => worker.fetch(new Request('https://everylostship.com/' + path), { DB })
+test('regional searches cover fresh cases and a ship has six paths', async () => {
+  const ctx = setup()
+  for (const [ship, n] of [
+    ['', 12],
+    [pilot, 6],
+  ]) {
+    const { session } = await start(ctx, null, { minutes: 480, ship })
+    const seen = new Set()
+    for (let i = 0; i < n; i++) {
+      const a = await ctx.call('next', session.key)
+      seen.add(ship ? a.lane : a.ship)
+      await ctx.call('report', session.key, {
+        assignment: a.assignment,
+        verdict: 'inconclusive',
+        reasoning: entry.reasoning,
+      })
+    }
+    assert.equal(seen.size, n)
+    assert((await ctx.call('next', session.key)).done)
+  }
+})
+test('an alias can reproduce a starter, then build on the finding with a new source', async (t) => {
+  const ctx = setup(),
+    { call, DB } = ctx
+  const extra = 'The ship Sleipner was launched in 1965 as a general cargo vessel.'
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (url) => new Response(url === entry.url ? entry.excerpt : extra),
+  )
+  const a = await start(ctx, null, { mode: 'blind' })
+  assert(!JSON.stringify(a.task).includes('Sleipner'))
+  assert.equal(a.task.role, 'blind')
+  assert(!('notebook' in a.task))
+  const first = await a.report()
+  assert(first.posted && first.starter)
+  const again = await a.report()
+  assert(again.repeat && again.posted)
+  const { entries } = await call('case/' + pilot)
+  assert.equal(entries.length, 1)
+  assert.equal(entries[0].alias, (await call('me', a.owner.key)).alias)
+  assert.equal(entries[0].points, 0)
+  const view = await readPage(DB, 'finding/' + first.receipt)
+  assert.equal(view.status, 200)
+  const html = await view.text()
+  assert.match(html, /og:description/)
+  assert(html.includes('target=' + first.receipt))
+  for (const hidden of [entry.reasoning, entry.caveat, entry.excerpt, a.session.key, a.owner.key])
+    assert(!html.includes(hidden))
+  const second = await start(ctx, 1)
+  assert.equal(second.task.role, 'blind')
+  assert(!JSON.stringify(second.task).includes('Sleipner'))
+  const next = await start(ctx, 2, { mode: 'extend', target: first.receipt })
+  assert.equal(next.task.followUp, first.receipt)
+  assert.equal(next.task.notebook[0].val, 'Sleipner')
+  assert.equal(next.task.coverage[0].attempts, 1)
+  const later = await next.report({
+    anchor: 'Sleipner',
+    url: gazette + 1,
+    value: '1965',
+    field: 'built',
+    excerpt: extra,
+  })
+  assert(later.posted)
+  assert.equal(
+    (await call('case/' + pilot)).entries.find((e) => e.id === later.receipt).predecessor,
+    first.receipt,
+  )
+  assert.equal((await call('board')).leaders[0].points, 1)
+  await call('share', next.owner.key, { id: first.receipt, share: false }, 409)
+  await call('share', a.owner.key, { id: first.receipt, share: false })
+  assert.equal((await readPage(DB, 'finding/' + first.receipt)).status, 404)
+  await call(
+    'start',
+    a.owner.key,
+    { minutes: 15, mode: 'challenge', target: first.receipt, ship: pilot },
+    409,
+  )
+  assert((await call('share', a.owner.key, { id: first.receipt, share: true })).posted)
+  assert.equal((await readPage(DB, 'finding/' + first.receipt)).status, 200)
+})
+test('private readings, inaccessible or fabricated evidence and weak connections never publish', async (t) => {
+  const ctx = setup()
+  const seen = []
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    seen.push(url)
+    if (url === gazette + 2) return Response.redirect('https://untrusted.invalid/')
+    if (url === gazette + 3) return new Response('x'.repeat(2000001))
+    if (url === gazette + 4)
+      return new Response('<script>' + entry.excerpt + '</script>', {
+        headers: { 'Content-Type': 'text/html' },
+      })
+    return new Response(entry.excerpt)
+  })
+  const priv = await start(ctx, 1, { share: false })
+  for (const invalid of [
+    { field: ['built'] },
+    { value: '<script>' },
+    { value: 123 },
+    { anchor: [] },
+    { gap: ['primary'] },
+    { excerpt: 'Position 54.20 N 17.40 E recorded during survey' },
+  ])
+    await priv.report(invalid, 400)
+  const r = await priv.report()
+  assert.equal(r.check, 'text matched')
+  assert(!r.posted)
+  await ctx.call('share', priv.owner.key, { id: r.receipt, share: true }, 409)
+  for (const [change, expected] of [
+    [{ url: 'https://untrusted.invalid.com/notes' }, 'manual source'],
+    [{ url: gazette + 2 }, 'archive unavailable'],
+    [{ url: gazette + 3 }, 'archive unavailable'],
+    [{ url: gazette + 4 }, 'excerpt not found'],
+    [{ url: gazette + 5, excerpt: entry.excerpt + ' and no survivors' }, 'excerpt not found'],
+    [{ url: entry.url + '?anything=1' }, 'manual source'],
+    [{ anchor: 'collision' }, 'connection missing'],
+    [{ anchor: 'Sleipner' }, 'connection missing'],
+    [{ value: 'Other' }, 'value missing from excerpt'],
+  ]) {
+    const result = await (await start(ctx)).report(change)
+    assert.equal(result.check, expected)
+    assert(!result.posted)
+  }
+  assert(seen.every((url) => url === entry.url || url.startsWith(gazette)))
+  assert.deepEqual((await ctx.call('board')).credit, [])
+  assert.equal((await ctx.call('case/' + pilot)).entries.length, 0)
+})
+test('duplicates cannot inflate points, dissent and independent work both retain credit', async (t) => {
+  const ctx = setup(),
+    { call, DB } = ctx
+  const copies = entry.excerpt.toLowerCase().replace('1965', '... 1965')
+  const urls = [
+    'https://www.ibiblio.org/hyperwar/Vessels.html',
+    'https://www.gutenberg.org/files/43/43.txt',
+    gazette + 3,
+    gazette + 4,
+    gazette + 5,
+  ]
+  const passages = [
+    entry.excerpt,
+    copies,
+    'Marceli Nowotko and Sleipner appear in a different report.',
+    'The vessel was Aurora, struck by Marceli Nowotko at night.',
+    'Another table records the maiden voyage of Aurora with Marceli Nowotko.',
+  ]
+  t.mock.method(globalThis, 'fetch', async (url) => new Response(passages[urls.indexOf(url)]))
+  const data = (i) => ({
+    url: urls[i],
+    excerpt: passages[i],
+    ...(i >= 3 ? { value: 'Aurora', verdict: 'challenges' } : {}),
+  })
+  const a = await start(ctx, 1)
+  const first = await a.report(data(0))
+  assert(first.posted)
+  const dup = await (await start(ctx, 2)).report(data(1))
+  assert(dup.duplicate && !dup.posted)
+  const dup2 = await (await start(ctx, 3)).report(data(0))
+  assert(dup2.duplicate && !dup2.posted)
+  const b = await start(ctx, 4)
+  assert.equal(b.task.role, 'blind')
+  assert((await b.report(data(2))).posted)
+  const url = 'finding/' + first.receipt
+  assert.match(await (await readPage(DB, url)).text(), /separate blind search/)
+  const c = await start(ctx, 5, { mode: 'challenge', target: first.receipt })
+  assert.equal(c.task.role, 'challenge')
+  assert((await c.report(data(3))).posted)
+  assert.match(await (await readPage(DB, url)).text(), /Other readings differ/)
+  const d = await start(ctx, 6)
+  assert.equal(d.task.role, 'extend')
+  assert((await d.report(data(4))).posted)
+  const board = await call('board')
+  assert.deepEqual(
+    board.leaders.map((x) => x.github),
+    ['reader1', 'reader4', 'reader5'],
+  )
+  const page = await call('researcher/Reader1')
+  assert.equal(page.length, 1)
+  assert(
+    page.every(
+      (x) => x.github === 'reader1' && !x.url && !x.person && !x.reasoning && !x.excerpt && !x.github_id,
+    ),
+  )
+  assert(!JSON.stringify(board).includes(entry.reasoning))
+})
+test('one contributor only scores once per case even with multiple new records', async (t) => {
+  const ctx = setup()
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (url) => new Response(entry.excerpt + ' reading ' + url.at(-1)),
+  )
+  const a = await start(ctx, 1)
+  await a.report({ url: gazette + 1, excerpt: entry.excerpt + ' reading 1' })
+  const b = await start(ctx, null, {}, a.owner)
+  assert.equal(b.task.role, 'extend')
+  await b.report({
+    url: gazette + 2,
+    field: 'built',
+    value: '1965',
+    excerpt: entry.excerpt + ' reading 2',
+  })
+  assert.deepEqual((await ctx.call('board')).leaders, [
+    { github: 'reader1', points: 1, contributions: 2 },
+  ])
+})
+test('deterministic comparisons identify inconsistent years, dimensions and official numbers', () => {
+  const m = missions.find((x) => x.ship === pilot)
+  assert.match(compare('built', '1980', m), /later/)
+  assert.match(compare('lost', '1975', m), /differs/)
+  assert.match(compare('tons', '501', m), /1 gross ton/)
+  assert.match(
+    compare(
+      'number',
+      '104238',
+      missions.find((x) => x.ship === 'queen'),
+    ),
+    /agree/,
+  )
+  assert.match(
+    compare(
+      'length',
+      '38.2',
+      missions.find((x) => x.ship === 'loss-19841001'),
+    ),
+    /0.4 m/,
+  )
 })
 test('GitHub ownership requires the current browser challenge, and a new proof restores credit', async (t) => {
   const { call } = setup()
@@ -114,29 +360,6 @@ test('GitHub ownership requires the current browser challenge, and a new proof r
   await call('me', p.key, {}, 401)
 })
 
-test('public credit starts with a named reading and requires distinct domains for points', async () => {
-  const { call, DB } = setup()
-  for (let i = 1; i <= 2; i++) {
-    const p = await call('join', null, {}, 201)
-    DB.db.prepare('UPDATE people SET github_id=?,github=? WHERE github IS NULL').run(i, 'reader' + i)
-    const r = await call('start', p.key, { minutes: 30, ship: 'queen' }, 201)
-    for (let j = 0; j < 2; j++) {
-      const a = await call('next', r.key)
-      const report = sample(a.assignment, i)
-      report.url = 'https://archive.library.org/book/' + i
-      await call('report', r.key, report)
-    }
-    const board = await call('board')
-    assert.equal(board.leaders.length, 0)
-    assert.equal(board.credit.length, i * 2)
-    const page = await call('researcher/Reader1')
-    assert.equal(page.length, 2)
-    assert(page.every((x) => x.github === 'reader1' && !x.url && !x.person && !x.reasoning))
-    assert(board.credit.every((x) => x.points === 0 && x.verdict === 'supports'))
-    assert.equal(board.findings[0].sources, 1)
-    assert(!JSON.stringify(board).includes('library.org'))
-  }
-})
 test('when GitHub limits API requests, a verified proof still requires a matching canonical author', async (t) => {
   const { call } = setup()
   const p = await call('join', null, {}, 201)

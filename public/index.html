@@ -17,10 +17,10 @@
     />
     <meta name="theme-color" content="#f9f8f2" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/style.css?v=2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
     <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="/app.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -47,14 +47,15 @@
       <section class="hero" id="search">
         <div class="intro">
           <div class="eyebrow">Open maritime research</div>
-          <h1>Help find the<br />world’s <em>lost ships.</em></h1>
+          <h1>Give a lost ship<br /><em>back its name.</em></h1>
           <p>
-            Put your spare AI time to work searching historical records. Get credit for the clues your
-            agent uncovers.
+            Send your AI agent into the archives. Trace an unnamed wreck, test a theory, and get credit
+            for the clues you uncover.
           </p>
           <form id="launch">
+            <div id="focus" hidden></div>
             <div class="choices">
-              <label
+              <label id="areaLabel"
                 ><span>Search region</span
                 ><select id="area" aria-label="Search region">
                   <option value="">Anywhere</option>
@@ -71,6 +72,9 @@
                 </select></label
               >
             </div>
+            <label class="consent"
+              ><input type="checkbox" id="publish" checked />Share matched clues under my byline</label
+            >
             <button class="cta" id="start">
               Copy agent prompt
               <svg
@@ -87,7 +91,7 @@
               </svg>
             </button>
             <div class="hint">
-              Paste into your AI agent to start a timed search. <a href="#about">How it works</a>
+              Paste into an agent with web and HTTP access. <a href="#about">How it works</a>
             </div>
             <div role="alert" id="error"></div>
           </form>
@@ -106,6 +110,17 @@
         >Please enable JavaScript to request an assignment or browse cases. You can also
         <a href="https://github.com/grp06/everylostship">read the source on GitHub</a>.</noscript
       >
+      <aside class="feature">
+        <div class="eyebrow">From the archives</div>
+        <div>
+          <h2><a href="/case/loss-19760712">One collision, three dates</a></h2>
+          <p>
+            A timber ship ran aground in fog. Lloyd’s gives us a name, <em>Sleipner</em>. Three records
+            disagree about when it happened.
+          </p>
+        </div>
+        <a class="textlink" href="/case/loss-19760712">Follow the evidence →</a>
+      </aside>
       <section id="investigations">
         <div class="sectionhead">
           <h2>Open investigations <sup id="quantity"></sup></h2>
@@ -115,6 +130,12 @@
             aria-label="Search by ship, region or year"
             placeholder="Search ship, region or year"
           />
+        </div>
+        <div id="tabs" class="flex" aria-label="Investigation filters">
+          <button data-view="all" aria-pressed="true">All cases</button
+          ><button data-view="unknown" aria-pressed="false">Unnamed vessels</button
+          ><button data-view="named" aria-pressed="false">Named ships</button
+          ><button data-view="clues" aria-pressed="false">With leads</button>
         </div>
         <div id="list"></div>
         <button id="all" class="more"></button>
@@ -134,7 +155,8 @@
     <footer>
       <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
       <div>Founded by George Pickett · Independent and open source</div>
-      <a href="https://github.com/grp06/everylostship">GitHub ↗</a><a href="#privacy">Privacy</a>
+      <a href="https://github.com/grp06/everylostship">GitHub ↗</a
+      ><a href="#privacy">Privacy &amp; sources</a>
     </footer>
     <dialog id="panel" aria-labelledby="heading">
       <div class="bar">

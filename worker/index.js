@@ -1,7 +1,10 @@
+import { page } from './page.js'
 import { proof } from './github.js'
-import { cases, missions } from '../public/cases.js'
+import { cases, missions, fields, gaps, studies } from '../public/cases.js'
+import { inspect, normalize, safeValue, compare } from './evidence.js'
 
-const pick = (id) => missions.find((m) => m.id === id)
+const assignmentIndex = new Map(missions.map((m) => [m.id, m]))
+const pick = (id) => assignmentIndex.get(id)
 const uuid = () => crypto.randomUUID().replaceAll('-', '')
 const digest = async (s) =>
   Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (b) =>
@@ -67,7 +70,7 @@ function store(db) {
   }
 }
 const forbidden =
-  /[°º′″]|\b(?:lat(?:itude)?|lon(?:gitude)?|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+  /[°º′″]|\b(?:lat(?:itude)?|lon(?:gitude)?|chart id|survey id|wreck id|ukho id|site id|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}\.\d+\s*[NSEW]\b|\b\d{1,3}\.\d+\s*[,/ ]\s*-?\d{1,3}\.\d+|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 function clean(b, k, min, max) {
   const s = typeof b[k] === 'string' ? b[k].trim() : ''
   check(s.length >= min && s.length <= max, k + ' must contain ' + min + ' to ' + max + ' characters.')
@@ -106,11 +109,11 @@ function sourceURL(raw) {
 }
 export async function validate(b, mission) {
   check(
-    ['supports', 'challenges', 'inconclusive'].includes(b.verdict),
-    'Use supports, challenges or inconclusive.',
+    ['lead', 'supports', 'challenges', 'inconclusive'].includes(b.verdict),
+    'Use lead, supports, challenges or inconclusive.',
   )
   const reasoning = clean(b, 'reasoning', 50, 1200)
-  if (b.verdict === 'inconclusive') return [b.verdict, null, null, null, null, null, reasoning, null]
+  if (b.verdict === 'inconclusive') return [b.verdict, null, null, null, reasoning, null]
   const url = clean(b, 'url', 12, 850),
     u = sourceURL(url)
   check(
@@ -125,20 +128,7 @@ export async function validate(b, mission) {
     new Set([reasoning, excerpt, caveat]).size === 3,
     'Explain the reading separately from the quote and caveat.',
   )
-  const parts = u.hostname.split('.')
-  const host = parts
-    .slice(/^(?:co|com|org|gov|ac|edu)\.[a-z]{2}$/.test(parts.slice(-2).join('.')) ? -3 : -2)
-    .join('.')
-  return [
-    b.verdict,
-    url,
-    host,
-    await digest(u.href.replace(/\/$/, '')),
-    page,
-    excerpt,
-    reasoning,
-    caveat,
-  ]
+  return [b.verdict, url, page, excerpt, reasoning, caveat]
 }
 
 async function api(req, env, path) {
@@ -147,20 +137,28 @@ async function api(req, env, path) {
   const bound = req.headers.get('Origin')
   check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
   const profile = path.match(/^\/api\/researcher\/([a-z0-9-]{1,39})$/i)
-  if (req.method === 'GET' && (path === '/api/board' || profile)) {
-    if (env.LIMIT)
-      check(
-        (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
-          .success,
-        'Try again in one minute.',
-        429,
-      )
-    const bylines = `SELECT r.mission,r.github,r.finished,r.verdict,COALESCE(c.points,0) AS points
-      FROM readings r LEFT JOIN credits c ON r.person=c.person AND r.mission=c.mission`
+  const dossier = path.match(/^\/api\/case\/([a-z0-9-]{1,50})$/)
+  if (req.method === 'GET' && (path === '/api/board' || profile || dossier)) {
+    const bylines =
+      'SELECT id,ship,mission,role,github,alias,points,finished,verdict,record,archive,field,val,anchor,gap,predecessor FROM notebook'
     if (profile)
       return data(
-        await all(bylines + ' WHERE r.github=? COLLATE NOCASE ORDER BY r.finished DESC', profile[1]),
+        await all(bylines + ' WHERE github=? COLLATE NOCASE ORDER BY finished DESC', profile[1]),
       )
+    if (dossier) {
+      const ship = dossier[1]
+      check(
+        cases.some((c) => c.id === ship),
+        'No such case.',
+        404,
+      )
+      const entries = await all(bylines + ' WHERE ship=? ORDER BY finished DESC', ship)
+      const searched = await all(
+        'SELECT mission,COUNT(*) AS n FROM work w JOIN evidence e ON w.id=e.id WHERE e.ship=? AND w.finished IS NOT NULL GROUP BY mission',
+        ship,
+      )
+      return data({ entries, searched })
+    }
     const totals = await one(
       'SELECT COUNT(*) AS reports, COUNT(DISTINCT person) AS people FROM work WHERE finished IS NOT NULL',
     )
@@ -171,14 +169,12 @@ async function api(req, env, path) {
     const questions = await all(
       'SELECT mission,COUNT(*) AS n,MAX(finished) AS last FROM work WHERE finished IS NOT NULL GROUP BY mission ORDER BY last DESC',
     )
-    const findings = await all(
-      `SELECT mission,readers,sources,updated,status,CASE WHEN status!='Contested' THEN verdict END AS verdict FROM consensus ORDER BY updated DESC`,
-    )
     const leaders = await all(
-      'SELECT github,SUM(points) AS points,COUNT(*) AS contributions FROM credits GROUP BY github ORDER BY points DESC,github LIMIT 100',
+      'SELECT github,SUM(points) AS points,COUNT(*) AS contributions FROM notebook WHERE github IS NOT NULL GROUP BY github_id,github HAVING SUM(points)>0 ORDER BY points DESC,github LIMIT 100',
     )
-    const credit = await all(bylines + ' ORDER BY r.finished DESC LIMIT 500')
-    return data({ totals, active, questions, findings, leaders, credit })
+    const credit = await all(bylines + ' ORDER BY finished DESC LIMIT 100')
+    const index = await all('SELECT DISTINCT ship,val FROM notebook')
+    return data({ totals, active, questions, leaders, credit, index, findings: [] })
   }
   check(req.method === 'POST', 'Unknown endpoint.', 404)
   if (env.LIMIT) {
@@ -211,50 +207,104 @@ async function api(req, env, path) {
     const r = await one('SELECT * FROM runs WHERE token=?', secret)
     check(r && r.expires > t && !r.stopped, 'Search expired or stopped.', 401)
     const current = await one('SELECT * FROM work WHERE run=? AND finished IS NULL', r.id)
+
+    const settings = await one('SELECT * FROM preferences WHERE run=?', r.id)
     if (path === '/api/next') {
-      const assigned = async (w) =>
-        data({
+      const assigned = async (w) => {
+        const m = pick(w.mission)
+        check(m, 'Start a new search to use the updated cases.', 409)
+        const blind = w.role === 'blind'
+        const clues = blind
+          ? []
+          : await all(
+              'SELECT id,field,val,anchor,verdict,archive,record,gap FROM notebook WHERE ship=? ORDER BY id=? DESC,finished DESC LIMIT 8',
+              m.ship,
+              settings?.target || '',
+            )
+        const tried = blind
+          ? []
+          : await all(
+              "SELECT mission,COUNT(*) AS attempts,SUM(CASE WHEN verdict='inconclusive' THEN 1 ELSE 0 END) AS inconclusive FROM work w JOIN evidence e ON e.id=w.id WHERE e.ship=? GROUP BY mission",
+              m.ship,
+            )
+        const c = cases.find((c) => c.id === m.ship)
+        return data({
           assignment: w.id,
           role: w.role,
           deadline: new Date(r.expires).toISOString(),
-          ...pick(w.mission),
+          ...m,
+          share: !!settings?.share,
+          ...(blind
+            ? {}
+            : {
+                anchors: studies[c.id] ? [...m.anchors, studies[c.id].candidate] : m.anchors,
+                notebook: clues.map((e) => ({ ...e, comparison: compare(e.field, e.val, m) })),
+                coverage: tried.map((a) => ({ ...a, lane: pick(a.mission)?.lane })),
+                followUp: settings?.target || null,
+                otherLeads: c.claims.map(([, claim, brief]) => ({ claim, brief })),
+                editorial: studies[c.id]?.summary || null,
+              }),
+          fields,
+          gaps,
+          archiveHint:
+            'Search casualty returns for the named year and adjacent editions. Earlier records can appear in later supplements. Cross-check the scan. https://archive.org/download/HECCR1890/' +
+            m.year +
+            '_djvu.txt',
         })
+      }
       if (current) return assigned(current)
       const prior = await all('SELECT mission FROM work WHERE run=?', r.id)
       if (prior.length >= r.allowance) return data({ done: true, reason: 'Session limit reached.' })
       const counts = await all(
-        `SELECT mission, COUNT(*) AS total, SUM(CASE WHEN finished IS NOT NULL AND verdict!='inconclusive' THEN 1 ELSE 0 END) AS readings,
-        SUM(CASE WHEN work.person=? AND (verdict IN ('supports','challenges') OR finished IS NULL) THEN 1 ELSE 0 END) AS mine
+        `SELECT mission,COUNT(*) AS total, SUM(CASE WHEN work.person=? AND (finished IS NULL OR verdict!='inconclusive') THEN 1 ELSE 0 END) AS mine
         FROM work JOIN runs ON work.run=runs.id WHERE finished IS NOT NULL OR (stopped=0 AND expires>?) GROUP BY mission`,
         r.person,
         t,
       )
-      const stats = (m) => counts.find((x) => x.mission === m.id) || { total: 0, readings: 0 }
-      const pool = missions.filter(
+      const stats = new Map(counts.map((x) => [x.mission, x]))
+      const visited = new Set(prior.map((x) => pick(x.mission)?.ship))
+      const linked = await all(
+        'SELECT ship,COUNT(*) AS hits, SUM(CASE WHEN person=? THEN 1 ELSE 0 END) AS mine FROM notebook GROUP BY ship',
+        r.person,
+      )
+      const eligible = missions.filter(
         (m) =>
+          (settings?.mode !== 'blind' || !visited.has(m.ship)) &&
           (!r.area || m.region === r.area) &&
           (!r.ship || r.ship === m.ship) &&
-          !stats(m).mine &&
-          !prior.some((p) => p.mission === m.id),
+          !stats.get(m.id)?.mine &&
+          !prior.some((x) => x.mission === m.id),
       )
-      if (!pool.length)
-        return data({ done: true, reason: 'No other eligible questions for this selection.' })
-      const rank = (m) => stats(m).total + (stats(m).readings === 1 ? -1 : 0)
-      const min = Math.min(...pool.map(rank)),
-        best = pool.filter((m) => rank(m) === min)
-      const m = best[Math.floor(Math.random() * best.length)]
-      const w = {
-        id: uuid(),
-        mission: m.id,
-        role: ['explore', 'replicate', 'challenge'][Math.min(stats(m).readings, 2)],
+      if (!eligible.length)
+        return data({ done: true, reason: 'No further assignments for this selection.' })
+      const coverage = new Map()
+      for (const row of counts) {
+        const ship = pick(row.mission)?.ship
+        coverage.set(ship, (coverage.get(ship) || 0) + row.total)
+      }
+      const rank = (m) =>
+        (visited.has(m.ship) && !r.ship ? 100000 : 0) +
+        (stats.get(m.id)?.total || 0) * 100 +
+        (coverage.get(m.ship) || 0) * 2 +
+        (m.id.endsWith(':open') ? 0 : 1)
+      const ranked = eligible.map((m) => ({ m, rank: rank(m) }))
+      const min = Math.min(...ranked.map((x) => x.rank))
+      const best = ranked.filter((x) => x.rank === min)
+      const m = best[Math.floor(Math.random() * best.length)].m
+      const previous = linked.find((x) => x.ship === m.ship)
+      const mode = settings?.mode || 'discover'
+      let role = mode
+      if (mode === 'discover') {
+        role = previous || studies[m.ship] ? 'extend' : 'explore'
+        if (!prior.length && previous?.hits === 1 && !previous.mine) role = 'blind'
       }
       await run(
         'INSERT OR IGNORE INTO work (id,run,person,mission,role,assigned) VALUES(?,?,?,?,?,?)',
-        w.id,
+        uuid(),
         r.id,
         r.person,
-        w.mission,
-        w.role,
+        m.id,
+        role,
         t,
       )
       const task = await one('SELECT * FROM work WHERE run=? AND finished IS NULL', r.id)
@@ -268,37 +318,131 @@ async function api(req, env, path) {
       b.assignment,
       r.id,
     )
-    if (done) return data({ receipt: done.id, recorded: true, repeat: true })
+    if (done) {
+      const result = await one('SELECT state FROM evidence WHERE id=?', done.id)
+      return data({
+        receipt: done.id,
+        recorded: true,
+        repeat: true,
+        check: result?.state,
+        posted: !!(await one('SELECT 1 FROM notebook WHERE id=?', done.id)),
+      })
+    }
     check(current && current.id === b.assignment, 'Wrong active assignment.', 409)
-    const values = await validate(b, pick(current.mission))
-    const result = await run(
-      'UPDATE OR IGNORE work SET finished=?,verdict=?,url=?,host=?,source_hash=?,page=?,excerpt=?,reasoning=?,caveat=? WHERE id=? AND finished IS NULL AND EXISTS(SELECT 1 FROM runs WHERE id=? AND stopped=0 AND expires>?)',
-      now(),
-      ...values,
-      current.id,
-      r.id,
-      now(),
-    )
+    const task = pick(current.mission)
+    check(task, 'Start a new search to use the updated cases.', 409)
+    const values = await validate(b, task)
+    const gap = b.gap ?? 'primary'
+    check(typeof gap === 'string' && Object.hasOwn(gaps, gap), 'Select a valid next question.')
+    const hasFact = b.verdict !== 'inconclusive' && (b.field !== undefined || b.value !== undefined)
+    if (hasFact) {
+      check(
+        safeValue(b.field, b.value),
+        'Supply one short vessel fact, or omit field and value for a private note.',
+      )
+      if (b.anchor !== undefined) clean(b, 'anchor', 3, 70)
+    }
+    const parent = settings?.target
+      ? await one('SELECT id,field,val FROM notebook WHERE ship=? AND id=?', task.ship, settings.target)
+      : null
+    const result = hasFact
+      ? await inspect(
+          b,
+          current.role !== 'blind' && studies[task.ship]
+            ? { ...task, anchors: [...task.anchors, studies[task.ship].candidate] }
+            : task,
+          parent,
+        )
+      : { state: b.verdict === 'inconclusive' ? 'inconclusive' : 'private note' }
+    const matched = result.state === 'text matched'
+    // A reading can reproduce project research, but the featured source is already known.
+    const starter =
+      matched &&
+      ((!!studies[task.ship] &&
+        result.record === 'https://archive.org/download/HECCR1890/' + task.year + '_djvu.txt') ||
+        task.sources.some(
+          ([, url]) => url.split('#')[0].replace(/\.pdf$/, '_djvu.txt') === result.record,
+        ))
+    const fingerprint = matched ? await digest(normalize(b.excerpt)) : null
+
+    const priorHit =
+      matched &&
+      (await one(
+        'SELECT n.id FROM notebook n JOIN evidence e ON e.id=n.id WHERE n.ship=? AND (n.record=? OR e.fingerprint=?) LIMIT 1',
+        task.ship,
+        result.record,
+        fingerprint,
+      ))
+    // A repeated record stays in the owner's log but cannot create a second public byline.
+    // Private and duplicate readings cannot reserve an archive for the rest of the site.
+    const at = now()
+    const saved = await env.DB.batch([
+      q(
+        `UPDATE OR IGNORE work SET finished=?,verdict=?,url=?,page=?,excerpt=?,reasoning=?,caveat=? WHERE id=? AND finished IS NULL AND EXISTS(SELECT 1 FROM runs WHERE id=? AND stopped=0 AND expires>?)`,
+        at,
+        ...values,
+        current.id,
+        r.id,
+        at,
+      ),
+      q(
+        `INSERT OR IGNORE INTO evidence(id,ship,anchor,field,val,value_key,gap,record,archive,state,fingerprint,predecessor,starter)
+       SELECT id,?,?,?,?,?,?,?,?,?,?,?,? FROM work WHERE id=? AND finished=?`,
+        task.ship,
+        matched ? normalize(b.anchor) : null,
+        hasFact ? b.field : null,
+        hasFact ? b.value : null,
+        hasFact ? normalize(b.value) : null,
+        gap,
+        result.record || null,
+        result.archive || null,
+        result.state,
+        fingerprint,
+        parent?.id || null,
+        starter ? 1 : 0,
+        current.id,
+        at,
+      ),
+    ])
     check(
-      result.meta.changes === 1,
-      'Duplicate reading, source or expired session. Use a different original source or mark inconclusive.',
+      saved[0].meta.changes === 1,
+      'Duplicate reading or expired search. Try another record or mark inconclusive.',
       409,
     )
+    const posted =
+      matched && !!settings?.share && !!(await one('SELECT id FROM notebook WHERE id=?', current.id))
     return data({
       receipt: current.id,
       recorded: true,
-      notice: 'Recorded, not a confirmation. Request /api/next if time remains.',
+      check: result.state,
+      posted,
+      starter,
+      duplicate: !!priorHit,
+      notice: 'A match locates text only. Ship identities remain provisional.',
     })
   }
   const person = await one('SELECT * FROM people WHERE secret=?', secret)
   check(person, issue, 401)
+
+  if (path === '/api/share') {
+    check(typeof b.id === 'string' && typeof b.share === 'boolean', 'Specify the report and visibility.')
+    const entry = await one(
+      "SELECT e.id,w.run FROM evidence e JOIN work w ON e.id=w.id JOIN preferences pr ON pr.run=w.run WHERE e.id=? AND w.person=? AND e.state='text matched' AND pr.share=1",
+      b.id,
+      person.id,
+    )
+    check(entry, 'Only a matched reading can be shared.', 409)
+    await run('UPDATE evidence SET withdrawn=? WHERE id=?', b.share ? 0 : 1, b.id)
+    return data({ posted: !!(await one('SELECT id FROM notebook WHERE id=?', b.id)) })
+  }
+
   if (path === '/api/me') {
     const runs = await all(
       'SELECT id,area,ship,started,expires,stopped FROM runs WHERE person=? ORDER BY started DESC LIMIT 20',
       person.id,
     )
     const work = await all(
-      'SELECT id,mission,role,assigned,finished,verdict,url,page,excerpt,reasoning,caveat,run FROM work WHERE person=? ORDER BY assigned DESC LIMIT 100',
+      'SELECT w.id,w.mission,w.role,w.assigned,w.finished,w.verdict,w.url,w.page,w.excerpt,w.reasoning,w.caveat,w.run,e.val,e.field,e.state,e.withdrawn,pr.share,n.points FROM work w LEFT JOIN evidence e ON e.id=w.id LEFT JOIN preferences pr ON pr.run=w.run LEFT JOIN notebook n ON n.id=w.id WHERE w.person=? ORDER BY assigned DESC',
       person.id,
     )
     return data({
@@ -332,7 +476,20 @@ async function api(req, env, path) {
     return data({ github: owner.login })
   }
   if (path === '/api/start') {
-    const { minutes, ship = '', area = '' } = b
+    const { minutes, ship = '', area = '', mode = 'discover', target = null, share = false } = b
+    check(
+      ['discover', 'blind', 'extend', 'challenge'].includes(mode) && typeof share === 'boolean',
+      'Invalid search settings.',
+    )
+    if (target !== null)
+      check(
+        typeof ship === 'string' &&
+          (mode === 'challenge' || mode === 'extend') &&
+          typeof target === 'string' &&
+          !!(await one('SELECT 1 FROM notebook WHERE id=? AND ship=?', target, ship)),
+        'That lead is no longer visible.',
+        409,
+      )
     check([15, 30, 60, 120, 480].includes(minutes), 'Choose a valid time.')
     check(
       cases.some((c) => (area === '' || area === c.region) && (ship === '' || ship === c.id)),
@@ -341,19 +498,28 @@ async function api(req, env, path) {
     const id = uuid(),
       key = 'els_a_' + uuid(),
       expires = t + minutes * 60000
-    const result = await run(
-      'INSERT INTO runs(id,token,person,area,ship,started,expires,allowance) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM runs WHERE person=? AND expires>? AND stopped=0)<4',
-      id,
-      await digest(key),
-      person.id,
-      area,
-      ship,
-      t,
-      expires,
-      Math.min(12, Math.ceil(minutes / 15)),
-      person.id,
-      t,
-    )
+    const [result] = await env.DB.batch([
+      q(
+        'INSERT INTO runs(id,token,person,area,ship,started,expires,allowance) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM runs WHERE person=? AND expires>? AND stopped=0)<4',
+        id,
+        await digest(key),
+        person.id,
+        area,
+        ship,
+        t,
+        expires,
+        Math.min(12, Math.ceil(minutes / 15)),
+        person.id,
+        t,
+      ),
+      q(
+        'INSERT INTO preferences(run,share,mode,target) SELECT id,?,?,? FROM runs WHERE id=?',
+        share ? 1 : 0,
+        mode,
+        target,
+        id,
+      ),
+    ])
     check(result.meta.changes === 1, 'Stop a previous session in My log first.', 409)
     return data({ id, key, expires }, 201)
   }
@@ -368,8 +534,16 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url)
     try {
+      if (env.LIMIT && req.method === 'GET' && /^\/(api|case|finding)\//.test(u.pathname))
+        check(
+          (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
+            .success,
+          'Try again in a minute.',
+          429,
+        )
       if (u.pathname.startsWith('/api/')) return await api(req, env, u.pathname)
       if (!['GET', 'HEAD'].includes(req.method)) return data({ error: 'Method not allowed.' }, 405)
+      if (/^\/(case|finding)\//.test(u.pathname)) return await page(req, store(env.DB), pick)
       const origin = new URL(env.FRONTEND)
       origin.pathname = u.pathname
       const res = await fetch(origin, {
@@ -379,6 +553,8 @@ export default {
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
+      if (/\.(js|css|txt)$/.test(u.pathname) || u.pathname === '/')
+        h.set('Cache-Control', 'no-cache, no-transform')
       h.set(
         'Content-Security-Policy',
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",

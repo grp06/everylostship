@@ -21,20 +21,36 @@ CREATE INDEX IF NOT EXISTS work_question ON work(mission,finished);
 CREATE UNIQUE INDEX IF NOT EXISTS one_reading ON work(person,mission) WHERE verdict IN ('supports','challenges');
 CREATE UNIQUE INDEX IF NOT EXISTS one_source ON work(mission,source_hash) WHERE source_hash IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS current_task ON work(run) WHERE finished IS NULL;
-CREATE VIEW IF NOT EXISTS readings AS
-SELECT w.mission, w.person, w.finished, w.id, w.verdict, w.host, p.github
-FROM work w JOIN people p ON p.id=w.person
-WHERE p.github_id IS NOT NULL AND w.verdict IN ('supports','challenges');
-CREATE VIEW IF NOT EXISTS consensus AS
-SELECT mission, MIN(verdict) AS verdict, COUNT(*) AS readers,
-       COUNT(DISTINCT host) AS sources, MAX(finished) AS updated,
-       CASE WHEN COUNT(DISTINCT verdict)>1 THEN 'Contested'
-            WHEN COUNT(*)>=3 AND COUNT(DISTINCT host)>=3 THEN 'Three sources'
-            WHEN COUNT(DISTINCT host)>=2 THEN 'Corroborated'
-            ELSE 'Awaiting review' END AS status
-FROM readings GROUP BY mission;
-CREATE VIEW IF NOT EXISTS credits AS
-SELECT r.mission,r.person,r.github,r.finished,c.status,r.verdict,
-       CASE WHEN ROW_NUMBER() OVER (PARTITION BY r.mission ORDER BY r.finished,r.id)=1 THEN 3 ELSE 1 END AS points
-FROM readings r JOIN consensus c ON c.mission=r.mission
-WHERE c.status IN ('Corroborated','Three sources');
+
+-- A run can publish only when the owner explicitly enables it.
+CREATE TABLE IF NOT EXISTS preferences (
+ run TEXT PRIMARY KEY REFERENCES runs ON DELETE CASCADE,
+ share INTEGER NOT NULL, mode TEXT NOT NULL, target TEXT
+);
+CREATE TABLE IF NOT EXISTS evidence (
+ id TEXT PRIMARY KEY REFERENCES work ON DELETE CASCADE,
+ ship TEXT NOT NULL, anchor TEXT, field TEXT, val TEXT, value_key TEXT, gap TEXT,
+ record TEXT, archive TEXT, state TEXT NOT NULL, fingerprint TEXT,
+ predecessor TEXT, starter INTEGER NOT NULL DEFAULT 0, withdrawn INTEGER DEFAULT 0 NOT NULL
+);
+CREATE INDEX IF NOT EXISTS evidence_ship ON evidence(ship,state);
+CREATE INDEX IF NOT EXISTS evidence_text ON evidence(fingerprint);
+-- Only the short, checked fields can leave the private store. No submitted URLs or prose.
+CREATE VIEW IF NOT EXISTS notebook AS
+WITH qualified AS (
+ SELECT w.rowid AS rowid_key,w.id,w.person,w.role,w.finished,w.verdict,w.mission,p.github,p.alias,p.github_id,
+        e.ship,e.anchor,e.field,e.val,e.value_key,e.gap,e.archive,e.record,e.predecessor,e.starter,
+        ROW_NUMBER() OVER(PARTITION BY e.ship,e.fingerprint ORDER BY w.finished,w.rowid) AS copy_number,
+        ROW_NUMBER() OVER(PARTITION BY e.ship,e.record ORDER BY w.finished,w.rowid) AS record_number
+ FROM evidence e JOIN work w ON w.id=e.id JOIN people p ON p.id=w.person
+ JOIN preferences pr ON pr.run=w.run
+ WHERE e.state='text matched' AND w.finished IS NOT NULL AND pr.share=1 AND e.withdrawn=0
+), unique_clues AS (
+ SELECT *,
+           ROW_NUMBER() OVER(PARTITION BY ship,archive,field,value_key ORDER BY starter,finished,rowid_key) AS edition
+ FROM qualified WHERE copy_number=1 AND record_number=1
+)
+SELECT *, CASE WHEN github_id IS NOT NULL AND starter=0 AND edition=1
+ AND ROW_NUMBER() OVER(PARTITION BY ship,person ORDER BY starter,edition,finished,rowid_key)=1
+ THEN 1 ELSE 0 END AS points
+FROM unique_clues;
