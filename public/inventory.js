@@ -8,7 +8,7 @@ export const losses = [
     type: 'Motor vessel',
     date: '12 July 1976',
     story:
-      'A motor vessel carrying timber ran aground in fog after a collision with Marceli Nowotko. Timber washed off the deck. Check the collision date against the date of the casualty notice.',
+      'A timber ship collided with Marceli Nowotko and ran aground in fog. Timber washed off the deck. When did it happen, and when did the news come out?',
     details: ['500 gross tons'],
     anchors: ['Marceli Nowotko', '500'],
   },
@@ -20,7 +20,7 @@ export const losses = [
     type: 'Vessel',
     date: '3 January 1978',
     story:
-      'A floating restaurant capsized under tow on the way from Hong Kong to Manila. Was it operating under a different name before the voyage?',
+      'A floating restaurant capsized under tow from Hong Kong to Manila. Did it once go by another name?',
     details: [],
     anchors: ['Hong Kong', 'Manila', 'floating restaurant'],
   },
@@ -31,8 +31,7 @@ export const losses = [
     year: 1984,
     type: 'Fishing vessel',
     date: '1 October 1984',
-    story:
-      'An Icelandic fishing vessel was heading for the breakers with three others behind the trawler Solpakur. Which member of the tow went down?',
+    story: 'Solpakur was towing four vessels to the scrapyard. Which Icelandic fishing boat went down?',
     details: ['38.6 m recorded length'],
     anchors: ['Solpakur', '38.6'],
   },
@@ -44,7 +43,7 @@ export const losses = [
     type: 'Barge',
     date: '5 September 1975',
     story:
-      'A barge carrying a 50-ton crane capsized behind the British tug Moorcock. Trace the tow through port arrivals and construction records.',
+      'A barge with a 50-ton crane capsized behind the British tug Moorcock. Check port logs and construction records.',
     details: [],
     anchors: ['Moorcock', '50-ton crane'],
   },
@@ -56,7 +55,7 @@ export const losses = [
     type: 'Carrier',
     date: '21 November 1983',
     story:
-      'A timber carrier bound for Kaohsiung took on water in heavy weather. Its crew abandoned ship. Check departures against casualty returns.',
+      'A timber carrier bound for Kaohsiung took on water in rough seas. The crew abandoned ship. Do the departure and loss records agree?',
     details: ['106.7 m recorded length', '4016 gross tons'],
     anchors: ['Kaohsiung', '106.7', '4016'],
   },
@@ -68,7 +67,7 @@ export const losses = [
     type: 'Dredger',
     date: '8 December 1970',
     story:
-      'A dredger capsized after breaking free of the tug Yau Wing No 17 in bad weather. Look for the tug owner’s fleet in Hong Kong newspapers.',
+      'A dredger broke free of the tug Yau Wing No 17 and capsized in bad weather. Did Hong Kong papers name the owner’s other boats?',
     details: [],
     anchors: ['Yau Wing No 17'],
   },
@@ -80,7 +79,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '24 June 1996',
     story:
-      'A Chinese fishing vessel overturned after colliding with the container ship Szechuen. Look for a vessel registration in the inquiry or local press.',
+      'A Chinese fishing boat capsized after a collision with the container ship Szechuen. Did the inquiry or local papers give its registration?',
     details: [],
     anchors: ['Szechuen'],
   },
@@ -92,7 +91,7 @@ export const losses = [
     type: 'Dredger',
     date: '3 August 1981',
     story:
-      'A dredger sank suddenly in tow of the salvage vessel Piscator. Search for dredging contracts and towage notices in Oman.',
+      'A dredger sank suddenly as the salvage ship Piscator towed it. Check Oman’s dredging contracts and tow notices.',
     details: [],
     anchors: ['Piscator'],
   },
@@ -104,7 +103,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '5 November 1983',
     story:
-      'A fishing vessel was lost in a collision with the Norwegian supply vessel Balder Vaasa. Try the Norwegian inquiry and regional news reports.',
+      'A fishing boat was lost in a collision with the Norwegian supply ship Balder Vaasa. Did the inquiry or local papers name it?',
     details: [],
     anchors: ['Balder Vaasa'],
   },
@@ -116,7 +115,7 @@ export const losses = [
     type: 'Barge',
     date: '7 April 1977',
     story:
-      'A helicopter rescued two people after a barge sank in Devon. A rescue log or local newspaper could identify the barge.',
+      'A helicopter rescued two people after a barge sank in Devon. Did the rescue log or local paper name the barge?',
     details: [],
     anchors: ['Devon'],
   },
@@ -128,7 +127,7 @@ export const losses = [
     type: 'Barge',
     date: '24 June 1975',
     story:
-      'Two barges took cargo from Aldebaran when that ship capsized and sank them. The June 1975 casualty returns may distinguish the two.',
+      'Aldebaran capsized and sank two barges taking cargo from her. Does the June 1975 loss list name both?',
     details: [],
     anchors: ['Aldebaran'],
   },
@@ -140,7 +139,7 @@ export const losses = [
     type: 'Dredger',
     date: '11 July 1919',
     story:
-      'A Belgian dredger was lost in the summer of 1919. Compare postwar port engineering records and dredger lists by length.',
+      'A Belgian dredger was lost in the summer of 1919. Which one fits the length in postwar port records?',
     details: ['35.1 m recorded length'],
     anchors: ['Belgian dredger', '35.1'],
   },
@@ -152,7 +151,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '14 March 1978',
     story:
-      'A fishing vessel grounded on a reef in Fiji. Heavy seas rolled it onto its side during salvage. Look for Fiji port reports naming the vessel.',
+      'A fishing boat ran aground on a reef in Fiji. Rough seas tipped it over during salvage. Do port reports name it?',
     details: ['30.5 m recorded length', '160 gross tons'],
     anchors: ['Fiji', '30.5', '160'],
   },
@@ -164,7 +163,7 @@ export const losses = [
     type: 'Trawler',
     date: '9 December 1971',
     story:
-      'An Indonesian trawler grounded on a reef in northern New Guinea. Look for an inquiry in fisheries reports or contemporary regional newspapers.',
+      'An Indonesian trawler ran aground on a reef in northern New Guinea. Did fisheries officials or local papers report an inquiry?',
     details: [],
     anchors: ['New Guinea'],
   },
@@ -176,7 +175,7 @@ export const losses = [
     type: 'Motor vessel',
     date: '18 January 1985',
     story:
-      'A motor vessel flying the Vanuatu flag was driven ashore during Cyclone Eric. Compare storm damage reports with local fleet lists.',
+      'Cyclone Eric drove a motor vessel flying Vanuatu’s flag ashore. Which ship appears in both storm reports and local fleet lists?',
     details: [],
     anchors: ['Cyclone Eric'],
   },
@@ -188,7 +187,7 @@ export const losses = [
     type: 'Motor vessel',
     date: '27 December 1975',
     story:
-      'Four motor boats were reported sunk or aground in rough seas off Luzon. Resolve which boats actually sank and which were recovered.',
+      'Reports say four motorboats sank or ran aground in rough seas off Luzon. Which ones sank, and which were recovered?',
     details: [],
     anchors: ['Luzon'],
   },
@@ -200,7 +199,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '31 October 1976',
     story:
-      'Ten fishing vessels were believed lost and more were overdue in an October storm off Korea. Follow the reports forward to separate losses from survivors.',
+      'Ten fishing boats were feared lost in an October storm off Korea. More were overdue. Which ones made it back?',
     details: [],
     anchors: ['Korea'],
   },
@@ -212,7 +211,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '21 January 1996',
     story:
-      'A fishing vessel collided with the tanker Benetnasch. All twelve aboard were picked up by the tanker. Look for an Indian fishing register entry.',
+      'After colliding with a fishing boat, the tanker Benetnasch rescued all twelve aboard. Is the boat in India’s fishing register?',
     details: [],
     anchors: ['Benetnasch'],
   },
@@ -224,7 +223,7 @@ export const losses = [
     type: 'Tanker',
     date: '29 June 1980',
     story:
-      'A tanker left Bahrain for Singapore and sank on passage. The entry gives no cause. Compare the June casualty lists with export shipping reports.',
+      'A tanker sank on its way from Bahrain to Singapore. The cause is missing. Compare June’s loss lists with export records.',
     details: [],
     anchors: ['Bahrain'],
   },
@@ -236,7 +235,7 @@ export const losses = [
     type: 'Sailing vessel',
     date: '29 November 1986',
     story:
-      'A sailing vessel sank after a collision with the Danish ship Albert Maersk. Look for a name in the collision inquiry and Danish maritime press.',
+      'A sailing vessel sank after a collision with the Danish ship Albert Maersk. Did the inquiry or Danish shipping news name it?',
     details: ['100 gross tons'],
     anchors: ['Albert Maersk', '100'],
   },
@@ -248,7 +247,7 @@ export const losses = [
     type: 'Tug',
     date: '3 March 1982',
     story:
-      'A tug was blown ashore in Tonga during a cyclone. Try variant spellings of the storm name, including Isaac and Issac.',
+      'A cyclone blew a tug ashore in Tonga. Try both spellings of the storm’s name, Isaac and Issac.',
     details: [],
     anchors: ['Isaac', 'Issac'],
   },
@@ -260,7 +259,7 @@ export const losses = [
     type: 'Barge',
     date: '16 December 1976',
     story:
-      'A barge went down by the stern in the Virgin Islands region. Compare the December casualty notices with tug departures and cargo manifests.',
+      'A barge sank stern first near the Virgin Islands. Check December’s loss notices against tug departures and cargo lists.',
     details: ['50.3 m recorded length'],
     anchors: ['Virgin Islands', '50.3'],
   },
@@ -272,7 +271,7 @@ export const losses = [
     type: 'Barge',
     date: '14 August 1977',
     story:
-      'A barge carrying portable buildings was bound for the Orinoco region when its bottom gave way. Look for the operator and towing vessel.',
+      'The bottom gave way on a barge carrying portable buildings to the Orinoco region. Who ran the barge, and which tug towed it?',
     details: ['41.1 m recorded length'],
     anchors: ['Orinoco', 'portable buildings', '41.1'],
   },
@@ -284,7 +283,7 @@ export const losses = [
     type: 'Yacht',
     date: '4 December 1976',
     story:
-      'A gale struck during a yacht race in South Africa. About 21 boats and equipment were reported lost. Check club histories for individual names.',
+      'A gale hit a yacht race in South Africa. Reports put the loss at about 21 boats. Which ones do the club records name?',
     details: [],
     anchors: ['South Africa'],
   },
@@ -296,7 +295,7 @@ export const losses = [
     type: 'Dredger',
     date: '5 March 1989',
     story:
-      'An unusually large dredger sank while being towed. Use its length to distinguish the vessel from its tug in French and British notices.',
+      'A large dredger sank under tow. Use its length to tell it apart from the tug in French and British reports.',
     details: ['86 m recorded length'],
     anchors: ['86 m'],
   },
@@ -308,7 +307,7 @@ export const losses = [
     type: 'Yacht',
     date: '16 November 1976',
     story:
-      'A yacht left Casablanca for the Canary Islands. A report dated 25 November says it was wrecked on the Moroccan coast. Check departure and rescue records.',
+      'A yacht left Casablanca for the Canary Islands. A 25 November report says it wrecked on the Moroccan coast. Check departures and rescue logs.',
     details: [],
     anchors: ['Casablanca', 'Canary Islands'],
   },
@@ -320,7 +319,7 @@ export const losses = [
     type: 'Barge',
     date: '21 October 1974',
     story:
-      'An Italian barge carrying metal or ore was bound from Syracuse to Fos when the tow broke in bad weather. The tug was Brucoli.',
+      'Brucoli was towing an Italian barge from Syracuse to Fos when the tow broke in rough weather. The barge carried metal or ore.',
     details: ['50 m recorded length'],
     anchors: ['Brucoli', '50 m'],
   },
@@ -332,7 +331,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '24 June 1997',
     story:
-      'A fishing vessel sank off the Moroccan coast. All seven crew were recovered. Try fishing fleet casualty lists and maritime rescue bulletins.',
+      'A fishing boat sank off the Moroccan coast. All seven crew were recovered. Do rescue reports or fleet records name the boat?',
     details: [],
     anchors: ['Moroccan coast'],
   },
@@ -344,7 +343,7 @@ export const losses = [
     type: 'Barge',
     date: '28 March 1987',
     story:
-      'A barge was reported adrift, taken in tow and lost when the tow parted. Gibraltar Radio reported the incident that day.',
+      'A drifting barge was taken in tow and lost when the line broke. What did Gibraltar Radio report that day?',
     details: ['9.1 m recorded length'],
     anchors: ['Gibraltar Radio', '9.1'],
   },
@@ -356,7 +355,7 @@ export const losses = [
     type: 'Trawler',
     date: '23 October 1995',
     story:
-      'A French trawler was recorded lost in October 1995. Compare its length against French fishing fleet losses and rescue reports for Brittany.',
+      'A French trawler was lost in October 1995. Which boat in Brittany’s rescue reports matches its length?',
     details: ['17.7 m recorded length'],
     anchors: ['Brittany', '17.7'],
   },
@@ -368,7 +367,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '22 June 1979',
     story:
-      'A fishing vessel was deliberately sunk as a fish haven. Look for a French artificial reef programme and the hull’s former fishing name.',
+      'A fishing boat was sunk to make a fish haven. Do French artificial reef records give its old name?',
     details: [],
     anchors: ['fish haven', 'artificial reef'],
   },
@@ -380,7 +379,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '16 April 1987',
     story:
-      'A French fishing vessel sank after colliding with another fishing boat, Père Camisard. Look for both names in a French account of the collision.',
+      'A French fishing boat sank after colliding with Père Camisard. Can you find both names in a French account?',
     details: ['13.4 m recorded length'],
     anchors: ['Père Camisard', '13.4'],
   },
@@ -392,7 +391,7 @@ export const losses = [
     type: 'Barge',
     date: '20 December 1976',
     story:
-      'The Polish carrier Tobruk collided with a convoy led by the tug Edjeleh. Two of three barges sank. Which two were lost?',
+      'The Polish carrier Tobruk collided with a convoy led by the tug Edjeleh. Which two of the three barges sank?',
     details: [],
     anchors: ['Tobruk', 'Edjeleh'],
   },
@@ -404,7 +403,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '21 July 1991',
     story:
-      'The inventory records the loss of a small French fishing vessel in summer. Check contemporary rescue notices and the regional fleet roll for matching dimensions.',
+      'A small French fishing vessel was lost that summer. Which boat in local fleet lists and rescue reports fits the measurements?',
     details: ['11 m recorded length'],
     anchors: ['French fishing vessel', '11 m'],
   },
@@ -416,7 +415,7 @@ export const losses = [
     type: 'Barge',
     date: '27 November 1980',
     story:
-      'A barge sank while under tow by Jacques Cartier. Search Brittany’s shipping news and towage records for that November.',
+      'Jacques Cartier was towing a barge when it sank. Check Brittany’s shipping news and tow records for November.',
     details: [],
     anchors: ['Jacques Cartier'],
   },
@@ -428,7 +427,7 @@ export const losses = [
     type: 'Barge',
     date: '6 April 1977',
     story:
-      'A laden local barge sank alongside Galatia in Yemen. Trace cargo operations and shipping reports for the first half of April.',
+      'A local barge sank alongside Galatia in Yemen with cargo aboard. Check cargo logs and shipping reports from early April.',
     details: [],
     anchors: ['Galatia'],
   },
@@ -440,7 +439,7 @@ export const losses = [
     type: 'Barge',
     date: '23 February 1986',
     story:
-      'A barge overturned and sank under tow by the British tug Eugenio. Check winter towing notices and Coastguard reports.',
+      'A barge capsized and sank behind the British tug Eugenio. Check winter tow notices and Coastguard reports.',
     details: ['20 m recorded length'],
     anchors: ['Eugenio', '20 m'],
   },
@@ -452,7 +451,7 @@ export const losses = [
     type: 'Steam ship',
     date: '2 February 1894',
     story:
-      'A steamship ran aground in fog on the Irish coast. Try the contemporary Board of Trade inquiries and newspaper accounts, checking gross tonnage.',
+      'A steamship ran aground in fog on the Irish coast. Which ship in Board of Trade inquiries or newspapers matches the tonnage?',
     details: ['1549 gross tons'],
     anchors: ['Irish coast', '1549'],
   },
@@ -464,7 +463,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '24 February 1994',
     story:
-      'A fishing vessel sank while under tow after its pumps failed. The inventory spells the towing vessel Rhianth. Try Welsh fishing records and spelling variants.',
+      'A fishing boat’s pumps failed and it sank under tow. Welsh records may spell the towing boat’s name differently. Try Rhianth first.',
     details: ['16.8 m recorded length'],
     anchors: ['Rhianth', '16.8'],
   },
@@ -476,7 +475,7 @@ export const losses = [
     type: 'Barge',
     date: '3 May 1998',
     story:
-      'A barge began taking water behind the tug Corgi on a voyage from Plymouth to Cardiff. Look for port departure notices and Coastguard logs.',
+      'A barge took on water as the tug Corgi towed it from Plymouth to Cardiff. Check port and Coastguard logs.',
     details: [],
     anchors: ['Corgi', 'Plymouth'],
   },
@@ -488,7 +487,7 @@ export const losses = [
     type: 'Barge',
     date: '31 October 1988',
     story:
-      'A barge was deliberately sunk as a fish aggregation device off Oman. Look for the original hull name in fisheries development records.',
+      'A barge was sunk off Oman as a fish aggregation device. Do fisheries records give its old name?',
     details: ['19 m recorded length'],
     anchors: ['fish aggregation device', '19 m'],
   },
@@ -500,7 +499,7 @@ export const losses = [
     type: 'Wooden vessel',
     date: '27 August 1954',
     story:
-      'A wooden vessel with scrap metal aboard was recorded lost in the Singapore region. Check shipping columns and salvage tenders from the following weeks.',
+      'A wooden vessel carrying scrap metal was lost near Singapore. Check shipping news and salvage tenders in the weeks that followed.',
     details: ['90 gross tons'],
     anchors: ['scrap metal', '90 gross tons'],
   },
@@ -512,7 +511,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '25 October 1997',
     story:
-      'A fishing vessel reportedly registered in Singapore collided with the bulk carrier Me Linh. The flag field points to Vietnam. Check each assertion separately.',
+      'A fishing boat collided with the bulk carrier Me Linh. One report says the boat was registered in Singapore. Its flag entry says Vietnam. Can you check both?',
     details: [],
     anchors: ['Me Linh'],
   },
@@ -524,7 +523,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '15 December 1993',
     story:
-      'A Danish fishing vessel was recorded lost in mid-December. Compare Danish casualty registers with German reports and the recorded length.',
+      'A Danish fishing vessel was lost in mid-December. Compare its length with Danish and German reports.',
     details: ['35.1 m recorded length'],
     anchors: ['Danish fishing vessel', '35.1'],
   },
@@ -536,7 +535,7 @@ export const losses = [
     type: 'Barge',
     date: '15 December 1996',
     story:
-      'A barge was recorded lost off Oman. Look for a tow matching both the length and tonnage in December shipping reports.',
+      'A barge was lost off Oman. Which tow in December’s shipping news matches its length and tonnage?',
     details: ['30 m recorded length', '300 gross tons'],
     anchors: ['Oman', '30 m', '300'],
   },
@@ -547,8 +546,7 @@ export const losses = [
     year: 1996,
     type: 'Barge',
     date: '16 March 1996',
-    story:
-      'The inventory lists a long barge lost off Oman. Compare the measurements with port notices and towage reports for March.',
+    story: 'A long barge was lost off Oman. Do its measurements match any tows in March’s port notices?',
     details: ['60 m recorded length', '200 gross tons'],
     anchors: ['Oman', '60 m', '200'],
   },
@@ -560,7 +558,7 @@ export const losses = [
     type: 'Motor vessel',
     date: '27 February 1989',
     story:
-      'A motor vessel was recorded lost in the Bahamas. Look for a February casualty or salvage tender that matches the reported length.',
+      'A motor vessel was lost in the Bahamas. Check February’s loss reports and salvage tenders for a matching length.',
     details: ['44.2 m recorded length'],
     anchors: ['Bahamas', '44.2'],
   },
@@ -572,7 +570,7 @@ export const losses = [
     type: 'Sailing vessel',
     date: '31 October 1979',
     story:
-      'A British sailing vessel was recorded lost at the end of October. Search French and British rescue bulletins for a yacht of the same length.',
+      'A British sailing vessel was lost in late October. Do British or French rescue reports mention a yacht of that length?',
     details: ['11.9 m recorded length'],
     anchors: ['British sailing vessel', '11.9'],
   },
@@ -584,7 +582,7 @@ export const losses = [
     type: 'Yacht',
     date: '20 November 1983',
     story:
-      'A yacht was recorded lost off Portugal. Look for a rescue or grounding in Portuguese coastal newspapers and yachting journals.',
+      'A yacht was lost off Portugal. Did Portuguese papers or sailing magazines report a rescue or grounding?',
     details: ['11.9 m recorded length'],
     anchors: ['Portugal', '11.9'],
   },
@@ -596,7 +594,7 @@ export const losses = [
     type: 'Fishing vessel',
     date: '24 June 1993',
     story:
-      'A Danish fishing boat was reported lost in June. Check the Danish maritime accident summary for the year, then compare with regional rescue reports.',
+      'A Danish fishing boat was reported lost in June. Check Denmark’s annual accident report against local rescue logs.',
     details: [],
     anchors: ['Danish fishing boat'],
   },

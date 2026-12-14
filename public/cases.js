@@ -13,7 +13,7 @@ const originals = [
     type: 'Steamship',
     title: 'Can two masts identify a missing steamer?',
     story:
-      'In 1910 she carried hundreds of Japanese emigrants to Brazil. Eleven years later she struck a reef carrying coal. A diver later described an unnamed steamer with two tall masts, coal in the holds and Japanese crockery. The original plan puts the masts about 57 metres apart. No measurement from the wreck confirms that prediction.',
+      'She took hundreds of Japanese emigrants to Brazil in 1910 and hit a reef carrying coal in 1921. A diver described an unnamed steamer with coal, Japanese crockery and two tall masts. Were they about 57 metres apart, as her plans suggest?',
     sources: [
       ['Shipyard drawing', 'https://heritage.lrfoundation.org.uk/collections/archive/110465766'],
       ['Loss telegrams', 'https://heritage.lrfoundation.org.uk/collections/archive/111163519'],
@@ -39,7 +39,7 @@ const originals = [
     type: 'Minesweeper',
     title: 'Did a wartime minesweeper sail again?',
     story:
-      'A US register ties the former minesweeper MSC(O)-49 to Calico, official number 536292. A boat matching her build year and tonnage burned and sank under tow in December 1974. Her name remained in later registers. An uncancelled certificate alone can explain that.',
+      'A US register lists the old minesweeper MSC(O)-49 as Calico, official number 536292. A boat of the same age and tonnage burned and sank under tow in December 1974. Calico still appears in later registers. Did only the paperwork survive?',
     sources: [
       ['US register, page 1913', 'https://books.google.com/books?id=JCufyZuqdHcC&pg=PA1913'],
       ['Casualty return, page 35', 'https://archive.org/download/HECCR1890/1975.pdf#page=34'],
@@ -65,7 +65,7 @@ const originals = [
     type: 'Bulk carrier',
     title: 'Whose number was on the brass plate?',
     story:
-      'A diver transcribed three numbers on a plate. The first, 2619, appears in the register for Oceanic First. That ship became Luigi Grimaldi and later Riviera Sky. An earlier diver also mentioned the name. The recorded loss is nearly 100 kilometres away and the original plate photograph is still missing.',
+      'A diver copied three numbers off a plate. The first, 2619, fits Oceanic First, later Luigi Grimaldi and then Riviera Sky. Another diver mentioned that name too. The report puts the loss nearly 100 kilometres away. The plate photo is missing.',
     sources: [
       ['Oceanic First, 1967', 'https://archive.org/details/HECROS1968MZ/page/n447/mode/1up'],
       ['Riviera Sky, 1985', 'https://archive.org/details/HECROS1986PZ/page/n484/mode/1up'],
@@ -91,7 +91,7 @@ const originals = [
     type: 'Steamships',
     title: 'Did two wrecks trade names?',
     story:
-      'Two steamships were lost on the same day. Exchanging their labels brings surveyed lengths much closer to the registers. But one debris field looks much too wide, and a third steamer, Harriet, complicates the comparison. A distinctive engine or boiler could settle the question.',
+      'Two steamships sank the same day. Swap their names and the lengths fit better. One debris field still looks too wide. Could it belong to a third ship, Harriet? An engine or boiler might tell us.',
     sources: [
       ['Hébé, Lloyd’s Register', 'https://archive.org/details/HECROS1915ST/page/n471/mode/1up'],
       ['Khartoum, Lloyd’s Register', 'https://archive.org/details/HECROS1915ST/page/n585/mode/1up'],
@@ -117,7 +117,7 @@ const originals = [
     type: 'Freighter',
     title: 'Can a handwritten name restore a wreck’s identity?',
     story:
-      'A 1929 survey sheet names Albert Soper near wreckage charted without a name in 2007. A Coast Guard account describes the crew deliberately beaching the leaking ship. A shipbuilding history gives a different loss in the Bahamas. The material on the seabed remains unidentified.',
+      'A 1929 survey sheet names Albert Soper near a wreck left unnamed in 2007. The Coast Guard says the crew beached the leaking ship. A shipbuilding history puts the loss in the Bahamas. Which account fits?',
     sources: [
       ['Coast Guard record', 'https://catalog.archives.gov/id/583107305?objectPage=986'],
       ['Shipyard history', 'https://navalmarinearchive.com/sbh/shipyards/19thcentury/robertson.html'],
@@ -143,7 +143,7 @@ const originals = [
     type: 'Paddle steamer',
     title: 'What survived the conversion to a minesweeper?',
     story:
-      'A Blackpool excursion steamer was taken into naval service and lost in 1917. Civilian plans preserve the machinery layout. Wartime changes could make that layout misleading. The ship carried the British official number 104238.',
+      'This Blackpool steamer joined the navy and sank in 1917. We have her civilian plans and British official number 104238. What did the navy change?',
     sources: [
       ['1910 register, p. 416', 'https://www.crewlist.org.uk/images/MNL1910/MNL1910_0416.gif'],
       ['1915 register, p. 481', 'https://www.crewlist.org.uk/images/MNL1915/MNL1915_0481.gif'],
@@ -173,7 +173,7 @@ const originals = [
     type: 'Motor yacht',
     title: 'Why do three accounts disagree on the length?',
     story:
-      'An explosion destroyed this yacht in 1913. The reported lengths disagree, but two Standard engines could be a better identifying feature than a length alone. The distinction between registered length and overall length matters.',
+      'An explosion destroyed this yacht in 1913. Some records may give her registered length, others her full length. Could two Standard engines be a better clue?',
     sources: [
       ['1913 newspaper', 'https://www.loc.gov/resource/sn93063916/1913-01-08/ed-1?sp=1'],
       ['Yacht registers', 'https://research.mysticseaport.org/indexes/yacht-registers/'],
@@ -199,7 +199,7 @@ const originals = [
     type: 'Tug',
     title: 'Which tug sank as Walborg Potter?',
     story:
-      'A tug went down after water extinguished the fire under her boiler. Four people were rescued. An earlier naval career under another name may be the key to matching her to other records.',
+      'The tug sank after water put out her boiler fire. Four people were rescued. Did she serve in the navy under another name?',
     sources: [
       [
         'Naval history',
@@ -231,7 +231,7 @@ const originals = [
     type: 'Collier',
     title: 'Can two attacks be told apart?',
     story:
-      'A French coal ship was attacked on the night of 29 April. A submarine diary records several attacks close together. Distinguishing the times and the reported damage may help identify which part of the hull investigators should expect.',
+      'A submarine’s diary lists several attacks on the night of 29 April. Which one fits the damage to this French coal ship?',
     sources: [
       ['Inquiry transcription', 'https://forum.pages14-18.com/viewtopic.php?t=44961'],
       ['British wartime clock changes', 'https://www.webexhibits.org/daylightsaving/uk.html'],
@@ -257,7 +257,7 @@ const originals = [
     type: 'Motor yacht',
     title: 'How could a report predate an accident?',
     story:
-      'A yacht struck an older steamer’s boiler at night. An annual loss table gives March 28. A Coast Guard report appears to have arrived before that date. Four days could change how the incident lines up with tide and moonlight.',
+      'The yacht hit an old steamer’s boiler at night. One record says March 28, but the Coast Guard seems to have heard about it earlier. Four days would change the tide and moonlight.',
     sources: [
       ['Coast Guard record', 'https://catalog.archives.gov/id/621079790?objectPage=3079'],
       ['Annual loss table', 'https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1929.pdf#page=911'],
@@ -287,9 +287,9 @@ export const cases = [
     ...c,
     title:
       c.id === pilot
-        ? 'One collision. Three dates. Which is right?'
+        ? 'When did the ships collide?'
         : c.id === cargo
-          ? 'Can a rescue photograph put a name to an unnamed loss?'
+          ? 'Can a rescue photo tell us which ship sank?'
           : 'What happened around ' + c.date + '?',
     sources: [['UK Hydrographic Office · October 2026', archive]],
     claims: [],
@@ -369,8 +369,8 @@ export const studies = {
   [pilot]: {
     candidate: 'Sleipner',
     intro:
-      'A nameless timber ship, a collision in fog and three different dates. Could the ship have been Sleipner?',
-    gap: 'A dated harbor log, insurer’s report or contemporary shipping notice could distinguish the collision from a later report. The inventory may describe an already documented casualty.',
+      'A ship carrying timber ran aground in thick fog. We think it was Sleipner. So why do the dates disagree?',
+    gap: 'Can you find a port log or insurance report? One date might be when the news came in.',
 
     summary:
       'The timber, fog and colliding ship point to Sleipner. Lloyd’s gives 9 July 1976, the inventory 12 July 1976 and a later paper 9 July 1975. Seek a contemporary port or insurance record and separate collision from reporting dates.',
@@ -379,19 +379,19 @@ export const studies = {
       [
         '12 July 1976',
         'UK Hydrographic Office',
-        'The unnamed 500 gross ton motor vessel carried timber. The report describes heavy fog, a collision with Marceli Nowotko and a grounding. The note cites Lloyd’s List of 15 July.',
+        'A timber ship of 500 gross tons collided with Marceli Nowotko in fog. The record cites Lloyd’s List of 15 July but leaves the ship’s name blank.',
         archive,
       ],
       [
         '9 July 1976',
         'Lloyd’s Register · p. 38',
-        'The casualty return names Sleipner, built in 1965, and lists the same 500 gross tons, cargo and collision partner. The ship was beached and broke in two on 21 August.',
+        'Lloyd’s names Sleipner, built in 1965. The tonnage, cargo and other ship all match. Sleipner broke in two on 21 August.',
         'https://archive.org/download/HECCR1890/1976.pdf#page=35',
       ],
       [
         '9 July 1975',
         'Benedykt Hac · 2016, p. 101',
-        'The study names both vessels and describes the timber and fog, but its abstract gives a different year. The ship was already known to researchers.',
+        'A later study names both ships and mentions the timber and fog. Its abstract puts the collision a year earlier.',
         'https://bibliotekanauki.pl/articles/111504.pdf',
       ],
     ],
@@ -400,33 +400,33 @@ export const studies = {
     candidate: 'Dai Lung',
     title: 'The ship in the rescue photograph',
     intro:
-      'A timber carrier lost in a storm left a blank name in one inventory. Its route and tonnage led us to a casualty return, then to a photograph taken as the ship went down.',
+      'The route and cargo led us to a name, Dai Lung. Then we found a photo of the ship going down.',
     summary:
       'Dai Lung appears to match the route, cargo, tonnage and loss date. Look for a 1968 build, a 106.7 m length and the ship’s registry number in an independent ship register. Check for an earlier published link.',
-    gap: 'Find an independent register entry for Dai Lung built in 1968. Does its recorded length match 106.7 metres? A difference could reflect how the vessel was measured. The rescue was already documented. We’re testing whether the unnamed entry describes that same ship.',
+    gap: 'Can you find the 1968 Dai Lung in another register? Check for a length of 106.7 metres and how it was measured.',
     sources: [
       [
         '21 November 1983',
         'UK Hydrographic Office',
-        'The entry gives a route from Sabah to Kaohsiung, a cargo of timber, 4,016 gross tons and a length of 106.7 metres. Water came in during heavy weather. The crew abandoned ship.',
+        'The crew abandoned a timber ship in a storm en route from Sabah to Kaohsiung. The record gives 4,016 gross tons and 106.7 metres, but no name.',
         archive,
       ],
       [
-        'A name in the original table',
+        'The missing name',
         'Lloyd’s Register · 1983, PDF page 66',
-        'The searchable text separated the names from the figures. In the image of the table, the row for Dai Lung lists 4,016 gross tons, logs, the same route and a leak in heavy weather. It gives a build year of 1968.',
+        'The searchable text mixed up the rows. The scan shows a match for the route, cargo, tonnage and leak in rough seas. The name is Dai Lung, built in 1968.',
         'https://archive.org/download/HECCR1890/1983.pdf#page=66',
       ],
       [
         'Twenty-three survivors',
         'US Navy · All Hands, May 1984, p. 43',
-        'The magazine reports that USS Kirk rescued 23 people from Dai Lung. Two others died. The caption dates the photograph of the listing ship to 21 November 1983.',
+        'USS Kirk rescued 23 people from Dai Lung. Two others died. The photo caption gives the same date as the unnamed record.',
         'https://archive.org/stream/allhands8041unit/allhands8041unit_djvu.txt#:~:text=USS%20Kirk%20To%20The%20Rescue',
       ],
       [
         'The photograph',
         'Frank Jett · US Navy, via Wikimedia Commons',
-        'The photograph shows the ship heeling over in heavy seas. It illustrates the loss. It cannot by itself connect the ship to the inventory.',
+        'That’s Dai Lung listing in heavy seas. Is it the ship in the unnamed record?',
         'https://commons.wikimedia.org/wiki/File:Taiwanese_merchant_ship_Dai_Lung_sinking_in_the_South_China_Sea_in_November_1983.jpg',
       ],
     ],

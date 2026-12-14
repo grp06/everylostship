@@ -33,7 +33,7 @@ export async function page(req, { one, all }, pick) {
       ? example.title
       : c.name
   const intro = focus
-    ? `${focus.github ? '@' + focus.github : focus.alias} ${focus.verdict === 'challenges' ? 'found counterevidence' : 'found a lead'} in ${focus.archive}. ${gaps[focus.gap]} to test the connection.`
+    ? `${focus.github ? '@' + focus.github : focus.alias} ${focus.verdict === 'challenges' ? 'found a reason to doubt this' : 'found a clue'} in ${focus.archive}.`
     : featured
       ? example.intro
       : c.story
@@ -58,18 +58,18 @@ export async function page(req, { one, all }, pick) {
         e.verdict !== 'challenges',
     )
     return `<article class="entry">
- <div class="meta">${e.verdict === 'challenges' ? 'Counterevidence' : e.role === 'blind' ? 'Blind reading' : 'Research lead'} · Text matched</div>
+ <div class="meta">${e.verdict === 'challenges' ? 'Challenge' : e.role === 'blind' ? 'Blind search' : 'Clue'} · Text matched</div>
  ${focus?.id === e.id ? '' : `<h3><a href="/finding/${e.id}">${fields[e.field]} · ${esc(e.val)}</a></h3>`}
  <div class="quiet">Found by ${byline(e)} · ${new Date(e.finished).toISOString().slice(0, 10)} · ${esc(pick(e.mission)?.lane)}</div>
- <p>${link(e.archive, e.record)} contains “${esc(e.val)}” alongside the clue “${esc(anchor)}”. ${esc(comparison)} ${contrary ? 'Other readings differ. Check the underlying records before drawing a conclusion.' : repeated ? 'A separate blind search returned the same value from another archive. Its instructions withheld earlier leads. The sources may still share an origin.' : 'The connection to this ship still needs testing.'}</p>
+ <p>${link(e.archive, e.record)} mentions “${esc(e.val)}” and “${esc(anchor)}” together. ${esc(comparison)} ${contrary ? 'Other readings differ. What do the originals say?' : repeated ? 'A separate blind search found the same thing in another archive. Both could trace back to one source.' : 'Is it the same ship?'}</p>
  ${e.predecessor && rows.some((r) => r.id === e.predecessor) ? `<a class="mini" href="/finding/${e.predecessor}">Earlier lead ↗</a>` : ''}
- <p><strong>Open question</strong> · ${gaps[e.gap]}</p>
- <div class="flex">${action('extend', 'Build on this clue', e.id)}${action('challenge', 'Challenge it', e.id)}</div></article>`
+ <p><strong>Next step</strong> · ${gaps[e.gap]}</p>
+ <div class="flex">${action('extend', 'Follow this clue', e.id)}${action('challenge', 'Challenge it', e.id)}</div></article>`
   }
   const editorial = featured
     ? `<section><h2>The paper trail</h2>
  ${example.sources.map(([when, source, detail, url]) => `<article class="entry"><h3>${when}</h3><p>${detail}</p>${link(source, url)}</article>`).join('')}
- <div class="note"><b>What would settle it?</b><p>${esc(example.gap)}</p></div>
+ <div class="note"><b>What’s missing?</b><p>${esc(example.gap)}</p></div>
  </section>`
     : ''
   const related = rows.filter((e) => e.id !== focus?.id)
@@ -83,25 +83,25 @@ export async function page(req, { one, all }, pick) {
  <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/#investigations">All investigations</a><a href="/#leaderboard">Leaderboard</a><a href="/#about">How it works</a></nav><a class="log" href="/#log">My log</a></header>
  <main class="dossier"><div class="eyebrow">${esc(c.region)} · ${esc(c.type)} · ${c.year}</div>
  <h1>${esc(title)}</h1><p class="standfirst">${esc(intro)}</p>
- <div class="quiet">${focus ? `<a href="/case/${c.id}">${esc(c.name)} →</a>` : featured ? 'Project research · Proposed record match' : c.date ? 'UK Hydrographic Office · Name field blank' : 'Opening research by George Pickett'} · <button class="mini" id="share" disabled>Copy link</button></div>
- ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Investigate this case')}${action('blind', 'Try a blind search')}</div>`}
+ <div class="quiet">${focus ? `<a href="/case/${c.id}">${esc(c.name)} →</a>` : featured ? 'Possible match' : c.date ? 'Unnamed in the UK Hydrographic Office record' : 'Research by George Pickett'} · <button class="mini" id="share" disabled>Copy link</button></div>
+ ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Take this case')}${action('blind', 'Search without past clues')}</div>`}
  ${editorial}
  ${
    !featured
      ? `<section><h2>${c.date ? 'The starting record' : esc(c.title)}</h2>
  ${focus ? `<p>${esc(c.story)}</p>` : ''}
- ${c.date ? `<p>${esc([c.date, ...c.details].join(' · '))}</p><p class="quiet">Dates and dimensions are transcribed clues. A missing name here does not mean the vessel is unknown elsewhere.</p>` : ''}
- ${c.id === 'queen' ? '<div class="note"><b>From the 1910 register</b><p>Look near the bottom of page 416 for official number 104238. The entry reads “350 Pa.” That is a clue to her civilian machinery. A wartime refit could have changed it.</p></div>' : ''}
+ ${c.date ? `<p>${esc([c.date, ...c.details].join(' · '))}</p><p class="quiet">Other records may name this ship. Double-check the dates and measurements.</p>` : ''}
+ ${c.id === 'queen' ? '<div class="note"><b>From the 1910 register</b><p>Look for 104238 on page 416. It says “350 Pa.” Did she keep the same machinery during the war?</p></div>' : ''}
  ${c.sources.map(([name, url]) => `<p>${link(name, url)}</p>`).join('')}
  ${c.claims.map(([, claim, brief]) => `<details><summary>${esc(claim)}</summary><p>${esc(brief)}</p></details>`).join('')}</section>`
      : ''
  }
  <section><h2>${focus ? 'Other clues' : 'Research log'}</h2>
- ${related.map(evidence).join('') || '<p>No other public clues yet. Look for a new record or test a competing explanation.</p>'}
+ ${related.map(evidence).join('') || '<p>No new clues yet.</p>'}
  ${tried.length ? `<h3>Searches so far</h3>${tried.map((t) => `<div class="pair"><span>${esc(pick(t.mission)?.lane)}</span><span class="quiet">${t.n} ${t.n === 1 ? 'report' : 'reports'} · ${t.gaps} inconclusive</span></div>`).join('')}` : ''}
- <p class="quiet">The site checks for matching text in supported archives. A match alone cannot prove identity. Private notes stay in the contributor’s log. External archives may include sensitive details. Leave sites undisturbed.</p>
+ <p class="quiet">A text match is a clue. It can’t confirm a ship’s identity. Keep locations private and leave wrecks undisturbed.</p>
  ${focus ? '' : `<div class="flex">${action('extend', 'Follow a lead')}${action('challenge', 'Test another explanation')}</div>`}</section></main>
- <footer><a href="/#investigations">← All investigations</a><a href="/#privacy">Research and privacy</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
+ <footer><a href="/#investigations">← All investigations</a><a href="/#privacy">Privacy &amp; sources</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
   return new Response(req.method === 'HEAD' ? null : out, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
