@@ -17,7 +17,7 @@ An original exquisitely detailed 19th-century steel engraving, a majestic three-
 
 The [Apache 2.0 license](LICENSE) applies to the software. Each catalog collection carries its own terms. The [downloads](https://everylostship.com/sources), [release manifest](public/data/index.json) and [data guide](public/data/README.txt) include attribution and license links. Use the [source manifest](catalog/manifest.json) for input editions and checksums.
 
-Every Lost Ship selected and normalized names, dates and historical fields, added broad regions where available and supplied page slugs. The downloads omit positions, source identifiers and raw notes. Retain the original credits, license links and modification notices. Share adaptations of CC BY-SA material under the same or a compatible license.
+Every Lost Ship selected and normalized names, dates and historical fields, added broad regions where available and supplied page slugs. Some regions include nearby waters. The downloads omit positions, source identifiers and raw notes. Retain the original credits, license links and modification notices. Share adaptations of CC BY-SA material under the same or a compatible license.
 
 | Collection | Credit and terms |
 | --- | --- |
@@ -30,6 +30,12 @@ Every Lost Ship selected and normalized names, dates and historical fields, adde
 | [Shipwrecks (WAM-002)](https://catalogue.data.wa.gov.au/dataset/shipwrecks) | Western Australian Museum. Adapted public historical fields under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 
 [Featured histories](catalog/features.json) cite their own sources. Historical research only. Never use these records for navigation. No endorsement by the source publishers is implied.
+
+## Research and attribution
+
+The [100-case trial](https://everylostship.com/research) starts from UK Hydrographic Office records and, where available, Wikipedia comparisons credited above. [Individual findings](research/trial.json) cite [Lloyd’s Register casualty returns](https://archive.org/details/HECCR1890) and other historical sources. See the [trial method](research/TRIAL.md) and [scan checksums](research/trial-volumes.json).
+
+The trial and opening case studies are separate from volunteer scores. Shared contributions credit the researcher’s chosen pen name or linked GitHub handle. An automated text match can miss a conflict or a namesake. Check the cited source before relying on an answer.
 
 ## The opening records
 

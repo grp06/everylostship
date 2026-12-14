@@ -13,6 +13,9 @@ Historical research only. Do not use this data for navigation.
 
 Every Lost Ship selected and normalized short fields, omitted positions,
 identifiers and notes, and added a broad region where available and a page slug.
+Regions are approximate browsing areas. Some include nearby waters.
+Matching slugs can group reports of one event. This does not prove that
+a physical wreck was found or that the sources are independent.
 Page address = https://everylostship.com/wrecks/ followed by the slug.
 Dates are source readings with the available precision. Blank fields mean
 unavailable here. Status describes the source record or uncertain wording.
@@ -40,7 +43,7 @@ Marine Heritage Shipwrecks Database
 https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk
 Maritime Museum of the Atlantic. Contains information licensed under the Open Government Licence – Nova Scotia.
 Open Government Licence – Nova Scotia · https://novascotia.ca/opendata/licence.asp
-Nova Scotia. Includes strandings and damage. January 1 is shown as a year only where the day may be a placeholder.
+The Nova Scotia collection includes incidents elsewhere. Regions use broad place names from reports. January 1 is shown as a year only where the day may be a placeholder.
 4,906 rows · https://everylostship.com/data/ns.csv.gz
 
 South Australian Register of Historic Shipwrecks
@@ -54,7 +57,7 @@ UK Hydrographic Office
 https://www.admiralty.co.uk/access-data/marine-data
 Contains public sector information licensed under the Open Government Licence v3.0. UKHO does not endorse this project. Never use for navigation.
 OGL v3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-Worldwide wreck-category rows in the wrecks and obstructions file. Survey status describes the record, not the fate of the ship.
+Worldwide wreck-category rows in the wrecks and obstructions file. Regions are approximate and include approaches. Survey status describes the record, not the fate of the ship.
 26,253 rows · https://everylostship.com/data/ukho.csv.gz
 
 Shipwrecks (WAM-002)
@@ -68,5 +71,5 @@ Wikipedia shipwreck lists
 https://github.com/Tristan-Hotham/world-shipwrecks
 Wikipedia contributors, via Tristan Hotham’s World Shipwrecks extract. Names and dates normalized. Cause labels come from the extract.
 CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
-Historical incidents including groundings, with strong 19th-century British coverage. Inclusion does not imply a total loss.
+Historical incidents including groundings, with strong 19th-century British coverage. Only placeable entries get a broad region. Inclusion does not imply a total loss.
 221,523 rows · https://everylostship.com/data/wiki.csv.gz

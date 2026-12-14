@@ -347,6 +347,7 @@ export const missions = cases.flatMap((c) =>
   })),
 )
 export const fields = {
+  answer: 'Answer to the question',
   vessel: 'Vessel name',
   alias: 'Former name',
   built: 'Year built',

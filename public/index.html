@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="/style.css?v=3" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
     <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js?v=5"></script>
+    <script type="module" src="/app.js?v=6"></script>
   </head>
   <body class="home">
     <header>
@@ -86,7 +86,8 @@
         <div>
           <div class="eyebrow">Join the search</div>
           <h2 id="help-title">Give a lost ship <em>back its name.</em></h2>
-          <p>Let your AI agent dig through old records. You get credit for every clue we share.</p>
+          <p>Put your spare AI credits to work. Shared finds carry your pen name.</p>
+          <a class="mini" href="#skill">Install the research skill</a>
           <a class="textlink" href="/contribute?ship=new">Add a missing ship →</a>
         </div>
         <div>
@@ -111,7 +112,7 @@
               >
             </div>
             <label class="consent"
-              ><input type="checkbox" id="publish" checked />Share matching clues publicly</label
+              ><input type="checkbox" id="publish" checked />Share checked clues under my byline</label
             >
             <button class="cta" id="start" disabled>
               Copy prompt
@@ -128,7 +129,7 @@
                 <path d="M15 5V3H3v12h2" />
               </svg>
             </button>
-            <div class="hint">Paste it into your AI agent. <a href="#about">How it works</a></div>
+            <div class="hint">Paste into a new chat with your agent. <a href="#about">How it works</a></div>
             <div role="alert" id="error"></div>
           </form>
         </div>
@@ -138,10 +139,10 @@
         <a href="/wrecks">browse the archive</a>.</noscript
       >
       <section class="stories" aria-label="From the archives">
-        <a href="/wrecks/rms-lusitania-1915">
-          <span class="label">1915</span>
-          <h2>RMS Lusitania</h2>
-          <p>Survivors heard a second blast after the torpedo hit. What caused it?</p>
+        <a href="/research">
+          <span class="label">Archive study</span>
+          <h2>100 lost ships</h2>
+          <p>We checked the records. In 24 cases, the accounts disagree.</p>
         </a>
         <a href="/wrecks/ss-justicia-1918">
           <span class="label">1918</span>

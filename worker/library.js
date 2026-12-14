@@ -49,60 +49,105 @@ export async function comparisonPage(env, page) {
   return values?.map(unpack)
 }
 
-async function range(env, section, term, after, limit) {
-  const lower = section + (after ? after + '!' : term)
-  const response = await env.CATALOG.prepare('SELECT payload FROM blocks WHERE hi>=? ORDER BY hi LIMIT 2')
-    .bind(lower)
-    .all()
-  const pairs = response.results
-    .flatMap((r) => JSON.parse(r.payload))
-    .filter((p) => typeof p[0] === 'string' && p[0].startsWith(section + term) && p[0] >= lower)
-  const unique = Array.from(new Map(pairs.map(([k, v]) => [v[0], [k, v]])).values())
-  return {
-    items: unique.slice(0, limit).map((p) => unpack(p[1])),
-    after: unique.length > limit ? unique[limit - 1][0].slice(section.length) : null,
-  }
-}
-export async function search(env, { q = '', year, region = '', after = '', limit = 30 } = {}) {
-  const term = fold(q)
-  limit = Math.min(50, Math.max(1, limit))
-  if (!env.PACKED) {
-    const where = ['search>=?', 'search<?'],
-      args = [term, term + '\u{10ffff}']
-    if (region) {
-      where.push('region=?')
-      args.push(region === 'France' ? 'French waters' : region)
-    }
-    if (year) {
-      where.push('year=?')
-      args.push(year)
-    }
-    const rows = await env.CATALOG.prepare(
-      'SELECT slug,name,year,region,kind FROM wrecks WHERE ' +
-        where.join(' AND ') +
-        ' ORDER BY search,slug LIMIT ?',
+// A second stream indexes later words. Each key records the shortest query
+// that does not hit the same ship earlier. This also works across page breaks.
+async function range(env, section, term, after, take) {
+  const prefix = section + term
+  let lower = after ? section + after + '!' : prefix
+  const rows = []
+  const letters = [...term].length
+  while (rows.length < take) {
+    const { results } = await env.CATALOG.prepare(
+      'SELECT hi,payload FROM blocks WHERE hi>=? AND hi<? ORDER BY hi LIMIT 2',
     )
-      .bind(...args, limit)
+      .bind(lower, section[0] + '}')
       .all()
-    return { items: rows.results, after: null }
+    for (const { hi, payload } of results) {
+      for (const [key, card, minimum = 0] of JSON.parse(payload)) {
+        if (key >= lower && key.startsWith(prefix) && letters >= minimum)
+          rows.push([key.slice(section.length), unpack(card)])
+        if (rows.length === take) return rows
+      }
+      if (!hi.startsWith(prefix)) return rows
+      lower = hi + '!'
+    }
+    if (results.length < 2) break
   }
-  const section = region
-    ? year
-      ? 't|' + region + '|' + year + '|'
-      : 'r|' + region + '|'
-    : year
-      ? 'y|' + year + '|'
-      : 'n|'
-  const secondary = after.startsWith('~')
-  const result = secondary ? { items: [], after: null } : await range(env, section, term, after, limit)
-  if (!region && !year && term.length >= 3 && !result.after && result.items.length < limit) {
-    const more = await range(env, 'w|', term, secondary ? after.slice(1) : '', limit - result.items.length)
-    result.items.push(
-      ...more.items.filter(
-        (x) => !result.items.some((y) => y.slug === x.slug) && !fold(x.name).startsWith(term),
-      ),
-    )
-    result.after = more.after ? '~' + more.after : null
+  return rows
+}
+
+// Only the small local fixture lacks packed indexes. Mirror the same rules
+// there so a contributor can test aliases and filtered surnames offline.
+async function fixture(env, region, year, q) {
+  const { results } = await env.CATALOG.prepare(
+    "SELECT * FROM wrecks WHERE (?='' OR region=?) AND (? IS NULL OR year=?) AND json_extract(detail,'$.redirect') IS NULL",
+  )
+    .bind(region, region === 'France' ? 'French waters' : region, year ?? null, year ?? null)
+    .all()
+  const rows = []
+  for (const r of results) {
+    const d = { sources: [], ...JSON.parse(r.detail) }
+    const forms = [r.search, ...(d.aliases || []).map(fold), fold(r.name)]
+    const name = forms.find((s) => s.startsWith(q))
+    const suffix =
+      !name &&
+      q.length >= 3 &&
+      forms
+        .flatMap((s) => {
+          const words = s.split(' ')
+          return words.slice(1).map((_, i) => words.slice(i + 1).join(' '))
+        })
+        .sort()
+        .find((s) => s.startsWith(q))
+    if (!name && !suffix) continue
+    const rank = d.aliases ? 0 : d.sources.length > 1 ? 1 : 2
+    const key =
+      (suffix && !d.aliases ? '~' : '') + (name || suffix).replaceAll(' ', '_') + '!' + rank + '-' + r.slug
+    rows.push([
+      key,
+      unpack([
+        r.slug,
+        r.name,
+        r.year,
+        r.region === 'French waters' ? 'France' : r.region,
+        r.kind,
+        d.sources[0]?.id || '',
+        d.sources.length,
+      ]),
+    ])
   }
-  return result
+  return rows.sort(([a], [b]) => (a < b ? -1 : 1))
+}
+
+export async function search(env, { q = '', year, region = '', after = '', limit = 30 } = {}) {
+  const folded = fold(q)
+  const term = folded.replaceAll(' ', '_')
+  const cursor = after.replaceAll(' ', '_')
+  const secondary = cursor.startsWith('~')
+  const start = secondary ? cursor.slice(1) : cursor
+  if (start && !start.startsWith(term)) return { items: [], after: null }
+  limit = Math.min(50, Math.max(1, limit))
+  let rows
+  if (env.PACKED) {
+    const section = region
+      ? year
+        ? 't|' + region + '|' + year + '|'
+        : 'r|' + region + '|'
+      : year
+        ? 'y|' + year + '|'
+        : 'n|'
+    rows = secondary ? [] : await range(env, section, term, start, limit + 1)
+    // One lookahead across both streams also handles an exact full page of
+    // names followed by surnames. The cursor always points at a displayed row.
+    if (term.length >= 3 && rows.length <= limit) {
+      const more = await range(env, 'w|' + section, term, secondary ? start : '', limit + 1 - rows.length)
+      rows.push(...more.map(([key, card]) => ['~' + key, card]))
+    }
+  } else {
+    rows = (await fixture(env, region, year, folded)).filter(([key]) => key > cursor)
+  }
+  return {
+    items: rows.slice(0, limit).map(([, card]) => card),
+    after: rows.length > limit ? rows[limit - 1][0].replaceAll('_', ' ') : null,
+  }
 }

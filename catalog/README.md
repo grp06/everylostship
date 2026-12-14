@@ -4,12 +4,15 @@ For a search or a historical comparison, use the [public API and CSV downloads](
 
 ## What a row means
 
-The launch edition screened 341,260 source rows across seven collections. It retained 268,198 observations on 268,174 catalog pages. These numbers include incidents such as groundings and damage. Several pages can concern the same loss. The catalog cannot establish how many distinct ships were lost or how many have been physically found.
+This edition screened 341,260 source rows across seven collections. It retained 268,198 observations on 268,139 catalog pages. Another 36 former URLs redirect to the page for the same incident. These numbers include incidents such as groundings and damage. Several pages can concern the same loss. The catalog cannot establish how many distinct ships were lost or how many have been physically found.
 
 - [manifest.json](manifest.json) gives the input editions, checksums, terms, attribution and accepted counts. [counts.json](counts.json) groups the results. An empty region means we don't have a broad regional assignment. A flag does not tell us where a vessel sank.
 - [build.py](build.py) processes Irish, UK and Wikipedia records. [extra.py](extra.py) adds Nova Scotia, French waters and two Australian states. Raw totals are defined per adapter. For example, UKHO's full file includes obstructions. Only its 69,426 rows with a wreck category enter the total.
-- A search key removes accents, punctuation and common vessel prefixes. Only an explicit list of source readings in [features.json](features.json) joins records into one page. The two parts of *Curacoa* share one loss. The *Laurentic* losses have separate pages.
-- If a normalized name and complete date occur exactly once in each of two or more participating collections, the importer can suggest related pages. It excludes uncertain names and keeps the source rows separate. A shared date can refer to the first attack, sinking or reporting date. Several collections can draw on the same source. These are research leads.
+- A search key removes accents, punctuation and common vessel prefixes. Featured pages in [features.json](features.json) explicitly list the source readings they combine. The two parts of *Curacoa* share one loss. The *Laurentic* losses have separate pages.
+- If a normalized name and complete date occur exactly once in each of two or more participating collections, the importer can suggest related pages. It excludes uncertain names. The source rows stay separate even when they share a page. A shared date can refer to the first attack, sinking or reporting date. Several collections can draw on the same source. These are research leads.
+- [geography.py](geography.py) assigns broad browsing areas from UKHO and list positions offline. The labels include nearby waters and can be rough near boundaries. The Nova Scotia adapter looks for recognized place names in the incident field and leaves vague accounts unassigned. The Irish, French and Australian registers use their regional coverage. An empty result within a region can still have a match in the full catalog.
+- The importer also groups two records on a shared page when the complete date and normalized name match uniquely, the source positions agree closely in private, and other evidence agrees. A typed UKHO record with no status warning must match either the flag in the list or an explicit UKHO citation in the Irish inventory. It skips repeated or coarse position pairs. This groups reports of an incident. It cannot establish a new discovery or prove that the reports are independent.
+- [redirects.json](redirects.json) maps earlier page names to the combined page. The source rows remain separately credited in each download. Rebuild from the original files to undo a grouping and compare the redirect map before release.
 - The importer excludes generic, unnamed, sensitive and malformed labels. Some real names and partial dates will be missed. The public view omits source identifiers, survey notes, coordinates and directions. Do not use this material for navigation or locating sites.
 
 ## Run the tests or start locally
@@ -17,6 +20,7 @@ The launch edition screened 341,260 source rows across seven collections. It ret
 Use Python 3.10+ with SQLite JSON support, Node.js 24+ and Bash. Run commands from the repository root. No publisher files are required for these tests.
 
 ```bash
+npm ci --ignore-scripts
 python3 -B -m unittest discover -s catalog -p 'test_*.py'
 python3 -B -m unittest discover -s tests -p 'test_extra.py'
 npm test
@@ -59,6 +63,7 @@ python3 -B catalog/export.py "$out/catalog.sqlite" --edition 2026-12-14 --out "$
 cmp "$out/fixture.sql" catalog/fixture.sql
 cmp "$out/manifest.json" catalog/manifest.json
 cmp "$out/counts.json" catalog/counts.json
+cmp "$out/redirects.json" catalog/redirects.json
 CATALOG_FILE="$out/edition.sqlite" npm run dev
 ```
 
@@ -66,7 +71,7 @@ Verify `/wrecks/ss-justicia-1918`, `/api/wrecks?q=Statendam`, pagination and the
 
 | File | Use |
 | --- | --- |
-| `catalog.sqlite` | Readable SQLite snapshot, one row per catalog entry. Use it for exports, diffs and offline analysis. |
+| `catalog.sqlite` | Readable SQLite snapshot, one row per current or former URL. Use `json_type(detail,'$.redirect') IS NULL` for active entries. Use it for exports, diffs and offline analysis. |
 | `catalog.sql` | Portable restoration of the readable snapshot into an empty SQLite database. |
 | `edition.sqlite` | Packed search, page and sitemap blocks for local testing. |
 | `files.txt` | Ordered list of `edition-*.sql` imports for a fresh production catalog database. |
@@ -83,13 +88,13 @@ cat "$root/review/diff.json"
 
 A changed download fails before publication. Review the publisher's terms, edition date, columns, record counts and sensitive fields before revising the corresponding metadata in `build.py` or `extra.py`. Review the result of `diff -u catalog/manifest.json "$root/review/manifest.json"` and the per-source exclusions. Check for abrupt drops and implausible increases. Rebuild in a new directory and preserve the last good release.
 
-`--previous` records added, changed and removed slugs in `diff.json`. A missing slug stops the build after writing the diff. Compare those records offline. Reordering repeated identical labels can change which observation carries a suffix. For a verified correction, map the **newly generated public slug to the old public slug** in `KEEP_SLUG` in `build.py`. Re-run with `--previous`. The corrected row should now appear as changed. A stale exception or a duplicate primary key fails. Preserve the original slug for an edited feature, add former names to its aliases and keep source matches exact. Never reuse a retired slug for a different incident. For a real merge, keep the old pages linked until redirects and contributor history have been handled explicitly.
+`--previous` records added, changed and removed slugs in `diff.json`. A missing slug stops the build after writing the diff. Compare those records offline. Reordering repeated identical labels can change which observation carries a suffix. For a verified correction, map the **newly generated public slug to the old public slug** in `KEEP_SLUG` in `build.py`. Re-run with `--previous`. The corrected row should now appear as changed. A stale exception or a duplicate primary key fails. Preserve the original slug for an edited feature, add former names to its aliases and keep source matches exact. Never reuse a retired slug for a different incident. When creating a feature from existing pages, add the old slugs to its `redirects` array. Check all changed destinations and contributor history before release.
 
 When adding a collection, add the pinned input and parser, a reviewed broad region, reuse terms, attribution, source-specific tests and a new export entry. Ensure the catalog and download allowlists agree. Verify one example through search and export before processing the complete file. Check the public projection offline for identifiers or locations embedded in labels, even when the field looks safe. Keep private material out of tests.
 
 ## Verify and release a new edition
 
-After reviewing the diffs, use the approved output folder as `out`. Pack it again. Stage the generated source summaries in `catalog/` and the separate CSV archives, README and index in `public/data/`. For a new publication, set the actual release date with `--edition`. Copy the generated `$out/fixture.sql` to `catalog/fixture.sql` when featured readings or aliases change. Run the tests again and inspect the resulting Git diff. Only public, reviewed data belong in the repository.
+After reviewing the diffs, use the approved output folder as `out`. Pack it again. Stage the generated source summaries and `redirects.json` in `catalog/` and the separate CSV archives, README and index in `public/data/`. For a new publication, set the actual release date with `--edition`. Copy the generated `$out/fixture.sql` to `catalog/fixture.sql` when featured readings or aliases change. Run the tests again and inspect the resulting Git diff. Only public, reviewed data belong in the repository.
 
 The following local check replays all packed imports and compares each block byte for byte. It needs a few hundred MB of memory.
 

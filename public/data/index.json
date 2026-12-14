@@ -28,8 +28,8 @@
       "edition": "June 2024",
       "total": 17981,
       "rows": 12623,
-      "bytes": 343423,
-      "sha256": "e4d2bdc8f4b326bee250164af0ecd946ba84ffd14925b0f345ce8d637587dbf2",
+      "bytes": 343417,
+      "sha256": "beae1129e3564b31315fbf6a69ccbf22febae4030f30683864f522cd7e70e4f0",
       "url": "/data/ie.csv.gz"
     },
     {
@@ -39,12 +39,12 @@
       "attribution": "Maritime Museum of the Atlantic. Contains information licensed under the Open Government Licence – Nova Scotia.",
       "license": "Open Government Licence – Nova Scotia",
       "licenseUrl": "https://novascotia.ca/opendata/licence.asp",
-      "notes": "Nova Scotia. Includes strandings and damage. January 1 is shown as a year only where the day may be a placeholder.",
+      "notes": "The Nova Scotia collection includes incidents elsewhere. Regions use broad place names from reports. January 1 is shown as a year only where the day may be a placeholder.",
       "edition": "2024-07-05",
       "total": 4939,
       "rows": 4906,
-      "bytes": 140859,
-      "sha256": "3a704950fd8f9d95bb9265b7604c625c75dcfe384568a2881c82358657fc3e12",
+      "bytes": 141097,
+      "sha256": "adeb3dd9a5509b991dc1743b84cdc13124fec96dca820b5269ee8540b507d53a",
       "url": "/data/ns.csv.gz"
     },
     {
@@ -69,12 +69,12 @@
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. UKHO does not endorse this project. Never use for navigation.",
       "license": "OGL v3.0",
       "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "notes": "Worldwide wreck-category rows in the wrecks and obstructions file. Survey status describes the record, not the fate of the ship.",
+      "notes": "Worldwide wreck-category rows in the wrecks and obstructions file. Regions are approximate and include approaches. Survey status describes the record, not the fate of the ship.",
       "edition": "October 2026",
       "total": 69426,
       "rows": 26253,
-      "bytes": 842387,
-      "sha256": "1f0d40d0757432e2ce66bf977cfd2eab589b1094e168ec3dfd4eeab83b3f26b7",
+      "bytes": 887084,
+      "sha256": "c92670ebf85e7f4e36288c3b9b50cf3c986add91311a886a9b1424554b37083e",
       "url": "/data/ukho.csv.gz"
     },
     {
@@ -99,12 +99,12 @@
       "attribution": "Wikipedia contributors, via Tristan Hotham’s World Shipwrecks extract. Names and dates normalized. Cause labels come from the extract.",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "notes": "Historical incidents including groundings, with strong 19th-century British coverage. Inclusion does not imply a total loss.",
+      "notes": "Historical incidents including groundings, with strong 19th-century British coverage. Only placeable entries get a broad region. Inclusion does not imply a total loss.",
       "edition": "1700–2025",
       "total": 243071,
       "rows": 221523,
-      "bytes": 6284062,
-      "sha256": "029dfdf216ab2469a8465c4f61901fdc2aff88ba3ad591959f4db57fd51219db",
+      "bytes": 6352391,
+      "sha256": "d7b84362bd68aba2eb03d6fc54dc112b43039324baa24d2f673455b7a5bf9285",
       "url": "/data/wiki.csv.gz"
     }
   ]

@@ -42,7 +42,7 @@ test('stories keep their original citations, dates, questions and distinction fr
   const c = await (await fetch('/api/wrecks/hms-curacoa-1942')).json()
   assert.equal(c.sources.filter((s) => s.id === 'ie').length, 2)
   assert.equal((await (await fetch('/api/wrecks?q=Laurentic')).json()).items.length, 2)
-  const r = await (await fetch('/api/wrecks?q=ranga')).json()
+  const r = await (await fetch('/api/wrecks?q=rajputana')).json()
   const t = await (await fetch('/wrecks/' + r.items[0].slug)).text()
   assert(t.includes('noindex,follow') && t.includes('Possible matches'))
 })

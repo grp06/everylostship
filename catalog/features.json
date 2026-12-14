@@ -85,6 +85,10 @@
       [
         "Board of Trade inquiry transcript",
         "https://www.titanicinquiry.org/downloads/LusitaniaInquiry.pdf"
+      ],
+      [
+        "Royal Museums Greenwich, the second explosion",
+        "https://www.rmg.co.uk/stories/maritime-history/sinking-lusitania"
       ]
     ],
     "match": [
@@ -97,6 +101,67 @@
         "ukho",
         "LUSITANIA",
         "1915-05-07"
+      ]
+    ]
+  },
+  {
+    "slug": "rms-titanic-1912",
+    "redirects": [
+      "titanic-1912-322a98bb46f0",
+      "titanic-1912-a045b1d2e0ff"
+    ],
+    "name": "RMS Titanic",
+    "year": 1912,
+    "region": "North Atlantic",
+    "kind": "Ocean liner",
+    "aliases": [
+      "Titanic"
+    ],
+    "summary": "Titanic struck an iceberg late on April 14, 1912, and sank in the North Atlantic early the next morning. It took Carpathia’s crew more than four hours to bring the survivors aboard.",
+    "timeline": [
+      [
+        "10 April 1912",
+        "Titanic left Southampton for New York on her first voyage."
+      ],
+      [
+        "14 April 1912",
+        "The lookouts spotted an iceberg at 11:40 p.m. The liner struck it moments later."
+      ],
+      [
+        "15 April 1912",
+        "By the time Carpathia arrived, Titanic had sunk. The first lifeboat came alongside at 4:10 a.m. Captain Arthur Rostron said the survivors were all aboard by 8:30 a.m."
+      ],
+      [
+        "18 April 1912",
+        "Carpathia brought the survivors to New York."
+      ]
+    ],
+    "insight": "Nova Scotia’s Maritime Museum of the Atlantic lists the wreck in the Atlantic Ocean. Its entry and the UK Hydrographic Office both give April 15. The iceberg collision and the sinking fell on opposite sides of midnight.",
+    "question": "What time did the last lifeboat pull alongside Carpathia? Look for a passenger’s diary or a crew member’s account that distinguishes that moment from the last survivor coming aboard.",
+    "links": [
+      [
+        "US National Archives, the voyage and rescue",
+        "https://www.archives.gov/publications/prologue/2012/spring/titanic.html"
+      ],
+      [
+        "US Senate inquiry, Captain Rostron on the first lifeboat",
+        "https://www.titanicinquiry.org/USInq/AmInq01Rostron01.php"
+      ],
+      [
+        "US Senate inquiry, Captain Rostron on the last survivors",
+        "https://www.titanicinquiry.org/USInq/AmInq01Rostron02.php"
+      ]
+    ],
+    "match": [
+      [
+        "ns",
+        "Titanic",
+        "1912-04-15"
+      ],
+      [
+        "ukho",
+        "TITANIC (RMS)",
+        "1912-04-15"
       ]
     ]
   },
@@ -137,7 +202,11 @@
       ],
       [
         "Captain’s statements, University of Southern Maine",
-        "https://digitalcommons.usm.maine.edu/oml-morse-collection-gallery/357"
+        "https://digitalcommons.usm.maine.edu/oml-morse-collection-gallery/357/"
+      ],
+      [
+        "The Great Ocean Liners, passenger and crew losses",
+        "https://thegreatoceanliners.com/articles/carpathia/"
       ]
     ],
     "match": [
@@ -182,7 +251,7 @@
     "links": [
       [
         "Naval Historical Society of Australia",
-        "https://navyhistory.au/ss-queen-mary-the-loss-of-hms-curacoa-1942"
+        "https://navyhistory.au/ss-queen-mary-the-loss-of-hms-curacoa-1942/"
       ],
       [
         "Naval communications museum, collision account",
@@ -297,7 +366,7 @@
       ],
       [
         "The Great Ocean Liners, Laurentic II",
-        "https://thegreatoceanliners.com/articles/laurentic-ii"
+        "https://thegreatoceanliners.com/articles/laurentic-ii/"
       ],
       [
         "Naval History, British losses by date",
@@ -400,11 +469,11 @@
     "links": [
       [
         "University of Liverpool",
-        "https://www.liverpool.ac.uk/~cmi//books/emigrant/tayleur.html"
+        "https://www.liverpool.ac.uk/~cmi/books/emigrant/tayleur.html"
       ],
       [
-        "Irish Maritime History, loss of Tayleur",
-        "https://lugnad.ie/tayleur-was-lost-at-lambay"
+        "Skerries Mills, the maiden voyage",
+        "https://www.skerriesmills.ie/170-years-on-remembering-the-emigrant-ship-tayleur-survived-by-only-5-of-the-250-women-and-children-on-board/"
       ]
     ],
     "match": [
@@ -449,7 +518,11 @@
       ],
       [
         "National Maritime Museum of Ireland",
-        "https://www.mariner.ie/Exhibition/rsm-leinster"
+        "https://www.mariner.ie/Exhibition/rsm-leinster/"
+      ],
+      [
+        "RTÉ and Century Ireland, the postal crew",
+        "https://www.rte.ie/centuryireland/articles/remembering-the-rms-leinster-the-greatest-ever-loss-of-life-in-the-irish-se"
       ]
     ],
     "match": [
@@ -553,7 +626,7 @@
       ],
       [
         "Polish Naval Museum, the rescue by Burza",
-        "https://muzeummw.pl/orp-burza-ratuje-ludzi-z-empress-of-britain"
+        "https://muzeummw.pl/orp-burza-ratuje-ludzi-z-empress-of-britain/"
       ]
     ],
     "match": [
@@ -603,6 +676,10 @@
       [
         "US consul’s telegram, April 9, 1915",
         "https://history.state.gov/historicaldocuments/frus1915Supp/d520"
+      ],
+      [
+        "People’s Collection Wales, the sinking",
+        "https://www.peoplescollection.wales/items/432722"
       ]
     ],
     "match": [
@@ -652,7 +729,7 @@
     "links": [
       [
         "Great Lakes Shipwreck Historical Society",
-        "https://shipwreckmuseum.com/the-fateful-journey"
+        "https://shipwreckmuseum.com/the-fateful-journey/"
       ],
       [
         "US National Transportation Safety Board",
@@ -695,12 +772,12 @@
     "question": "When did the crew on the other ship see the flash? Compare their testimony with the survivors’ sequence of events.",
     "links": [
       [
-        "US Coast Guard inquiry",
-        "https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/INV/docs/boards/carlbradley.pdf"
+        "US Coast Guard inquiry, transcript at US Data Repository",
+        "https://www.us-data.org/mi/glm/shipwrecks/carl-d-bradley/bradley-investigation.txt"
       ],
       [
         "Presque Isle County Historical Museum",
-        "https://pichmuseum.org/carldbradley"
+        "https://pichmuseum.org/carldbradley/"
       ]
     ],
     "match": [
@@ -735,7 +812,7 @@
         "The Coast Guard’s rescue center in Cleveland received its first alert."
       ]
     ],
-    "insight": "The inquiry gives a gap of about 34 hours between the ship breaking up and the first alarm. The surviving watchman remembered a rough but otherwise ordinary evening watch. His account describes the hours before the rescue from the other side of that gap.",
+    "insight": "About 34 hours passed between the breakup and the first alert to the Coast Guard. In a StoryCorps interview, watchman Dennis Hale recalled just eight minutes between the ship’s general alarm and finding himself in the water.",
     "question": "What report was the Morrell expected to make next? Check company dispatch records against the time the Coast Guard received the alarm.",
     "links": [
       [
@@ -743,8 +820,8 @@
         "https://asset.library.wisc.edu/1711.dl/27SDBX5PQW3WN8M/E/file-747d3.pdf?dl="
       ],
       [
-        "The survivor’s account, National Museum of the Great Lakes",
-        "https://nmgl.org/survivor-summer-1995"
+        "Dennis Hale, StoryCorps interview",
+        "https://storycorps.org/stories/dennis-and-barbara-hale/"
       ]
     ],
     "match": [
@@ -781,15 +858,19 @@
       ]
     ],
     "insight": "This shipwreck has two very different paper trails. Court transcripts filed under Eastland cover the disaster. Naval service records filed under Wilmette pick up the story after the hull was raised.",
-    "question": "Which document records the hull’s transfer after the 1915 disaster? Look for an earlier sale or refit between the court proceedings and the Navy purchase.",
+    "question": "When did the sale to the Navy become final? Compare the original bill of sale with the dates of purchase and delivery.",
     "links": [
       [
         "US National Archives, Chicago",
-        "https://www.archives.gov/chicago/holdings/eastland"
+        "https://www.archives.gov/chicago/highlights/eastland"
       ],
       [
-        "US Naval History and Heritage Command",
-        "https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wilmette.html"
+        "NavSource, USS Wilmette service record and photographs",
+        "https://www.navsource.net/archives/09/46/46029.htm"
+      ],
+      [
+        "Shipscribe, the sale and conversion of Eastland",
+        "https://www.shipscribe.com/usnaux/IX3/IX029.html"
       ]
     ],
     "match": [
@@ -858,14 +939,14 @@
       "Mont-Blanc",
       "Mont Blanc"
     ],
-    "summary": "On December 6, 1917, two ships collided in Halifax Harbour. A fire broke out on Mont-Blanc, the French ship carrying explosives. The crew escaped in lifeboats. About twenty minutes later, the ship exploded.",
+    "summary": "On December 6, 1917, two ships collided in Halifax Harbour. A fire broke out on Mont-Blanc, the French ship carrying explosives. The crew abandoned ship. About twenty minutes later, the ship exploded.",
     "timeline": [
       [
-        "7.30 a.m.",
+        "Morning of December 6",
         "Mont-Blanc was heading to join a convoy. The Norwegian ship Imo was leaving to collect relief supplies for Belgium."
       ],
       [
-        "Just before 9.05 a.m.",
+        "Shortly after 9.04 a.m.",
         "After the collision with Imo and a fire aboard Mont-Blanc, the explosion devastated part of Halifax."
       ],
       [
@@ -877,12 +958,16 @@
     "question": "What did witnesses on Imo report between the collision and the explosion? Compare their inquiry testimony with accounts from Mont-Blanc.",
     "links": [
       [
-        "Maritime Museum of the Atlantic",
-        "https://maritimemuseum.novascotia.ca/what-see-do/halifax-explosion/halifax-explosion-infosheet"
+        "Nova Scotia Museum, the collision",
+        "https://museum.novascotia.ca/stories/explosion-narrows-1917-halifax-harbour-explosion"
       ],
       [
         "Nova Scotia Archives, register of fatalities",
-        "https://archives.novascotia.ca/remembrance"
+        "https://archives.novascotia.ca/remembrance/"
+      ],
+      [
+        "Parks Canada, the fire and explosion",
+        "https://www.canada.ca/en/parks-canada/news/2016/07/the-halifax-explosion.html"
       ]
     ],
     "match": [
@@ -922,16 +1007,16 @@
         "The ship wrecked on the Nova Scotia coast. Hundreds of passengers and crew died."
       ]
     ],
-    "insight": "Two captions in the Nova Scotia Archives give different death tolls. The entry for a Currier and Ives print gives 565. A caption for a photograph of the aftermath gives 547. Both describe the White Star liner, but neither explains the difference of 18.",
+    "insight": "The Nova Scotia Archives lists 565 deaths with a Currier and Ives print. A Notman Studio photograph has a caption giving 547 and a November date. The ship sank in April. Neither caption explains the difference of 18.",
     "question": "Can a passenger manifest and a separate crew return explain the gap between 547 and 565? Look for any groups omitted from one count.",
     "links": [
       [
         "Nova Scotia Archives, Currier and Ives print",
-        "https://archives.novascotia.ca/shipwrecks/archives?ID=6"
+        "https://archives.novascotia.ca/shipwrecks/archives/?ID=6"
       ],
       [
         "Nova Scotia Archives, Notman Studio photograph",
-        "https://archives.novascotia.ca/shipwrecks/archives?ID=9"
+        "https://archives.novascotia.ca/shipwrecks/archives/?ID=9"
       ]
     ],
     "match": [
@@ -998,22 +1083,22 @@
     "region": "South Australia",
     "kind": "Sailing ship",
     "aliases": [],
-    "summary": "Star of Greece sailed from Port Adelaide with 16,000 bags of wheat for Britain. On July 13, 1888, people on shore watched the ship break up in heavy seas without the equipment to reach the crew.",
+    "summary": "Star of Greece sailed from Port Adelaide with over 16,000 bags of wheat for Britain. On July 13, 1888, people on shore watched the ship break up in heavy seas without the equipment to reach the crew.",
     "timeline": [
       [
-        "June 1888",
-        "The ship arrived in South Australia carrying a 22-ton gun. For the return voyage, the hold was loaded with wheat."
+        "1868",
+        "Star of Greece was built in Belfast. Twenty years later the ship left Port Adelaide carrying wheat."
       ],
       [
         "13 July 1888",
-        "Eleven crew members survived. They received care at the Seaview Hotel."
+        "Survivors received care at the Seaview Hotel."
       ],
       [
         "After the loss",
         "More than a thousand people protested in Port Adelaide over cuts to rescue equipment and services."
       ]
     ],
-    "insight": "The state register leaves the number of deaths open at 17 or 18. The South Australian Maritime Museum counts 28 aboard and 11 survivors. Those figures support 17 deaths, the same number the History Trust gives.",
+    "insight": "The History Trust counts 28 crew members and 17 deaths. Monument Australia puts the death toll at 18 or more and says the uncertainty starts with how many people were aboard when the ship sailed.",
     "question": "Does the crew agreement list 28 people at departure? Check the master’s name against the list to see whether the count includes him.",
     "links": [
       [
@@ -1021,12 +1106,8 @@
         "https://collections.history.sa.gov.au/nodes/view/44145"
       ],
       [
-        "South Australian Maritime Museum, cargo",
-        "https://maritime.history.sa.gov.au/blog/part-one-dark-things-in-dark-places-a-grecian-beauty"
-      ],
-      [
-        "South Australian Maritime Museum, survivors",
-        "https://maritime.history.sa.gov.au/blog/shelter-at-the-seaview"
+        "Monument Australia, memorial and casualty count",
+        "https://www.monumentaustralia.org/themes/disaster/maritime/display/50355-%22star-of-greece%22"
       ]
     ],
     "match": [
@@ -1166,7 +1247,7 @@
     "links": [
       [
         "Western Australian Museum, history of Batavia",
-        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/batavia"
+        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/batavia/"
       ],
       [
         "Australian National Maritime Museum",
@@ -1212,11 +1293,11 @@
     "links": [
       [
         "Western Australian Museum, voyage and rescue",
-        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/zeewijk"
+        "https://museum.wa.gov.au/maritime-archaeology-db/roaring-40s/zeewijk/"
       ],
       [
         "Dutch Australian Cultural Centre",
-        "https://dutchaustralianculturalcentre.com.au/archive/dutch-australian-history/maritime-history/voc-ship-the-zeewijk-1727"
+        "https://dutchaustralianculturalcentre.com.au/archive/dutch-australian-history/maritime-history/voc-ship-the-zeewijk-1727/"
       ],
       [
         "Journal of Maritime Archaeology",

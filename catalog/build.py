@@ -16,6 +16,11 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
+if __package__:
+    from . import geography
+else:
+    import geography
+
 HERE = Path(__file__).resolve().parent
 MONTHS = [
     "January",
@@ -98,7 +103,7 @@ SOURCES = {
         "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
         "edition": "October 2026",
         "credit": "Contains public sector information licensed under the Open Government Licence v3.0. UKHO does not endorse this project. Never use for navigation.",
-        "scope": "Worldwide wreck-category rows in the wrecks and obstructions file. Survey status describes the record, not the fate of the ship.",
+        "scope": "Worldwide wreck-category rows in the wrecks and obstructions file. Regions are approximate and include approaches. Survey status describes the record, not the fate of the ship.",
         "total": 69426,
         "sha256": "9d02a418f08582dbd9eabd0b8821ec8a877649dfeb9c8a93f514491a01fa04cf",
     },
@@ -109,7 +114,7 @@ SOURCES = {
         "licenseUrl": CC + "by-sa/4.0/",
         "edition": "1700–2025",
         "credit": "Wikipedia contributors, via Tristan Hotham’s World Shipwrecks extract. Names and dates normalized. Cause labels come from the extract.",
-        "scope": "Historical incidents including groundings, with strong 19th-century British coverage. Inclusion does not imply a total loss.",
+        "scope": "Historical incidents including groundings, with strong 19th-century British coverage. Only placeable entries get a broad region. Inclusion does not imply a total loss.",
         "total": 243071,
         "sha256": "8aae324cf67b1a2bdd7011ab09e9ef7834c0262047e82eb57450cd1cb40e29b8",
     },
@@ -168,6 +173,7 @@ def irish(filename):
         for row in csv_rows(stream, {"Wreck Name", "Date of Loss", "Classification"}):
             yield {
                 "source": "ie",
+                "_point": geography.point(row.get("DD_Lat"), row.get("DD_Long")),
                 "name": row["Wreck Name"],
                 "date": irish_date(row["Date of Loss"]),
                 "status": "British hydrographic office cited"
@@ -187,13 +193,17 @@ def ukho(filename):
         keys = stream.readline().decode().strip().split("\t")
         wanted = ["wreck_category", "name", "date_sunk", "type", "status", "flag"]
         columns = [keys.index(k) for k in wanted]
+        coords = [keys.index(k) for k in ("latitude", "longitude") if k in keys]
         for line in stream:
             values = line.decode("utf-8").rstrip("\r\n").split("\t")
             if len(values) != len(keys):
                 raise ValueError("Unexpected UKHO column count")
             category, name, d, kind, status, flag = (values[i].strip('" ') for i in columns)
             if category:
+                point = geography.point(*(values[i].strip('" ') for i in coords)) if len(coords) == 2 else None
                 yield {
+                    "_point": point,
+                    "region": geography.region(point),
                     "source": "ukho",
                     "name": name,
                     "type": kind,
@@ -209,7 +219,10 @@ def wiki(filename):
             if not WIKI_TITLE.fullmatch(row["title"]):
                 raise ValueError("Unexpected Wikipedia list title")
             slug = urllib.parse.quote(row["title"].replace(" ", "_"), safe="()")
+            point = geography.point(row.get("lat"), row.get("lon"))
             yield {
+                "_point": point,
+                "region": geography.region(point),
                 "source": "wiki",
                 "name": row["ship"],
                 "date": wiki_date(row),
@@ -261,22 +274,13 @@ def normalized(row):
         src["status"] = ", ".join(filter(None, [src.get("status"), "uncertain name"]))
     display = POSTFIX.sub(r"\2 \1\3", name)
     region = row.get("region", "")
-    if region not in {
-        "",
-        "Ireland",
-        "France",
-        "French waters",
-        "South Australia",
-        "Western Australia",
-        "Nova Scotia",
-        "Great Lakes",
-    }:
+    if region and region not in geography.REGIONS:
         raise ValueError("Invalid region")
     return display, int(d[:4]) if d else None, region, kind if "type" in src else "", src
 
 
-def generate(rows, features, counts):
-    """A curated explicit link is the only operation that combines source rows."""
+def generate(rows, features, counts, points):
+    """Only the allowlisted fields go into SQLite. Points stay in memory."""
     matched = {f["slug"]: [] for f in features}
     rules = {}
     for feature in features:
@@ -300,7 +304,10 @@ def generate(rows, features, counts):
             matched[target].append(src)
             continue
         # Stable URLs depend on public metadata alone. Never hash a site identifier.
-        identity = (code, src["name"], src.get("date", ""), region)
+        # The launch edition hashed the register label. Preserve its value
+        # across later improvements to the geographic classification.
+        legacy = {"ukho": "", "wiki": "", "ns": "Nova Scotia"}.get(code, region)
+        identity = (code, src["name"], src.get("date", ""), legacy)
         identities[identity] += 1
         token = hashlib.sha256(compact([*identity, identities[identity]]).encode()).hexdigest()[:12]
         folded = search(name)
@@ -309,6 +316,8 @@ def generate(rows, features, counts):
         if slug in KEEP_SLUG:
             used.add(slug)
             slug = KEEP_SLUG[slug]
+        if row.get("_point") and len(src.get("date", "")) == 10:
+            points[slug] = row["_point"]
         yield slug, name, year, region, kind, folded, compact({"sources": [src]})
     if used != set(KEEP_SLUG):
         raise ValueError("Stale slug exception")
@@ -320,6 +329,10 @@ def generate(rows, features, counts):
             raise ValueError("Curated source link disappeared for " + target)
     for f in features:
         detail = {"sources": matched[f["slug"]], "aliases": f.get("aliases", [])}
+        for old in f.get("redirects", []):
+            if not re.fullmatch("[a-z0-9-]{1,100}", old):
+                raise ValueError("Invalid former slug")
+            yield old, f["name"], f["year"], "", "", search(f["name"]), compact({"sources": [], "redirect": f["slug"]})
         yield (f["slug"], f["name"], f["year"], f["region"], f["kind"], search(f["name"]), compact(detail))
 
 
@@ -343,7 +356,7 @@ def write_sql(db, filename, sample=False):
         size, batch = len(prefix), []
         query = "SELECT slug,name,year,region,kind,search,detail FROM wrecks"
         if sample:
-            query += " WHERE json_type(detail,'$.aliases') IS NOT NULL OR search='ranga'"
+            query += " WHERE json_type(detail,'$.aliases') IS NOT NULL OR search='rajputana'"
         for row in db.execute(query + " ORDER BY slug"):
             item = "(" + ",".join(map(quote, row)) + ")"
             length = len(item.encode()) + 1
@@ -359,20 +372,83 @@ def write_sql(db, filename, sample=False):
         out.write((HERE / "indexes.sql").read_text())
 
 
-def possible(db):
+# The list extract and UKHO use different national flag vocabularies.
+FLAGS = {
+    "United Kingdom": "GB", "UK": "GB", "UKGBI": "GB", "United States": "US",
+    "USA": "US", "Norway": "NO", "Kingdom of Greece": "GR", "Greece": "GR",
+    "Netherlands": "NL", "Sweden": "SE", "Panama": "PA", "Belgium": "BE",
+    "France": "FR", "Turkey": "TR", "Egypt": "EG", "Canada": "CA", "China": "CN",
+    "Empire of Japan": "JP", "Argentina": "AR", "Finland": "FI", "Ireland": "IE",
+    "Estonia": "EE", "Latvia": "LV", "Australia": "AU", "Italy": "IT",
+    "Kingdom of Italy": "IT", "Brazil": "BR", "Liberia": "LR", "Malta": "MT",
+}
+
+
+def same_event(rows, points, repeats):
+    """Group only two distinct catalog rows with unusually strong agreement.
+
+    This associates reports of one incident. It makes no claim about who
+    identified physical remains, or whether the accounts are independent.
+    """
+    if len(rows) != 2 or "ukho" not in rows:
+        return False
+    slug, office = rows["ukho"]
+    if office.get("status") or not office.get("type"):
+        return False
+    if "wiki" in rows:
+        other, source = rows["wiki"]
+        if not office.get("flag") or FLAGS.get(source.get("flag")) != office["flag"]:
+            return False
+    elif "ie" in rows:
+        other, source = rows["ie"]
+        if source.get("status") != "British hydrographic office cited":
+            return False
+    else:
+        return False
+    a, b = points.get(slug), points.get(other)
+    if not a or not b or repeats["ukho", a] > 1 or repeats[source["id"], b] > 1:
+        return False
+    # Exclude coarse/default readings. Round to the precision of a whole
+    # minute to reject reports where both axes are minute-aligned.
+    for pair in (a, b):
+        if all(abs(n * 60 - round(n * 60)) < .0001 for n in pair):
+            return False
+    return all(abs(u - v) <= 0.0005 for u, v in zip(a, b))
+
+
+def possible(db, points):
     """Only suggest one-to-one chains with a full date. Never treat them as proven."""
     matches = collections.defaultdict(list)
+    repeats = collections.Counter()
     for slug, folded, detail in db.execute("SELECT slug,search,detail FROM wrecks"):
         data = json.loads(detail)
-        if "aliases" in data or len(folded) < 3:
+        if "aliases" in data or "redirect" in data or len(folded) < 3:
             continue
         src = data["sources"][0]
         d = src.get("date", "")
         if len(d) == 10 and "uncertain" not in src.get("status", ""):
             matches[folded, d].append((src["id"], slug))
+            if slug in points:
+                repeats[src["id"], points[slug]] += 1
     for rows in matches.values():
         if len(rows) < 2 or len({r[0] for r in rows}) != len(rows):
             continue
+        if len(rows) == 2 and any(r[0] == "ukho" for r in rows):
+            pair = {code: (slug, json.loads(db.execute(
+                "SELECT detail FROM wrecks WHERE slug=?", (slug,)
+            ).fetchone()[0])["sources"][0]) for code, slug in rows}
+            if same_event(pair, points, repeats):
+                target, office = pair.pop("ukho")
+                other, source = next(iter(pair.values()))
+                # Prefer the narrower Irish inventory label when the two
+                # source rows agree. The primary UK record supplies the type.
+                if source["id"] == "ie":
+                    db.execute("UPDATE wrecks SET region='Ireland' WHERE slug=?", (target,))
+                db.execute("UPDATE wrecks SET detail=? WHERE slug=?", (
+                    compact({"sources": [office, source], "grouped": True}), target))
+                db.execute("UPDATE wrecks SET detail=? WHERE slug=?", (
+                    compact({"sources": [], "redirect": target}), other))
+                continue
         for _, slug in rows:
             links = sorted(r[1] for r in rows if r[1] != slug)
             db.execute(
@@ -396,6 +472,13 @@ def build(directory, rows, features, manifest, previous=None):
             write_json(directory / "diff.json", diff)
             if diff["removed"]:
                 raise ValueError("Published slugs disappeared. Review diff.json before a new release.")
+        redirects = dict(db.execute("""
+            SELECT slug,json_extract(detail,'$.redirect') FROM wrecks
+            WHERE json_type(detail,'$.redirect') IS NOT NULL ORDER BY slug
+        """))
+        if set(redirects).intersection(redirects.values()):
+            raise ValueError("Chained redirects detected")
+        write_json(directory / "redirects.json", redirects)
         write_sql(db, directory / "catalog.sql.tmp")
         write_sql(db, directory / "fixture.sql", sample=True)
     path.replace(directory / "catalog.sqlite")
@@ -432,13 +515,15 @@ def compare(db, previous):
 def populate(db, rows, features, manifest):
     counts = {key: {"seen": 0, "accepted": 0} for key in manifest}
     db.executescript((HERE / "schema.sql").read_text())
-    db.executemany("INSERT INTO wrecks VALUES (?,?,?,?,?,?,?)", generate(rows, features, counts))
-    possible(db)
+    points = {}
+    db.executemany("INSERT INTO wrecks VALUES (?,?,?,?,?,?,?)", generate(rows, features, counts, points))
+    possible(db, points)
     db.executescript((HERE / "indexes.sql").read_text())
     if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
         raise ValueError("SQLite database verification failed")
-    regions = dict(db.execute("SELECT region,count(*) FROM wrecks GROUP BY region"))
-    letters = dict(db.execute("SELECT substr(search,1,1),count(*) FROM wrecks GROUP BY 1"))
+    active = " FROM wrecks WHERE json_type(detail,'$.redirect') IS NULL"
+    regions = dict(db.execute("SELECT region,count(*)" + active + " GROUP BY region"))
+    letters = dict(db.execute("SELECT substr(search,1,1),count(*)" + active + " GROUP BY 1"))
     pages = sum(regions.values())
     for key, source in manifest.items():
         if source.get("selected", source["total"]) != counts[key]["seen"]:
@@ -448,7 +533,8 @@ def populate(db, rows, features, manifest):
         counts[key]["seen"] = source["total"]
         source["accepted"] = counts[key]["accepted"]
         counts[key]["excluded"] = source["total"] - source["accepted"]
-    return {"regions": regions, "letters": letters, "sources": counts, "total": pages}
+    redirects = db.execute("SELECT count(*) FROM wrecks").fetchone()[0] - pages
+    return {"redirects": redirects, "regions": regions, "letters": letters, "sources": counts, "total": pages}
 
 
 def main():

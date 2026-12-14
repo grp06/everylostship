@@ -1,6 +1,6 @@
-import { regions } from './contribution-data.js'
-import { api, owner, copyText, date, html, agentPrompt } from './account.js'
-import { fields, gaps } from './cases.js?v=5'
+import { regions } from './contribution-data.js?v=2'
+import { api, owner, copyText, date, html, agentPrompt } from './account.js?v=2'
+import { fields, gaps } from './cases.js?v=6'
 
 const $ = (id) => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -33,8 +33,13 @@ const recordPath = (key) =>
       ? '/proposals/' + key.slice(2)
       : '/case/' + key
 const source = `<label>Source link<input type="url" name="url" required placeholder="https://" pattern="https://.+" minlength="12" maxlength="850"></label>`
-const share = `<label><input type="checkbox" name="share">Share matching clues with my byline</label>`
+const share = `<label><input type="checkbox" name="share">Share matching clues with my byline
+  <small>The short answer or fact, matching detail and source may be public. Your notes and the rest of the passage stay private.</small></label>`
 const caution = `<p class="hint">Leave out exact locations, site IDs, directions, private messages and personal details.</p>`
+const question = () =>
+  record.question
+    ? `<div class="inset"><p>${html(record.question)}</p>${record.answerHint ? `<p class="hint">${html(record.answerHint)}</p>` : ''}</div>`
+    : ''
 
 function shipFields() {
   return `<label>Ship name<input name="name" required minlength="3" maxlength="40" autocomplete="off"></label>
@@ -47,17 +52,24 @@ function shipFields() {
 
 function evidenceFields(parent, anchors) {
   const verdict = params.get('verdict') || (parent ? 'supports' : 'lead')
-  return `${parent ? `<p class="inset">Following up on <a href="/finding/${html(parent.id)}">${html(fields[parent.field])} · ${html(parent.val)}</a></p>` : ''}
-    <label>What are you adding?<select name="verdict">${options(verdicts, verdict)}</select></label>
+  const choices = { ...(record.fields || fields) }
+  if (!record.fields) delete choices.answer
+  const selected = parent?.field || (choices.answer ? 'answer' : 'built')
+  return `${question()}
+    ${parent ? `<p>Following up on <a href="/finding/${html(parent.id)}">${html(fields[parent.field])} · ${html(parent.val)}</a></p>` : ''}
     <div class="columns">
-      <label>Detail<select name="field">${options(fields, parent?.field || 'built')}</select></label>
-      <label>What the source says<input id="fact" name="value" required maxlength="40" placeholder="e.g. 1892"></label>
+      <label>What are you adding?<select name="verdict">${options(verdicts, verdict)}</select></label>
+      <label>Detail<select name="field">${options(choices, selected)}</select></label>
     </div>
+    <label><span id="fact-label">What the source says</span>
+      <textarea id="fact" name="value" required rows="1" maxlength="40"></textarea>
+      <small id="fact-help" hidden>Copy 3 to 140 characters exactly as printed. Keep the matching clue outside your answer.</small>
+    </label>
     ${
       anchors.length
-        ? `<label>Which other clue appears in the passage?
+        ? `<label>Matching clue
       <select name="anchor" required>${optionsFor(anchors)}</select>
-      <small>Choose a different detail from the one you’re adding.</small>
+      <small>Find this in the same passage as your detail.</small>
     </label>`
         : '<p>There’s no second detail to check against yet. You can save this in your private log.</p>'
     }
@@ -75,13 +87,15 @@ function evidenceForm() {
   if (parent && ['vessel', 'alias', 'number'].includes(parent.field) && !anchors.includes(parent.val))
     anchors.unshift(parent.val)
   return `${adding ? shipFields() : evidenceFields(parent, anchors)}
-    ${source}
-    <label>Page, issue or item<input name="page" required minlength="2" maxlength="120" placeholder="e.g. Page 38"></label>
-    <label>Short quote<textarea name="excerpt" required minlength="15" maxlength="300" rows="4"></textarea>
+    <div class="columns">
+      ${source}
+      <label>Page, issue or item<input name="page" required minlength="2" maxlength="120" placeholder="e.g. Page 38"></label>
+    </div>
+    <label>Source passage<textarea name="excerpt" required minlength="15" maxlength="300" rows="4"></textarea>
       <small>Copy 32 to 300 characters in one passage. Include ${adding ? 'the name, year and how the ship was lost' : 'both details'}.</small>
     </label>
     <details><summary>What can we check?</summary>
-      <p>We match text in <a href="/join.txt" target="_blank">selected archives</a>. Scans without readable text, other websites and unmatched quotes stay in your log. We can’t confirm a wreck’s identity from one match.</p>
+      <p>We look for both details in <a href="/join.txt" target="_blank" rel="noopener">supported archives</a>. For PDFs, enter the page number shown in your reader. If we can’t match the passage, it stays in your log.</p>
     </details>
     <details><summary>Add private notes</summary>
       <label>How does it fit?<textarea name="reasoning" minlength="50" maxlength="1200" rows="3"></textarea><small>At least 50 characters if included.</small></label>
@@ -101,13 +115,13 @@ function agentForm() {
         challenge: 'Test another explanation',
       }
   if (target && !record.entries.some((e) => e.id === target)) throw Error('This clue is no longer visible.')
-  return `${record.question ? `<p class="inset">${html(record.question)}</p>` : ''}
+  return `${question()}
     <label>Research approach<select name="mode">${options(roles, params.get('verdict') === 'challenges' ? 'challenge' : params.get('role'))}</select></label>
     <label>Time limit<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
     ${share}
     <p class="hint">You’ll use your own AI account. Set a spending limit there. We only limit how long the code works.</p>
     <button>Copy prompt</button>
-    <p class="hint"><a href="/join.txt" target="_blank">Read the agent instructions ↗</a></p>`
+    <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/#skill">Install the skill for future searches</a></p>`
 }
 
 function privateForm() {
@@ -131,7 +145,7 @@ async function setup() {
   const [heading, intro] = agent
     ? ['Research this ship', 'Copy the prompt and paste it into a new chat with your AI agent.']
     : existing
-      ? ['Add evidence', 'Share one detail from a public record. Your quote and notes stay private.']
+      ? ['Add evidence', 'Use a passage from a public record. You’ll choose what to share.']
       : ship === 'collection'
         ? [
             'Suggest a collection',
@@ -171,7 +185,13 @@ async function setup() {
         vessel: 'Sleipner',
         alias: 'Port Hunter',
       }
-      $('fact').placeholder = 'e.g. ' + examples[field.value]
+      const answer = field.value === 'answer'
+      $('fact').maxLength = answer ? 140 : 40
+      $('fact').minLength = answer ? 3 : 1
+      $('fact').rows = answer ? 3 : 1
+      $('fact-label').textContent = answer ? 'Answer in the source’s own words' : 'What the source says'
+      $('fact-help').hidden = !answer
+      $('fact').placeholder = answer ? 'A short phrase from the passage' : 'e.g. ' + examples[field.value]
       $('fact').value = ''
       $('fact').inputMode = ['built', 'lost', 'tons', 'number'].includes(field.value)
         ? 'numeric'
@@ -180,8 +200,26 @@ async function setup() {
           : 'text'
     }
     field.onchange()
+    const { excerpt, anchor } = form.elements
+    if (anchor) {
+      excerpt.addEventListener('input', () => {
+        const matches = (text) => contains(excerpt.value, text) && !contains($('fact').value, text)
+        if (matches(anchor.value)) return
+        const candidate = [...anchor.options].find((option) => matches(option.value))
+        if (candidate) anchor.value = candidate.value
+      })
+    }
   }
 }
+
+const normalize = (s) =>
+  s
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+const contains = (text, detail) => (' ' + normalize(text) + ' ').includes(' ' + normalize(detail) + ' ')
 
 function matches(rows) {
   if (!rows?.length) return ''
@@ -274,12 +312,22 @@ async function preview(data) {
     ship === 'collection'
       ? 'Your suggestion goes to the project privately.'
       : 'This will stay private. We won’t publish it or contact anyone.'
-  if (data.share && data.excerpt?.length < 32)
-    throw Error('Include at least 32 characters in the quote or turn off sharing.')
+  if (data.share && (!data.excerpt || data.excerpt.length < 32))
+    throw Error('Include at least 32 characters in the passage or turn off sharing.')
+  if (data.share && data.field === 'answer') {
+    if (!data.value || !data.excerpt.includes(data.value))
+      throw Error('Copy the answer exactly from your passage, including punctuation.')
+    if (
+      !contains(data.excerpt, data.anchor) ||
+      contains(data.value, data.anchor) ||
+      contains(data.anchor, data.value)
+    )
+      throw Error('Choose a matching clue that appears in the passage separately from the answer.')
+  }
   if (data.share) {
     const profile = await owner('me')
     const author = profile.github ? '@' + profile.github : profile.alias
-    notice = `If the passage matches, the details above may appear as a lead with the archive link, date and your byline, <strong>${html(author)}</strong>. Your quote and notes stay private.`
+    notice = `If we find the passage, these details may appear under <strong>${html(author)}</strong> with the archive link and date. The rest of the passage and your notes stay private.`
   }
   pending = data
   review.innerHTML = `<h2>${data.share ? 'Check your public details' : 'Check your private note'}</h2>
@@ -290,6 +338,7 @@ async function preview(data) {
           : adding
             ? `<p>${html(data.name)} · ${data.year} · ${html(data.region)}</p><p>Next step · ${html(gaps.primary)}</p>`
             : `<p>${html(record.name)} · ${html(verdicts[data.verdict])}</p>
+           ${data.field === 'answer' ? `<p>${html(record.question)}</p>` : ''}
            <p>${html(fields[data.field])} · <strong>${html(data.value)}</strong>${data.anchor ? ' with “' + html(data.anchor) + '”' : ''}</p>
            <p>Next step · ${html(gaps[data.gap])}</p>
            ${target ? '<p>Linked to the earlier clue.</p>' : ''}${relation}`
@@ -324,27 +373,53 @@ function privateReason(response) {
   if (response.duplicate) return 'This source already has a credit.'
   const explanations = {
     'manual source': 'We can’t check that archive automatically yet.',
-    'value missing from excerpt': 'The quote was too short or didn’t include the detail you added.',
+    'answer off topic': 'We couldn’t connect that phrase to the question. Try a more specific passage.',
+    'PDF page required': 'Enter the page number shown in your PDF reader, such as Page 38.',
+    'value missing from excerpt': 'The passage was too short or didn’t include the detail you added.',
     'connection missing': 'We couldn’t connect the detail to a second clue in the same passage.',
     'name too general': 'We need a more distinctive name to link this record.',
     'archive unavailable': 'We couldn’t read the archive page.',
     'excerpt not found': 'We couldn’t find that exact passage on the page.',
     'missing evidence of loss': 'We couldn’t tell from that passage how the ship was lost.',
   }
-  return explanations[response.check] || 'Only new matching clues are shared.'
+  return explanations[response.check] || html(response.check || 'Only new matching clues are shared.')
+}
+function publicResult(response) {
+  const credit = response.points
+    ? `You earned ${response.points === 1 ? '1 point' : html(response.points) + ' points'}.`
+    : response.alreadyKnown
+      ? 'This year was already recorded, so it earns no points.'
+      : response.starter
+        ? 'This source was already listed, so it earns no points.'
+        : response.points === 0
+          ? 'Your byline is public. This contribution earned no points.'
+          : 'Your byline is public. Check your score in My log.'
+  return `<p>${credit} <a href="/#credit">How points work</a></p>
+    <p>We found the passage. Other researchers can check the interpretation.</p>
+    <p><a href="/finding/${html(response.receipt)}">View your contribution →</a></p>`
 }
 async function save() {
   const submit = $('submit-report')
   const edit = $('edit-report')
   submit.disabled = edit.disabled = true
-  submit.textContent = 'Saving…'
+  submit.textContent = privateOnly ? 'Saving…' : 'Checking the source…'
   warning.replaceChildren()
   try {
     const response = await owner('contribute', pending)
-    result.innerHTML = `<h2>${response.posted ? 'Your lead is public.' : 'Saved privately.'}</h2>
-      <p>${response.posted ? `<a href="/finding/${html(response.receipt)}">View your contribution →</a>` : privateReason(response)}</p>
+    const revise = pending.share && !response.posted && !response.duplicate
+    result.innerHTML = `<h2>${response.posted ? 'Your contribution is public.' : 'Saved privately.'}</h2>
+      ${response.posted ? publicResult(response) : `<p>${privateReason(response)}</p>`}
+      ${revise ? '<button id="revise">Try another passage</button>' : ''}
       <p class="receipt">Receipt · ${html(response.receipt)}</p>
       <p><a href="/#log">Open My log</a> to see your notes${response.posted ? ', hide your clue or link GitHub' : ''}.</p>`
+    if (revise) {
+      $('revise').onclick = () => {
+        requestID = null
+        result.hidden = true
+        form.hidden = false
+        form.elements.url.focus()
+      }
+    }
     review.hidden = true
     result.hidden = false
     result.focus()

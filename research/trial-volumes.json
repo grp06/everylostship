@@ -1,0 +1,42 @@
+{
+  "1976": {
+    "pages": 91,
+    "sha256": "2ac4c8a43c45501b902a44dc60b050dc85f2f6bb0f58d964e39154da02529292"
+  },
+  "1977": {
+    "pages": 102,
+    "sha256": "0f84782404cd51b5b7e4b0677b031e74f28a26a84c7ae6e2db4e797327e8955a"
+  },
+  "1978": {
+    "pages": 116,
+    "sha256": "b67bc0d55864b5a6d2c95991ada26272c504343761e77c48045e71a20b552630"
+  },
+  "1979": {
+    "pages": 108,
+    "sha256": "70c667007f3af7574a2bc131e64eea5b4be2310ccfe1b8ccdb0c95cdd1b509af"
+  },
+  "1980": {
+    "pages": 110,
+    "sha256": "ac8b91691afddf005c4e77f3f214a10d3a75aa33bd9082464d40b0a0361f660a"
+  },
+  "1981": {
+    "pages": 134,
+    "sha256": "f6cd7b56efcafdf7207f114fc74b7eacd8eb32a815056a5ba9a1c05785f414c0"
+  },
+  "1982": {
+    "pages": 153,
+    "sha256": "0ce34c3be85dafcfcd454e2508cb69487efff5c2fa9219da27535533f8fb5ac8"
+  },
+  "1983": {
+    "pages": 145,
+    "sha256": "fd22b7e1a901193f7fa851b05f0a83b4d4c88319d5fffc0544fdf688a61562f6"
+  },
+  "1984": {
+    "pages": 98,
+    "sha256": "4d2bf7346f65c7a159355aaf74047096e45136651b06a0daa5adfce9ece3a2ef"
+  },
+  "1985": {
+    "pages": 117,
+    "sha256": "b86d0a5083243f69bc0717189229d62fca7f13a372780d9b6e2d657dfda7c461"
+  }
+}

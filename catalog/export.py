@@ -21,17 +21,17 @@ from pathlib import Path
 if __package__:
     from .build import SOURCES as BASE, stamp
     from .extra import SOURCES as EXTRA
+    from .geography import REGIONS
 else:
     from build import SOURCES as BASE, stamp
     from extra import SOURCES as EXTRA
+    from geography import REGIONS
 
 SOURCES = {**BASE, **EXTRA}
 
 DESTINATION = Path(__file__).resolve().parents[1] / 'public' / 'data'
 FIELDS = ('slug', 'name', 'year', 'date', 'region', 'type', 'flag', 'cause', 'status',
           'source', 'source_url', 'list_url', 'attribution', 'license', 'license_url')
-# Only broad, explicitly reviewed geographic labels can leave the catalog.
-REGIONS = {'Ireland', 'Nova Scotia', 'French waters', 'Great Lakes', 'South Australia', 'Western Australia'}
 UNSAFE = re.compile(
     r'[°′″<>]|\d\s*º|\b(?:latitude|longitude|coordinates?|gps|(?:lat|lon|easting|northing)(?=[ -]*[0-9])|'
     r'chart (?:id|no)|wreck (?:id|no)|site (?:id|no)|survey (?:id|no)|ukho|waypoint)\b|'
@@ -102,6 +102,9 @@ def readme(index):
         '',
         'Every Lost Ship selected and normalized short fields, omitted positions,',
         'identifiers and notes, and added a broad region where available and a page slug.',
+        'Regions are approximate browsing areas. Some include nearby waters.',
+        'Matching slugs can group reports of one event. This does not prove that',
+        'a physical wreck was found or that the sources are independent.',
         'Page address = https://everylostship.com/wrecks/ followed by the slug.',
         'Dates are source readings with the available precision. Blank fields mean',
         'unavailable here. Status describes the source record or uncertain wording.',
@@ -130,7 +133,10 @@ def export(db, dest, edition, manifest):
         with ExitStack() as stack:
             writers = {}
             for slug, region, detail in db.execute('SELECT slug,region,detail FROM wrecks ORDER BY slug'):
-                for src in json.loads(detail)['sources']:
+                data = json.loads(detail)
+                if 'redirect' in data:
+                    continue
+                for src in data['sources']:
                     row = observation(slug, region, src)
                     key = src['id']
                     if key not in writers:

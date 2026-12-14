@@ -21,5 +21,5 @@ simple = { limit = 60, period = 60 }
 
 [[d1_databases]]
 binding = "CATALOG"
-database_name = "everylostship-catalog-v1"
-database_id = "3be09a2c-8cd3-46f6-83c9-daf0d66b3ab9"
+database_name = "everylostship-catalog-v2"
+database_id = "c2ff5348-0cde-43ed-9c53-bf1d0ef383ab"

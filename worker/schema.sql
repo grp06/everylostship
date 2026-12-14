@@ -35,8 +35,11 @@ CREATE TABLE IF NOT EXISTS evidence (
 );
 CREATE INDEX IF NOT EXISTS evidence_ship ON evidence(ship,state);
 CREATE INDEX IF NOT EXISTS evidence_text ON evidence(fingerprint);
--- Only the short, checked fields can leave the private store. No submitted URLs or prose.
-CREATE VIEW IF NOT EXISTS notebook AS
+-- Rebuild the public projection, preserving past readings and paper trails.
+-- Only checked values can be public. Private explanations never enter this view.
+DROP VIEW IF EXISTS progress;
+DROP VIEW IF EXISTS notebook;
+CREATE VIEW notebook AS
 WITH qualified AS (
  SELECT w.rowid AS rowid_key,w.id,w.person,w.role,w.finished,w.verdict,w.mission,p.github,p.alias,p.github_id,
         e.ship,e.anchor,e.field,e.val,e.value_key,e.gap,e.archive,e.record,e.predecessor,e.starter,
@@ -50,10 +53,28 @@ WITH qualified AS (
            ROW_NUMBER() OVER(PARTITION BY ship,archive,field,value_key ORDER BY starter,finished,rowid_key) AS edition
  FROM qualified WHERE copy_number=1 AND record_number=1
 )
-SELECT *, CASE WHEN github_id IS NOT NULL AND starter=0 AND edition=1
- AND ROW_NUMBER() OVER(PARTITION BY ship,person ORDER BY starter,edition,finished,rowid_key)=1
- THEN 1 ELSE 0 END AS points
+SELECT *, CASE WHEN starter=0 AND edition=1
+ AND ROW_NUMBER() OVER(PARTITION BY ship,person ORDER BY starter,edition=1 DESC,field='answer' DESC,finished,rowid_key)=1
+ THEN CASE WHEN field='answer' THEN 2 ELSE 1 END ELSE 0 END AS points
 FROM unique_clues;
+
+-- Recompute on every read so new challenges and withdrawals take effect
+-- immediately. Different archive labels do not prove independent authorship.
+CREATE VIEW progress AS
+WITH answers AS (
+  SELECT * FROM notebook WHERE ship LIKE 'w:%' AND field='answer'
+)
+SELECT a.ship, CASE
+ WHEN COUNT(DISTINCT a.value_key)>1 OR MAX(a.verdict='challenges')=1 OR EXISTS (
+   SELECT 1 FROM notebook n WHERE n.ship=a.ship AND n.verdict='challenges'
+ ) THEN 'disputed'
+ WHEN MAX(EXISTS (
+   SELECT 1 FROM answers b WHERE b.ship=a.ship AND b.value_key=a.value_key
+    AND b.role='blind' AND b.person<>a.person AND b.archive<>a.archive
+    AND b.finished>=a.finished AND b.starter=0 AND a.starter=0
+ )) THEN 'corroborated'
+ ELSE 'candidate' END AS status
+FROM answers a GROUP BY a.ship;
 
 -- Save brief metadata alongside the original receipt, never in the mutable catalog.
 -- Manual submissions get a closed run. Their deterministic IDs prevent duplicate writes.

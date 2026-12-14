@@ -1,3 +1,6 @@
+import { block } from './library.js'
+import regions from '../catalog/regions.json' with { type: 'json' }
+import { answerHint } from './questions.js'
 import { catalog } from './catalog.js'
 import {
   bylines,
@@ -16,6 +19,10 @@ import { page } from './page.js'
 import { proof } from './github.js'
 import { cases, missions, fields, gaps, studies } from '../public/cases.js'
 import { inspect, normalize, safeValue, compare } from './evidence.js'
+
+const { answer, ...facts } = fields
+const publicFields = (task) => (task.topic ? fields : facts)
+const researchAreas = Array.from(new Set([...regions.map((r) => r[1]), ...cases.map((c) => c.region)])).sort()
 
 const assignmentIndex = new Map(missions.map((m) => [m.id, m]))
 const pick = (id) => assignmentIndex.get(id)
@@ -85,10 +92,12 @@ function store(db) {
 }
 const forbidden =
   /[°º′″]|\bels_[ap]_[a-f\d]{32}\b|\b(?:UKHO|survey|wreck|chart|site)[ _-]*(?:id|no|number|#)?[\s.:_-]*\d{3,}\b|\b(?:bearer|access[_-]token|refresh[_-]token|signature|auth[_-]token|client[_-]secret|x-amz-signature|x-goog-signature)\b|\b(?:lat(?:itude)?|lon(?:gitude)?|chart id|survey id|wreck id|ukho id|site id|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}\.\d+\s*[NSEW]\b|\b\d{1,3}\.\d+\s*[,/ ]\s*-?\d{1,3}\.\d+|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+// A public catalog reference whose DOI happens to resemble a position.
+const isDOI = (s) => s === 'https://link.springer.com/article/10.1007/s11457-020-09268-8'
 function clean(b, k, min, max) {
   const s = typeof b[k] === 'string' ? b[k].trim() : ''
   check(s.length >= min && s.length <= max, k + ' must contain ' + min + ' to ' + max + ' characters.')
-  check(!forbidden.test(s), 'Remove sensitive information from ' + k + '.')
+  check((k === 'url' && isDOI(s)) || !forbidden.test(s), 'Remove sensitive information from ' + k + '.')
   return s
 }
 function sourceURL(raw) {
@@ -111,7 +120,7 @@ function sourceURL(raw) {
   )
   try {
     check(
-      !forbidden.test(decodeURIComponent(raw)) &&
+      (isDOI(raw) || !forbidden.test(decodeURIComponent(raw))) &&
         !Array.from(u.searchParams.keys()).some((k) =>
           /^(?:sig|signature|auth|password|key|api_key|access_token|code)$/i.test(k),
         ),
@@ -132,6 +141,13 @@ function canonicalURL(u) {
   u.hostname = u.hostname.replace(/^www\./, '')
   return u
 }
+// A Lloyd’s scan and its searchable transcription are the same publication.
+function publication(u) {
+  const link = canonicalURL(u)
+  if (link.hostname === 'archive.org' && /^\/download\/HECCR1890\/\d{4}\.pdf$/.test(link.pathname))
+    link.pathname = link.pathname.replace(/\.pdf$/, '_djvu.txt')
+  return link.href
+}
 export async function validate(b, mission, fromForm = false) {
   check(
     ['lead', 'supports', 'challenges', 'inconclusive'].includes(b.verdict),
@@ -142,7 +158,7 @@ export async function validate(b, mission, fromForm = false) {
   const url = clean(b, 'url', 12, 850),
     u = sourceURL(url)
   check(
-    fromForm || mission.sources.every(([, link]) => canonicalURL(new URL(link)).href !== u.href),
+    fromForm || mission.sources.every(([, link]) => publication(new URL(link)) !== publication(u)),
     'Find a source beyond the starting links or submit inconclusive.',
     409,
   )
@@ -161,6 +177,7 @@ async function api(req, env, path) {
   const t = now()
   const bound = req.headers.get('Origin')
   check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
+  if (req.method === 'GET' && path === '/api/regions') return data({ regions: researchAreas })
   if (req.method === 'GET' && path === '/api/candidates') {
     const { name, year } = newLoss(Object.fromEntries(new URL(req.url).searchParams), check)
     return data({ candidates: await proposalsFor(env, name, year, digest) })
@@ -192,6 +209,8 @@ async function api(req, env, path) {
         region: c.region,
         anchors: c.anchors,
         question: c.title,
+        answerHint: answerHint(c.topic),
+        fields: publicFields(c),
         entries: await entries(env, ship),
         searched,
       })
@@ -207,13 +226,21 @@ async function api(req, env, path) {
       `SELECT mission,COUNT(*) AS n,MAX(finished) AS last FROM work WHERE finished IS NOT NULL AND role!='manual' AND mission NOT LIKE 'p:%' GROUP BY mission ORDER BY last DESC LIMIT 360`,
     )
     const leaders = await all(
-      'SELECT github,SUM(points) AS points,COUNT(*) AS contributions FROM notebook WHERE github IS NOT NULL GROUP BY github_id,github HAVING SUM(points)>0 ORDER BY points DESC,github LIMIT 100',
+      'SELECT github,alias,SUM(points) AS points,COUNT(*) AS contributions FROM notebook GROUP BY person HAVING SUM(points)>0 ORDER BY points DESC,COALESCE(github,alias) LIMIT 100',
     )
     const credit = await all(bylines + ' ORDER BY finished DESC LIMIT 100')
     const index = await all(
       `SELECT DISTINCT ship,val FROM notebook WHERE ship NOT LIKE 'w:%' AND ship NOT LIKE 'p:%' LIMIT 500`,
     )
-    return data({ totals, active, questions, leaders, credit, index, findings: [] })
+    return data({
+      totals,
+      active,
+      questions,
+      leaders: leaders.map(({ github, alias, ...r }) => (github ? { github, ...r } : { alias, ...r })),
+      credit,
+      index,
+      findings: [],
+    })
   }
   check(req.method === 'POST', 'Unknown endpoint.', 404)
   if (env.LIMIT) {
@@ -250,13 +277,17 @@ async function api(req, env, path) {
     if (!current && path === '/api/next' && !r.ship && settings?.mode === 'discover') {
       const queued = await one(
         `SELECT n.ship FROM notebook n JOIN submission s ON n.id=s.id
-        WHERE n.ship LIKE 'w:%' AND n.person!=? AND (?='' OR s.region=?)
+        WHERE n.ship LIKE 'w:%' AND NOT EXISTS (
+          SELECT 1 FROM notebook mine WHERE mine.ship=n.ship AND mine.person=?
+        ) AND (?='' OR s.region=?)
           AND NOT EXISTS(SELECT 1 FROM work WHERE run=?)
+          AND (n.field='answer' OR NOT EXISTS(SELECT 1 FROM notebook x WHERE x.ship=n.ship AND x.field='answer'))
           AND NOT EXISTS(SELECT 1 FROM work w JOIN runs r ON r.id=w.run
              WHERE w.mission LIKE n.ship||':%' AND w.role='blind'
                AND w.assigned>=n.finished AND (w.finished IS NOT NULL OR (r.stopped=0 AND r.expires>?)))
-        GROUP BY n.ship HAVING COUNT(*)=1 AND (SELECT COUNT(*) FROM notebook x WHERE x.ship=n.ship)=1
-        ORDER BY n.finished LIMIT 1`,
+        GROUP BY n.ship HAVING COUNT(*)=1 AND
+          (SELECT COUNT(*) FROM notebook x WHERE x.ship=n.ship AND (n.field!='answer' OR x.field='answer'))=1
+        ORDER BY n.field='answer' DESC,n.finished LIMIT 1`,
         r.person,
         r.area,
         r.area,
@@ -266,6 +297,20 @@ async function api(req, env, path) {
       if (queued) catalogCase = await subject(env, queued.ship)
     }
     const regional = !catalogCase && !r.ship && env.CATALOG ? regionalSubjects(r.area) : []
+    // Draw a small rotating selection from the immutable regional queue. A
+    // resumed assignment is always looked up by its stored ID, even after a refresh.
+    if (!catalogCase && !r.ship && env.PACKED && path === '/api/next') {
+      const pool = await block(env, 'pool|' + (r.area || 'any'))
+      if (pool?.length) {
+        const offset = Math.floor(Math.random() * pool.length)
+        const picks = await Promise.all(
+          Array.from({ length: Math.min(4, pool.length) }, (_, i) =>
+            subject(env, 'w:' + pool[(offset + i) % pool.length]),
+          ),
+        )
+        regional.push(...picks.filter((x) => x?.anchors.length))
+      }
+    }
     const options = catalogCase
       ? tasks(catalogCase)
       : [
@@ -308,7 +353,8 @@ async function api(req, env, path) {
                 otherLeads: c.claims.map(([, claim, brief]) => ({ claim, brief })),
                 editorial: studies[c.id]?.summary || null,
               }),
-          fields,
+          fields: publicFields(m),
+          answerHint: answerHint(m.topic),
           gaps,
           archiveHint:
             !m.year || m.year < 1891 || m.year > 2000
@@ -329,7 +375,7 @@ async function api(req, env, path) {
         JSON.stringify(options.map((m) => m.id)),
       )
       const stats = new Map(counts.map((x) => [x.mission, x]))
-      const visited = new Set(prior.map((x) => findTask(x.mission)?.ship))
+      const visited = new Set(prior.map((x) => x.mission.slice(0, x.mission.lastIndexOf(':'))))
       const linked = await all(
         `SELECT ship,COUNT(*) AS hits, SUM(CASE WHEN person=? THEN 1 ELSE 0 END) AS mine FROM notebook WHERE ship IN (SELECT value FROM json_each(?)) GROUP BY ship`,
         r.person,
@@ -348,7 +394,7 @@ async function api(req, env, path) {
         coverage.set(ship, (coverage.get(ship) || 0) + row.total)
       }
       const rank = (m) =>
-        (regional.length && !m.ship.startsWith('w:') ? 1 : 0) +
+        (r.area && regional.length && !m.ship.startsWith('w:') ? 1 : 0) +
         (visited.has(m.ship) && !r.ship ? 100000 : 0) +
         (stats.get(m.id)?.total || 0) * 100 +
         (coverage.get(m.ship) || 0) * 2 +
@@ -362,7 +408,8 @@ async function api(req, env, path) {
       let role = mode
       if (mode === 'discover') {
         role = previous || studies[m.ship] ? 'extend' : 'explore'
-        if (!prior.length && previous?.hits === 1 && !previous.mine) role = 'blind'
+        if (!prior.length && !previous?.mine && (previous?.hits === 1 || (catalogCase && !r.ship)))
+          role = 'blind'
       }
       await run(
         'INSERT OR IGNORE INTO work (id,run,person,mission,role,assigned) VALUES(?,?,?,?,?,?)',
@@ -385,13 +432,19 @@ async function api(req, env, path) {
       r.id,
     )
     if (done) {
-      const result = await one('SELECT state FROM evidence WHERE id=?', done.id)
+      const result = await one(
+        'SELECT e.state,e.ship,n.points FROM evidence e LEFT JOIN notebook n ON n.id=e.id WHERE e.id=?',
+        done.id,
+      )
       return data({
         receipt: done.id,
         recorded: true,
         repeat: true,
         check: result?.state,
-        posted: !!(await one('SELECT 1 FROM notebook WHERE id=?', done.id)),
+        ship: result?.ship,
+        posted: result?.points != null,
+        points: result?.points ?? 0,
+        duplicate: result?.state === 'duplicate',
       })
     }
     check(current && current.id === b.assignment, 'Wrong active assignment.', 409)
@@ -470,7 +523,10 @@ async function api(req, env, path) {
   if (path === '/api/start') {
     const { minutes, ship = '', area = '', mode = 'discover', target = null, share = false } = b
     check(
-      ['discover', 'blind', 'extend', 'challenge'].includes(mode) && typeof share === 'boolean',
+      ['discover', 'blind', 'extend', 'challenge'].includes(mode) &&
+        typeof share === 'boolean' &&
+        typeof ship === 'string' &&
+        typeof area === 'string',
       'Invalid search settings.',
     )
     if (target !== null)
@@ -485,7 +541,10 @@ async function api(req, env, path) {
     check([15, 30, 60, 120, 480].includes(minutes), 'Choose a valid time.')
     check(
       (catalogShip(ship) && area === '' && (await subject(env, ship))) ||
-        (ship === '' && env.CATALOG && regionalSubjects(area).length > 0) ||
+        (ship === '' &&
+          env.CATALOG &&
+          (regionalSubjects(area).length > 0 ||
+            (env.PACKED && researchAreas.includes(area) && (await block(env, 'pool|' + area))?.length))) ||
         cases.some((c) => (area === '' || area === c.region) && (ship === '' || ship === c.id)),
       'Unknown ship or region.',
     )
@@ -545,6 +604,10 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       safeValue(b.field, b.value),
       'Supply one short vessel fact, or omit field and value for a private note.',
     )
+    if (b.field === 'answer') {
+      check(task.topic, 'This assignment needs a structured fact.')
+      clean(b, 'value', 3, 140)
+    }
     if (b.anchor !== undefined) clean(b, 'anchor', 3, 70)
   }
   const parent = settings?.target
@@ -569,15 +632,15 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
     result.state = 'missing evidence of loss'
   const matched = result.state === 'text matched'
   // A reading can reproduce project research, but the featured source is already known.
+  const alreadyKnown =
+    matched &&
+    ((b.field === 'lost' && Number(b.value) === task.year) ||
+      (b.field === 'built' && task.story?.includes('built in ' + b.value)))
   const starter =
     matched &&
     ((!!studies[task.ship] &&
       result.record === 'https://archive.org/download/HECCR1890/' + task.year + '_djvu.txt') ||
-      task.sources.some(
-        ([, url]) =>
-          canonicalURL(new URL(url)).href.replace(/\.pdf$/, '_djvu.txt') ===
-          canonicalURL(new URL(result.record)).href,
-      ))
+      task.sources.some(([, url]) => publication(new URL(url)) === publication(new URL(result.record))))
   const fingerprint = matched ? await digest(normalize(b.excerpt)) : null
 
   const priorHit =
@@ -648,7 +711,7 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       result.state,
       fingerprint,
       parent?.id || null,
-      starter ? 1 : 0,
+      starter || alreadyKnown ? 1 : 0,
       current.id,
       at,
     ),
@@ -663,22 +726,36 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       current.id,
       at,
     ),
+    // Do this inside the write transaction. A reading the contributor saw
+    // saved privately must not become public if the original is withdrawn.
+    ...(matched && settings?.share
+      ? [
+          q(
+            "UPDATE evidence SET state='duplicate' WHERE id=? AND state='text matched' AND NOT EXISTS(SELECT 1 FROM notebook WHERE id=?)",
+            current.id,
+            current.id,
+          ),
+        ]
+      : []),
   ])
   check(
     saved[0].meta.changes === 1,
     'Duplicate reading or expired search. Try another record or mark inconclusive.',
     409,
   )
-  const posted =
-    matched && !!settings?.share && !!(await one('SELECT id FROM notebook WHERE id=?', current.id))
+  const publicRow =
+    matched && settings?.share && (await one('SELECT points FROM notebook WHERE id=?', current.id))
+  const posted = !!publicRow
   return data({
     receipt: current.id,
     ship: task.ship,
     recorded: true,
-    check: result.state,
+    check: matched && settings?.share && !posted ? 'duplicate' : result.state,
     posted,
+    points: publicRow?.points || 0,
+    alreadyKnown,
     starter,
-    duplicate: !!priorHit,
+    duplicate: !!priorHit || !!(matched && settings?.share && !posted),
     notice: 'A match locates text only. Ship identities remain provisional.',
   })
 }

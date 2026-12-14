@@ -1,7 +1,35 @@
 import { fields } from '../public/cases.js'
+import { safeAnswer, answerMatches } from './questions.js'
 
 // Only retrieve fixed public archive routes. Never open arbitrary submission URLs.
 const protocols = [
+  [
+    'www.canada.ca',
+    /^\/en\/navy\/services\/history\/ships-histories\/[a-z0-9-]{3,90}\.html$/,
+    'Royal Canadian Navy',
+  ],
+  [
+    'www.royalnavy.mod.uk',
+    /^\/(?:news-and-latest-activity\/)?news\/\d{4}\/[a-z]{3,9}\/\d{1,2}\/[a-z0-9-]{3,120}\/?$/,
+    'Royal Navy',
+  ],
+  [
+    'www.oireachtas.ie',
+    /^\/en\/debates\/debate\/dail\/\d{4}-\d\d-\d\d\/\d{1,4}\/?$/,
+    'Houses of the Oireachtas',
+  ],
+  ['www.courtlistener.com', /^\/opinion\/\d{3,10}\/[a-z0-9-]{3,170}\/?$/, 'CourtListener'],
+  [
+    'hansard.parliament.uk',
+    /^\/(?:Commons|Lords)\/\d{4}-\d\d-\d\d\/debates\/[0-9a-f-]{36}\/\w{2,120}\/?$/i,
+    'UK Parliament',
+  ],
+  [
+    'www.havochvatten.se',
+    /^\/en\/facts-and-leisure\/environmental-impact\/shipwrecks\/swams-work-with-shipwrecks\/[a-z0-9-]{3,100}\.html$/,
+    'Swedish Agency for Marine and Water Management',
+  ],
+  ['midsis.rempec.org', /^\/en\/incidents\/[a-z0-9-]{3,100}\/?$/, 'REMPEC'],
   ['www.rmg.co.uk', /^\/collections\/objects\/rmgc-object-\d{1,10}\/?$/, 'Royal Museums Greenwich'],
   ['www.iwm.org.uk', /^\/history\/[a-z0-9-]{3,130}\/?$/, 'Imperial War Museums'],
   [
@@ -16,10 +44,10 @@ const protocols = [
     'National Park Service',
   ],
   ['history.state.gov', /^\/historicaldocuments\/frus[\w-]{4,40}\/d\d{1,6}$/, 'US Office of the Historian'],
-  ['archives.novascotia.ca', /^\/shipwrecks\/archives\?ID=\d{1,6}$/, 'Nova Scotia Archives'],
+  ['archives.novascotia.ca', /^\/shipwrecks\/archives\/?\?ID=\d{1,6}$/, 'Nova Scotia Archives'],
   [
     'api.parliament.uk',
-    /^\/historic-hansard\/(?:commons|lords)\/\d{4}\/[a-z]{3}\/\d{1,2}\/[a-z0-9-]{3,140}\/?$/,
+    /^\/historic-hansard\/(?:commons|lords|written[-_]answers)\/\d{4}\/[a-z]{3}\/\d{1,2}\/[a-z0-9-]{3,140}\/?$/,
     'UK Parliament',
   ],
   ['heritage.lrfoundation.org.uk', /^\/blogs\/[a-z0-9-]{3,130}\/?$/, 'Lloyd’s Register Foundation'],
@@ -37,7 +65,117 @@ const protocols = [
   ['www.thegazette.co.uk', /^\/notice\/\d+$/, 'The Gazette'],
   ['trove.nla.gov.au', /^\/newspaper\/article\/\d+$/, 'Trove'],
   ['paperspast.natlib.govt.nz', /^\/newspapers\/[\w.-]{3,70}$/, 'Papers Past'],
+  [
+    'archives.finistere.fr',
+    /^\/histoires-animees\/expositions-numeriques\/aff-mar-la-une\/[a-z0-9-]{3,120}\/?$/,
+    'Archives du Finistère',
+  ],
+  ['archives.novascotia.ca', /^\/remembrance\/?$/, 'Nova Scotia Archives'],
+  [
+    'cedre.fr',
+    /^\/en\/resources\/(?:incident-information-sheets|accident-reports)\/[a-z0-9-]{3,100}\/?$/,
+    'Cedre',
+  ],
+  ['collections.history.sa.gov.au', /^\/nodes\/view\/\d{1,9}\/?$/, 'History Trust of South Australia'],
+  ['collections.slsa.sa.gov.au', /^\/resource\/[A-Z]\+\d{1,9}\/?$/, 'State Library of South Australia'],
+  [
+    'digitalcommons.usm.maine.edu',
+    /^\/oml-morse-collection-gallery\/\d{1,6}\/?$/,
+    'University of Southern Maine',
+  ],
+  [
+    'dutchaustralianculturalcentre.com.au',
+    /^\/archive\/dutch-australian-history\/maritime-history\/[a-z0-9-]{3,120}\/?$/,
+    'Dutch Australian Cultural Centre',
+  ],
+  ['link.springer.com', /^\/article\/10\.1007\/s11457-020-09268-8$/, 'Journal of Maritime Archaeology'],
+  ['lugnad.ie', /^\/tayleur-was-lost-at-lambay\/?$/, 'Irish Maritime History'],
+  ['maritime.history.sa.gov.au', /^\/blog\/[a-z0-9-]{3,130}\/?$/, 'South Australian Maritime Museum'],
+  [
+    'maritimemuseum.novascotia.ca',
+    /^\/what-see-do\/halifax-explosion\/halifax-explosion-infosheet\/?$/,
+    'Maritime Museum of the Atlantic',
+  ],
+  [
+    'museum.wa.gov.au',
+    /^\/maritime-archaeology-db\/roaring-40s\/[a-z0-9-]{3,90}\/?$/,
+    'Western Australian Museum',
+  ],
+  ['muzeummw.pl', /^\/orp-burza-ratuje-ludzi-z-empress-of-britain\/?$/, 'Polish Naval Museum'],
+  ['navyhistory.au', /^\/[a-z0-9-]{4,100}-(?:19|20)\d\d\/?$/, 'Naval Historical Society of Australia'],
+  ['nmgl.org', /^\/survivor-summer-1995\/?$/, 'National Museum of the Great Lakes'],
+  ['pichmuseum.org', /^\/carldbradley\/?$/, 'Presque Isle County Historical Museum'],
+  ['shipwreckmuseum.com', /^\/the-fateful-journey\/?$/, 'Great Lakes Shipwreck Historical Society'],
+  ['thegreatoceanliners.com', /^\/articles\/[a-z0-9-]{3,100}\/?$/, 'The Great Ocean Liners'],
+  [
+    'www.archives.gov',
+    /^\/(?:chicago\/(?:holdings|highlights)\/eastland|publications\/prologue\/\d{4}\/[a-z]+\/[a-z0-9-]{3,100}\.html)\/?$/,
+    'US National Archives',
+  ],
+  ['www.ggarchives.com', /^\/OT\/Ships\/[a-zA-Z0-9-]{2,80}\.html$/, 'GG Archives'],
+  ['www.iwm.org.uk', /^\/collections\/item\/object\/\d{1,12}\/?$/, 'Imperial War Museums'],
+  ['www.liverpool.ac.uk', /^\/~cmi\/\/?books\/emigrant\/[a-z0-9-]{3,80}\.html$/, 'University of Liverpool'],
+  ['www.loc.gov', /^\/resource\/sn\d{8}\/\d{4}-\d\d-\d\d\/ed-\d{1,2}\/?\?sp=\d{1,4}$/, 'Library of Congress'],
+  ['www.mariner.ie', /^\/Exhibition\/[a-z0-9-]{3,100}\/?$/, 'National Maritime Museum of Ireland'],
+  [
+    'www.ntsb.gov',
+    /^\/investigations\/Pages\/[A-Z]{3}\d\d[A-Z]{2}\d{3}\.aspx$/,
+    'US National Transportation Safety Board',
+  ],
+  ['www.sea.museum', /^\/en\/article\/[a-z0-9-]{3,130}\/?$/, 'Australian National Maritime Museum'],
+  [
+    'www.slsa.sa.gov.au',
+    /^\/admella-shipwreck-reward-and-relief-fund\/?$/,
+    'State Library of South Australia',
+  ],
+  [
+    'www.titanicinquiry.org',
+    /^\/(?:USInq\/AmInq|BritishInq\/BInq)[a-zA-Z0-9]{2,50}\.php$/,
+    'Titanic Inquiry Project',
+  ],
+  ['www.usni.org', /^\/magazines\/proceedings\/\d{4}\/[a-z]+\/[a-z0-9-]{3,120}\/?$/, 'US Naval Institute'],
+  ['archive.org', /^\/download\/allhands8041unit\/allhands8041unit_djvu\.txt$/, 'All Hands'],
+  [
+    'www.skerriesmills.ie',
+    /^\/170-years-on-remembering-the-emigrant-ship-tayleur-survived-by-only-5-of-the-250-women-and-children-on-board\/?$/,
+    'Skerries Mills',
+  ],
+  ['www.navsource.net', /^\/archives\/\d\d\/\d\d\/\d{4,8}\.htm$/, 'NavSource Naval History'],
+  ['www.shipscribe.com', /^\/usnaux\/[A-Z]{1,4}\d{1,3}\/[A-Z]{1,4}\d{1,6}\.html$/, 'ShipScribe'],
+  ['storycorps.org', /^\/stories\/dennis-and-barbara-hale\/?$/, 'StoryCorps'],
+  [
+    'museum.novascotia.ca',
+    /^\/stories\/explosion-narrows-1917-halifax-harbour-explosion\/?$/,
+    'Nova Scotia Museum',
+  ],
+  ['www.canada.ca', /^\/en\/parks-canada\/news\/\d{4}\/\d\d\/[a-z0-9-]{3,120}\.html$/, 'Parks Canada'],
+  [
+    'www.monumentaustralia.org',
+    /^\/themes\/disaster\/maritime\/display\/50355-%22star-of-greece%22$/,
+    'Monument Australia',
+  ],
+  [
+    'www.us-data.org',
+    /^\/mi\/glm\/shipwrecks\/[a-z0-9-]{3,70}\/[a-z0-9-]{3,70}\.txt$/,
+    'US Data Great Lakes',
+  ],
+  ['www.rmg.co.uk', /^\/stories\/maritime-history\/[a-z0-9-]{3,120}\/?$/, 'Royal Museums Greenwich'],
+  ['www.rte.ie', /^\/centuryireland\/articles\/[a-z0-9-]{3,120}\/?$/, 'RTÉ Century Ireland'],
+  ['www.peoplescollection.wales', /^\/items\/\d{3,10}\/?$/, 'People’s Collection Wales'],
 ]
+
+// PDFs are opt-in, one document and one physical page at a time. A submitted
+// URL ending in ".pdf" is never enough to enable the parser.
+const reports = new Map([
+  ['https://www.titanicinquiry.org/downloads/LusitaniaInquiry.pdf', 'Titanic Inquiry Project'],
+  ['https://asset.library.wisc.edu/1711.dl/27SDBX5PQW3WN8M/E/file-747d3.pdf?dl=', 'University of Wisconsin'],
+  ['https://www.commsmuseum.co.uk/publications/rmsqueenmary.pdf', 'Royal Navy Communications Museum'],
+  [
+    'https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/INV/docs/boards/carlbradley.pdf',
+    'US Coast Guard',
+  ],
+])
+
 export const normalize = (s) =>
   s
     .normalize('NFKD')
@@ -48,13 +186,69 @@ export const normalize = (s) =>
 export function allowed(url) {
   const u = new URL(url)
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return
+  u.hash = ''
+  if (reports.has(u.href)) return { record: u.href, archive: reports.get(u.href) }
   const match = protocols.find(([host, re]) => host === u.hostname && re.test(u.pathname + u.search))
   if (match) {
-    u.hash = ''
+    // Both publishers redirect the slashless link to HTTP. Request the
+    // corresponding HTTPS page directly, including for citations in old editions.
+    if (['archives.novascotia.ca', 'museum.wa.gov.au'].includes(u.hostname) && !u.pathname.endsWith('/'))
+      u.pathname += '/'
     return { record: u.href, archive: match[2] }
   }
 }
-async function retrieve(url) {
+function pdfPage(ref = '') {
+  return Number(/^\s*(?:pdf\s*)?(?:page\s*|p\.?\s*)?([1-9]\d{0,3})\s*$/i.exec(ref)?.[1])
+}
+async function readPage(bytes, page) {
+  if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') return
+  const { getDocumentProxy, extractText } = await import('unpdf')
+  const pdf = await getDocumentProxy(bytes, {
+    isEvalSupported: false,
+    disableFontFace: true,
+    disableAutoFetch: true,
+    disableStream: true,
+    useWasm: false,
+    useWorkerFetch: false,
+  })
+  try {
+    if (page > pdf.numPages) return
+    const { text } = await extractText(pdf, { pages: [page], mergePages: true })
+    if (text.length <= 100_000) return text
+  } finally {
+    await pdf.loadingTask.destroy()
+  }
+}
+
+// Decode visible punctuation without erasing distinctions such as 1.50 and
+// 1,50. Treat block breaks as spaces and preserve words split by inline tags.
+const entities = {
+  nbsp: ' ',
+  amp: '&',
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+  ndash: '–',
+  mdash: '\u2014',
+}
+function visibleText(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<\/?(?:em|strong|span|b|i|a|u|sup|sub)\b[^>]*>/gi, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&([a-z]{2,10}|#(?:\d{1,7}|x[\da-fA-F]{1,6}));/g, (token, key) => {
+      if (!key.startsWith('#')) return Object.hasOwn(entities, key) ? entities[key] : token
+      const cp = Number('0' + key.slice(1))
+      return cp <= 0x10ffff ? String.fromCodePoint(cp) : token
+    })
+}
+async function retrieve(url, page) {
   let target = url
   const timeout = AbortSignal.timeout(8000)
   for (let hop = 0; hop <= 3; hop++) {
@@ -64,6 +258,7 @@ async function retrieve(url) {
       headers: { 'User-Agent': 'EveryLostShip/2 (+https://everylostship.com)' },
     })
     if ([301, 302, 303, 307, 308].includes(res.status)) {
+      if (!res.headers.get('location')) return
       const dest = new URL(res.headers.get('location'), target)
       if (dest.protocol !== 'https:' || dest.port || dest.username || dest.password) return
       if (
@@ -86,20 +281,26 @@ async function retrieve(url) {
       target = dest.href
       continue
     }
-    if (!res.ok || !/^text\/(?:plain|html)/i.test(res.headers.get('content-type') || '')) return
-    let n = 0,
-      text = ''
-    const decoder = new TextDecoder()
+    const type = res.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
+    const pdf = reports.has(url)
+    if (!res.ok || !(pdf ? type === 'application/pdf' : type === 'text/plain' || type === 'text/html')) return
+    const limit = pdf ? 5_000_000 : 2_000_000
+    if (Number(res.headers.get('content-length')) > limit) return
+    let n = 0
+    const chunks = []
     for await (const b of res.body) {
-      if ((n += b.byteLength) > 2000000) return
-      text += decoder.decode(b, { stream: true })
+      if ((n += b.byteLength) > limit) return
+      chunks.push(b)
     }
-    text += decoder.decode()
-    if (res.headers.get('content-type').startsWith('text/plain')) return text
-    return text
-      .replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-      .replace(/<[^>]*>/g, ' ')
-      .replace(/&(?:nbsp|amp|quot|apos|#\d+);/gi, ' ')
+    const bytes = new Uint8Array(n)
+    let offset = 0
+    for (const b of chunks) {
+      bytes.set(b, offset)
+      offset += b.byteLength
+    }
+    if (pdf) return readPage(bytes, page)
+    const text = new TextDecoder().decode(bytes)
+    return type === 'text/html' ? visibleText(text) : text
   }
 }
 const months = [
@@ -125,6 +326,7 @@ function validDate(value) {
   return month !== -1 && date.getUTCMonth() === month && date <= new Date()
 }
 const rules = {
+  answer: { test: safeAnswer },
   attack: { test: validDate },
   sinking: { test: validDate },
   vessel: /^[\p{L}][\p{L} .’'-]{1,38}[\p{L}.]$/u,
@@ -193,16 +395,24 @@ function connected(anchor, task, previous) {
     return true
   return task.anchors.some((a) => normalize(a) === anchor)
 }
+// Free-text answers keep punctuation and accents. The whole quotation
+// must occur in the source, including the question context and ship clue.
+const verbatim = (s) => s.normalize('NFC').toLowerCase().replace(/\s+/gu, ' ').trim()
 export async function inspect(b, task, previous) {
   const src = allowed(b.url)
   const privateOnly = (state) => ({ state })
   if (!src) return privateOnly('manual source')
+  const answer = b.field === 'answer'
+  if (answer) {
+    const reading = { ...b, excerpt: verbatim(b.excerpt), value: verbatim(b.value) }
+    if (!safeAnswer(b.value) || !answerMatches(reading, task)) return privateOnly('answer off topic')
+  }
   const excerpt = normalize(b.excerpt),
     value = normalize(b.value)
   if (
     excerpt.length < 32 ||
     !contains(excerpt, value) ||
-    (!['attack', 'sinking'].includes(b.field) &&
+    (!['attack', 'sinking', 'answer'].includes(b.field) &&
       /^\d/.test(b.value) &&
       !b.excerpt.match(/\d+(?:\.\d+)?/g)?.includes(b.value))
   )
@@ -223,14 +433,16 @@ export async function inspect(b, task, previous) {
       ))
   )
     return privateOnly('name too general')
+  const page = pdfPage(b.page)
+  if (reports.has(src.record) && !page) return privateOnly('PDF page required')
   let body
   try {
-    body = await retrieve(src.record)
+    body = await retrieve(src.record, page)
   } catch {
     return privateOnly('archive unavailable')
   }
   if (!body) return privateOnly('archive unavailable')
-  const text = ' ' + normalize(body) + ' '
-  if (!text.includes(' ' + excerpt + ' ')) return privateOnly('excerpt not found')
+  if (answer && !verbatim(body).includes(verbatim(b.excerpt))) return privateOnly('excerpt not found')
+  if (!contains(normalize(body), excerpt)) return privateOnly('excerpt not found')
   return { ...src, state: 'text matched' }
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Every Lost Ship"
+  short_description: "Investigate a shipwreck and trace the evidence"
+  default_prompt: "Use $every-lost-ship to spend up to 15 minutes investigating an Irish shipwreck and file a private report."

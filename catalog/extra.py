@@ -7,6 +7,11 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+if __package__:
+    from .geography import nova_scotia
+else:
+    from geography import nova_scotia
+
 SOURCES = {
     "ns": {
         "title": "Marine Heritage Shipwrecks Database",
@@ -15,7 +20,7 @@ SOURCES = {
         "licenseUrl": "https://novascotia.ca/opendata/licence.asp",
         "edition": "2024-07-05",
         "credit": "Maritime Museum of the Atlantic. Contains information licensed under the Open Government Licence – Nova Scotia.",
-        "scope": "Nova Scotia. Includes strandings and damage. January 1 is shown as a year only where the day may be a placeholder.",
+        "scope": "The Nova Scotia collection includes incidents elsewhere. Regions use broad place names from reports. January 1 is shown as a year only where the day may be a placeholder.",
         "total": 4939, "selected": 4909,
         "sha256": "057579cc53bc3679cfac1c9ac24c6a6e94f1d4fc0f327902c673ba3ff8f6b8b3",
     },
@@ -85,7 +90,7 @@ def _ns(path):
                 event = ""
             # No public primary key. Retain exact event variants, collapse exact repeats.
             key = "|".join((r["Vessel Name"], r["Date of Wreck"], r["Event"], r["Vessel Type"]))
-            yield key, name, day, "Nova Scotia", r["Vessel Type"], event
+            yield key, name, day, nova_scotia(r.get("Location of wreck", "")), r["Vessel Type"], event
 
 
 def _french_date(text):

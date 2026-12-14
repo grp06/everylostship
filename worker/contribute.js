@@ -1,3 +1,5 @@
+import { brief, investigations } from './questions.js'
+import redirects from '../catalog/redirects.json' with { type: 'json' }
 import { cases, missions, paths, studies } from '../public/cases.js'
 import { normalize, safeValue } from './evidence.js'
 import { features, fold, record, search } from './library.js'
@@ -58,21 +60,26 @@ export async function subject(env, ship) {
     }
   }
   const proposal = ship.startsWith('p:')
+  if (Object.hasOwn(redirects, ship.slice(2))) return null
   const row = proposal ? await getProposal(env, ship) : await record(env, ship.slice(2))
   if (!row) return null
-  return asSubject(ship, row, proposal ? {} : JSON.parse(row.detail))
+  const d = proposal ? {} : JSON.parse(row.detail)
+  const others = await Promise.all(
+    (d.possible || []).map(async (id) => {
+      const match = await record(env, id)
+      return { source: match ? JSON.parse(match.detail).sources[0] : null }
+    }),
+  )
+  return asSubject(ship, row, d, others)
 }
-function asSubject(ship, row, extra) {
+function asSubject(ship, row, extra, others = []) {
   const proposal = ship.startsWith('p:')
   const { name, year } = row
   const region = row.region === 'French waters' ? 'France' : row.region
-  const title =
-    extra.question ||
-    (proposal
-      ? 'Can an independent source confirm this loss?'
-      : year
-        ? 'Can a contemporary record confirm the vessel and the year of loss?'
-        : 'Can a primary source date this incident?')
+  const { question: title, topic } = proposal
+    ? { question: 'Can an independent account confirm what happened?' }
+    : brief(row, extra, others)
+  const trial = investigations.get(row.slug)
   const anchors = []
   for (const s of [name, ...(extra.aliases || []), bareName(name)]) {
     if (
@@ -93,15 +100,16 @@ function asSubject(ship, row, extra) {
     type: row.kind || 'Proposed loss',
     anchors,
     title,
+    topic,
     story: extra.summary || [name, year, region, row.kind].filter(Boolean).join(' · '),
-    sources: extra.links || [],
+    sources: [...(extra.links || []), ...(trial?.links || [])],
     claims: [],
   }
 }
 // The curated questions are part of the worker bundle. Looking up a whole
 // region should not require a query for every ship in the collection.
 const curated = Array.from(features.values(), (f) => asSubject('w:' + f.slug, f, f))
-export const regionalSubjects = (area) => (area ? curated.filter((c) => c.region === area) : [])
+export const regionalSubjects = (area) => curated.filter((c) => !area || c.region === area)
 
 export function tasks(c) {
   return paths.map(([key, lane, brief]) => ({
@@ -112,6 +120,7 @@ export function tasks(c) {
     region: c.region,
     type: c.type,
     question: c.title,
+    topic: c.topic,
     lane,
     brief,
     story: c.story,
@@ -120,7 +129,7 @@ export function tasks(c) {
   }))
 }
 
-export const bylines = `SELECT n.id,n.ship,n.mission,n.role,n.github,n.alias,n.points,n.finished,n.verdict,n.record,n.archive,n.field,n.val,n.anchor,n.gap,n.predecessor,s.name,s.kind,s.linked AS related FROM notebook n LEFT JOIN submission s ON s.id=n.id`
+export const bylines = `SELECT n.id,n.ship,n.mission,n.role,n.github,n.alias,n.points,n.starter,n.finished,n.verdict,n.record,n.archive,n.field,n.val,n.anchor,n.gap,n.predecessor,s.name,s.kind,s.linked AS related FROM notebook n LEFT JOIN submission s ON s.id=n.id`
 export async function entries(env, ship) {
   return (await query(env, bylines + ' WHERE n.ship=? ORDER BY n.finished DESC LIMIT 100', ship).all())
     .results
@@ -163,8 +172,17 @@ export async function manual(env, person, b, { check, clean, sourceURL, digest, 
       'This receipt belongs to a different submission. Use a fresh key.',
       409,
     )
-    const posted = !!(await one('SELECT 1 FROM notebook WHERE id=?', id))
-    return data({ receipt: id, recorded: true, posted, check: prior.state, repeat: true, ship: prior.ship })
+    const row = await one('SELECT points FROM notebook WHERE id=?', id)
+    return data({
+      receipt: id,
+      recorded: true,
+      posted: !!row,
+      points: row?.points ?? 0,
+      duplicate: prior.state === 'duplicate',
+      check: prior.state,
+      repeat: true,
+      ship: prior.ship,
+    })
   }
   check(b.share === undefined || typeof b.share === 'boolean', 'Invalid sharing preference.')
   const notes = ['collection', 'site'].includes(b.ship)
@@ -196,6 +214,7 @@ export async function manual(env, person, b, { check, clean, sourceURL, digest, 
     c = await subject(env, b.ship)
     check(c, 'No such case.', 404)
     check(['lead', 'supports', 'challenges'].includes(b.verdict), 'Choose the kind of contribution.')
+    check(b.field !== 'answer' || c.topic, 'Choose a question on a catalog page.')
     check(safeValue(b.field, b.value), 'Enter a single fact in the expected format.')
   }
   if (b.related != null) {
