@@ -8,6 +8,10 @@ Start with [SS Justicia](https://everylostship.com/wrecks/ss-justicia-1918). The
 
 The [catalog](catalog/README.md) brings together 268,198 records from seven collections on 268,139 pages. Some ships got back afloat. Several pages can describe one loss. [Matching names and dates](https://everylostship.com/comparisons) are clues. They can't establish the identity of a wreck on the seabed.
 
+## Search historical records offline
+
+The [maritime archive](research/archive/README.md) searches casualty reports, ship registers, voyages and catalog records. Once you have a private index, run `npm run --silent archive -- "$index" --name Batavia --year 1629` with Node 24.2 or later. Set `index` to the directory containing both index files. Follow the links to check each candidate against its original document. A register entry alone cannot prove a loss.
+
 ## Help fill a gap
 
 - **Know something about a ship?** Open its page to answer a question, suggest a correction or link related entries. Cite a public record and check what will appear under your name.

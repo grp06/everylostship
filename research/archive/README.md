@@ -7,7 +7,7 @@ Look up a ship across historical returns, registers, voyage records, accident re
 Run these from the repository root with Node 24.2 or later. Set `index` to the folder containing `library.sqlite` and `lloyds-index.json.gz`.
 
 ```sh
-node research/archive/lookup.js "$index" --name Batavia --year 1629
+npm run --silent archive -- "$index" --name Batavia --year 1629
 node research/archive/lookup.js "$index" --name Olympic --year 1912 --source register
 node research/archive/lookup.js "$index" --name Olympic --year 1912 --source register --offset 5
 node research/archive/lookup.js "$index" --name Bayesian --source maib
@@ -57,7 +57,7 @@ mkdir "$index"
 python3 -B research/archive/fetch.py "$archive" --register
 node research/archive/search.js build "$archive/sources" "$index"
 python3 -B research/archive/library.py "$archive/sources" "$index" "$archive/register"
-node research/archive/verify.js "$index"
+npm run --silent verify:archive -- "$index"
 ```
 
 For a smaller build omit `--register` and the final register folder from the library build. Skip the full-edition verification in that case. To test just one PDF, run `search.js build PDF_DIR INDEX_DIR --year 1979` with `1979.pdf` in the input folder, then use `search.js find`. Each build replaces its own index after validation.
@@ -69,8 +69,8 @@ Rerun the fetch command to resume. The [volume](volumes.json) and [register](reg
 ```sh
 npm test
 python3 -B -m unittest discover -s research/archive
-node research/archive/verify.js "$index"
-node research/archive/benchmark.js "$index"
+npm run --silent verify:archive -- "$index"
+npm run --silent bench:archive -- "$index"
 ```
 
 See [the seven agent trials](TRIAL.md) for the failure cases, fixes and retrieval measurements. The live site and its evidence checker are separate from this local tool.

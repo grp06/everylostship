@@ -6,6 +6,7 @@ node_modules/
 .DS_Store
 coverage/
 *.sqlite*
+lloyds-index.json.gz
 *.log
 __pycache__/
 *.pyc

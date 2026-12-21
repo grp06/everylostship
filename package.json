@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "archive": "node research/archive/lookup.js",
+    "verify:archive": "node research/archive/verify.js",
+    "bench:archive": "node research/archive/benchmark.js",
     "dev": "node tests/local.js"
   },
   "engines": {
