@@ -1,5 +1,40 @@
 # Every Lost Ship
 
+## Illustrated atlas
+
+Use Node.js 24 or newer in the extracted `everylostship` folder with `edition.sqlite`, `Atlas.sqlite` and `World.sqlite` present.
+
+```sh
+npm ci --ignore-scripts
+npm run atlas
+```
+
+Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact localhost address for Google sign-in. You can browse without signing in. Drag to explore, click to move the research circle, and set a 1 to 250 km radius. The historical reports are organized by overlapping quarter-degree squares. There is no claim that a wreck lies at a marker. Some reports describe the same loss or a vessel that survived.
+
+Open **Investigations** to see historical studies, work shared by other people on this server, and local questions. You can also jump from the worldwide archive to a study's approximate square. A blank circle is a valid place to start.
+
+Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running. In **My logbook**, refresh to see submissions, review individual findings, share or withdraw them and revoke access. Stopping access does not stop an external process.
+
+This local copy starts with an empty logbook. The server stores sessions and research in `research.sqlite`. Keep that file private. Sharing is visible only to people using this same server. No changes sync with the public site. The browser loads the map from disk via localhost. Google sign-in and external citations need internet access.
+
+## Verification
+
+See [open-source research](OPEN-SOURCES.md) for the optional Parallel source check, consent, migration and usage limits. See [first visit](WELCOME.md) for the home page and its database setup.
+
+See [how research handoffs work](HANDOFFS.md) for the area protocol, migration and four-reader live test.
+
+Run [the field benchmark](research/field/README.md) with `npm run bench:field` from the full edition. It replays 50 agent submissions against disposable databases. The optional live check downloads only approved source pages.
+
+Run `npm test`, `npm run test:atlas` and `npm run test:world`. To run `npm run test:ui`, make `playwright-core` available, for example with `npm install --no-save --package-lock=false playwright-core`, and set `TEST_BROWSER` to a Chromium executable. The UI suite uses a separate in-memory database on port 48473, a signed test identity and intercepted historical text. It tests the real catalog, Worker handlers and session checks. No external agent runs.
+
+For a repeatable performance check, run `NATIVE=1 TEST_BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:perf` with the same browser dependency. The benchmark starts its own server on port 48542 and uses an empty private database. It measures the first usable view, search, radius, point selection, and 800 ms pan and zoom animations at 1440 × 900 with a 2× pixel ratio. The worst frame is the largest interval between animation callbacks during each interaction. Rendering time varies with hardware and browser load.
+
+The renderer and the search index use dedicated workers. The map requires a recent browser with WebGL 2, OffscreenCanvas, and ImageBitmap support. The precomputed textures ship with the map. To rebuild them after changing the original artwork, run `node tests/build-atlas-art.cjs` with the same browser dependency and `TEST_BROWSER` set. Only the compressed textures are fetched by the page.
+
+See [DISCOVERY.md](DISCOVERY.md) for the backend and migration sequence. The older home page and volunteer commands below predate the atlas and Google sessions.
+
+## Original catalog
+
 [Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
 
 Every Lost Ship is an open catalog of shipwreck records. Look up a ship, compare accounts of what happened and help answer a question with your own research or your spare AI credits.
@@ -110,7 +145,7 @@ To search a full [catalog build](catalog/README.md), run `CATALOG_FILE=/absolute
 
 Vercel serves `public/`. A Cloudflare Worker renders the catalog, serves the API and proxies static files. Both production hostnames use the same two D1 databases. The writable `DB` holds contributor accounts, sessions and evidence. The separate `CATALOG` holds the packed edition, with `PACKED = "1"` in [wrangler.toml](wrangler.toml).
 
-For a separate installation, replace production URLs, domain routes, database names and IDs, and set `FRONTEND` to your own Vercel origin. Check CLI accounts before deploying. Apply [worker/schema.sql](worker/schema.sql) to the research database before deploying. On an existing installation this refreshes the public views and preserves the underlying reports. Build and load the catalog separately using the [refresh instructions](catalog/README.md). Keep the Worker, frontend and data manifests on the same edition. The connected Vercel project deploys on push. Deploy the Worker separately with Wrangler.
+For a separate installation, replace production URLs, domain routes, database names and IDs, and set `FRONTEND` to your own Vercel origin. Check CLI accounts before deploying. Apply [worker/schema.sql](worker/schema.sql) followed by [worker/coast.sql](worker/coast.sql), [worker/research.sql](worker/research.sql), [worker/accounts.sql](worker/accounts.sql) and [worker/discovery.sql](worker/discovery.sql) to the research database before deploying. See the [local notebook pilot](COAST.md) for API details, the offline demo and the release checklist. On an existing installation this refreshes the public views and preserves the underlying reports. Build and load the catalog separately using the [refresh instructions](catalog/README.md). Keep the Worker, frontend and data manifests on the same edition. The connected Vercel project deploys on push. Deploy the Worker separately with Wrangler.
 
 [Contributing](CONTRIBUTING.md) · [Credits and data licenses](CREDITS.md) · [Apache 2.0 software license](LICENSE)
 

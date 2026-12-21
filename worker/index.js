@@ -1,3 +1,11 @@
+import { dailyLimit } from './open-sources.js'
+import { welcome } from './welcome.js'
+import { stories } from './stories.js'
+import { atlasHeaders } from './atlas-headers.js'
+import { atlas, scopeWrites, assignmentArea } from './atlas.js'
+import { investigations } from './investigations.js'
+import { account } from './accounts.js'
+import { coast, publicSQL, dependencies } from './coast.js'
 import { block, record } from './library.js'
 import regions from '../catalog/regions.json' with { type: 'json' }
 import { claimStatement } from './claims.js'
@@ -21,7 +29,7 @@ import {
 import { page } from './page.js'
 import { proof } from './github.js'
 import { cases, missions, fields, gaps, studies } from '../public/cases.js'
-import { inspect, normalize, safeValue, compare } from './evidence.js'
+import { inspect, inspectClaim, normalize, safeValue, compare } from './evidence.js'
 
 const { answer, ...facts } = fields
 const publicFields = (task) => (task.topic ? fields : facts)
@@ -130,7 +138,9 @@ function sourceURL(raw) {
     check(
       (isReviewedURL(raw) || !forbidden.test(decodeURIComponent(raw))) &&
         !Array.from(u.searchParams.keys()).some((k) =>
-          /^(?:sig|signature|auth|password|key|api_key|access_token|code)$/i.test(k),
+          /^(?:sig|signature|auth|password|key|api_key|access_token|code|(?:site|wreck|chart|survey)[_-]?id|lat|lng|lon|latitude|longitude)$/i.test(
+            k,
+          ),
         ),
       'Remove sensitive data from the citation.',
     )
@@ -156,6 +166,7 @@ function publication(u) {
     link.pathname = link.pathname.replace(/\.pdf$/, '_djvu.txt')
   return link.href
 }
+const transcript = /^https:\/\/archive\.org\/download\/HECCR1890\/(?:197[5-9]|198[0-5])_djvu\.txt$/
 export async function validate(b, mission, fromForm = false) {
   check(
     ['lead', 'supports', 'challenges', 'inconclusive'].includes(b.verdict),
@@ -165,11 +176,25 @@ export async function validate(b, mission, fromForm = false) {
     fromForm && !b.reasoning
       ? null
       : clean(b, 'reasoning', fromForm && b.verdict === 'inconclusive' ? 15 : 50, 1200)
+  if (b.reproduction !== undefined) check(b.verdict === 'lead', 'Rechecks are leads only.')
   if (b.verdict === 'inconclusive') return [b.verdict, null, null, null, reasoning, null]
   const url = clean(b, 'url', 12, 850),
     u = sourceURL(url)
+  const starter =
+    !fromForm && mission.sources.some(([, link]) => publication(new URL(link)) === publication(u))
+  if (b.reproduction !== undefined) {
+    check(
+      !fromForm &&
+        b.reproduction === true &&
+        starter &&
+        b.verdict === 'lead' &&
+        ['built', 'tons', 'answer'].includes(b.field) &&
+        transcript.test(url),
+      'A recheck must be a lead from the listed annual transcript. Use a different publication for independent evidence.',
+    )
+  }
   check(
-    fromForm || mission.sources.every(([, link]) => publication(new URL(link)) !== publication(u)),
+    fromForm || !starter || b.reproduction === true,
     'Find a source beyond the starting links or submit inconclusive.',
     409,
   )
@@ -180,6 +205,15 @@ export async function validate(b, mission, fromForm = false) {
     new Set([reasoning, excerpt, caveat].filter(Boolean)).size === 1 + Number(!!reasoning) + Number(!!caveat),
     'Explain the reading separately from the quote and caveat.',
   )
+  if (b.reproduction) {
+    check(
+      typeof b.anchor === 'string' &&
+        normalize(b.anchor) === normalize(mission.name) &&
+        (' ' + normalize(excerpt) + ' ').startsWith(' ' + normalize(mission.name) + ' ') &&
+        (excerpt.match(/\b(?:18|19|20)\d{2}\b/g) || []).length <= 1,
+      'Recheck only one row beginning with the assigned vessel. Skip interleaved entries.',
+    )
+  }
   return [b.verdict, url, page, excerpt, reasoning, caveat]
 }
 
@@ -195,7 +229,23 @@ async function api(req, env, path) {
   const { one, all, run, q } = store(env.DB)
   const t = now()
   const bound = req.headers.get('Origin')
-  check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
+  if (req.method === 'GET' && /^\/api\/(atlas|investigations)(\/|$)/.test(path)) {
+    const ctx = { env, one, all, check, data, path, query: new URL(req.url).searchParams }
+    const result = path.startsWith('/api/atlas')
+      ? await atlas(ctx)
+      : await investigations(ctx, publicSQL, dependencies)
+    result.headers.set('access-control-allow-origin', '*')
+    return result
+  }
+  if (req.method !== 'GET' || !path.startsWith('/api/coast/'))
+    check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
+  const pilot = (context) =>
+    coast({ path, data, check, clean, sourceURL, digest, uuid, one, all, q, run, env, ...context })
+  if (req.method === 'GET' && path.startsWith('/api/coast/')) {
+    const result = await pilot({ query: new URL(req.url).searchParams })
+    result.headers.set('access-control-allow-origin', '*')
+    return result
+  }
   if (req.method === 'GET' && path === '/api/regions') return data({ regions: researchAreas })
   if (req.method === 'GET' && path === '/api/candidates') {
     const { name, year } = newLoss(Object.fromEntries(new URL(req.url).searchParams), check)
@@ -230,6 +280,7 @@ async function api(req, env, path) {
         question: c.title,
         answerHint: answerHint(c.topic),
         fields: publicFields(c),
+        ...(ship.startsWith('w:') ? { resolution: '/api/coast/resolve?id=' + ship } : {}),
         entries: await entries(env, ship),
         status: (await one('SELECT status FROM progress WHERE ship=?', ship))?.status || 'open',
         claims: await all(
@@ -284,6 +335,13 @@ async function api(req, env, path) {
   }
   const b = await read(req)
   const bearer = (req.headers.get('authorization') || '').match(/^Bearer (els_[pa]_[0-9a-f]{32})$/)?.[1]
+  const legacy = !env.GOOGLE_CLIENT_ID && (env.AUTH_MODE ?? env.DB?.fixtureAuth) === 'legacy-test'
+  let owner
+  if (!legacy && !bearer?.startsWith('els_a_')) {
+    check(path !== '/api/join' && path !== '/api/github', 'Sign in with Google.', 401)
+    owner = await account({ req, env, path, b, check, q, one, run, t, digest, uuid, data })
+    if (owner instanceof Response) return owner
+  }
   if (path === '/api/join') {
     const id = uuid(),
       key = 'els_p_' + uuid()
@@ -296,14 +354,21 @@ async function api(req, env, path) {
     await run('INSERT INTO people(id,secret,alias,created) VALUES(?,?,?,?)', id, await digest(key), alias, t)
     return data({ key }, 201)
   }
-  check(bearer, issue, 401)
-  const secret = await digest(bearer)
-  if (bearer.startsWith('els_a_')) {
+  check(owner || bearer, issue, 401)
+  const secret = bearer ? await digest(bearer) : null
+  if (bearer?.startsWith('els_a_')) {
     const r = await one('SELECT * FROM runs WHERE token=?', secret)
     check(r && r.expires > t && !r.stopped, 'Search expired or stopped.', 401)
+    if (!legacy)
+      check(
+        await one('SELECT 1 FROM google_accounts WHERE person=?', r.person),
+        'Start a new signed-in expedition.',
+        401,
+      )
     const current = await one('SELECT * FROM work WHERE run=? AND finished IS NULL', r.id)
 
     const settings = await one('SELECT * FROM preferences WHERE run=?', r.id)
+    if (settings?.mode.startsWith('coast-')) return pilot({ b, r, settings })
     const shipID = current ? current.mission.slice(0, current.mission.lastIndexOf(':')) : r.ship
     let catalogCase = catalogShip(shipID) ? await subject(env, shipID) : null
     if (catalogShip(shipID)) check(catalogCase, 'This record is no longer public.', 409)
@@ -395,6 +460,7 @@ async function api(req, env, path) {
         const c = catalogCase || regional.find((c) => c.id === m.ship) || cases.find((c) => c.id === m.ship)
         return data({
           methods,
+          ...(await assignmentArea(one, r.id)),
           assignment: w.id,
           role: w.role,
           deadline: new Date(r.expires).toISOString(),
@@ -405,6 +471,15 @@ async function api(req, env, path) {
             : {
                 anchors: studies[c.id] ? [...m.anchors, studies[c.id].candidate] : m.anchors,
                 attempts: await attempts(all, m.ship),
+                // Hand off only the already-public source and controlled categories.
+                // OCR can merge rows even when every word matches the transcript.
+                rechecks: await all(
+                  `SELECT e.record,e.field,e.gap FROM evidence e JOIN work w ON w.id=e.id
+                    JOIN preferences pr ON pr.run=w.run WHERE e.ship=? AND e.state='transcript located'
+                    AND pr.share=1 AND e.withdrawn=0 GROUP BY e.record,e.field,e.gap
+                    ORDER BY MAX(w.finished) DESC LIMIT 8`,
+                  m.ship,
+                ),
                 related: linksFor(m.ship),
                 claims: await all(
                   'SELECT * FROM claim_progress WHERE ship=? ORDER BY is_main DESC,readings DESC LIMIT 20',
@@ -418,6 +493,13 @@ async function api(req, env, path) {
               }),
           fields: publicFields(m),
           answerHint: answerHint(m.topic),
+          recheckTranscripts: [
+            ...new Set(
+              m.sources
+                .flatMap(([, link]) => (URL.canParse(link) ? [publication(new URL(link))] : []))
+                .filter((url) => transcript.test(url)),
+            ),
+          ],
           gaps,
           archiveHint: blind
             ? 'Seek a separate source. Try a contemporary inquiry, court opinion, official notice or ship register. Trace reprints back to the original.'
@@ -523,9 +605,10 @@ async function api(req, env, path) {
     check(task, 'Start a new search to use the updated cases.', 409)
     return saveReading(env, b, { task, current, r, settings })
   }
-  const person = await one('SELECT * FROM people WHERE secret=?', secret)
+  const person = owner || (await one('SELECT * FROM people WHERE secret=?', secret))
   check(person, issue, 401)
 
+  if (path.startsWith('/api/coast/')) return pilot({ b, person })
   if (path === '/api/contribute') {
     const prepare = () => manual(env, person, { ...b }, { check, clean, digest, sourceURL, data, one })
     const input = await prepare()
@@ -561,6 +644,21 @@ async function api(req, env, path) {
       'SELECT r.id,r.area,r.ship,r.started,r.expires,r.stopped,(SELECT name FROM submission s JOIN work w ON w.id=s.id WHERE w.run=r.id LIMIT 1) AS name FROM runs r WHERE person=? AND allowance>0 ORDER BY started DESC LIMIT 20',
       person.id,
     )
+    if (!legacy && runs.length) {
+      const areas = await all(
+        `SELECT r.id, a.lat, a.lon, a.radiusKm, h.handle
+        FROM runs r LEFT JOIN expedition_scope a ON a.run=r.id
+        LEFT JOIN investigation_handles h ON h.run=r.id
+        WHERE r.person=? AND r.id IN (SELECT value FROM json_each(?))`,
+        person.id,
+        JSON.stringify(runs.map((r) => r.id)),
+      )
+      for (const area of areas) {
+        const row = runs.find((r) => r.id === area.id)
+        if (area.radiusKm) row.scope = { lat: area.lat, lon: area.lon, radiusKm: area.radiusKm }
+        if (area.handle) row.investigation = '/api/investigations/' + area.handle
+      }
+    }
     const work = await all(
       `SELECT s.kind,s.name,e.ship,s.linked AS related,w.id,w.mission,w.role,w.assigned,w.finished,w.verdict,w.url,w.page,w.excerpt,w.reasoning,w.caveat,w.run,e.val,e.field,e.state,e.withdrawn,pr.share,n.points,a.attempted,${sharedMethod} AS sharedMethod,${recognition} FROM work w LEFT JOIN submission s ON s.id=w.id LEFT JOIN evidence e ON e.id=w.id LEFT JOIN preferences pr ON pr.run=w.run LEFT JOIN notebook n ON n.id=w.id LEFT JOIN attempts a ON a.id=w.id ${claimJoin} WHERE w.person=? ORDER BY assigned DESC`,
       person.id,
@@ -568,7 +666,8 @@ async function api(req, env, path) {
     return data({
       alias: person.alias,
       github: person.github,
-      challenge: 'everylostship.com/verify/' + person.id,
+      ...(dailyLimit(env) ? { sourceChecks: true } : {}),
+      ...(legacy ? { challenge: 'everylostship.com/verify/' + person.id } : { provider: 'google' }),
       runs,
       work,
     })
@@ -646,6 +745,7 @@ async function api(req, env, path) {
         target,
         id,
       ),
+      ...(await scopeWrites({ b, env, q, check }, id)),
     ])
     check(result.meta.changes === 1, 'Stop a previous session in My log first.', 409)
     return data({ id, key, expires }, 201)
@@ -692,8 +792,17 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
   const parent = settings?.target
     ? await one('SELECT id,field,val FROM notebook WHERE ship=? AND id=?', task.ship, settings.target)
     : null
+  // Only a reproduction of a pre-existing pilot name can use this transcript.
+  // It's a starter worth zero. All new claims must pass the stricter checks.
+  const knownName =
+    hasFact &&
+    studies[task.ship] &&
+    b.field === 'vessel' &&
+    normalize(studies[task.ship].candidate) === normalize(b.value) &&
+    publication(new URL(b.url)) === 'https://archive.org/download/HECCR1890/' + task.year + '_djvu.txt'
+  const verify = knownName ? inspect : inspectClaim
   const result = hasFact
-    ? await inspect(
+    ? await verify(
         b,
         current.role !== 'blind' && studies[task.ship]
           ? { ...task, anchors: [...task.anchors, studies[task.ship].candidate] }
@@ -709,6 +818,8 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
     )
   )
     result.state = 'missing evidence of loss'
+  const located = !submission && b.reproduction === true && result.state === 'text matched'
+  if (located) result.state = 'transcript located'
   const matched = result.state === 'text matched'
   // A reading can reproduce project research, but the featured source is already known.
   const alreadyKnown =
@@ -784,7 +895,7 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       result.state,
       fingerprint,
       parent?.id || null,
-      starter || alreadyKnown ? 1 : 0,
+      located || starter || alreadyKnown ? 1 : 0,
       current.id,
       at,
     ),
@@ -800,11 +911,11 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
       at,
     ),
     ...(matched ? [claimStatement(q, current.id, at, b, task, result)] : []),
-    ...(b.attempted
+    ...(b.attempted || located
       ? [
           q(
             'INSERT OR IGNORE INTO attempts(id,attempted) SELECT id,? FROM work WHERE id=? AND finished=?',
-            b.attempted,
+            located ? 'casualty' : b.attempted,
             current.id,
             at,
           ),
@@ -838,23 +949,50 @@ async function saveReading(env, b, { task, current, r, settings, submission }) {
     posted,
     points: points ?? 0,
     alreadyKnown,
-    starter,
+    starter: located || starter,
     duplicate: state === 'duplicate',
-    notice: 'A match locates text only. Ship identities remain provisional.',
+    notice:
+      result.state === 'scan review needed'
+        ? 'Table text may span adjacent ships. This item stays private until checked against the scan.'
+        : located
+          ? 'Only the recheck method, field, listed transcript and gap can be shared. Verify row boundaries against the scan.'
+          : 'A match locates text only. Ship identities remain provisional.',
   })
 }
 export default {
   async fetch(req, env) {
     const u = new URL(req.url)
     try {
-      if (env.LIMIT && req.method === 'GET' && /^\/(api|case|finding)\//.test(u.pathname))
+      if (
+        env.LIMIT &&
+        req.method === 'GET' &&
+        /^\/(api|case|finding|discover\/(?:area|ship|shared))(?:\/|$)/.test(u.pathname)
+      )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
             .success,
           'Try again in a minute.',
           429,
         )
+      if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
+        if (u.pathname === '/discover' || u.pathname.startsWith('/discover/')) {
+          // Public projection only. Never forward cookies or grant headers to a reader.
+          return await stories(req, env, async (path) => {
+            const request = new Request(new URL(path, u))
+            try {
+              const r = path.startsWith('/api/wrecks/')
+                ? await catalog(request, env)
+                : await api(request, env, new URL(request.url).pathname)
+              if (!r || (r.status >= 300 && r.status < 500)) return null
+              if (!r.ok) throw Error('Public projection unavailable')
+              return await r.json()
+            } catch (e) {
+              if (e instanceof Invalid && [400, 404].includes(e.status)) return null
+              throw e
+            }
+          })
+        }
         const result = await catalog(req, env)
         if (result) return result
         if (/^\/finding\/[a-f0-9]{32}$/.test(u.pathname)) {
@@ -901,9 +1039,13 @@ export default {
         h.set('Cache-Control', 'no-cache, no-transform')
       h.set(
         'Content-Security-Policy',
-        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" +
+          (u.pathname === '/signin'
+            ? "; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/"
+            : ''),
       )
       h.set('Referrer-Policy', 'no-referrer')
+      for (const [k, v] of Object.entries(atlasHeaders(u.pathname))) h.set(k, v)
       h.set('X-Content-Type-Options', 'nosniff')
       return new Response(res.body, { status: res.status, headers: h })
     } catch (e) {

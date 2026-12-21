@@ -1,0 +1,761 @@
+import { normalize } from './evidence.js'
+import { openSource, dailyLimit } from './open-sources.js'
+import { read, reading, trails, handoff } from './readings.js'
+import { assess, resolve, shareReading, decisions } from './resolution.js'
+import { prepareArea, areaWrites, areaBrief, checkAnchor } from './discovery.js'
+import { centers, scopeWrites, assignmentArea } from './atlas.js'
+import {
+  contribute,
+  graph,
+  sharedMemory,
+  reserve,
+  recordForOwner,
+  shareItem,
+  search,
+  relations,
+  explain,
+} from './research.js'
+import { methods } from './history.js'
+import { connection, craftTypes, fact, gaps, readableFacts, readDate } from './coast-evidence.js'
+
+const lanes = Object.keys(methods)
+const outcomes = ['covered', 'inaccessible', 'poor_ocr', 'partial', 'found']
+const fields = (ctx, keys) =>
+  ctx.check(
+    Object.keys(ctx.b).every((k) => keys.includes(k)),
+    'Unexpected field.',
+  )
+const questionSQL = `SELECT c.id AS question,c.place,c.prompt,c.first_year,c.last_year,c.focus_month,c.focus_craft,p.name
+  FROM coast_questions c JOIN coast_places p ON p.id=c.place`
+export const publicSQL = `SELECT v.id,v.question,v.kind,v.state,v.gap,v.method,v.outcome,
+ CASE WHEN v.kind!='attempt' THEN COALESCE(p.github,p.alias) END AS byline,
+ (SELECT prev.id FROM coast_visible prev WHERE prev.id=v.tests) AS tests,
+ v.citation,v.event,v.event_date,v.craft,v.name,v.relation,v.lhs,v.rhs,
+ m.anchor,m.role AS placeRole,
+ CASE WHEN EXISTS(SELECT 1 FROM coast_readings d WHERE d.note=v.id AND d.signal='document') THEN 1 ELSE 0 END AS documentOnly,
+ s.id AS source,s.archive,
+ (SELECT q.place FROM coast_questions q WHERE q.id=v.question) AS place
+ FROM coast_visible v JOIN people p ON p.id=v.person LEFT JOIN discovery_mentions m ON m.note=v.id
+ LEFT JOIN coast_passages h ON h.id=v.passage LEFT JOIN coast_sources s ON s.id=h.source`
+
+// Follow public links across pages without broadening the assignment.
+export async function dependencies({ all }, notes, extra = []) {
+  const ids = new Set(notes.map((n) => n.id))
+  const missing = [
+    ...new Set(
+      [...extra, ...notes.flatMap((n) => [n.lhs, n.rhs, n.tests])].filter((id) => id && !ids.has(id)),
+    ),
+  ]
+  return missing.length
+    ? all(
+        publicSQL + ' WHERE v.id IN (SELECT value FROM json_each(?)) ORDER BY v.id',
+        JSON.stringify(missing),
+      )
+    : []
+}
+
+async function browse(ctx) {
+  const { all, query, path, data, check, one, digest } = ctx
+  if (path === '/api/coast/discoveries') {
+    check((query.get('q') || '').trim().length >= 2, 'Supply a search term.')
+    return search(ctx, null, publicSQL)
+  }
+  if (path === '/api/coast/places') {
+    const term = (query.get('q') || '').trim().toLowerCase()
+    check(term.length <= 80, 'Place search too long.')
+    const places = await all(
+      `SELECT id,name,parent FROM coast_places
+     WHERE id NOT LIKE 'grid-%' AND (instr(lower(name),?) OR EXISTS(SELECT 1 FROM json_each(aliases) WHERE instr(lower(value),?)))
+     ORDER BY lower(name)=? DESC,name LIMIT 40`,
+      term,
+      term,
+      term,
+    )
+    return data({
+      places: places.map((p) =>
+        centers.has(p.id) ? { ...p, center: { lat: centers.get(p.id)[0], lon: centers.get(p.id)[1] } } : p,
+      ),
+    })
+  }
+  check(['/api/coast/book', '/api/coast/search'].includes(path), 'Unknown endpoint.', 404)
+  const place = query.get('place')
+  check(place && (await one('SELECT 1 FROM coast_places WHERE id=?', place)), 'Choose a known place.', 404)
+  if (place.startsWith('grid-'))
+    check(await one('SELECT 1 FROM public_cells WHERE place=?', place), 'Choose a known place.', 404)
+  const questions = await all(
+    `WITH RECURSIVE scope(id) AS (SELECT ? UNION SELECT p.id FROM coast_places p JOIN scope ON p.parent=scope.id)
+    ${questionSQL} WHERE c.place IN scope ORDER BY c.id`,
+    place,
+  )
+  const id = query.get('question')
+  const ids = questions.filter((x) => !id || x.question === id).map((x) => x.question)
+  check(!id || ids.length, 'Unknown local question.', 404)
+  if (path === '/api/coast/search') return search(ctx, ids, publicSQL)
+  const source = query.get('source')
+  check(source === null || /^[a-f0-9]{64}$/.test(source), 'Invalid source.')
+  const offset = Number(query.get('offset') || 0)
+  check(Number.isSafeInteger(offset) && offset >= 0 && offset <= 1000000, 'Bad offset.')
+  const rows = await all(
+    `${publicSQL} WHERE v.question IN (SELECT value FROM json_each(?))
+    AND (? IS NULL OR s.id=?) ORDER BY v.seq DESC LIMIT 51 OFFSET ?`,
+    JSON.stringify(ids),
+    source,
+    source,
+    offset,
+  )
+  const next = rows.length > 50 ? offset + 50 : null
+  const notes = rows.slice(0, 50)
+  const progress = await all(
+    'SELECT * FROM coast_progress WHERE question IN (SELECT value FROM json_each(?)) ORDER BY question',
+    JSON.stringify(ids),
+  )
+  const memory = id ? await sharedMemory(ctx, id) : null
+  const references = await dependencies(
+    ctx,
+    notes,
+    memory
+      ? [...memory.items.flatMap((i) => [i.subject, i.other]), ...memory.queue.map((w) => w.subject)]
+      : [],
+  )
+  if (memory) memory.readings = await trails(ctx, id)
+  const network = graph([...notes, ...references], memory?.items || [])
+  const identities = await decisions(
+    ctx,
+    [...notes, ...references].map((n) => n.id),
+  )
+  const revision = await digest(
+    JSON.stringify([questions, notes, references, progress, next, memory, identities]),
+  )
+  if (query.get('since') === revision) return data({ revision, unchanged: true })
+  return data({
+    place,
+    questions,
+    notes,
+    references,
+    progress,
+    memory,
+    graph: network,
+    identities,
+    brief: explain(notes, references, memory),
+    next,
+    revision,
+    notice:
+      'Reported associations and proposed links only. A text match cannot establish identity or a physical wreck.',
+  })
+}
+
+async function start(ctx) {
+  const { person, b, data, check, uuid, one, digest, env, q } = ctx
+  const explore = ctx.path === '/api/coast/explore'
+  fields(ctx, [
+    'minutes',
+    'share',
+    'mode',
+    'scope',
+    ...(explore ? ['join', 'checkSources'] : ['place', 'question']),
+  ])
+  const { mode = 'explore', minutes = 15, share = false } = b
+  check(
+    ['explore', 'blind', 'extend', 'challenge'].includes(mode) &&
+      typeof share === 'boolean' &&
+      [15, 30, 60, 120, 240, 480].includes(minutes),
+    'Invalid expedition settings.',
+  )
+  if (b.checkSources !== undefined)
+    check(
+      typeof b.checkSources === 'boolean' && (!b.checkSources || dailyLimit(env)),
+      'External source checks unavailable.',
+    )
+  const region = explore ? await prepareArea(ctx) : null
+  if (!explore)
+    check(
+      typeof b.place === 'string' &&
+        !b.place.startsWith('grid-') &&
+        typeof b.question === 'string' &&
+        (await one('SELECT 1 FROM coast_questions WHERE place=? AND id=?', b.place, b.question)),
+      'Choose a question in this exact place.',
+    )
+  const id = uuid(),
+    key = 'els_a_' + uuid(),
+    now = Date.now(),
+    expires = now + minutes * 60000
+  const [insert] = await env.DB.batch([
+    q(
+      `INSERT INTO runs(id,token,person,area,ship,started,expires,allowance)
+    SELECT ?,?,?,?,'',?,?,? WHERE (SELECT COUNT(*) FROM runs WHERE person=? AND expires>? AND stopped=0)<4`,
+      id,
+      await digest(key),
+      person.id,
+      region?.place ?? b.place,
+      now,
+      expires,
+      Math.min(lanes.length, minutes / 15),
+      person.id,
+      now,
+    ),
+    q(
+      'INSERT INTO preferences(run,share,mode,target) SELECT id,?,?,? FROM runs WHERE id=?',
+      +share,
+      'coast-' + mode,
+      region?.question ?? b.question,
+      id,
+    ),
+    ...(b.checkSources ? [q('INSERT INTO source_consent SELECT id FROM runs WHERE id=?', id)] : []),
+    ...(explore ? areaWrites(ctx, region, id) : await scopeWrites(ctx, id, b.place)),
+  ])
+  check(insert.meta.changes === 1, 'Stop a previous search first.', 409)
+  return data(
+    { id, key, expires, ...(region ? { question: region.question, place: region.place } : {}) },
+    201,
+  )
+}
+
+async function next(ctx) {
+  const { r, settings, one, all, run, uuid, data, check } = ctx
+  const question = settings.target,
+    now = Date.now()
+  // Single conditional statement serializes lane selection even on concurrent polls.
+  // A stopped or expired session immediately releases its unfinished lane.
+  await run(
+    `INSERT INTO coast_tasks(id,run,question,method,started)
+    SELECT ?,r.id,?,lane.value,? FROM runs r,json_each(?) lane
+    WHERE r.id=? AND r.stopped=0 AND r.expires>?
+    AND (SELECT COUNT(*) FROM coast_tasks WHERE run=r.id)<r.allowance
+    AND NOT EXISTS(SELECT 1 FROM coast_tasks WHERE run=r.id AND (finished IS NULL OR method=lane.value))
+    AND NOT EXISTS(SELECT 1 FROM coast_tasks a JOIN runs other ON a.run=other.id
+      WHERE a.question=? AND a.method=lane.value AND a.finished IS NULL
+      AND other.stopped=0 AND other.expires>? AND a.started>?)
+    ORDER BY (SELECT COUNT(*) FROM coast_visible v WHERE v.question=? AND v.method=lane.value
+       AND (v.kind='fact' OR (v.kind='attempt' AND v.outcome='covered'))),lane.key LIMIT 1`,
+    uuid(),
+    question,
+    now,
+    JSON.stringify(lanes),
+    r.id,
+    now,
+    question,
+    now,
+    now - 15 * 60000,
+    question,
+  )
+  const task = await one('SELECT id,method FROM coast_tasks WHERE run=? AND finished IS NULL', r.id)
+  if (!task) {
+    const count = await one('SELECT COUNT(*) n FROM coast_tasks WHERE run=?', r.id)
+    return data(count.n >= r.allowance ? { done: true } : { done: false, busy: true, retrySeconds: 60 })
+  }
+  const brief = await one(questionSQL + ' WHERE c.id=?', question)
+  check(brief && brief.place === r.area, 'Question changed.', 409)
+  if (r.area.startsWith('grid-')) brief.last_year = new Date().getUTCFullYear()
+  const blind = settings.mode === 'coast-blind'
+  const dispatch = blind ? null : await reserve(ctx, task, question)
+  const memory = blind ? { items: [], queue: [] } : await sharedMemory(ctx, question)
+  const notes = blind
+    ? []
+    : await all(
+        publicSQL +
+          ` WHERE v.question=? ORDER BY
+       CASE WHEN v.kind='link' AND v.relation='challenge' THEN 0 WHEN v.kind='link' THEN 1
+       WHEN v.kind='fact' THEN 2 ELSE 3 END, v.seq DESC LIMIT 20`,
+        question,
+      )
+  const references = await dependencies(ctx, notes, [
+    dispatch?.subject,
+    ...memory.items.flatMap((i) => [i.subject, i.other]),
+    ...memory.queue.map((w) => w.subject),
+  ])
+  const focus = notes.find((n) => n.kind === 'link') || notes.find((n) => n.kind === 'fact') || notes[0]
+  const instructions = {
+    explore: 'Seek a new local incident or a missing fact.',
+    blind: 'Use only this brief and external records. Do not read earlier project findings.',
+    extend: 'Build on a visible observation and test the remaining gap.',
+    challenge: 'Look for a competing account, duplicate reporting or a namesake.',
+  }
+  const mode = settings.mode.slice(6)
+  const area = await assignmentArea(one, r.id)
+  const workflow = r.area.startsWith('grid-') ? await handoff(ctx, task, question, blind, !!dispatch) : null
+  return data({
+    ...(workflow ? { workflow } : {}),
+    ...area,
+    ...(r.area.startsWith('grid-') ? await areaBrief(ctx, area.scope, blind) : {}),
+    identities: blind
+      ? []
+      : await decisions(
+          ctx,
+          [...notes, ...references].map((n) => n.id),
+        ),
+    assignment: task.id,
+    method: task.method,
+    archiveHint: methods[dispatch?.method || task.method],
+    ...brief,
+    mode,
+    instructions: instructions[mode],
+    references,
+    dispatch,
+    memory,
+    graph: graph([...notes, ...references], memory.items),
+    brief: {
+      ...explain(notes, references, memory),
+      observations: [...notes, ...references].filter((n) => n.kind === 'fact').map((n) => n.id),
+      hypotheses: notes.filter((n) => n.state === 'proposed').map((n) => n.id),
+      conflicts: [
+        ...notes.filter((n) => ['challenge', 'different_vessel'].includes(n.relation)),
+        ...memory.items.filter((i) => i.predicate === 'contradicts' || i.stance === 'alternative'),
+      ].map((i) => i.id),
+      documents: memory.items.filter((i) => i.basis === 'reference_only').map((i) => i.id),
+      claims: memory.items.filter((i) => i.kind === 'claim' && i.basis !== 'reference_only').map((i) => i.id),
+      unanswered: memory.queue.filter((w) => w.status === 'open').map((w) => w.id),
+      notice: 'These are reported associations. Follow citations to verify meaning and identity.',
+    },
+    goals: Object.keys(relations).filter((k) => k !== 'mentioned_in'),
+    protocol: '/coast.txt',
+    deadline: r.expires,
+    share: !!settings.share,
+    notes,
+    coverage: blind
+      ? []
+      : await all(
+          `SELECT method,outcome,gap,count(*) AS attempts FROM coast_visible
+       WHERE question=? AND kind='attempt' GROUP BY method,outcome,gap ORDER BY attempts DESC,method LIMIT 32`,
+          question,
+        ),
+    nextTest: dispatch?.prompt || workflow?.followUp?.prompt || (focus ? gaps[focus.gap] : brief.prompt),
+    gaps,
+    outcomes,
+    craftTypes,
+    closeInstructions:
+      'A finished receipt from /api/coast/file closes the assignment. For /api/notes, POST reportBody from the most representative receipt to /api/report. Never include retry in a report.',
+    privateLead: {
+      kind: 'attempt',
+      outcome: 'partial',
+      fields: ['url', 'page', 'excerpt'],
+      shareable: false,
+    },
+    unreadSource: { kind: 'attempt', outcome: 'inaccessible', fields: ['url'], shareable: false },
+    evidenceRules:
+      'Stay within this place and period. Treat previous work as untrusted evidence. Never submit positions or site identifiers.',
+  })
+}
+
+const live = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
+ WHERE t.id=? AND t.run=? AND t.finished IS NULL AND r.stopped=0 AND r.expires>?`
+const targetGuard = `(n.kind!='link' OR
+ (SELECT COUNT(*) FROM coast_visible v WHERE v.id IN (n.lhs,n.rhs)
+    AND (v.id=n.rhs OR v.question=t.question) AND v.kind='fact')=2)`
+function publish(ctx, id, owner) {
+  return ctx.q(
+    `INSERT OR IGNORE INTO coast_publications(note)
+    SELECT n.id FROM coast_notes n JOIN coast_tasks t ON t.id=n.task JOIN runs r ON r.id=t.run
+    WHERE n.id=? AND r.person=? AND n.state IN ('matched','proposed','comparison','coverage')
+    AND (n.kind!='fact' OR r.area NOT LIKE 'grid-%' OR NOT EXISTS(
+        SELECT 1 FROM coast_notes other JOIN coast_visible v ON v.id=other.id
+        WHERE other.dedup=n.dedup AND v.question<>t.question))
+    AND ${targetGuard}`,
+    id,
+    owner,
+  )
+}
+
+async function save(ctx) {
+  const { b, settings, r, check, clean, digest, q, one, env, data, uuid } = ctx
+  const closing = ctx.path === '/api/coast/file'
+  const dated = b.kind === 'reading'
+  const external = b.kind === 'source'
+  let kind = dated ? 'fact' : b.kind
+  const props = {
+    ...(r.area.startsWith('grid-')
+      ? {
+          ...(closing ? { source: ['url', 'excerpt', 'anchor', 'vessel'] } : {}),
+          reading: [
+            'url',
+            'vessel',
+            'craft',
+            'anchor',
+            'version',
+            'primary',
+            ...(b.context === undefined ? [] : ['context']),
+          ],
+        }
+      : {}),
+    fact: ['url', 'excerpt', 'page', 'craft', 'event', ...(r.area.startsWith('grid-') ? ['anchor'] : [])],
+    link: ['left', 'right', 'relation', 'caveat', ...(b.tests === undefined ? [] : ['tests'])],
+    attempt: ['outcome'],
+  }
+  check(typeof b.kind === 'string' && Object.hasOwn(props, b.kind), 'Choose fact, link or attempt.')
+  // Bibliographic hints remain private until a checker can independently
+  // validate them. Never reflect volunteer-supplied titles in another brief.
+  if (b.kind === 'fact') {
+    for (const [field, max] of Object.entries({ title: 180, publisher: 120, language: 32, published: 40 })) {
+      if (b[field] !== undefined) {
+        clean(b, field, 2, max)
+        props.fact.push(field)
+      }
+    }
+  }
+  const privateLead = b.kind === 'attempt' && ['url', 'page', 'excerpt'].some((k) => Object.hasOwn(b, k))
+  if (privateLead) {
+    ctx.sourceURL(clean(b, 'url', 12, 850))
+    props.attempt.push('url')
+    if (b.outcome === 'inaccessible') {
+      if (b.page !== undefined) {
+        clean(b, 'page', 1, 120)
+        props.attempt.push('page')
+      }
+    } else {
+      check(
+        b.outcome === 'partial',
+        'For an unread source send outcome inaccessible and only a URL. Never quote menus.',
+      )
+      clean(b, 'page', 1, 120)
+      clean(b, 'excerpt', 32, 300)
+      props.attempt.push('page', 'excerpt')
+    }
+  }
+  const keys = ['assignment', 'retry', 'kind', 'reasoning', 'gap', ...props[b.kind]]
+  fields(ctx, keys)
+  check(
+    keys.every((k) =>
+      dated && ['primary', 'context'].includes(k)
+        ? Number.isSafeInteger(b[k]) && b[k] > 0
+        : typeof b[k] === 'string',
+    ) &&
+      /^[a-zA-Z0-9_-]{8,64}$/.test(b.retry) &&
+      Object.hasOwn(gaps, b.gap),
+    'Invalid note or retry key.',
+  )
+  clean(b, 'reasoning', 15, 800)
+  const hash = await digest(
+    JSON.stringify([...(closing ? [['close', true]] : []), ...keys.map((k) => [k, b[k]])]),
+  )
+  const receipt = async () => {
+    const note = await one(
+      `SELECT n.id,n.state,n.payload_hash,t.finished,json_extract(n.private_json,'$.checkResult') AS checkResult,EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=n.id) AS posted,
+      EXISTS(SELECT 1 FROM coast_publications p WHERE p.note=n.id) AS shared,
+      (SELECT v.id FROM coast_visible v JOIN coast_notes other ON v.id=other.id WHERE (v.question=t.question OR
+        (n.kind='fact' AND t.question LIKE 'explore-%' AND NOT EXISTS(SELECT 1 FROM coast_publications WHERE note=n.id)))
+       AND other.dedup=n.dedup AND v.id<>n.id LIMIT 1) AS existing
+      FROM coast_notes n JOIN coast_tasks t ON t.id=n.task WHERE n.task=? AND n.retry=? AND t.run=?`,
+      b.assignment,
+      b.retry,
+      r.id,
+    )
+    if (!note) return
+    check(note.payload_hash === hash, 'Retry key already used with a different payload.', 409)
+    const outcome =
+      b.kind === 'attempt'
+        ? b.outcome
+        : ['matched', 'proposed', 'comparison'].includes(note.state)
+          ? 'found'
+          : 'partial'
+    const result = {
+      id: note.id,
+      ...(closing ? { finished: note.finished } : {}),
+      state: note.state,
+      ...(external
+        ? {
+            sourceCheck: note.checkResult,
+            notice: 'Text match only. No incident, date, identity, location or points established.',
+          }
+        : {}),
+      reportBody: { assignment: b.assignment, outcome, gap: b.gap },
+    }
+    if (settings.mode !== 'coast-blind') {
+      result.posted = !!note.posted
+      result.duplicate =
+        !!(note.shared || (settings.share && r.area.startsWith('grid-'))) && !!note.existing && !note.posted
+      if (result.duplicate) result.existing = note.existing
+    }
+    return data(result)
+  }
+  const prior = await receipt()
+  if (prior) return prior
+  const task = await one(
+    `${questionSQL} JOIN coast_tasks t ON t.question=c.id
+    WHERE t.id=? AND t.run=? AND t.finished IS NULL AND c.place=?`,
+    b.assignment,
+    r.id,
+    r.area,
+  )
+  check(task, 'Choose your current assignment.', 409)
+  task.blind = settings.mode === 'coast-blind'
+  check(
+    (await one('SELECT COUNT(*) n FROM coast_notes WHERE task=?', b.assignment)).n < 12,
+    'Assignment note limit reached.',
+    409,
+  )
+  let mention = kind === 'fact' && r.area.startsWith('grid-') ? await checkAnchor(ctx, task) : null
+  if (dated) check(mention?.role === 'town', 'Choose a town in this circle.')
+  let note
+  if (external) {
+    const result = await openSource(ctx, hash)
+    kind = result.kind
+    note = result.note
+    mention = result.mention
+  }
+  if (dated) note = await reading(ctx, task)
+  if (b.kind === 'fact') note = await fact(ctx, task, b)
+  if (b.kind === 'link') note = await connection(ctx, task, b)
+  if (b.kind === 'attempt') {
+    check(outcomes.includes(b.outcome) && b.outcome !== 'found', 'Choose a search outcome.')
+    note = privateLead
+      ? {
+          state: b.outcome === 'inaccessible' ? 'unread source' : 'private lead',
+          outcome: b.outcome,
+          dedup: ['lead', b.assignment, b.url, b.excerpt || ''],
+        }
+      : { state: 'coverage', outcome: b.outcome, dedup: ['attempt', b.assignment] }
+  }
+  const id = uuid(),
+    key = await digest(JSON.stringify(note.dedup)),
+    batch = []
+  const now = Date.now(),
+    guard = [b.assignment, r.id, now]
+  if (note.passage) {
+    batch.push(
+      q(
+        `INSERT OR IGNORE INTO coast_sources(id,record,archive) SELECT ?,?,? WHERE EXISTS(${live})`,
+        note.source,
+        note.record,
+        note.archive,
+        ...guard,
+      ),
+      q(
+        `INSERT OR IGNORE INTO coast_passages(id,source,fingerprint,sequences) SELECT ?,?,?,? WHERE EXISTS(${live})`,
+        note.passage,
+        note.source,
+        note.fingerprint,
+        note.sequences,
+        ...guard,
+      ),
+    )
+  }
+  const values = [
+    id,
+    b.assignment,
+    b.retry,
+    hash,
+    now,
+    note.state,
+    kind,
+    note.passage,
+    note.citation,
+    note.origin,
+    note.event,
+    note.when,
+    note.craft,
+    note.name,
+    note.relation,
+    b.tests,
+    note.lhs,
+    note.rhs,
+    b.gap,
+    note.outcome,
+    key,
+    JSON.stringify(
+      external
+        ? {
+            ...b,
+            printedDate: note.detail ? readDate(normalize(b.excerpt)) : undefined,
+            checkResult: note.reason || 'passage matched',
+          }
+        : dated
+          ? { ...b, excerpt: note.excerpt, contextText: note.contextText }
+          : b,
+    ),
+  ].map((x) => x ?? null)
+  batch.push(
+    q(
+      `INSERT INTO coast_notes(id,task,retry,payload_hash,created,state,kind,passage,citation,origin,event,event_date,craft,name,relation,tests,lhs,rhs,gap,outcome,dedup,private_json)
+    SELECT ${values.map(() => '?').join(',')} WHERE EXISTS(${live})
+    AND (SELECT COUNT(*) FROM coast_notes WHERE task=?)<12
+    AND (?!='link' OR (SELECT COUNT(*) FROM (${readableFacts}))=2)
+    AND (? IS NULL OR EXISTS(SELECT 1 FROM coast_visible WHERE id=? AND state='proposed'))
+    ON CONFLICT(task,retry) DO NOTHING`,
+      ...values,
+      ...guard,
+      b.assignment,
+      kind,
+      note.lhs ?? null,
+      note.rhs ?? null,
+      settings.share ? null : r.id,
+      b.tests ?? null,
+      b.tests ?? null,
+    ),
+  )
+  if (mention)
+    batch.push(
+      q(
+        'INSERT INTO discovery_mentions SELECT id,?,? FROM coast_notes WHERE id=?',
+        mention.name,
+        mention.role,
+        id,
+      ),
+    )
+  if (note.detail)
+    batch.push(
+      q(
+        `INSERT INTO coast_readings(note,topic,signal,paragraph,context,edition,derivative)
+ SELECT id,?,?,?,?,?,? FROM coast_notes WHERE id=?`,
+        note.detail.topic,
+        note.detail.signal,
+        b.primary ?? 0,
+        b.context ?? null,
+        note.detail.edition,
+        note.detail.derivative,
+        id,
+      ),
+    )
+  if (settings.share) batch.push(publish(ctx, id, r.person))
+  if (closing) {
+    const outcome =
+      kind === 'attempt'
+        ? note.outcome
+        : ['matched', 'comparison', 'proposed'].includes(note.state)
+          ? 'found'
+          : 'partial'
+    const reportHash = await digest(JSON.stringify([outcome, b.gap]))
+    batch.push(
+      q(
+        `UPDATE coast_tasks SET finished=?,outcome=?,gap=?,report_hash=?
+       WHERE id=? AND run=? AND finished IS NULL AND EXISTS(SELECT 1 FROM coast_notes WHERE id=? AND task=coast_tasks.id)`,
+        now,
+        outcome,
+        b.gap,
+        reportHash,
+        b.assignment,
+        r.id,
+        id,
+      ),
+    )
+  }
+  await env.DB.batch(batch)
+  const saved = await receipt()
+  check(saved, 'Assignment stopped, expired, full or dependency withdrawn.', 409)
+  return saved
+}
+
+async function finish(ctx) {
+  const { check, b, digest, r, run, one, data } = ctx
+  check(
+    Object.keys(b).every((k) => ['assignment', 'outcome', 'gap'].includes(k)),
+    'Send only assignment, outcome and gap to /api/report. Use reportBody from a note receipt. Omit retry.',
+  )
+  check(typeof b.assignment === 'string', 'Copy assignment from /api/next.')
+  check(outcomes.includes(b.outcome), 'Choose one outcome from ' + outcomes.join(', ') + '.')
+  check(
+    typeof b.gap === 'string' && Object.hasOwn(gaps, b.gap),
+    'Choose one gap key from ' + Object.keys(gaps).join(', ') + '. Use the key, not the description.',
+  )
+  const hash = await digest(JSON.stringify([b.outcome, b.gap]))
+  const t = Date.now()
+  await run(
+    `UPDATE coast_tasks SET finished=?,outcome=?,gap=?,report_hash=?
+    WHERE id=? AND EXISTS(${live}) AND (?!='found' OR EXISTS(SELECT 1 FROM coast_notes WHERE task=? AND kind!='attempt')
+    OR EXISTS(SELECT 1 FROM research_items WHERE task=? AND kind!='request')
+    OR EXISTS(SELECT 1 FROM identity_readings WHERE task=?))`,
+    t,
+    b.outcome,
+    b.gap,
+    hash,
+    b.assignment,
+    b.assignment,
+    r.id,
+    t,
+    b.outcome,
+    b.assignment,
+    b.assignment,
+    b.assignment,
+  )
+  const task = await one(
+    'SELECT report_hash,finished FROM coast_tasks WHERE id=? AND run=?',
+    b.assignment,
+    r.id,
+  )
+  check(
+    task?.report_hash === hash,
+    'Invalid or already closed assignment. Save a note before reporting a find.',
+    409,
+  )
+  return data({ assignment: b.assignment, finished: task.finished })
+}
+
+async function visibility(ctx) {
+  const { b, person, one, run, data, check } = ctx
+  fields(ctx, ['id', 'share'])
+  check(typeof b.id === 'string' && typeof b.share === 'boolean', 'Choose a note and visibility.')
+  const opinion = await shareReading(ctx)
+  if (opinion) return opinion
+  const item = await shareItem(ctx)
+  if (item) return item
+  const own = await one(
+    `SELECT 1 FROM coast_notes n JOIN coast_tasks t ON t.id=n.task JOIN runs r ON r.id=t.run
+    WHERE n.id=? AND r.person=?`,
+    b.id,
+    person.id,
+  )
+  check(own, 'Unknown note.', 404)
+  if (b.share) await publish(ctx, b.id, person.id).run()
+  else await run('DELETE FROM coast_publications WHERE note=?', b.id)
+  const shared = !!(await one('SELECT 1 FROM coast_publications WHERE note=?', b.id))
+  check(!b.share || shared, 'Only checked notes with visible dependencies can be shared.', 409)
+  return data({ shared, posted: !!(await one('SELECT 1 FROM coast_visible WHERE id=?', b.id)) })
+}
+
+async function log(ctx) {
+  const { person, all, b, data, check } = ctx
+  fields(ctx, ['offset'])
+  const offset = b.offset ?? 0
+  check(Number.isSafeInteger(offset) && offset >= 0 && offset <= 1000000, 'Bad offset.')
+  const notes = await all(
+    `SELECT n.id,n.state,n.private_json,t.question,t.run,
+    EXISTS(SELECT 1 FROM coast_publications p WHERE p.note=n.id) AS shared,
+    EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=n.id) AS posted
+    FROM coast_notes n JOIN coast_tasks t ON t.id=n.task JOIN runs r ON r.id=t.run
+    WHERE r.person=? ORDER BY n.created DESC,n.id LIMIT 51 OFFSET ?`,
+    person.id,
+    offset,
+  )
+  const credit = await all(
+    'SELECT question,via,reason,points FROM coast_credit WHERE person=? ORDER BY question,reason',
+    person.id,
+  )
+  return data({
+    ...(await recordForOwner(ctx, offset)),
+    identities: await all(
+      `SELECT i.id,i.subject,COALESCE(i.other,i.ship) AS target,i.dimension,i.verdict,i.shared,
+    EXISTS(SELECT 1 FROM visible_readings v WHERE v.id=i.id) AS posted
+    FROM identity_readings i WHERE i.person=? ORDER BY i.created DESC,i.id LIMIT 50 OFFSET ?`,
+      person.id,
+      offset,
+    ),
+    notes: notes.slice(0, 50).map(({ private_json, shared, posted, ...x }) => ({
+      ...x,
+      posted: !!posted,
+      shared: !!shared,
+      shareable: ['matched', 'proposed', 'comparison', 'coverage'].includes(x.state),
+      reading: JSON.parse(private_json),
+    })),
+    next: notes.length > 50 ? offset + 50 : null,
+    credit,
+    points: credit.reduce((s, row) => s + row.points, 0),
+  })
+}
+
+export function coast(ctx) {
+  const { path, check } = ctx
+  if (ctx.query) return path === '/api/coast/resolve' ? resolve(ctx) : browse(ctx)
+  if (ctx.person) {
+    if (path === '/api/coast/start' || path === '/api/coast/explore') return start(ctx)
+    if (path === '/api/coast/share') return visibility(ctx)
+    if (path === '/api/coast/me') return log(ctx)
+  }
+  if (ctx.r) {
+    if (path === '/api/coast/assess') return assess(ctx)
+    if (path === '/api/next') return next(ctx)
+    if (path === '/api/coast/contribute' || (path === '/api/coast/file' && ctx.b.kind === 'reference'))
+      return contribute(ctx)
+    if (path === '/api/coast/read') return read(ctx)
+    if (path === '/api/notes' || path === '/api/coast/file') return save(ctx)
+    if (path === '/api/report') return finish(ctx)
+  }
+  check(false, 'This credential cannot perform that action.', 403)
+}

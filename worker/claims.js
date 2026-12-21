@@ -325,7 +325,7 @@ export function sourceOrigin(b, result) {
 // Shared six-word sequences can indicate a copied passage even when two
 // quotations start or stop at different places. These fingerprints are only
 // a veto. A hash collision can never create corroboration. Never expose them.
-function sequences(passage) {
+export function sequences(passage) {
   const words = normalize(passage).split(' ')
   return JSON.stringify(
     words.slice(5).map((_, i) => {

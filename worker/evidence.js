@@ -181,7 +181,7 @@ async function inquiryPage(bytes, page) {
   // beginning of §14. PDF p. 2 expands ACO as SS Atlantic Conveyor.
   return 'Listing and settling, the burnt-out midships and stern section finally sank under tow at 0350Z 28 May. ADEQUACY OF MATERIAL 14. ACO was subject to Lloyds Register of Shipping continuous surveys of Hull and Machinery'
 }
-async function readBytes(stream, limit) {
+export async function readBytes(stream, limit) {
   let n = 0
   const chunks = []
   for await (const b of stream) {
@@ -221,7 +221,37 @@ async function annualPage(year, page) {
 }
 
 // Exact documents, not an entire site or a visitor-selected destination.
+export const parliamentary = 'https://pmtranscripts.pmc.gov.au/release/transcript-3864'
 const articles = new Map([
+  [parliamentary, 'Australian Prime Ministers’ Transcripts'],
+  ['https://tasports.com.au/news/50th-anniversary-hobarts-tasman-bridge-disaster', 'TasPorts'],
+  [
+    'https://www.maritimetas.org/whats/exhibitions/tasman-bridge-disaster-50-years',
+    'Maritime Museum of Tasmania',
+  ],
+  [
+    'https://knowledge.aidr.org.au/resources/maritimecoastal-lake-illawarra-sinking-and-tasman-bridge-collapse-1975',
+    'Australian Institute for Disaster Resilience',
+  ],
+  ['https://www.nps.gov/places/uss-utah-memorial.htm', 'National Park Service'],
+  ['https://mhnsw.au/stories/general/tragedy-sydney-harbour', 'Museums of History NSW'],
+  [
+    'https://www.aucklandmuseum.com/discover/stories/blog/2013/remembering-the-orpheus-150-years-on',
+    'Auckland Museum',
+  ],
+  [
+    'https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Barge-confirmed-as-earliest-known-wreck-in-Swan-River---20240821',
+    'Government of Western Australia',
+  ],
+  ['https://www.wftv.com/news/local/barge-beached-brevard/287786756', 'WFTV'],
+  [
+    'https://www.usatoday.com/story/news/2019/09/04/weird-things-washed-ashore-florida-beaches/2206120001',
+    'USA Today',
+  ],
+  [
+    'https://professionalmariner.com/barge-carrying-navy-torpedo-shell-casings-dry-goods-runs-aground-near-port-canaveral',
+    'Professional Mariner',
+  ],
   [
     'https://24kurier.pl/aktualnosci/wiadomosci/mija-40-lat-od-zatoniecia-ms-busko-zdroj',
     'Kurier Szczeciński',
@@ -363,9 +393,11 @@ function visibleText(html) {
       return cp <= 0x10ffff ? String.fromCodePoint(cp) : token
     })
 }
-async function retrieve(url, page, gzipLimit) {
+async function retrieve(url, page, gzipLimit, prose = false) {
   let target = url
-  const timeout = AbortSignal.timeout(8000)
+  // The annual returns first redirect to a specific Internet Archive mirror.
+  // Share one total deadline across hops and keep short prose reads fast.
+  const timeout = AbortSignal.timeout(url.startsWith('https://archive.org/download/HECCR1890/') ? 20000 : 8000)
   for (let hop = 0; hop <= 3; hop++) {
     const res = await fetch(target, {
       redirect: 'manual',
@@ -373,6 +405,7 @@ async function retrieve(url, page, gzipLimit) {
       headers: { 'User-Agent': 'EveryLostShip/2 (+https://everylostship.com)' },
     })
     if ([301, 302, 303, 307, 308].includes(res.status)) {
+      await res.body?.cancel()
       if (!res.headers.get('location')) return
       const dest = new URL(res.headers.get('location'), target)
       if (dest.protocol !== 'https:' || dest.port || dest.username || dest.password) return
@@ -385,15 +418,17 @@ async function retrieve(url, page, gzipLimit) {
         target = dest.href
         continue
       }
-      if (!(
-        new URL(url).hostname === 'archive.org' &&
-        /^(?:ia\d+\.us\.archive\.org|ia\d+\.archive\.org|dn\d+\.ca\.archive\.org)$/.test(dest.hostname) &&
-        !dest.search &&
-        /^\/\d+\/items\/HECCR1890\/\d{4}_(?:djvu\.txt|hocr_(?:searchtext\.txt|pageindex\.json)\.gz)$/.test(
-          dest.pathname,
-        ) &&
-        dest.pathname.endsWith('/' + url.split('/').at(-1))
-      ))
+      if (
+        !(
+          new URL(url).hostname === 'archive.org' &&
+          /^(?:ia\d+\.us\.archive\.org|ia\d+\.archive\.org|dn\d+\.ca\.archive\.org)$/.test(dest.hostname) &&
+          !dest.search &&
+          /^\/\d+\/items\/HECCR1890\/\d{4}_(?:djvu\.txt|hocr_(?:searchtext\.txt|pageindex\.json)\.gz)$/.test(
+            dest.pathname,
+          ) &&
+          dest.pathname.endsWith('/' + url.split('/').at(-1))
+        )
+      )
         return
       target = dest.href
       continue
@@ -414,6 +449,40 @@ async function retrieve(url, page, gzipLimit) {
     if (url === inquiry) return inquiryPage(bytes, page)
     if (pdf) return readPage(bytes, page)
     const text = new TextDecoder().decode(bytes)
+    if (prose) {
+      if (type !== 'text/html') return
+      // Keep paragraph boundaries and never turn a table into a sentence.
+      const html = text
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(
+          /<(script|style|head|template|noscript|nav|footer|header|aside)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+          ' ',
+        )
+      // The parliamentary transcript is line-broken OCR. Permit only a
+      // bibliographic pointer to it. Legislative dates are not event dates.
+      if (url === parliamentary) {
+        const body = html.match(/field--name-body[^>]*>\s*<p>([\s\S]*?)<\/p>/i)?.[1]
+        return body
+          ? [
+              visibleText(body)
+                .replace(/\s+/g, ' ')
+                .trim()
+                .slice(0, 510)
+                .replace(/[^.]*$/, ''),
+            ]
+          : []
+      }
+      const paragraphs = []
+      let depth = 0
+      for (const tag of html.matchAll(/<\/?table\b[^>]*>|<p\b[^>]*>([\s\S]*?)<\/p\s*>/gi)) {
+        if (tag[1] === undefined) depth += tag[0][1] === '/' ? -1 : 1
+        else if (depth === 0 && !/<\/?(?:td|th|tr|table|br)\b/i.test(tag[1])) {
+          const line = visibleText(tag[1]).replace(/\s+/gu, ' ').trim()
+          if (line) paragraphs.push(line)
+        }
+      }
+      return paragraphs
+    }
     return type === 'text/html' ? visibleText(text) : text
   }
 }
@@ -516,6 +585,7 @@ export async function inspect(b, task, previous) {
   const src = allowed(b.url)
   const privateOnly = (state) => ({ state })
   if (!src) return privateOnly('manual source')
+  if (src.record === parliamentary) return privateOnly('reference only')
   const answer = b.field === 'answer'
   if (answer) {
     const reading = { ...b, excerpt: verbatim(b.excerpt), value: verbatim(b.value) }
@@ -566,7 +636,11 @@ export async function inspect(b, task, previous) {
     return privateOnly('archive unavailable')
   }
   if (!body) return privateOnly('archive unavailable')
-  if (answer && !verbatim(body).includes(verbatim(b.excerpt))) return privateOnly('excerpt not found')
+  if (
+    (answer || b.reproduction === true || b.field === 'coast') &&
+    !verbatim(body).includes(verbatim(b.excerpt))
+  )
+    return privateOnly('excerpt not found')
   const context = ' ' + normalize(body) + ' '
   const index = context.indexOf(' ' + excerpt + ' ')
   if (index === -1) return privateOnly('excerpt not found')
@@ -583,4 +657,36 @@ export async function inspect(b, task, previous) {
     ...(citation ? { citation } : {}),
     ...(reprint ? { isReprint: true } : {}),
   }
+}
+
+// Column OCR can join two ships even when every quoted word appears.
+// Preserve text search for rechecks and isolate it from new assertions.
+export async function inspectClaim(b, task, previous) {
+  const result = await inspect(b, task, previous)
+  if (
+    result.state === 'text matched' &&
+    result.record.startsWith('https://archive.org/download/HECCR1890/') &&
+    b.reproduction !== true
+  )
+    result.state = 'scan review needed'
+  return result
+}
+
+// Only narrative collections are eligible for agent-readable text.
+export async function narrative(src) {
+  const url = new URL(src.record)
+  if (
+    !articles.has(src.record) &&
+    ![
+      'www.nps.gov',
+      'www.history.navy.mil',
+      'www.canada.ca',
+      'www.royalnavy.mod.uk',
+      'www.havochvatten.se',
+      'www.liverpoolmuseums.org.uk',
+      'www.iwm.org.uk',
+    ].includes(url.hostname)
+  )
+    return
+  return retrieve(src.record, null, null, true)
 }

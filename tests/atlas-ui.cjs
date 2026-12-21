@@ -1,0 +1,364 @@
+const assert = require('node:assert/strict')
+const { spawn } = require('node:child_process')
+const { once } = require('node:events')
+const { chromium } = require('playwright-core')
+async function test() {
+  const { generateKeyPair, exportJWK, SignJWT } = await import('jose')
+  const { initial } = await import('./coast-flow.js')
+  const { publicKey, privateKey } = await generateKeyPair('RS256')
+  const base = 'http://localhost:48473',
+    aud = 'local.apps.googleusercontent.com'
+  const server = spawn(process.execPath, ['--import', './tests/atlas-fixtures.js', 'tests/local.js'], {
+    env: {
+      ...process.env,
+      PORT: '48473',
+      RESEARCH_FILE: ':memory:',
+      GOOGLE_CLIENT_ID: aud,
+      TEST_PUBLIC: JSON.stringify({ ...(await exportJWK(publicKey)), kid: 'fixture', alg: 'RS256' }),
+    },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  })
+  let browser
+  try {
+    await once(server.stdout, 'data', { signal: AbortSignal.timeout(8000) })
+    browser = await chromium.launch({
+      executablePath: process.env.TEST_BROWSER,
+      args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'],
+    })
+    const page = await browser.newPage({ viewport: { width: 1360, height: 850 } })
+    page.setDefaultTimeout(8000)
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.on('dialog', (d) => d.accept())
+    page.on('response', (r) => {
+      if (r.status() >= 400 && r.status() !== 401) console.error(r.status(), new URL(r.url()).pathname)
+    })
+    await page.exposeFunction('testLogin', (nonce) =>
+      new SignJWT({ sub: 'reader', aud, iss: 'https://accounts.google.com', nonce })
+        .setIssuedAt()
+        .setExpirationTime('4m')
+        .setProtectedHeader({ alg: 'RS256', kid: 'fixture' })
+        .sign(privateKey),
+    )
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (t) => {
+            window.copiedLength = t.length
+          },
+        },
+      }),
+    )
+    // Only the port differs from the registered loopback origin in this isolated build.
+    await page.route('**/atlas/research.js', async (route) => {
+      const response = await route.fetch()
+      await route.fulfill({
+        response,
+        body: (await response.text()).replaceAll('http://localhost:4173', base),
+      })
+    })
+    await page.route('https://accounts.google.com/gsi/client', (r) =>
+      r.fulfill({
+        contentType: 'text/javascript',
+        body: `window.google={accounts:{id:{initialize(o){this.o=o},renderButton(p){const b=document.createElement('button');p.append(b);b.textContent='Fixture sign in';b.onclick=async()=>this.o.callback({credential:await window.testLogin(this.o.nonce)})}}}}`,
+      }),
+    )
+    const loc = (s) => page.locator(s),
+      click = (s) => loc(s).first().click(),
+      btn = (name) => page.getByRole('button', { name }).first().click()
+    const wait = (s) => loc(s).first().waitFor()
+    const text = (s) => page.getByText(s).first().waitFor()
+    const pub = async () => (await (await fetch(base + '/api/investigations')).json()).investigations.length
+    const change = async (action) => {
+      const req = page.waitForResponse((r) => r.url().includes('/api/atlas?'))
+      await action()
+      const area = await (await req).json()
+      await wait('#foot .primary')
+      assert.equal(await loc('#content .error').count(), 0)
+      return area
+    }
+    const protocol = await fetch(base + '/coast.txt')
+    assert.ok((await protocol.text()).includes('http://localhost:4173'))
+    const counts = []
+    page.on('request', (r) => {
+      if (r.url() === base + '/api/welcome/count') counts.push(r.postData())
+    })
+    await page.goto(base)
+    await click('.case[href*="malmi"]')
+    await change(() => click('.leadbox .solid'))
+    await text(/Which ports was Malmi/)
+    await click('#foot .primary')
+    await text('You use your own agent credits.')
+    await page.frameLocator('#setup iframe').getByText('Fixture sign in').click()
+    await loc('#setup select').waitFor()
+    const checks = page.getByRole('checkbox', { name: /Check new sources with Parallel/ })
+    assert.equal(await checks.isChecked(), false)
+    await btn('Create private prompt')
+    const studyPrompt = await loc('#setup textarea').inputValue()
+    assert.ok(studyPrompt.includes('workflow.openSource') && studyPrompt.includes('Parallel web search'))
+    assert.match(studyPrompt, /MALMI \(1979\).*Which ports was Malmi/)
+    await btn('Stop access')
+    await text('Access stopped')
+    await click('#dismiss')
+    await click('#overview')
+    await click('.log')
+    await text('Your findings')
+    await btn('Sign out')
+    console.log('PASS home, study, map handoff, scoped prompt, revocation and logbook from home')
+    const first = await change(() => page.goto(base + '/atlas.html'))
+    assert.equal(first.totalRecords, 5)
+    assert.equal(await loc('#content .item svg').count(), 5)
+    await click('#content .item')
+    await wait('#content a')
+    assert.match(await loc('#content a').first().getAttribute('href'), /^https:/)
+    await click('#return')
+    await click('#marks button')
+    await wait('#content .item')
+    await click('#return')
+    assert.equal((await change(() => click('#less'))).scope.radiusKm, 20)
+    await change(() => click('#more'))
+    await click('#questions')
+    await btn(/worldwide archive/)
+    await text(/100 historical/)
+    await click('#content .item')
+    await wait('#content h3')
+    const studyArea = await change(() => btn('Show on map'))
+    assert.ok(studyArea.studies.length)
+    await text('Historical investigations nearby')
+    await click('#content .item')
+    await wait('#content h3')
+    await click('#return')
+    for (const name of ['Bahamas', 'Norway', 'Greek Isles', 'New York', 'Cocoa Beach']) {
+      const site = await change(() => page.locator('nav').getByText(name).click())
+      assert.equal(
+        site.totalRecords,
+        site.cells.reduce((n, c) => n + c.records, 0),
+      )
+      assert.equal(await loc('#content .item svg').count(), site.records.length)
+    }
+    await click('#questions')
+    console.log('PASS real reports, source, cluster, radius, historical investigations')
+    await btn(/barge reported/)
+    await click('#foot button')
+    await page.frameLocator('#setup iframe').getByText('Fixture sign in').click()
+    const grant = async () => {
+      await btn('Create private prompt')
+      await btn('Copy prompt')
+      const prompt = await loc('#setup textarea').inputValue()
+      assert.equal(await page.evaluate(() => window.copiedLength), prompt.length)
+      const key = prompt.match(/Temporary key: (\S+)/)?.[1]
+      assert.ok(key && prompt.includes(base + '/coast.txt'))
+      return async (path, data, status = 200) => {
+        const res = await fetch(base + '/api/' + path, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
+          body: JSON.stringify(data),
+        })
+        const d = await res.json()
+        assert.equal(res.status, status, path + ' ' + (d.error || ''))
+        return d
+      }
+    }
+    const agent = await grant()
+    const { assignment, scope } = await agent('next', {})
+    assert.equal(scope.radiusKm, 25)
+    const saved = await agent('notes', { ...initial, assignment })
+    assert.equal(saved.posted, false)
+    const lead = await agent('notes', {
+      assignment,
+      kind: 'attempt',
+      outcome: 'partial',
+      gap: 'dates',
+      retry: 'private-case',
+      url: initial.url,
+      page: 'Search excerpt',
+      excerpt: 'A promising secondary source mentions the vessel without giving a date.',
+      reasoning: 'Need to locate the dated original record.',
+    })
+    assert.equal(lead.state, 'private lead')
+    await agent('report', { assignment, outcome: 'found', gap: 'independent' })
+    assert.equal(await pub(), 0)
+    await btn('Open my logbook')
+    await text('Unverified source. Only you can see this lead.')
+    assert.equal(await page.getByRole('button', { name: 'Share finding' }).count(), 1)
+    await btn('Share finding')
+    await text('Withdraw')
+    assert.equal(await pub(), 1)
+    const recent = async () => (await (await fetch(base + '/api/welcome/recent')).json()).investigations
+    const [card] = await recent()
+    assert.deepEqual(Object.keys(card).sort(), ['byline', 'contributions', 'id', 'prompt'])
+    assert.equal(card.contributions, 1)
+    await click('#return')
+    await click('#questions')
+    await btn(/1 shared/)
+    await text(/barge · grounding/)
+    await wait('#content a')
+    await click('#content .item')
+    await text(/barge · grounding/)
+    await wait('#content a')
+    assert.equal(await loc('#content').getByText(initial.excerpt).count(), 0)
+    assert.equal(await loc('#content').getByText(initial.reasoning).count(), 0)
+    await click('#content .share-page')
+    const publicLink = await loc('#share-url').inputValue()
+    assert.match(publicLink, /\/discover\/shared\/[a-f0-9]{32}$/)
+    await page.keyboard.press('Escape')
+    const reader = await browser.newPage()
+    await reader.goto(base)
+    await reader.click('#feed a')
+    assert.equal(reader.url(), publicLink)
+    assert.equal((await reader.goto(publicLink)).status(), 200)
+    const published = await reader.locator('main').innerText()
+    assert.match(published, /barge · grounding/)
+    assert(!published.includes(initial.reasoning) && !published.includes(initial.excerpt))
+    await reader.click('.buttons .solid')
+    await reader
+      .getByText(/barge · grounding/)
+      .first()
+      .waitFor({ timeout: 8000 })
+    await click('#log')
+    await btn('Withdraw')
+    await text('Share finding')
+    assert.equal(await pub(), 0)
+    assert.deepEqual(await recent(), [])
+    await reader.goto(base)
+    await reader.getByText(/No public findings here yet/).waitFor()
+    for (const name of ['landing', 'investigation_open', 'research_start', 'prompt_created', 'prompt_copied', 'logbook_open'])
+      assert.ok(counts.includes(name), name)
+    assert.equal((await reader.goto(publicLink)).status(), 404)
+    assert(!(await reader.locator('main').innerText()).includes('barge · grounding'))
+    await reader.close()
+    console.log(
+      'PASS authenticated request, private assignment, submission, review, share, contributor page, withdrawal',
+    )
+    const empty = await change(() => btn('Pacific'))
+    assert.equal(empty.totalRecords, 0)
+    await text('No mapped reports here')
+    await click('#foot .primary')
+    assert.equal(await checks.isChecked(), false)
+    await checks.check()
+    const second = await grant()
+    const task = await second('next', {})
+    assert.deepEqual(task.scope, empty.scope)
+    assert.equal(task.workflow.openSource.enabled, true)
+    await btn('Stop access')
+    await text('Access stopped')
+    await second('next', {}, 401)
+    await click('#dismiss')
+    await change(() => page.mouse.click(285, 368))
+    await text('Selected area')
+    await click('#where')
+    await loc('#q').fill('New York')
+    await change(() => click('#matches button'))
+    await click('#foot .primary')
+    assert.equal(await checks.isChecked(), false)
+    const third = await grant()
+    assert.match(await loc('#setup textarea').inputValue(), /area \(New York[^)]*\)/)
+    const localTask = await third('next', {})
+    assert.equal(localTask.workflow.openSource.enabled, false)
+    console.log('PASS locality and study prompts, per-run Parallel consent, private by default')
+    assert.equal(localTask.scope.radiusKm, 25)
+    assert.ok(Math.abs(localTask.scope.lon + 74) < 1)
+    await click('#dismiss')
+    await click('#log')
+    await btn('Stop access')
+    await text(/Stopped/i)
+    await third('next', {}, 401)
+    await change(() => btn('View area'))
+    await text('Saved area')
+    await click('#log')
+    await btn('Sign out')
+    await click('#log')
+    await page.frameLocator('#setup iframe').getByText('Fixture sign in').waitFor()
+    await click('#dismiss')
+    console.log('PASS blank ocean assignment, key revocation, map pick, search and sign out')
+    // Race multiple render jobs and HTTP responses. Only the last view may win.
+    const settled = () =>
+      page.waitForFunction(
+        () => !map.isMoving() && by('paint').dataset.pending === 'false' && by('foot').children.length > 0,
+      )
+    await page.evaluate(() => {
+      for (const i of [1, 3, 4, 2, 5, 0]) choose(i)
+    })
+    await settled()
+    assert.equal(await loc('#heading').textContent(), 'Cocoa Beach')
+    assert.equal(await page.evaluate(() => chart.spot[0]), 'Cocoa Beach')
+    assert.equal(await loc('#content .item svg').count(), 5)
+    const aligned = () =>
+      page.evaluate(() => {
+        const b = by('ring').getBoundingClientRect()
+        const v = map.project(vessel)
+        return Math.abs(b.x + b.width / 2 - v.x) < 2 && Math.abs(b.y + b.height / 2 - v.y) < 3
+      })
+    assert.ok(await aligned())
+    const startLon = await page.evaluate(() => map.getCenter().lng)
+    await page.mouse.move(330, 610)
+    await page.mouse.down()
+    await page.mouse.move(520, 505, { steps: 15 })
+    await page.mouse.up()
+    await settled()
+    assert.notEqual(await page.evaluate(() => map.getCenter().lng), startLon)
+    assert.ok(await aligned())
+    const startZoom = await page.evaluate(() => map.getZoom())
+    await page.mouse.wheel(0, -180)
+    await page.waitForFunction((z) => map.getZoom() > z, startZoom)
+    await settled()
+    assert.ok(await aligned())
+    const dense = await change(() => page.evaluate(() => choose(-1, ['Dover', 'GB', 1.31, 51.13, 10, []])))
+    assert.ok(dense.totalRecords > 100)
+    let requests = 0
+    page.on('request', (r) => {
+      if (r.url().includes('/api/atlas?')) requests++
+    })
+    const chosen = await page.evaluate(() => {
+      const range = by('radius')
+      for (let value = 41; value <= 120; value++) {
+        range.value = value
+        range.dispatchEvent(new Event('input'))
+      }
+      range.dispatchEvent(new Event('change'))
+      return range.value
+    })
+    await settled()
+    assert.equal(await loc('#km').inputValue(), chosen)
+    assert.equal(requests, 1)
+    const badges = await loc('#marks button').allTextContents()
+    assert.ok(badges.length > 1)
+    assert.ok(
+      await page.evaluate(() => {
+        const badges = Array.from(document.querySelectorAll('#marks button'), (b) =>
+          b.getBoundingClientRect(),
+        )
+        return badges.every((a, i) =>
+          badges
+            .slice(i + 1)
+            .every((b) => a.left >= b.right || b.left >= a.right || a.top >= b.bottom || b.top >= a.bottom),
+        )
+      }),
+    )
+    const small = badges.findIndex((n) => Number(n.replaceAll(',', '')) < 50)
+    assert.ok(small >= 0)
+    await loc('#marks button').nth(small).click()
+    const count = Number(badges[small].replaceAll(',', ''))
+    await page.waitForFunction((n) => document.querySelectorAll('#content .item').length === n, count)
+    assert.ok(requests <= 2)
+    console.log(
+      'PASS rapid location changes, real drag and wheel, ring alignment, 80 slider inputs and dense marker browsing',
+    )
+    await page.setViewportSize({ width: 390, height: 844 })
+    await change(() => page.reload())
+    await click('#content .item')
+    await wait('#content a')
+    await click('#return')
+    await change(() => click('#more'))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    assert.deepEqual(errors, [])
+    console.log('PASS mobile reports and radius, no page errors')
+  } finally {
+    server.kill()
+    await browser?.close()
+  }
+}
+test().catch((e) => {
+  console.error(e.stack.replace(/els_a_\S+/g, '[redacted]'))
+  process.exitCode = 1
+})

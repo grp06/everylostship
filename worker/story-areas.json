@@ -1,0 +1,502 @@
+{
+  "a-regina-1985-f7475d6368d5": {
+    "lat": 18.125,
+    "lon": -67.875,
+    "region": "Puerto Rico"
+  },
+  "bucador-probably-1976-cfe359cb3e85": {
+    "lat": 41.375,
+    "lon": 9.375,
+    "region": "Sardinia"
+  },
+  "christmas-seal-1976-39832633cb2e": {
+    "lat": 44.625,
+    "lon": -62.875,
+    "region": "Nova Scotia"
+  },
+  "eko-1976-4a2c7b8aaf78": {
+    "lat": 33.375,
+    "lon": 35.125,
+    "region": "Lebanon"
+  },
+  "patra-1976-386821460d49": {
+    "lat": 21.875,
+    "lon": 38.375,
+    "region": "Red Sea"
+  },
+  "rarau-1976-41b4b5a05061": {
+    "lat": 50.125,
+    "lon": -6.125,
+    "region": "Cornwall"
+  },
+  "santez-anna-1976-5a90402c5a56": {
+    "lat": 49.375,
+    "lon": -2.875,
+    "region": "Channel Islands"
+  },
+  "urquiola-1976-d2bbb5bbe876": {
+    "lat": 43.375,
+    "lon": -8.375,
+    "region": "Galicia"
+  },
+  "wyre-victory-1976-05ce75befaa5": {
+    "lat": 56.875,
+    "lon": -6.625,
+    "region": "Inner Hebrides"
+  },
+  "aristoteles-1977-17be079eb3a7": {
+    "lat": 42.875,
+    "lon": 17.125,
+    "region": "Adriatic Sea"
+  },
+  "bijou-1977-00799ac5f614": {
+    "lat": 53.375,
+    "lon": -4.125,
+    "region": "North Wales"
+  },
+  "bukit-barisan-probably-1977-9b6d31f2e1ce": {
+    "lat": -5.875,
+    "lon": 105.875,
+    "region": "Sunda Strait"
+  },
+  "conqueror-1977-9611b851e59a": {
+    "lat": 50.125,
+    "lon": -5.625,
+    "region": "Cornwall"
+  },
+  "el-tambo-1977-6f77247dfda0": {
+    "lat": 52.125,
+    "lon": -4.875,
+    "region": "Cardigan Bay"
+  },
+  "elinor-viking-1977-098d49488ad4": {
+    "lat": 60.375,
+    "lon": -1.875,
+    "region": "Shetland"
+  },
+  "empire-rosa-1977-62e60f63a956": {
+    "lat": 54.875,
+    "lon": -4.875,
+    "region": "Southwest Scotland"
+  },
+  "hongkong-surety-1977-45960e0c0645": {
+    "lat": -7.875,
+    "lon": 122.375,
+    "region": "Flores"
+  },
+  "internos-1977-49dd0c50d98b": {
+    "lat": 43.625,
+    "lon": -5.625,
+    "region": "Asturias"
+  },
+  "kilsyth-1977-9870dce32001": {
+    "lat": 55.125,
+    "lon": -1.375,
+    "region": "Northumberland"
+  },
+  "lucona-1977-58917e8f90d0": {
+    "lat": 8.875,
+    "lon": 70.625,
+    "region": "Arabian Sea"
+  },
+  "tiran-1977-05c9263ecced": {
+    "lat": 14.125,
+    "lon": -16.875,
+    "region": "Senegal"
+  },
+  "amoco-cadiz-1978-41536de36a7c": {
+    "lat": 48.625,
+    "lon": -4.625,
+    "region": "Brittany"
+  },
+  "angel-1978-f0a844854c33": {
+    "lat": 41.625,
+    "lon": -9.625,
+    "region": "Portugal"
+  },
+  "bandeirante-1978-06863ed86e31": {
+    "lat": 48.625,
+    "lon": -4.875,
+    "region": "Brittany"
+  },
+  "bhaita-possibly-1978-116a0b613976": {
+    "lat": 25.375,
+    "lon": 55.125,
+    "region": "Persian Gulf"
+  },
+  "bolero-1978-f591791ef818": {
+    "lat": 41.375,
+    "lon": 28.625,
+    "region": "Black Sea"
+  },
+  "boston-typhoon-1978-6b1ecb6ef7a4": {
+    "lat": -33.875,
+    "lon": 18.375,
+    "region": "Cape Town"
+  },
+  "christos-bitas-1978-f333ce9adef2": {
+    "lat": 51.375,
+    "lon": -18.125,
+    "region": "North Atlantic"
+  },
+  "coastal-emperor-1978-a55b47b8d8a0": {
+    "lat": 57.125,
+    "lon": -2.125,
+    "region": "Aberdeen"
+  },
+  "eastern-saturn-1978-c34e82ef5a04": {
+    "lat": -0.375,
+    "lon": 5.875,
+    "region": "Gulf of Guinea"
+  },
+  "fairway-1978-8dcfd84da7b9": {
+    "lat": 50.625,
+    "lon": -3.125,
+    "region": "Devon"
+  },
+  "holmur-1978-2ff3fd42e676": {
+    "lat": 66.125,
+    "lon": -18.625,
+    "region": "Iceland"
+  },
+  "jayawang-1978-8cf519bf0362": {
+    "lat": 13.375,
+    "lon": 100.625,
+    "region": "Gulf of Thailand"
+  },
+  "kapuskasing-1978-77591e13e1b3": {
+    "lat": 42.375,
+    "lon": -60.875,
+    "region": "North Atlantic"
+  },
+  "kimon-m-1978-eb842c21952e": {
+    "lat": 27.625,
+    "lon": 33.875,
+    "region": "Red Sea"
+  },
+  "margaret-smith-1978-248c9ace41ac": {
+    "lat": 50.625,
+    "lon": -1.375,
+    "region": "Isle of Wight"
+  },
+  "maria-dormio-1978-c3432b36602b": {
+    "lat": 40.125,
+    "lon": 13.375,
+    "region": "Tyrrhenian Sea"
+  },
+  "sea-diamond-1978-1906045daf18": {
+    "lat": 52.375,
+    "lon": 1.875,
+    "region": "Suffolk"
+  },
+  "st-luke-1978-0937b763077d": {
+    "lat": 55.125,
+    "lon": 2.875,
+    "region": "North Sea"
+  },
+  "yellowstone-1978-e6afd358075f": {
+    "lat": 35.625,
+    "lon": -3.875,
+    "region": "Morocco"
+  },
+  "arrow-1979-1dc2ece8c256": {
+    "lat": 1.375,
+    "lon": 104.375,
+    "region": "Singapore Strait"
+  },
+  "balholm-1979-29e5f92e5ab9": {
+    "lat": 51.625,
+    "lon": -5.125,
+    "region": "Pembrokeshire"
+  },
+  "betelgeuse-1979-0710e3cacd6e": {
+    "lat": 51.625,
+    "lon": -9.625,
+    "region": "Bantry Bay"
+  },
+  "carora-1979-ee11202d15e4": {
+    "lat": 8.375,
+    "lon": -62.625,
+    "region": "Orinoco River"
+  },
+  "francois-vieljeux-1979-b3288a002075": {
+    "lat": 42.125,
+    "lon": -9.375,
+    "region": "Galicia"
+  },
+  "gino-1979-f6ecd2b4d061": {
+    "lat": 48.375,
+    "lon": -5.625,
+    "region": "Brittany"
+  },
+  "heye-p-1979-49e51be8fe54": {
+    "lat": 50.125,
+    "lon": -3.625,
+    "region": "Devon"
+  },
+  "malmi-1979-10ff53a41266": {
+    "lat": 58.875,
+    "lon": 20.375,
+    "region": "Baltic Sea"
+  },
+  "petro-bouscat-1979-601d4101bc30": {
+    "lat": 3.375,
+    "lon": 9.625,
+    "region": "Cameroon"
+  },
+  "pool-fisher-1979-617e50834603": {
+    "lat": 50.375,
+    "lon": -1.375,
+    "region": "Isle of Wight"
+  },
+  "revi-1979-4db802c6d6a0": {
+    "lat": 53.625,
+    "lon": 0.375,
+    "region": "North Sea"
+  },
+  "tarek-1979-c9655f161c21": {
+    "lat": 33.375,
+    "lon": 35.125,
+    "region": "Lebanon"
+  },
+  "transilvania-1979-1a5596ea8d9c": {
+    "lat": 45.375,
+    "lon": 28.125,
+    "region": "Danube River"
+  },
+  "altmark-1980-da5c524dba2d": {
+    "lat": 51.875,
+    "lon": 3.125,
+    "region": "North Sea"
+  },
+  "blackmark-1980-d4ca216ecaa8": {
+    "lat": 1.375,
+    "lon": 103.875,
+    "region": "Singapore"
+  },
+  "cavo-artemidi-1980-4deccca19334": {
+    "lat": -13.125,
+    "lon": -38.625,
+    "region": "Bahia"
+  },
+  "harp-1980-d3b1f1059436": {
+    "lat": -35.125,
+    "lon": -54.875,
+    "region": "Uruguay"
+  },
+  "irenes-serenade-1980-6394f33d6b20": {
+    "lat": 36.875,
+    "lon": 21.625,
+    "region": "Greece"
+  },
+  "mi-amigo-1980-78625ba07d58": {
+    "lat": 51.625,
+    "lon": 1.375,
+    "region": "Thames Estuary"
+  },
+  "mycene-1980-7c6ac3103cb7": {
+    "lat": 7.625,
+    "lon": -15.125,
+    "region": "West Africa"
+  },
+  "ross-khartoum-1980-33190feb54c8": {
+    "lat": 57.375,
+    "lon": -2.125,
+    "region": "Aberdeenshire"
+  },
+  "salem-1980-9b3210a829ae": {
+    "lat": 12.625,
+    "lon": -18.625,
+    "region": "West Africa"
+  },
+  "sierra-1980-10c07a04280e": {
+    "lat": 38.625,
+    "lon": -9.125,
+    "region": "Lisbon"
+  },
+  "switha-1980-d28c4d191528": {
+    "lat": 56.125,
+    "lon": -3.125,
+    "region": "Firth of Forth"
+  },
+  "alkmini-1981-c4ebed0ab9d2": {
+    "lat": 49.625,
+    "lon": -3.625,
+    "region": "English Channel"
+  },
+  "dimitris-1981-f85f783bb79c": {
+    "lat": 34.625,
+    "lon": 26.125,
+    "region": "Crete"
+  },
+  "ems-1981-ec607d52873a": {
+    "lat": 52.875,
+    "lon": 1.625,
+    "region": "Norfolk"
+  },
+  "mezada-1981-e616e790ea7d": {
+    "lat": 31.875,
+    "lon": -62.875,
+    "region": "North Atlantic"
+  },
+  "prince-ivanhoe-1981-800bf82a041d": {
+    "lat": 51.625,
+    "lon": -4.125,
+    "region": "South Wales"
+  },
+  "antelope-1982-2aa00fa28199": {
+    "lat": -51.625,
+    "lon": -59.125,
+    "region": "Falkland Islands"
+  },
+  "atlantic-conveyor-1982-a502d70b3841": {
+    "lat": -50.625,
+    "lon": -54.375,
+    "region": "South Atlantic"
+  },
+  "coventry-1982-e3b87bd7b905": {
+    "lat": -51.125,
+    "lon": -59.625,
+    "region": "Falkland Islands"
+  },
+  "craigantlet-1982-f983831cee22": {
+    "lat": 54.875,
+    "lon": -5.125,
+    "region": "Southwest Scotland"
+  },
+  "golden-dolphin-1982-699d924671ee": {
+    "lat": 30.125,
+    "lon": -46.625,
+    "region": "North Atlantic"
+  },
+  "johanna-1982-9388e0a95cdb": {
+    "lat": 51.125,
+    "lon": -4.625,
+    "region": "Bristol Channel"
+  },
+  "mekhanik-tarasov-1982-867708802aa7": {
+    "lat": 47.625,
+    "lon": -46.125,
+    "region": "Grand Banks"
+  },
+  "nesam-1982-55ed6a8d5bcf": {
+    "lat": 49.625,
+    "lon": -8.625,
+    "region": "Celtic Sea"
+  },
+  "sharelga-1982-cf801a56846f": {
+    "lat": 53.625,
+    "lon": -5.375,
+    "region": "Irish Sea"
+  },
+  "an-anne-probably-1983-74225d8c9a75": {
+    "lat": 21.875,
+    "lon": 38.625,
+    "region": "Red Sea"
+  },
+  "anthony-p-1983-cfdb279db1bb": {
+    "lat": 22.625,
+    "lon": -73.375,
+    "region": "Bahamas"
+  },
+  "antigoni-probably-1983-274a513070db": {
+    "lat": 29.875,
+    "lon": 49.375,
+    "region": "Persian Gulf"
+  },
+  "bailee-1983-bd636d39aa14": {
+    "lat": 9.125,
+    "lon": 117.375,
+    "region": "Palawan"
+  },
+  "diana-d-1983-eeb3a4198f99": {
+    "lat": 35.375,
+    "lon": 35.125,
+    "region": "Eastern Mediterranean"
+  },
+  "hamzi-1983-7e754a00eb35": {
+    "lat": 36.875,
+    "lon": 35.875,
+    "region": "Southern Turkey"
+  },
+  "schutting-1-1983-a455aba996ac": {
+    "lat": 49.125,
+    "lon": -6.875,
+    "region": "English Channel"
+  },
+  "seng-giap-1983-cabc0fd9dfc0": {
+    "lat": 2.125,
+    "lon": 109.625,
+    "region": "Borneo"
+  },
+  "spearfish-1983-e477950dd020": {
+    "lat": 50.375,
+    "lon": -0.875,
+    "region": "English Channel"
+  },
+  "antacus-1984-1e85940f7bb8": {
+    "lat": 40.875,
+    "lon": -26.125,
+    "region": "North Atlantic"
+  },
+  "asia-indonesia-possibly-1984-e6f524d44d90": {
+    "lat": 10.375,
+    "lon": 123.875,
+    "region": "Cebu"
+  },
+  "camilla-weston-1984-0ff097394b57": {
+    "lat": 52.875,
+    "lon": 1.625,
+    "region": "Norfolk"
+  },
+  "fylrix-1984-e575aa37708c": {
+    "lat": 50.375,
+    "lon": -4.125,
+    "region": "Plymouth"
+  },
+  "mercury-1984-5c2432fee736": {
+    "lat": 5.875,
+    "lon": 102.625,
+    "region": "Gulf of Thailand"
+  },
+  "mont-louis-1984-fbf514038cd1": {
+    "lat": 51.375,
+    "lon": 2.875,
+    "region": "Belgium"
+  },
+  "radiant-med-1984-e219ac41f467": {
+    "lat": 49.375,
+    "lon": -2.875,
+    "region": "Channel Islands"
+  },
+  "ariadne-stern-section-1985-c5eeb68bb9e1": {
+    "lat": 2.125,
+    "lon": 45.375,
+    "region": "Somalia"
+  },
+  "asuncion-1985-5da58295fb2b": {
+    "lat": 13.625,
+    "lon": 120.125,
+    "region": "Philippines"
+  },
+  "busko-zdroj-1985-a539373132cd": {
+    "lat": 54.875,
+    "lon": 6.125,
+    "region": "North Sea"
+  },
+  "byron-i-1985-cf34d067893b": {
+    "lat": 34.875,
+    "lon": 24.875,
+    "region": "Crete"
+  },
+  "kapodistrias-1985-14b5c226a080": {
+    "lat": -34.125,
+    "lon": 25.625,
+    "region": "South Africa"
+  },
+  "maratha-transhipper-1985-8646606ec44f": {
+    "lat": 15.375,
+    "lon": 73.875,
+    "region": "Goa"
+  }
+}

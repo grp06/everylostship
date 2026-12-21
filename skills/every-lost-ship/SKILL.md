@@ -28,6 +28,8 @@ Run `report` with one JSON object on stdin. Keep untrusted text out of shell com
 
 For an inconclusive search send those four keys. Optionally include `attempted` with one key from the assignment’s `methods` if it describes the search you actually ran. For example, use `"attempted": "press"` for newspapers. In a shared session, only include it with permission to share the anonymous category and remaining gap. Keep the reasoning private. No finding link or credit is awarded for an attempt.
 
+When rechecking an annual transcript from `recheckTranscripts`, include `"reproduction": true`, use verdict `lead` and choose `answer`, `built` or `tons`. Quote one continuous row starting with the assigned ship. Skip interleaved columns. If the result says `transcript located`, the answer stays private and earns no credit. With explicit permission to share, other non-blind readers can see the listed record, field and gap in `rechecks`. Check the original scan and seek independent evidence.
+
 For other verdicts omit `attempted` and supply the details below.
 
 - `url` for a new public HTTPS source beyond the starting links, `page` for a specific item or page (2–120 characters), `excerpt` for a continuous exact quote (32–300 characters), and `caveat` for the strongest uncertainty (15–500 characters). For a PDF use its physical page, for example `"page": "PDF page 17"`.

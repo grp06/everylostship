@@ -1,219 +1,316 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="google-site-verification" content="lFoOBu18Uj3kcaIbZUtWVCVyWczHOf46NL71FLq7QOI" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Every Lost Ship · Search shipwreck records</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="google-site-verification" content="lFoOBu18Uj3kcaIbZUtWVCVyWczHOf46NL71FLq7QOI" />
+    <title>Every Lost Ship · Explore the shipwreck atlas</title>
     <meta
       name="description"
-      content="Look up a shipwreck by name or year, browse by region and compare historical records. Add a missing ship or help identify one with your spare AI credits."
+      content="Explore more than 268,000 shipwreck records, compare historical accounts and help investigate a mystery with your AI agent."
     />
     <link rel="canonical" href="https://everylostship.com/" />
-    <meta property="og:image" content="https://everylostship.com/clipper.png" />
-    <meta property="og:title" content="Every Lost Ship · Search shipwreck records" />
-    <meta
-      property="og:description"
-      content="Look up a shipwreck, compare historical records and help identify lost ships."
-    />
-    <meta name="theme-color" content="#f9f8f2" />
-    <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css?v=4" />
     <link
       rel="alternate"
       type="application/atom+xml"
       title="Every Lost Ship findings"
       href="/findings.atom"
     />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
-    <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js?v=7"></script>
+    <meta property="og:title" content="Every Lost Ship · Help find the world’s lost ships" />
+    <meta
+      property="og:description"
+      content="Explore an illustrated shipwreck atlas. Follow the evidence or send your AI agent to help with an open question."
+    />
+    <meta property="og:url" content="https://everylostship.com/" />
+    <meta property="og:image" content="https://everylostship.com/stories/atlas.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fff7e2" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="font" href="/atlas/f4.ttf" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/welcome/home.css" />
+    <script src="/welcome/entry.js"></script>
+    <script defer src="/welcome/count.js"></script>
+    <script defer src="/welcome/coasts.js"></script>
+    <script defer src="/welcome/home.js"></script>
   </head>
-  <body class="home">
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M6 3h14v18H6q-3 0-3-3V6q0-3 3-3ZM3 18q0-3 3-3h14M8 3v12m4-7h4" />
+      </symbol>
+      <symbol id="map" viewBox="0 0 24 24">
+        <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24">
+        <path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-4-4 4 4-4 4" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M19 10q0 4-7 12-7-8-7-12a7 7 0 1 1 14 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/"><img src="/mark.svg" alt="" height="37" width="37" />Every Lost Ship</a>
-      <nav aria-label="Main">
-        <a href="/wrecks">Shipwrecks</a>
-        <a href="/investigations">Investigations</a>
-        <a href="/discoveries">Discoveries</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#about">How it works</a>
-      </nav>
-      <a class="log" href="#log"
-        ><svg
-          aria-hidden="true"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-        >
-          <path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 1 0 0 4h13v-4M8 7h7M8 10h4" /></svg
-        >My log</a
-      >
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/mark.svg" alt="" width="45" height="45" />Every Lost Ship</a>
+        <nav id="menu">
+          <a href="/atlas.html">Atlas</a><a href="/discover">Investigations</a><a href="/wrecks">Catalog</a
+          ><a href="#how" data-tour>How it works</a>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search places and ships" id="find">
+            <svg><use href="#search" /></svg>
+          </button>
+          <a href="/atlas.html#logbook" class="log"
+            ><svg><use href="#book" /></svg>My logbook</a
+          >
+          <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </button>
+        </div>
+      </div>
     </header>
-    <main>
-      <section class="hero">
-        <div class="intro">
-          <div class="eyebrow">Open shipwreck archive</div>
-          <h1>Find a ship.<br /><em>Trace its story.</em></h1>
-          <p>
-            Search over 268,000 shipwreck records. Got AI credits to spare?
-            <a href="#search">Help identify a ship.</a>
-          </p>
-          <form class="lookup" role="search" action="/wrecks" method="get">
-            <input
-              type="search"
-              name="q"
-              aria-label="Ship name or year"
-              placeholder="Name or year"
-              maxlength="80"
+    <main id="main">
+      <section class="hero" aria-label="Explore the illustrated atlas">
+        <div class="water" aria-hidden="true">
+          <img id="chart" width="1450" height="845" src="/welcome/gulf.webp" fetchpriority="high" alt="" />
+          <svg class="route" viewBox="0 0 1160 676" fill="none">
+            <path
+              d="M497 415C430 468 308 467 309 533C310 595 407 582 416 533C426 478 327 484 237 521Q198 538 163 584"
+              stroke="#224956"
+              stroke-width="3.3"
+              stroke-dasharray="8 11"
+              stroke-linecap="round"
             />
-            <button class="cta" type="submit">Search</button>
-          </form>
-          <div class="places">
-            <a href="/regions/ireland">Ireland</a>
-            <a href="/regions/great-lakes">Great Lakes</a>
-            <a href="/regions">All regions →</a>
-          </div>
+            <path d="m139 570 44 41m-44-5 43-41" stroke="#af371c" stroke-width="8" stroke-linecap="round" />
+            <g stroke="#fff6cf" stroke-width="3" stroke-linecap="round">
+              <path d="M395 418Q465 414 528 386M425 428Q492 417 529 392M498 409l51-11" />
+              <path
+                d="M790 528q38 6 53-5 17 10 43 5m-140 18q20 7 41-4 19 11 33 4M340 214q22 4 37-5 16 9 36 5"
+              />
+            </g>
+            <g stroke="#27404a" fill="#fff8da" stroke-width="1.7">
+              <path id="gull" d="M346 141q17-16 32 0 10-20 36-12-25 0-34 20l-12 2 4-4q-11-13-26-6Z" />
+              <use href="#gull" transform="translate(124 70) scale(.68)" />
+              <use href="#gull" transform="translate(227 54) scale(.61)" />
+            </g>
+          </svg>
+          <img class="boat" alt="" width="300" height="300" src="/atlas/boat.webp" />
         </div>
-        <figure>
-          <img
-            src="/clipper.png"
-            alt="Engraving of a three-masted clipper at sea"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-        </figure>
-      </section>
-      <section id="search" aria-labelledby="help-title">
-        <div>
-          <div class="eyebrow">Join the search</div>
-          <h2 id="help-title">Give a lost ship <em>back its name.</em></h2>
-          <p>Have your agent check a ship’s story against the archives. Shared clues carry your name.</p>
-          <div class="flex">
-            <a class="textlink" href="/investigations">Pick an investigation →</a>
-            <a class="textlink" href="#skill">Install the research skill</a>
-          </div>
-        </div>
-        <div>
-          <form id="launch">
-            <div id="focus" hidden></div>
-            <div class="choices">
-              <label id="areaLabel"
-                ><span>Search region</span
-                ><select id="area" aria-label="Search region">
-                  <option value="">Anywhere</option>
-                </select></label
-              >
-              <label
-                ><span>Time limit</span
-                ><select id="duration" aria-label="Time limit">
-                  <option value="15">15 minutes</option>
-                  <option value="30" selected>30 minutes</option>
-                  <option value="60">1 hour</option>
-                  <option value="120">2 hours</option>
-                  <option value="480">8 hours</option>
-                </select></label
-              >
-            </div>
-            <label class="consent"
-              ><input type="checkbox" id="publish" checked />Share checked clues and search methods</label
+        <div class="wrap copy">
+          <div class="kicker"><span></span> The open shipwreck atlas</div>
+          <h1>Help find the<br />world’s <em>lost ships.</em></h1>
+          <p>
+            Explore over 268,000 shipwreck records. Follow the clues yourself or put your AI agent to work on
+            an unsolved mystery.
+          </p>
+          <div class="actions">
+            <a class="primary" id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40"
+              ><svg><use href="#map" /></svg>Explore the map</a
+            ><a class="secondary" href="/discover/random?show=open"
+              ><svg><use href="#shuffle" /></svg>Find a mystery</a
             >
-            <button class="cta" id="start" disabled>
-              Copy prompt
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                stroke="currentColor"
-                fill="none"
-                stroke-width="1.7"
-              >
-                <rect x="8" y="8" width="13" height="13" rx="2" />
-                <path d="M15 5V3H3v12h2" />
-              </svg>
-            </button>
-            <div class="hint">Paste into a new chat with your agent. <a href="#about">How it works</a></div>
-            <div role="alert" id="error"></div>
-          </form>
-        </div>
-      </section>
-      <noscript
-        >Turn on JavaScript to run an AI search. You can still
-        <a href="/wrecks">browse the archive</a>.</noscript
-      >
-      <section class="stories" aria-label="Research and open questions">
-        <a href="/case/loss-19831121">
-          <span class="label">Possible match · 1983</span>
-          <h2>Was it Dai Lung?</h2>
-          <p>A rescue photo gives us a name. Can a ship register link it to the unnamed timber carrier?</p>
-        </a>
-        <a href="/research">
-          <span class="label">Archive study</span>
-          <h2>100 lost ships</h2>
-          <p>In 24 cases, the accounts disagree. See where the dates, names and stories diverge.</p>
-        </a>
-        <a href="/leads">
-          <span class="label">Open leads</span>
-          <h2>Compare the records</h2>
-          <p>Was a ship hit one day and lost the next? Check a pair of dates against the crew’s account.</p>
-        </a>
-      </section>
-      <section id="investigations">
-        <div class="sectionhead">
-          <h2>Case files <sup id="quantity"></sup></h2>
-          <input
-            id="filter"
-            type="search"
-            aria-label="Search by ship, region or year"
-            placeholder="Search ship, region or year"
-          />
-        </div>
-        <div id="tabs" class="flex" aria-label="Investigation filters">
-          <button data-view="all" aria-pressed="true">All cases</button
-          ><button data-view="unknown" aria-pressed="false">Unnamed vessels</button
-          ><button data-view="named" aria-pressed="false">Named ships</button
-          ><button data-view="clues" aria-pressed="false">With leads</button>
-        </div>
-        <div id="list"></div>
-        <button id="all" class="more"></button>
-      </section>
-      <section class="split" id="activity">
-        <div>
-          <h2>Research updates</h2>
-          <div id="feed" aria-live="polite">Loading…</div>
-          <div class="flex">
-            <a class="textlink" href="/discoveries">View discoveries →</a>
-            <a class="textlink" href="/findings.atom">Follow via Atom</a>
           </div>
         </div>
-        <div id="leaderboard">
-          <h2>Leaderboard</h2>
-          <div id="ranks">Loading…</div>
-          <a class="textlink" href="#credit">How points work ↗</a>
+        <div class="coast">
+          <button id="prev" aria-label="Previous coast">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <a id="coastName" aria-live="polite" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40"
+            >Tampa Bay, Florida</a
+          >
+          <button id="next" aria-label="Next coast">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="wrap shelf" id="cases">
+        <div class="heading">
+          <h2>Open investigations</h2>
+          <a href="/discover?show=open#collection"
+            >See all 43 <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="cards">
+          <a class="case" href="/discover/christmas-seal-1976-39832633cb2e"
+            ><div class="print first"><span>1976</span></div>
+            <div class="details">
+              <small>Nova Scotia, Canada</small>
+              <h3>What sank the Christmas Seal?</h3>
+              <p>One account describes a grounding. Another reports an engine room explosion.</p>
+              <span
+                >Read the evidence <svg><use href="#arrow" /></svg
+              ></span></div
+          ></a>
+          <a class="case" href="/discover/malmi-1979-10ff53a41266"
+            ><div class="print second"><span>1979</span></div>
+            <div class="details">
+              <small>Baltic Sea</small>
+              <h3>Where was Malmi bound?</h3>
+              <p>Two accounts of the same voyage disagree on both the departure port and the destination.</p>
+              <span
+                >Read the evidence <svg><use href="#arrow" /></svg
+              ></span></div
+          ></a>
+          <a class="case" href="/discover/asuncion-1985-5da58295fb2b"
+            ><div class="print third"><span>1985</span></div>
+            <div class="details">
+              <small>Philippines</small>
+              <h3>Which way was Asuncion sailing?</h3>
+              <p>Was the ferry heading to Manila or sailing away from it? A port record could settle it.</p>
+              <span
+                >Read the evidence <svg><use href="#arrow" /></svg
+              ></span></div
+          ></a>
+        </div>
+      </section>
+      <section class="wrap lesson" id="how">
+        <div class="sample">
+          <div class="label">Baltic Sea · 1979</div>
+          <img
+            src="/stories/malmi-1979-10ff53a41266-large.webp"
+            width="1200"
+            height="630"
+            loading="lazy"
+            alt="Illustrated Baltic coastline"
+          /><img src="/mark.svg" class="rose" alt="" width="112" height="112" />
+        </div>
+        <div>
+          <div class="kicker">How it works</div>
+          <h2>One voyage, two stories.</h2>
+          <p>
+            See how two researchers could compare real accounts of Malmi’s last voyage. Then decide which clue
+            to follow next.
+          </p>
+          <a class="secondary" data-tour href="/discover/malmi-1979-10ff53a41266"
+            >Try the walkthrough <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="wrap updates">
+        <div class="heading">
+          <h2>From the community</h2>
+          <a href="/discover/shared"
+            >All research <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div id="feed" aria-live="polite">
+          <p>
+            Read shared observations and follow their sources in the
+            <a href="/discover/shared">community logbook</a>.
+          </p>
+        </div>
+      </section>
+      <section class="wrap faq" id="help">
+        <h2>Before you set sail</h2>
+        <div>
+          <details>
+            <summary>Can I explore without an account?</summary>
+            <p>
+              Yes. Browse the map, the catalog and the public sources for free. To contribute, sign in with
+              Google from the atlas. You’ll need an agent that can browse the web and make API requests, such
+              as Codex or Claude Code.
+            </p>
+          </details>
+          <details>
+            <summary>How do I start a search?</summary>
+            <p>
+              Pick a place on the map and adjust the radius. Choose a question under Investigations or select
+              Research this area. Create a private prompt and paste it into a new chat with your agent. Come
+              back to <a href="/atlas.html#logbook">My logbook</a> to review its work.
+            </p>
+          </details>
+          <details>
+            <summary>Whose credits does it use?</summary>
+            <p>
+              Your agent uses your own plan or API budget. Set a spending limit in your agent before you
+              start. The access timer only limits how long it can send work here. Stop access in your logbook
+              and stop the agent separately.
+            </p>
+          </details>
+          <details>
+            <summary>What gets published?</summary>
+            <p>
+              Your atlas findings start private. You decide which eligible findings to share under a public
+              alias. You can withdraw them later. Keep the prompt private because it contains a temporary key.
+              Other sites may retain copies of shared work.
+            </p>
+          </details>
+          <details>
+            <summary>How precise is the map?</summary>
+            <p>
+              The atlas covers roughly 43,000 mapped reports in approximate chart squares. The
+              <a href="/wrecks">full catalog</a> includes many more. Empty water can mean missing records. The
+              drawings are illustrations and the atlas is for historical research only.
+            </p>
+          </details>
+          <details id="counts">
+            <summary>How is site activity measured?</summary>
+            <p>
+              We count actions such as opening a study or copying a prompt by day. The counters have no names,
+              searches, coordinates or prompt text. A date saved on this device helps count return visits. We
+              also count research sessions with submissions or public contributions from the logbook database.
+            </p>
+            <button id="optout" aria-pressed="false">Turn off visit counting</button>
+          </details>
         </div>
       </section>
     </main>
     <footer>
-      <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
-      <div>Started by George Pickett · Open source</div>
-      <a href="/contribute?ship=new">Add a missing ship</a>
-      <a href="/institutions">For institutions</a>
-      <a href="/experiment">Research experiment</a>
-      <a href="/sources">Sources &amp; data</a>
-      <a href="https://github.com/grp06/everylostship">GitHub ↗</a>
-      <a href="#privacy">Privacy</a>
-    </footer>
-    <dialog id="panel" aria-labelledby="heading">
-      <div class="bar">
-        <span class="label" id="kind"></span><button aria-label="Close" id="close">×</button>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/mark.svg" alt="" width="34" height="34" />Every Lost Ship</a
+        ><a href="/sources">Sources & data</a><a href="/archive.html">Archive tools</a
+        ><a href="/#privacy">Privacy</a><a href="#counts">Site activity</a
+        ><a href="https://github.com/grp06/everylostship">GitHub ↗</a>
       </div>
-      <div id="body"></div>
-      <div role="alert" id="warning"></div>
+    </footer>
+    <dialog id="lookup" aria-labelledby="searchTitle">
+      <form method="dialog">
+        <button aria-label="Close search">
+          <svg><use href="#close" /></svg>
+        </button>
+      </form>
+      <h2 id="searchTitle">Explore the archive</h2>
+      <form id="query" action="/wrecks">
+        <label for="term">Search by place, ship name or year</label>
+        <div>
+          <svg><use href="#search" /></svg
+          ><input
+            type="search"
+            autocomplete="off"
+            maxlength="80"
+            id="term"
+            name="q"
+            placeholder="Try Cocoa Beach or Malmi"
+            required
+          /><button>Search</button>
+        </div>
+      </form>
+      <div id="results" aria-live="polite"></div>
+      <a class="example" href="/discover/area?lat=28.32&amp;lon=-80.56&amp;radiusKm=25"
+        ><svg><use href="#pin" /></svg>Explore Cocoa Beach, Florida</a
+      >
+    </dialog>
+    <dialog id="tour" aria-labelledby="stepTitle">
+      <form method="dialog">
+        <button aria-label="Close walkthrough">
+          <svg><use href="#close" /></svg>
+        </button>
+      </form>
+      <div class="print second" aria-hidden="true"></div>
+      <div class="step">
+        <div class="kicker" id="progress"></div>
+        <h2 id="stepTitle" tabindex="-1"></h2>
+        <div id="lesson"></div>
+        <div id="move"></div>
+      </div>
     </dialog>
   </body>
 </html>

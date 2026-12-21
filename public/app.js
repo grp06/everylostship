@@ -234,6 +234,7 @@ $('launch').onsubmit = (e) => {
 function status(w) {
   if (!w.finished) return 'No report'
   if (w.withdrawn) return 'Hidden'
+  if (w.state === 'transcript located') return w.sharedMethod ? 'Source check shared · answer private' : 'Private source check'
   if (w.sharedMethod) return 'Search method shared'
   if (w.points != null) return 'Public · ' + points(w.points)
   if (w.share && w.state === 'text matched') return 'Private · repeat source'
@@ -336,7 +337,7 @@ function privacy() {
     'Every Lost Ship',
     `<h2 id="heading">Privacy &amp; sources</h2>
     <p>Leave wrecks undisturbed. Keep locations, site IDs, directions, private messages, contact details and keys out of your reports. Don’t contact people on our behalf.</p>
-    <p>Turn sharing off to keep your clues private. We still count the search.</p>
+    <p>Atlas research stays private until you share it. Sign in with Google to access your atlas logbook on another device. We count research activity and offer an <a href="/#counts">opt-out for visit counting</a>.</p>
     <details><summary>What’s public?</summary>
       <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and points. The rest of the passage and your notes stay private.</p>
       <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">My log</a>.</p>

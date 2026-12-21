@@ -10,3 +10,5 @@ lloyds-index.json.gz
 *.log
 __pycache__/
 *.pyc
+Atlas.sql.gz
+World.sql.gz

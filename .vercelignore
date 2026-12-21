@@ -16,3 +16,9 @@ research
 skills
 lloyds-index.json.gz
 catalog
+*.sqlite*
+COAST.md
+ATLAS.md
+Atlas.sql.gz
+World.sql.gz
+DISCOVERY.md

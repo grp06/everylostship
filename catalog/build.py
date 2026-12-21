@@ -279,7 +279,7 @@ def normalized(row):
     return display, int(d[:4]) if d else None, region, kind if "type" in src else "", src
 
 
-def generate(rows, features, counts, points):
+def generate(rows, features, counts, points, observation=None):
     """Only the allowlisted fields go into SQLite. Points stay in memory."""
     matched = {f["slug"]: [] for f in features}
     rules = {}
@@ -301,6 +301,8 @@ def generate(rows, features, counts, points):
         key = (code, src["name"], src.get("date", ""))
         target = rules.get(key)
         if target:
+            if observation:
+                observation(target, row, src)
             matched[target].append(src)
             continue
         # Stable URLs depend on public metadata alone. Never hash a site identifier.
@@ -318,6 +320,8 @@ def generate(rows, features, counts, points):
             slug = KEEP_SLUG[slug]
         if row.get("_point") and len(src.get("date", "")) == 10:
             points[slug] = row["_point"]
+        if observation:
+            observation(slug, row, src)
         yield slug, name, year, region, kind, folded, compact({"sources": [src]})
     if used != set(KEEP_SLUG):
         raise ValueError("Stale slug exception")

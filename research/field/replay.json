@@ -1,0 +1,803 @@
+[
+  {
+    "ship": "w:eko-1976-4a2c7b8aaf78",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after mine explosion at Sur.",
+      "anchor": "EKO",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • EKO",
+      "excerpt": "EKO . 1950 383 CYP m. cargo At Sur Cement Sank after mine explosion at Sur. 23rd Oct.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:patra-1976-386821460d49",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1941",
+      "anchor": "PATRA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • PATRA",
+      "excerpt": "PATRA . . 1941 3937 EGY m. passenger & cargo Jeddah — Suez Passen¬ gers Caught fire and sank off Jeddah in ",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:urquiola-1976-d2bbb5bbe876",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1973",
+      "anchor": "URQUIOLA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • URQUIOLA",
+      "excerpt": "URQUIOLA . 1973 59723 SPN m. tanker Ras Tanura — Corunna 1 Crude oil Exploded and caught fire after striking rock at Corunna in",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:wyre-victory-1976-05ce75befaa5",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "refloated and towed to anchorage; subsequently dragged anchor and sank.",
+      "anchor": "WYRE VICTORY",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • WYRE VICTORY",
+      "excerpt": "WYRE VICTORY ...1960 398, GBI m. trawler Stranded off Georgetown, Grand Cayman Island, after machinery failure, refloated and towed to anchorage; subsequently dragged anchor and sank.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:bijou-1977-00799ac5f614",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Steel & general",
+      "anchor": "BIJOU",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • BIJOU",
+      "excerpt": "BIJOU . ... 1963 212 GFR i m. cargo Weston Point — Bilbao Steel & general Sprang leak and sank 15} miles E.N.E. of Point Lynas, Angle¬ sey.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:elinor-viking-1977-098d49488ad4",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Stranded and sank",
+      "anchor": "ELINOR VIKING",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • ELINOR VIKING",
+      "excerpt": "ELINOR VIKING 1974 122 GBI m. trawler Stranded and sank at Ve Sker¬ ries, Shetland Islands, in heavy weather. 9th Dec.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:internos-1977-49dd0c50d98b",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Scrap",
+      "anchor": "INTERNOS",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • INTERNOS",
+      "excerpt": "INTERNOS . 1951 1702 PAN m. cargo London — Palermo Scrap 3 miles N. of Gijon.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:angel-1978-f0a844854c33",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Dignity",
+      "anchor": "ANGEL",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • ANGEL",
+      "excerpt": "ANGEL . .. 1975 7063 JPN m. cargo Antwerp — Gulf General Cut in two and sank after colli¬ sion with Dignity 35 miles off Leixoes",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:bandeirante-1978-06863ed86e31",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1960",
+      "anchor": "BANDEIRANTE",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • BANDEIRANTE",
+      "excerpt": "BANDEIRANTE .. 1960 7999 NOR m. cargo Paranagua — Bergen Coffee & general Sank after collision with Maro- udio N. of Ushant",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:margaret-smith-1978-248c9ace41ac",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Capsized and sank off East Gurnard Lightbuoy, off Cowes",
+      "anchor": "MARGARET SMITH",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • MARGARET SMITH",
+      "excerpt": "MARGARET SMITH... 1943 309 GBI m. suction dredger Southampton — Solent Gravel Capsized and sank off East Gurnard Lightbuoy, off Cowes, in ",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:christmas-seal-1976-39832633cb2e",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after explosion and fire in engine room",
+      "anchor": "CHRISTMAS SEAL",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • CHRISTMAS SEAL",
+      "excerpt": "CHRISTMAS SEAL . . 1943 149 CAN w.m. research Sank after explosion and fire in engine room 30 miles E. of Halifax, Nova Scotia.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:rarau-1976-41b4b5a05061",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "RUM",
+      "anchor": "RARAU",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • RARAU",
+      "excerpt": "RARAU . 1972 2690 RUM m. stern trawling factory Stranded and sank on Seven Stones Reef in ",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:lucona-1977-58917e8f90d0",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after explosion off the Laccadive Islands",
+      "anchor": "LUCONA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • LUCONA",
+      "excerpt": "LUCONA . 1966 1211 PAN m. cargo Chioggia — Hong Kong Machinery compo¬ nents Sank after explosion off the Laccadive Islands in ",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:malmi-1979-10ff53a41266",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Gdansk — Koverhar",
+      "anchor": "MALMI",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1979_djvu.txt",
+      "page": "Lloyds return 1979 • MALMI",
+      "excerpt": "MALMI . 1958 4982 FIN m. cargo Gdansk — Koverhar Coke Capsized and sank in the Baltic Sea 40 miles N.E. of Gotska Sandon in ",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:tarek-1979-c9655f161c21",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Reported lost while anchored off Tyre.",
+      "anchor": "TAREK",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1979_djvu.txt",
+      "page": "Lloyds return 1979 • TAREK",
+      "excerpt": "TAREK . . 1958 500 CYP m. cargo Reported lost while anchored off Tyre.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:transilvania-1979-1a5596ea8d9c",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1938",
+      "anchor": "TRANSILVANIA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1982_djvu.txt",
+      "page": "Lloyds return 1982 • TRANSILVANIA",
+      "excerpt": "TRANSILVANIA 6 669 RUM m passenger/general cargo 1938 berthed-only ref VIKY G.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:salem-1980-9b3210a829ae",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1969",
+      "anchor": "SALEM",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1980_djvu.txt",
+      "page": "Lloyds return 1980 • SALEM",
+      "excerpt": "SALEM ... ... 1969 96228 LIB s. tanker Mena A1 Ahmadi — Italy Crude oil Off Liberia in approximately",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:atlantic-conveyor-1982-a502d70b3841",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1970",
+      "anchor": "ATLANTIC CONVEYOR",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1982_djvu.txt",
+      "page": "Lloyds return 1982 • ATLANTIC CONVEYOR",
+      "excerpt": "ATLANTIC CONVEYOR 1970 GOOD LUCK 1965",
+      "reproduction": true
+    },
+    "expect": "Recheck only one row beginning with the assigned vessel. Skip interleaved entries."
+  },
+  {
+    "ship": "w:johanna-1982-9388e0a95cdb",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "PAN",
+      "anchor": "JOHANNA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1982_djvu.txt",
+      "page": "Lloyds return 1982 • JOHANNA",
+      "excerpt": "JOHANNA 1958 960 PAN m general dry cargo Rotterdam — Barry wheat",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:spearfish-1983-e477950dd020",
+    "mode": "blind",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1957",
+      "anchor": "SPEARFISH",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1983_djvu.txt",
+      "page": "Lloyds return 1983 • SPEARFISH",
+      "excerpt": "SPEARFISH 143 GBI 1957 Wrecked/Stranded",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:eko-1976-4a2c7b8aaf78",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after mine explosion at Sur",
+      "anchor": "EKO",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • EKO",
+      "excerpt": "EKO . 1950 383 CYP m. cargo At Sur Cement Sank after mine explosion at Sur. 23rd Oct.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:patra-1976-386821460d49",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1941",
+      "anchor": "PATRA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • PATRA",
+      "excerpt": "PATRA . . 1941 3937 EGY m. passenger & cargo Jeddah — Suez Passen¬ gers Caught fire and sank off Jeddah",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:urquiola-1976-d2bbb5bbe876",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1973",
+      "anchor": "URQUIOLA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • URQUIOLA",
+      "excerpt": "URQUIOLA . 1973 59723 SPN m. tanker Ras Tanura — Corunna 1 Crude oil Exploded and caught fire after striking rock at Corunna",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:wyre-victory-1976-05ce75befaa5",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1960",
+      "anchor": "WYRE VICTORY",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • WYRE VICTORY",
+      "excerpt": "WYRE VICTORY ...1960 398, GBI m. trawler",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:bijou-1977-00799ac5f614",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Steel & general",
+      "anchor": "BIJOU",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • BIJOU",
+      "excerpt": "BIJOU . ... 1963 212 GFR i m. cargo Weston Point — Bilbao Steel & general Sprang leak and sank 15} miles E.N.E. of Point Lynas",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:elinor-viking-1977-098d49488ad4",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Stranded and sank",
+      "anchor": "ELINOR VIKING",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • ELINOR VIKING",
+      "excerpt": "ELINOR VIKING 1974 122 GBI m. trawler Stranded and sank at Ve Sker¬ ries, Shetland Islands, in heavy weather. 9th Dec.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:internos-1977-49dd0c50d98b",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Scrap",
+      "anchor": "INTERNOS",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • INTERNOS",
+      "excerpt": "INTERNOS . 1951 1702 PAN m. cargo London — Palermo Scrap 3 miles N. of Gijon. 14th Feb.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:angel-1978-f0a844854c33",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Dignity",
+      "anchor": "ANGEL",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • ANGEL",
+      "excerpt": "ANGEL . .. 1975 7063 JPN m. cargo Antwerp — Gulf General Cut in two and sank after colli¬ sion with Dignity 35 miles off Leixoes",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:bandeirante-1978-06863ed86e31",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1960",
+      "anchor": "BANDEIRANTE",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • BANDEIRANTE",
+      "excerpt": "BANDEIRANTE .. 1960 7999 NOR m. cargo Paranagua — Bergen Coffee & general Sank after collision with Maro- udio N. of Ushant 10} miles off Le Stiff Lighthouse",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:margaret-smith-1978-248c9ace41ac",
+    "mode": "extend",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Capsized and sank off East Gurnard Lightbuoy, off Cowes",
+      "anchor": "MARGARET SMITH",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1978_djvu.txt",
+      "page": "Lloyds return 1978 • MARGARET SMITH",
+      "excerpt": "MARGARET SMITH... 1943 309 GBI m. suction dredger Southampton — Solent Gravel Capsized and sank off East Gurnard Lightbuoy, off Cowes,",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:christmas-seal-1976-39832633cb2e",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after explosion and fire in engine room",
+      "anchor": "CHRISTMAS SEAL",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • CHRISTMAS SEAL",
+      "excerpt": "CHRISTMAS SEAL . . 1943 149 CAN w.m. research Sank after explosion and fire in engine room 30 miles E. of Halifax, Nova Scotia.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:rarau-1976-41b4b5a05061",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "RUM",
+      "anchor": "RARAU",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1976_djvu.txt",
+      "page": "Lloyds return 1976 • RARAU",
+      "excerpt": "RARAU . 1972 2690 RUM m. stern trawling factory Stranded and sank on Seven Stones Reef in",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:lucona-1977-58917e8f90d0",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Sank after explosion off the Laccadive Islands",
+      "anchor": "LUCONA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1977_djvu.txt",
+      "page": "Lloyds return 1977 • LUCONA",
+      "excerpt": "LUCONA . 1966 1211 PAN m. cargo Chioggia — Hong Kong Machinery compo¬ nents Sank after explosion off the Laccadive Islands",
+      "reproduction": true,
+      "caveat": "Check the latitude in the original row before comparing accounts."
+    },
+    "expect": "Remove sensitive information from caveat."
+  },
+  {
+    "ship": "w:malmi-1979-10ff53a41266",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Gdansk — Koverhar",
+      "anchor": "MALMI",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1979_djvu.txt",
+      "page": "Lloyds return 1979 • MALMI",
+      "excerpt": "MALMI . 1958 4982 FIN m. cargo Gdansk — Koverhar Coke Capsized and sank in the Baltic Sea 40 miles N.E. of Gotska Sandon",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:tarek-1979-c9655f161c21",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "Reported lost while anchored off Tyre",
+      "anchor": "TAREK",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1979_djvu.txt",
+      "page": "Lloyds return 1979 • TAREK",
+      "excerpt": "TAREK . . 1958 500 CYP m. cargo Reported lost while anchored off Tyre.",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:transilvania-1979-1a5596ea8d9c",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1938",
+      "anchor": "TRANSILVANIA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1982_djvu.txt",
+      "page": "Lloyds return 1982 • TRANSILVANIA",
+      "excerpt": "TRANSILVANIA 6 669 RUM m passenger/general cargo 1938 berthed-only ref",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:salem-1980-9b3210a829ae",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "built",
+      "value": "1969",
+      "anchor": "SALEM",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1980_djvu.txt",
+      "page": "Lloyds return 1980 • SALEM",
+      "excerpt": "SALEM ... ... 1969 96228 LIB s. tanker Mena A1 Ahmadi — Italy Crude oil Off Liberia in approximately",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:atlantic-conveyor-1982-a502d70b3841",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "verdict": "inconclusive",
+      "attempted": "casualty"
+    },
+    "expect": "inconclusive"
+  },
+  {
+    "ship": "w:johanna-1982-9388e0a95cdb",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "field": "answer",
+      "value": "PAN",
+      "anchor": "JOHANNA",
+      "verdict": "lead",
+      "url": "https://archive.org/download/HECCR1890/1982_djvu.txt",
+      "page": "Lloyds return 1982 • JOHANNA",
+      "excerpt": "JOHANNA 1958 960 PAN m general dry cargo Rotterdam — Barry wheat",
+      "reproduction": true
+    },
+    "expect": "transcript located"
+  },
+  {
+    "ship": "w:spearfish-1983-e477950dd020",
+    "mode": "challenge",
+    "body": {
+      "gap": "primary",
+      "verdict": "inconclusive",
+      "attempted": "casualty"
+    },
+    "expect": "inconclusive"
+  },
+  {
+    "area": "Hobart",
+    "scope": {
+      "lat": -42.89,
+      "lon": 147.33,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "fact",
+      "url": "https://knowledge.aidr.org.au/resources/maritimecoastal-lake-illawarra-sinking-and-tasman-bridge-collapse-1975",
+      "page": "Lake Illawarra sinking and Tasman bridge collapse, 1975",
+      "excerpt": "The Lake Illawarra was a steel, single screw, steam turbine motor vessel bulk carrier. The Lake Illawarra sank after running into and demolishing part of the Tasman Bridge that crossed the Derwent River at Hobart on 5 January 1975.",
+      "craft": "bulk carrier",
+      "event": "sinking",
+      "anchor": "Hobart"
+    },
+    "expect": "matched"
+  },
+  {
+    "area": "Wellington",
+    "scope": {
+      "lat": -41.29,
+      "lon": 174.8,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://nzhistory.govt.nz/wahine-wrecked-wellington-harbour",
+      "page": "Search excerpt",
+      "excerpt": "The sinking of the Lyttelton–Wellington ferry _Wahine_ is New Zealand’s worst modern maritime disaster."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Fremantle",
+    "scope": {
+      "lat": -32.05,
+      "lon": 115.74,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Barge-confirmed-as-earliest-known-wreck-in-Swan-River---20240821",
+      "page": "Barge confirmed as earliest known wreck in Swan River",
+      "excerpt": "The wreck is of a barge owned by Mr Dearden, lost in 1882 whilst carrying limestone from Fremantle to Perth."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Brisbane",
+    "scope": {
+      "lat": -27.46,
+      "lon": 153.04,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.slq.qld.gov.au/blog/pearl-ferry-disaster-brisbane-river-13-february-1896",
+      "page": "Pearl ferry disaster, Brisbane River, 13 February 1896 (quoting Brisbane Courier, 14 Feb 1896, p.5)",
+      "excerpt": "The Pearl suddenly capsized and it is thought that she was almost cut in two by the force of the collision."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Apia",
+    "scope": {
+      "lat": -13.83,
+      "lon": -171.76,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/trenton-i.html",
+      "page": "Search excerpt",
+      "excerpt": "After stops at Panama and Tahiti, the warship reached Apia, Samoa, on 10 March 1889 and joined other units of the Pacific Squadron. Six days later, while still at anchor in Apia harbor, _Trenton_ was wrecked by a hurricane."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Sydney",
+    "scope": {
+      "lat": -33.86,
+      "lon": 151.21,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://mhnsw.au/stories/general/tragedy-sydney-harbour",
+      "page": "Museum article",
+      "excerpt": "On the afternoon of Thursday 3 November 1927, commuters hurried to board the Greycliffe, a ferry operating between Circular Quay and Watsons Bay."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Auckland",
+    "scope": {
+      "lat": -36.84,
+      "lon": 174.76,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.aucklandmuseum.com/discover/stories/blog/2013/remembering-the-orpheus-150-years-on",
+      "page": "Museum article",
+      "excerpt": "There is no dispute over the core facts: HMS ORPHEUS foundered in fair weather on 7 February 1863; 189 lives were lost or unaccounted for; the tragedy remains New Zealand’s worst maritime disaster."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Yokohama",
+    "scope": {
+      "lat": 35.44,
+      "lon": 139.64,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.loc.gov/resource/sn84026749/1923-09-03/ed-1?sp=2",
+      "page": "Search excerpt",
+      "excerpt": "Pacific mail steamship offices here received a wireless message today from the steamer President Lincoln stating that the steamer Lima Maru, a Japanese vessel, sank in Yokohama harbor."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Darwin",
+    "scope": {
+      "lat": -12.46,
+      "lon": 130.84,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.navy.gov.au/about-navy/history/history-milestones/japanese-air-raids-northern-australia",
+      "page": "Search excerpt",
+      "excerpt": "In the harbour, Japanese dive bombers sank the American destroyer USS _Peary_ ."
+    },
+    "expect": "private lead"
+  },
+  {
+    "area": "Pearl Harbor",
+    "scope": {
+      "lat": 21.36,
+      "lon": -157.96,
+      "radiusKm": 10
+    },
+    "body": {
+      "gap": "independent",
+      "kind": "attempt",
+      "outcome": "partial",
+      "url": "https://www.nps.gov/places/uss-utah-memorial.htm",
+      "page": "USS Utah Memorial (National Park Service, Pearl Harbor National Memorial place page)",
+      "excerpt": "The ship was never salvaged and remains where it sank in Pearl Harbor."
+    },
+    "expect": "private lead"
+  }
+]

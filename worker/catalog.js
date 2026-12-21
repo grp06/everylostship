@@ -657,6 +657,7 @@ async function detailPage(req, env, slug, api) {
  ${relatedSection}
  ${reading(status, research, q)}
  ${claimTable(research)}
+ ${study ? more("/discover/" + slug, "Read the illustrated investigation") : more("/discover/ship/" + slug, "Open shareable report")}
  ${report(study)}
  ${check ? '<section id="experiment"><div class="small">Blind archive study</div><h2>Can we recover the name?</h2><p>We hid the name and gave the researchers the date, flag, type and gross tonnage (' + num(check.gross) + ' tons). ' + esc(studyAnswer(check)) + '</p>' + (check.built ? '<p>Our reading of the scan gives a build year of ' + check.built + '. A register could help rule out a namesake.</p>' : '') + '<div class="routes">' + (check.url ? ext(check.url, 'Lloyd’s casualty returns · PDF p. ' + check.page) : '') + more('/experiment#test-' + check.id, 'Compare the two searches') + '</div></section>' : ''}
  ${timeline}
@@ -721,6 +722,7 @@ async function sitemaps(req, env, path) {
   if (index)
     urls = [
       '/sitemaps/pages.xml',
+      '/discover/sitemap.xml',
       ...Array.from({ length: pages }, (_, i) => '/sitemaps/matches-' + (i + 1) + '.xml'),
     ]
   else if (path === '/sitemaps/pages.xml')

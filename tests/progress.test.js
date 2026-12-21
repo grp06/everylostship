@@ -68,7 +68,7 @@ function setup(t) {
     assert(!JSON.stringify(api).includes(first.excerpt))
     return html
   }
-  return { get, owner, add, state, sources }
+  return { get, owner, add, state, sources, env }
 }
 
 test('a second source changes the page, and challenge or withdrawal removes eligibility', async (t) => {
@@ -190,4 +190,79 @@ test('a scan and its OCR transcript are the same source for a volunteer assignme
   const scan = (year) => ({ sources: [['Annual return', volume + year + '.pdf#page=14']] })
   await assert.rejects(validate(b, scan(1912)), /beyond the starting links/)
   await validate(b, scan(1913))
+})
+
+test('starting transcript checks pass a source pointer, never an answer, claim, passage or points', async (t) => {
+  const { get, owner, sources, env } = setup(t)
+  const volume = 'https://archive.org/download/HECCR1890/1976'
+  const url = volume + '_djvu.txt'
+  env.CATALOG.db
+    .prepare("UPDATE wrecks SET detail=json_set(detail,'$.links',json(?))")
+    .run(JSON.stringify([['Printed return', volume + '.pdf#page=8']]))
+  const start = async (mode, share = true) => {
+    const key = await owner()
+    const grant = await get('/api/start', key, { ship, minutes: 15, share, mode })
+    const task = await get('/api/next', grant.key, {})
+    return { key, task, send: (b) => get('/api/report', grant.key, { ...b, assignment: task.assignment }) }
+  }
+  const a = await start('blind')
+  assert.deepEqual(a.task.recheckTranscripts, [url])
+  const b = {
+    url,
+    field: 'built',
+    anchor: 'Clearwater',
+    value: '1902',
+    excerpt: 'Clearwater 1902 440 GBI m. vessel Stranded after the gale.',
+    verdict: 'lead',
+    reproduction: true,
+    page: 'Casualty index',
+    gap: 'primary',
+    reasoning: 'The adjacent column may belong to the previous ship. Check the original.',
+    caveat: 'This excerpt may join two printed rows.',
+  }
+  sources.set(url, b.excerpt)
+  for (const patch of [
+    { reproduction: false },
+    { url: url.replace('1976', '1977') },
+    { verdict: 'supports' },
+    { anchor: {} },
+    { excerpt: b.excerpt + ' Mariner 1904' },
+    { field: 'alias' },
+  ])
+    await assert.rejects(a.send({ ...b, ...patch }), /Recheck|recheck/)
+  const r = await a.send(b)
+  assert.equal(r.check, 'transcript located')
+  assert.equal(r.posted, false)
+  assert.equal(r.points, 0)
+  assert.equal(r.sharedMethod, 1)
+  assert.equal((await a.send(b)).repeat, true)
+  assert.equal(env.DB.db.prepare('SELECT count(*) n FROM claim_details').get().n, 0)
+  const next = (await start('challenge')).task
+  assert.deepEqual(next.rechecks, [{ record: url, field: 'built', gap: 'primary' }])
+  assert.deepEqual(next.notebook, [])
+  assert.deepEqual(next.claims, [])
+  assert.ok(!JSON.stringify(next).includes('1902'))
+  assert.equal((await start('blind')).task.rechecks, undefined)
+  await get('/api/share', a.key, { id: r.receipt, share: false })
+  assert.deepEqual((await start('extend')).task.rechecks, [])
+  const priv = await start('blind', false)
+  assert.equal((await priv.send(b)).sharedMethod, 0)
+  assert.deepEqual((await start('extend')).task.rechecks, [])
+  const altered = await start('blind')
+  assert.equal(
+    (await altered.send({ ...b, excerpt: b.excerpt.replace('440', '445') })).check,
+    'excerpt not found',
+  )
+  assert.deepEqual((await start('challenge')).task.rechecks, [])
+})
+
+test('unlisted OCR matches cannot publish a new answer or earn points', async (t) => {
+  const { owner, sources, add, state } = setup(t)
+  const url = 'https://archive.org/download/HECCR1890/1912_djvu.txt'
+  sources.set(url, first.excerpt)
+  const item = await add(await owner(), { url })
+  assert.equal(item.check, 'scan review needed')
+  assert.equal(item.posted, false)
+  assert.equal(item.points, 0)
+  await state('open')
 })

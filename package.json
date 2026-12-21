@@ -7,12 +7,28 @@
     "archive": "node research/archive/lookup.js",
     "verify:archive": "node research/archive/verify.js",
     "bench:archive": "node research/archive/benchmark.js",
+    "test:coast": "node --test tests/coast.test.js tests/research.test.js",
+    "test:world": "node tests/world-verify.js",
+    "test:atlas": "node tests/atlas-verify.js",
+    "test:d1": "node tests/coast-d1.js",
+    "demo:coast": "node tests/coast-demo.js",
+    "demo:research": "node tests/coast-demo.js --research",
+    "bench:readings": "node tests/readings-verify.js",
+    "bench:field": "node tests/field-benchmark.js",
+    "bench:coast": "node tests/coast-benchmark.js",
+    "atlas": "RESEARCH_FILE=research.sqlite node tests/local.js",
+    "test:perf": "node tests/atlas-perf.cjs",
+    "report:welcome": "node tests/welcome-report.js",
+    "test:welcome": "node tests/welcome-ui.cjs",
+    "test:stories": "node tests/stories-ui.cjs",
+    "test:ui": "node tests/atlas-ui.cjs",
     "dev": "node tests/local.js"
   },
   "engines": {
     "node": ">=24"
   },
   "dependencies": {
+    "jose": "^6.3.1",
     "unpdf": "3.1.0"
   }
 }

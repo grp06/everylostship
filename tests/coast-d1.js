@@ -1,0 +1,103 @@
+import { verifyGoogle, apply as migrate } from './google-d1.js'
+// Optional, offline runtime test. Use Miniflare and esbuild from a local Wrangler install.
+import { createRequire } from 'node:module'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import assert from 'node:assert/strict'
+import { client, documents, handoff, hypothesisFlow, owner, initial, book } from './coast-flow.js'
+import { investigation } from './research-flow.js'
+const require = createRequire(import.meta.url)
+const localModule = (name) =>
+  require(process.env.ELS_RUNTIME_MODULES ? resolve(process.env.ELS_RUNTIME_MODULES, name) : name)
+const { Miniflare, convertV4MiniflareOptions } = localModule('miniflare')
+const { buildSync } = localModule('esbuild')
+const bundle = buildSync({
+  entryPoints: ['worker/index.js'],
+  format: 'esm',
+  target: 'es2022',
+  platform: 'browser',
+  bundle: true,
+  write: false,
+  logLevel: 'silent',
+})
+const mf = new Miniflare(
+  convertV4MiniflareOptions({
+    host: '127.0.0.1',
+    workers: [
+      {
+        bindings: { AUTH_MODE: 'legacy-test' },
+        modules: true,
+        script: bundle.outputFiles[0].text,
+        compatibilityDate: '2026-05-01',
+        d1Databases: ['DB'],
+        outboundService(req) {
+          if (!documents.has(req.url)) throw Error('Unexpected request. Offline fixture only.')
+          return new Response(documents.get(req.url))
+        },
+      },
+    ],
+  }),
+)
+try {
+  const db = await mf.getD1Database('DB')
+  const call = client((url, init) => mf.dispatchFetch(url, init))
+  const apply = (file) => migrate(db, file)
+  await apply('worker/schema.sql')
+  const old = (await call('/api/join', null, {}, 201)).key
+  const alias = (await call('/api/me', old, {})).alias
+  await apply('worker/coast.sql')
+  await apply('worker/research.sql')
+  await apply('worker/accounts.sql')
+  await apply('worker/discovery.sql')
+  assert.equal((await call('/api/me', old, {})).alias, alias)
+  const verify = async (key, id) => {
+    const user = (await call('/api/me', key, {})).challenge.split('/').at(-1)
+    await db.prepare('UPDATE people SET github_id=? WHERE id=?').bind(id, user).run()
+  }
+  await handoff(call, verify)
+  const leadOwner = await owner(call, { share: true })
+  const lead = await leadOwner.save({
+    kind: 'attempt',
+    retry: 'source-hint',
+    outcome: 'partial',
+    gap: 'dates',
+    reasoning: initial.reasoning,
+    url: initial.url,
+    page: initial.page,
+    excerpt: initial.excerpt,
+  })
+  assert.equal(lead.state, 'private lead')
+  assert.equal(lead.posted, false)
+  await leadOwner.share(lead.id, true, 409)
+  await leadOwner.close('partial')
+  const before = await call(book)
+  await apply('worker/coast.sql')
+  await apply('worker/research.sql')
+  await apply('worker/accounts.sql')
+  await apply('worker/discovery.sql')
+  assert.deepEqual(await call(book), before)
+  const a = await owner(call, { share: true })
+  const receipts = await Promise.all(Array.from({ length: 4 }, () => a.save(initial)))
+  assert.equal(new Set(receipts.map((x) => x.id)).size, 1)
+  assert.equal((await call(book)).notes.length, 3)
+  await db.prepare('DELETE FROM coast_publications').run()
+  const { h, weak, b } = await hypothesisFlow(call, verify, documents)
+  await h.share(weak.id, false)
+  assert.equal((await h.log()).points, 0)
+  assert.equal((await b.log()).points, 3)
+  await db.prepare('DELETE FROM coast_publications').run()
+  await investigation(call, documents, verify)
+  await apply('worker/research.sql')
+  await apply('worker/accounts.sql')
+  await apply('worker/discovery.sql')
+  const result = await call('/api/coast/search?place=cocoa-beach&q=manifest&kind=claim')
+  assert.equal(result.items.length, 2)
+  assert.deepEqual((await db.prepare('PRAGMA foreign_key_check').all()).results, [])
+  console.log(
+    'PASS workerd + local D1: migration, two-owner handoff, hypothesis credit, withdrawal, replay, duplicate writes, research graph, work queue, FTS, foreign keys.',
+  )
+} finally {
+  await mf.dispose()
+}
+
+await verifyGoogle(Miniflare, convertV4MiniflareOptions, bundle)

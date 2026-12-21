@@ -95,7 +95,11 @@ function reading(input, { assignment, methods }) {
   const fields =
     'assignment verdict gap reasoning url page excerpt caveat field value anchor attempted'.split(' ')
   requireThat(
-    Object.entries(data).every(([k, v]) => fields.includes(k) && typeof v === 'string' && !secret.test(v)),
+    Object.entries(data).every(([k, v]) =>
+      k === 'reproduction'
+        ? v === true && data.verdict === 'lead'
+        : fields.includes(k) && typeof v === 'string' && !secret.test(v),
+    ),
     'Invalid report fields.',
   )
   if (data.attempted !== undefined) {
