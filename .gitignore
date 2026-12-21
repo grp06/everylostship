@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 Atlas.sql.gz
 World.sql.gz
+
+.staging/

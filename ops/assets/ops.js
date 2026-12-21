@@ -1,0 +1,269 @@
+const el = (id) => document.getElementById(id)
+const make = (tag, text, style) => {
+  const n = document.createElement(tag)
+  if (text !== undefined) n.textContent = text
+  if (style) n.className = style
+  return n
+}
+const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 3 })
+const time = (n) => new Date(n).toLocaleString()
+function numbers(id, values) {
+  el(id).replaceChildren(
+    ...Object.entries(values).map(([label, value]) => {
+      const box = make('div', label)
+      box.prepend(make('strong', fmt(value)))
+      return box
+    }),
+  )
+}
+function row(title, description, ...buttons) {
+  const r = make('div', undefined, 'row'),
+    info = make('div')
+  info.append(make('strong', title), make('div', description, 'muted'))
+  r.append(info, ...buttons)
+  return r
+}
+function list(id, items, render) {
+  el(id).replaceChildren(...(items.length ? items.map(render) : [make('p', 'No records yet.', 'muted')]))
+}
+function button(label, action, kind, target, message) {
+  const btn = make('button', label)
+  btn.onclick = () => {
+    const value = typeof target === 'function' ? target() : target
+    el('title').textContent = label + '?'
+    el('explain').textContent = message + ' (' + value + ')'
+    el('reason').value = ''
+    el('error').textContent = ''
+    el('confirm').showModal()
+    el('confirm').querySelector('form').onsubmit = async (event) => {
+      event.preventDefault()
+      el('submit').disabled = true
+      try {
+        const r = await fetch('/api/ops', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, kind, target: value, reason: el('reason').value }),
+          redirect: 'error',
+        })
+        if (!r.ok) throw Error()
+        el('confirm').close()
+        await refresh()
+      } catch {
+        el('error').textContent = 'Could not confirm this change. Refresh before trying again.'
+      } finally {
+        el('submit').disabled = false
+      }
+    }
+  }
+  return btn
+}
+function health(traffic) {
+  const sum = (key, data = traffic) => data.reduce((s, r) => s + r[key], 0)
+  const count = sum('hits'),
+    reads = sum('reads'),
+    writes = sum('writes')
+  const failures = (data, n) =>
+    sum(
+      'hits',
+      data.filter((r) => Math.floor(r.status / 100) === n),
+    )
+  const p95 = (data) => {
+    let left = 0.95 * sum('hits', data)
+    for (const r of [...data].sort((a, b) => a.bucket - b.bucket)) {
+      left -= r.hits
+      if (left <= 0) return r.bucket === 99999 ? '>5 s' : '≤' + r.bucket + ' ms'
+    }
+    return '–'
+  }
+  const estimate = (count * 0.3 + reads * 0.001 + writes) / 1e6
+  numbers('health', {
+    Requests: count,
+    'Server errors': failures(traffic, 5),
+    'p95 latency': p95(traffic),
+    'Est. usage': estimate > 0 && estimate < 0.01 ? '<$0.01' : '$' + estimate.toFixed(2),
+  })
+  el('routes').replaceChildren(
+    ...[...new Set(traffic.map((r) => r.route))].map((name) => {
+      const data = traffic.filter((r) => r.route === name),
+        tr = make('tr')
+      for (const v of [
+        name,
+        sum('hits', data),
+        failures(data, 4),
+        failures(data, 5),
+        Math.round(sum('elapsed', data) / sum('hits', data)) + ' ms',
+        p95(data),
+        sum('cached', data),
+      ])
+        tr.append(make('td', v))
+      return tr
+    }),
+  )
+  el('usage').textContent =
+    fmt(reads) +
+    ' rows read · ' +
+    fmt(writes) +
+    ' rows written · ' +
+    fmt(sum('cached')) +
+    ' catalog cache hits'
+}
+function render(d) {
+  const { events: e, results: m, limits: l } = d
+  el('version').textContent = 'OPERATIONS / ' + d.release
+  el('status').textContent = 'Updated ' + time(d.now)
+  numbers('numbers', {
+    Visits: e.landing || 0,
+    'Returning browsers': e.return_day || 0,
+    'Runs started': m.starts,
+    'Runs completed': m.finished,
+  })
+  const days = Array.from({ length: 7 }, (_, i) =>
+    new Date(d.now - (6 - i) * 86400000).toISOString().slice(0, 10),
+  )
+  const maximum = Math.max(1, ...d.trend.map((r) => r.total))
+  el('trend').replaceChildren(
+    ...days.map((day) => {
+      const value = d.trend.find((r) => r.day === day)?.total || 0
+      const box = make('div', value),
+        bar = make('meter')
+      bar.max = maximum
+      bar.value = value
+      bar.setAttribute('aria-label', day)
+      box.append(bar, make('span', day.slice(-2)))
+      return box
+    }),
+  )
+  el('activity').replaceChildren(
+    ...Object.entries({
+      Researchers: m.researchers,
+      'Prompts copied': e.prompt_copied || 0,
+      'Research submissions': m.saves,
+      'Published findings': m.published,
+      'Shared investigations · all time': m.shared,
+      'Questions with multiple authors · all time': m.collaborations,
+    }).map(([label, n]) => row(label, '', make('strong', fmt(n)))),
+  )
+  health(d.traffic)
+  const num = make('input')
+  num.type = 'number'
+  num.value = l.daily
+  num.min = 0
+  num.max = d.ceiling
+  num.disabled = !d.ceiling
+  num.setAttribute('aria-label', 'Daily limit')
+  const save = button(
+    'Set cap',
+    'limit',
+    'daily',
+    () => num.value,
+    'Set the daily provider check limit in UTC',
+  )
+  save.disabled = !d.ceiling
+  el('controls').replaceChildren(
+    row(
+      l.paused ? 'Research paused' : 'Research open',
+      'Reading, signing out and stopping grants stay available.',
+      button(
+        l.paused ? 'Resume research' : 'Pause research',
+        'pause',
+        'research',
+        l.paused ? '0' : '1',
+        l.paused ? 'Allow new submissions and grants' : 'Block new submissions and grants',
+      ),
+    ),
+    row(
+      'External source checks',
+      d.ceiling
+        ? m.checks + ' checks today · Hard ceiling ' + d.ceiling
+        : 'Off for staging. No provider key configured.',
+      num,
+      save,
+    ),
+  )
+  list('content', d.content, (c) =>
+    row(
+      c.summary || c.kind,
+      [c.alias, c.kind, c.id, c.source, time(c.created)].filter(Boolean).join(' · '),
+      button(
+        'Withdraw',
+        'hold',
+        c.kind,
+        c.id,
+        'Remove this contribution from public views and block republication. The private copy remains.',
+      ),
+    ),
+  )
+  list('holds', d.holds, (h) =>
+    row(
+      h.kind,
+      h.target,
+      button(
+        'Lift hold',
+        'release',
+        h.kind,
+        h.target,
+        'The author can share again. This will not republish anything.',
+      ),
+    ),
+  )
+  list('runs', d.runs, (r) =>
+    row(
+      r.alias,
+      'Grant ' + r.id + ' · Expires ' + time(r.expires),
+      button('Revoke', 'revoke', 'run', r.id, 'Permanently stop this grant'),
+    ),
+  )
+  list('people', d.people, (p) =>
+    row(
+      p.alias,
+      p.id,
+      p.id === d.actor
+        ? make('span', 'You')
+        : button(
+            p.suspended ? 'Restore' : 'Suspend',
+            p.suspended ? 'restore' : 'suspend',
+            'person',
+            p.id,
+            p.suspended
+              ? 'Allow future sign-ins. Existing grants stay revoked.'
+              : 'Sign out this account and revoke all its grants',
+          ),
+    ),
+  )
+  list('audit', d.audit, (a) =>
+    row(a.action + ' · ' + a.kind + ' · ' + a.reason, time(a.at) + ' · ' + a.actor + ' → ' + a.target),
+  )
+  el('board').hidden = false
+}
+async function refresh() {
+  el('refresh').disabled = true
+  try {
+    const res = await fetch('/api/ops?find=' + encodeURIComponent(el('find').value), {
+      cache: 'no-store',
+      redirect: 'error',
+    })
+    if (!res.ok) throw Error()
+    render(await res.json())
+  } catch {
+    el('board').hidden = true
+    el('status').textContent = 'Unable to load the dashboard. Reload to check your access.'
+  } finally {
+    el('refresh').disabled = false
+  }
+}
+el('cancel').onclick = () => el('confirm').close()
+el('filter').onsubmit = (e) => {
+  e.preventDefault()
+  refresh()
+}
+el('filter').onreset = () => setTimeout(refresh, 0)
+el('refresh').onclick = refresh
+el('logout').onclick = async () => {
+  const res = await fetch('/api/auth/logout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+  })
+  if (res.ok) location.replace('/')
+}
+refresh()

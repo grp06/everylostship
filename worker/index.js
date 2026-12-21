@@ -38,7 +38,7 @@ const researchAreas = Array.from(new Set([...regions.map((r) => r[1]), ...cases.
 const assignmentIndex = new Map(missions.map((m) => [m.id, m]))
 const pick = (id) => assignmentIndex.get(id)
 const uuid = () => crypto.randomUUID().replaceAll('-', '')
-const digest = async (s) =>
+export const digest = async (s) =>
   Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (b) =>
     b.toString(16).padStart(2, '0'),
   ).join('')
@@ -965,6 +965,7 @@ export default {
     try {
       if (
         env.LIMIT &&
+        !env.READ_LIMIT_CHECKED &&
         req.method === 'GET' &&
         /^\/(api|case|finding|discover\/(?:area|ship|shared))(?:\/|$)/.test(u.pathname)
       )
@@ -1026,9 +1027,15 @@ export default {
         if (u.pathname.startsWith('/finding/')) result.headers.set('X-Robots-Tag', 'noindex')
         return result
       }
-      const origin = new URL(env.FRONTEND)
-      origin.pathname = u.pathname
-      const res = await fetch(origin, {
+      const origin = new URL(env.ASSETS ? u.origin : env.FRONTEND)
+      origin.pathname =
+        env.ASSETS && !u.pathname.includes('.')
+          ? u.pathname === '/'
+            ? '/index.html'
+            : u.pathname + '.html'
+          : u.pathname
+      const serve = env.ASSETS ? env.ASSETS.fetch.bind(env.ASSETS) : fetch
+      const res = await serve(env.ASSETS ? origin.href : origin, {
         method: req.method,
         redirect: 'manual',
         headers: { Accept: req.headers.get('Accept') || '*/*' },
@@ -1050,6 +1057,8 @@ export default {
       return new Response(res.body, { status: res.status, headers: h })
     } catch (e) {
       if (e instanceof Invalid) return data({ error: e.message }, e.status)
+      if (env.STAGING_HOST && e.message?.includes('Publication held'))
+        return data({ error: 'This contribution is under review and cannot be shared.' }, 409)
       return data({ error: 'Service temporarily unavailable. Try again later.' }, 503)
     }
   },

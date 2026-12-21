@@ -118,7 +118,9 @@ export async function atlas(ctx) {
   }
   if (world) {
     const cells = await read(
-      `SELECT CAST((y+360)/20 AS INTEGER)*5-90 south,
+      env.WORLD_TOTALS && !filters.length
+        ? 'SELECT south,west,records FROM world_totals ORDER BY 1,2'
+        : `SELECT CAST((y+360)/20 AS INTEGER)*5-90 south,
     CAST((x+720)/20 AS INTEGER)*5-180 west,COUNT(*) records FROM atlas
     ${filters.length ? 'WHERE ' + filters.join(' AND ') : ''} GROUP BY 1,2 ORDER BY 1,2`,
       ...args,
