@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
-import { readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { getDocumentProxy } from 'unpdf'
-import volumes from '../trial-volumes.json' with { type: 'json' }
+import volumes from './volumes.json' with { type: 'json' }
 
 const root = realpathSync(fileURLToPath(new URL('../../', import.meta.url)))
 const version = 2
@@ -67,19 +67,43 @@ function printedPage(items, year) {
   return numbers.length === 1 ? Number(numbers[0].str) : null
 }
 
+// The second OCR pass was made from the same pages. Its offsets count
+// Unicode characters, not bytes. Keep it separate from the positioned rows.
+function alternate(folder, year) {
+  const files = ['searchtext.txt', 'pageindex.json'].map(part => join(folder, year + '_hocr_' + part + '.gz'))
+  if (!files.some(file => existsSync(file))) return null
+  const [text, index] = files.map((file, i) => {
+    const bytes = readFileSync(file)
+    if (createHash('sha256').update(bytes).digest('hex') !== volumes[year].ocr[i]) {
+      throw new Error(`Unexpected OCR edition for ${year}`)
+    }
+    return gunzipSync(bytes).toString()
+  })
+  const chars = Array.from(text)
+  const offsets = JSON.parse(index)
+  if (offsets.length !== volumes[year].pages || offsets.at(-1)[1] !== chars.length) {
+    throw new Error(`Incomplete OCR for ${year}`)
+  }
+  return offsets.map(([a, b], i) => {
+    if (a !== (i ? offsets[i - 1][1] : 0) || a > b) throw new Error('Invalid OCR page boundaries')
+    return chars.slice(a, b).join('').split('\n').map(normalize).filter(Boolean)
+  })
+}
+
 async function extract(folder, year) {
   const bytes = readFileSync(join(folder, year + '.pdf'))
   checkVolume(bytes, year)
   const pdf = await getDocumentProxy(new Uint8Array(bytes))
   try {
     if (pdf.numPages !== volumes[year].pages) throw new Error(`Unexpected page count for ${year}`)
+    const ocr = alternate(folder, year)
     const pages = []
     for (let number = 1; number <= pdf.numPages; number++) {
       const page = await pdf.getPage(number)
       const { items } = await page.getTextContent()
-      const [start, end] = directories[year]
+      const [start, end] = directories[year] ?? [Infinity, Infinity]
       const directory = number >= start && number <= end
-      pages.push({ directory, printed: printedPage(items, year), rows: lines(items, page.view, directory) })
+      pages.push({ directory, alternate: ocr?.[number - 1], printed: printedPage(items, year), rows: lines(items, page.view, directory) })
       page.cleanup()
     }
     return { year, sha256: volumes[year].sha256, pages }
@@ -113,6 +137,7 @@ export function load(folder) {
 
 export function coverage(data) {
   return data.map(({ year, pages }) => ({
-    year, pages: pages.length, searchable: pages.filter(page => page.rows.length).length
+    year, pages: pages.length, searchable: pages.filter(page => page.rows.length || page.alternate?.length).length,
+    ...(pages[0]?.alternate ? { alternate: pages.filter(page => page.alternate.length).length } : {})
   }))
 }

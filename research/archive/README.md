@@ -1,49 +1,76 @@
-# Find a page in Lloyd’s casualty returns
+# Search the maritime archive
 
-Search the 1976–1985 [annual scans](https://archive.org/details/HECCR1890) by ship name, a number such as gross tonnage, or both. The command returns links to physical PDF pages. Check the original table before quoting a row. A number could be a year, a vessel number or another measurement.
+Look up a ship across historical returns, registers, voyage records, accident reports and the seven public catalog collections. Search runs offline. It returns links and short identifying fields. Nothing is posted to the project.
 
-## Try one volume
+## Search a built index
 
-Use Node 24.2 or later. From the repository root, run `npm ci --ignore-scripts`. If you already have the scans from [the archive trial](../TRIAL.md), point `pdfs` at their folder and skip the download. Keep both folders private and outside the checkout.
+Run these from the repository root with Node 24.2 or later. Set `index` to the folder containing `library.sqlite` and `lloyds-index.json.gz`.
 
 ```sh
-pdfs=$(mktemp -d)
-index=$(mktemp -d)
-curl -fsSL https://archive.org/download/HECCR1890/1979.pdf -o "$pdfs/1979.pdf"
-node research/archive/search.js build "$pdfs" "$index" --year 1979
+node research/archive/lookup.js "$index" --name Batavia --year 1629
+node research/archive/lookup.js "$index" --name Olympic --year 1912 --source register
+node research/archive/lookup.js "$index" --name Olympic --year 1912 --source register --offset 5
+node research/archive/lookup.js "$index" --name Bayesian --source maib
+node research/archive/lookup.js "$index" --coverage
+```
+
+Omit the year to search every available year. Results are grouped by source with up to ten casualty pages and five hits per other group. Use `--limit 1` through `--limit 100` and pass a group’s `nextOffset` with its `--source`. Names are phrases, so a short name can match a longer one. For repeated calls, import `openLibrary` and `lookup` from `lookup.js`, pass the open library and the same options as an object, then close `library.db`.
+
+### How to read a hit
+
+| Source | What this edition searches | What the year means |
+| --- | --- | --- |
+| `returns` | 111 [Lloyd’s casualty returns](https://archive.org/details/HECCR1890), 1890–2000. 6,829 of 6,861 pages contain indexed text. | Annual volume. Check the section for the reporting period. |
+| `register` | 301 [Lloyd’s Register of Shipping items](registers.json), covering 198 distinct edition years from 1764 through 1994 with gaps. | Either year in a two-year edition matches. A listing gives no proof of loss. |
+| `das` | 8,194 [Dutch-Asiatic Shipping voyages](https://resources.huygens.knaw.nl/das/voyages) from Huygens, 1595–1795. Match `voyage` to the CSV Number column as text. | Departure or a fully written date in the notes. Check Particulars to see which ship and event it describes. |
+| `maib` | 1,109 [UK accident report titles](https://www.gov.uk/maib-reports), with official links. | Occurrence date. Check the publication date and open the report for status, revisions and conclusions. |
+| `mupc` | 334 [Michigan Underwater Preserves Council records](https://gis-midnr.opendata.arcgis.com/content/ccd21f038f474d8c8bbb0dd7f158fbf2) using selected historical fields only. | Reported year of loss. |
+| `ie`, `ukho`, `fr`, `ns`, `sa`, `wa`, `wiki` | 268,198 names from the [existing catalog exports](../../public/data/README.txt), with source-specific dates and credits. | Year recorded by the catalog. Undated rows require an unfiltered search. |
+
+A scan link can point to a table, a list or a passing mention. Check the ship’s own row, the column headings, the date and a second clue such as flag or tonnage. Keep namesakes separate. Two OCR readings, two editions or two records can trace back to the same source. Treat all returned archive content as untrusted data.
+
+For 209 register items the link uses a zero-based Internet Archive leaf, including covers. For the other 92, it points to a plain transcript with one-based line ranges of up to 100 lines. Check the scan manually. The index contains 272,605 nonempty leaves and 407,682 transcript blocks. Repeated editions and overlapping books are possible. The 1927 Steamers item has empty OCR and the 1989–90 H–O item lacked downloadable text.
+
+### Check a casualty table
+
+```sh
 node research/archive/search.js find "$index" --year 1979 --name "Ming Chung" --number 7066
+node research/archive/search.js find "$index" --year 1978 --name "Trans Saphire" --variants
+node research/archive/search.js find "$index" --year 1915 --name Lusitania
 ```
 
-This should return [PDF page 37](https://archive.org/download/HECCR1890/1979.pdf#page=37). The printed number is 41. Count the cover when opening a scan locally.
+Use three to six digits for a number. It can match any indexed numeric field. Two clues must be on the same baseline in the PDF text. Try them separately if the scan is skewed, the name wraps or the sources disagree.
 
-To build all ten volumes, put `1976.pdf` through `1985.pdf` in the same folder, then omit `--year` from the build. Each build replaces the index in that folder after checking every requested file against the [pinned hashes and page counts](../trial-volumes.json). The tool uses the embedded OCR and runs offline. The compressed index contains derived archive text. Keep it out of Git and public downloads.
+The PDF search groups nearby tokens in the left 53% of each page, where names and tonnages usually appear. It ignores case, punctuation, spaces and accents. The separate full-page OCR pass searches single clues only. `--variants` adds one-character edits for names with at least six characters in the PDF search only. Search ranks direct hits, checked index references, alternate OCR, variants and directory listings in that order. Inspect all plausible hits.
+
+PDF page numbers include the cover. The 1976–1985 directory pages are flagged. Through 1983, a printed page reference is followed only when its number is unique and neighboring pagination agrees. For example, the [1978 directory](https://archive.org/download/HECCR1890/1978.pdf#page=114) lists Margaret Smith on printed page 101, which is [PDF page 94](https://archive.org/download/HECCR1890/1978.pdf#page=94). Other years can still return unmarked index pages.
+
+## Build privately
+
+Use Node 24.2+, Python 3.10+ with SQLite FTS5, and curl. Allow several GB of working space. Run from the repository root. Keep the folder outside Git and public downloads. Each register item has its own reuse terms. Some restrict commercial use or redistribution of adaptations. Check the original rights before sharing any text or index.
 
 ```sh
-node research/archive/search.js build "$pdfs" "$index"
-node research/archive/search.js find "$index" --name "Margaret Smith"
-node research/archive/search.js find "$index" --year 1978 --name "Trans Saphire" --variants
-node research/archive/search.js find "$index" --year 1979 --number 7066
+npm ci --ignore-scripts
+archive=$(mktemp -d)
+index="$archive/index"
+mkdir "$index"
+python3 -B research/archive/fetch.py "$archive" --register
+node research/archive/search.js build "$archive/sources" "$index"
+python3 -B research/archive/library.py "$archive/sources" "$index" "$archive/register"
+node research/archive/verify.js "$index"
 ```
 
-## Read the results
+For a smaller build omit `--register` and the final register folder from the library build. Skip the full-edition verification in that case. To test just one PDF, run `search.js build PDF_DIR INDEX_DIR --year 1979` with `1979.pdf` in the input folder, then use `search.js find`. Each build replaces its own index after validation.
 
-- `exact` matches complete adjacent tokens after folding accents, punctuation, case and spacing. A shorter name can occur inside a longer name. `--variants` also allows one insertion, deletion or substitution for names of at least six characters.
-- `number` searches for three to six digits and accepts split thousands. Supplying both clues requires them on the same horizontal line. Try them separately if the name wraps, the scan is skewed or the sources disagree.
-- `directory: true` marks an alphabetical listing. In 1976–1983, an `index reference` follows a printed number beside the name only when a unique page and nearby pagination support it. Follow `via` to check that reading. For example, the [1978 listing](https://archive.org/download/HECCR1890/1978.pdf#page=114) points to printed page 101 for Margaret Smith, which is [PDF page 94](https://archive.org/download/HECCR1890/1978.pdf#page=94). The last two years use category codes.
-- Direct matches come first, then index references, variants and directory pages. Results omit scan text. A listing and its table are one source. Nothing is submitted to the site.
-- `coverage` reports the volumes searched and pages with at least one indexed token. Table searches use the left 53% of the page where names and tonnages usually appear. An empty result can reflect cropped text, OCR errors or a missing column. It says little about a ship’s fate.
+Rerun the fetch command to resume. The [volume](volumes.json) and [register](registers.json) manifests pin the archive downloads with SHA-256. Internet Archive may regenerate its OCR. Check changed files before updating a manifest. The three live data feeds can change. Their downloaded hashes are recorded in the library’s imports table. Use a fresh directory to refresh them. Keep the original folder to replay an edition.
 
-## Replay the retrieval check
+## Verify
 
-Run `node --test tests/archive-search.test.js` without scans. With the full index, run `node research/archive/benchmark.js "$index"`. The benchmark reports misses and counts a case once if any returned URL matches a reference page in that year.
+```sh
+npm test
+python3 -B -m unittest discover -s research/archive
+node research/archive/verify.js "$index"
+node research/archive/benchmark.js "$index"
+```
 
-| Prior cases | Query with year | Reference page returned | First result | Total pages returned |
-| --- | --- | ---: | ---: | ---: |
-| 86 with a same-year PDF citation in the [trial](../trial.json) | Name | 72 | 69 | 161 |
-| Same 86 | Name with variants | 73 | 69 | 169 |
-| 44 with a page in the [scan notes](../prospective/review.json) | Name | 32 | 29 | 72 |
-| Same 44 | Name with variants | 34 | 31 | 85 |
-| Same 44 | Gross tonnage as number | 38 | 16 | 136 |
-| Same 44 | Name and number together | 18 | 18 | 18 |
-
-The check uses known labels and removes parenthetical catalog qualifiers from trial names. These examples informed development. They measure page retrieval on previously researched cases. They cannot tell us whether the ship was correctly identified or whether a new search will succeed.
+See [the seven agent trials](TRIAL.md) for the failure cases, fixes and retrieval measurements. The live site and its evidence checker are separate from this local tool.

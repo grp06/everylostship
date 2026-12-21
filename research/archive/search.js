@@ -58,9 +58,16 @@ export function search(data, { year, name, number, variants = false }) {
   const hits = []
   for (const volume of selected) {
     const results = new Map()
-    for (const [index, { directory, rows }] of volume.pages.entries()) {
+    for (const [index, { directory, rows, alternate }] of volume.pages.entries()) {
       if (directory && number) continue
       const page = index + 1
+      // Unpositioned OCR can recover a name, but cannot safely associate
+      // two clues in a table. Only use it for single-clue queries.
+      if (alternate && !(target && number) && alternate.some(line =>
+        target ? nameMatch(line, target, false) : hasNumber(line, number))) {
+        results.set(page, { year: volume.year, page, match: 'alternate OCR',
+          url: link(volume.year, page), ...(directory ? { directory: true } : {}) })
+      }
       for (const row of rows) {
         if (number && !row.some(group => hasNumber(group, number))) continue
         for (const [i, group] of row.entries()) {
@@ -68,7 +75,7 @@ export function search(data, { year, name, number, variants = false }) {
           if (!match) continue
           const hit = { year: volume.year, page, match, url: link(volume.year, page) }
           if (directory) hit.directory = true
-          if (!results.has(page) || match === 'exact') results.set(page, hit)
+          if (!results.has(page) || match !== 'variant') results.set(page, hit)
           if (directory && match === 'exact' && Number(volume.year) <= 1983 && /^[1-9]\d{0,2}$/.test(row[i + 1])) {
             const printed = Number(row[i + 1])
             const dest = resolvePage(volume.pages, printed)
@@ -83,11 +90,14 @@ export function search(data, { year, name, number, variants = false }) {
     }
     hits.push(...results.values())
   }
-  const rank = hit => hit.directory ? 3 : hit.match === 'variant' ? 2 : hit.via ? 1 : 0
+  // Position-aware matches and checked directory references precede
+  // unpositioned text, which can mention a ship in another row's narrative.
+  const rank = hit => hit.directory ? 4 : hit.match === 'variant' ? 3 :
+    hit.match === 'alternate OCR' ? 2 : hit.via ? 1 : 0
   hits.sort((a, b) => rank(a) - rank(b))
   return {
     coverage: coverage(selected), hits,
-    caution: 'Page leads only. Read the scan to check the row, units and identity. Missing OCR can hide matches.'
+    caution: 'Page leads only. Both OCR readings refer to the same scan. Read the scan to check the row, units and identity. Missing OCR can hide matches.'
   }
 }
 
