@@ -5,7 +5,7 @@ const login = '__Host-els-login'
 const session = '__Host-els-session'
 const lifetime = 7 * 86400
 
-function readCookie(req, name) {
+export function readCookie(req, name) {
   const part = (req.headers.get('cookie') || '')
     .split(';')
     .map((x) => x.trim())
@@ -92,6 +92,28 @@ export async function account(ctx) {
     401,
   )
   const subject = await digest('google:' + claims.sub)
+  let role
+  if (env.STAGING_HOST) {
+    const email = typeof claims.email === 'string' && claims.email.toLowerCase()
+    role = email === env.ADMIN_EMAIL?.toLowerCase() ? 'operator' : 'reader'
+    const allowed = (env.ACCESS_EMAILS || '')
+      .toLowerCase()
+      .split(',')
+      .map((s) => s.trim())
+    check(
+      claims.email_verified === true && email && (role === 'operator' || allowed.includes(email)),
+      'Private preview.',
+      403,
+    )
+    check(
+      !(await one(
+        'SELECT 1 FROM ops_suspended s JOIN google_accounts g ON g.person=s.person WHERE g.subject=?',
+        subject,
+      )),
+      'Access suspended.',
+      403,
+    )
+  }
   const id = uuid(),
     token = uuid() + uuid(),
     expires = t + lifetime * 1000
@@ -116,6 +138,16 @@ export async function account(ctx) {
       expires,
       subject,
     ),
+    ...(role
+      ? [
+          q(
+            'INSERT INTO ops_roles VALUES(?,?,?)',
+            await digest(token),
+            role,
+            await digest(env.ADMIN_EMAIL + '|' + (env.ACCESS_EMAILS || '')),
+          ),
+        ]
+      : []),
   ])
   return cookie(cookie(data({ signedIn: true, expires }), login, '', 0), session, token, lifetime)
 }

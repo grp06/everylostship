@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Harbor watch · Every Lost Ship</title>
+    <link rel="icon" href="/atlas/boat.webp" />
+    <link rel="stylesheet" href="/ops.css" />
+    <script src="/ops.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Every Lost Ship</a><span>Private staging</span><a href="/atlas.html">Atlas ↗</a
+        ><button id="logout">Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small id="version">OPERATIONS</small>
+          <h1>Harbor watch</h1>
+          <p id="status" role="status">Reading the log…</p>
+        </div>
+        <button id="refresh">Refresh</button>
+      </section>
+      <div id="board" hidden>
+        <section class="paper">
+          <small>LAST SEVEN DAYS</small>
+          <h2>From visit to finding</h2>
+          <div id="numbers" class="numbers"></div>
+          <div class="cols">
+            <div>
+              <h3>Daily visits · UTC</h3>
+              <div id="trend"></div>
+            </div>
+            <div>
+              <h3>Research activity</h3>
+              <div id="activity"></div>
+            </div>
+          </div>
+          <p>
+            Visits and returns are browser events where counting is enabled. A researcher is a distinct
+            account that started a run. A completed run has at least one finished assignment. Submissions
+            count matched observations, comparisons, proposals, readings and research entries.
+          </p>
+        </section>
+        <section class="paper">
+          <small>LAST 24 HOURS</small>
+          <h2>Service health</h2>
+          <div id="health" class="numbers"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Requests</th>
+                  <th>4xx</th>
+                  <th>5xx</th>
+                  <th>Avg.</th>
+                  <th>p95</th>
+                  <th>Cache hits</th>
+                </tr>
+              </thead>
+              <tbody id="routes"></tbody>
+            </table>
+          </div>
+          <p id="usage"></p>
+          <details>
+            <summary>How we estimate cost</summary>
+            <p>
+              Approximate marginal USD before free allowances, using $0.30 per million requests, $0.001 per
+              million D1 rows read and $1 per million rows written. Excludes CPU, assets, background metrics,
+              operations, blocked visits, provider charges and subscriptions. D1 figures come from query
+              metadata. Latency measures Worker time to response headers, rounded up to the next bucket for
+              p95.
+            </p>
+          </details>
+        </section>
+        <section class="paper">
+          <small>OPERATOR CONTROLS</small>
+          <h2>Research access</h2>
+          <div id="controls"></div>
+          <form id="filter" class="row">
+            <div>
+              <label for="find">Filter lists by name, source or ID</label
+              ><input type="search" id="find" maxlength="80" autocomplete="off" />
+            </div>
+            <button>Filter</button><button type="reset">Clear</button>
+          </form>
+          <h3>Published contributions</h3>
+          <div id="content"></div>
+          <details open>
+            <summary>Publication holds</summary>
+            <div id="holds"></div>
+          </details>
+          <details>
+            <summary>Active agent grants</summary>
+            <div id="runs"></div>
+          </details>
+          <details>
+            <summary>Research accounts</summary>
+            <div id="people"></div>
+          </details>
+          <details>
+            <summary>Operator log</summary>
+            <div id="audit"></div>
+          </details>
+          <p>
+            Each list shows up to 100 records. The log shows the 30 latest actions. Private drafts and
+            credentials are excluded.
+          </p>
+        </section>
+      </div>
+    </main>
+    <dialog id="confirm">
+      <form>
+        <h2 id="title"></h2>
+        <p id="explain"></p>
+        <label
+          >Reason
+          <select id="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="privacy">Privacy</option>
+            <option value="spam">Spam</option>
+            <option value="safety">Safety</option>
+            <option value="budget">Budget</option>
+            <option value="recovery">Recovery</option>
+            <option value="test">Test</option>
+          </select></label
+        >
+        <p role="alert" id="error"></p>
+        <div class="row">
+          <button id="cancel" type="button">Cancel</button><button class="warn" id="submit">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
