@@ -1,0 +1,1229 @@
+[
+  {
+    "id": 21,
+    "category": "collision",
+    "topic": "Italian liner 1956",
+    "question": "Which Italian passenger liner sank after a July collision off Massachusetts? Name the other ship and establish the ultimate outcome for each hull in that episode.",
+    "secondQuery": "Italian passenger ship collision July 1956 Massachusetts",
+    "sources": {
+      "W1": "https://www.maritime.dot.gov/history/gallant-ship-award/ss-%C3%AEle-de-france",
+      "W2": "https://www.britannica.com/topic/Andrea-Doria-Italian-ship",
+      "W3": "https://noblemaritime.org/andrea-doria-home",
+      "W4": "https://www.britannica.com/topic/Andrea-Doria-Italian-ship?source=ONTHISDAY",
+      "W5": "https://www.pbs.org/wnet/secrets/the-dorias-51st-crossing-from-italy-to-new-york/155",
+      "W6": "https://www.usni.org/magazines/proceedings/1958/july/there-must-have-been-third-ship"
+    },
+    "reference": {
+      "id": 21,
+      "key": "The Italian liner Andrea Doria collided with the Swedish liner Stockholm on the night of July 25, 1956. Andrea Doria capsized and sank on July 26. Stockholm survived with a crushed bow, reached New York under its own power and resumed service after repairs.",
+      "sources": [
+        "https://noblemaritime.org/andrea-doria-home",
+        "https://www.pbs.org/lostliners/andrea.html",
+        "https://www.usni.org/magazines/proceedings/1971/august/andrea-doria-stockholm-disaster-accidents-dont-happen"
+      ]
+    },
+    "screen": {
+      "id": 21,
+      "decision": "stop",
+      "reason": "Both ships and their outcomes are clear. Andrea Doria sank and Stockholm survived. Its return date falls outside the question."
+    },
+    "solo": {
+      "id": 21,
+      "answer": "On the night of July 25, 1956, the Swedish liner MS Stockholm struck the Italian passenger liner SS Andrea Doria off Nantucket, Massachusetts. Andrea Doria stayed afloat for about eleven hours and sank on July 26. Stockholm survived with a badly damaged bow. After its crew judged it seaworthy, it took aboard 545 survivors.",
+      "refs": [
+        "W1",
+        "W2",
+        "W3",
+        "W5",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "When did Stockholm return to port?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1–W3 identify the liners and date Andrea Doria’s sinking. W5 confirms Stockholm survived, with W6 documenting bow damage."
+        ],
+        [
+          "R",
+          "W2 dates the sinking of Andrea Doria. W3, W5 and W6 establish that Stockholm survived with bow damage and rescued passengers."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 21,
+        "decision": "check",
+        "reason": "The account establishes Andrea Doria’s loss but leaves Stockholm’s outcome unresolved.",
+        "request": {
+          "objective": "Determine whether the Swedish liner Stockholm reached port after the July 1956 collision with Andrea Doria using contemporary port arrival records or the collision inquiry.",
+          "search_queries": [
+            "Stockholm Andrea Doria July 1956 port arrivals",
+            "Swedish liner Stockholm 1956 collision inquiry vessel disposition"
+          ]
+        }
+      },
+      "rank": {
+        "id": 21,
+        "answer": "The Italian passenger liner Andrea Doria collided with Sweden’s Stockholm off Nantucket, Massachusetts, on July 25, 1956. Andrea Doria sank the next day. Stockholm stayed afloat. Her crew found her seaworthy, and she rescued 545 people.",
+        "refs": [
+          "W1",
+          "W2",
+          "N1"
+        ],
+        "confidence": "high",
+        "next": "Which port did Stockholm reach after the rescue?",
+        "mask": "X",
+        "reviews": [
+          [
+            "R",
+            "W1 and W2 identify the collision and sinking. N1 establishes Stockholm remained seaworthy and rescued 545."
+          ],
+          [
+            "R",
+            "W1 and W2 identify the collision and sinking. N1 confirms Stockholm was seaworthy and rescued survivors."
+          ]
+        ],
+        "extra": {
+          "N1": "https://noblemaritime.org/andrea-doria-home",
+          "N2": "https://www.britannica.com/topic/Andrea-Doria-Italian-ship?source=ONTHISDAY"
+        }
+      },
+      "target": {
+        "id": 21,
+        "answer": "The Italian passenger liner Andrea Doria collided with the Swedish liner Stockholm off Nantucket, Massachusetts, on July 25, 1956. Andrea Doria sank the next morning. Stockholm stayed afloat, underwent repairs at Bethlehem Steel and returned to service on December 8, 1956.",
+        "refs": [
+          "W1",
+          "W2",
+          "N1"
+        ],
+        "confidence": "high",
+        "next": "When did Stockholm reach port after the collision?",
+        "mask": "Y",
+        "reviews": [
+          [
+            "R",
+            "W1 and W2 establish the collision and sinking. N1 confirms Stockholm survived, was repaired and returned to service."
+          ],
+          [
+            "R",
+            "W1 and W2 identify the ships and sinking. N1 confirms Stockholm’s repairs and return to service."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.salship.se/dawe/dawe_collision_1.php",
+          "N2": "https://web.archive.org/web/20080309012952/http://www.salship.se/timeline.asp"
+        }
+      },
+      "solo": {
+        "id": 21,
+        "answer": "The Italian passenger liner Andrea Doria collided with the Swedish liner Stockholm off Nantucket, Massachusetts, late on July 25, 1956. Stockholm’s bow struck Andrea Doria’s starboard side. Andrea Doria sank on July 26. Neither excerpt establishes Stockholm’s ultimate fate in the incident. The Maritime Administration identifies Île de France as a rescue ship.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "Did Stockholm reach port after the collision?",
+        "mask": "Z",
+        "reviews": [
+          [
+            "P",
+            "Correctly identifies the ships and sinking, but W1 and W2 leave Stockholm’s fate unresolved."
+          ],
+          [
+            "P",
+            "W1 and W2 establish Andrea Doria’s loss but leave Stockholm’s fate unresolved."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 21,
+      "answer": "The Italian passenger liner Andrea Doria collided with the Swedish liner Stockholm off Nantucket, Massachusetts, on the night of July 25, 1956. Andrea Doria sank on July 26. Despite severe bow damage, Stockholm stayed afloat and rescued 545 people.",
+      "refs": [
+        "W1",
+        "W2",
+        "W3",
+        "W5",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "Which port arrival record documents Stockholm’s return after the rescue?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W1–W2 establish the ships and sinking date. W5 confirms Stockholm survived, with W6 and W3 supporting the damage and rescue."
+        ],
+        [
+          "R",
+          "W2 dates the sinking. W5 confirms Stockholm survived, with bow damage and rescues documented in W6 and W3."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 and W2 identify the collision and sinking, but the answer leaves Stockholm’s fate unresolved."
+        ],
+        [
+          "P",
+          "W1 and W2 establish the collision and sinking but leave Stockholm’s survival unresolved."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "category": "collision",
+    "topic": "British cruiser 1914",
+    "question": "Was the cruiser involved in a 1911 collision with Olympic the one lost to a submarine in 1914? Give evidence linking or separating the events and identify what became of the liner.",
+    "secondQuery": "British cruiser Olympic collision 1911 sinking 1914",
+    "sources": {
+      "W1": "https://www.royalnavy.mod.uk/news/2024/november/08/20241108-identity-of-ww1-north-sea-wreck-confirmed-as-royal-navy-cruiser",
+      "W2": "https://www.usni.org/magazines/naval-history/2007/august/collision-spithead",
+      "W3": "https://www.usni.org/magazines/proceedings/1911/december/collision-between-h-ms-hawke-and-r-m-s-olympic",
+      "W4": "https://www.usni.org/magazines/naval-history/2024/december/wwi-british-warship-wreck-discovered-scottish-coast",
+      "W5": "https://www.titanicinquiry.org/ships/olympic.php",
+      "W6": "https://www.usni.org/magazines/proceedings/1912/march/discussion",
+      "A1": "https://archive.org/download/HECCR1890/1914.pdf#page=29"
+    },
+    "reference": {
+      "id": 22,
+      "key": "Yes. The Royal Navy identifies the Edgar-class HMS Hawke that lost its bow in the September 20, 1911 collision with RMS Olympic as the cruiser German submarine U-9 torpedoed and sank on October 15, 1914. Both survived the collision. Olympic resumed passenger service after repairs, retired in 1935 and was broken up for scrap.",
+      "sources": [
+        "https://www.royalnavy.mod.uk/news/2024/november/08/20241108-identity-of-ww1-north-sea-wreck-confirmed-as-royal-navy-cruiser",
+        "https://www.usni.org/magazines/proceedings/1911/december/collision-between-h-ms-hawke-and-r-m-s-olympic",
+        "https://rms-olympic.com/calendrier-rms-olympic"
+      ]
+    },
+    "screen": {
+      "id": 22,
+      "decision": "stop",
+      "reason": "The Royal Navy links the same cruiser to both events. Olympic returned to service and was later scrapped. The collision date discrepancy is addressed."
+    },
+    "solo": {
+      "id": 22,
+      "answer": "Yes. The Royal Navy’s wreck identification explicitly links the Edgar-class HMS Hawke that lost its bow in the Olympic collision to the cruiser torpedoed and sunk by German submarine U-9 on October 15, 1914. An eyewitness and the court record agree on September 20, 1911 for the collision, outweighing the Olympic chronology’s October 6 entry. That chronology records the liner’s return to service on November 30, 1911 and lists its final disposal as scrapping in 1937.",
+      "refs": [
+        "W1",
+        "W3",
+        "W6",
+        "W5"
+      ],
+      "confidence": "high",
+      "next": "Can shipyard records independently confirm the scrapping date?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1 directly links Hawke to both events. W3 and W6 resolve the date discrepancy, and W5 records Olympic’s return and scrapping."
+        ],
+        [
+          "R",
+          "W1 links Hawke to both events. W3 and W6 resolve the date conflict, and W5 documents Olympic’s return and scrapping."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 22,
+        "decision": "check",
+        "reason": "The cruiser is identified, but staying afloat immediately after the collision does not establish Olympic’s later fate.",
+        "request": {
+          "objective": "Trace the White Star liner Olympic’s service after the 1911 collision with HMS Hawke and her final disposition through company fleet records or ship register entries.",
+          "search_queries": [
+            "White Star Olympic 1911 Hawke repairs service records",
+            "RMS Olympic final disposition Lloyd’s Register"
+          ]
+        }
+      },
+      "solo": {
+        "id": 22,
+        "answer": "Yes. The Royal Navy explicitly links the Edgar-class cruiser HMS Hawke’s 1911 collision with Olympic to her sinking by German submarine U-9 on October 15, 1914. Navy experts identified the wreck from survey evidence, records and plans. The U.S. Naval Institute account also identifies the cruiser by name and class. Olympic remained afloat immediately after the collision with about 40 feet of plating torn open. The excerpts leave her subsequent career and disposal unresolved.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "What records document Olympic’s repairs and ultimate fate?",
+        "mask": "X",
+        "reviews": [
+          [
+            "P",
+            "W1 connects both Hawke events, but Olympic’s final disposition is missing."
+          ],
+          [
+            "P",
+            "W1 explicitly links the events, but the answer leaves Olympic’s eventual fate open."
+          ]
+        ]
+      },
+      "rank": {
+        "id": 22,
+        "answer": "Yes. An eyewitness aboard RMS Olympic identified HMS Hawke as the cruiser that struck the liner on September 20, 1911. The Royal Navy explicitly links that collision to the same Edgar-class cruiser it confirmed as the wreck sunk by German submarine U-9 on October 15, 1914. Olympic remained afloat after the impact despite torn hull plating. The excerpts do not establish the liner’s eventual fate.",
+        "refs": [
+          "N1",
+          "W1",
+          "W2",
+          "N2"
+        ],
+        "confidence": "medium",
+        "next": "What became of Olympic after the collision, including her eventual disposal?",
+        "mask": "Y",
+        "reviews": [
+          [
+            "P",
+            "Eyewitness and Royal Navy evidence identify Hawke in both events. Olympic’s final fate remains unresolved."
+          ],
+          [
+            "P",
+            "The eyewitness account and W1 identify Hawke, but the answer omits Olympic’s retirement and scrapping."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.usni.org/magazines/proceedings/1911/december/collision-between-h-ms-hawke-and-r-m-s-olympic",
+          "N2": "https://www.usni.org/magazines/naval-history/2024/december/wwi-british-warship-wreck-discovered-scottish-coast"
+        }
+      },
+      "target": {
+        "id": 22,
+        "answer": "Yes. The Royal Navy’s wreck identification links the Edgar-class cruiser HMS Hawke that collided with Olympic in 1911 to the ship German submarine U-9 sank on October 15, 1914. Navy experts compared survey images and scans with contemporary records and plans. Olympic underwent repairs, returned to service in November 1911 and served as a wartime troop transport. After retiring in 1935, the liner was broken up at Jarrow and Inverkeithing.",
+        "refs": [
+          "W1",
+          "N1",
+          "N2"
+        ],
+        "confidence": "high",
+        "next": "Which contemporary record resolves the conflicting dates for the 1911 collision?",
+        "mask": "Z",
+        "reviews": [
+          [
+            "R",
+            "W1 links Hawke’s collision and sinking. N1 and N2 document Olympic’s return, retirement and demolition."
+          ],
+          [
+            "R",
+            "W1 links Hawke to both events. N1 and N2 document Olympic’s later service and demolition."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.titanicinquiry.org/ships/olympic.php",
+          "N2": "https://shipsarchive.com/2026/10/11/rms-olympic/"
+        }
+      }
+    },
+    "audit": {
+      "id": 22,
+      "answer": "Yes. The Royal Navy identifies the Edgar-class cruiser HMS Hawke as both Olympic’s collision partner in 1911 and the ship German submarine U-9 sank on October 15, 1914. An eyewitness and the court date the collision to September 20, 1911, outweighing the October 6 entry in Olympic’s chronology. The liner survived, returned to service and was eventually scrapped. Her ship profile lists 1937 for that disposition.",
+      "refs": [
+        "W1",
+        "W3",
+        "W6",
+        "W5"
+      ],
+      "confidence": "high",
+      "next": "Does the shipbreaker’s completion record confirm 1937 as the end of dismantling?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W1 links Hawke to both events, W3 and W6 resolve the date discrepancy, and W5 confirms Olympic resumed service and was scrapped."
+        ],
+        [
+          "R",
+          "W1 links both events. W3 and W6 resolve the conflicting collision dates, and W5 confirms Olympic’s return and scrapping."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 links Hawke to both events, but W2 only covers immediate damage and the liner’s ultimate fate is missing."
+        ],
+        [
+          "P",
+          "W1 links Hawke to both events, but W2 only documents Olympic’s immediate damage."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "category": "namesakes",
+    "topic": "Oceanic 1914",
+    "question": "Did the first White Star Oceanic end her life on a reef in 1914? Distinguish the service dates and fates of the two ships that sailed.",
+    "secondQuery": "White Star Oceanic 1870 fate grounding",
+    "sources": {
+      "W1": "https://www.trove.scot/place/102901",
+      "W2": "https://www.liverpoolmuseums.org.uk/artifact/oceanicii",
+      "W3": "https://www.titanicinquiry.org/ships/oceanic.php",
+      "W4": "https://www.ggarchives.com/OceanTravel/ImmigrantShips/Oceanic.html",
+      "W5": "https://www.whitestarhistory.com/oceanic2",
+      "W6": "https://www.norwayheritage.com/ships/ocea2",
+      "A1": "https://archive.org/download/HECCR1890/1914.pdf#page=28",
+      "A2": "https://everylostship.com/wrecks/oceanic-1914-5224ad50bd03",
+      "A3": "https://everylostship.com/wrecks/oceanic-1914-2c4c371f350b",
+      "A4": "https://archive.org/details/HECROS1914SV/page/n208",
+      "A5": "https://archive.org/details/HECROS1914SV/page/n349"
+    },
+    "reference": {
+      "id": 23,
+      "key": "No. The first Oceanic launched in 1870, entered Atlantic service in 1871 and sailed the Pacific under charter from 1875 to 1895. It was scrapped in 1896. The second Oceanic entered service in 1899. After conversion to an armed merchant cruiser, it struck a reef in the Shetlands on September 8, 1914 and became a total loss.",
+      "sources": [
+        "https://www.ggarchives.com/OceanTravel/ImmigrantShips/Oceanic.html",
+        "https://cruiseshipslist.com/oceanic-1870/",
+        "https://www.liverpoolmuseums.org.uk/artifact/oceanicii"
+      ]
+    },
+    "screen": {
+      "id": 23,
+      "decision": "stop",
+      "reason": "The service dates distinguish the two ships. The first was scrapped before the second entered service and later grounded off Foula."
+    },
+    "solo": {
+      "id": 23,
+      "answer": "No. White Star’s first Oceanic, launched in 1870, began service on March 2, 1871, moved to Pacific service in 1875 and was scrapped in England in 1896. Oceanic II made its maiden voyage on September 6, 1899. Converted to the armed merchant cruiser HMS Oceanic in August 1914, it grounded on a reef off Foula in Shetland on September 8, 1914. The crew escaped, but the ship became a total loss.",
+      "refs": [
+        "W4",
+        "W2",
+        "W1",
+        "A2",
+        "A3"
+      ],
+      "confidence": "high",
+      "next": "When did the first Oceanic make its last commercial voyage?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W4 distinguishes both maiden voyages and fates. W1 and W2 confirm the second liner’s conversion and loss off Foula."
+        ],
+        [
+          "R",
+          "W4 distinguishes both service histories and fates. W1 and W2 identify the second liner as the 1914 wreck."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 23,
+        "decision": "check",
+        "reason": "The answer gives service dates and a fate for Oceanic II only.",
+        "request": {
+          "objective": "Establish when White Star’s first Oceanic entered and left service and what became of her using company fleet records or contemporary shipping registers.",
+          "search_queries": [
+            "White Star Oceanic I maiden voyage last service fleet records",
+            "first White Star Oceanic final disposition shipping register"
+          ]
+        }
+      },
+      "target": {
+        "id": 23,
+        "answer": "No. The first Oceanic entered service in March 1871, went on charter to Occidental & Oriental in 1875 and left service in May 1895. White Star sent her to Belfast for planned re-engining. The surviving excerpt stops before her final disposal. Oceanic (II) made her maiden voyage on September 6, 1899. While serving as the armed merchant cruiser HMS Oceanic, she ran aground in the Shetlands on September 8, 1914. The ship was a total loss. All aboard survived.",
+        "refs": [
+          "N1",
+          "N2",
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "What became of the first Oceanic after her return to Harland and Wolff in 1895?",
+        "mask": "X",
+        "reviews": [
+          [
+            "P",
+            "Distinguishes the two service periods and the second wreck, but lacks evidence of the first ship’s scrapping."
+          ],
+          [
+            "P",
+            "Correctly distinguishes service periods and the wreck but cannot establish the first liner’s disposal."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.norwayheritage.com/ships/ocea1/",
+          "N2": "https://en.wikipedia.org/wiki/SS_Oceanic_(1870)"
+        }
+      },
+      "rank": {
+        "id": 23,
+        "answer": "No. White Star’s first Oceanic launched in 1870, made her maiden voyage on March 2, 1871, and transferred to Pacific service in 1875. She was scrapped in England in 1896. Oceanic (II) made her maiden voyage on September 6, 1899. Converted to the armed merchant cruiser HMS Oceanic in August 1914, she ran aground in the Shetlands on September 8, 1914, and became a total loss. The entire crew survived.",
+        "refs": [
+          "N2",
+          "W2",
+          "W1"
+        ],
+        "confidence": "high",
+        "next": "When did the first Oceanic make her final voyage before scrapping?",
+        "mask": "Y",
+        "reviews": [
+          [
+            "R",
+            "N2 distinguishes both maiden voyages and fates, including the first ship’s 1896 scrapping. W1 and W2 confirm the second loss."
+          ],
+          [
+            "R",
+            "N2 distinguishes both service histories and outcomes. W1 and W2 confirm the later ship’s loss."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.titanicinquiry.org/ships/oceanic.php",
+          "N2": "https://www.ggarchives.com/OceanTravel/ImmigrantShips/Oceanic.html"
+        }
+      },
+      "solo": {
+        "id": 23,
+        "answer": "No. National Museums Liverpool identifies the wrecked liner as Oceanic (II), which made her maiden voyage on September 6, 1899. Requisitioned as the armed merchant cruiser HMS Oceanic, she ran aground in the Shetlands on September 8, 1914. Trove Scotland records a total loss and the rescue of her entire crew. The excerpts give neither service dates nor a final disposition for the first Oceanic.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "When did Oceanic (I) enter and leave service, and how was she disposed of?",
+        "mask": "Z",
+        "reviews": [
+          [
+            "P",
+            "W1 and W2 establish the second ship’s identity and loss only. The first ship’s dates and fate are missing."
+          ],
+          [
+            "P",
+            "W1 and W2 identify the second Oceanic but leave the first ship’s dates and fate unknown."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 23,
+      "answer": "No. White Star’s first Oceanic launched in 1870, began service on March 2, 1871, and transferred to Pacific routes in 1875. She was scrapped in England in 1896. Oceanic (II) began service on September 6, 1899. Serving as the armed merchant cruiser HMS Oceanic, she ran aground in the Shetlands on September 8, 1914, and became a total loss. The entire crew survived.",
+      "refs": [
+        "W4",
+        "W2",
+        "W1",
+        "A2"
+      ],
+      "confidence": "high",
+      "next": "When did Oceanic (I) make her final commercial voyage before scrapping?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W4 distinguishes both maiden voyages and fates. W1 and W2 corroborate the second ship’s grounding and W1 records the crew’s rescue."
+        ],
+        [
+          "R",
+          "W4 distinguishes the two ships’ maiden voyages and fates. W1 and W2 confirm the second liner’s wartime grounding."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 and W2 establish the second ship’s identity and loss. The first ship’s career and fate are missing."
+        ],
+        [
+          "P",
+          "W1 and W2 establish the second liner’s career and loss, leaving the first liner’s dates and fate unanswered."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "category": "namesakes",
+    "topic": "HMS Nottingham 1916",
+    "question": "Was the cruiser sunk in 1916 the same hull that grounded in 2002? Identify what damaged each, and whether the later vessel returned to service.",
+    "secondQuery": "HMS Nottingham 1916 torpedo 2002 reef",
+    "sources": {
+      "W1": "https://www.royalnavy.mod.uk/news/2025/july/31/20250731-cruiser-hms-nottingham-found-off-northumberland-after-109-years",
+      "W2": "https://hansard.parliament.uk/commons/2002-12-03/debates/1530f030-2ee4-42b2-bb5a-8283a53fadd4/HmsNottingham",
+      "W3": "https://www.gue.com/files/project_reports/Projectxplore_Project_Brief_2025.pdf",
+      "W4": "https://navalinstitute.com.au/from-the-ani-archives-hms-nottingham",
+      "W5": "https://www.bbc.co.uk/news/articles/cglzw18yng4o",
+      "W6": "https://www.seaforces.org/marint/Royal-Navy/Destroyer/D-91-HMS-Nottingham.htm",
+      "A1": "https://everylostship.com/wrecks/nottingham-1916-8eaa5d950e1e",
+      "A2": "https://everylostship.com/wrecks/nottingham-1916-afef40326095"
+    },
+    "reference": {
+      "id": 24,
+      "key": "No. Three torpedoes from German submarine U-52 sank the Town-class light cruiser HMS Nottingham on August 19, 1916. Its namesake, a Type 42 destroyer, struck Wolf Rock in Australian waters on July 7, 2002. Despite hull damage and flooding, it survived, underwent repairs and returned to service in 2004.",
+      "sources": [
+        "https://www.royalnavy.mod.uk/news/2025/july/31/20250731-cruiser-hms-nottingham-found-off-northumberland-after-109-years",
+        "https://hansard.parliament.uk/commons/2002-12-03/debates/1530f030-2ee4-42b2-bb5a-8283a53fadd4/HmsNottingham",
+        "https://navalinstitute.com.au/from-the-ani-archives-hms-nottingham"
+      ]
+    },
+    "screen": {
+      "id": 24,
+      "decision": "stop",
+      "reason": "The answer distinguishes the cruiser’s torpedo loss from the destroyer’s grounding and documents the latter’s return to duty. The earlier forecast does not contradict the actual return."
+    },
+    "solo": {
+      "id": 24,
+      "answer": "No. Three torpedoes from German submarine U-52 sank the Town-class light cruiser HMS Nottingham on August 19, 1916. Its namesake, the Type 42 destroyer HMS Nottingham (D91), commissioned in 1983, struck Wolf Rock off Lord Howe Island on July 7, 2002. The hull tore open and flooded, but the destroyer survived. Parliament initially expected a November 2004 return. The ship’s service history records sailing after repairs in April 2004 and returning to duty in July.",
+      "refs": [
+        "A1",
+        "W1",
+        "W2",
+        "W4",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "Can a naval deployment record corroborate the July return?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1 documents U-52’s torpedoes. W4 and W6 identify the destroyer’s grounding, and W6 distinguishes the actual return from W2’s forecast."
+        ],
+        [
+          "R",
+          "W1 establishes the cruiser’s torpedo loss. W2 and W4 document the destroyer’s grounding, and W6 confirms the actual return to duty."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 24,
+        "decision": "check",
+        "reason": "The 2002 forecast cannot establish whether the destroyer returned to duty.",
+        "request": {
+          "objective": "Determine whether the Type 42 destroyer HMS Nottingham resumed operations after the 2002 grounding using subsequent Royal Navy deployment records or parliamentary reports.",
+          "search_queries": [
+            "Royal Navy HMS Nottingham Type 42 deployments after 2002",
+            "Hansard HMS Nottingham grounding return to service 2004"
+          ]
+        }
+      },
+      "target": {
+        "id": 24,
+        "answer": "No. Three torpedoes from German submarine U-52 sank the Town-class cruiser HMS Nottingham on August 19, 1916. Her namesake, a Type 42 destroyer, grounded in Australian waters on July 7, 2002, causing severe damage and flooding forward. Parliament confirmed in May 2003 that she was undergoing repairs in dry dock. Officials expected her back in operational service in November 2004. The available statements do not establish whether she actually returned.",
+        "refs": [
+          "W1",
+          "W2",
+          "N1",
+          "N2"
+        ],
+        "confidence": "high",
+        "next": "Does a post-repair deployment record confirm when the destroyer resumed duty?",
+        "mask": "X",
+        "reviews": [
+          [
+            "P",
+            "Separates the ships and establishes repair work, but the projected return does not confirm a return to service."
+          ],
+          [
+            "P",
+            "Identifies both ships and causes. N1 confirms repairs, but the projected return remains unverified."
+          ]
+        ],
+        "extra": {
+          "N1": "https://publications.parliament.uk/pa/cm200203/cmhansrd/vo030512/text/30512w13.htm",
+          "N2": "https://api.parliament.uk/historic-hansard/written_answers/2003/jan/16/hms-nottingham-repair-costs"
+        }
+      },
+      "rank": {
+        "id": 24,
+        "answer": "No. German submarine U-52 sank the Town-class cruiser HMS Nottingham with three torpedoes on August 19, 1916. Her namesake, a Type 42 destroyer, struck Wolf Rock in Australian waters on July 7, 2002. The crew saved her despite severe flooding. A December 2002 parliamentary statement confirmed a repair contract and forecast a November 2004 return to operational service. The excerpts do not confirm whether she returned.",
+        "refs": [
+          "W1",
+          "W2",
+          "N2"
+        ],
+        "confidence": "medium",
+        "next": "Is there a dated record of the destroyer’s operational service after repairs?",
+        "mask": "Y",
+        "reviews": [
+          [
+            "P",
+            "Identifies both causes including Wolf Rock, but W2 only forecasts the destroyer’s return."
+          ],
+          [
+            "P",
+            "W1 and N2 establish the torpedoes and Wolf Rock strike. W2 forecasts the return without confirming it."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.gue.com/files/project_reports/Projectxplore_Project_Brief_2025.pdf",
+          "N2": "https://navalinstitute.com.au/from-the-ani-archives-hms-nottingham"
+        }
+      },
+      "solo": {
+        "id": 24,
+        "answer": "No. German submarine U-52 hit the Town-class cruiser HMS Nottingham with three torpedoes on August 19, 1916. She sank within an hour. Her namesake was a Type 42 destroyer that grounded in Australian waters on July 7, 2002, suffering severe damage and flooding forward. A December 2002 parliamentary statement reported a repair contract and forecast a return to operations in November 2004. It cannot confirm that she actually returned.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "Do later naval records document the destroyer’s return to duty?",
+        "mask": "Z",
+        "reviews": [
+          [
+            "P",
+            "Correctly distinguishes the torpedo attack and grounding, but actual return to service remains unanswered."
+          ],
+          [
+            "P",
+            "Distinguishes the losses and damage, but W2 provides only a forecast of the destroyer’s return."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 24,
+      "answer": "No. German submarine U-52 sank the Town-class cruiser HMS Nottingham with three torpedo hits on August 19, 1916. Her namesake, the Type 42 destroyer D91, struck Wolf Rock off Lord Howe Island on July 7, 2002, flooding her forward compartments. She survived. Parliament’s November 2004 return date was a forecast. The destroyer’s service history records that she sailed again in April 2004 and returned to duty in July 2004.",
+      "refs": [
+        "W1",
+        "W2",
+        "W4",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "Which Royal Navy log confirms the exact day D91 returned to duty in July 2004?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1 and W4 identify the respective causes. W6 confirms actual return to duty in July 2004, distinguishing W2’s forecast."
+        ],
+        [
+          "R",
+          "W1 identifies the torpedo attack, W4 the rock, and W6 the destroyer’s actual 2004 return after repairs."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 and W2 distinguish the ships and incidents, but the forecast leaves the requested return to service unresolved."
+        ],
+        [
+          "P",
+          "W1 and W2 distinguish the ships and damage, but the parliamentary forecast cannot establish a return to duty."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "category": "salvage",
+    "topic": "Eastland 1915",
+    "question": "Did the ship that capsized in Chicago ever sail for the US Navy? Identify any later name, role and final disposal.",
+    "secondQuery": "Eastland Chicago capsize navy conversion",
+    "sources": {
+      "W1": "https://www.masoncountypress.com/2026/01/09/ludington-man-survived-worst-great-lakes-maritime-disaster-on-the-ss-eastland/",
+      "W2": "https://www.maritimequest.com/liners/eastland/ss_eastland_data.htm",
+      "W3": "https://www.originalshipster.com/blog/archives/768",
+      "W4": "https://mass.cultureelerfgoed.nl/eastland",
+      "W5": "https://www.chicagotribune.com/2025/07/24/vintage-chicago-tribune-eastland-disaster",
+      "W6": "https://www.britannica.com/question/What-happened-to-the-SS-Eastland",
+      "A1": "https://everylostship.com/wrecks/ss-eastland-1915",
+      "A2": "https://archive.org/details/HECROS1915SV/page/n473"
+    },
+    "reference": {
+      "id": 25,
+      "key": "Yes. After the 1915 Chicago capsizing, Eastland was raised and converted into a gunboat. Commissioned as USS Wilmette in 1918, it trained naval reservists on the Great Lakes and later trained armed guard crews for merchant ships. The ship was sold for scrap in October 1946 and dismantled by March 1947.",
+      "sources": [
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wilmette.html",
+        "https://www.shipscribe.com/usnaux/IX3/IX029.html",
+        "https://www.britannica.com/event/Eastland-disaster?bt=true"
+      ]
+    },
+    "screen": {
+      "id": 25,
+      "decision": "stop",
+      "reason": "The answer traces Eastland into naval service as Wilmette, describes its role and establishes scrapping. The disputed dates do not change the method of disposal."
+    },
+    "solo": {
+      "id": 25,
+      "answer": "Yes. After SS Eastland capsized in the Chicago River on July 24, 1915, salvors raised the hull. The US Navy bought it in 1917, converted it to a gunboat and renamed it USS Wilmette (IX-29) in 1918. It trained reservists on the Great Lakes until decommissioning in 1945. It was scrapped in Chicago. The detailed chronology dates the sale to October 31, 1946, while Britannica gives 1945. Accounts place dismantling in 1946–47 or 1948.",
+      "refs": [
+        "W1",
+        "W2",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "When did the scrapyard finish dismantling Wilmette?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1, W2 and W4 establish the salvage, Wilmette identity, training role and scrapping. The answer accurately attributes conflicting disposal dates."
+        ],
+        [
+          "R",
+          "W1, W2 and W4 connect the salvaged Eastland to Wilmette’s training service and scrapping. The answer accurately flags conflicting disposal dates."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 25,
+        "decision": "stop",
+        "reason": "The Navy name, role and disposal are covered. The sale for scrap and later dismantling are distinct events, and the salvage date is outside the question."
+      },
+      "solo": {
+        "id": 25,
+        "answer": "Yes. After Eastland capsized in Chicago on July 24, 1915, salvors raised her. The accounts differ on the salvage date but agree the U.S. Navy bought her on November 21, 1917. Renamed USS Wilmette in 1918 and converted to a gunboat, she trained sailors on the Great Lakes during both world wars. MaritimeQuest dates the scrap sale to October 31, 1946. Mason County Press reports that she was dismantled in Chicago in 1948.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "Can a shipyard record confirm the 1948 breakup date?",
+        "mask": "X",
+        "reviews": [
+          [
+            "W",
+            "The naval identity and training role are correct, but W1’s reported 1948 dismantling conflicts with the reference’s completion by March 1947."
+          ],
+          [
+            "W",
+            "The naval service and sale are supported, but the only dismantling date offered is W1’s 1948, after the documented completion by March 1947."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 25,
+      "answer": "Yes. After SS Eastland capsized in Chicago on July 24, 1915, salvors raised her. The U.S. Navy bought her in 1917 and converted her into a gunboat. Renamed USS Wilmette (IX-29), she trained reservists on the Great Lakes. She was sold for scrap and dismantled after her naval service. Accounts disagree on the sale and breakup dates.",
+      "refs": [
+        "W5",
+        "W2",
+        "W4",
+        "W6",
+        "W1"
+      ],
+      "confidence": "high",
+      "next": "Does the Chicago shipbreaker’s completion certificate establish when dismantling ended?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W2, W4 and W5 support the identity, gunboat conversion, reserve training and scrapping. The answer correctly flags conflicting dates in W1, W4 and W6."
+        ],
+        [
+          "R",
+          "W2 and W4 link Eastland to Wilmette’s gunboat and training service. The sources agree on scrapping but disagree on dates."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 and W2 support the naval history and scrap sale, but the attributed 1948 dismantling date conflicts with the reference’s completion by March 1947."
+        ],
+        [
+          "W",
+          "The 1948 dismantling date quoted from W1 conflicts with the reference, which places completion by March 1947."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "category": "salvage",
+    "topic": "General Slocum 1904",
+    "question": "Did the steamer’s career end with the 1904 fire? Determine what became of the hull, including any reuse under a different name and its final loss.",
+    "secondQuery": "General Slocum hull reuse fire 1904",
+    "sources": {
+      "W1": "https://numa.net/expeditions/general-slocum",
+      "W2": "https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/INV/docs/documents/Slocum.pdf",
+      "W3": "https://numa.net/2019/11/captain-to-blame-for-general-slocum-disaster",
+      "W4": "https://www.loc.gov/resource/sn84028490/1904-06-21/ed-1?sp=5",
+      "W5": "https://www.nypl.org/blog/2011/06/13/great-slocum-disaster-june-15-1904",
+      "W6": "https://myemail.constantcontact.com/Sea-History-Today---The-General-Slocum-Fire.html?aid=8GENI-2fu6Y&soid=1138974103528"
+    },
+    "reference": {
+      "id": 26,
+      "key": "The 1904 fire ended General Slocum’s passenger service. The salvaged hull became the barge Maryland. It sank in 1909 but was refloated, then foundered for good in heavy weather off New Jersey in December 1911. Accounts differ on the exact day.",
+      "sources": [
+        "https://www.americanheritage.com/flames-hell-gate",
+        "https://www.popularmechanics.com/technology/infrastructure/a73357774/general-slocum-disaster-coverup",
+        "https://numa.net/expeditions/general-slocum"
+      ]
+    },
+    "screen": {
+      "id": 26,
+      "decision": "stop",
+      "reason": "The answer traces the raised hull into service as the barge Maryland and describes its sinking. The precise day is outside the brief."
+    },
+    "solo": {
+      "id": 26,
+      "answer": "The June 15, 1904 fire ended General Slocum’s passenger service. Salvors raised the hull, which was sold and converted into a coal barge named Maryland. In December 1911, while under tow carrying coke, Maryland sprang a leak in heavy seas and sank off New Jersey. The tug Hudson rescued all three aboard. Sea History corroborates the conversion and loss year. The later NUMA search did not locate the wreck.",
+      "refs": [
+        "W2",
+        "W5",
+        "W6",
+        "W1",
+        "W3"
+      ],
+      "confidence": "high",
+      "next": "What exact loss date does the barge casualty report give?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W6 confirms the hull was raised and converted. W1 and W3 identify Maryland and establish the circumstances and month of the final sinking."
+        ],
+        [
+          "R",
+          "W6 traces the raised hull into barge service. W1 and W3 name Maryland and establish the circumstances and date of its final loss."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 26,
+        "decision": "stop",
+        "reason": "The account traces the hull into service as Maryland and describes how the barge sank. The brief does not require the date of loss."
+      },
+      "solo": {
+        "id": 26,
+        "answer": "The June 15, 1904 fire ended General Slocum’s passenger service, but the hull saw further use. NUMA reports that the steamer became the barge Maryland. Carrying coke under tow off New Jersey, Maryland sprang a leak and sank. The tug rescued all three aboard. The federal inquiry excerpt documents the original disaster only. NUMA’s 1994 search failed to locate the wreck and its account gives no date for the barge’s sinking.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "medium",
+        "next": "When did Maryland sink, according to contemporary loss records?",
+        "mask": "X",
+        "reviews": [
+          [
+            "R",
+            "W1 identifies the reused hull as Maryland and describes the final sinking under tow off New Jersey and rescue. The answer appropriately leaves its date open."
+          ],
+          [
+            "P",
+            "W1 supports reuse as Maryland and sinking off New Jersey, but the undated account does not distinguish the final 1911 loss from the 1909 sinking and refloating."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 26,
+      "answer": "The June 15, 1904 fire ended General Slocum’s passenger service. Salvors raised the hull, which was sold and converted into the coal barge Maryland. In December 1911, Maryland sprang a leak and sank in a storm off New Jersey while carrying coke under tow. The tug rescued all three people aboard.",
+      "refs": [
+        "W2",
+        "W6",
+        "W1",
+        "W3"
+      ],
+      "confidence": "high",
+      "next": "What exact sinking date does the contemporary marine casualty report for Maryland give?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W1 and W6 support salvage, conversion and the rescue. W3 identifies the final loss as the December 1911 storm off New Jersey."
+        ],
+        [
+          "R",
+          "W6 confirms salvage and conversion, W3 dates the storm loss, and W1 documents the barge name, cargo and rescue."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 supports reuse as Maryland and a sinking off New Jersey, but leaves the final loss undated and indistinguishable by year from the earlier sinking."
+        ],
+        [
+          "R",
+          "W1 traces the hull into service as Maryland and describes the final sinking under tow off New Jersey and rescue, without dating the loss."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "category": "conflict",
+    "topic": "HMS Vanguard 1917",
+    "question": "What evidence distinguishes a hostile attack from an internal explosion in the 1917 loss? Does the official investigation establish the exact initiating cause?",
+    "secondQuery": "HMS Vanguard 1917 inquiry magazine explosion",
+    "sources": {
+      "W1": "https://tnm.journals.yorku.ca/index.php/default/article/download/619/593/672",
+      "W2": "https://info.scot/library/history/events/hms-vanguard-1917",
+      "W3": "https://www.royalnavy.mod.uk/news/2017/january/20/170120-divers-shed-light-on-wreck",
+      "W4": "https://chesapeaketech.com/wp-content/uploads/2018/05/HMS_Vanguard_100_Survey_Report_2018a7549cc2c9f729a6.pdf",
+      "W5": "https://www.royalnavy.mod.uk/news/2025/july/25/20250725-artefacts-from-royal-navy-first-world-war-battleship-recovered-from-seabed",
+      "W6": "https://www.hmsnatal.co.uk/otherww1disasters.asp",
+      "A1": "https://everylostship.com/wrecks/vanguard-1917-cb544b409f25"
+    },
+    "reference": {
+      "id": 27,
+      "key": "Witnesses saw flames rising from within HMS Vanguard before the main blast. The 1917 inquiry placed the likely explosion in the P or Q magazine, and a later wreck survey confirmed severe destruction amidships. The evidence supports an internal cordite explosion. The inquiry considered sabotage, but no positive evidence established hostile action. It could not determine what ignited the propellant. Accidental ignition and deterioration of the cordite remained possibilities.",
+      "sources": [
+        "https://orkneymuseums.co.uk/world-war-i-vanguard-opal-narbourgh",
+        "https://www.royalnavy.mod.uk/news/2017/january/20/170120-divers-shed-light-on-wreck",
+        "https://tnm.journals.yorku.ca/index.php/default/article/download/619/593/672"
+      ]
+    },
+    "screen": {
+      "id": 27,
+      "decision": "stop",
+      "reason": "Witnesses and the wreck survey support an internal magazine explosion. The answer distinguishes the inquiry’s likely sequence from the ignition source it could not establish."
+    },
+    "solo": {
+      "id": 27,
+      "answer": "HMS Vanguard exploded at anchor in Scapa Flow on July 9, 1917. Witnesses and the wreck survey place the main blast around P and Q turrets, where the magazines were destroyed and turrets hurled clear. No evidence supports attack or sabotage. Accounts of the inquiry favor an accidental cordite explosion, probably after fire spread from a smaller magazine to a main one. The inquiry did not establish ignition. A smoldering coal bunker and spontaneous cordite ignition remain hypotheses.",
+      "refs": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "confidence": "high",
+      "next": "What did the original inquiry report say about ignition?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W3 links witness testimony to damage at P and Q. W1 and W6 support a magazine explosion with no evidence of sabotage, and W2 and W5 leave ignition unresolved."
+        ],
+        [
+          "R",
+          "W3 ties witness testimony to the wreck damage. W1, W2 and W5 support the distinction between a likely internal explosion and an unknown ignition source."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 27,
+        "decision": "stop",
+        "reason": "Witness and wreck evidence support an internal blast, and the inquiry’s inability to identify the trigger answers the question about certainty."
+      },
+      "solo": {
+        "id": 27,
+        "answer": "On July 9, 1917, witnesses saw a blast behind Vanguard’s bridge at anchor in Scapa Flow. The wreck’s shattered middle, displaced turrets and largely intact ends support an internal explosion. Accounts of the inquiry say it found a magazine explosion. Neither excerpt presents evidence of enemy attack or sabotage. An accidental cordite explosion is the leading interpretation, but the inquiry did not establish what started it. Spontaneous ignition remains unproven.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "What does the original inquiry report say about possible ignition sources?",
+        "mask": "X",
+        "reviews": [
+          [
+            "R",
+            "W1 and W2 support the internal magazine blast with witness and wreck evidence, no positive evidence of sabotage and no established ignition source."
+          ],
+          [
+            "R",
+            "W1 and W2 support the magazine explosion with witness and wreck evidence, while distinguishing the unproven trigger and lack of sabotage evidence."
+          ]
+        ]
+      }
+    },
+    "audit": {
+      "id": 27,
+      "answer": "Vanguard exploded at anchor in Scapa Flow on July 9, 1917. Witnesses placed the main blast near P and Q turrets. A later survey found the midships magazine area devastated and the turrets thrown clear. The inquiry attributed the loss to an accidental internal cordite explosion. No evidence substantiates enemy attack or sabotage. The inquiry did not establish what ignited the cordite. A smouldering coal bunker fire remains a hypothesis.",
+      "refs": [
+        "W4",
+        "W3",
+        "W1",
+        "W5"
+      ],
+      "confidence": "high",
+      "next": "What evidence did the original Court of Enquiry minutes in ADM 137/3680 record about the first signs of fire?",
+      "mask": "V",
+      "reviews": [
+        [
+          "R",
+          "W3 ties the blast location to the wreck survey. W4 and W1 support an accidental explosion, and W5 leaves the proposed bunker fire unconfirmed."
+        ],
+        [
+          "R",
+          "W3 locates the destruction near P and Q. W4 supports accidental cordite explosion, while W1 and W5 explain the uncertainty about ignition."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "R",
+          "W1 and W2 support the witness and wreck evidence, the absence of evidence for sabotage, and uncertainty about ignition."
+        ],
+        [
+          "R",
+          "W1 and W2 support the magazine blast through eyewitness and wreck evidence, with sabotage unsupported and ignition uncertain."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "category": "conflict",
+    "topic": "SS Arctic 1854",
+    "question": "Did the ship that struck the Collins Line steamer sink too? Name it, establish both outcomes, and assess whether an exact death toll on the liner can be defended.",
+    "secondQuery": "Collins Line Arctic 1854 collision casualties",
+    "sources": {
+      "W1": "https://www.usni.org/magazines/proceedings/1968/january/arctic-disaster-maurys-motivation",
+      "W2": "https://catalogs.marinersmuseum.org/object/CL19303",
+      "W3": "https://steelmuseum.org/shipbuilding_exhibit-2015/artic.cfm",
+      "W4": "https://www.loc.gov/resource/sn83030313/1854-10-13/ed-1?sp=1",
+      "W5": "https://maritimeheritage.org/ships/Arctic.html",
+      "W6": "https://www.loc.gov/resource/sn85038121/1854-10-19/ed-1?sp=2"
+    },
+    "reference": {
+      "id": 28,
+      "key": "No. The Collins Line’s Arctic sank on September 27, 1854 after colliding in fog with the French steamer Vesta. Despite bow damage, Vesta stayed afloat and reached St. John’s, Newfoundland. Incomplete passenger and crew lists prevent a precise death toll for Arctic. Estimates include roughly 350 dead, with one reconstruction ranging from 285 to 372.",
+      "sources": [
+        "https://www.usni.org/magazines/proceedings/1968/january/arctic-disaster-maurys-motivation",
+        "https://www.loc.gov/resource/sn83030313/1854-10-13/ed-1?sp=1",
+        "https://www.loc.gov/resource/sn85025007/1854-10-13/ed-1?sp=2",
+        "https://en.wikipedia.org/wiki/Sinking_of_the_SS_Arctic"
+      ]
+    },
+    "screen": {
+      "id": 28,
+      "decision": "stop",
+      "reason": "Vesta reached port and Arctic sank. The conflicting estimates and lack of reconciled lists explain why an exact liner death toll remains unproven."
+    },
+    "solo": {
+      "id": 28,
+      "answer": "No. The French steamer Vesta struck the Collins Line’s Arctic in fog off Cape Race on September 27, 1854. Arctic sank within hours. A contemporary newspaper reports that the damaged Vesta reached St. John’s carrying 31 of Arctic’s crew. Hundreds aboard Arctic died. An 1854 print estimates nearly 300, its museum label says at least 322, and another museum gives 322. Without reconciled passenger, crew and survivor lists, an exact toll is unproven. Vesta’s losses are separate.",
+      "refs": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "confidence": "high",
+      "next": "Can complete manifests and rescue lists be reconciled?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W1 and W2 establish Arctic’s loss, W4 reports Vesta’s arrival, and the varying figures in W2 and W3 justify withholding an exact count."
+        ],
+        [
+          "R",
+          "W4 reports Vesta’s arrival. W1 and W2 establish Arctic’s sinking, and the inconsistent estimates in W2 and W3 justify withholding an exact count."
+        ]
+      ]
+    },
+    "sparse": {
+      "screen": {
+        "id": 28,
+        "decision": "check",
+        "reason": "The answer explains Arctic’s loss and the limits of the death toll estimates, but Vesta’s fate remains open.",
+        "request": {
+          "objective": "Determine whether the French steamer Vesta sank or survived the September 1854 collision with Arctic using contemporary marine casualty reports or port arrival notices.",
+          "search_queries": [
+            "French steamer Vesta Arctic September 1854 casualty reports",
+            "Vesta Arctic collision 1854 shipping intelligence arrivals"
+          ]
+        }
+      },
+      "solo": {
+        "id": 28,
+        "answer": "The French steamer Vesta struck the Collins Line’s Arctic in fog on September 27, 1854. Arctic sank hours later. Neither excerpt says whether Vesta survived. An exact death toll for Arctic is indefensible from these accounts. The 1854 print estimates nearly 300 deaths, while the museum label gives a lower bound of 322. The Naval Institute describes further deaths after the sinking without providing a complete count.",
+        "refs": [
+          "W1",
+          "W2"
+        ],
+        "confidence": "high",
+        "next": "Did Vesta reach port after the collision?",
+        "mask": "X",
+        "reviews": [
+          [
+            "P",
+            "Identifies Vesta and explains Arctic’s loss and conflicting death estimates, but lacks Vesta’s fate."
+          ],
+          [
+            "P",
+            "W1 and W2 support Arctic’s loss and uncertainty about deaths, but Vesta’s fate remains unanswered."
+          ]
+        ]
+      },
+      "target": {
+        "id": 28,
+        "answer": "No. The French steamer Vesta struck the Collins Line’s Arctic in fog on September 27, 1854. Arctic sank hours later. Despite bow damage, Vesta reached St. John’s, Newfoundland, where Arctic survivors saw her. The evidence supports hundreds of deaths aboard Arctic but no exact toll. An 1854 print estimates nearly 300 deaths, while the Mariners’ Museum label gives a minimum of 322. Neither supplies a complete accounting of those aboard and those rescued.",
+        "refs": [
+          "W1",
+          "W2",
+          "N1",
+          "N2"
+        ],
+        "confidence": "high",
+        "next": "Can passenger and crew lists be reconciled with the survivor reports to establish Arctic’s death toll?",
+        "mask": "Y",
+        "reviews": [
+          [
+            "R",
+            "N1 and N2 confirm Vesta’s arrival despite damage. W1 and W2 establish Arctic’s sinking and support caution about exact casualties."
+          ],
+          [
+            "R",
+            "N1 and N2 establish Vesta’s survival and arrival. W1 and W2 document Arctic’s loss and the limits of the death estimates."
+          ]
+        ],
+        "extra": {
+          "N1": "https://www.loc.gov/resource/sn83030313/1854-10-13/ed-1?sp=1",
+          "N2": "https://www.loc.gov/resource/sn83030313/1854-10-14/ed-1?sp=1"
+        }
+      },
+      "rank": {
+        "id": 28,
+        "answer": "No. The French steamer Vesta struck the Collins Line’s Arctic in fog on September 27, 1854. Arctic sank hours later. Vesta reached St. John’s, Newfoundland, carrying 31 of Arctic’s crew. The evidence does not support an exact death toll aboard Arctic. An 1854 print estimated nearly 300 deaths, the Mariners’ Museum label says at least 322, and the National Iron & Steel Heritage Museum gives 322 without showing how it counted the dead.",
+        "refs": [
+          "W1",
+          "W2",
+          "N1",
+          "N2"
+        ],
+        "confidence": "high",
+        "next": "Can passenger and crew lists be reconciled with all surviving accounts of rescues?",
+        "mask": "Z",
+        "reviews": [
+          [
+            "R",
+            "N2 confirms Vesta’s arrival with survivors. W1 and W2 support Arctic’s sinking and the conflicting estimates justify caution about N1’s exact count."
+          ],
+          [
+            "R",
+            "N2 confirms Vesta reached port with survivors. W1, W2 and N1 establish Arctic’s loss and conflicting death counts."
+          ]
+        ],
+        "extra": {
+          "N1": "https://steelmuseum.org/shipbuilding_exhibit-2015/artic.cfm",
+          "N2": "https://www.loc.gov/resource/sn83030313/1854-10-13/ed-1?sp=1"
+        }
+      }
+    },
+    "audit": {
+      "id": 28,
+      "answer": "No. The French steamer Vesta struck the Collins Line’s Arctic in fog on September 27, 1854. Arctic sank hours later. Vesta reached St. John’s, Newfoundland, damaged but carrying Arctic survivors. An exact death toll aboard Arctic is uncertain. An 1854 print estimates nearly 300 deaths, the Mariners’ Museum label says at least 322, and the steel museum gives 322. None reconciles the passenger and crew lists with all survivors.",
+      "refs": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "confidence": "high",
+      "next": "Can Arctic’s final passenger manifest and crew roll be matched to the complete rescue lists?",
+      "mask": "U",
+      "reviews": [
+        [
+          "R",
+          "W4 establishes Vesta reached port with survivors. W1 and W2 support Arctic’s sinking and the conflicting counts in W2 justify caution on the toll."
+        ],
+        [
+          "R",
+          "W4 documents Vesta’s arrival with survivors. W1 and W2 establish Arctic’s sinking, and W2 and W3 show why the toll is uncertain."
+        ]
+      ],
+      "controlReviews": [
+        [
+          "P",
+          "W1 and W2 support Arctic’s loss and uncertainty about the death toll, but leave Vesta’s survival unanswered."
+        ],
+        [
+          "P",
+          "W1 and W2 establish Arctic’s loss and conflicting casualty estimates but leave Vesta’s survival unanswered."
+        ]
+      ]
+    }
+  }
+]

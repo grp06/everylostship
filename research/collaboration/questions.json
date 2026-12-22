@@ -1,0 +1,22 @@
+[
+[1, "dates", "Princess Sophia", 1918, "Did the Canadian passenger steamer ground and sink on the same date? Give both dates and what happened between."],
+[2, "dates", "Falaba", 1915, "A 27 March sailing and a 28 March loss are both reported. Distinguish the events, identify the attacking vessel, and say whether a claim of no warning at all holds up."],
+[3, "dates", "Iolaire", 1919, "Which date belongs to the departure from Kyle and which to the loss? Did everyone on board perish?"],
+[4, "dates", "Wilhelm Gustloff", 1945, "Do 30 and 31 January represent two days of sinking? Distinguish the attack and sinking dates from the timing of rescue. Can an exact toll be established?"],
+[5, "identity", "North Atlantic passenger steamer", 1909, "Which White Star passenger steamer, about 15,000 gross tons, was struck in fog in January and sank under tow? Identify the other ship and whether it too sank in this episode."],
+[6, "identity", "Canadian Pacific liner", 1914, "Identify the Canadian Pacific passenger ship lost after collision with a Norwegian collier in May. Name the collier and establish which hull sank, and which survived the collision."],
+[7, "identity", "British troopship", 1940, "Which former Cunard liner was lost during the June evacuation from France? Give its former name, cause of loss, and whether an exact death toll is justified."],
+[8, "identity", "Troopship", 1917, "Which troopship carrying members of the South African Native Labour Corps sank in February? Name the ship that struck it and assess whether that vessel stopped to help."],
+[9, "namesakes", "Britannic", 1916, "Was the hospital ship lost in 1916 the same White Star vessel that collided with Celtic in 1887? Distinguish the two by build or launch and fate."],
+[10, "namesakes", "HMS Victoria", 1893, "Did the wooden three-decker launched in 1859 sink in the Camperdown collision? Separate the vessels by launch years and eventual fates."],
+[11, "namesakes", "HMS Pathfinder", 1914, "Was the ship lost to U-21 the same ship damaged off Burma in 1945? Separate them by type and ultimate fate."],
+[12, "namesakes", "HMS Edinburgh", 1942, "Was the gold-carrying ship lost in 1942 the destroyer decommissioned in 2013? Identify their types and how the earlier vessel finally sank."],
+[13, "salvage", "Normandie", 1942, "After the New York fire and capsize, was the ship raised, and did she ever serve as a troop transport? Give the eventual disposal."],
+[14, "salvage", "SS Paris", 1899, "Did the May 1899 grounding of the American Line steamer end her career? Give the date she came free and her first passenger-service name after repairs."],
+[15, "salvage", "USS West Virginia", 1941, "Was the Pearl Harbor sinking permanent? Distinguish refloating from recommissioning or return to combat and give a later engagement."],
+[16, "salvage", "Suevic", 1907, "Was the whole grounded liner refloated? Which part was reused, how did it return to service, and what became of the original remainder?"],
+[17, "conflict", "Waratah", 1909, "Do the last reliably reported encounter and a later reported explosion establish when and why she sank? Identify the ship involved in each report and what is unresolved."],
+[18, "conflict", "Morro Castle", 1934, "Was arson proved in the September fire? Separate the reported starting compartment, a proposed perpetrator and the strength of evidence for that attribution."],
+[19, "conflict", "Athenia", 1939, "Was the sinking a British false flag? Identify the responsible vessel, distinguish attack and sinking dates, and identify a later evidentiary basis beyond wartime claims."],
+[20, "conflict", "HMS Dasher", 1943, "Does the record prove the carrier was sunk by enemy action, or identify a precise ignition source? State the best-supported event, date and uncertainty."]
+]
