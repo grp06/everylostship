@@ -1,3 +1,4 @@
+import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
 import { journal } from './journal.js'
 import { welcome } from './welcome.js'
@@ -240,6 +241,8 @@ async function api(req, env, path) {
   }
   if (req.method !== 'GET' || !path.startsWith('/api/coast/'))
     check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
+  if (req.method === 'GET' && path.startsWith('/api/community/'))
+    return community({ req, path, query: new URL(req.url).searchParams, data, check, one, all, digest })
   const pilot = (context) =>
     coast({ path, data, check, clean, sourceURL, digest, uuid, one, all, q, run, env, ...context })
   if (req.method === 'GET' && path.startsWith('/api/coast/')) {
@@ -609,6 +612,7 @@ async function api(req, env, path) {
   const person = owner || (await one('SELECT * FROM people WHERE secret=?', secret))
   check(person, issue, 401)
 
+  if (path === '/api/community/me/notifications/read') return acknowledge({ person, b, check, run, data })
   if (path === '/api/logbook')
     return journal({ b, person, one, all, data, check, t, sourceChecks: !!dailyLimit(env) })
   if (path.startsWith('/api/coast/')) return pilot({ b, person })

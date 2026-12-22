@@ -46,13 +46,16 @@ const ledger = `WITH facts AS MATERIALIZED (
  SELECT * FROM entries WHERE ?2='' OR (?2 IN (subject,other,target) AND EXISTS (SELECT 1 FROM facts WHERE id=?2 AND kind='fact'))
 ), positions AS (
  SELECT subject,predicate,lower(value) value,
- coalesce(min(CASE WHEN target IS NOT NULL AND caution IN ('later_observation','different_stage','time_zone','publication_date') THEN id END),
+ coalesce(min(CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN items old ON old.id=d.item
+  WHERE d.replacement=scoped.id) THEN id END),
+  min(CASE WHEN target IS NOT NULL AND caution IN ('later_observation','different_stage','time_zone','publication_date') THEN id END),
    min(CASE WHEN target IS NOT NULL THEN id END),min(id)) sample,count(*) reports,
  count(distinct citation) citations,max(created) latest,
  max(scoped.target IS NOT NULL AND EXISTS(SELECT 1 FROM items prior WHERE prior.id=scoped.target AND prior.kind='claim'
    AND lower(prior.object)<>lower(scoped.value))) challenged
- FROM scoped WHERE (kind='claim' AND basis!='reference_only')
-    OR (kind='fact' AND predicate!='mention' AND length(value)=10) GROUP BY subject,predicate,lower(value)
+ FROM scoped WHERE NOT EXISTS(SELECT 1 FROM recognition_current d
+ WHERE d.item=scoped.id AND d.verdict IN ('supersede','decline')) AND ((kind='claim' AND basis!='reference_only')
+    OR (kind='fact' AND predicate!='mention' AND length(value)=10)) GROUP BY subject,predicate,lower(value)
 ), issues AS (
  SELECT subject,predicate,CASE WHEN min(value GLOB '????-??-??') OR max(challenged) THEN count(*) ELSE 1 END alternatives
  FROM positions GROUP BY subject,predicate
@@ -76,9 +79,13 @@ const ledger = `WITH facts AS MATERIALIZED (
 )
  SELECT x.section,x.reports,x.alternatives,x.sources,e.id,e.created,e.kind,e.subject,e.predicate,
  e.other,e.target,e.value,e.citation,e.basis,e.caution,e.locator,e.gap,e.anchor,
+ decision.verdict AS reviewDecision,decision.reason AS reviewReason,
+ replacement.id AS replacedBy,former.id AS corrects,
  coalesce(a.name,a.craft) vessel,coalesce(p.github,p.alias) byline,
  CASE WHEN e.person<>original.id THEN coalesce(original.github,original.alias) END predecessor,
- CASE WHEN e.kind='claim' AND prior.kind='claim' THEN
+ CASE WHEN former.id IS NOT NULL THEN 'reviewed_correction'
+ WHEN decision.verdict='supersede' THEN 'superseded'
+ WHEN e.kind='claim' AND prior.kind='claim' THEN
    CASE WHEN lower(e.value)=lower(prior.object) THEN 'supports' ELSE 'alternative' END END stance,
  (SELECT request FROM research_results WHERE answer=e.id LIMIT 1) answers,
  prior.citation compared,prior.object comparedValue, paired.question otherQuestion,paired.name otherVessel,paired.citation otherCitation,
@@ -89,6 +96,10 @@ const ledger = `WITH facts AS MATERIALIZED (
  LEFT JOIN coast_visible paired ON paired.id=e.other
  LEFT JOIN facts parent ON parent.id=e.target
  JOIN people original ON original.id=coalesce(prior.person,parent.person,a.person)
+ LEFT JOIN recognition_current decision ON decision.item=e.id
+ LEFT JOIN items replacement ON replacement.id=decision.replacement
+ LEFT JOIN recognition_current fix ON fix.replacement=e.id
+ LEFT JOIN items former ON former.id=fix.item
  CROSS JOIN summary s
  ORDER BY e.created DESC,e.id DESC`
 
@@ -137,6 +148,8 @@ export async function record(ctx, question, { subject = '', before = '', queue, 
     rows
       .filter((r) => r.section === name)
       .map(({ section, contributions, contributors, citations, disputes, statements, challenges, ...r }) => {
+        // alternatives includes the current reading for older clients.
+        if (r.alternatives) r.competingValues = r.alternatives - 1
         if (r.comparedValue && r.basis === 'reader_reported' && Object.hasOwn(dateDifferences, r.caution))
           r.explanation = dateDifferences[r.caution]
         if (r.signals) r.signals = JSON.parse(r.signals)
@@ -201,6 +214,6 @@ export async function record(ctx, question, { subject = '', before = '', queue, 
     history: history.slice(0, 25),
     next,
     notice:
-      'Only currently shared evidence. The overview is selective. Follow next for older contributions. Dates are reported, not certified. Multiple URLs may repeat one account. Names alone never merge vessels.',
+      'Only currently shared evidence. The overview is selective. Follow next for older contributions. Review decisions describe evidence. Dates may change. Multiple URLs may repeat one account. Names alone never merge vessels.',
   }
 }

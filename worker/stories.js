@@ -262,7 +262,7 @@ function evidence(n, items) {
     })
     .filter(Boolean)
     .join(' · ')
-  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.basis === 'reader_reported' ? 'Reported by a reader · unverified' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
+  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.reviewDecision === 'supersede' ? 'Superseded after review' : n.reviewDecision === 'decline' ? 'Insufficient support' : n.corrects ? 'Reviewed correction' : n.reviewDecision === 'support' ? 'Supported on review' : n.basis === 'reader_reported' ? 'Reported by a reader · unverified' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
  ${[details, n.qualification, n.gap ? 'Still needed · ' + n.gap.replaceAll('_', ' ') : null]
    .filter(Boolean)
    .map((v) => `<p>${esc(v)}</p>`)
@@ -319,7 +319,12 @@ async function recordPage(req, u, read) {
     ].filter(Boolean)
     const status = [
       r.alternatives > 1 && 'Conflicting claims',
-      r.basis === 'reader_reported' ? 'Unverified date' : words(r.basis),
+      r.reviewDecision === 'supersede' ? 'Superseded after review'
+        : r.reviewDecision === 'decline' ? 'Insufficient support'
+        : r.corrects ? 'Reviewed correction'
+        : r.reviewDecision === 'support' ? 'Supported on review'
+        : r.basis === 'reader_reported' ? 'Unverified date' : words(r.basis),
+      words(r.reviewReason),
       !summary &&
         (r.stance === 'supports'
           ? 'Agrees with earlier reading'

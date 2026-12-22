@@ -1,3 +1,4 @@
+import { review } from '../worker/review.js'
 import { sourceFlow, api as extractApi, key as sourceKey, response as sourceResponse } from './source-flow.js'
 import { relay } from './readings-flow.js'
 import { fromBlank } from './discovery-flow.js'
@@ -48,6 +49,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     for (const file of ['schema', 'coast', 'research', 'accounts', 'discovery'])
       await apply(db, 'worker/' + file + '.sql')
     await apply(db, 'worker/welcome.sql')
+    await apply(db, 'worker/recognition.sql')
     const counter = await mf.dispatchFetch(origin + '/api/welcome/count', {
       method: 'POST',
       headers: { origin, 'content-type': 'text/plain' },
@@ -55,6 +57,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     })
     assert.equal(counter.status, 204)
     await apply(db, 'worker/welcome.sql')
+    await apply(db, 'worker/recognition.sql')
     const report = async () =>
       Object.fromEntries(
         (await db.prepare(readFileSync('worker/welcome-report.sql', 'utf8')).all()).results.map((r) => [
@@ -129,6 +132,52 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     assert.deepEqual(await report(), { landing: 1, grants: 1, submitted: 1, currently_public: 1 })
     const shared = await call('/api/investigations/' + investigations[0].id)
     assert.equal(shared.notes[0].id, saved.id)
+    const activity = await call('/api/community/activity')
+    assert.equal(activity.items[0].id, saved.id)
+    const profile = '/api/community/profile/' + activity.items[0].contributor.handle
+    assert.equal((await call(profile)).totals.points, 2)
+    assert.equal((await call('/api/community/leaderboard')).items[0].value, 2)
+    const mine = async (suffix = '') => {
+      const r = await mf.dispatchFetch(origin + '/api/community/me' + suffix, { headers: { cookie } })
+      assert.equal(r.status, 200)
+      return r.json()
+    }
+    assert.equal((await mine()).profile.totals.points, 2)
+    assert.deepEqual((await mine('/notifications')).items, [])
+    const reviewer = 'a'.repeat(32)
+    const inspect = async (body, query = '') => {
+      const raw = body && JSON.stringify(body)
+      return review(
+        new Request(
+          origin + '/api/ops/review' + query,
+          raw
+            ? {
+                method: 'POST',
+                headers: { origin, 'content-type': 'application/json', 'content-length': String(raw.length) },
+                body: raw,
+              }
+            : {},
+        ),
+        { DB: db },
+        reviewer,
+      )
+    }
+    assert.deepEqual((await (await inspect(null, '?first=1')).json()).items, [])
+    assert.equal((await (await inspect()).json()).items[0].id, saved.id)
+    const decline = { item: saved.id, revision: 0, verdict: 'decline', reason: 'insufficient_evidence' }
+    const race = await Promise.all([inspect(decline), inspect(decline)])
+    assert.deepEqual(
+      race.map((r) => r.status),
+      [200, 200],
+    )
+    const { revision } = await race[0].json()
+    assert.equal((await mine()).profile.totals.points, 0)
+    assert.equal((await mine()).decisions[0].verdict, 'decline')
+    assert.equal(
+      (await inspect({ item: saved.id, revision, verdict: 'reopen', reason: 'new_evidence' })).status,
+      200,
+    )
+    assert.equal((await mine()).profile.totals.points, 2)
     const publicPath = origin + '/discover/shared/' + investigations[0].id
     const page = await mf.dispatchFetch(publicPath)
     assert.equal(page.headers.get('cache-control'), 'no-store')
@@ -139,6 +188,14 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     assert.equal((await call('/api/atlas?place=cocoa-beach&focus=demo')).focus.slug, 'demo')
     assert.equal((await action('/api/coast/share', { id: saved.id, share: false }, cookie)).status, 200)
     assert.deepEqual((await call('/api/investigations')).investigations, [])
+    assert.deepEqual((await call('/api/community/activity')).items, [])
+    await call(profile, null, undefined, 404)
+    assert.equal((await mine()).profile, null)
+    assert.deepEqual(
+      (await mine('/ledger')).items.map((e) => e.delta),
+      [-2, 2, -2, 2],
+    )
+    console.log('PASS community in D1: score, history, privacy after withdrawal and signed-in ledger')
     assert.equal((await mf.dispatchFetch(publicPath)).status, 404)
     assert.deepEqual((await call('/api/welcome/recent')).investigations, [])
     assert.deepEqual(await report(), { landing: 1, grants: 1, submitted: 1, currently_public: 0 })

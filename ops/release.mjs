@@ -33,8 +33,8 @@ function build() {
         used.add(file)
         if (/\.(html|txt|js|xml)$/.test(file)) {
           let text = bytes.toString().replaceAll(/https:\/\/(?:www\.)?everylostship\.com/g, 'https://' + host)
-          if (file.startsWith('welcome/'))
-            text = text.replaceAll("credentials: 'omit'", "credentials: 'same-origin'")
+          if (file.startsWith('welcome/') || file === 'community/adapter.js')
+            text = text.replace(/(credentials:\s*(?:owner\s*\?\s*'same-origin'\s*:\s*)?)'omit'/g, "$1'same-origin'")
           bytes = Buffer.from(text)
         }
         fs.mkdirSync(dest + file.split('/').slice(0, -1).join('/'), { recursive: true })
@@ -102,6 +102,7 @@ if (mode === 'dry') {
     if (process.env.FULL_CHECKS === '1') {
       for (const name of ['test:d1', 'test:ui', 'test:logbook', 'test:stories', 'test:welcome'])
         execFileSync('npm', ['run', name], { stdio: 'inherit' })
+      execFileSync(process.execPath, ['tests/review-ui.mjs'], { stdio: 'inherit' })
     }
     build()
     wrangler(['deploy', '--config', config, '--dry-run'], true)

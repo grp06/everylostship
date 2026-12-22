@@ -1,6 +1,7 @@
 // This entry point is deliberately restricted to the private rehearsal host.
 import app, { digest } from './index.js'
 import { readCookie } from './accounts.js'
+import { review } from './review.js'
 import { operations, metered, record } from './operations.js'
 const host = 'everylostship-staging.gpickett00.workers.dev'
 const client = '131268047113-to29hn2hm0snlmmtpj7amvtmrg4sptfk.apps.googleusercontent.com'
@@ -87,7 +88,7 @@ async function route(req, env, u, s) {
     return error(401)
   }
   if (
-    path === '/api/ops' &&
+    (path === '/api/ops' || path === '/api/ops/review') &&
     post &&
     env.LIMIT &&
     !(await env.LIMIT.limit({ key: 'operations:' + user.person })).success
@@ -100,6 +101,7 @@ async function route(req, env, u, s) {
       return error(429)
     env.READ_LIMIT_CHECKED = true
   }
+  if (path === '/api/ops/review') return user?.role === 'operator' ? review(req, env, user.person) : error(403)
   if (path === '/api/ops' || path === '/ops' || path.startsWith('/ops.')) {
     if (user?.role !== 'operator') return error(403)
     if (path === '/api/ops') return operations(req, env, user.person)

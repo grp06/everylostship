@@ -517,8 +517,14 @@ export async function reserve(ctx, task, question) {
 
 export const itemSQL = `SELECT i.id,i.kind,i.question,i.subject,i.predicate,i.object,i.other,i.basis,i.qualification,
  (SELECT prior.id FROM research_public prior WHERE prior.id=i.target) AS target,
+ (SELECT d.verdict FROM recognition_current d WHERE d.item=i.id) AS reviewDecision,
+ (SELECT d.reason FROM recognition_current d WHERE d.item=i.id) AS reviewReason,
+ (SELECT d.item FROM recognition_current d JOIN research_public live ON live.id=d.item WHERE d.replacement=i.id) AS corrects,
  i.method,i.citation,s.id AS source,s.archive,coalesce(p.github,p.alias) AS byline,
- CASE WHEN i.target IS NOT NULL AND i.kind='claim' THEN
+ CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN recognition_entries live ON live.id=d.item
+  WHERE d.replacement=i.id) THEN 'reviewed_correction'
+ WHEN EXISTS(SELECT 1 FROM recognition_current d WHERE d.item=i.id AND d.verdict='supersede') THEN 'superseded'
+ WHEN i.target IS NOT NULL AND i.kind='claim' THEN
   (SELECT CASE WHEN lower(prior.object)=lower(i.object) THEN 'supports' ELSE 'alternative' END
   FROM research_public prior WHERE prior.id=i.target) END AS stance
  FROM research_public i JOIN people p ON p.id=i.person
@@ -562,7 +568,9 @@ export function graph(notes, items) {
         predicate: i.predicate,
         to: mention,
         evidence: i.id,
-        status: i.basis === 'reference_only' ? 'reference_only' : i.stance || 'proposed',
+        status: i.corrects ? 'reviewed_correction' : i.reviewDecision === 'supersede' ? 'superseded'
+          : i.reviewDecision === 'decline' ? 'not_supported'
+          : i.basis === 'reference_only' ? 'reference_only' : i.stance || 'proposed',
       })
     } else if (i.kind === 'review') {
       edges.push({ from: i.other, predicate: i.predicate, to: i.subject, evidence: i.id, status: i.basis })
@@ -575,6 +583,7 @@ export async function sharedMemory(ctx, question) {
   const items = await ctx.all(
     itemSQL +
       ` WHERE i.question=? AND i.kind!='request'
+ AND NOT EXISTS(SELECT 1 FROM recognition_current d WHERE d.item=i.id AND d.verdict IN ('supersede','decline'))
  ORDER BY i.predicate='contradicts' DESC,stance='alternative' DESC,i.created DESC,i.id LIMIT 40`,
     question,
   )
@@ -772,11 +781,11 @@ export function explain(notes, references, memory) {
       reading: i.predicate,
       inputs: [i.subject, i.other, i.target].filter(Boolean),
       caution: i.qualification,
-      stage: i.stance || i.basis,
+      stage: i.corrects ? 'reviewed_correction' : i.stance || i.basis,
       object: i.object,
       citation: i.citation,
     }
-    if (i.stance === 'alternative' || i.predicate === 'contradicts') disagreements.push(line)
+    if (!i.corrects && (i.stance === 'alternative' || i.predicate === 'contradicts')) disagreements.push(line)
     else readings.push(line)
   }
   return { readings, questions, disagreements }

@@ -87,7 +87,8 @@ export async function archiveState({ all }, question) {
         'predicate',predicate,'value',object,'alternatives',alternatives)) FROM (
           SELECT predicate,object,count(*) OVER(PARTITION BY predicate) alternatives
           FROM research_public i WHERE i.question=d.question AND i.subject=d.note AND i.kind='claim'
-           AND i.basis='reader_reported' GROUP BY predicate,object
+           AND i.basis='reader_reported' AND NOT EXISTS(SELECT 1 FROM recognition_current r
+            WHERE r.item=i.id AND r.verdict IN ('supersede','decline')) GROUP BY predicate,object
            ORDER BY alternatives DESC, object,predicate LIMIT 6
        )) END dates,
        EXISTS(SELECT 1 FROM reading_leases reply JOIN coast_notes answer ON answer.task=reply.task

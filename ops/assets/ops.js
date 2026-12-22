@@ -267,3 +267,136 @@ el('logout').onclick = async () => {
   if (res.ok) location.replace('/')
 }
 refresh()
+
+const reviewURL = '/api/ops/review'
+let historyMode = false,
+  firstCredit = false,
+  pageBefore = ''
+function reviewLink(url, label) {
+  const a = make('a', label)
+  a.href = url
+  a.target = '_blank'
+  a.rel = 'noopener noreferrer'
+  return a
+}
+function reviewRow(item, reasons) {
+  const title = [item.vessel || item.area, item.predicate, item.value]
+    .filter(Boolean)
+    .join(' · ')
+    .replaceAll('_', ' ')
+  const actions = make('select')
+  actions.setAttribute('aria-label', 'Decision for ' + title)
+  actions.append(new Option('Choose a decision', ''))
+  const candidates = make('select')
+  candidates.setAttribute('aria-label', 'Replacement claim')
+  candidates.append(new Option('Choose a replacement', ''))
+  const links = make('div')
+  for (const alternative of item.alternatives) {
+    const label = alternative.value + ' · ' + alternative.byline
+    candidates.append(new Option(label, alternative.id))
+    links.append(reviewLink(alternative.citation, label), make('br'))
+  }
+  for (const [verdict, choices] of Object.entries(reasons)) {
+    if ((verdict === 'reopen' && !historyMode) || (verdict === 'supersede' && !item.alternatives.length))
+      continue
+    for (const reason of choices) {
+      if (
+        verdict === 'support' &&
+        !{
+          document_checked: !!item.citation && item.basis !== 'reference_only',
+          independent_record: item.canCheck,
+          incident_area: item.canPlace,
+          identity_checked: item.canIdentify,
+        }[reason]
+      )
+        continue
+      if (item.verdict === verdict && item.reason === reason) continue
+      actions.append(new Option((verdict + ' · ' + reason).replaceAll('_', ' '), verdict + '/' + reason))
+    }
+  }
+  const save = make('button', 'Apply review')
+  const update = () => {
+    candidates.hidden = !actions.value.startsWith('supersede/')
+    links.hidden = candidates.hidden
+    save.disabled = !actions.value || (!candidates.hidden && !candidates.value)
+  }
+  actions.onchange = candidates.onchange = update
+  update()
+  save.onclick = async () => {
+    const [verdict, reason] = actions.value.split('/')
+    const replacement = candidates.hidden ? null : candidates.value
+    const choice =
+      actions.selectedOptions[0].text + (replacement ? ' → ' + candidates.selectedOptions[0].text : '')
+    if (
+      !confirm(title + '\n' + choice + '\nThis updates the public research history and recalculates credit.')
+    )
+      return
+    save.disabled = true
+    try {
+      const result = await fetch(reviewURL, {
+        method: 'POST',
+        redirect: 'error',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ item: item.id, verdict, reason, revision: item.revision, replacement }),
+      })
+      if (!result.ok) throw Error()
+      await queue(historyMode, pageBefore, 'Review recorded.', firstCredit)
+    } catch {
+      el('review-status').textContent =
+        'Review could not be confirmed. Reload this list to check the latest evidence.'
+    }
+  }
+  const itemRow = row(
+    title,
+    [item.byline, item.status, item.reason, item.points + ' points']
+      .filter(Boolean)
+      .join(' · ')
+      .replaceAll('_', ' '),
+    reviewLink(
+      '/discover/record/' + item.question + '?subject=' + item.subject + '#item-' + item.id,
+      'Research record',
+    ),
+    ...(item.citation ? [reviewLink(item.citation, 'Source')] : []),
+  )
+  const section = make('div')
+  const controls = make('div', undefined, 'row')
+  controls.append(actions, candidates, links, save)
+  section.append(itemRow, controls)
+  return section
+}
+async function queue(history, before = '', message = '', first = false) {
+  const nav = [el('first-review'), el('pending'), el('decided'), el('older')]
+  nav.forEach((b) => (b.disabled = true))
+  el('queue').replaceChildren()
+  el('older').hidden = true
+  el('review-status').textContent = 'Checking published contributions…'
+  try {
+    const result = await fetch(
+      reviewURL + (first ? '?first=1&after=' : '?history=' + Number(history) + '&before=') + before,
+      { cache: 'no-store', redirect: 'error' },
+    )
+    if (!result.ok) throw Error()
+    const { items, next, reasons } = await result.json()
+    firstCredit = first
+    historyMode = history
+    pageBefore = before
+    list('queue', items, (x) => reviewRow(x, reasons))
+    el('older').hidden = !next
+    el('older').onclick = () => queue(history, next, '', first)
+    el('review-status').textContent = [
+      message,
+      first
+        ? 'One open citation per researcher who has never earned credit, oldest first. Check each source before deciding.'
+        : history
+          ? 'Past decisions. Reopen a decision to reconsider it.'
+          : 'Review the original sources. A new URL alone does not establish independence.',
+    ].join(' ')
+  } catch {
+    el('review-status').textContent = 'Unable to read the review queue. Check operator access and retry.'
+  } finally {
+    nav.forEach((b) => (b.disabled = false))
+  }
+}
+el('first-review').onclick = () => queue(false, '', '', true)
+el('pending').onclick = () => queue(false)
+el('decided').onclick = () => queue(true)

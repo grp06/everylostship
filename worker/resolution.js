@@ -279,6 +279,7 @@ export async function shareReading(ctx) {
     person.id,
     +b.share,
   )
-  check(wrote.meta.changes === 1, 'Evidence unavailable or opinion already shared.', 409)
+  // D1 counts writes by the publication and recognition triggers, too.
+  check(wrote.meta.changes > 0, 'Evidence unavailable or opinion already shared.', 409)
   return data({ shared: b.share, posted: !!(await one('SELECT 1 FROM visible_readings WHERE id=?', b.id)) })
 }
