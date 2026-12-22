@@ -6,12 +6,13 @@ async function test() {
   const { generateKeyPair, exportJWK, SignJWT } = await import('jose')
   const { initial } = await import('./coast-flow.js')
   const { publicKey, privateKey } = await generateKeyPair('RS256')
-  const base = 'http://localhost:48473',
+  const port = process.env.ATLAS_TEST_PORT || '48473'
+  const base = 'http://localhost:' + port,
     aud = 'local.apps.googleusercontent.com'
   const server = spawn(process.execPath, ['--import', './tests/atlas-fixtures.js', 'tests/local.js'], {
     env: {
       ...process.env,
-      PORT: '48473',
+      PORT: port,
       RESEARCH_FILE: ':memory:',
       GOOGLE_CLIENT_ID: aud,
       TEST_PUBLIC: JSON.stringify({ ...(await exportJWK(publicKey)), kid: 'fixture', alg: 'RS256' }),
@@ -20,7 +21,12 @@ async function test() {
   })
   let browser
   try {
-    await once(server.stdout, 'data', { signal: AbortSignal.timeout(8000) })
+    await Promise.race([
+      once(server.stdout, 'data', { signal: AbortSignal.timeout(8000) }),
+      once(server, 'exit').then(() => {
+        throw new Error('Atlas test server exited before startup')
+      }),
+    ])
     browser = await chromium.launch({
       executablePath: process.env.TEST_BROWSER,
       args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'],
@@ -210,6 +216,16 @@ async function test() {
     const published = await reader.locator('main').innerText()
     assert.match(published, /barge · grounding/)
     assert(!published.includes(initial.reasoning) && !published.includes(initial.excerpt))
+    await reader.getByText('All contributors →').click()
+    const recordLink = reader.url()
+    assert.match(recordLink, /\/discover\/record\//)
+    assert.match(await reader.locator('main').innerText(), /Contribution history/)
+    const download = await reader.getByText('Download JSON').getAttribute('href')
+    const record = await (await reader.request.get(new URL(download, base).href)).json()
+    assert.equal(record.counts.contributors, 1)
+    assert(!JSON.stringify(record).includes(initial.reasoning))
+    await reader.getByText('Trace this evidence →').first().click()
+    assert(reader.url().includes('?subject='))
     await reader.click('.buttons .solid')
     await reader
       .getByText(/barge · grounding/)
@@ -224,6 +240,7 @@ async function test() {
     await reader.getByText(/No public findings here yet/).waitFor()
     for (const name of ['landing', 'investigation_open', 'research_start', 'prompt_created', 'prompt_copied', 'logbook_open'])
       assert.ok(counts.includes(name), name)
+    assert.equal((await reader.goto(recordLink)).status(), 404)
     assert.equal((await reader.goto(publicLink)).status(), 404)
     assert(!(await reader.locator('main').innerText()).includes('barge · grounding'))
     await reader.close()

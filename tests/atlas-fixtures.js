@@ -1,7 +1,11 @@
 import { attachArchive } from './archive-fixture.js'
 import worker from '../worker/index.js'
 import { documents } from './coast-flow.js'
-if (process.env.RESEARCH_FILE !== ':memory:' || !process.env.TEST_PUBLIC || process.env.PORT !== '48473')
+if (
+  process.env.RESEARCH_FILE !== ':memory:' ||
+  !process.env.TEST_PUBLIC ||
+  process.env.PORT !== (process.env.ATLAS_TEST_PORT || '48473')
+)
   throw Error('Expected temporary UI test database')
 globalThis.fetch = async (input) => {
   const url = input.url || String(input)

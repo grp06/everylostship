@@ -68,7 +68,7 @@ async function route(req, env, u, s) {
   const agent =
     post &&
     /^Bearer els_a_[0-9a-f]{32}$/.test(req.headers.get('authorization') || '') &&
-    /^\/api\/(next|report|notes|coast\/(assess|archive|contribute|file|read))$/.test(path)
+    /^\/api\/(next|report|notes|coast\/(assess|archive|contribute|file|read|record))$/.test(path)
   const user = agent || auth ? null : await identity(req, env)
   if (!user && !agent && !auth) {
     if (get && !path.startsWith('/api/') && req.headers.get('accept')?.includes('text/html')) {

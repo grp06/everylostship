@@ -900,6 +900,7 @@ test('a shared response replaces its parent, skips repeated questions and respec
   assert.deepEqual(b.task.workflow.followUp.check.inspect, [first.id])
   const competing = await voyage(call, owners[2])
   assert.equal(competing.task.workflow.followUp, null)
+  assert.equal(competing.task.record.nextCheck, null)
   const next = await file(call, b, { ...archiveLead((await lookup(b)).hits[1].hit), handoff: 'check' })
   await b.share(next.id)
   const journal = (owner, agent) => owner('/api/logbook', { view: 'trip', run: agent.trip.id })
@@ -1180,4 +1181,221 @@ test('a newspaper citation keeps its page selector only on a Library of Congress
   await a.share(saved.id)
   const b = await voyage(call, owners[1], { mode: 'extend' })
   assert(!JSON.stringify(b.task).includes('sn83030214'))
+})
+
+const eventBody = (subject, overrides = {}) => ({
+  kind: 'event',
+  subject,
+  retry: 'reported-1',
+  predicate: 'grounding',
+  value: '1912-03-16',
+  url: 'https://history.test-museum.org/finch-report',
+  qualification: 'incomplete',
+  reasoning: 'An owner-only caution about the time of day.',
+  ...overrides,
+})
+
+test('living record separates stages, compares citations and removes withdrawn dependencies', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { share: false })
+  const lead = await file(call, a, { ...archiveLead((await lookup(a)).hits[0].hit), gap: 'dates' })
+  const api = '/api/coast/record?question=' + a.trip.question
+  await call(api, null, undefined, 404)
+  await a.share(lead.id)
+  const blind = await voyage(call, owners[3], { mode: 'blind' })
+  assert(!blind.task.record)
+  await call('/api/coast/record', blind.trip.key, {}, 403)
+  await file(call, blind, eventBody(lead.id), 403)
+  const b = await voyage(call, owners[1])
+  await call('/api/coast/record', b.trip.key, { question: 'cb-barge' }, 400)
+  for (const suffix of ['&before=foo', '&subject=zzz', '&junk=1'])
+    await call(api + suffix, null, undefined, 400)
+  for (const change of [
+    { value: '1912-02-30' },
+    { value: '2999-03-16' },
+    { predicate: 'verified' },
+    { url: 'https://localhost/secret' },
+    { url: 'https://example.com/secret?token=secret' },
+    { location: '0' },
+  ])
+    await file(call, b, eventBody(lead.id, change), 400)
+  await file(call, b, eventBody('0'.repeat(32)), 409)
+  const first = await file(call, b, eventBody(lead.id))
+  assert(first.finished && !first.posted)
+  assert.deepEqual(await file(call, b, eventBody(lead.id)), first)
+  await file(call, b, eventBody(lead.id, { value: '1912-03-17' }), 409)
+  assert.equal((await call(api)).counts.contributions, 1)
+  await a.share(first.id, true, 404)
+  await b.share(first.id)
+  const c = await voyage(call, owners[2])
+  assert.match(c.task.nextTest, /grounding on 1912-03-16/)
+  const url = 'https://inquiry.test-museum.org/local-inquiry'
+  await file(call, c, eventBody(lead.id, { target: first.id }), 409)
+  await file(call, c, eventBody(lead.id, { target: first.id, predicate: 'sinking', url }), 409)
+  await file(call, c, eventBody(lead.id, { qualification: 'different_stage', url }), 409)
+  await file(call, c, eventBody(lead.id, { qualification: 'different_stage', target: first.id, url }), 409)
+  const second = await file(
+    call,
+    c,
+    eventBody(lead.id, { target: first.id, value: '1912-03-17', qualification: 'different_stage', url }),
+  )
+  await c.share(second.id)
+  const d = await voyage(call, owners[3])
+  assert.match(d.task.nextTest, /conflicting dates/)
+  const extra = await file(call, d, eventBody(lead.id, { predicate: 'sinking', value: '1912-03-17', url }))
+  await d.share(extra.id)
+  const visible = await call(api + '&subject=' + lead.id)
+  assert.deepEqual(visible.counts, {
+    contributions: 4,
+    contributors: 4,
+    citations: 3,
+    disputes: 1,
+    statements: 3,
+    challenges: 0,
+  })
+  assert.match(visible.claims.find((r) => r.id === second.id).explanation, /different stage/)
+  assert.equal(visible.claims.find((r) => r.id === second.id).stance, 'alternative')
+  assert.equal(visible.claims.find((r) => r.id === second.id).compared, eventBody(lead.id).url)
+  assert.equal(visible.claims.find((r) => r.id === extra.id).alternatives, 1)
+  assert(!JSON.stringify(visible).includes('owner-only'))
+  assert.equal(
+    DB.db.prepare('select advanced from coast_progress where question=?').get(a.trip.question).advanced,
+    0,
+  )
+  const d2 = await voyage(call, owners[3])
+  await file(call, d2, eventBody(lead.id, { target: extra.id, predicate: 'sinking' }), 409)
+  const support = await file(
+    call,
+    d2,
+    eventBody(lead.id, { url: 'https://reports.test-museum.org/salvage', target: first.id }),
+  )
+  await d2.share(support.id)
+  const supportRecord = await call(api)
+  assert.equal(supportRecord.claims.find((r) => r.value === '1912-03-16').reports, 2)
+  assert.equal(supportRecord.history.find((r) => r.id === support.id).stance, 'supports')
+  assert.equal(
+    supportRecord.history.find((r) => r.id === support.id).predecessor,
+    visible.history.find((r) => r.id === first.id).byline,
+  )
+  const log = await owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+  assert.match(log.entries[0].next, /conflicting dates/)
+  await b.share(first.id, false)
+  const hidden = await call(api)
+  assert(!JSON.stringify(hidden).includes(first.id))
+  assert(!JSON.stringify(hidden).includes(eventBody(lead.id).url))
+  assert(!hidden.history.find((r) => r.id === second.id).stance)
+  assert(!hidden.history.find((r) => r.id === second.id).explanation)
+  await a.share(lead.id, false)
+  await call(api, null, undefined, 404)
+  await a.share(lead.id)
+  await b.share(first.id)
+  assert.deepEqual(await call(api), supportRecord)
+})
+
+test('record pages cover tied timestamps and an open citation older than the reading window', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0])
+  const lead = await file(call, a, { ...archiveLead((await lookup(a)).hits[0].hit), gap: 'dates' })
+  await a.share(lead.id)
+  const db = DB.db
+  const columns = db
+    .prepare('pragma table_info(coast_notes)')
+    .all()
+    .map((r) => r.name)
+  const overrides = {
+    id: '?',
+    retry: '?',
+    passage: '?',
+    private_json: "json_set(private_json,'$.handoff','stop')",
+  }
+  const statements = [
+    db.prepare(
+      'INSERT INTO coast_passages SELECT ?,source,fingerprint,sequences FROM coast_passages WHERE id=(SELECT passage FROM coast_notes WHERE id=?)',
+    ),
+    db.prepare(
+      'INSERT INTO coast_notes SELECT ' +
+        columns.map((n) => overrides[n] || n).join(',') +
+        ' FROM coast_notes WHERE id=?',
+    ),
+    db.prepare('INSERT INTO discovery_mentions SELECT ?,anchor,role FROM discovery_mentions WHERE note=?'),
+    db.prepare(
+      'INSERT INTO coast_readings SELECT ?,topic,signal,paragraph,context,edition,derivative FROM coast_readings WHERE note=?',
+    ),
+    db.prepare('INSERT INTO coast_publications(note) VALUES(?)'),
+  ]
+  for (let i = 1; i <= 70; i++) {
+    const id = i.toString(16).padStart(32, '0')
+    statements[0].run(id, lead.id)
+    statements[1].run(id, id, id, lead.id)
+    statements[2].run(id, lead.id)
+    statements[3].run(id, lead.id)
+    statements[4].run(id)
+  }
+  const b = await voyage(call, owners[1])
+  assert.equal(b.task.workflow.followUp?.subject, lead.id)
+  assert.equal(b.task.record.history.length, 6)
+  assert.equal(b.task.record.nextCheck.subject, lead.id)
+  const ids = new Set()
+  let page = b.task.record
+  for (;;) {
+    assert.equal(page.counts.contributions, 71)
+    for (const row of page.history) {
+      assert(!ids.has(row.id))
+      ids.add(row.id)
+    }
+    if (!page.next) break
+    page = await call('/api/coast/record', b.trip.key, { before: page.next })
+  }
+  assert.equal(ids.size, 71)
+  await a.share(lead.id, false)
+  assert.equal((await call('/api/coast/record', b.trip.key, {})).nextCheck, null)
+  assert.equal((await call('/api/next', b.trip.key, {})).workflow.followUp, null)
+})
+
+test('a namesake in another search area is a lead until assessed, visible on both records until withdrawn', async (t) => {
+  const { call, owners, sources } = await setup(t)
+  const a = await voyage(call, owners[0])
+  const b = await voyage(call, owners[1], { scope: { ...scope, lon: -171.74 } })
+  assert.notEqual(a.trip.question, b.trip.question)
+  const later = { ...bNote, excerpt: bNote.excerpt.replace('1912', '1930') }
+  sources.set(aNote.url, aNote.excerpt)
+  sources.set(later.url, later.excerpt)
+  const left = await a.save(aNote),
+    right = await b.save(later)
+  const recordFor = (agent) => call('/api/coast/record?question=' + agent.trip.question)
+  const before = await recordFor(a)
+  assert.equal(before.counts.contributions, 1)
+  assert.equal(before.counts.disputes, 0)
+  assert.equal(before.related[0].other, right.id)
+  assert.equal(before.related[0].reason, 'matching name')
+  assert.equal((await call(before.related[0].api)).subject, right.id)
+  const relation = await call(
+    assess,
+    b.trip.key,
+    opinion(b, right, left, { dimension: 'incident', verdict: 'different' }),
+  )
+  for (const [agent, other] of [
+    [a, right],
+    [b, left],
+  ]) {
+    const shown = (await recordFor(agent)).history.find((row) => row.id === relation.id)
+    assert.equal(shown.value, 'different')
+    assert.equal(shown.other, other.id)
+    assert(shown.otherUrl.endsWith('?subject=' + other.id))
+    assert(shown.signals.includes('dates_differ'))
+    assert.equal(shown.basis, 'hypothesis')
+  }
+  await call(assess, a.trip.key, opinion(a, left, right, { dimension: 'incident', verdict: 'same' }))
+  for (const agent of [a, b]) {
+    const data = await recordFor(agent)
+    assert.equal(data.counts.challenges, 2)
+    assert.equal(data.concerns.length, 2)
+    assert(data.concerns.every((c) => c.basis === 'contested'))
+  }
+  await b.share(right.id, false)
+  const remaining = await recordFor(a)
+  assert.equal(remaining.related.length, 0)
+  assert.equal(remaining.counts.contributions, 1)
+  assert(!JSON.stringify(remaining).includes(right.id))
+  await call(before.related[0].api, null, undefined, 404)
 })

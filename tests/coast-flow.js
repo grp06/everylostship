@@ -125,6 +125,12 @@ export async function handoff(call, verify) {
   assert.equal((await a.log()).points, 0)
   assert.equal((await b.log()).points, 1)
   await a.share(saved.id)
+  const record = await call('/api/coast/record?question=cb-barge')
+  assert.equal(record.counts.contributions, 3)
+  assert.equal(record.counts.contributors, 2)
+  assert.equal(record.claims[0].value, '2012-10-14')
+  assert.ok(record.history.find((row) => row.id === edge.id).predecessor)
+  assert.deepEqual(await call('/api/coast/record', b.session.key, {}), record)
   assert.equal((await b.log()).points, 3)
   assert.equal((await call('/api/board')).totals.reports, 0)
 }

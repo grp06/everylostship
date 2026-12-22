@@ -1,5 +1,5 @@
 import { readingLinks } from './source-links.js'
-import { archiveCheck, archiveInstructions, archiveQuestions, archiveRoutes } from './archive-handoff.js'
+import { archiveCheck, archiveInstructions, archiveQuestions, archiveState } from './archive-handoff.js'
 import { archivePolicy } from './archive.js'
 import { sourcePolicy } from './open-sources.js'
 import { allowed, narrative, normalize, parliamentary } from './evidence.js'
@@ -295,23 +295,30 @@ function compare(a, b) {
 
 // Each read reconstructs the comparison from currently visible notes. No
 // cached conclusion survives an owner's withdrawal. A topic is a search key.
-export async function trails(ctx, question) {
-  const rows = await ctx.all(
-    `SELECT d.*,n.gap,json_extract(n.private_json,'$.article') AS article,
+export async function trails(ctx, question, state) {
+  const routes = state || (await archiveState(ctx, question))
+  const select = `SELECT d.*,n.gap,json_extract(n.private_json,'$.article') AS article,
        json_extract(n.private_json,'$.locality') AS locality,json_extract(n.private_json,'$.locator') AS locator, json_extract(n.private_json,'$.match') AS match, json_extract(n.private_json,'$.printedDate') AS printedDate,
-       json_extract(n.private_json,'$.handoff') AS handoff,
-       json_extract(n.private_json,'$.checkFor') AS checkFor, l.subject AS parent,
-       EXISTS(SELECT 1 FROM reading_leases reply JOIN coast_notes answer ON answer.task=reply.task
-         JOIN coast_publications pub ON pub.note=answer.id
-         WHERE reply.subject=d.note AND answer.state='coverage' AND answer.kind='attempt'
-         AND json_extract(answer.private_json,'$.handoff')='stop') AS paused
-       FROM reading_sources d JOIN coast_notes n ON n.id=d.note
-       LEFT JOIN reading_leases l ON l.task=n.task AND l.expires>n.created
-       WHERE d.question=? ORDER BY d.seq DESC LIMIT 65`,
-    question,
-  )
+       json_extract(n.private_json,'$.checkFor') AS checkFor
+       FROM reading_sources d JOIN coast_notes n ON n.id=d.note WHERE d.question=?`
+  const rows = await ctx.all(select + ' ORDER BY d.seq DESC LIMIT 65', question)
+  const recent = rows.slice(0, 64)
+  if (rows.length > 64) {
+    const seen = new Set(recent.map((s) => s.note))
+    const pending = [...routes.values()]
+      .filter((r) => r.routing === 'check' && !seen.has(r.note))
+      .slice(0, 16)
+    if (pending.length)
+      recent.push(
+        ...(await ctx.all(
+          select + ' AND d.note IN (SELECT value FROM json_each(?)) ORDER BY d.seq DESC',
+          question,
+          JSON.stringify(pending.map((r) => r.note)),
+        )),
+      )
+  }
   const groups = new Map()
-  for (const x of rows.slice(0, 64)) {
+  for (const x of recent) {
     if (!groups.has(x.topic)) groups.set(x.topic, [])
     groups.get(x.topic).push(x)
   }
@@ -333,7 +340,6 @@ export async function trails(ctx, question) {
     )
     const spellings = [...new Set(group.map((r) => r.name))]
     const pointers = group.every((r) => r.signal === 'archive')
-    const routes = pointers && archiveRoutes(group)
     const documents = group.every((r) => r.signal === 'document')
     const status = pointers
       ? 'archive lead'
@@ -349,16 +355,18 @@ export async function trails(ctx, question) {
     if (pointers) {
       const sharedSite = comparisons.some((c) => c.result === 'same discovery website')
       const caution = group.some((x) => x.locality === 'route' || x.locality === 'regional')
-      const open = group.some((s) => routes.get(s.note) === 'check')
+      const open = group.some((s) => routes.get(s.note)?.routing === 'check')
       prompt = [
         !open && 'Automatic follow-up paused. These citations remain unverified.',
         sharedSite &&
           (open
             ? 'Earlier web accounts use the same website. Seek a separate publisher.'
             : 'Earlier accounts use the same website. No separate publisher identified for this pair.'),
-        open && caution &&
+        open &&
+          caution &&
           'A previous reader flagged a regional or route reference. Establish where the incident happened before connecting it to this area.',
-        open && 'Check the original row, heading and year. Locality labels are unverified reader assessments.',
+        open &&
+          'Check the original row, heading and year. Locality labels are unverified reader assessments.',
         'No location is established.',
       ]
         .filter(Boolean)
@@ -410,8 +418,12 @@ export async function trails(ctx, question) {
           match,
           locality,
         }) => ({
-          ...(signal === 'archive' ? { locator, match, ...readingLinks(citation), ...(locality ? { locality } : {}) } : {}),
-          ...(routes ? { routing: routes.get(note), ...(checkFor ? { checkFor } : {}) } : {}),
+          ...(signal === 'archive'
+            ? { locator, match, ...readingLinks(citation), ...(locality ? { locality } : {}) }
+            : {}),
+          ...(pointers
+            ? { routing: routes.get(note)?.routing || 'stop', ...(checkFor ? { checkFor } : {}) }
+            : {}),
           ...(printedDate ? { printedDate } : {}),
           name,
           note,
@@ -455,7 +467,7 @@ export async function trails(ctx, question) {
   }
 }
 
-export async function handoff(ctx, task, question, blind, hasDispatch) {
+export async function handoff(ctx, task, question, blind, hasDispatch, routes) {
   const { r, run, one } = ctx
   const anchors = await towns(ctx)
   const common = {
@@ -473,7 +485,7 @@ export async function handoff(ctx, task, question, blind, hasDispatch) {
   const starter = notes
     .filter(([name]) => anchors.includes(name))
     .map(([, url]) => ({ url, archive: allowed(url).archive }))
-  const history = await trails(ctx, question)
+  const history = await trails(ctx, question, routes)
   if (history.threads.length && anchors.includes('Hobart'))
     starter.push({ url: parliamentary, archive: allowed(parliamentary).archive, referenceOnly: true })
   common.reference =
@@ -533,7 +545,8 @@ export async function handoff(ctx, task, question, blind, hasDispatch) {
     const group = assigned && history.threads.find((g) => g.sources.some((s) => s.note === assigned.subject))
     if (group && eligible.includes(assigned.subject)) {
       const source = group.sources.find((s) => s.note === assigned.subject)
-      const check = source.routing && archiveCheck(source, group)
+      const check =
+        source.routing && archiveCheck({ ...source, dates: routes?.get(source.note)?.dates }, group)
       followUp = {
         ...assigned,
         gap: source.gap,

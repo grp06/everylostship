@@ -970,7 +970,7 @@ export default {
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
         req.method === 'GET' &&
-        /^\/(api|case|finding|library|discover\/(?:area|ship|shared))(?:\/|$)/.test(u.pathname)
+        /^\/(api|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
       )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))

@@ -1,3 +1,4 @@
+import { articleURL } from './open-sources.js'
 import { reference } from './readings.js'
 import { normalize, inspectClaim, allowed } from './evidence.js'
 import { sequences, sourceOrigin } from './claims.js'
@@ -45,6 +46,39 @@ export const relations = {
     'fitted with|equipped with|photographed with',
     'Which distinguishing feature is documented?',
   ],
+}
+// These are dated interpretations of a public observation. They are never
+// text matches, answers to verified requests, identity links or game credit.
+export const datedEvents = [
+  'grounding', 'collision', 'fire', 'explosion', 'breakup', 'abandonment',
+  'rescue', 'bombing', 'sinking', 'refloating', 'arrival', 'scuttling', 'scrapping',
+]
+
+async function eventClaim(ctx, anchor) {
+  const { b, check, clean, digest } = ctx
+  check(anchor.name && datedEvents.includes(b.predicate), 'Choose a named observation and a listed event.')
+  const date = new Date(b.value + 'T00:00:00Z')
+  check(/^\d{4}-\d{2}-\d{2}$/.test(b.value) && Number.isFinite(+date) &&
+    date.toISOString().slice(0, 10) === b.value && date.getUTCFullYear() >= 1000 &&
+    +date <= Date.now(), 'Use an actual past event date, YYYY-MM-DD.')
+  const raw = clean(b, 'url', 12, 500)
+  // Archive pages already selected by the server may include PDF fragments.
+  const url = raw === anchor.citation ? raw : articleURL(ctx, raw).href
+  const source = await digest(url)
+  const fingerprint = await digest(JSON.stringify([anchor.id, b.predicate, b.value, source]))
+  return {
+    source, record: url, archive: null, citation: url, object: b.value, fingerprint,
+    passage: await digest('event:' + fingerprint), sequences: '[]',
+    basis: 'reader_reported', dedup: ['event', fingerprint],
+  }
+}
+
+// A narrow public vocabulary keeps an agent's private explanation out of a handoff.
+export const dateDifferences = {
+  later_observation: 'The other date may describe a later sighting or inspection.',
+  different_stage: 'The other date may describe a different stage of the incident.',
+  publication_date: 'The other date may be the publication date.',
+  time_zone: 'The dates may be reported in different time zones.',
 }
 const cautions = [
   'namesake',
@@ -201,9 +235,10 @@ const kinds = {
 export async function contribute(ctx) {
   const { b, r, settings, check, one, digest, uuid, clean, q, env, data } = ctx
   check(settings.mode !== 'coast-blind', 'Blind runs submit observations only.', 403)
+  const event = ctx.path === '/api/coast/file' && b.kind === 'event'
   check(
     typeof b.kind === 'string' &&
-      (Object.hasOwn(kinds, b.kind) || (ctx.path === '/api/coast/file' && b.kind === 'reference')),
+      (event || Object.hasOwn(kinds, b.kind) || (ctx.path === '/api/coast/file' && b.kind === 'reference')),
     'Unknown contribution.',
   )
   const ref = b.kind === 'reference' && ctx.path === '/api/coast/file'
@@ -214,7 +249,7 @@ export async function contribute(ctx) {
     'subject',
     'qualification',
     'reasoning',
-    ...(ref ? ['url', 'version', 'primary'] : kinds[b.kind]),
+    ...(event ? ['predicate', 'value', 'url'] : ref ? ['url', 'version', 'primary'] : kinds[b.kind]),
   ]
   if (!empty(b.target) && b.kind !== 'review' && !ref) keys.push('target')
   check(
@@ -226,7 +261,7 @@ export async function contribute(ctx) {
       id(b.subject) &&
       (!keys.includes('target') || id(b.target)) &&
       /^[a-zA-Z0-9_-]{8,64}$/.test(b.retry) &&
-      cautions.includes(b.qualification),
+      (cautions.includes(b.qualification) || (event && Object.hasOwn(dateDifferences, b.qualification))),
     'Invalid submission or caution.',
   )
   clean(b, 'reasoning', 15, 800)
@@ -247,7 +282,13 @@ export async function contribute(ctx) {
       id: row.id,
       state: row.basis,
       posted: !!row.posted,
-      ...(ref ? { finished: row.finished } : {}),
+      ...(ref || event ? { finished: row.finished } : {}),
+      ...(event
+        ? {
+            notice:
+              'Reader interpretation only. Owner may share the date, event and URL. No location, confirmation or credit.',
+          }
+        : {}),
     })
   }
   const prior = await receipt()
@@ -267,10 +308,27 @@ export async function contribute(ctx) {
       b.target,
       question,
     )
-    check(previous && previous.subject === b.subject && previous.kind === b.kind, 'Invalid dependency.', 409)
+    check(
+      previous && previous.subject === b.subject && previous.kind === (event ? 'claim' : b.kind),
+      'Invalid dependency.',
+      409,
+    )
   }
   let note
-  if (ref) note = await reference(ctx, anchor)
+  if (event) {
+    note = await eventClaim(ctx, anchor)
+    if (previous)
+      check(
+        previous.person !== r.person &&
+          previous.basis === 'reader_reported' &&
+          previous.predicate === b.predicate &&
+          previous.citation !== note.citation,
+        'Compare the same event from another reader using a different citation.',
+        409,
+      )
+    if (Object.hasOwn(dateDifferences, b.qualification))
+      check(previous && previous.object !== note.object, 'Choose a visible competing date to explain.', 409)
+  } else if (ref) note = await reference(ctx, anchor)
   else if (b.kind === 'review') note = await review(ctx, anchor)
   else {
     check(
@@ -331,7 +389,7 @@ export async function contribute(ctx) {
     b.assignment,
     question,
     r.person,
-    ref ? 'claim' : b.kind,
+    ref || event ? 'claim' : b.kind,
     b.subject,
     ref ? 'mentioned_in' : b.predicate,
     note.object,
@@ -348,7 +406,7 @@ export async function contribute(ctx) {
     key,
     JSON.stringify(ref ? { ...b, excerpt: note.excerpt } : b),
     now,
-    Number(!!settings.share && note.basis !== 'private'),
+    Number(!event && !!settings.share && note.basis !== 'private'),
   ].map((x) => x ?? null)
   batch.push(
     q(
@@ -368,7 +426,7 @@ export async function contribute(ctx) {
       b.target ?? null,
     ),
   )
-  if (ref)
+  if (ref || event)
     batch.push(
       q(
         `UPDATE coast_tasks SET finished=?,outcome='found',gap='independent',report_hash=?
@@ -494,7 +552,11 @@ export function graph(notes, items) {
   }
   for (const i of items) {
     if (i.kind === 'claim') {
-      const mention = add('m:' + i.id, relations[i.predicate][0], i.object)
+      const mention = add(
+        'm:' + i.id,
+        i.basis === 'reader_reported' ? 'date' : relations[i.predicate][0],
+        i.object,
+      )
       edges.push({
         from: 'v:' + i.subject,
         predicate: i.predicate,

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
-import { client, documents, handoff, hypothesisFlow, owner, initial, book } from './coast-flow.js'
+import { client, documents, handoff, hypothesisFlow, owner, initial, recovery, book } from './coast-flow.js'
 import { investigation } from './research-flow.js'
 const require = createRequire(import.meta.url)
 const localModule = (name) =>
@@ -55,6 +55,30 @@ try {
     await db.prepare('UPDATE people SET github_id=? WHERE id=?').bind(id, user).run()
   }
   await handoff(call, verify)
+  const eventOwner = await owner(call, { mode: 'extend', share: true })
+  const original = eventOwner.brief.notes.find((n) => n.event === 'grounding')
+  const change = {
+    kind: 'event',
+    subject: original.id,
+    assignment: eventOwner.brief.assignment,
+    retry: 'date-001',
+    predicate: 'grounding',
+    value: '2012-10-15',
+    url: recovery.url,
+    qualification: 'date_conflict',
+    reasoning: 'Private test fixture for a one day discrepancy.',
+  }
+  const event = await call('/api/coast/file', eventOwner.session.key, change)
+  assert.deepEqual(await call('/api/coast/file', eventOwner.session.key, change), event)
+  assert(event.finished && !event.posted)
+  await eventOwner.share(event.id)
+  const record = () => call('/api/coast/record?question=cb-barge')
+  assert.equal((await record()).counts.disputes, 1)
+  await eventOwner.share(event.id, false)
+  assert.equal((await record()).counts.disputes, 0)
+  console.log(
+    'PASS workerd + local D1: event approval, replays, conflict with an existing observation and withdrawal',
+  )
   const leadOwner = await owner(call, { share: true })
   const lead = await leadOwner.save({
     kind: 'attempt',

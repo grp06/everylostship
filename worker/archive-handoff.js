@@ -46,14 +46,69 @@ export function archiveRoutes(group) {
 }
 
 export function archiveQuestion(source) {
+  if (source.gap === 'dates' && source.dates?.length) {
+    const list = source.dates.map((d) => d.predicate + ' on ' + d.value).join(', ')
+    const disagreement = source.dates.some((d) => d.alternatives > 1)
+    const question = disagreement
+      ? 'Compare the conflicting dates for the same event. Check for time zones, later sightings and publication dates.'
+      : 'Check for a different stage of the incident or contrary evidence in a separately created account.'
+    return (
+      'Reported so far for ' +
+      source.name +
+      ' · ' +
+      list +
+      '. ' +
+      question +
+      ' If already covered, pause this check instead of repeating a citation.'
+    )
+  }
   return archiveQuestions[source.checkFor]?.[1] || checks[source.gap]
 }
 
 export function archiveCheck(source, group) {
-  const inspect = [source, ...group.sources.filter((s) => s !== source)].map((s) => s.note)
+  const inspect = [source, ...group.sources.filter((s) => s.note !== source.note)].map((s) => s.note)
   return {
     question: archiveQuestion(source),
     inspect,
     stop: 'Read the listed citations first. Seek a new record only if this question remains open. If the evidence runs out, record the limitation. Repeating a question pauses this branch.',
   }
+}
+
+// A compact pass over archive references keeps ancestor checks and pauses
+// correct even when the corresponding passages fall outside the recent window.
+export async function archiveState({ all }, question) {
+  const groups = new Map()
+  let cursor=0
+  for (;;) {
+    const rows=await all(`SELECT d.note,d.topic,d.seq,d.name,n.gap,
+       json_extract(n.private_json,'$.handoff') handoff,json_extract(n.private_json,'$.checkFor') checkFor,
+       l.subject parent,
+       CASE WHEN n.gap='dates' THEN (SELECT json_group_array(json_object(
+        'predicate',predicate,'value',object,'alternatives',alternatives)) FROM (
+          SELECT predicate,object,count(*) OVER(PARTITION BY predicate) alternatives
+          FROM research_public i WHERE i.question=d.question AND i.subject=d.note AND i.kind='claim'
+           AND i.basis='reader_reported' GROUP BY predicate,object
+           ORDER BY alternatives DESC, object,predicate LIMIT 6
+       )) END dates,
+       EXISTS(SELECT 1 FROM reading_leases reply JOIN coast_notes answer ON answer.task=reply.task
+         JOIN coast_publications pub ON pub.note=answer.id
+         WHERE reply.subject=d.note AND answer.state='coverage' AND answer.kind='attempt'
+         AND json_extract(answer.private_json,'$.handoff')='stop') paused
+       FROM reading_sources d JOIN coast_notes n ON n.id=d.note
+       LEFT JOIN reading_leases l ON l.task=n.task AND l.expires>n.created
+       WHERE d.question=? AND d.signal='archive' AND d.seq>? ORDER BY d.seq LIMIT 500`,question,cursor)
+    for (const r of rows) {
+      if (r.dates) r.dates=JSON.parse(r.dates)
+      if(!groups.has(r.topic)) groups.set(r.topic,[])
+      groups.get(r.topic).push(r)
+    }
+    if(rows.length<500)break
+    cursor=rows.at(-1).seq
+  }
+  const state=new Map()
+  for(const group of groups.values()){
+    const routes=archiveRoutes(group)
+    for(const row of group)state.set(row.note,{...row,routing:routes.get(row.note)})
+  }
+  return state
 }

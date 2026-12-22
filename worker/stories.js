@@ -262,14 +262,154 @@ function evidence(n, items) {
     })
     .filter(Boolean)
     .join(' · ')
-  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
+  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.basis === 'reader_reported' ? 'Reported by a reader · unverified' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
  ${[details, n.qualification, n.gap ? 'Still needed · ' + n.gap.replaceAll('_', ' ') : null]
    .filter(Boolean)
    .map((v) => `<p>${esc(v)}</p>`)
    .join('')}
- ${links ? `<p>${links}</p>` : ''}${[scan && source('Page image', scan), ref && source(/^https?:/.test(ref) ? 'View source' : ref, ref),
- text && source('Volume text', text), csv && source('Voyage data', csv)].filter(Boolean).join(' · ')}</section>`
+ ${links ? `<p>${links}</p>` : ''}${[
+   scan && source('Page image', scan),
+   ref && source(/^https?:/.test(ref) ? 'View source' : ref, ref),
+   text && source('Volume text', text),
+   csv && source('Voyage data', csv),
+ ]
+   .filter(Boolean)
+   .join(' · ')}</section>`
 }
+function questionMap(q) {
+  // Only public centroids and grid cells. Never serialize a private search circle.
+  const grid = q.place.match(/^grid-(\d+)-(\d+)$/)
+  const center = grid ? [(+grid[1] - 360 + 0.5) / 4, (+grid[2] - 720 + 0.5) / 4] : centers.get(q.place)
+  return center
+    ? `<a class="solid" href="${atlas({ lat: center[0], lon: center[1] }, { tab: 'questions', question: q.question })}">Explore this question →</a>`
+    : ''
+}
+
+async function recordPage(req, u, read) {
+  const question = u.pathname.split('/').at(-1)
+  const params = new URLSearchParams(u.searchParams)
+  if ([...params.keys()].some((k) => !['subject', 'before'].includes(k))) return unavailable(req, 400)
+  const api = '/api/coast/record?question=' + question + (params.size ? '&' + params : '')
+  const d = await read(api)
+  if (!d) return unavailable(req)
+  const c = d.counts
+  const focus = (id) => d.url + '?subject=' + id
+  const words = (value) => esc(value || '').replaceAll('_', ' ')
+  const item = (r, summary = false) => {
+    const title = [r.vessel, (r.predicate || r.kind).replaceAll('_', ' '), r.value]
+      .filter(Boolean)
+      .map(esc)
+      .join(' · ')
+    const sources = [
+      r.scan && source('Page image', r.scan),
+      r.citation && source(r.locator || 'Read citation', r.citation),
+      r.text && source('Volume text', r.text),
+      r.csv && source('Voyage data', r.csv),
+      r.compared && source('Compare earlier citation', r.compared),
+      r.original && source(r.reference || 'Original observation', r.original),
+      r.answers &&
+        d.history.some((h) => h.id === r.answers) &&
+        '<a href="#item-' + r.answers + '">Original question</a>',
+      r.answer &&
+        d.history.some((h) => h.id === r.answer) &&
+        '<a href="#item-' + r.answer + '">See answer</a>',
+      r.otherUrl && `<a href="${esc(r.otherUrl)}">Compare ${esc(r.otherVessel || 'other observation')} →</a>`,
+      r.other?.startsWith('w:') && `<a href="/discover/ship/${esc(r.other.slice(2))}">Catalog record</a>`,
+      !d.subject && `<a href="${focus(r.subject)}">Trace this evidence →</a>`,
+    ].filter(Boolean)
+    const status = [
+      r.alternatives > 1 && 'Conflicting claims',
+      r.basis === 'reader_reported' ? 'Unverified date' : words(r.basis),
+      !summary &&
+        (r.stance === 'supports'
+          ? 'Agrees with earlier reading'
+          : r.stance === 'alternative'
+            ? 'Disagrees with earlier reading'
+            : ''),
+      !r.explanation && words(r.caution),
+      words(r.routing),
+      words(r.status),
+    ].filter(Boolean)
+    const author =
+      summary && r.reports > 1
+        ? count(r.reports, 'report') +
+          ' · ' +
+          count(r.sources, 'citation') +
+          ' · example from ' +
+          esc(r.byline)
+        : esc(r.byline) + (r.predecessor ? ' building on ' + esc(r.predecessor) : '')
+    return `<section class="note"${summary ? '' : ' id="item-' + r.id + '"'}>
+      <div class="eyebrow">${status.join(' · ')}</div><p><strong>${title}</strong></p>
+      ${r.explanation ? '<p>Compared with ' + esc(r.comparedValue) + ' · ' + esc(r.explanation) + '</p>' : ''}
+      ${r.signals ? '<p>' + r.signals.map(words).join(' · ') + '</p>' : ''}
+      ${r.prompt ? '<p>' + esc(r.prompt) + '</p>' : ''}
+      <p>${author} · ${new Date(r.created).toISOString().slice(0, 10)}</p>
+      <p>${sources.join(' · ')}</p></section>`
+  }
+  const lines = d.claims.map((r) => item(r, true)).join('')
+  const contested = d.claims.find((r) => r.alternatives > 1)
+  const lead =
+    contested &&
+    d.claims.filter((r) => r.subject === contested.subject && r.predicate === contested.predicate)
+  const date = (s) =>
+    new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  const comparison =
+    lead && lead.length >= 2 && lead.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.value))
+      ? '<h2>Which date fits the ' +
+        words(contested.predicate) +
+        '?</h2><p>' +
+        lead.map((r) => source(date(r.value), r.citation)).join(' or ') +
+        '</p><p>' +
+        esc(
+          lead.find((r) => r.explanation)?.explanation || 'Check whether the dates describe the same event.',
+        ) +
+        ' Compare the sources before choosing a date.</p>'
+      : ''
+  const review = d.concerns.map((r) => item(r, true)).join('')
+  const related = d.related
+    .map(
+      (r) =>
+        `<p><a href="${esc(r.url)}">${esc([r.name, r.day, r.locality].filter(Boolean).join(' · '))} →</a> · ${esc(r.reason)} for ${esc(r.vessel)}</p>`,
+    )
+    .join('')
+  const questions = d.open
+    .filter((r) => comparison || r.subject !== d.nextCheck?.subject || r.prompt !== d.nextCheck?.prompt)
+    .map(
+      (r) => `<p><a href="${focus(r.subject)}">${esc(r.vessel || 'Observation')}</a> · ${esc(r.prompt)}</p>`,
+    )
+    .join('')
+  const intro = [
+    count(c.contributors, 'contributor'),
+    count(c.contributions, 'contribution'),
+    count(c.citations, 'citation'),
+  ].join(' · ')
+  if (d.next) params.set('before', d.next)
+  return publicView(
+    req,
+    u.pathname + u.search,
+    d.subject ? d.history.find((r) => r.subject === d.subject)?.vessel || d.prompt : d.prompt,
+    'Shared investigation',
+    intro,
+    `<p>These are reported observations. A name match does not establish a ship’s identity or location. Different accounts may repeat a single source.</p>
+     ${comparison || (d.nextCheck ? '<h2>What to check next</h2><p>' + esc(d.nextCheck.prompt) + '</p>' : '')}
+     ${lines ? '<h2>Reported claims</h2><p>' + count(c.statements, 'claim') + ' · ' + count(c.disputes, 'disputed question') + '</p>' + lines : ''}
+     ${review ? '<h2>Challenges and competing interpretations</h2>' + review : ''}
+     ${questions ? '<h2>Open questions</h2>' + questions : ''}
+     ${related ? '<h2>Possibly related investigations</h2><p>Compare the original records. Different ships can have the same name.</p>' + related : ''}
+     <h2>Contribution history</h2><p>Currently shared work, newest first. Dates below the findings show when readers contributed them.</p>
+     ${d.history.map((r) => item(r)).join('')}
+     ${d.next ? '<p><a href="' + esc(d.url + '?' + params) + '">Older contributions →</a></p>' : ''}`,
+    questionMap(d) +
+      (d.subject || u.search ? `<a href="${d.url}">All contributions</a>` : '') +
+      `<a href="${esc(api)}">Download JSON</a>`,
+  )
+}
+
 async function shared(req, u, read) {
   const after = u.searchParams.get('after')
   if (after && !/^[a-f0-9]{32}$/.test(after)) return unavailable(req)
@@ -297,12 +437,7 @@ async function shared(req, u, read) {
   const items = [...d.notes, ...d.items, ...d.identities, ...d.references]
   const render = (n) => evidence(n, items)
   const q = d.investigation
-  // Only use a public town centroid or the center of a published chart cell.
-  const grid = q.place.match(/^grid-(\d+)-(\d+)$/)
-  const center = grid ? [(+grid[1] - 360 + 0.5) / 4, (+grid[2] - 720 + 0.5) / 4] : centers.get(q.place)
-  const map = center
-    ? `<a class="solid" href="${atlas({ lat: center[0], lon: center[1] }, { tab: 'questions', question: q.question })}">Explore this question →</a>`
-    : ''
+  const map = questionMap(q) + `<a href="/discover/record/${esc(q.question)}">All contributors →</a>`
   return publicView(
     req,
     path,
@@ -341,6 +476,7 @@ export async function stories(req, env, read) {
     })
   }
   if (/^\/discover\/shared(\/[a-f0-9]{32})?$/.test(path)) return shared(req, u, read)
+  if (/^\/discover\/record\/[a-z0-9-]{1,90}$/.test(path)) return recordPage(req, u, read)
   if (path === '/discover/area') {
     const keys = ['lat', 'lon', 'radiusKm']
     if (

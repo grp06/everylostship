@@ -15,6 +15,10 @@ Open **Investigations** to see historical studies, work shared by other people o
 
 Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running.
 
+Open a shared finding and choose **All contributors** to see the [shared investigation](HANDOFFS.md#the-shared-investigation). Trace a claim to its citation, compare conflicting dates and explore possible connections to other areas. **Download JSON** returns the current page. Browsing works without an account on the public site.
+
+To explore a local example, run `node tests/record-demo.mjs example.sqlite` and then `RESEARCH_FILE=example.sqlite npm run dev`. Follow the link printed by the first command. This replays the five-reader *Atlantic Empress* case in a fresh local notebook. No external research calls are needed.
+
 ## Research library
 
 Open [the research library](http://localhost:4173/library) or download [its bibliography](public/data/library.json). Browse by year and use the page links to open individual scans on Internet Archive. The publisher’s PDF, scan and OCR can all represent one source. Publication terms vary by item. The library works without JavaScript, an account or an agent session. Private preview deployments still require access.

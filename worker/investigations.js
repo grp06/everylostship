@@ -63,6 +63,7 @@ export async function investigations(ctx, publicSQL, dependencies) {
     items,
     references,
     graph: graph([...notes, ...references], items),
+    record: '/api/coast/record?question=' + question,
     book: '/api/coast/book?place=' + place + '&question=' + question,
     next: published.length > 50 ? published[49].id : null,
   })

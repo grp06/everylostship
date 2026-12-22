@@ -18,6 +18,8 @@ test('Private origin fails closed on site, direct assets, admin, API, wrong bind
     '/atlas.html',
     '/atlas/coast.bin.gz',
     '/discover',
+    '/discover/record/cb-barge',
+    '/api/coast/record?question=cb-barge',
     '/api/ops',
     '/api/atlas/world',
     '/api/coast/me',
@@ -273,6 +275,7 @@ test('Two independent owners hand off a lead and dashboard totals follow withdra
     const { assignment, notes } = await call('/api/next', agent, {})
     return {
       notes,
+      record: () => call('/api/coast/record', agent, {}),
       add: (n) => call('/api/notes', agent, { assignment, ...n }),
       close: () => call('/api/report', agent, { assignment, outcome: 'found', gap: 'independent' }),
     }
@@ -283,6 +286,7 @@ test('Two independent owners hand off a lead and dashboard totals follow withdra
   assert.equal((await stats()).collaborations, 0)
   const second = await trip(b, 'extend')
   assert.equal(second.notes[0].id, left.id)
+  assert.equal((await second.record()).history[0].id, left.id)
   const right = await second.add(recovery)
   await second.add(link(left.id, right.id))
   await second.close()
@@ -297,6 +301,12 @@ test('Two independent owners hand off a lead and dashboard totals follow withdra
     checks: 0,
   })
   await call('/api/ops', admin, { action: 'hold', kind: 'note', target: left.id, reason: 'test' })
+  const filtered = await call('/api/coast/record?question=cb-barge', b)
+  assert.deepEqual(
+    filtered.history.map((entry) => entry.id),
+    [right.id],
+  )
+  assert(!JSON.stringify(filtered).includes(left.id))
   assert.deepEqual(await stats(), {
     starts: 2,
     researchers: 2,

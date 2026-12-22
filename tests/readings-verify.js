@@ -50,7 +50,9 @@ for (const [i, [url, primary, context]] of plan.entries()) {
     mode: ['blind', 'extend', 'challenge', 'extend'][i],
   })
   const wf = reader.task.workflow
-  assert(wf.sources.some((s) => s.url === url))
+  // Blind readers bring their own source. Only later readers receive suggestions.
+  if (i === 0) assert.deepEqual(wf.sources, [])
+  else assert(wf.sources.some((s) => s.url === url))
   assert(!wf.sources.some((s) => plan.slice(0, i).some(([used]) => s.url === used)))
   if (i) {
     assert.equal(wf.followUp.status, i === 1 ? 'needs another account' : 'date overlap')

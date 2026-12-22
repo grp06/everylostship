@@ -1,8 +1,7 @@
 import { readingLinks } from './source-links.js'
 // An owner-only read model. A grant is permission to work, not evidence of work.
 import { gaps } from './coast-evidence.js'
-import { archiveQuestion } from './archive-handoff.js'
-import { trails } from './readings.js'
+import { archiveQuestion, archiveState } from './archive-handoff.js'
 import { methods } from './history.js'
 
 const pageSize = 20
@@ -223,12 +222,10 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
   const findings = result.rows.map(entry)
   const pointers = findings.filter((n) => n.posted && n.reading.kind === 'archive')
   if (pointers.length) {
-    // Use the same visible history window as the next agent. Older entries cannot be assigned.
-    const { threads } = await trails({ all }, trip.question)
-    const routes = new Map(threads.flatMap((g) => g.sources.map((s) => [s.note, s.routing])))
+    const routes = await archiveState({ all }, trip.question)
     for (const n of pointers) {
-      n.routing = routes.get(n.id) || 'older'
-      if (n.routing !== 'check') n.next = null
+      n.routing = routes.get(n.id)?.routing || 'older'
+      n.next = n.routing === 'check' ? archiveQuestion(routes.get(n.id)) : null
     }
   }
   const published =
