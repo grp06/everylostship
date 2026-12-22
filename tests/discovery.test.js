@@ -878,6 +878,126 @@ test('archive handles stay scoped and owners can hand off and withdraw unplaced 
   assert(!JSON.stringify(fresh.task).includes('1912.pdf'))
   assert.match(JSON.stringify(fresh.task), /leaf 22/)
 })
+test('owners can stop an archive branch without hiding the citation or leaking private text', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { mode: 'blind' })
+  const lead = archiveLead((await lookup(a)).hits[0].hit)
+  for (const handoff of ['approve', 1, {}, null, ''])
+    await file(call, a, { ...lead, handoff }, 400)
+  const closed = { ...lead, handoff: 'stop' }
+  const first = await file(call, a, closed)
+  assert.deepEqual(await file(call, a, closed), first)
+  await file(call, a, { ...lead, handoff: 'check' }, 409)
+  assert.equal((await owners[0]('/api/coast/me', {})).notes[0].reading.handoff, 'stop')
+  await a.share(first.id)
+  const b = await voyage(call, owners[1])
+  assert.equal(b.task.workflow.followUp, null)
+  assert.equal(b.task.workflow.history.threads[0].sources[0].routing, 'stop')
+  assert.equal(b.task.nextTest, b.task.prompt)
+  assert(!JSON.stringify(b.task).includes(lead.reasoning))
+  assert.equal(DB.db.prepare('SELECT count(*) n FROM reading_leases').get().n, 0)
+  const other = await file(call, b, { ...archiveLead((await lookup(b)).hits[1].hit), gap: 'dates' })
+  await b.share(other.id)
+  const c = await voyage(call, owners[2])
+  assert.equal(c.task.workflow.followUp.subject, other.id)
+  assert.match(c.task.nextTest, /publication/)
+  assert.deepEqual(c.task.workflow.followUp.check.inspect, [other.id, first.id])
+})
+
+test('a shared response replaces its parent, skips repeated questions and respects withdrawal', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { share: false })
+  const first = await file(call, a, { ...archiveLead((await lookup(a)).hits[0].hit), handoff: 'check' })
+  await a.share(first.id)
+  const b = await voyage(call, owners[1], { share: false })
+  assert.match(b.task.nextTest, /builder, year and tonnage/)
+  assert.deepEqual(b.task.workflow.followUp.check.inspect, [first.id])
+  const competing = await voyage(call, owners[2])
+  assert.equal(competing.task.workflow.followUp, null)
+  const next = await file(call, b, { ...archiveLead((await lookup(b)).hits[1].hit), handoff: 'check' })
+  await b.share(next.id)
+  const refresh = () => call('/api/next', competing.trip.key, {})
+  const paused = await refresh()
+  assert.equal(paused.workflow.followUp, null)
+  assert.deepEqual(paused.workflow.history.threads[0].sources.map((s) => s.routing), ['repeat', 'reviewed'])
+  await b.share(next.id, false)
+  const restored = await refresh()
+  assert.equal(restored.workflow.followUp.subject, first.id)
+  assert(!JSON.stringify(restored).includes(next.id))
+  await b.share(next.id)
+  assert.equal((await refresh()).workflow.followUp, null)
+  await a.share(first.id, false)
+  const fresh = await voyage(call, owners[3])
+  assert.equal(fresh.task.workflow.followUp.subject, next.id)
+  assert(!JSON.stringify(fresh.task).includes(first.id))
+})
+
+test('a new gap advances a shared chain, then an explicit stop ends it', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  for (const [i, gap] of ['dates', 'outcome', 'namesake'].entries()) {
+    const agent = await voyage(call, owners[i])
+    if (i === 1) assert.match(agent.task.nextTest, /publication/)
+    if (i === 2) assert.match(agent.task.nextTest, /refloating/)
+    const saved = await file(call, agent, {
+      ...archiveLead((await lookup(agent)).hits[i].hit), gap, handoff: i === 2 ? 'stop' : 'check',
+    })
+    await agent.share(saved.id)
+  }
+  const c = await voyage(call, owners[3])
+  assert.equal(c.task.workflow.followUp, null)
+  assert.deepEqual(c.task.workflow.history.threads[0].sources.map((s) => s.routing), ['stop', 'reviewed', 'reviewed'])
+})
+
+test('a precise archive question can be paused by owner-approved coverage and restored', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { mode: 'blind' })
+  const lead = { ...archiveLead((await lookup(a)).hits[0].hit), gap: 'independent', checkFor: 'rescue' }
+  for (const bad of [{ checkFor: 'stop' }, { checkFor: 'constructor' }, { gap: 'dates' }, { handoff: 'stop' }])
+    await file(call, a, { ...lead, ...bad }, 400)
+  const saved = await file(call, a, lead)
+  await a.share(saved.id)
+  const b = await voyage(call, owners[1], { share: true })
+  assert.match(b.task.nextTest, /rescue actions/)
+  const coverage = {
+    kind: 'attempt', outcome: 'covered', gap: 'independent', handoff: 'stop',
+    retry: 'no-new-source', reasoning: 'A private reading of testimony.',
+  }
+  await file(call, b, { ...coverage, gap: 'dates' }, 409)
+  await file(call, b, { ...coverage, outcome: 'inaccessible' }, 400)
+  const pause = await file(call, b, coverage)
+  assert(!pause.posted)
+  assert.deepEqual(await file(call, b, coverage), pause)
+  assert.equal((await owners[1]('/api/coast/me', {})).notes[0].shared, false)
+  await b.share(pause.id)
+  const c = await voyage(call, owners[2])
+  assert.equal(c.task.workflow.followUp, null)
+  assert.equal(c.task.workflow.history.threads[0].sources[0].routing, 'stop')
+  assert(!JSON.stringify(c.task).includes(coverage.reasoning))
+  await file(call, c, coverage, 409)
+  await b.share(pause.id, false)
+  const again = await call('/api/next', c.trip.key, {})
+  assert.equal(again.workflow.followUp.subject, saved.id)
+  const blind = await voyage(call, owners[3], { mode: 'blind' })
+  assert.equal(blind.task.workflow.history, undefined)
+  await file(call, blind, coverage, 409)
+})
+
+test('two different questions in the same gap remain eligible until one recurs', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  for (const [i, checkFor] of ['cause', 'rescue', 'cause'].entries()) {
+    const actor = await voyage(call, owners[i])
+    if (i === 1) assert.match(actor.task.nextTest, /speculation/)
+    if (i === 2) assert.match(actor.task.nextTest, /rescue actions/)
+    const saved = await file(call, actor, {
+      ...archiveLead((await lookup(actor)).hits[i].hit), gap: 'independent', checkFor,
+    })
+    await actor.share(saved.id)
+  }
+  const d = await voyage(call, owners[3])
+  assert.equal(d.task.workflow.followUp, null)
+  assert.equal(d.task.workflow.history.threads[0].sources[0].routing, 'repeat')
+})
+
 test('archive rejects malformed filters, closed or revoked grants, corrupt files and excess calls', async (t) => {
   const { call, owners, lookup, env } = await archiveFixture(t)
   const a = await voyage(call, owners[0])

@@ -1,3 +1,4 @@
+import { archiveQuestions } from './archive-handoff.js'
 import { archiveNote, searchArchive } from './archive.js'
 import { normalize } from './evidence.js'
 import { openSource, dailyLimit } from './open-sources.js'
@@ -267,7 +268,9 @@ async function next(ctx) {
     ...memory.items.flatMap((i) => [i.subject, i.other]),
     ...memory.queue.map((w) => w.subject),
   ])
-  const focus = notes.find((n) => n.kind === 'link') || notes.find((n) => n.kind === 'fact') || notes[0]
+  // An archive pointer must win a follow-up slot before it can drive nextTest.
+  const candidates = notes.filter((n) => n.state !== 'archive lead')
+  const focus = candidates.find((n) => n.kind === 'link') || candidates.find((n) => n.kind === 'fact') || candidates[0]
   const instructions = {
     explore: 'Seek a new local incident or a missing fact.',
     blind: 'Use only this brief and external records. Do not read earlier project findings.',
@@ -416,6 +419,23 @@ async function save(ctx) {
       props.attempt.push('page', 'excerpt')
     }
   }
+  if (archived && b.handoff !== undefined) {
+    check(['check', 'stop'].includes(b.handoff), 'Use check or stop for an archive handoff.')
+    props.archive.push('handoff')
+  }
+  if (archived && b.checkFor !== undefined) {
+    check(
+      typeof b.checkFor === 'string' && Object.hasOwn(archiveQuestions, b.checkFor) &&
+        b.handoff !== 'stop' && archiveQuestions[b.checkFor][0] === b.gap,
+      'Choose a checkFor code matching the gap. Omit it for stop.',
+    )
+    props.archive.push('checkFor')
+  }
+  const pause = closing && b.kind === 'attempt' && b.handoff === 'stop'
+  if (pause) {
+    check(!privateLead && b.outcome === 'covered', 'Only a completed coverage check can pause a follow-up.')
+    props.attempt.push('handoff')
+  }
   const keys = ['assignment', 'retry', 'kind', 'reasoning', 'gap', ...props[b.kind]]
   fields(ctx, keys)
   check(
@@ -486,6 +506,14 @@ async function save(ctx) {
     r.area,
   )
   check(task, 'Choose your current assignment.', 409)
+  if (pause) {
+    const subject = await one(
+      `SELECT s.note FROM reading_leases l JOIN reading_sources s ON s.note=l.subject
+       JOIN coast_notes n ON n.id=s.note WHERE l.task=? AND s.signal='archive' AND n.gap=? AND l.expires>?`,
+      b.assignment, b.gap, Date.now(),
+    )
+    check(subject, 'No matching active archive question.', 409)
+  }
   task.blind = settings.mode === 'coast-blind'
   check(
     (await one('SELECT COUNT(*) n FROM coast_notes WHERE task=?', b.assignment)).n < 12,
@@ -630,7 +658,7 @@ async function save(ctx) {
         id,
       ),
     )
-  if (settings.share && !archived) batch.push(publish(ctx, id, r.person))
+  if (settings.share && !archived && !pause) batch.push(publish(ctx, id, r.person))
   if (closing) {
     const outcome = archived
       ? 'partial'

@@ -725,6 +725,13 @@ const survey = (() => {
           for (const s of thread.sources) {
             if (s.signal === 'archive') {
               link(para(card, s.locator + ' · ' + s.match + ' · '), s.citation, s.archive + ' ↗')
+              if (s.routing)
+                muted(card, {
+                  check: 'Open check · ' + words(s.checkFor || s.gap),
+                  stop: 'No further check requested.',
+                  reviewed: 'Another reader added a source.',
+                  repeat: 'Same question still open. Automatic follow-up paused.',
+                }[s.routing])
               continue
             }
             if (s.signal === 'document') {
@@ -1105,6 +1112,15 @@ ${context}Temporary key: ${key}`
                   .join(' · ') || 'Research note',
               )
               if (v.vessel) section(b, v.vessel)
+              if (v.kind === 'attempt' && v.handoff === 'stop')
+                muted(b, 'Sharing this coverage check pauses the assigned archive question. Your notes stay private.')
+              if (v.kind === 'archive' && n.shareable)
+                muted(
+                  b,
+                  v.handoff === 'stop'
+                    ? 'No follow-up requested. Sharing makes this decision visible.'
+                    : 'Suggested check · ' + words(v.checkFor || v.gap) + '. Repeated questions pause automatically.',
+                )
               if (v.excerpt) para(b, v.excerpt)
               if (v.contextText) {
                 titleLine(b, 'Separate context paragraph')
