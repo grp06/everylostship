@@ -49,7 +49,11 @@ function link(parent, text, href) {
   return a
 }
 async function read(path, signal) {
-  const r = await fetch(path, { signal, cache: 'no-store', credentials: 'omit' })
+  const r = await fetch(path, {
+    signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(12000)]) : signal,
+    cache: 'no-store',
+    credentials: 'omit',
+  })
   if (!r.ok) throw Error('Unavailable')
   return r.json()
 }
@@ -88,11 +92,28 @@ function clearSearch() {
   clearTimeout(waiting)
   searchRequest?.abort()
   results.replaceChildren()
+  $('example').hidden = false
 }
-$('find').onclick = () => {
+let choosingPlace = false
+function lookup(places) {
+  choosingPlace = places
+  $('placeTip').hidden = !places
+  $('searchTitle').textContent = places ? 'Where should we look?' : 'Explore the archive'
+  $('query').querySelector('label').textContent = places
+    ? 'Search for a town, port or sea'
+    : 'Search by place, ship name or year'
+  term.placeholder = places ? 'Try Cocoa Beach' : 'Try Cocoa Beach or Malmi'
+  $('example').href = places
+    ? '/atlas.html?lat=28.32055&lon=-80.60922&radiusKm=25&place=gn-4151441'
+    : '/discover/area?lat=28.32&lon=-80.56&radiusKm=25'
   $('lookup').showModal()
   term.focus()
   term.select()
+}
+$('find').onclick = () => lookup(false)
+$('choose').onclick = (e) => {
+  e.preventDefault()
+  lookup(true)
 }
 $('lookup').onclose = () => {
   clearSearch()
@@ -118,10 +139,28 @@ async function search() {
   const { signal } = searchRequest
   results.textContent = 'Searching…'
   const [places, wrecks] = await Promise.allSettled(
-    ['/api/atlas/places', '/api/wrecks'].map((path) => read(path + query, signal)),
+    (choosingPlace ? ['/api/atlas/places'] : ['/api/atlas/places', '/api/wrecks']).map((path) =>
+      read(path + query, signal),
+    ),
   )
   if (signal.aborted) return
   results.replaceChildren()
+  if (choosingPlace) {
+    $('example').hidden = true
+    for (const p of places.value?.places.slice(0, 6) || []) {
+      const url =
+        '/atlas.html?' +
+        new URLSearchParams({ lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), radiusKm: 25, place: p.id })
+      add(link(results, [p.name, p.admin, p.country].filter(Boolean).join(', '), url), 'span', 'Open map →')
+    }
+    if (!places.value) {
+      add(results, 'p', 'Place search is unavailable. You can still choose a point on the map.')
+      add(results, 'button', 'Try again').onclick = search
+    } else if (!results.childElementCount)
+      add(results, 'p', 'No matching places. Try a nearby town, or choose a point on the map.')
+    link(results, 'Choose on the map →', '/atlas.html')
+    return
+  }
   for (const p of places.value?.places.slice(0, 3) || []) {
     const url = '/discover/area?' + new URLSearchParams({ lat: p.lat, lon: p.lon, radiusKm: 25 })
     add(link(results, [p.name, p.admin, p.country].filter(Boolean).join(', '), url), 'span', 'Area · 25 km')

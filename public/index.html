@@ -105,19 +105,19 @@
           <img class="boat" alt="" width="300" height="300" src="/atlas/boat.webp" />
         </div>
         <div class="wrap copy">
-          <div class="kicker"><span></span> The open shipwreck atlas</div>
+          <div class="kicker"><span></span> Open atlas · 268,000+ shipwreck records</div>
           <h1>Help find the<br />world’s <em>lost ships.</em></h1>
           <p>
-            Explore over 268,000 shipwreck records. Follow the clues yourself or put your AI agent to work on
-            an unsolved mystery.
+            Pick a coast and send your AI agent to search old records. One newspaper clipping you share could
+            help another researcher identify a wreck.
           </p>
           <div class="actions">
-            <a class="primary" id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40"
-              ><svg><use href="#map" /></svg>Explore the map</a
-            ><a class="secondary" href="/discover/random?show=open"
-              ><svg><use href="#shuffle" /></svg>Find a mystery</a
-            >
+            <a class="primary" id="choose" href="/atlas.html" aria-haspopup="dialog"
+              ><svg><use href="#search" /></svg>Choose a place</a
+            ><a class="secondary" id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40"
+              ><svg><use href="#map" /></svg>Explore the map</a>
           </div>
+          <div class="terms">Browse for free. Research uses your own agent credits.</div>
         </div>
         <div class="coast">
           <button id="prev" aria-label="Previous coast">
@@ -244,6 +244,11 @@
             </p>
           </details>
           <details>
+            <summary>What if my agent finds nothing?</summary>
+            <p>A record of which sources it checked can save the next person a search. Review any saved
+              search in your logbook. You can share eligible searches anonymously or try a different area.</p>
+          </details>
+          <details>
             <summary>How precise is the map?</summary>
             <p>
               The atlas covers roughly 43,000 mapped reports in approximate chart squares. The
@@ -278,6 +283,7 @@
         </button>
       </form>
       <h2 id="searchTitle">Explore the archive</h2>
+      <p id="placeTip" hidden>Start with a 25 km circle. You can move it or change its size on the map.</p>
       <form id="query" action="/wrecks">
         <label for="term">Search by place, ship name or year</label>
         <div>
@@ -294,7 +300,7 @@
         </div>
       </form>
       <div id="results" aria-live="polite"></div>
-      <a class="example" href="/discover/area?lat=28.32&amp;lon=-80.56&amp;radiusKm=25"
+      <a class="example" id="example" href="/discover/area?lat=28.32&amp;lon=-80.56&amp;radiusKm=25"
         ><svg><use href="#pin" /></svg>Explore Cocoa Beach, Florida</a
       >
     </dialog>

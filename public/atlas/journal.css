@@ -301,7 +301,7 @@
   --pad: clamp(24px, 3vw, 42px);
 }
 .j-scroll {
-  padding: 30px var(--pad) 28px;
+  padding: 22px var(--pad) 28px;
   overflow-wrap: anywhere;
 }
 .j-title,
@@ -340,7 +340,7 @@
 }
 .journal .j-question {
   font: 17px/1.44 Sans;
-  margin: 9px 0 0;
+  margin: 5px 0 0;
   max-width: 58ch;
 }
 .j-progress {
@@ -348,7 +348,7 @@
   border-left: 3px solid #43867f;
   border-radius: 2px 7px 7px 2px;
   padding: 13px 17px;
-  margin: 21px 0 8px;
+  margin: 15px 0 8px;
   color: #1b4e4c;
 }
 .j-status {
@@ -388,7 +388,7 @@
   text-underline-offset: 3px;
 }
 .j-heading {
-  margin: 20px 0 12px;
+  margin: 15px 0 10px;
   flex-wrap: wrap;
   gap: 6px;
 }
@@ -442,13 +442,13 @@
     italic 18px/1.46 Georgia,
     serif;
   color: #33484f;
-  margin: 13px 0;
+  margin: 9px 0;
   border-left: 2px solid #c9ac75;
   padding-left: 15px;
   white-space: pre-line;
 }
 .j-card p {
-  margin-top: 9px;
+  margin-top: 7px;
   font: 15px/1.55 Sans;
 }
 .j-card .j-assessment {
@@ -456,15 +456,15 @@
   font-size: 14px;
 }
 .j-card details {
-  margin-top: 11px;
+  margin-top: 8px;
   font-size: 14px;
 }
 .j-card .j-next strong {
   color: #8b4228;
 }
 .j-actions {
-  padding-top: 13px;
-  margin-top: 16px;
+  padding-top: 10px;
+  margin-top: 10px;
   border-top: 1px solid #e3d9c2;
   justify-content: space-between;
   font-size: 14px;
@@ -676,5 +676,102 @@
   }
   .j-foot svg {
     display: none;
+  }
+}
+
+.j-progress.quiet {
+  background: #f7ecd4;
+  border-color: #a26c37;
+  color: #70421d;
+}
+.j-progress .j-help p {
+  max-width: 49ch;
+}
+.j-card .j-preview p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.j-card .j-shared {
+  color: #1b6157;
+  background: #e4f0e5;
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.j-card .j-preview summary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.j-card .j-preview summary:before {
+  content: '+';
+}
+.j-card .j-preview[open] summary:before {
+  content: '−';
+}
+.j-await {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  gap: 5px 20px;
+  align-items: center;
+  padding: 16px 0;
+}
+.j-await strong {
+  font:
+    600 21px/1.16 Atlas,
+    Georgia;
+  align-self: end;
+}
+.j-await p {
+  color: var(--faint);
+  font-size: 14px;
+  align-self: start;
+}
+.j-water {
+  grid-row: 1/3;
+  border: 1px solid #a48c60;
+  aspect-ratio: 1.23;
+  border-radius: 50%;
+  background:
+    url(/atlas/boat.webp) center/63% no-repeat,
+    url(/welcome/keys.webp) 26% 38%/220% auto;
+}
+.j-progress .j-status {
+  line-height: 1.3;
+}
+.journal .j-nav button:focus-visible,
+.journal :is(summary, a, button):focus-visible {
+  outline: 2px solid #aa411e;
+  outline-offset: 2px;
+}
+@media (max-width: 730px) {
+  .j-await {
+    grid-template-columns: 76px 1fr;
+    gap: 6px 13px;
+    padding-top: 9px;
+  }
+  .j-await strong {
+    font-size: 18px;
+  }
+  .j-water {
+    aspect-ratio: 1;
+  }
+  .j-label {
+    overflow-wrap: anywhere;
+  }
+  .j-card details {
+    padding: 3px 0;
+  }
+  .j-progress details {
+    margin: 8px 0 0;
+  }
+  .j-actions a,
+  .j-actions button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .j-status {
+    font-size: 15px;
   }
 }

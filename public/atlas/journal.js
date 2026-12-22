@@ -50,7 +50,7 @@ window.atlasJournal = (() => {
   const clock = (t) => when(t, { hour: 'numeric', minute: '2-digit' })
   const words = (x) => String(x || '').replaceAll('_', ' ')
   const sentence = (x) => words(x).replace(/^./, (c) => c.toUpperCase())
-  const count = (n, s) => n + ' ' + s + (n === 1 ? '' : 's')
+  const count = (n, s, plural = s + 's') => n + ' ' + (n === 1 ? s : plural)
   const status = {
     waiting: 'Waiting for agent',
     assigned: 'Assignment accepted',
@@ -73,33 +73,21 @@ window.atlasJournal = (() => {
         '°' +
         (t.scope.lon >= 0 ? 'E' : 'W')
       : ''
-  function watch(setup, modal, api, run) {
-    const line = add(setup, 'p', 'Waiting for agent', 'journal-watch')
-    line.setAttribute('role', 'status')
-    let timer
-    async function poll() {
-      if (!line.isConnected || !modal.open) return
-      if (!document.hidden) {
-        try {
-          const { trip } = await api('/api/logbook', { run, view: 'pulse' })
-          line.textContent = [
-            status[trip.status],
-            trip.saved ? count(trip.saved, 'finding') + ' saved' : null,
-          ]
-            .filter(Boolean)
-            .join(' · ')
-          if (!active(trip)) return
-        } catch (e) {
-          line.textContent = 'Unable to check progress. Open your logbook to retry.'
-          if (e.status === 401) return
-        }
-      }
-      if (line.isConnected && modal.open) timer = setTimeout(poll, 5000)
-    }
-    timer = setTimeout(poll, 3000)
-    modal.addEventListener('close', () => clearTimeout(timer), { once: true })
-  }
-  function open({ api, owner, focus, revoke, link, refreshBackground, canCopy, copy, view, resume, logout }) {
+  function open({
+    api,
+    owner,
+    focus,
+    revoke,
+    link,
+    refreshBackground,
+    canCopy,
+    copy,
+    view,
+    resume,
+    logout,
+    signIn,
+    selectedName,
+  }) {
     const dlg = add(document.body, 'dialog', null, 'journal')
     dlg.setAttribute('aria-labelledby', 'journal-heading')
     const bar = add(dlg, 'div', null, 'j-bar')
@@ -169,6 +157,17 @@ window.atlasJournal = (() => {
       busy = false,
       failures = 0
     const events = new AbortController()
+    function place(t) {
+      if (!t.grid || !t.scope) return t.name
+      const coast = window.featuredCoasts?.find(([, , y, x]) => t.scope.lat === y && t.scope.lon === x)
+      const selected = selectedName(t)
+      return (
+        coast?.[0].split(',')[0] ||
+        (selected && !['Study area', 'Saved area', 'Shared area', 'Selected area'].includes(selected)
+          ? selected
+          : t.name)
+      )
+    }
     const read = (args) => api('/api/logbook', args, events.signal)
     function close() {
       if (dlg.open) dlg.close()
@@ -182,12 +181,26 @@ window.atlasJournal = (() => {
     }
     function notice(e) {
       if (!dlg.open || e.name === 'AbortError') return
-      if (e.status === 401 || e.status === 403 || e.status === 404) {
+      if (e.status === 401 || e.status === 403) {
         close()
         logout()
+        signIn()
         return
       }
-      alert.textContent = e.message || 'Could not refresh your logbook.'
+      if (e.status === 404 && tripId) {
+        alert.replaceChildren()
+        version++
+        clearTimeout(timer)
+        tripId = null
+        data = null
+        showEmpty('Expedition unavailable', 'Choose another expedition or refresh your logbook.')
+        showList()
+        return
+      }
+      alert.textContent =
+        e.status === 429
+          ? 'Too many checks. Wait a minute, then refresh.'
+          : e.message || 'Could not refresh your logbook.'
       button(alert, 'Retry', () => refresh(true))
     }
     function showList() {
@@ -216,6 +229,10 @@ window.atlasJournal = (() => {
       drawList()
       if (value) {
         if (activity.length) choose(activity[0].run, true, false, activity[0].id)
+        else if (data) {
+          filter = 'activity'
+          render(true)
+        }
         loadFeed()
       } else {
         if (filter === 'activity' && data) {
@@ -253,7 +270,7 @@ window.atlasJournal = (() => {
         const sym = add(row, 'span', null, 'j-symbol')
         sym.append(icon(isActivity ? 'link' : active(item) ? 'compass' : item.grid ? 'wave' : 'anchor'))
         const text = add(row, 'span')
-        add(text, 'strong', isActivity ? item.author : item.name)
+        add(text, 'strong', isActivity ? item.author : place(item))
         add(
           text,
           'span',
@@ -272,7 +289,16 @@ window.atlasJournal = (() => {
           'span',
           isActivity
             ? [item.name || item.value, when(item.created)].filter(Boolean).join(' · ')
-            : [active(item) ? 'Active' : status[item.status], count(item.saved, 'finding')].join(' · '),
+            : [
+                item.status === 'assigned'
+                  ? 'Task accepted'
+                  : item.status === 'waiting'
+                    ? 'Waiting for agent'
+                    : status[item.status],
+                item.saved ? count(item.saved, 'entry', 'entries') : null,
+              ]
+                .filter(Boolean)
+                .join(' · '),
           !isActivity && active(item) ? 'j-active' : 'j-meta',
         )
       }
@@ -287,9 +313,12 @@ window.atlasJournal = (() => {
         if (seq !== historyVersion || !dlg.open) return
         if (result.alias !== owner.alias) {
           close()
+          logout()
           return
         }
-        trips = append ? [...trips, ...result.trips] : result.trips
+        trips = append
+          ? [...new Map([...trips, ...result.trips].map((t) => [t.id, t])).values()]
+          : result.trips
         next = result.next
         if (!isActivity) drawList()
         if (
@@ -313,7 +342,7 @@ window.atlasJournal = (() => {
           }
         }
       } catch (e) {
-        notice(e)
+        if (seq === historyVersion) notice(e)
       }
     }
     async function loadFeed(append = false) {
@@ -323,6 +352,7 @@ window.atlasJournal = (() => {
         if (seq !== feedVersion || !dlg.open) return
         if (result.alias !== owner.alias) {
           close()
+          logout()
           return
         }
         activity = append ? [...activity, ...result.activity] : result.activity
@@ -335,13 +365,19 @@ window.atlasJournal = (() => {
             choose(activity[0].run, true, false, activity[0].id)
         }
       } catch (e) {
-        notice(e)
+        if (seq === feedVersion) notice(e)
       }
     }
     function schedule() {
       clearTimeout(timer)
       if (!data || !dlg.open || document.hidden || busy) return
-      const ms = failures ? Math.min(60000, 5000 * 2 ** failures) : active(data.trip) ? 5000 : 30000
+      const ms = failures
+        ? Math.min(60000, 5000 * 2 ** failures)
+        : active(data.trip)
+          ? 5000
+          : trips.some(active)
+            ? 15000
+            : 30000
       timer = setTimeout(() => refresh(false), ms)
     }
     function updateRow(t) {
@@ -366,7 +402,8 @@ window.atlasJournal = (() => {
           schedule()
           return
         }
-        loadFeed()
+        if (!manual && trips.some(active) && trips.length <= 20) loadHistory()
+        if (manual || activity.length <= 20) loadFeed()
         await loadTrip(false, false)
         return
       }
@@ -404,7 +441,8 @@ window.atlasJournal = (() => {
       try {
         const result = await read({ view: 'trip', run: tripId, offset: append ? data.next : 0 })
         if (seq !== version || !dlg.open) return
-        if (append) result.entries = [...data.entries, ...result.entries]
+        if (append)
+          result.entries = [...new Map([...data.entries, ...result.entries].map((n) => [n.id, n])).values()]
         const changed = JSON.stringify({ ...result, now: 0 }) !== JSON.stringify({ ...data, now: 0 })
         failures = 0
         alert.replaceChildren()
@@ -437,7 +475,13 @@ window.atlasJournal = (() => {
           await loadTrip(false, false)
         }
       } catch (e) {
-        notice(e)
+        notice(
+          !e.status || e.status >= 500
+            ? Error(
+                'We couldn’t confirm that change. Retry checks the current status without repeating the change.',
+              )
+            : e,
+        )
       } finally {
         busy = false
         dlg.removeAttribute('aria-busy')
@@ -476,15 +520,15 @@ window.atlasJournal = (() => {
         add(
           parent,
           'p',
-          'Share a finding to let another researcher compare it, challenge it or follow up with a source.',
+          'No follow-ups yet. When another researcher adds to a finding you’ve shared, you’ll see it here.',
           'j-hint',
         )
       const chosen = rows.find((r) => r.id === replyId)
       const ordered = chosen ? [chosen, ...rows.filter((r) => r !== chosen)] : rows
       for (const item of ordered) {
         const box = add(parent, 'article', null, 'j-card')
-        add(box, 'div', when(item.created), 'j-label')
-        add(box, 'h4', item.author + ' · ' + reaction(item))
+        add(box, 'div', when(item.created) + ' · ' + item.author, 'j-label')
+        add(box, 'h4', item.kind === 'link' ? comparison(item.detail) : reaction(item))
         const related = [item.name, words(item.event), item.event_date].filter(Boolean).join(' · ')
         if (related) add(box, 'blockquote', related)
         if (item.value) add(box, 'blockquote', [sentence(item.detail), item.value].join(' · '))
@@ -492,7 +536,17 @@ window.atlasJournal = (() => {
           add(box, 'p', sentence(item.detail))
         if (!related && !item.value && item.kind === 'link') add(box, 'p', item.prompt)
         const original = data.entries.find((e) => e.id === item.original)
-        if (original) add(box, 'p', 'Your contribution · ' + headline(original), 'j-note')
+        if (original)
+          add(
+            box,
+            'p',
+            'Your finding · ' +
+              headline(original) +
+              (original.event_date ? ' · ' + displayDate(original.event_date) : ''),
+            'j-note',
+          )
+        if (item.kind === 'link')
+          add(box, 'p', 'Compare the two sources before relying on this connection.', 'j-assessment')
         const bar = add(box, 'div', null, 'j-actions')
         const a = add(bar, 'a', 'Read their investigation ↗')
         a.href = '/discover/shared/' + item.handle + '#item-' + item.id
@@ -503,20 +557,48 @@ window.atlasJournal = (() => {
       if (next) button(parent, 'Load more follow-ups', olderReplies, 'j-more')
     }
 
+    function comparison(relation) {
+      return (
+        {
+          follow_up: 'A possible recovery after a grounding',
+          challenge: 'The sources disagree on the vessel’s name',
+          different_incident: 'These may be separate incidents',
+          possible_match: 'Two records may describe the same ship',
+          same_vessel: 'Two records point to the same vessel',
+          different_vessel: 'These may be different ships',
+        }[relation] || 'A possible connection between two records'
+      )
+    }
     function headline(item) {
       const v = item.reading
-      if (item.kind === 'link') return sentence(item.relation) + ' comparison'
+      if (item.kind === 'link') return comparison(item.relation)
       if (item.kind === 'identity') return sentence(item.relation) + ' ' + words(item.event)
-      if (item.kind === 'attempt') return v.vessel || v.anchor || 'Source search'
+      if (item.kind === 'attempt')
+        return (
+          v.vessel ||
+          v.anchor ||
+          (item.outcome === 'covered'
+            ? 'Search completed without a new record'
+            : item.state === 'unread source'
+              ? 'Source could not be opened'
+              : 'A lead to check')
+        )
       if (item.source === 'item')
         return [sentence(item.kind), words(item.event), item.name].filter(Boolean).join(' · ')
-      return [
-        item.name || v.vessel || sentence(item.craft) || 'Historical record',
-        words(item.event),
-        item.event_date,
-      ]
-        .filter(Boolean)
-        .join(' · ')
+      const vessel = item.name || v.vessel || sentence(item.craft) || 'Historical record'
+      const incident = {
+        grounding: 'reportedly ran aground',
+        sinking: 'reportedly sank',
+        recovery: 'was reportedly recovered',
+        collision: 'was reportedly in a collision',
+        abandonment: 'was reportedly abandoned',
+        missing: 'was reported missing',
+        fire: 'reportedly caught fire',
+      }
+      if (v.kind === 'archive') return vessel + ' in the archive'
+      if (item.kind === 'fact' && incident[item.event]) return vessel + ' ' + incident[item.event]
+      if (item.event === 'mention') return 'A mention of ' + vessel
+      return [vessel, words(item.event), item.event_date].filter(Boolean).join(' · ')
     }
     function assessment(item) {
       const v = item.reading
@@ -533,7 +615,8 @@ window.atlasJournal = (() => {
       if (item.kind === 'link')
         return 'A comparison between records. The relationship is still open to review.'
       if (item.kind === 'identity') return 'A researcher’s assessment. The original records remain separate.'
-      if (item.kind === 'attempt') return 'This records a search attempt. No incident was established.'
+      if (item.kind === 'attempt')
+        return 'This records what your agent checked. It can save the next researcher a repeat search. A missing record doesn’t rule out a wreck.'
       if (item.source === 'item')
         return item.state === 'private'
           ? 'Source check incomplete. This entry stays private.'
@@ -541,8 +624,32 @@ window.atlasJournal = (() => {
       if (v.kind === 'reference')
         return 'Document lead only. The name appears in the text, but the date is open.'
       if (item.state === 'matched' || item.state === 'text matched')
-        return 'Source text matched. The vessel, event and location still need independent review.'
+        return 'The passage matches the source. Check the ship, date and place against another account.'
       return sentence(item.state) || 'Review the original source before relying on this finding.'
+    }
+    function displayDate(value) {
+      if (!/^\d{4}-\d{2}(-\d{2})?$/.test(value)) return value
+      const d = new Date(value + 'T00:00:00Z')
+      return isNaN(+d)
+        ? value
+        : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    }
+    function audience(n) {
+      if (n.kind === 'attempt')
+        return 'Others can see the search method and result anonymously. Your notes stay private.'
+      const what =
+        n.reading.kind === 'archive'
+          ? 'the archive citation, page, vessel name and any location assessment'
+          : n.kind === 'identity'
+            ? 'the records you compared, assessment and reasons'
+            : n.kind === 'link'
+              ? 'the two records and how you linked them'
+              : n.source === 'item'
+                ? 'this research ' + n.kind + ' and the records it refers to'
+                : 'the ship details, citation and open question'
+      return (
+        'Anyone can see ' + what + ' under ' + owner.alias + '. Your private notes and excerpts stay private.'
+      )
     }
     function finding(parent, n) {
       const card = add(parent, 'article', null, 'j-card')
@@ -563,8 +670,13 @@ window.atlasJournal = (() => {
         'j-meta',
       )
       add(card, 'h4', headline(n))
+      let publisher
+      try {
+        publisher = new URL(v.url || n.citation).hostname.replace(/^www\./, '')
+      } catch {}
       const label = [
-        v.collection,
+        n.kind === 'fact' && n.event_date ? displayDate(n.event_date) : null,
+        v.collection || publisher,
         v.locator || v.page || (v.primary ? 'Paragraph ' + v.primary : null),
         v.match,
       ].filter(Boolean)
@@ -575,7 +687,11 @@ window.atlasJournal = (() => {
         add(card, 'p', words(v.qualification || v.reasons.join(' · ')))
       add(card, 'p', assessment(n), 'j-assessment')
       if (n.kind === 'attempt' && v.handoff === 'stop')
-        add(card, 'p', n.shared ? 'Pause shared anonymously.' : 'Sharing pauses the assigned archive question.')
+        add(
+          card,
+          'p',
+          n.shared ? 'Pause shared anonymously.' : 'Sharing pauses the assigned archive question.',
+        )
       if (v.kind === 'archive' && n.shareable) {
         const status = {
           stop: 'No further check requested.',
@@ -583,9 +699,15 @@ window.atlasJournal = (() => {
           repeat: 'Repeated question. Automatic follow-up paused.',
           older: 'Outside the current list of archive checks.',
         }[n.routing]
-        add(card, 'p', status || (v.handoff === 'stop'
-          ? 'No follow-up requested. Sharing makes this decision visible.'
-          : 'Suggested check · ' + words(v.checkFor || n.gap)), 'j-note')
+        add(
+          card,
+          'p',
+          status ||
+            (v.handoff === 'stop'
+              ? 'No follow-up requested. Sharing makes this decision visible.'
+              : 'Suggested check · ' + words(v.checkFor || n.gap)),
+          'j-note',
+        )
       }
       if (v.kind === 'archive' && v.article) {
         const locality = {
@@ -615,13 +737,29 @@ window.atlasJournal = (() => {
         add(
           card,
           'p',
-          'This entry is hidden because a required record is unavailable or a matching contribution is already public.',
+          'This entry is hidden. A matching record may already be public, or a linked source may have been withdrawn. Your copy is safe. There’s no need to submit it again.',
           'j-note',
         )
       if (n.next) {
         const line = add(card, 'p', null, 'j-next')
         add(line, 'strong', 'Still open · ')
         line.append(n.next)
+      }
+      if (n.source !== 'report' && (n.shareable || n.shared)) {
+        if (n.posted) {
+          add(
+            card,
+            'p',
+            n.kind === 'attempt'
+              ? 'Shared anonymously to help others avoid repeating the search.'
+              : 'Shared as ' + owner.alias + '. Others can now build on this record.',
+            'j-shared',
+          )
+        } else if (!n.shared) {
+          const preview = add(card, 'details', null, 'j-preview')
+          add(preview, 'summary', 'What would I share?')
+          add(preview, 'p', audience(n) + ' You can withdraw it later, but copies may remain.')
+        }
       }
       const links = add(card, 'div', null, 'j-actions')
       link(links, v.scan, 'Page image ↗')
@@ -641,7 +779,7 @@ window.atlasJournal = (() => {
           'Follow this lead',
           () => {
             close()
-            resume(data.trip, data.questionVisible, n.next, n.id)
+            resume({ ...data.trip, name: place(data.trip) }, data.questionVisible, n.next, n.id)
           },
           'plain',
           'arrow',
@@ -663,7 +801,7 @@ window.atlasJournal = (() => {
                 ? v.handoff === 'stop'
                   ? 'Share this anonymous coverage check and pause the assigned question? Your notes stay private.'
                   : 'Share this search method and result? Your private notes stay private.'
-                : 'Share this finding under your alias? Its public details, citation and open question may be visible to everyone. Your private excerpt and reasoning stay private.'
+                : 'Share this finding? ' + audience(n)
             if (
               !confirm(
                 v.kind === 'archive' && !n.shared
@@ -686,6 +824,29 @@ window.atlasJournal = (() => {
     function readingList(parent) {
       const bar = add(parent, 'div', null, 'j-heading')
       add(bar, 'h3', 'Your findings')
+      if (!data.trip.saved && !data.entries.length) {
+        const t = data.trip
+        const box = add(parent, 'div', null, 'j-await')
+        add(box, 'div', null, 'j-water')
+        if (active(t)) {
+          add(box, 'strong', 'No entries yet')
+          add(
+            box,
+            'p',
+            'A source or a search note will appear here as soon as your agent saves it. You can leave this page and return later.',
+          )
+        } else {
+          add(box, 'strong', 'No findings were saved')
+          add(
+            box,
+            'p',
+            t.claimed
+              ? 'Check your agent’s last message for a blocked source or a missing report. You can try again or move the circle.'
+              : 'You can try again with a fresh prompt. Open your agent first so you can send it as soon as access begins.',
+          )
+        }
+        return
+      }
       const filters = add(bar, 'div', null, 'j-filters')
       for (const [label, key] of [
         ['All', 'all'],
@@ -722,57 +883,74 @@ window.atlasJournal = (() => {
     function progress(parent, t) {
       const box = add(parent, 'div', null, 'j-progress')
       const top = add(box, 'div', null, 'j-line')
-      const statusText = t.saved && active(t) ? 'Findings ready to review' : status[t.status]
-      const state = add(top, 'strong', statusText, 'j-status ' + t.status)
-      state.prepend(icon(t.status === 'complete' ? 'check' : active(t) ? 'compass' : 'clock'))
-      add(top, 'span', count(t.saved, 'finding'), 'j-total')
       const current = data.timeline.at(-1)
+      const onlySearch =
+        t.saved &&
+        data.entries.length === t.saved &&
+        data.entries.every((n) => n.kind === 'attempt' && n.outcome === 'covered')
+      const statusText = active(t) && t.saved ? 'Findings ready to review' : status[t.status]
+      const state = add(top, 'strong', statusText, 'j-status ' + t.status)
+      state.prepend(icon(t.status === 'complete' ? 'check' : t.claimed && active(t) ? 'compass' : 'clock'))
+      if (t.saved) add(top, 'span', count(t.saved, 'entry', 'entries'), 'j-total')
+      if (!t.claimed || (t.access !== 'open' && t.status !== 'complete')) box.classList.add('quiet')
       let message
       if (t.status === 'waiting')
         message = canCopy(t.id)
-          ? 'Paste the private prompt into your agent. This page updates automatically.'
-          : 'No assignment recorded yet. The prompt must be sent to an agent.'
+          ? 'Send the private prompt in your agent’s chat. Copying alone doesn’t start research.'
+          : 'No assignment yet. If you lost the prompt, stop access first. You can then create a new one here.'
       else if (t.status === 'assigned')
         message =
-          (current?.method || 'Research') +
-          ' · Assignment accepted at ' +
-          clock(current.started) +
-          '. Waiting for a report.'
+          'Your agent accepted a task at ' +
+          clock(current?.started || t.started) +
+          '. ' +
+          (t.saved ? 'Review each source below.' : 'Waiting for a submission.')
       else if (t.status === 'between')
         message = count(t.finished, 'assignment') + ' finished. Your agent can request another.'
       else if (t.status === 'complete')
-        message =
-          count(t.finished, 'assignment') +
-          ' finished' +
-          (current?.finished ? ' · Last report at ' + clock(current.finished) : '')
+        message = onlySearch
+          ? 'Your agent recorded a search without a new source.'
+          : t.saved
+            ? 'Report received. Check the evidence before sharing.'
+            : 'Report received without a new source.'
       else
         message = t.claimed
-          ? 'Access ended. Any saved findings remain available.'
-          : 'Access ended before an assignment was recorded.'
-      if (t.status === 'complete' && t.access !== 'open') message += ' · Access ' + t.access
+          ? 'This prompt can no longer submit work. Saved entries stay in your logbook.'
+          : 'Access ended before your agent accepted an assignment.'
+      if (active(t)) message += ' Access ends at ' + clock(t.expires) + '.'
+      if (t.status === 'complete' && t.access !== 'open') message += ' Access ' + t.access + '.'
       add(box, 'p', message)
+      if (active(t) && !t.saved) {
+        const help = add(box, 'details', null, 'j-help')
+        add(help, 'summary', t.claimed ? 'No updates?' : 'Trouble connecting?')
+        add(
+          help,
+          'p',
+          t.claimed
+            ? 'The atlas can’t see your agent’s browsing. Check its chat for a permission request or errors. Stop the agent separately to end spending.'
+            : 'Use an agent that can search the web and make requests. Check its chat for a permission prompt. Stop the agent separately to end spending.',
+        )
+      }
       if (data.timeline.length) {
         const details = add(box, 'details', null, 'j-timeline')
         add(details, 'summary', 'Activity log')
         const log = add(details, 'ol')
-        add(log, 'li', clock(t.started) + ' · Prompt created')
+        const steps = [[t.started, 'Prompt created']]
         for (const a of data.timeline) {
-          add(log, 'li', clock(a.started) + ' · ' + sentence(a.method) + ' assigned')
+          steps.push([a.started, sentence(a.method) + ' assigned'])
           if (a.finished)
-            add(
-              log,
-              'li',
-              clock(a.finished) + ' · Report received' + (a.outcome ? ' · ' + words(a.outcome) : ''),
-            )
+            steps.push([a.finished, 'Report received' + (a.outcome ? ' · ' + words(a.outcome) : '')])
         }
+        for (const e of data.entries)
+          steps.push([e.created, (e.kind === 'attempt' ? 'Search note' : 'Entry') + ' saved'])
+        for (const [time, label] of steps.sort(([a], [b]) => a - b))
+          add(log, 'li', clock(time) + ' · ' + label)
       }
     }
     function render(reset) {
       const { trip: t, handle, questionVisible } = data
       const pos = scroll.scrollTop
-      const previouslyOpen = [...scroll.querySelectorAll('details[open]')].map(
-        (d) => d.closest('[data-note]')?.dataset.note || 'timeline',
-      )
+      const disclosureKey = (d) => (d.closest('[data-note]')?.dataset.note || 'progress') + '/' + d.className
+      const previouslyOpen = [...scroll.querySelectorAll('details[open]')].map(disclosureKey)
       const last = document.activeElement
       const oldFilter = last?.dataset?.filter
       const oldNote = last?.closest('[data-note]')?.dataset.note
@@ -781,7 +959,7 @@ window.atlasJournal = (() => {
       const title = add(scroll, 'div', null, 'j-title')
       const text = add(title, 'div')
       add(text, 'div', when(t.started) + ' · ' + granularity(t), 'j-label')
-      add(text, 'h3', t.name)
+      add(text, 'h3', place(t))
       if (coordinate(t)) add(text, 'div', coordinate(t), 'j-meta')
       if (t.scope)
         button(
@@ -794,7 +972,15 @@ window.atlasJournal = (() => {
           'outline',
           'map',
         )
-      if (t.prompt) add(scroll, 'p', t.prompt, 'j-question')
+      if (t.prompt)
+        add(
+          scroll,
+          'p',
+          t.prompt === 'Which maritime incidents do historical sources associate with this area?'
+            ? 'Which ships were lost or in trouble in this area?'
+            : t.prompt,
+          'j-question',
+        )
       progress(scroll, t)
       if (filter === 'activity') {
         const group = add(scroll, 'div', null, 'j-heading')
@@ -834,7 +1020,7 @@ window.atlasJournal = (() => {
       if (t.access === 'open') {
         button(bottom, 'Stop access', () => mutate(() => revoke(t.id)), 'plain stop')
       }
-      if (active(t) && canCopy(t.id)) {
+      if (t.status === 'waiting' && canCopy(t.id)) {
         button(
           bottom,
           'View prompt',
@@ -844,6 +1030,8 @@ window.atlasJournal = (() => {
           },
           'action',
         )
+      } else if (active(t)) {
+        button(bottom, 'Check progress', () => refresh(true), 'outline', 'refresh')
       } else if (t.scope && t.question) {
         const next = data.timeline.at(-1)?.next || data.entries.find((n) => n.next)?.next
         const go = button(
@@ -851,7 +1039,7 @@ window.atlasJournal = (() => {
           'Continue research',
           () => {
             close()
-            resume(t, questionVisible, next)
+            resume({ ...t, name: place(t) }, questionVisible, next)
           },
           'action',
         )
@@ -871,10 +1059,11 @@ window.atlasJournal = (() => {
         const a = add(bottom, 'a', 'Open catalog report ↗', 'action')
         a.href = '/discover/ship/' + encodeURIComponent(t.ship.slice(2))
       }
-      if (t.access === 'open') add(bottom, 'span', 'Access until ' + clock(t.expires), 'j-until')
+      if (t.access === 'open' && !active(t))
+        add(bottom, 'span', 'Access until ' + clock(t.expires), 'j-until')
       if (!reset) {
         for (const d of scroll.querySelectorAll('details'))
-          if (previouslyOpen.includes(d.closest('[data-note]')?.dataset.note || 'timeline')) d.open = true
+          if (previouslyOpen.includes(disclosureKey(d))) d.open = true
         if (oldFilter)
           scroll.querySelector('[data-filter="' + oldFilter + '"]')?.focus({ preventScroll: true })
         if (oldNote)
@@ -906,5 +1095,5 @@ window.atlasJournal = (() => {
     loadHistory(false, true)
     loadFeed()
   }
-  return { watch, open }
+  return { open }
 })()
