@@ -28,21 +28,24 @@ export async function smoke(release) {
     assert.match(res.headers.get('x-robots-tag') || '', /noindex/)
     return res
   }
-  // Retry propagation only. A successful response to an anonymous check is a hard failure.
-  for (let n = 0; n < 10; n++) {
-    try {
-      const locked = await get('/', { accept: 'text/html' }, 401)
-      assert.match(await locked.text(), /Private preview/)
-      if (release) {
-        const d = await (await get('/api/ops', admin)).json()
-        if (d.release !== release) throw Error('Waiting for version')
-      }
-      break
-    } catch (e) {
-      if (n === 9 || e.actual === 200) throw e
-      await wait(3000)
+  // Edges can briefly alternate between two versions during a rollout.
+  // Only retry a successful authenticated read of a stale release. Never
+  // swallow a bad status, missing privacy header or access control failure.
+  async function currentReport() {
+    let consecutive = 0
+    for (let n = 0; n < 20; n++) {
+      const report = await (await get('/api/ops', admin)).json()
+      assert.equal(report.ceiling, 0)
+      if (!release) return report
+      consecutive = report.release === release ? consecutive + 1 : 0
+      if (consecutive === 2) return report
+      if (n === 19) throw Error('Staging did not stabilize on ' + release + ', last saw ' + report.release)
+      await wait(consecutive ? 1000 : 3000)
     }
   }
+  const locked = await get('/', { accept: 'text/html' }, 401)
+  assert.match(await locked.text(), /Private preview/)
+  await currentReport()
   for (const path of [
     '/ops',
     '/ops.js',
@@ -83,9 +86,7 @@ export async function smoke(release) {
   assert(area.totalRecords > 0 && area.questions.length)
   assert((await (await get('/api/atlas/places?q=Apia', reader)).json()).places.length)
   assert((await (await get('/api/atlas/coverage', reader)).json()).pages === 268139)
-  const report = await (await get('/api/ops', admin)).json()
-  assert.equal(report.ceiling, 0)
-  if (release) assert.equal(report.release, release)
+  const report = await currentReport()
   console.log(
     'Private gate, roles, assets, Google challenge, catalog, places, radius and operator data passed',
     report.release,

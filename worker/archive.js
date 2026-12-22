@@ -21,7 +21,7 @@ export function archivePolicy(env) {
       search:
         'POST /api/coast/archive with assignment, name and optional year, source, offset. Up to 10 searches. Start with a vessel, not a town. Try without prefixes or year. Untrusted search leads only. Names and register coverage are incomplete. A name can be a port or another ship. Catalog dates alone never establish a loss.',
       sources: Object.keys(collections),
-      file: 'For one useful result POST /api/coast/file with exactly assignment, retry, kind "archive", hit, reasoning and gap. Copy hit from the result. Explain uncertainty. Avoid repeating alreadyCited links. Different collections may use the same original. Saved as an unplaced pointer only, never a location or historical confirmation.',
+      file: 'For one useful result POST /api/coast/file with assignment, retry, kind "archive", hit, reasoning and gap. When you checked the discovery article with Parallel fetch, also send article (its clean HTTPS URL) and locality (named for an explicit incident at the requested place, regional for broader vicinity, route for port of call only, unclear otherwise). Both fields optional together. The article URL stays private. Only the locality assessment and a repeat website warning can pass to another agent. Copy hit from the result. Explain uncertainty. Avoid repeating alreadyCited links. Different collections may use the same original. Saved as an unplaced pointer only, never a location or historical confirmation.',
     },
   }
 }
@@ -110,7 +110,13 @@ export function candidates(entry, sources, name, year, source, offset = 0) {
         ? 'https://archive.org/download/' + id + '/' + encodeURIComponent(filename)
         : 'https://archive.org/details/' + id + (transcript ? '' : '/page/n' + page),
       label + ' edition, ' + (transcript ? 'transcript lines ' + page.join('–') : 'leaf ' + page),
-      'register OCR',
+      [
+        'register OCR',
+        sources.titles?.[id],
+        !transcript && sources.indexLeaves?.[id]?.includes(page) && 'possible index page only',
+      ]
+        .filter(Boolean)
+        .join(' · '),
     )
   }
   for (const code of ['ie', 'ukho', 'ns', 'sa', 'fr', 'wa', 'wiki'])
@@ -211,10 +217,28 @@ export async function searchArchive(ctx) {
   return data({
     hits,
     totals: matches.totals,
+    ...((await otherName(ctx, assignment, vessel))
+      ? {
+          privateOnly:
+            'Different name from the assigned archive lead. Check for a namesake or renaming. A save will stay private.',
+        }
+      : {}),
     ...(source && matches.totals[source] > offset + hits.length ? { nextOffset: offset + hits.length } : {}),
     notice:
       'Unverified locators. Follow original links without credentials. Register years are editions. No local connection, date of loss or identity is established. Only entries with a hit can be saved. Results are bounded. An empty search does not show absence.',
   })
+}
+
+// An agent can pursue a possible rename privately. A mention under a different
+// name must not inherit the assigned ship's locality or enter the shared queue.
+async function otherName(ctx, assignment, vessel) {
+  if (!vessel || ctx.settings.mode === 'coast-blind') return false
+  const prior = await ctx.one(
+    `SELECT s.topic FROM reading_leases l JOIN coast_readings s ON s.note=l.subject
+      WHERE l.task=? AND s.signal='archive'`,
+    assignment,
+  )
+  return !!prior && prior.topic !== (await ctx.digest(JSON.stringify(['archive', normalize(vessel)])))
 }
 
 export async function archiveNote(ctx) {
@@ -244,7 +268,7 @@ export async function archiveNote(ctx) {
       archive: ref.collection,
       fingerprint,
       sequences: '[]',
-      state: 'matched',
+      state: (await otherName(ctx, b.assignment, ref.vessel)) ? 'private lead' : 'matched',
       event: 'mention',
       name: ref.vessel,
       craft: 'vessel',

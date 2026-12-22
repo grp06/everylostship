@@ -781,6 +781,7 @@ async function archiveFixture(t) {
   const { gzipSync } = await import('node:zlib')
   const { digest } = await import('../worker/index.js')
   const code = await digest('WINTER FINCH')
+  const alternate = await digest('AUTUMN ROBIN')
   const key = randomBytes(32)
   f.env.ARCHIVE_KEY = key.toString('base64')
   f.env.STAGING_HOST = 'preview.test'
@@ -798,6 +799,8 @@ async function archiveFixture(t) {
       },
     },
   }
+  const bucket = (payload[alternate.slice(0, 2)] ??= {})
+  bucket[alternate.slice(2, 26)] = { name: 'Autumn Robin', returns: [[1930, 44, 'line']] }
   f.env.ASSETS = {
     fetch: async (url) => {
       const name = url.match(/guide\/(\w+).bin$/)[1]
@@ -1040,4 +1043,103 @@ test('sharing one voyage does not mark every voyage on the same website as cited
     hits.map((h) => !!h.alreadyCited),
     [true, false],
   )
+})
+
+test('regional leads keep discovery links private, warn on the same website and respect withdrawal', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { mode: 'blind' })
+  const hits = (await lookup(a)).hits
+  const article = 'https://www.museum.org/archive/first-account'
+  const lead = { ...archiveLead(hits[0].hit), article, locality: 'regional' }
+  for (const bad of [
+    { article: undefined },
+    { locality: undefined },
+    { article: 42 },
+    { locality: 'confirmed' },
+    { article: 'http://museum.org/about' },
+    { article: 'https://user:pw@museum.org/index' },
+    { article: 'https://museum.org/a?token=unsafe' },
+    { article: 'https://museum.org/%ZZ' },
+  ]) {
+    await file(call, a, { ...lead, ...bad }, 400)
+  }
+  const saved = await file(call, a, lead)
+  assert.deepEqual(await file(call, a, lead), saved)
+  await file(call, a, { ...lead, locality: 'named' }, 409)
+  const mine = await owners[0]('/api/coast/me', {})
+  assert.equal(mine.notes[0].reading.article, article)
+  assert(!mine.notes[0].shared)
+  await a.share(saved.id)
+  const b = await voyage(call, owners[1], { mode: 'extend' })
+  assert(!JSON.stringify(b.task).includes('museum.org'))
+  assert.equal(b.task.notes[0].archiveLocality, 'regional')
+  assert.equal(b.task.workflow.followUp.locators[0].locality, 'regional')
+  assert.match(b.task.workflow.followUp.prompt, /regional or route/)
+  const hit = (await lookup(b, { source: 'register' })).hits[0]
+  const other = await file(call, b, {
+    ...archiveLead(hit.hit),
+    article: 'https://museum.org/history/ferry',
+    locality: 'unclear',
+  })
+  await b.share(other.id)
+  const c = await voyage(call, owners[2], { mode: 'challenge' })
+  assert(!JSON.stringify(c.task).includes('museum.org'))
+  const thread = c.task.workflow.history.threads[0]
+  assert.equal(thread.comparisons[0].result, 'same discovery website')
+  assert.match(thread.prompt, /separate publisher/)
+  assert.equal(DB.db.prepare('SELECT count(*) n FROM coast_credit').get().n, 0)
+  await a.share(saved.id, false)
+  const fresh = await voyage(call, owners[3], { mode: 'extend' })
+  assert.equal(fresh.task.workflow.history.threads[0].comparisons.length, 0)
+  assert(!JSON.stringify(fresh.task.workflow.history).includes('regional'))
+})
+
+test('an unverified rename cannot publish a later loss against an earlier incident', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { mode: 'blind' })
+  const saved = await file(call, a, archiveLead((await lookup(a)).hits[0].hit))
+  await a.share(saved.id)
+  const b = await voyage(call, owners[1], { mode: 'extend', share: true })
+  const candidates = await lookup(b, { name: 'Autumn Robin', year: 1930 })
+  assert.match(candidates.privateOnly, /Different name/)
+  await a.share(saved.id, false)
+  assert.match((await lookup(b, { name: 'Autumn Robin', year: 1930 })).privateOnly, /Different name/)
+  await a.share(saved.id)
+  const note = {
+    ...archiveLead(candidates.hits[0].hit),
+    article: 'https://museum.org/old-name',
+    locality: 'named',
+  }
+  const result = await file(call, b, note)
+  assert.equal(result.state, 'private lead')
+  assert.equal(result.reportBody.outcome, 'partial')
+  assert.deepEqual(await file(call, b, note), result)
+  const mine = await owners[1]('/api/coast/me', {})
+  assert.equal(mine.notes[0].shareable, false)
+  assert.equal(mine.notes[0].reading.vessel, 'Autumn Robin')
+  await owners[1]('/api/coast/share', { id: result.id, share: true }, 409)
+  const c = await voyage(call, owners[2], { mode: 'challenge' })
+  assert(!JSON.stringify(c.task).includes('Autumn Robin'))
+  assert.equal(DB.db.prepare('select count(*) n from coast_visible').get().n, 1)
+})
+
+test('a newspaper citation keeps its page selector only on a Library of Congress issue', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  const a = await voyage(call, owners[0])
+  const base = 'https://www.loc.gov/resource/sn83030214/1902-05-21/ed-1'
+  const article = base + '?sp=9'
+  const lead = { ...archiveLead((await lookup(a)).hits[0].hit), article, locality: 'named' }
+  for (const invalid of [
+    base + '?sp=0',
+    article + '&k=1',
+    article.replace('loc.gov', 'loc.gov.other.org'),
+    'https://www.loc.gov/item/foo?sp=9',
+  ]) {
+    await file(call, a, { ...lead, article: invalid }, 400)
+  }
+  const saved = await file(call, a, lead)
+  assert.equal((await owners[0]('/api/coast/me', {})).notes[0].reading.article, article)
+  await a.share(saved.id)
+  const b = await voyage(call, owners[1], { mode: 'extend' })
+  assert(!JSON.stringify(b.task).includes('sn83030214'))
 })

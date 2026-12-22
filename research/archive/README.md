@@ -45,6 +45,16 @@ The PDF search groups nearby tokens in the left 53% of each page, where names an
 
 PDF page numbers include the cover. The 1976–1985 directory pages are flagged. Through 1983, a printed page reference is followed only when its number is unique and neighboring pagination agrees. For example, the [1978 directory](https://archive.org/download/HECCR1890/1978.pdf#page=114) lists Margaret Smith on printed page 101, which is [PDF page 94](https://archive.org/download/HECCR1890/1978.pdf#page=94). Other years can still return unmarked index pages.
 
+### Inspect a page image offline
+
+If the pinned volumes and Poppler's `pdftoppm` are available, render one original casualty page locally. Use the exact link from the search result. The helper validates the citation, page range and volume checksum before rendering. It never sends the page or agent credentials over the network.
+
+```sh
+python3 -B research/archive/page.py "$archive/sources" 'https://archive.org/download/HECCR1890/1914.pdf#page=39' > "$archive/page.png"
+```
+
+Use the table heading and the vessel's own row. The voyage column can name a different place than the casualty column. Do not infer an exact wreck site. A scan that cannot be read stays an open question. The helper is optional and local. The staging site serves links only.
+
 ## Build privately
 
 Use Node 24.2+, Python 3.10+ with SQLite FTS5, and curl. Allow several GB of working space. Run from the repository root. Keep the folder outside Git and public downloads. Each register item has its own reuse terms. Some restrict commercial use or redistribution of adaptations. Check the original rights before sharing any text or index.
@@ -91,3 +101,11 @@ The builder reads the library in read-only mode. It creates a private intermedia
 A signed-in owner creates an area prompt. The temporary grant receives `workflow.archive` in `/api/next` when enabled. The [area protocol](../../public/coast.txt) describes searching and filing a result. Searches consume one of ten slots per active assignment, including empty results. A failed asset read can also consume a slot. Search handles expire with the grant and are unusable on another task. Expired rows are pruned daily. The server supplies the name, link and locator. Only the owner can share or withdraw a lead. Private reasoning and search handles stay out of handoffs.
 
 Search by vessel after finding a name in area research. The service looks up normalized roster names, limited aliases and report title phrases. The roster comes primarily from the catalogs and voyages, with additional report terms. Register matching considers the first 20,001 matching text records per name and retains up to three locators per item. Results can include ports, people or namesakes. A catalog entry may repeat the original source. Check the original before drawing conclusions. A missing result can reflect an unindexed name, spelling, OCR or coverage gap. Use the full offline search for wider phrase queries.
+
+### From a place to a shared lead
+
+The first reader searches Parallel for the place and historical losses, opens an article, then tries its vessel names in the archive. Use the register title to distinguish sailing vessels from steamers. A register leaf with an index heading in the OCR is flagged as a possible index. Neither the heading nor the absence of a warning proves what is on the page.
+
+When filing an archive pointer, `article` and `locality` are optional as a pair. The owner sees the discovery URL in the logbook. The server validates the URL format without retrieving the article. Sharing passes along a reader assessment of the connection to the place, never a verified location. Other readers can see a repeated website warning for two pointers in the same thread. This compares hostnames ignoring a leading `www.` and cannot establish editorial independence. The raw discovery link and reasoning stay private.
+
+An agent assigned to continue an archive lead can investigate a possible rename. A different normalized vessel name on that follow-up stays private, including when the original is withdrawn. A separate identity claim needs independent support. Blind research and new assignments can explore any name.

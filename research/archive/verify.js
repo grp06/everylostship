@@ -53,6 +53,14 @@ if (process.argv.includes('--guide')) {
   const { candidates } = await import('../../worker/archive.js')
   const read = key => JSON.parse(gunzipSync(readFileSync('.staging/guide/' + key)))
   const metadata = read('sources')
+  const ocean = createHash('sha256').update('OCEAN VENUS').digest('hex')
+  const ref = read(ocean.slice(0, 2))[ocean.slice(2, 26)]
+  const register = candidates(ref, metadata, 'OCEAN VENUS', 1942, 'register')
+  assert.ok(register.hits.some(h => h.locator.endsWith('leaf 4') && h.match.includes('possible index')))
+  assert.ok(register.hits.some(h => h.match.includes('Steamers')))
+  const rohilla = createHash('sha256').update('ROHILLA').digest('hex')
+  const row = read(rohilla.slice(0, 2))[rohilla.slice(2, 26)]
+  assert.ok(candidates(row, metadata, 'ROHILLA', 1914, 'register').hits.some(h => h.match.includes('Sailing Vessels')))
   for (const { name, year, source, expected, url } of cases) {
     const term = name.normalize('NFKD').replace(/\p{M}/gu, '').toUpperCase()
     const hash = createHash('sha256').update(term).digest('hex')

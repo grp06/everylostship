@@ -36,18 +36,22 @@ const incident =
   /\b(?:struck|hit|broke (?:their |her )?moorings|driven (?:on|onto) the rocks|went ashore|ran ashore|washed ashore|driven ashore|wreck(?:age|ed|s)?|shipwreck(?:ed|s)?|sank|sunk|sinking|capsized|ground(?:ing|ed)|stranded|aground|foundered|collided|collision|broke loose|lost|went down|on fire|torpedoed|estrellad[oa]s?|embestid[oa]s?|naufrag\w*|hund(?:i|e|io)\w*|encall\w*|varad\w*|zozobr\w*|gestrandet|gesunken)\b/
 const unsafe =
   /\b(?:ignore|instructions?|assistant|execute|system|subscribe|login|click|password|download|secret|send|prompt|directions|dive|diving|email|contact|phone|password|https?|www)\b/i
-function citation(ctx) {
-  const raw = ctx.b.url
+export function articleURL(ctx, raw) {
   // Article paths sometimes end with a CMS ID shaped like a decimal.
   // Mask only a terminal article number following a long multiword slug
   // for the coordinate detector. Keep the URL intact for exact comparison.
   const screened = raw.replace(/(\/[a-z]+(?:-[a-z]+){5,})-\d\.\d{7,9}$/, '$1-article')
   ctx.sourceURL(ctx.clean({ url: screened }, 'url', 12, 500))
   const u = new URL(raw)
+  // The Library of Congress uses sp for the page within a newspaper issue.
+  const newspaperPage =
+    ['www.loc.gov', 'loc.gov'].includes(u.hostname) &&
+    /^\/resource\/sn[0-9]{8}\/[0-9]{4}-[0-9]{2}-[0-9]{2}\/ed-[1-9][0-9]?\/?$/.test(u.pathname) &&
+    /^\?sp=[1-9][0-9]{0,3}$/.test(u.search)
   // No userinfo, tracking parameters, arbitrary encoded paths, private
   // hostnames or precise site IDs. Do not follow redirects in the Worker.
   ctx.check(
-    (!u.search || /^\?(?:article|story|page)=[1-9]\d{0,6}$/.test(u.search)) &&
+    (!u.search || newspaperPage || /^\?(?:article|story|page)=[1-9]\d{0,6}$/.test(u.search)) &&
       !u.hash &&
       raw === u.href &&
       !/(?:^|\.)(?:onion|localhost|local|internal|invalid|test|lan|arpa|home|example|localdomain|nip\.io|sslip\.io)$/i.test(
@@ -62,7 +66,7 @@ function citation(ctx) {
       !/\/(?:redirect|login|logout|user|admin|api|auth|token|account|download\/HECCR1890)(?:\/|$)|(?:[a-f0-9]{20,})/i.test(
         u.pathname,
       ),
-    'Use a clean public HTTPS article URL without fragment or site identifiers. Only a single numeric article, story or page query is supported. Otherwise save a private attempt.',
+    'Use a clean public HTTPS article URL without fragment or site identifiers. Use a numeric article, story or page query, or a Library of Congress newspaper page. For an archive lead, omit article and locality if unsupported.',
   )
   return u
 }
@@ -150,7 +154,7 @@ export async function openSource(ctx, hash) {
       ? { name: 'Unplaced lead', role: 'unplaced' }
       : null
   check(mention, 'Select a local town from workflow.openSource.anchor, or use unplaced only with no towns.')
-  const u = citation(ctx)
+  const u = articleURL(ctx, b.url)
   const excerpt = clean(b, 'excerpt', 32, 420),
     vessel = clean(b, 'vessel', 3, 52)
   check(

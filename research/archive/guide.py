@@ -110,6 +110,16 @@ def project(folder):
             details[url] = row.get('occurrence')
         else:
             details[(source, url.split('/')[-1])] = row.get('date')
+    # An index can point to a ship without describing it. Record only the
+    # matching leaf numbers. These are hints, not a page classification.
+    index_leaves = defaultdict(list)
+    for (raw,) in db.execute("""SELECT detail FROM documents WHERE source='register'
+            AND id IN (SELECT rowid FROM words WHERE words MATCH ?)""",
+            ('"index to" OR "index of" OR "index des" OR "alphabetical index"',)):
+        row = json.loads(raw)
+        if 'leaf' in row:
+            index_leaves[row['item']].append(row['leaf'])
+    markers['indexLeaves'] = index_leaves
     db.close()
     for entry in names.values():
         for source, records in entry.items():
@@ -122,6 +132,7 @@ def project(folder):
     for rec in markers['reports']:
         rec.append(details.get(rec[2]))
     registers = json.loads((ROOT / 'research/archive/registers.json').read_text())
+    markers['titles'] = {k: item['title'] for k, item in registers.items()}
     for edition in markers['editions']:
         files = registers[edition[0]]['files']
         if len(files)==1:

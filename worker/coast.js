@@ -1,7 +1,7 @@
 import { archiveQuestions } from './archive-handoff.js'
 import { archiveNote, searchArchive } from './archive.js'
 import { normalize } from './evidence.js'
-import { openSource, dailyLimit } from './open-sources.js'
+import { openSource, dailyLimit, articleURL } from './open-sources.js'
 import { read, reading, trails, handoff } from './readings.js'
 import { assess, resolve, shareReading, decisions } from './resolution.js'
 import { prepareArea, areaWrites, areaBrief, checkAnchor } from './discovery.js'
@@ -38,6 +38,7 @@ export const publicSQL = `SELECT v.id,v.question,v.kind,
  m.anchor,m.role AS placeRole,
  CASE WHEN EXISTS(SELECT 1 FROM coast_readings d WHERE d.note=v.id AND d.signal IN ('document','archive')) THEN 1 ELSE 0 END AS documentOnly,
  (SELECT json_extract(c.private_json,'$.locator') FROM coast_notes c WHERE c.id=v.id AND json_extract(c.private_json,'$.kind')='archive') AS archiveLocator,
+ (SELECT json_extract(c.private_json,'$.locality') FROM coast_notes c WHERE c.id=v.id AND json_extract(c.private_json,'$.kind')='archive') AS archiveLocality,
  s.id AS source,s.archive,
  (SELECT q.place FROM coast_questions q WHERE q.id=v.question) AS place
  FROM coast_visible v JOIN people p ON p.id=v.person LEFT JOIN discovery_mentions m ON m.note=v.id
@@ -390,6 +391,14 @@ async function save(ctx) {
     attempt: ['outcome'],
   }
   check(typeof b.kind === 'string' && Object.hasOwn(props, b.kind), 'Choose fact, link or attempt.')
+  if (archived && (b.article !== undefined || b.locality !== undefined)) {
+    check(
+      typeof b.article === 'string' && ['named', 'regional', 'route', 'unclear'].includes(b.locality),
+      'Include both article (clean HTTPS URL) and locality (named, regional, route or unclear), or omit both.',
+    )
+    articleURL(ctx, b.article)
+    props.archive.push('article', 'locality')
+  }
   // Bibliographic hints remain private until a checker can independently
   // validate them. Never reflect volunteer-supplied titles in another brief.
   if (b.kind === 'fact') {
@@ -476,7 +485,7 @@ async function save(ctx) {
     const result = {
       id: note.id,
       ...(closing ? { finished: note.finished } : {}),
-      state: archived ? 'archive lead' : note.state,
+      state: archived && note.state === 'matched' ? 'archive lead' : note.state,
       ...(external
         ? {
             sourceCheck: note.checkResult,
@@ -485,7 +494,11 @@ async function save(ctx) {
         : {}),
       reportBody: { assignment: b.assignment, outcome, gap: b.gap },
     }
-    if (archived) result.notice = 'Unverified archive pointer only. No location, event date or points.'
+    if (archived)
+      result.notice =
+        note.state === 'private lead'
+          ? 'Different name from the assigned archive lead. Kept private. No connection or renaming established.'
+          : 'Unverified archive pointer only. No location, event date or points.'
     if (settings.mode !== 'coast-blind') {
       result.posted = !!note.posted
       result.duplicate =
@@ -786,7 +799,7 @@ async function log(ctx) {
       const reading = JSON.parse(private_json)
       return {
         ...x,
-        ...(reading.kind === 'archive' ? { state: 'archive lead' } : {}),
+        ...(reading.kind === 'archive' && x.state === 'matched' ? { state: 'archive lead' } : {}),
         posted: !!posted,
         shared: !!shared,
         shareable: ['matched', 'proposed', 'comparison', 'coverage'].includes(x.state),
