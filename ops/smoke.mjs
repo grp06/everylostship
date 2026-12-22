@@ -54,6 +54,8 @@ export async function smoke(release) {
     '/atlas/boat.webp',
     '/atlas.html',
     '/discover',
+    '/discover/record/cb-barge',
+    '/api/coast/record?question=cb-barge',
   ])
     await get(path, {}, 401)
   await get('/guide/sources.bin', reader, 404)

@@ -571,6 +571,8 @@ window.atlasJournal = (() => {
     }
     function headline(item) {
       const v = item.reading
+      if (v.kind === 'event')
+        return [v.vessel || 'Dated reading', words(v.predicate), displayDate(v.value)].join(' · ')
       if (item.kind === 'link') return comparison(item.relation)
       if (item.kind === 'identity') return sentence(item.relation) + ' ' + words(item.event)
       if (item.kind === 'attempt')
@@ -602,6 +604,12 @@ window.atlasJournal = (() => {
     }
     function assessment(item) {
       const v = item.reading
+      if (v.kind === 'event') {
+        const compared = v.comparedDate
+          ? (v.value === v.comparedDate ? 'Agrees with ' : 'Differs from ') + displayDate(v.comparedDate) + '. '
+          : ''
+        return compared + 'Your agent reported this date. Open the citation to check it before relying on it.'
+      }
       if (item.state === 'unread source') return 'Article unavailable. Only you can see this link.'
       if (v.kind === 'archive' && !item.shareable)
         return 'This name differs from the assigned vessel. Check for a namesake or a change of name. This lead stays private.'
@@ -635,6 +643,9 @@ window.atlasJournal = (() => {
         : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     }
     function audience(n) {
+      if (n.reading.kind === 'event')
+        return 'Anyone can see the event, date, citation, caution and linked evidence under ' +
+          owner.alias + '. This reading stays unverified. Your private notes stay private.'
       if (n.kind === 'attempt')
         return 'Others can see the search method and result anonymously. Your notes stay private.'
       const what =
@@ -766,6 +777,12 @@ window.atlasJournal = (() => {
       link(links, v.url || n.citation, 'Open source ↗')
       link(links, v.text, 'Volume text ↗')
       link(links, v.csv, 'Voyage data ↗')
+      if (n.posted && n.kind !== 'attempt' && data.record) {
+        const record = add(links, 'a', 'All contributors ↗')
+        record.href = data.record + (n.kind === 'fact' ? '?subject=' + n.id : '')
+        record.target = '_blank'
+        record.rel = 'noopener noreferrer'
+      }
       if (
         n.next &&
         n.posted &&

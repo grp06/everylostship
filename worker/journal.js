@@ -106,7 +106,11 @@ const entries = `WITH tasks AS (SELECT id FROM coast_tasks WHERE run=?)
  EXISTS(SELECT 1 FROM coast_visible WHERE id=n.id) posted
  FROM coast_notes n WHERE n.task IN tasks
  UNION ALL
- SELECT i.id,i.created,i.task,i.kind,i.basis,i.predicate,NULL,NULL,i.object,NULL,NULL,NULL,i.private_json,
+ SELECT i.id,i.created,i.task,i.kind,i.basis,i.predicate,NULL,NULL,i.object,NULL,NULL,NULL,
+ CASE WHEN i.basis='reader_reported' THEN json_set(i.private_json,
+   '$.vessel',(SELECT name FROM coast_visible v WHERE v.id=i.subject),
+   '$.comparedDate',(SELECT object FROM research_public prev WHERE prev.id=i.target))
+ ELSE i.private_json END,
  i.citation,'item',i.shared,EXISTS(SELECT 1 FROM research_public WHERE id=i.id)
  FROM research_items i WHERE i.task IN tasks AND i.person=?
  UNION ALL
@@ -148,6 +152,7 @@ function entry({ payload, task, shared, posted, ...item }) {
     'primary',
     'context',
     'predicate',
+    'comparedDate',
     'value',
     'method',
   ]) {
@@ -253,6 +258,7 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
     entries: findings,
     next: result.next,
     handle: published?.handle || null,
+    record: published ? '/discover/record/' + trip.question : null,
     questionVisible,
     replies,
   })

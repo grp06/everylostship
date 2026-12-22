@@ -270,6 +270,7 @@ async function test() {
     await change(() => click('#matches button'))
     await click('#foot .primary')
     assert.equal(await checks.isChecked(), false)
+    await loc('#setup .duration select').selectOption('30')
     const third = await grant()
     assert.match(await loc('#setup textarea').inputValue(), /area \(New York[^)]*\)/)
     const localTask = await third('next', {})
@@ -294,7 +295,29 @@ async function test() {
     assert.equal(await archiveCard.getByText('Page image ↗').getAttribute('href'),
       'https://archive.org/download/HECCR1890/1912/page/n4.jpg')
     await archiveCard.getByText('Share finding').click()
+    const recordLinkForLead = await archiveCard.getByText('All contributors ↗').getAttribute('href')
+    assert.equal(recordLinkForLead, '/discover/record/' + localTask.question + '?subject=' + pointer.id)
+    const nextTask = await third('next', {})
+    assert.equal(nextTask.record.history[0].id, pointer.id)
+    const dated = await third('coast/file', {
+      assignment: nextTask.assignment, kind: 'event', subject: pointer.id, predicate: 'grounding',
+      value: '1912-04-14', qualification: 'incomplete', retry: 'check-date',
+      url: hits.hits[0].url, reasoning: 'Private reading for the calendar test.',
+    })
+    assert(!dated.posted)
+    await btn('Refresh')
+    const eventCard = loc('.j-card[data-note="' + dated.id + '"]')
+    await eventCard.getByText(/Your agent reported this date/).waitFor()
+    await eventCard.locator('.j-preview summary').click()
+    await eventCard.getByText(/event, date, citation/).waitFor()
+    await eventCard.getByText('Share finding').click()
+    await eventCard.getByText('Withdraw').waitFor()
+    const comparison = await (await fetch(base + recordLinkForLead)).text()
+    assert(comparison.includes('1912-04-14') && !comparison.includes('Private reading for the calendar test'))
     await archiveCard.getByText('Withdraw').click()
+    await eventCard.getByText('Hidden from public view').waitFor()
+    assert.equal((await fetch(base + recordLinkForLead)).status, 404)
+    console.log('PASS event review, owner approval and withdrawal of the shared record')
     await archiveCard.getByText('Share finding').waitFor()
     console.log('PASS selective archive prompt, local search, logbook check, share and withdraw')
     await btn('Stop access')
