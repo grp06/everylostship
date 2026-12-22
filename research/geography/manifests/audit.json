@@ -1,0 +1,1314 @@
+{
+  "archive": {
+    "ocr": "0daa45c40281ff93ab7a7e219f9e248baab6e5642e5a6c65ccf0c0e3183247fd",
+    "supplement": "4e0e2c6fdb965000831026fb69ea671dc67e9c5233e17ecdd8183ba0d10c55a4",
+    "supplement_unique_name_year": {
+      "ie_gap": 3,
+      "ns_gap": 5,
+      "ns_located": 1,
+      "ukho_located": 29,
+      "wiki_gap": 162,
+      "wiki_located": 199
+    }
+  },
+  "breakdown": {
+    "collection / fr": {
+      "mapped": 2065
+    },
+    "collection / ie": {
+      "gap": 11040,
+      "mapped": 1545
+    },
+    "collection / mixed": {
+      "gap": 2,
+      "mapped": 50
+    },
+    "collection / ns": {
+      "gap": 4904
+    },
+    "collection / sa": {
+      "gap": 25,
+      "mapped": 658
+    },
+    "collection / ukho": {
+      "gap": 1,
+      "mapped": 26206
+    },
+    "collection / wa": {
+      "gap": 141
+    },
+    "collection / wiki": {
+      "gap": 209027,
+      "mapped": 12475
+    },
+    "country / catalog_context / AU": {
+      "gap": 166,
+      "mapped": 658
+    },
+    "country / catalog_context / CA": {
+      "gap": 2677
+    },
+    "country / catalog_context / FR": {
+      "mapped": 2065
+    },
+    "country / county_context / IE": {
+      "gap": 2795
+    },
+    "country / mixed / AU": {
+      "gap": 1,
+      "mapped": 2
+    },
+    "country / mixed / CA": {
+      "gap": 1
+    },
+    "country / mixed / FR": {
+      "mapped": 1
+    },
+    "country / proposed_landmark / BE": {
+      "gap": 23
+    },
+    "country / proposed_landmark / BM": {
+      "gap": 28
+    },
+    "country / proposed_landmark / BS": {
+      "gap": 29
+    },
+    "country / proposed_landmark / CA": {
+      "gap": 7
+    },
+    "country / proposed_landmark / CO": {
+      "gap": 1
+    },
+    "country / proposed_landmark / DE": {
+      "gap": 50
+    },
+    "country / proposed_landmark / DK": {
+      "gap": 82
+    },
+    "country / proposed_landmark / ES": {
+      "gap": 4
+    },
+    "country / proposed_landmark / FR": {
+      "gap": 50
+    },
+    "country / proposed_landmark / GB": {
+      "gap": 918
+    },
+    "country / proposed_landmark / GR": {
+      "gap": 1
+    },
+    "country / proposed_landmark / IE": {
+      "gap": 99
+    },
+    "country / proposed_landmark / IN": {
+      "gap": 1
+    },
+    "country / proposed_landmark / LT": {
+      "gap": 29
+    },
+    "country / proposed_landmark / NL": {
+      "gap": 104
+    },
+    "country / proposed_landmark / PH": {
+      "gap": 1
+    },
+    "country / proposed_landmark / PL": {
+      "gap": 5
+    },
+    "country / proposed_landmark / SE": {
+      "gap": 25
+    },
+    "country / proposed_landmark / TR": {
+      "gap": 4
+    },
+    "country / proposed_landmark / US": {
+      "gap": 44
+    },
+    "country / proposed_landmark / ZA": {
+      "gap": 12
+    },
+    "country / unknown / unknown": {
+      "gap": 217983,
+      "mapped": 40273
+    },
+    "mapped cell boundary / AE": {
+      "mapped": 36
+    },
+    "mapped cell boundary / AG": {
+      "mapped": 13
+    },
+    "mapped cell boundary / AI": {
+      "mapped": 3
+    },
+    "mapped cell boundary / AL": {
+      "mapped": 26
+    },
+    "mapped cell boundary / AO": {
+      "mapped": 8
+    },
+    "mapped cell boundary / AQ": {
+      "mapped": 5
+    },
+    "mapped cell boundary / AR": {
+      "mapped": 376
+    },
+    "mapped cell boundary / AS": {
+      "mapped": 2
+    },
+    "mapped cell boundary / AU": {
+      "mapped": 557
+    },
+    "mapped cell boundary / AW": {
+      "mapped": 3
+    },
+    "mapped cell boundary / AX": {
+      "mapped": 5
+    },
+    "mapped cell boundary / BB": {
+      "mapped": 8
+    },
+    "mapped cell boundary / BD": {
+      "mapped": 78
+    },
+    "mapped cell boundary / BE": {
+      "mapped": 71
+    },
+    "mapped cell boundary / BG": {
+      "mapped": 12
+    },
+    "mapped cell boundary / BH": {
+      "mapped": 19
+    },
+    "mapped cell boundary / BJ": {
+      "mapped": 2
+    },
+    "mapped cell boundary / BL": {
+      "mapped": 5
+    },
+    "mapped cell boundary / BM": {
+      "mapped": 35
+    },
+    "mapped cell boundary / BN": {
+      "mapped": 10
+    },
+    "mapped cell boundary / BR": {
+      "mapped": 79
+    },
+    "mapped cell boundary / BS": {
+      "mapped": 46
+    },
+    "mapped cell boundary / BZ": {
+      "mapped": 6
+    },
+    "mapped cell boundary / CA": {
+      "mapped": 155
+    },
+    "mapped cell boundary / CG": {
+      "mapped": 4
+    },
+    "mapped cell boundary / CI": {
+      "mapped": 16
+    },
+    "mapped cell boundary / CK": {
+      "mapped": 3
+    },
+    "mapped cell boundary / CL": {
+      "mapped": 66
+    },
+    "mapped cell boundary / CM": {
+      "mapped": 4
+    },
+    "mapped cell boundary / CN": {
+      "mapped": 91
+    },
+    "mapped cell boundary / CO": {
+      "mapped": 26
+    },
+    "mapped cell boundary / CR": {
+      "mapped": 4
+    },
+    "mapped cell boundary / CU": {
+      "mapped": 29
+    },
+    "mapped cell boundary / CV": {
+      "mapped": 19
+    },
+    "mapped cell boundary / CW": {
+      "mapped": 3
+    },
+    "mapped cell boundary / CY": {
+      "mapped": 12
+    },
+    "mapped cell boundary / DE": {
+      "mapped": 219
+    },
+    "mapped cell boundary / DJ": {
+      "mapped": 9
+    },
+    "mapped cell boundary / DK": {
+      "mapped": 520
+    },
+    "mapped cell boundary / DM": {
+      "mapped": 5
+    },
+    "mapped cell boundary / DO": {
+      "mapped": 24
+    },
+    "mapped cell boundary / DZ": {
+      "mapped": 108
+    },
+    "mapped cell boundary / EC": {
+      "mapped": 19
+    },
+    "mapped cell boundary / EE": {
+      "mapped": 63
+    },
+    "mapped cell boundary / EG": {
+      "mapped": 223
+    },
+    "mapped cell boundary / ER": {
+      "mapped": 27
+    },
+    "mapped cell boundary / ES": {
+      "mapped": 460
+    },
+    "mapped cell boundary / FI": {
+      "mapped": 27
+    },
+    "mapped cell boundary / FJ": {
+      "mapped": 50
+    },
+    "mapped cell boundary / FK": {
+      "mapped": 106
+    },
+    "mapped cell boundary / FM": {
+      "mapped": 22
+    },
+    "mapped cell boundary / FO": {
+      "mapped": 22
+    },
+    "mapped cell boundary / FR": {
+      "mapped": 2339
+    },
+    "mapped cell boundary / GA": {
+      "mapped": 9
+    },
+    "mapped cell boundary / GB": {
+      "mapped": 5071
+    },
+    "mapped cell boundary / GD": {
+      "mapped": 6
+    },
+    "mapped cell boundary / GE": {
+      "mapped": 5
+    },
+    "mapped cell boundary / GG": {
+      "mapped": 93
+    },
+    "mapped cell boundary / GH": {
+      "mapped": 37
+    },
+    "mapped cell boundary / GL": {
+      "mapped": 7
+    },
+    "mapped cell boundary / GM": {
+      "mapped": 3
+    },
+    "mapped cell boundary / GN": {
+      "mapped": 3
+    },
+    "mapped cell boundary / GQ": {
+      "mapped": 7
+    },
+    "mapped cell boundary / GR": {
+      "mapped": 307
+    },
+    "mapped cell boundary / GS": {
+      "mapped": 19
+    },
+    "mapped cell boundary / GT": {
+      "mapped": 4
+    },
+    "mapped cell boundary / GU": {
+      "mapped": 2
+    },
+    "mapped cell boundary / GW": {
+      "mapped": 2
+    },
+    "mapped cell boundary / GY": {
+      "mapped": 56
+    },
+    "mapped cell boundary / HK": {
+      "mapped": 14
+    },
+    "mapped cell boundary / HN": {
+      "mapped": 16
+    },
+    "mapped cell boundary / HR": {
+      "mapped": 36
+    },
+    "mapped cell boundary / HT": {
+      "mapped": 10
+    },
+    "mapped cell boundary / ID": {
+      "mapped": 518
+    },
+    "mapped cell boundary / IE": {
+      "mapped": 565
+    },
+    "mapped cell boundary / IL": {
+      "mapped": 29
+    },
+    "mapped cell boundary / IM": {
+      "mapped": 69
+    },
+    "mapped cell boundary / IN": {
+      "mapped": 201
+    },
+    "mapped cell boundary / IO": {
+      "mapped": 2
+    },
+    "mapped cell boundary / IQ": {
+      "mapped": 10
+    },
+    "mapped cell boundary / IR": {
+      "mapped": 52
+    },
+    "mapped cell boundary / IS": {
+      "mapped": 40
+    },
+    "mapped cell boundary / IT": {
+      "mapped": 466
+    },
+    "mapped cell boundary / JE": {
+      "mapped": 56
+    },
+    "mapped cell boundary / JM": {
+      "mapped": 20
+    },
+    "mapped cell boundary / JP": {
+      "mapped": 121
+    },
+    "mapped cell boundary / KE": {
+      "mapped": 19
+    },
+    "mapped cell boundary / KH": {
+      "mapped": 1
+    },
+    "mapped cell boundary / KI": {
+      "mapped": 15
+    },
+    "mapped cell boundary / KM": {
+      "mapped": 1
+    },
+    "mapped cell boundary / KN": {
+      "mapped": 11
+    },
+    "mapped cell boundary / KP": {
+      "mapped": 11
+    },
+    "mapped cell boundary / KR": {
+      "mapped": 55
+    },
+    "mapped cell boundary / KW": {
+      "mapped": 25
+    },
+    "mapped cell boundary / KY": {
+      "mapped": 13
+    },
+    "mapped cell boundary / LB": {
+      "mapped": 44
+    },
+    "mapped cell boundary / LC": {
+      "mapped": 8
+    },
+    "mapped cell boundary / LK": {
+      "mapped": 64
+    },
+    "mapped cell boundary / LR": {
+      "mapped": 45
+    },
+    "mapped cell boundary / LS": {
+      "mapped": 1
+    },
+    "mapped cell boundary / LT": {
+      "mapped": 8
+    },
+    "mapped cell boundary / LV": {
+      "mapped": 21
+    },
+    "mapped cell boundary / LY": {
+      "mapped": 90
+    },
+    "mapped cell boundary / MA": {
+      "mapped": 161
+    },
+    "mapped cell boundary / ME": {
+      "mapped": 3
+    },
+    "mapped cell boundary / MG": {
+      "mapped": 28
+    },
+    "mapped cell boundary / MH": {
+      "mapped": 6
+    },
+    "mapped cell boundary / MM": {
+      "mapped": 56
+    },
+    "mapped cell boundary / MP": {
+      "mapped": 6
+    },
+    "mapped cell boundary / MR": {
+      "mapped": 5
+    },
+    "mapped cell boundary / MS": {
+      "mapped": 2
+    },
+    "mapped cell boundary / MT": {
+      "mapped": 57
+    },
+    "mapped cell boundary / MU": {
+      "mapped": 7
+    },
+    "mapped cell boundary / MV": {
+      "mapped": 17
+    },
+    "mapped cell boundary / MX": {
+      "mapped": 35
+    },
+    "mapped cell boundary / MY": {
+      "mapped": 199
+    },
+    "mapped cell boundary / MZ": {
+      "mapped": 36
+    },
+    "mapped cell boundary / NA": {
+      "mapped": 46
+    },
+    "mapped cell boundary / NC": {
+      "mapped": 32
+    },
+    "mapped cell boundary / NG": {
+      "mapped": 66
+    },
+    "mapped cell boundary / NL": {
+      "mapped": 302
+    },
+    "mapped cell boundary / NO": {
+      "mapped": 313
+    },
+    "mapped cell boundary / NR": {
+      "mapped": 1
+    },
+    "mapped cell boundary / NZ": {
+      "mapped": 5
+    },
+    "mapped cell boundary / OM": {
+      "mapped": 69
+    },
+    "mapped cell boundary / PA": {
+      "mapped": 11
+    },
+    "mapped cell boundary / PE": {
+      "mapped": 43
+    },
+    "mapped cell boundary / PF": {
+      "mapped": 28
+    },
+    "mapped cell boundary / PG": {
+      "mapped": 30
+    },
+    "mapped cell boundary / PH": {
+      "mapped": 342
+    },
+    "mapped cell boundary / PK": {
+      "mapped": 48
+    },
+    "mapped cell boundary / PL": {
+      "mapped": 74
+    },
+    "mapped cell boundary / PM": {
+      "mapped": 13
+    },
+    "mapped cell boundary / PN": {
+      "mapped": 7
+    },
+    "mapped cell boundary / PR": {
+      "mapped": 9
+    },
+    "mapped cell boundary / PT": {
+      "mapped": 164
+    },
+    "mapped cell boundary / PW": {
+      "mapped": 8
+    },
+    "mapped cell boundary / QA": {
+      "mapped": 6
+    },
+    "mapped cell boundary / RO": {
+      "mapped": 6
+    },
+    "mapped cell boundary / RU": {
+      "mapped": 99
+    },
+    "mapped cell boundary / SA": {
+      "mapped": 66
+    },
+    "mapped cell boundary / SB": {
+      "mapped": 49
+    },
+    "mapped cell boundary / SC": {
+      "mapped": 11
+    },
+    "mapped cell boundary / SD": {
+      "mapped": 23
+    },
+    "mapped cell boundary / SE": {
+      "mapped": 99
+    },
+    "mapped cell boundary / SH": {
+      "mapped": 15
+    },
+    "mapped cell boundary / SL": {
+      "mapped": 32
+    },
+    "mapped cell boundary / SN": {
+      "mapped": 24
+    },
+    "mapped cell boundary / SO": {
+      "mapped": 21
+    },
+    "mapped cell boundary / SR": {
+      "mapped": 7
+    },
+    "mapped cell boundary / ST": {
+      "mapped": 4
+    },
+    "mapped cell boundary / SV": {
+      "mapped": 3
+    },
+    "mapped cell boundary / SY": {
+      "mapped": 18
+    },
+    "mapped cell boundary / TC": {
+      "mapped": 6
+    },
+    "mapped cell boundary / TF": {
+      "mapped": 15
+    },
+    "mapped cell boundary / TG": {
+      "mapped": 3
+    },
+    "mapped cell boundary / TH": {
+      "mapped": 64
+    },
+    "mapped cell boundary / TL": {
+      "mapped": 7
+    },
+    "mapped cell boundary / TN": {
+      "mapped": 74
+    },
+    "mapped cell boundary / TO": {
+      "mapped": 7
+    },
+    "mapped cell boundary / TR": {
+      "mapped": 110
+    },
+    "mapped cell boundary / TT": {
+      "mapped": 62
+    },
+    "mapped cell boundary / TV": {
+      "mapped": 3
+    },
+    "mapped cell boundary / TW": {
+      "mapped": 88
+    },
+    "mapped cell boundary / TZ": {
+      "mapped": 24
+    },
+    "mapped cell boundary / UA": {
+      "mapped": 8
+    },
+    "mapped cell boundary / UM": {
+      "mapped": 3
+    },
+    "mapped cell boundary / US": {
+      "mapped": 1688
+    },
+    "mapped cell boundary / UY": {
+      "mapped": 127
+    },
+    "mapped cell boundary / VC": {
+      "mapped": 9
+    },
+    "mapped cell boundary / VE": {
+      "mapped": 43
+    },
+    "mapped cell boundary / VG": {
+      "mapped": 2
+    },
+    "mapped cell boundary / VI": {
+      "mapped": 5
+    },
+    "mapped cell boundary / VN": {
+      "mapped": 122
+    },
+    "mapped cell boundary / VU": {
+      "mapped": 14
+    },
+    "mapped cell boundary / YE": {
+      "mapped": 47
+    },
+    "mapped cell boundary / ZA": {
+      "mapped": 162
+    },
+    "mapped cell boundary / mixed": {
+      "mapped": 708
+    },
+    "mapped cell boundary / unknown": {
+      "mapped": 22518
+    },
+    "period / 1700-1799": {
+      "gap": 12143,
+      "mapped": 139
+    },
+    "period / 1800-1849": {
+      "gap": 67385,
+      "mapped": 569
+    },
+    "period / 1850-1889": {
+      "gap": 101025,
+      "mapped": 1702
+    },
+    "period / 1890-1913": {
+      "gap": 12359,
+      "mapped": 1207
+    },
+    "period / 1914-1918": {
+      "gap": 5923,
+      "mapped": 7025
+    },
+    "period / 1919-1938": {
+      "gap": 7295,
+      "mapped": 1759
+    },
+    "period / 1939-1945": {
+      "gap": 9321,
+      "mapped": 9979
+    },
+    "period / 1946-1999": {
+      "gap": 5977,
+      "mapped": 11261
+    },
+    "period / 2000 onward": {
+      "gap": 2780,
+      "mapped": 1307
+    },
+    "period / before 1700": {
+      "gap": 65,
+      "mapped": 37
+    },
+    "period / mixed": {
+      "gap": 1,
+      "mapped": 1
+    },
+    "period / undated": {
+      "gap": 866,
+      "mapped": 8013
+    },
+    "reason / absent": {
+      "gap": 435
+    },
+    "reason / ambiguous_identity": {
+      "gap": 318
+    },
+    "reason / duplicate_conflict": {
+      "gap": 5
+    },
+    "reason / event_text": {
+      "gap": 14981
+    },
+    "reason / geometry_omitted": {
+      "gap": 31
+    },
+    "reason / incident_field": {
+      "gap": 14874
+    },
+    "reason / invalid_minutes": {
+      "gap": 1
+    },
+    "reason / list_not_sampled": {
+      "gap": 134099
+    },
+    "reason / mixed": {
+      "gap": 1
+    },
+    "reason / no_position": {
+      "gap": 25
+    },
+    "reason / partial_date": {
+      "gap": 45205
+    },
+    "reason / proposal": {
+      "gap": 2788
+    },
+    "reason / row_not_found": {
+      "gap": 1284
+    },
+    "reason / unclear": {
+      "gap": 69
+    },
+    "reason / unresolved": {
+      "gap": 6956
+    },
+    "reason / unverified_link": {
+      "gap": 725
+    },
+    "reason / vague": {
+      "gap": 333
+    },
+    "reason / voyage": {
+      "gap": 2899
+    },
+    "reason / withheld": {
+      "gap": 111
+    },
+    "total": {
+      "gap": 225140,
+      "mapped": 42999
+    },
+    "uncertainty / documented_cell": {
+      "mapped": 42999
+    },
+    "uncertainty / regional_hypothesis": {
+      "gap": 2780
+    },
+    "uncertainty / reported_area": {
+      "gap": 7
+    },
+    "uncertainty / unknown": {
+      "gap": 219333
+    },
+    "uncertainty / voyage_mention": {
+      "gap": 2898
+    },
+    "uncertainty / voyage_only": {
+      "gap": 2
+    },
+    "uncertainty / withheld": {
+      "gap": 120
+    }
+  },
+  "checks": {
+    "cell_context": {
+      "pages": {
+        "AE": 36,
+        "AG": 13,
+        "AI": 3,
+        "AL": 26,
+        "AO": 8,
+        "AQ": 5,
+        "AR": 376,
+        "AS": 2,
+        "AU": 557,
+        "AW": 3,
+        "AX": 5,
+        "BB": 8,
+        "BD": 78,
+        "BE": 71,
+        "BG": 12,
+        "BH": 19,
+        "BJ": 2,
+        "BL": 5,
+        "BM": 35,
+        "BN": 10,
+        "BR": 79,
+        "BS": 46,
+        "BZ": 6,
+        "CA": 155,
+        "CG": 4,
+        "CI": 16,
+        "CK": 3,
+        "CL": 66,
+        "CM": 4,
+        "CN": 91,
+        "CO": 26,
+        "CR": 4,
+        "CU": 29,
+        "CV": 19,
+        "CW": 3,
+        "CY": 12,
+        "DE": 219,
+        "DJ": 9,
+        "DK": 520,
+        "DM": 5,
+        "DO": 24,
+        "DZ": 108,
+        "EC": 19,
+        "EE": 63,
+        "EG": 223,
+        "ER": 27,
+        "ES": 460,
+        "FI": 27,
+        "FJ": 50,
+        "FK": 106,
+        "FM": 22,
+        "FO": 22,
+        "FR": 2339,
+        "GA": 9,
+        "GB": 5071,
+        "GD": 6,
+        "GE": 5,
+        "GG": 93,
+        "GH": 37,
+        "GL": 7,
+        "GM": 3,
+        "GN": 3,
+        "GQ": 7,
+        "GR": 307,
+        "GS": 19,
+        "GT": 4,
+        "GU": 2,
+        "GW": 2,
+        "GY": 56,
+        "HK": 14,
+        "HN": 16,
+        "HR": 36,
+        "HT": 10,
+        "ID": 518,
+        "IE": 565,
+        "IL": 29,
+        "IM": 69,
+        "IN": 201,
+        "IO": 2,
+        "IQ": 10,
+        "IR": 52,
+        "IS": 40,
+        "IT": 466,
+        "JE": 56,
+        "JM": 20,
+        "JP": 121,
+        "KE": 19,
+        "KH": 1,
+        "KI": 15,
+        "KM": 1,
+        "KN": 11,
+        "KP": 11,
+        "KR": 55,
+        "KW": 25,
+        "KY": 13,
+        "LB": 44,
+        "LC": 8,
+        "LK": 64,
+        "LR": 45,
+        "LS": 1,
+        "LT": 8,
+        "LV": 21,
+        "LY": 90,
+        "MA": 161,
+        "ME": 3,
+        "MG": 28,
+        "MH": 6,
+        "MM": 56,
+        "MP": 6,
+        "MR": 5,
+        "MS": 2,
+        "MT": 57,
+        "MU": 7,
+        "MV": 17,
+        "MX": 35,
+        "MY": 199,
+        "MZ": 36,
+        "NA": 46,
+        "NC": 32,
+        "NG": 66,
+        "NL": 302,
+        "NO": 313,
+        "NR": 1,
+        "NZ": 5,
+        "OM": 69,
+        "PA": 11,
+        "PE": 43,
+        "PF": 28,
+        "PG": 30,
+        "PH": 342,
+        "PK": 48,
+        "PL": 74,
+        "PM": 13,
+        "PN": 7,
+        "PR": 9,
+        "PT": 164,
+        "PW": 8,
+        "QA": 6,
+        "RO": 6,
+        "RU": 99,
+        "SA": 66,
+        "SB": 49,
+        "SC": 11,
+        "SD": 23,
+        "SE": 99,
+        "SH": 15,
+        "SL": 32,
+        "SN": 24,
+        "SO": 21,
+        "SR": 7,
+        "ST": 4,
+        "SV": 3,
+        "SY": 18,
+        "TC": 6,
+        "TF": 15,
+        "TG": 3,
+        "TH": 64,
+        "TL": 7,
+        "TN": 74,
+        "TO": 7,
+        "TR": 110,
+        "TT": 62,
+        "TV": 3,
+        "TW": 88,
+        "TZ": 24,
+        "UA": 8,
+        "UM": 3,
+        "US": 1688,
+        "UY": 127,
+        "VC": 9,
+        "VE": 43,
+        "VG": 2,
+        "VI": 5,
+        "VN": 122,
+        "VU": 14,
+        "YE": 47,
+        "ZA": 162,
+        "mixed": 708,
+        "unknown": 22518
+      },
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+    },
+    "chart_observations": 17871,
+    "library": {
+      "documents": {
+        "das": {
+          "first": 1595,
+          "last": 1795,
+          "records": 8194
+        },
+        "fr": {
+          "first": 1704,
+          "last": 2016,
+          "records": 2066
+        },
+        "ie": {
+          "first": 1306,
+          "last": 2013,
+          "records": 12623
+        },
+        "maib": {
+          "first": 1912,
+          "last": 2026,
+          "records": 1109
+        },
+        "mupc": {
+          "first": 1844,
+          "last": 1996,
+          "records": 334
+        },
+        "ns": {
+          "first": 1583,
+          "last": 1999,
+          "records": 4906
+        },
+        "register": {
+          "first": 1764,
+          "last": 1994,
+          "records": 680287
+        },
+        "sa": {
+          "first": 1837,
+          "last": 2000,
+          "records": 685
+        },
+        "ukho": {
+          "first": 1439,
+          "last": 2026,
+          "records": 26253
+        },
+        "wa": {
+          "first": 1622,
+          "last": 2003,
+          "records": 142
+        },
+        "wiki": {
+          "first": 1704,
+          "last": 2025,
+          "records": 221523
+        }
+      },
+      "manifest": {
+        "catalog": 7,
+        "collections": 3,
+        "geography": 2,
+        "registers": 301,
+        "reports": 1109,
+        "returns": 111,
+        "studies": 210
+      }
+    },
+    "marine_controls": {
+      "Atlantic Ocean": {
+        "inside": 122,
+        "outside / Caribbean": 5,
+        "outside / English Channel": 1,
+        "outside / Gulf of Mexico": 2,
+        "outside / Indian Ocean": 1,
+        "outside / North Atlantic": 15,
+        "outside / South Atlantic": 1
+      },
+      "Baltic Sea": {
+        "inside": 3
+      },
+      "Bay of Biscay": {
+        "inside": 4,
+        "outside / English Channel": 1,
+        "outside / North Atlantic": 5
+      },
+      "Bering Sea": {
+        "inside": 1
+      },
+      "Bristol Channel": {
+        "inside": 1
+      },
+      "Caribbean Sea": {
+        "inside": 2
+      },
+      "East China Sea": {
+        "inside": 3,
+        "outside / North Pacific": 2
+      },
+      "English Channel": {
+        "inside": 1
+      },
+      "Gulf of Mexico": {
+        "inside": 6,
+        "outside / Caribbean": 1
+      },
+      "Indian Ocean": {
+        "inside": 4,
+        "outside / Indian Ocean": 8,
+        "outside / South Pacific": 1
+      },
+      "Mediterranean Sea": {
+        "inside": 11,
+        "outside / Mediterranean": 5,
+        "outside / North Atlantic": 1,
+        "outside / unlabelled": 1
+      },
+      "North Sea": {
+        "inside": 12,
+        "outside / North Atlantic": 1
+      },
+      "Pacific Ocean": {
+        "inside": 5,
+        "outside / North Pacific": 2,
+        "outside / South China Sea": 1,
+        "outside / South Pacific": 2
+      },
+      "South China Sea": {
+        "inside": 9,
+        "outside / Indian Ocean": 2,
+        "outside / North Pacific": 2,
+        "outside / South China Sea": 1
+      }
+    },
+    "recife": {
+      "dated": 15,
+      "names": 20,
+      "rows": 20,
+      "same_name": 7,
+      "same_name_year": 1,
+      "sha256": "01e9f6a45015d155171eda250fd16734836460ecee2a1dc885b916ecfa1868db"
+    }
+  },
+  "edition": "2026-12-14",
+  "holdout": {
+    "historical": {
+      "exact": 6
+    },
+    "landmark": {
+      "exact": 15
+    },
+    "water": {
+      "exact": 4,
+      "review": 8
+    }
+  },
+  "recovery": {
+    "edition_pages": 268139,
+    "narratives": {
+      "historical_no_hit": 11,
+      "historical_wrong_modern_country": 29,
+      "linked_rows": 29474
+    },
+    "original": {
+      "ie_boilerplate": 8940,
+      "ie_descriptions": 2100,
+      "ie_zero_pair": 11040,
+      "replayed_cells": 43049
+    }
+  },
+  "restricted_pages": 111,
+  "review": {
+    "conflict": 2,
+    "corroborated": 3,
+    "date_conflict": 5,
+    "insufficient": 1,
+    "pilot": 1,
+    "route": 2,
+    "same_source": 1,
+    "unconfirmed": 6,
+    "validated": 3,
+    "wrong_ship": 1
+  },
+  "sources": {
+    "fr": {
+      "input": 4787,
+      "mapped_observations": 2066,
+      "mapped_pages": 2066,
+      "observations": 2066
+    },
+    "ie": {
+      "clue / coast": 379,
+      "clue / headland": 1222,
+      "clue / island": 671,
+      "clue / port": 1009,
+      "clue / reef or bank": 1298,
+      "clue / untyped": 4262,
+      "clue / water": 1618,
+      "gap_pages": 11040,
+      "input": 17981,
+      "mapped_observations": 1583,
+      "mapped_pages": 1582,
+      "method / county_context": 2795,
+      "observations": 12623,
+      "queue_A": 111,
+      "queue_B": 10366,
+      "queue_D": 560,
+      "queued_scans": 131,
+      "scan_hits": 133
+    },
+    "ns": {
+      "clue / coast": 76,
+      "clue / headland": 662,
+      "clue / island": 1103,
+      "clue / port": 781,
+      "clue / reef or bank": 325,
+      "clue / untyped": 993,
+      "clue / water": 476,
+      "gap_pages": 4905,
+      "input": 4939,
+      "mapped_pages": 1,
+      "observations": 4906,
+      "queue_A": 204,
+      "queue_B": 4244,
+      "queue_C": 5,
+      "queue_D": 449,
+      "queued_scans": 239,
+      "scan_hits": 242
+    },
+    "sa": {
+      "gap_pages": 25,
+      "input": 751,
+      "mapped_observations": 660,
+      "mapped_pages": 660,
+      "observations": 685,
+      "queue_D": 25
+    },
+    "ukho": {
+      "gap_pages": 1,
+      "input": 69426,
+      "mapped_observations": 26252,
+      "mapped_pages": 26251,
+      "observations": 26253,
+      "queue_C": 1
+    },
+    "wa": {
+      "gap_pages": 142,
+      "input": 305,
+      "observations": 142,
+      "queue_B": 3,
+      "queue_D": 28,
+      "queued_scans": 3,
+      "scan_hits": 3
+    },
+    "wiki": {
+      "clue / coast": 395,
+      "clue / headland": 803,
+      "clue / island": 944,
+      "clue / port": 331,
+      "clue / reef or bank": 1103,
+      "clue / untyped": 11445,
+      "clue / water": 3473,
+      "gap_pages": 209029,
+      "input": 243071,
+      "lookup / absent": 11509,
+      "lookup / ambiguous": 1870,
+      "lookup / single": 4390,
+      "mapped_observations": 12488,
+      "mapped_pages": 12494,
+      "method / historical": 40,
+      "method / landmark": 1477,
+      "method / water": 1271,
+      "observations": 221523,
+      "queue_A": 562,
+      "queue_B": 7882,
+      "queue_C": 145576,
+      "queue_D": 54996,
+      "queued_scans": 5763,
+      "scan_hits": 5771
+    }
+  },
+  "unmapped_observations": {
+    "ie": {
+      "absent": 280,
+      "incident_field": 10459,
+      "unclear": 19,
+      "vague": 111,
+      "voyage": 171
+    },
+    "ns": {
+      "absent": 155,
+      "duplicate_conflict": 5,
+      "incident_field": 4416,
+      "unclear": 50,
+      "vague": 222,
+      "voyage": 57
+    },
+    "sa": {
+      "no_position": 25
+    },
+    "ukho": {
+      "invalid_minutes": 1
+    },
+    "wa": {
+      "geometry_omitted": 31,
+      "withheld": 111
+    },
+    "wiki": {
+      "ambiguous_identity": 318,
+      "event_text": 14981,
+      "list_not_sampled": 134100,
+      "partial_date": 45206,
+      "proposal": 2788,
+      "row_not_found": 1284,
+      "unresolved": 6956,
+      "unverified_link": 725,
+      "voyage": 2671
+    }
+  },
+  "web": {
+    "conflict": 1,
+    "event": 5,
+    "route": 1,
+    "unknown": 17
+  }
+}
