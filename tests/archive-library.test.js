@@ -61,3 +61,29 @@ test('cross-reference by edition, departure, notes and event without conflating 
   assert.equal(inventory(library).register.leaves, 1)
   assert.throws(() => lookup({ ...library, hasRegister: false }, { source: 'register', name: 'Sample' }))
 })
+
+test('agent citation search separates catalog, voyage, incident and publication dates', async () => {
+  const {candidates} = await import('../worker/archive.js')
+  const entry = {das:[[1628,'1234.1',[1629],'29-10-1628']],wa:[[1629,'sample','1629-06-04']],
+    returns:[[1629,4,'index'],[1629,4,'line']],register:[[0,[1,100]]]}
+  const sources = {reports:[['TEST SHIP',1629,'https://www.gov.uk/maib-reports/example','2000-01-01','1629-06-05']],
+    editions:[['book',1628,1629,'book transcript.txt']]}
+  const {hits} = candidates(entry,sources,'TEST SHIP',1629)
+  assert.equal(hits.length,5)
+  assert.equal(hits[0].match,'line')
+  assert.equal(hits[1].locator,'1629-06-05 occurrence, published 2000-01-01')
+  assert.match(hits[2].locator,/29-10-1628/)
+  assert.equal(hits[2].match,'year in notes only')
+  assert.match(hits[3].url,/book%20transcript.txt/)
+  assert.equal(hits[4].locator,'Catalog date 1629-06-04')
+  assert(!candidates(entry,sources,'TEST SHIP',1627).hits.length)
+  assert.equal(candidates(entry,sources,'TEST SHIP',1629,'wa',1).hits.length,0)
+})
+
+test('an invalid departure in a historical voyage stays unknown', async () => {
+ const {candidates}=await import('../worker/archive.js')
+ const entry={das:[[null,'4306.6',[],'15-11-1977']]}
+ const sources={reports:[]}
+ assert.match(candidates(entry,sources,'JONGE SAMUEL').hits[0].locator,/departure unknown/)
+ assert.equal(candidates(entry,sources,'JONGE SAMUEL',1977).hits.length,0)
+})

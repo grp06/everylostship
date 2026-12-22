@@ -53,6 +53,8 @@ export async function smoke(release) {
     '/discover',
   ])
     await get(path, {}, 401)
+  await get('/guide/sources.bin', reader, 404)
+  await get('/api/coast/archive', {}, 401, '{}')
   await get('/api/ops', reader, 403)
   await get('/ops', reader, 403)
   await get('/api/ops', { 'x-ops-access': OPS_KEY }, 401)

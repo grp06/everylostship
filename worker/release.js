@@ -52,6 +52,8 @@ async function identity(req, env) {
     .first()
 }
 async function route(req, env, u, s) {
+  // The archive is available through the grant-scoped lookup only.
+  if (/^\/guide(?:\/|$)/i.test(u.pathname)) return error(404)
   const path = u.pathname,
     get = req.method === 'GET',
     post = req.method === 'POST',
@@ -66,7 +68,7 @@ async function route(req, env, u, s) {
   const agent =
     post &&
     /^Bearer els_a_[0-9a-f]{32}$/.test(req.headers.get('authorization') || '') &&
-    /^\/api\/(next|report|notes|coast\/(assess|contribute|file|read))$/.test(path)
+    /^\/api\/(next|report|notes|coast\/(assess|archive|contribute|file|read))$/.test(path)
   const user = agent || auth ? null : await identity(req, env)
   if (!user && !agent && !auth) {
     if (get && !path.startsWith('/api/') && req.headers.get('accept')?.includes('text/html')) {
@@ -179,6 +181,8 @@ export default {
     return response
   },
   async scheduled(event, env, ctx) {
+    if (env.STAGING_HOST === host && env.ARCHIVE_KEY)
+      ctx.waitUntil(env.DB.prepare('DELETE FROM archive_searches WHERE expires<=?').bind(Date.now()).run())
     if (env.STAGING_HOST === host)
       ctx.waitUntil(
         env.DB.prepare('DELETE FROM ops_metrics WHERE hour<?')

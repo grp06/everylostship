@@ -74,3 +74,20 @@ npm run --silent bench:archive -- "$index"
 ```
 
 See [the seven agent trials](TRIAL.md) for the failure cases, fixes and retrieval measurements. The live site and its evidence checker are separate from this local tool.
+
+## Private staging lookup
+
+Use the checkout holding the active staging target and deployment history. Follow [staging setup](../../ops/README.md) first. From the repository root, with the full pinned offline edition available, run
+
+```sh
+python3 -B research/archive/guide.py "$index"
+npm run --silent verify:archive -- "$index" --guide
+node ops/guide.mjs enable
+node ops/release.mjs dry
+```
+
+The builder reads the library in read-only mode. It creates a private intermediate roster, 256 compressed name files, collection metadata and a checksum manifest under `.staging/`. Use `--reuse` on the Python command only to repeat the projection from the same unchanged library. The verification command compares the projected citations with the offline reference cases. Run it before every update. The enable command creates a local staging secret once. Use the normal private release procedure after verification. The release checks the manifest, encrypts each file and includes its content digest in the release ID. The original scans, raw OCR, library, account database, plaintext roster and keys must stay out of static assets, exports and version control.
+
+A signed-in owner creates an area prompt. The temporary grant receives `workflow.archive` in `/api/next` when enabled. The [area protocol](../../public/coast.txt) describes searching and filing a result. Searches consume one of ten slots per active assignment, including empty results. A failed asset read can also consume a slot. Search handles expire with the grant and are unusable on another task. Expired rows are pruned daily. The server supplies the name, link and locator. Only the owner can share or withdraw a lead. Private reasoning and search handles stay out of handoffs.
+
+Search by vessel after finding a name in area research. The service looks up normalized roster names, limited aliases and report title phrases. The roster comes primarily from the catalogs and voyages, with additional report terms. Register matching considers the first 20,001 matching text records per name and retains up to three locators per item. Results can include ports, people or namesakes. A catalog entry may repeat the original source. Check the original before drawing conclusions. A missing result can reflect an unindexed name, spelling, OCR or coverage gap. Use the full offline search for wider phrase queries.

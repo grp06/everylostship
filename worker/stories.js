@@ -243,6 +243,7 @@ function evidence(n, items) {
     n.object || n.verdict,
     n.event_date,
     n.anchor,
+    n.archiveLocator,
   ]
     .filter(Boolean)
     .join(' · ')
@@ -259,7 +260,7 @@ function evidence(n, items) {
     })
     .filter(Boolean)
     .join(' · ')
-  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.documentOnly ? 'Document lead' : n.kind, n.byline, n.documentOnly ? 'Text match only' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
+  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
  ${[details, n.qualification, n.gap ? 'Still needed · ' + n.gap.replaceAll('_', ' ') : null]
    .filter(Boolean)
    .map((v) => `<p>${esc(v)}</p>`)
