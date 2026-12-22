@@ -191,7 +191,12 @@ CREATE VIEW IF NOT EXISTS peer_public AS
 
 CREATE VIEW IF NOT EXISTS community_feed AS
  SELECT f.id,f.person,f.subject,f.question,f.kind,f.predicate,f.value,f.citation,f.source,f.basis,f.origin,
- f.revision,f.verdict,f.reason,f.corrected,f.previous_value,f.new_value,f.seq,f.published,f.handle,
+ f.revision,f.verdict,f.reason,f.corrected,
+ -- Early local notebooks did not project correction dates. Resolve them
+ -- from live public rows so withdrawal also removes the comparison.
+ (SELECT old.value FROM recognition_entries old WHERE old.id=f.corrected) previous_value,
+ (SELECT b.value FROM recognition_current d JOIN recognition_entries b ON b.id=d.replacement WHERE d.item=f.id) new_value,
+ f.seq,f.published,f.handle,
  f.byline,f.trip,f.vessel,f.area,f.points,f.rules,
  CASE WHEN p.replacement IS NOT NULL THEN 'corrected'
  WHEN p.status='disputed' THEN 'disputed'

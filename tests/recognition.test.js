@@ -708,3 +708,29 @@ test('release dates, catalog dates and article sidebars cannot supply the event 
   assert.equal(await testPage(one, '<main><h2>News</h2>' + aside + '</main>'), false)
   assert.equal(await testPage(one, release), true)
 })
+test('older local feeds without date columns retain decisions and hide a withdrawn replacement', async (t) => {
+  const { a, b, db, publish, report, decide, share, get } = await setup(t)
+  const subject = await publish(a)
+  const original = await report(a, subject, one, initial.url)
+  const replacement = await report(b, subject, two, recovery.url, original)
+  await decide(original, 'supersede', 0, 'primary_record', replacement)
+  const definition = db.prepare("SELECT sql FROM sqlite_schema WHERE name='recognition_feed'").get().sql
+  const fields = db
+    .prepare('PRAGMA table_info(recognition_feed)')
+    .all()
+    .map((r) => r.name)
+    .filter((k) => !['previous_value', 'new_value'].includes(k))
+  db.exec(
+    'DROP VIEW community_feed; DROP VIEW recognition_feed; ' +
+      definition.replace('recognition_feed', 'sample_feed') +
+      '; CREATE VIEW recognition_feed AS SELECT ' +
+      fields.join(',') +
+      ' FROM sample_feed',
+  )
+  db.exec(readFileSync('worker/peer.sql', 'utf8'))
+  const summary = async (id) => (await get('contribution/' + id)).contribution.summary
+  assert((await summary(original)).includes(two))
+  assert((await summary(replacement)).includes(one))
+  await share(b, replacement, false)
+  assert(!(await summary(original)).includes(two))
+})
