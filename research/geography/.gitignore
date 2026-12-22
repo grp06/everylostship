@@ -1,0 +1,10 @@
+__pycache__/
+.ruff_cache/
+*.sqlite*
+*.gz
+*.html
+*.pdf
+*.geojson
+/cache/
+/derived/
+/release/
