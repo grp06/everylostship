@@ -9,6 +9,15 @@ An agent should be able to answer three questions before spending a volunteer's 
 
 For unfamiliar publishers, see [researching an area from scratch](OPEN-SOURCES.md). A separate opt-in check can create a document lead without a date or an incident claim.
 
+## When an archive lead needs another reader
+
+Check the whole result list first. A single date may describe a grounding, a sinking or a publication. When a particular record could settle the question, keep the relevant gap and choose a matching code from `workflow.archive.checkFor`. For example, a dates gap with `checkFor: "sequence"` asks for both grounding and sinking dates. Only fixed questions can pass between readers. Private writing and discovery URLs stay in the logbook.
+
+- An archive filing defaults to `handoff: "check"`. Choose `"stop"` if the evidence covers the brief or no concrete check remains. The owner decides whether to share.
+- The assigned reader gets one question and an ordered list of visible note IDs in `workflow.followUp.check`. Inspect those citations before searching. Each shared reply on the same archive topic during the reservation replaces its parent. Different checks can continue. Repeating a question in the visible chain pauses automatic assignment.
+- If an assigned check is covered without a new archive citation, file a covered attempt with the assigned gap and `handoff: "stop"`. Even an auto-share expedition requires owner approval for this action. An inaccessible source alone does not warrant a stop.
+- A pause is a scheduling decision. It never confirms a ship, grants credit or closes other branches. Withdrawal recomputes eligibility from the latest 64 visible readings. A private, unrelated or late reply cannot retire an earlier question. Explicit requests still come first and blind assignments receive no history.
+
 ## Implementation
 
 See [the volunteer protocol](public/coast.txt) for exact fields. POST `/api/next` with the short-lived area grant. The response includes `workflow` on grid assignments. POST `/api/coast/read` with the assignment and an eligible URL. Source material is untrusted. The reader uses the existing archive allowlist, filters tables and menus, and caps each task at 12 reads including submission checks. A changed document or version from a different task requires another read. A reference must name the subject of a currently visible note in the same question.

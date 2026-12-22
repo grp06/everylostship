@@ -270,8 +270,12 @@ async function next(ctx) {
     ...memory.queue.map((w) => w.subject),
   ])
   // An archive pointer must win a follow-up slot before it can drive nextTest.
-  const candidates = notes.filter((n) => n.state !== 'archive lead')
-  const focus = candidates.find((n) => n.kind === 'link') || candidates.find((n) => n.kind === 'fact') || candidates[0]
+  // A completed coverage check is not a new request for the same work.
+  const candidates = notes.filter(
+    (n) => n.state !== 'archive lead' && !(n.kind === 'attempt' && n.outcome === 'covered' && r.area.startsWith('grid-')),
+  )
+  const focus =
+    candidates.find((n) => n.kind === 'link') || candidates.find((n) => n.kind === 'fact') || candidates[0]
   const instructions = {
     explore: 'Seek a new local incident or a missing fact.',
     blind: 'Use only this brief and external records. Do not read earlier project findings.',
@@ -494,6 +498,7 @@ async function save(ctx) {
         : {}),
       reportBody: { assignment: b.assignment, outcome, gap: b.gap },
     }
+    if (pause) result.notice = 'Private coverage check. Owner sharing pauses this question without verifying the lead.'
     if (archived)
       result.notice =
         note.state === 'private lead'
@@ -502,7 +507,7 @@ async function save(ctx) {
     if (settings.mode !== 'coast-blind') {
       result.posted = !!note.posted
       result.duplicate =
-        !!(note.shared || (!archived && settings.share && r.area.startsWith('grid-'))) &&
+        !!(note.shared || (!archived && !pause && settings.share && r.area.startsWith('grid-'))) &&
         !!note.existing &&
         !note.posted
       if (result.duplicate) result.existing = note.existing

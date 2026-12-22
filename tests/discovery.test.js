@@ -1,3 +1,4 @@
+import { attachArchive } from './archive-fixture.js'
 import {
   api as extractApi,
   key as sourceKey,
@@ -777,46 +778,7 @@ test('same name in two towns gives the next reader a reversible cross-reference,
 
 async function archiveFixture(t) {
   const f = await setup(t)
-  const { createCipheriv, randomBytes } = await import('node:crypto')
-  const { gzipSync } = await import('node:zlib')
-  const { digest } = await import('../worker/index.js')
-  const code = await digest('WINTER FINCH')
-  const alternate = await digest('AUTUMN ROBIN')
-  const key = randomBytes(32)
-  f.env.ARCHIVE_KEY = key.toString('base64')
-  f.env.STAGING_HOST = 'preview.test'
-  const payload = {
-    sources: { editions: [['register1912', 1911, 1912]], reports: [] },
-    [code.slice(0, 2)]: {
-      [code.slice(2, 26)]: {
-        name: 'Winter Finch',
-        returns: [[1912, 5, 'line']],
-        register: [[0, 22]],
-        das: [
-          [1911, '1234.1', [1912]],
-          [1913, '5678.1', []],
-        ],
-      },
-    },
-  }
-  const bucket = (payload[alternate.slice(0, 2)] ??= {})
-  bucket[alternate.slice(2, 26)] = { name: 'Autumn Robin', returns: [[1930, 44, 'line']] }
-  f.env.ASSETS = {
-    fetch: async (url) => {
-      const name = url.match(/guide\/(\w+).bin$/)[1]
-      const iv = randomBytes(12)
-      const cipher = createCipheriv('aes-256-gcm', key, iv)
-      cipher.setAAD(Buffer.from(name))
-      return new Response(
-        Buffer.concat([
-          iv,
-          cipher.update(gzipSync(JSON.stringify(payload[name] || {}))),
-          cipher.final(),
-          cipher.getAuthTag(),
-        ]),
-      )
-    },
-  }
+  await attachArchive(f.env)
   f.lookup = (a, b = {}, status = 200) =>
     f.call(
       '/api/coast/archive',
@@ -969,12 +931,15 @@ test('a precise archive question can be paused by owner-approved coverage and re
   await file(call, b, { ...coverage, outcome: 'inaccessible' }, 400)
   const pause = await file(call, b, coverage)
   assert(!pause.posted)
+  assert.match(pause.notice, /Owner sharing/)
   assert.deepEqual(await file(call, b, coverage), pause)
   assert.equal((await owners[1]('/api/coast/me', {})).notes[0].shared, false)
   await b.share(pause.id)
   const c = await voyage(call, owners[2])
   assert.equal(c.task.workflow.followUp, null)
   assert.equal(c.task.workflow.history.threads[0].sources[0].routing, 'stop')
+  assert.equal(c.task.nextTest, c.task.prompt)
+  assert.match(c.task.workflow.history.threads[0].prompt, /paused/)
   assert(!JSON.stringify(c.task).includes(coverage.reasoning))
   await file(call, c, coverage, 409)
   await b.share(pause.id, false)
@@ -999,6 +964,24 @@ test('two different questions in the same gap remain eligible until one recurs',
   const d = await voyage(call, owners[3])
   assert.equal(d.task.workflow.followUp, null)
   assert.equal(d.task.workflow.history.threads[0].sources[0].routing, 'repeat')
+})
+
+test('an expired reservation cannot retire another reader’s question', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0])
+  const first = await file(call, a, archiveLead((await lookup(a)).hits[0].hit))
+  await a.share(first.id)
+  const late = await voyage(call, owners[1])
+  assert.equal(late.task.workflow.followUp.subject, first.id)
+  DB.db.prepare('UPDATE reading_leases SET expires=0 WHERE task=?').run(late.task.assignment)
+  await file(call, late, {
+    kind: 'attempt', outcome: 'covered', handoff: 'stop', gap: 'identity',
+    retry: 'expired-check', reasoning: 'A late reply with a private limitation.',
+  }, 409)
+  const note = await file(call, late, { ...archiveLead((await lookup(late)).hits[1].hit), handoff: 'stop' })
+  await late.share(note.id)
+  const next = await voyage(call, owners[2])
+  assert.equal(next.task.workflow.followUp.subject, first.id)
 })
 
 test('archive rejects malformed filters, closed or revoked grants, corrupt files and excess calls', async (t) => {

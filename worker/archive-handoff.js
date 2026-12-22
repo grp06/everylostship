@@ -18,7 +18,7 @@ export const archiveQuestions = {
 }
 
 export const archiveInstructions =
-  'Check all relevant results already returned before another lookup. Test conflicting dates, identities and outcomes against the original entries. On an archive filing, optionally include handoff "stop" if the brief is covered or no specific check is left, or "check" with one material gap. Never use confidence alone. Share only through owner review.'
+  'Check all relevant results already returned before another lookup. Test conflicting dates, identities and outcomes against the original entries. On an archive filing, optionally include handoff "stop" if the brief is covered or no specific check is left, or "check" with one material gap. Use a matching checkFor code for a precise question. When an assigned question is covered without a new citation, file kind "attempt", outcome "covered", the same gap and handoff "stop". Only owner sharing changes routing.'
 
 // Work only from the visible, same-topic group. Withdrawing a reply reopens the
 // earlier question. An independent observation keeps its own branch.

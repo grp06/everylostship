@@ -240,6 +240,7 @@ async function test() {
     const task = await second('next', {})
     assert.deepEqual(task.scope, empty.scope)
     assert.equal(task.workflow.openSource.enabled, true)
+    assert.equal(task.workflow.archive.checkFor.rescue[0], 'independent')
     await btn('Stop access')
     await text('Access stopped')
     await second('next', {}, 401)
@@ -255,11 +256,25 @@ async function test() {
     assert.match(await loc('#setup textarea').inputValue(), /area \(New York[^)]*\)/)
     const localTask = await third('next', {})
     assert.equal(localTask.workflow.openSource.enabled, false)
+    const hits = await third('coast/archive', {
+      assignment: localTask.assignment, name: 'Winter Finch', year: 1912,
+    })
+    const pointer = await third('coast/file', {
+      assignment: localTask.assignment, kind: 'archive', hit: hits.hits[0].hit, gap: 'independent',
+      retry: 'archive-check', handoff: 'check', checkFor: 'rescue', reasoning: 'Check the rescue account in the inquiry.',
+    })
+    assert.equal(pointer.state, 'archive lead')
+    assert.equal(pointer.posted, false)
     console.log('PASS locality and study prompts, per-run Parallel consent, private by default')
     assert.equal(localTask.scope.radiusKm, 25)
     assert.ok(Math.abs(localTask.scope.lon + 74) < 1)
     await click('#dismiss')
     await click('#log')
+    const archiveCard = loc('#content .card').filter({ hasText: 'Suggested check · rescue' })
+    await archiveCard.getByText('Share finding').click()
+    await archiveCard.getByText('Withdraw').click()
+    await archiveCard.getByText('Share finding').waitFor()
+    console.log('PASS selective archive prompt, local search, logbook check, share and withdraw')
     await btn('Stop access')
     await text(/Stopped/i)
     await third('next', {}, 401)

@@ -305,7 +305,7 @@ export async function trails(ctx, question) {
          WHERE reply.subject=d.note AND answer.state='coverage' AND answer.kind='attempt'
          AND json_extract(answer.private_json,'$.handoff')='stop') AS paused
        FROM reading_sources d JOIN coast_notes n ON n.id=d.note
-       LEFT JOIN reading_leases l ON l.task=n.task
+       LEFT JOIN reading_leases l ON l.task=n.task AND l.expires>n.created
        WHERE d.question=? ORDER BY d.seq DESC LIMIT 65`,
     question,
   )
@@ -348,11 +348,17 @@ export async function trails(ctx, question) {
     if (pointers) {
       const sharedSite = comparisons.some((c) => c.result === 'same discovery website')
       const caution = group.some((x) => x.locality === 'route' || x.locality === 'regional')
+      const open = group.some((s) => routes.get(s.note) === 'check')
       prompt = [
-        sharedSite && 'Earlier web accounts use the same website. Seek a separate publisher.',
-        caution &&
+        !open && 'Automatic follow-up paused. These citations remain unverified.',
+        sharedSite &&
+          (open
+            ? 'Earlier web accounts use the same website. Seek a separate publisher.'
+            : 'Earlier accounts use the same website. No separate publisher identified for this pair.'),
+        open && caution &&
           'A previous reader flagged a regional or route reference. Establish where the incident happened before connecting it to this area.',
-        'Check the original row, heading and year. Look for a distinct source or namesake. Locality labels are unverified reader assessments. No location is established.',
+        open && 'Check the original row, heading and year. Locality labels are unverified reader assessments.',
+        'No location is established.',
       ]
         .filter(Boolean)
         .join(' ')

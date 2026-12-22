@@ -1,3 +1,4 @@
+import { attachArchive } from './archive-fixture.js'
 import worker from '../worker/index.js'
 import { documents } from './coast-flow.js'
 if (process.env.RESEARCH_FILE !== ':memory:' || !process.env.TEST_PUBLIC || process.env.PORT !== '48473')
@@ -11,6 +12,15 @@ globalThis.fetch = async (input) => {
 }
 // Exercise opt-in and opt-out with an in-memory database. The fetch stub above
 // blocks all provider traffic, including requests using this placeholder.
+const archive = {}
+await attachArchive(archive)
 const dispatch = worker.fetch.bind(worker)
-worker.fetch = (req, env) =>
-  dispatch(req, { ...env, PARALLEL_API_KEY: 'fixture', PARALLEL_DAILY_LIMIT: 5 })
+worker.fetch = (req, env) => {
+  const path = new URL(req.url).pathname
+  return dispatch(req, {
+    ...env,
+    ...(['/api/next', '/api/coast/archive', '/api/coast/file'].includes(path) ? archive : {}),
+    PARALLEL_API_KEY: 'fixture',
+    PARALLEL_DAILY_LIMIT: 5,
+  })
+}
