@@ -879,3 +879,45 @@ dialog h2 {
     background: #fff6df;
   }
 }
+
+.copy .terms {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #56513f;
+}
+#placeTip {
+  color: var(--sea);
+  margin: 0 0 18px;
+}
+#example[hidden] {
+  display: none;
+}
+#results span {
+  flex-shrink: 0;
+}
+#results button {
+  text-decoration: underline;
+  color: var(--sea);
+}
+@media (max-width: 760px) {
+  .copy .terms {
+    font-size: 13px;
+    max-width: 27em;
+    margin: 12px auto 0;
+  }
+  .water {
+    margin-top: -5px;
+  }
+}
+@media (max-width: 355px) {
+  .hero .kicker {
+    font-size: 10px;
+    letter-spacing: 0.085em;
+  }
+  #results a {
+    gap: 8px;
+  }
+  #results span {
+    font-size: 13px;
+  }
+}

@@ -15,6 +15,9 @@ body {
 #splash {
   z-index: 8;
 }
+#scene:has(#boat:not([hidden])) #area-center {
+  display: none;
+}
 #survey {
   position: absolute;
   inset: 0;
@@ -309,24 +312,10 @@ h3 {
 #return {
   margin: 0 0 13px;
 }
-#log.active {
-  text-decoration: underline;
-}
 #panel.inner #controls,
 #panel.inner #tabs,
 #foot:empty {
   display: none;
-}
-#launch {
-  max-height: 90dvh;
-  overflow: auto;
-}
-#setup h2 {
-  margin: 7px 20px 17px 0;
-}
-#setup label {
-  display: block;
-  margin: 17px 0;
 }
 #setup select {
   display: block;
@@ -347,12 +336,10 @@ h3 {
   min-height: 140px;
 }
 #setup summary {
-  margin: 12px 0;
   cursor: pointer;
 }
 #setup iframe {
   width: 100%;
-  height: 60px;
   border: 0;
 }
 #setup .error,
@@ -631,4 +618,255 @@ nav button {
 }
 #setup .secondary {
   margin-top: 10px;
+}
+
+/* The research sheet stays on top of the selected circle. */
+#foot .cost-note {
+  display: block;
+  text-align: center;
+  margin-top: 9px;
+  color: #5f5b4c;
+  font:
+    13px/1.35 Sans,
+    system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#launch {
+  --pad: 28px;
+  padding: 0;
+  width: min(448px, 94vw);
+  max-height: min(94dvh, 900px);
+  overflow: auto;
+  background: #fff9e9;
+  border-radius: 14px;
+  box-shadow: 0 10px 36px #172e3d40;
+  overscroll-behavior: contain;
+}
+#launch::backdrop {
+  background: #0f3d5169;
+  backdrop-filter: blur(3px);
+}
+#dismiss {
+  position: absolute;
+  z-index: 1;
+  right: 13px;
+  top: 13px;
+  height: 36px;
+  width: 36px;
+  background: #fff8e8;
+  border-radius: 50%;
+  border: 1px solid #998d72;
+  font: 24px/1 Arial;
+  display: grid;
+  place-items: center;
+  color: #163547;
+}
+#launch #dismiss:hover {
+  background: white;
+}
+#setup {
+  padding: var(--pad);
+  overflow-wrap: anywhere;
+}
+#setup .research-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 21px;
+  padding: 8px 58px 8px calc(var(--pad) - 6px);
+  min-height: 64px;
+  border-bottom: 1px solid #c8b894;
+  background:
+    linear-gradient(90deg, #fff0cf 48%, #fff0cfd0 60%, transparent 91%),
+    url(/welcome/gulf.webp) 81% 48% / cover;
+  color: #224e4f;
+  font:
+    700 12px/1.4 Sans,
+    sans-serif;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.research-head span {
+  max-width: 70%;
+  text-wrap: balance;
+}
+.research-head img {
+  width: 48px;
+  height: 48px;
+}
+#setup h2 {
+  margin: 0 0 9px;
+  letter-spacing: -1px;
+  font-size: 31px;
+  line-height: 1.12;
+  outline: 0;
+  text-wrap: balance;
+}
+#setup p {
+  margin: 9px 0 13px;
+  line-height: 1.46;
+}
+#setup .duration {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin: 16px 0 0;
+}
+#setup .duration select {
+  width: auto;
+  margin: 0;
+  min-height: 44px;
+  padding: 7px 13px;
+  background: #fffdf5;
+  cursor: pointer;
+}
+#setup label:has(input) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 17px 0 0;
+}
+#setup label input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #1b605e;
+}
+#setup .private-note,
+#setup .research-next {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #195b56;
+  background: #e3eee0;
+  margin: 15px 0;
+  border-radius: 6px;
+  padding: 11px 12px;
+}
+.private-note svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+#setup .research-help {
+  color: #245855;
+  font-size: 14px;
+}
+#setup summary {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+}
+#setup iframe {
+  display: block;
+  margin: 8px auto 0;
+  height: 52px;
+  max-width: 340px;
+}
+#setup .handoff {
+  background: #e4eee3;
+  border-left: 3px solid #37756e;
+  border-radius: 2px 6px 6px 2px;
+  padding: 12px 15px;
+  margin: 8px 0 3px;
+}
+#setup .handoff p {
+  font-size: 13px;
+  margin: 3px 0 0;
+  color: #3b585a;
+}
+#setup .handoff + details + button {
+  margin-top: 6px;
+}
+#setup .primary {
+  font:
+    600 18px Atlas,
+    Georgia;
+  box-shadow: 0 2px 0 #883b21;
+}
+#setup .secondary {
+  margin: 5px 0;
+  color: #245855;
+  min-height: 42px;
+}
+#launch #setup .stop-key {
+  font-size: 14px;
+  display: block;
+  color: #933620;
+  margin: 12px auto -8px;
+  min-height: 36px;
+  padding: 5px 14px;
+}
+#setup :focus-visible,
+#launch #dismiss:focus-visible {
+  outline: 3px solid #367671;
+  outline-offset: 2px;
+}
+#setup h2:focus-visible {
+  outline: 0;
+}
+#setup button:disabled {
+  opacity: 0.65;
+}
+@media (max-height: 740px) {
+  #foot .cost-note {
+    display: none;
+  }
+}
+@media (max-width: 520px), (max-height: 710px) {
+  #launch {
+    --pad: 20px;
+    max-height: 96dvh;
+  }
+  #setup .research-head {
+    margin-bottom: 16px;
+  }
+  #setup h2 {
+    font-size: 27px;
+  }
+  #setup .private-note {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  #setup p {
+    margin: 7px 0 10px;
+  }
+  #setup .duration select {
+    padding: 6px 8px;
+  }
+  #setup .duration {
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  #setup label:has(input) {
+    margin-top: 12px;
+  }
+  #setup .private-note {
+    margin: 12px 0;
+  }
+}
+@media (max-height: 680px) {
+  #launch {
+    --pad: 16px;
+  }
+  #setup .research-head {
+    margin-bottom: 10px;
+  }
+  #setup h2 {
+    font-size: 24px;
+  }
+  #setup summary {
+    padding: 7px 0;
+  }
+  #launch #setup .stop-key {
+    margin-top: 5px;
+  }
 }
