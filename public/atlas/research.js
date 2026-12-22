@@ -579,6 +579,12 @@ const survey = (() => {
       open.forEach((q) => questionRow(content, q))
     }
   }
+  const localityLabel = {
+    named: 'The reader reports that the article names this place.',
+    regional: 'The article may describe the wider region.',
+    route: 'The place may only be a port on the route.',
+    unclear: 'The local connection is unclear.',
+  }
   function evidence(p, n) {
     const box = add(p, 'div', null, 'card')
     titleLine(
@@ -603,6 +609,7 @@ const survey = (() => {
       .filter(Boolean)
       .join(' · ')
     if (description) para(box, description)
+    if (n.archiveLocality) muted(box, localityLabel[n.archiveLocality] + ' Location unverified.')
     if (n.excerpt) para(box, n.excerpt)
     if (n.caveat) muted(box, n.caveat)
     if (n.citation && !/^https?:/.test(n.citation)) muted(box, n.citation)
@@ -1112,9 +1119,20 @@ ${context}Temporary key: ${key}`
               }
               if (v.kind === 'archive') {
                 para(b, v.collection + ' · ' + v.locator + ' · ' + v.match)
+                if (v.article) {
+                  link(b, v.article, 'Discovery article · ' + new URL(v.article).hostname + ' ↗')
+                  if (n.shareable)
+                    muted(
+                      b,
+                      localityLabel[v.locality] +
+                        ' Sharing includes this assessment and flags repeated websites. The article link stays private.',
+                    )
+                }
                 muted(
                   b,
-                  'Unverified archive lead. Sharing reveals your alias, the name, link, locator and open question. Your reasoning stays private.',
+                  !n.shareable
+                    ? 'This name differs from the assigned ship. Check the proposed renaming or namesake privately.'
+                    : 'Unverified archive lead. Sharing reveals your alias, the name, link, locator and open question. Your reasoning stays private.',
                 )
               }
               if (v.kind === 'source') {

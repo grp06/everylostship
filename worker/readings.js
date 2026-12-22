@@ -276,6 +276,10 @@ export async function reading(ctx, task) {
 
 function compare(a, b) {
   if (a.person === b.person) return 'same reader'
+  if (a.article && b.article && a.signal === 'archive' && b.signal === 'archive') {
+    const host = (url) => new URL(url).hostname.replace(/^www\./, '')
+    if (host(a.article) === host(b.article)) return 'same discovery website'
+  }
   if (a.source === b.source || a.archive === b.archive) return 'same publisher'
   if (a.signal === 'archive' || b.signal === 'archive') return 'archive pointers only'
   if (a.derivative || b.derivative) return 'possible reprint'
@@ -291,7 +295,8 @@ function compare(a, b) {
 // cached conclusion survives an owner's withdrawal. A topic is a search key.
 export async function trails(ctx, question) {
   const rows = await ctx.all(
-    `SELECT d.*,n.gap,json_extract(n.private_json,'$.locator') AS locator, json_extract(n.private_json,'$.match') AS match, json_extract(n.private_json,'$.printedDate') AS printedDate
+    `SELECT d.*,n.gap,json_extract(n.private_json,'$.article') AS article,
+       json_extract(n.private_json,'$.locality') AS locality,json_extract(n.private_json,'$.locator') AS locator, json_extract(n.private_json,'$.match') AS match, json_extract(n.private_json,'$.printedDate') AS printedDate
        FROM reading_sources d JOIN coast_notes n ON n.id=d.note WHERE d.question=? ORDER BY d.seq DESC LIMIT 65`,
     question,
   )
@@ -331,8 +336,16 @@ export async function trails(ctx, question) {
     const dates = new Set(group.filter((x) => x.printedDate?.length === 10).map((x) => x.printedDate))
     let prompt
     if (pointers) {
-      prompt =
-        'Check the original row, heading and year. Look for a distinct source or namesake. No location is established.'
+      const sharedSite = comparisons.some((c) => c.result === 'same discovery website')
+      const caution = group.some((x) => x.locality === 'route' || x.locality === 'regional')
+      prompt = [
+        sharedSite && 'Earlier web accounts use the same website. Seek a separate publisher.',
+        caution &&
+          'A previous reader flagged a regional or route reference. Establish where the incident happened before connecting it to this area.',
+        'Check the original row, heading and year. Look for a distinct source or namesake. Locality labels are unverified reader assessments. No location is established.',
+      ]
+        .filter(Boolean)
+        .join(' ')
     } else if (documents) {
       if (dates.size > 1)
         prompt =
@@ -377,8 +390,9 @@ export async function trails(ctx, question) {
           printedDate,
           locator,
           match,
+          locality,
         }) => ({
-          ...(signal === 'archive' ? { locator, match } : {}),
+          ...(signal === 'archive' ? { locator, match, ...(locality ? { locality } : {}) } : {}),
           ...(printedDate ? { printedDate } : {}),
           name,
           note,
@@ -504,7 +518,14 @@ export async function handoff(ctx, task, question, blind, hasDispatch) {
         anchor: group.anchor,
         status: group.status,
         ...(group.status === 'archive lead'
-          ? { locators: group.sources.map(({ citation, locator, match }) => ({ citation, locator, match })) }
+          ? {
+              locators: group.sources.map(({ citation, locator, match, locality }) => ({
+                citation,
+                locator,
+                match,
+                locality,
+              })),
+            }
           : {}),
         related: group.related,
         avoid: [...new Set([...group.sources, ...group.references, ...group.related].map((x) => x.archive))],
