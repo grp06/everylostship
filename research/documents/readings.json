@@ -1,0 +1,21 @@
+{
+  "source": "https://archive.org/download/HECCR1890/1906.pdf#page=14",
+  "basis": "Single reading of the casualty column, row name and date on the pinned page. Check identity and independent provenance. Withhold area on date disagreement or uncertain identification.",
+  "rows": {
+    "africa-1906-1b71bc8a29b9": ["Madagascar", "Does a March notice identify the same Italian vessel and separate the voyage from the casualty?"],
+    "arendal-1906-0c002df504ba": ["England", "The return describes refloating and later breakup. Can a yard or port record distinguish those events from the March stranding?"],
+    "atalanta-1906-e51cc300c643": ["New England", "Can a rescue account distinguish the initial stranding from the later drift and second grounding?"],
+    "c-c-lane-1906-63c60173505e": ["New England", "Does a contemporary report of the stranding agree with the date and schooner’s tonnage?"],
+    "domenico-padre-1906-c3f20f003c73": ["Sicily", "Did the casualty occur at the intended destination? Check an independent account of the arrival."],
+    "francesco-1906-748e81efcdfa": ["", "Which Francesco is this? Compare the barque’s tonnage and reported casualty with a register before proposing a region."],
+    "gefion-1906-f4fb172090aa": ["Norway", "Does a sale notice support the return’s distinction between stranding, refloating and dismantling?"],
+    "giuseppina-1906-fafbece36517": ["", "Which historic place did the return mean by Bona? Verify the period spelling and vessel independently."],
+    "ira-d-sturgis-1906-31b230c56088": ["", "The catalog gives 15 February and the return appears to give 14 February. Which event does each date describe?", "date"],
+    "jennie-lockwood-1906-36a46744639b": ["US Atlantic coast", "Which lifesaving report identifies the vessel and distinguishes the casualty coast from the two voyage ports?"],
+    "jennie-wand-1906-74f88f262554": ["", "The return gives an upper bound before 11 January. Which contemporary notice, if any, supports 2 January?", "date"],
+    "joseph-hay-1906-b9d78fa4664b": ["New England", "Which account places this casualty independently of the voyage between two ports?"],
+    "raymond-t-maull-1906-35a07632991a": ["US Atlantic coast", "Does a lifesaving report agree with the date and distinguish this schooner from other vessels on the same route?"],
+    "sebago-1906-0c0099b9a97f": ["", "The catalog gives 17 March and the return gives 16 March. Can a dated shipping notice explain the difference?", "date"],
+    "sidonian-1906-3e4f42f3e3fe": ["Denmark", "Can a tow or sale record distinguish the grounding from the later port of condemnation?"]
+  }
+}
