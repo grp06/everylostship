@@ -15,6 +15,14 @@ Open **Investigations** to see historical studies, work shared by other people o
 
 Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running.
 
+## Research library
+
+Open [the research library](http://localhost:4173/library) or download [its bibliography](public/data/library.json). Browse by year and use the page links to open individual scans on Internet Archive. The publisher’s PDF, scan and OCR can all represent one source. Publication terms vary by item. The library works without JavaScript, an account or an agent session. Private preview deployments still require access.
+
+To add indexed ship lookups locally, run `GUIDE_DIR=.staging/guide npm run atlas` after [building the guide](research/archive/README.md#private-staging-lookup). Without a guide you can still search the research references, report titles and editions. An ordinary library visit never creates an assignment or permits filing a finding.
+
+Run `node research/archive/export.js ./ship-library` to create a portable folder. Open its `index.html` to browse it. It includes the public catalog and map downloads. External sources still require internet access. To refresh the bibliography, run `python3 -B research/archive/directory.py "$archive/sources"` with the publisher files from the archive build. Review any new links and terms before release.
+
 ## My logbook
 
 Open **My logbook** to search past expeditions by ship or place. **View area** takes you back to the saved circle. The circle records where you searched. It says nothing about where a ship sank.

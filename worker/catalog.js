@@ -1,3 +1,4 @@
+import { libraryPage as renderLibrary } from './directory.js'
 import experiment from '../research/prospective/results.json' with { type: 'json' }
 import { institutions, reportLinks } from './institutions.js'
 import { casesForSlug } from '../public/connections.js'
@@ -147,6 +148,7 @@ const missing = (req) =>
   response(req, 'Page unavailable. <a href="/wrecks">Search the catalog</a>', 'text/html', 'no-store', 404)
 const json = (req, d, status = 200) =>
   response(req, JSON.stringify(d), 'application/json', 'no-store', status)
+export const libraryPage = (req, env, digest) => renderLibrary(req, env, digest, html, json)
 const query = (q, region) =>
   `<form action="/wrecks" class="lookup" role="search"><input name="q" aria-label="Ship name or year" placeholder="Ship name or year" maxlength="90" value="${esc(q)}"><select name="region" aria-label="Region"><option value="">All regions</option>${regions.map(([key, name]) => '<option value="' + key + '"' + (region === name ? ' selected' : '') + '>' + name + '</option>').join('')}</select><button type="submit">Search</button></form>`
 function directory(req) {
@@ -652,7 +654,7 @@ async function detailPage(req, env, slug, api) {
   const body = `<article class="story"><div class="crumbs"><a href="/wrecks">Shipwrecks</a>${parent ? ' / <a href="' + areaLink(parent) + '">' + esc(parent[1]) + '</a>' : ''} / ${isFeature ? 'Ship history' : study ? 'Archive study' : d.comparison ? 'Record comparison' : 'Archive entry'}</div>
  ${heading(kindLabel, name, study?.summary || intro)}
  ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
- <p class="routes"><a href="#records">View sources ↓</a><a href="#research">Help investigate ↓</a></p>
+ <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a></p>
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
  ${relatedSection}
  ${reading(status, research, q)}
@@ -694,7 +696,7 @@ function sources(req) {
         ' pages. Several entries can refer to one ship.',
     ) +
     `<p>We keep named records that pass our checks. We leave out precise positions, sensitive references and many unnamed or incomplete entries. The catalog includes groundings, uncertain losses and ships later refloated. It’s a work in progress.</p>
- <p class="routes">${more('/contribute?mode=source', 'Suggest a collection')}${more('/data/index.json', 'Download manifest')}${more('/data/README.txt', 'Data guide')}</p>
+ <p class="routes">${more('/library','Browse original documents')}${more('/contribute?mode=source', 'Suggest a collection')}${more('/data/index.json', 'Download manifest')}${more('/data/README.txt', 'Data guide')}</p>
  <section><h2>Read the catalog by API</h2><p>Use <a href="/api/wrecks?q=Justicia">/api/wrecks?q=Justicia</a> to search or <a href="/api/wrecks/ss-justicia-1918">/api/wrecks/ss-justicia-1918</a> for a single record. Filter by year or region. Pass the returned <code>after</code> value to get the next page.</p>
  <p>Use the CSV downloads for larger projects. Each compressed file has its own reuse terms. Names, dates and classifications have been standardized. The original publishers retain their rights.</p></section>` +
     downloads.files

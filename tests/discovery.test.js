@@ -825,6 +825,8 @@ test('archive handles stay scoped and owners can hand off and withdraw unplaced 
   const log = await owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
   assert.equal(log.entries[0].state, 'archive lead')
   assert.equal(log.entries[0].reading.locator, '1912 volume, PDF page 5')
+  assert.equal(result.hits[0].scan, 'https://archive.org/download/HECCR1890/1912/page/n4.jpg')
+  assert.equal(log.entries[0].reading.scan, result.hits[0].scan)
   assert.equal(log.entries[0].posted, false)
   assert(!JSON.stringify(log).includes(result.hits[0].hit))
   assert(!JSON.stringify(log).includes(a.task.assignment))
@@ -841,6 +843,8 @@ test('archive handles stay scoped and owners can hand off and withdraw unplaced 
   assert.equal(b.task.notes.find((n) => n.id === saved.id).state, 'archive lead')
   assert.equal(b.task.workflow.followUp.status, 'archive lead')
   assert.equal(b.task.workflow.followUp.locators[0].locator, '1912 volume, PDF page 5')
+  assert.equal(b.task.workflow.followUp.locators[0].scan, result.hits[0].scan)
+  assert.equal(b.task.workflow.history.threads[0].sources[0].text, result.hits[0].text)
   assert((await lookup(b)).hits[0].alreadyCited)
   const blind = await voyage(call, owners[0], { mode: 'blind' })
   const blindResult = (await lookup(blind)).hits[0]

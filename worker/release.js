@@ -52,7 +52,7 @@ async function identity(req, env) {
     .first()
 }
 async function route(req, env, u, s) {
-  // The archive is available through the grant-scoped lookup only.
+  // Serve citations only. Raw index assets never leave the Worker.
   if (/^\/guide(?:\/|$)/i.test(u.pathname)) return error(404)
   const path = u.pathname,
     get = req.method === 'GET',
@@ -93,7 +93,7 @@ async function route(req, env, u, s) {
     !(await env.LIMIT.limit({ key: 'operations:' + user.person })).success
   )
     return error(429)
-  if (env.LIMIT && get && /^\/(api|case|finding|discover)(\/|$)/.test(path)) {
+  if (env.LIMIT && get && /^\/(api|case|finding|library|discover)(\/|$)/.test(path)) {
     if (
       !(await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') })).success
     )

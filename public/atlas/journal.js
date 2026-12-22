@@ -624,7 +624,10 @@ window.atlasJournal = (() => {
         line.append(n.next)
       }
       const links = add(card, 'div', null, 'j-actions')
+      link(links, v.scan, 'Page image ↗')
       link(links, v.url || n.citation, 'Open source ↗')
+      link(links, v.text, 'Volume text ↗')
+      link(links, v.csv, 'Voyage data ↗')
       if (
         n.next &&
         n.posted &&

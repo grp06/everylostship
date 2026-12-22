@@ -1,3 +1,4 @@
+import { readingLinks } from './source-links.js'
 import { archiveCheck, archiveInstructions, archiveQuestions, archiveRoutes } from './archive-handoff.js'
 import { archivePolicy } from './archive.js'
 import { sourcePolicy } from './open-sources.js'
@@ -409,7 +410,7 @@ export async function trails(ctx, question) {
           match,
           locality,
         }) => ({
-          ...(signal === 'archive' ? { locator, match, ...(locality ? { locality } : {}) } : {}),
+          ...(signal === 'archive' ? { locator, match, ...readingLinks(citation), ...(locality ? { locality } : {}) } : {}),
           ...(routes ? { routing: routes.get(note), ...(checkFor ? { checkFor } : {}) } : {}),
           ...(printedDate ? { printedDate } : {}),
           name,
@@ -546,6 +547,7 @@ export async function handoff(ctx, task, question, blind, hasDispatch) {
           ? {
               locators: group.sources.map(({ citation, locator, match, locality }) => ({
                 citation,
+                ...readingLinks(citation),
                 locator,
                 match,
                 locality,

@@ -1,3 +1,4 @@
+import { readingLinks } from './source-links.js'
 import { investigations } from './questions.js'
 import areas from './story-areas.json' with { type: 'json' }
 import { centers } from './geometry.js'
@@ -248,6 +249,7 @@ function evidence(n, items) {
     .filter(Boolean)
     .join(' · ')
   const ref = n.url || n.citation || n.archive
+  const { scan, text, csv } = readingLinks(ref)
   const links = [n.subject, n.target, n.other, n.lhs, n.rhs]
     .filter(Boolean)
     .map((id) => {
@@ -265,7 +267,8 @@ function evidence(n, items) {
    .filter(Boolean)
    .map((v) => `<p>${esc(v)}</p>`)
    .join('')}
- ${links ? `<p>${links}</p>` : ''}${ref ? source(/^https?:/.test(ref) ? 'View source' : ref, ref) : ''}</section>`
+ ${links ? `<p>${links}</p>` : ''}${[scan && source('Page image', scan), ref && source(/^https?:/.test(ref) ? 'View source' : ref, ref),
+ text && source('Volume text', text), csv && source('Voyage data', csv)].filter(Boolean).join(' · ')}</section>`
 }
 async function shared(req, u, read) {
   const after = u.searchParams.get('after')

@@ -274,6 +274,8 @@ async function test() {
     const archiveCard = loc('.j-card[data-note="' + pointer.id + '"]')
     await archiveCard.getByText('Suggested check · rescue').waitFor()
     await archiveCard.getByText(/specific rescue actions/).waitFor()
+    assert.equal(await archiveCard.getByText('Page image ↗').getAttribute('href'),
+      'https://archive.org/download/HECCR1890/1912/page/n4.jpg')
     await archiveCard.getByText('Share finding').click()
     await archiveCard.getByText('Withdraw').click()
     await archiveCard.getByText('Share finding').waitFor()

@@ -276,3 +276,25 @@
     margin: 0;
   }
 }
+
+.library details {
+  border-top: 1px solid currentColor;
+  padding: 12px 0;
+}
+.library details details {
+  margin-left: 18px;
+  border: 0;
+  padding: 4px 0;
+}
+.library summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.library details p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.library a {
+  overflow-wrap: anywhere;
+}

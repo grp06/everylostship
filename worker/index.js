@@ -13,7 +13,7 @@ import { claimStatement } from './claims.js'
 import { methods, attempts, claimJoin, recognition, replay, receipt, sharedMethod } from './history.js'
 import { casesForSlug, slugsForCase } from '../public/connections.js'
 import { answerHint, leads, paired, reviewed } from './questions.js'
-import { catalog } from './catalog.js'
+import { catalog, libraryPage } from './catalog.js'
 import {
   bylines,
   catalogShip,
@@ -970,7 +970,7 @@ export default {
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
         req.method === 'GET' &&
-        /^\/(api|case|finding|discover\/(?:area|ship|shared))(?:\/|$)/.test(u.pathname)
+        /^\/(api|case|finding|library|discover\/(?:area|ship|shared))(?:\/|$)/.test(u.pathname)
       )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
@@ -997,6 +997,7 @@ export default {
             }
           })
         }
+        if (u.pathname === '/library') return await libraryPage(req, env, digest)
         const result = await catalog(req, env)
         if (result) return result
         if (/^\/finding\/[a-f0-9]{32}$/.test(u.pathname)) {

@@ -45,6 +45,10 @@ The PDF search groups nearby tokens in the left 53% of each page, where names an
 
 PDF page numbers include the cover. The 1976–1985 directory pages are flagged. Through 1983, a printed page reference is followed only when its number is unique and neighboring pagination agrees. For example, the [1978 directory](https://archive.org/download/HECCR1890/1978.pdf#page=114) lists Margaret Smith on printed page 101, which is [PDF page 94](https://archive.org/download/HECCR1890/1978.pdf#page=94). Other years can still return unmarked index pages.
 
+### Read the original
+
+The [public source list](../../public/data/library.json) includes the volume PDF, plain OCR text, image URL pattern, register items and report links. For example, [1917 PDF page 11](https://archive.org/download/HECCR1890/1917.pdf#page=11) is [image 10](https://archive.org/download/HECCR1890/1917/page/n10.jpg). The [volume text](https://archive.org/download/HECCR1890/1917_djvu.txt) can omit names or split columns. Use whatever reader works. An unreadable or unmatched entry remains unresolved.
+
 ### Inspect a page image offline
 
 If the pinned volumes and Poppler's `pdftoppm` are available, render one original casualty page locally. Use the exact link from the search result. The helper validates the citation, page range and volume checksum before rendering. It never sends the page or agent credentials over the network.

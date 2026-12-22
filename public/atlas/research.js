@@ -626,6 +626,7 @@ const survey = (() => {
       const [all, shared] = await Promise.all([getStudies(), api('/api/investigations')])
       return () => {
         add(p, 'h2', 'Worldwide archive')
+        link(p, location.origin + '/library', 'Browse original documents ↗')
         function published(d) {
           for (const q of d.investigations) row(p, q.prompt, () => investigation(q, archive), q.byline)
           if (d.next)
@@ -731,7 +732,11 @@ const survey = (() => {
           section(card, (thread.spellings || [thread.vessel]).join(' / ') + ' · ' + thread.anchor)
           for (const s of thread.sources) {
             if (s.signal === 'archive') {
-              link(para(card, s.locator + ' · ' + s.match + ' · '), s.citation, s.archive + ' ↗')
+              const ref = para(card, s.locator + ' · ' + s.match + ' · ')
+              link(ref, s.scan, 'Page image ↗ ')
+              link(ref, s.citation, s.archive + ' ↗ ')
+              link(ref, s.text, 'Volume text ↗')
+              link(ref, s.csv, 'Voyage data ↗')
               if (s.routing)
                 muted(card, {
                   check: 'Open check · ' + words(s.checkFor || s.gap),

@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib'
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync, existsSync } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
@@ -91,6 +92,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           CATALOG,
           PACKED,
           WORLD_INDEX: !!world,
+          localGuide: process.env.GUIDE_DIR
+            ? async (name) => {
+                if (!/^(sources|[a-f0-9]{2})$/.test(name)) throw Error('Invalid guide file')
+                return JSON.parse(gunzipSync(await readFile(process.env.GUIDE_DIR + '/' + name)))
+              }
+            : undefined,
           PARALLEL_API_KEY: process.env.PARALLEL_API_KEY,
           PARALLEL_DAILY_LIMIT: process.env.PARALLEL_DAILY_LIMIT,
           AUTH_MODE: 'google',

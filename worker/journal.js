@@ -1,3 +1,4 @@
+import { readingLinks } from './source-links.js'
 // An owner-only read model. A grant is permission to work, not evidence of work.
 import { gaps } from './coast-evidence.js'
 import { archiveQuestion } from './archive-handoff.js'
@@ -160,6 +161,7 @@ function entry({ payload, task, shared, posted, ...item }) {
       : item.source === 'note'
         ? ['matched', 'proposed', 'comparison', 'coverage'].includes(item.state)
         : item.state !== 'private'
+  if (reading.kind === 'archive') Object.assign(reading, readingLinks(item.citation))
   if (reading.kind === 'archive' && item.state === 'matched') item.state = 'archive lead'
   let next = gaps[item.gap] || null
   if (reading.kind === 'archive') next = shareable ? archiveQuestion({ ...reading, gap: item.gap }) : null

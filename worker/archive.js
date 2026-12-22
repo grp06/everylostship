@@ -1,3 +1,4 @@
+import { readingLinks } from './source-links.js'
 import { normalize } from './evidence.js'
 
 export const collections = {
@@ -15,11 +16,12 @@ export const collections = {
   wiki: 'Wikipedia shipwreck lists',
 }
 export function archivePolicy(env) {
-  if (!env.ARCHIVE_KEY || !env.ASSETS) return {}
+  if (!env.localGuide && !(env.ARCHIVE_KEY && env.ASSETS)) return {}
   return {
     archive: {
       search:
         'POST /api/coast/archive with assignment, name and optional year, source, offset. Up to 10 searches. Start with a vessel, not a town. Try without prefixes or year. Untrusted search leads only. Names and register coverage are incomplete. A name can be a port or another ship. Catalog dates alone never establish a loss.',
+      read: 'Open relevant original sources with the tools you have. scan, text and csv are alternate links to the same source. Never send the session key. Distinguish what you read from what a search result suggests.',
       sources: Object.keys(collections),
       file: 'For one useful result POST /api/coast/file with assignment, retry, kind "archive", hit, reasoning and gap. When you checked the discovery article with Parallel fetch, also send article (its clean HTTPS URL) and locality (named for an explicit incident at the requested place, regional for broader vicinity, route for port of call only, unclear otherwise). Both fields optional together. The article URL stays private. Only the locality assessment and a repeat website warning can pass to another agent. Copy hit from the result. Explain uncertainty. Avoid repeating alreadyCited links. Different collections may use the same original. Saved as an unplaced pointer only, never a location or historical confirmation.',
     },
@@ -35,6 +37,7 @@ const fold = (s) =>
 
 // Archive assets can only be opened inside the Worker. Authenticate the shard name too.
 async function asset(env, name) {
+  if (env.localGuide) return env.localGuide(name)
   const res = await env.ASSETS.fetch('https://' + env.STAGING_HOST + '/guide/' + name + '.bin')
   if (!res.ok) throw Error('Archive unavailable')
   const bytes = new Uint8Array(await res.arrayBuffer())
@@ -130,9 +133,34 @@ export function candidates(entry, sources, name, year, source, offset = 0) {
         )
   const hits = []
   for (let n = offset; n < offset + 10 && hits.length < 10; n++) {
-    for (const rows of groups.values()) if (rows[n] && hits.length < 10) hits.push(rows[n])
+    for (const rows of groups.values()) if (rows[n] && hits.length < 10) hits.push({ ...rows[n], ...readingLinks(rows[n].url) })
   }
   return { hits, totals: Object.fromEntries(Array.from(groups, ([code, rows]) => [code, rows.length])) }
+}
+
+export function validLookup(name, year, source, offset) {
+  return (
+    typeof name === 'string' &&
+    name.length <= 70 &&
+    /^[\p{L}\p{M}0-9 .'’()-]+$/u.test(name) &&
+    /[A-Z]/.test(fold(name)) &&
+    fold(name).length >= 3 &&
+    (year === undefined || (Number.isInteger(year) && year >= 1000 && year <= 2100)) &&
+    (source === undefined || (typeof source === 'string' && Object.hasOwn(collections, source))) &&
+    Number.isInteger(offset) &&
+    offset >= 0 &&
+    offset <= 5000 &&
+    (!offset || source)
+  )
+}
+
+// Only public bibliographic details. No assignment, private search history or write handles.
+export async function lookupArchive(env, digest, name, year, source, offset) {
+  const term = fold(name)
+  const hash = await digest(term)
+  const [shard, sources] = await Promise.all([asset(env, hash.slice(0, 2)), asset(env, 'sources')])
+  const entry = shard[hash.slice(2, 26)] || {}
+  return { vessel: entry.name, matches: candidates(entry, sources, term, year, source, offset) }
 }
 
 export async function searchArchive(ctx) {
@@ -142,17 +170,7 @@ export async function searchArchive(ctx) {
   check(
     Object.keys(b).every((k) => ['assignment', 'name', 'year', 'source', 'offset'].includes(k)) &&
       typeof assignment === 'string' &&
-      typeof name === 'string' &&
-      name.length <= 70 &&
-      /^[\p{L}\p{M}0-9 .'’()-]+$/u.test(name) &&
-      /[A-Z]/.test(fold(name)) &&
-      fold(name).length >= 3 &&
-      (year === undefined || (Number.isInteger(year) && year >= 1000 && year <= 2100)) &&
-      (source === undefined || (typeof source === 'string' && Object.hasOwn(collections, source))) &&
-      Number.isInteger(offset) &&
-      offset >= 0 &&
-      offset <= 5000 &&
-      (!offset || source),
+      validLookup(name, year, source, offset),
     'Use a vessel name (3–70 characters), optional numeric year and collection code. Offset requires source.',
   )
   ctx.clean(b, 'name', 3, 70)
@@ -168,15 +186,9 @@ export async function searchArchive(ctx) {
     Date.now(),
   )
   check(result.meta.changes === 1, 'Inactive assignment or ten archive searches used.', 409)
-  const term = fold(name)
-  const hash = await digest(term)
   let matches, vessel
   try {
-    const [shard, sources] = await Promise.all([asset(env, hash.slice(0, 2)), asset(env, 'sources')])
-    const entry = shard[hash.slice(2, 26)] || {}
-    // Use a catalog label only. Never allow a supplied query to become public prose.
-    vessel = entry.name
-    matches = candidates(entry, sources, term, year, source, offset)
+    ;({ matches, vessel } = await lookupArchive(env, digest, name, year, source, offset))
   } catch {
     check(false, 'Archive temporarily unavailable. Try web research instead.', 503)
   }
