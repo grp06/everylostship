@@ -1,4 +1,5 @@
 import { dailyLimit } from './open-sources.js'
+import { journal } from './journal.js'
 import { welcome } from './welcome.js'
 import { stories } from './stories.js'
 import { atlasHeaders } from './atlas-headers.js'
@@ -608,6 +609,8 @@ async function api(req, env, path) {
   const person = owner || (await one('SELECT * FROM people WHERE secret=?', secret))
   check(person, issue, 401)
 
+  if (path === '/api/logbook')
+    return journal({ b, person, one, all, data, check, t, sourceChecks: !!dailyLimit(env) })
   if (path.startsWith('/api/coast/')) return pilot({ b, person })
   if (path === '/api/contribute') {
     const prepare = () => manual(env, person, { ...b }, { check, clean, digest, sourceURL, data, one })

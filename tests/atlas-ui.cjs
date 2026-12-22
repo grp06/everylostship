@@ -188,7 +188,7 @@ async function test() {
     const [card] = await recent()
     assert.deepEqual(Object.keys(card).sort(), ['byline', 'contributions', 'id', 'prompt'])
     assert.equal(card.contributions, 1)
-    await click('#return')
+    await btn('Back to atlas')
     await click('#questions')
     await btn(/1 shared/)
     await text(/barge · grounding/)
@@ -230,6 +230,7 @@ async function test() {
     console.log(
       'PASS authenticated request, private assignment, submission, review, share, contributor page, withdrawal',
     )
+    await btn('Back to atlas')
     const empty = await change(() => btn('Pacific'))
     assert.equal(empty.totalRecords, 0)
     await text('No mapped reports here')

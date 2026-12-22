@@ -106,7 +106,7 @@ async function route(req, env, u, s) {
   }
   if (post && !auth && path !== '/api/welcome/count') {
     const limits = await env.DB.prepare('SELECT * FROM ops_limits WHERE id=1').bind().first()
-    if (limits.paused && !['/api/me', '/api/coast/me', '/api/stop'].includes(path)) return error(503)
+    if (limits.paused && !['/api/me', '/api/coast/me', '/api/logbook', '/api/stop'].includes(path)) return error(503)
     env.PARALLEL_DAILY_LIMIT = String(Math.min(limits.daily, +env.PARALLEL_DAILY_LIMIT || 0))
   }
   // Only these unfiltered immutable catalog projections may be reused. Never cache sessions or research.

@@ -21,6 +21,8 @@
     "report:welcome": "node tests/welcome-report.js",
     "test:welcome": "node tests/welcome-ui.cjs",
     "test:stories": "node tests/stories-ui.cjs",
+    "test:logbook": "node tests/journal-ui.cjs",
+    "demo:logbook": "node tests/journal-demo.mjs",
     "test:ui": "node tests/atlas-ui.cjs",
     "dev": "node tests/local.js"
   },

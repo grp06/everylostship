@@ -81,7 +81,17 @@ test('empty water to independent research, public dispute, contributor withdrawa
   assert.ok(lookup.candidates.some((c) => c.record.id === 'w:winter-finch-1912'))
   const ship = 'w:winter-finch-1912'
   const proposal = opinion(b, first, { id: ship }, { retry: 'catalog-1' })
-  await call(assess, b.trip.key, proposal)
+  const catalogAssessment = await call(assess, b.trip.key, proposal)
+  const aLog = () => owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+  const log = await aLog()
+  assert.deepEqual(log.trip.scope, scope)
+  assert(log.questionVisible)
+  assert.equal(log.trip.name, 'Apia')
+  assert(
+    log.replies.rows.some(
+      (row) => row.id === catalogAssessment.id && row.kind === 'identity' && row.original === first.id,
+    ),
+  )
   await call(assess, b.trip.key, { ...proposal, dimension: 'site', retry: 'catalog-2' }, 409)
   const dossier = await call(resolve + ship)
   assert.equal(dossier.readings[0].subject, first.id)
@@ -91,6 +101,7 @@ test('empty water to independent research, public dispute, contributor withdrawa
   assert.deepEqual(await call(resolve + second.id), previous)
   await a.share(first.id, false)
   assert.equal((await call(resolve + ship)).readings.length, 0)
+  assert(!(await aLog()).replies.rows.some((row) => row.id === catalogAssessment.id))
 })
 test('same-cell concurrent starts share a question, preserve privacy and respect capacity', async (t) => {
   const { DB, call, owners } = await setup(t)
@@ -846,6 +857,12 @@ test('archive handles stay scoped and owners can hand off and withdraw unplaced 
   const saved = await file(call, a, lead)
   assert(saved.finished)
   assert.equal(saved.state, 'archive lead')
+  const log = await owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+  assert.equal(log.entries[0].state, 'archive lead')
+  assert.equal(log.entries[0].reading.locator, '1912 volume, PDF page 5')
+  assert.equal(log.entries[0].posted, false)
+  assert(!JSON.stringify(log).includes(result.hits[0].hit))
+  assert(!JSON.stringify(log).includes(a.task.assignment))
   assert.equal(saved.reportBody.outcome, 'partial')
   assert.equal(
     DB.db.prepare('select outcome from coast_tasks where id=?').get(a.task.assignment).outcome,
