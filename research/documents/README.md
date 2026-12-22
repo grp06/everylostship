@@ -2,11 +2,15 @@
 
 Start with [Lloyd’s 1906 casualty return, PDF page 14](https://archive.org/download/HECCR1890/1906.pdf#page=14). Its 15 linked catalog records include 12 priority leads. **Sebago** has a one-day date conflict. **Arendal** was refloated and broken up after stranding. Which event did each source record? Read the casualty column separately from the voyage. Follow the references to look for an independent account before drawing a conclusion.
 
-This directory builds a frozen, read-only SQLite database for historical research. The same [handler](../../worker/document-index.js) runs against local SQLite or a separate D1 binding. Nothing here registers a route, writes a contribution, checks a credential, assigns work, awards credit, or declares an opportunity complete.
+This directory builds a frozen, read-only SQLite database for historical research. The same [handler](../../worker/document-index.js) runs against local SQLite or a separate D1 binding. The app serves it under `/api/documents` and `/api/opportunities`. The snapshot contains no accounts, assignments, awards or completion status.
 
 ## Try it locally
 
-From the repository root with Node 24 and the downloaded `index.sqlite` or `leads.sqlite`, run
+With Node 24, put `index.sqlite` in the repository root and run `npm run dev`. For a different path set `DOCUMENT_INDEX_FILE=/path/to/leads.sqlite`. In the [research library](http://localhost:4173/library) open the example for 1906. The page links to the original, the catalog and research briefs. Without the private guide, the library also matches exact vessel names against indexed questions with casualty or register page references. Try Sebago.
+
+For broader name searches and agent assignments, set `GUIDE_DIR` as described in the [archive instructions](../archive/README.md). Matching searches in the library or a non-blind agent assignment link to the same page. The server adds `sharedPage` after storing the original hit. No page context is written to research notes. The index can be absent or offline without blocking archive searches.
+
+To run the JSON handler alone, without the library or the rest of the site, use
 
 ```sh
 node research/documents/local.js /path/to/index.sqlite
@@ -30,7 +34,7 @@ The compact download contains only the A queue and its source directory. The ful
 
 ## Read contract
 
-GET and HEAD are public. JSON responses include source credits and a caution about historical uncertainty. Follow the relative `next` URL until it is null. Lists default to 12 entries. The document directory allows 50, other lists allow 24. Cursors are valid only within a snapshot. Single-record requests return 404 for an unknown key. A list with no matches is empty. Bad, duplicate or out-of-range arguments return 400. Unsupported methods return 405. Missing bindings and database failures return 503 without exposing internal errors. Random and error responses are uncached.
+GET and HEAD are public on the normal site. Private previews keep their access controls and disable caching. JSON responses include source credits and a caution about historical uncertainty. Follow the relative `next` URL until it is null. Lists default to 12 entries. The document directory allows 50, other lists allow 24. Cursors are valid only within a snapshot. Single-record requests return 404 for an unknown key. A list with no matches is empty. Bad, duplicate or out-of-range arguments return 400. Unsupported methods return 405. Missing bindings and database failures return 503 without exposing internal errors. Random and error responses are uncached.
 
 | Request | Response |
 | --- | --- |
@@ -99,23 +103,15 @@ node research/documents/benchmark.mjs "$work/index.sqlite"
 
 The builder refuses an existing destination. It checks source hashes, page ranges, references, priority totals and database integrity before linking the finished file. Compare logical counts across different SQLite versions. `download.mjs` traverses the read API and writes the document directory, manifest, priority leads by collection and pages ordered by priority lead count. `reconcile.py` compares against the original queue files. `roundtrip.py` imports the D1 SQL in memory and compares all table contents.
 
-## Router and D1 handoff
+## Router and D1
 
-Use a separate database per snapshot. Keep the existing application database, live activity, completion status and migrations separate. The router owner can import this function and invoke it before the existing fallback.
-
-```js
-import { documentIndex } from './document-index.js'
-
-// Inside the existing request handler
-const indexed = await documentIndex(request, env)
-if (indexed) return indexed
-```
-
-Paths outside the two namespaces return `null`. The only binding is `env.DOCUMENT_INDEX` with D1-compatible `prepare`, `bind`, `first` and `all`. For local Node use `openIndex(path).fetch(request)` from [local.js](local.js). Neither path requires network credentials.
+Keep a separate database per snapshot. The Worker reads `env.DOCUMENT_INDEX` with D1-compatible `prepare`, `bind`, `first` and `all`. Without it, direct requests return 503. The deployment configuration does not provision this binding. For Node use `openIndex(path).binding` or call `openIndex(path).fetch(request)` for JSON only.
 
 ```sh
 python3 -B research/documents/export_sql.py "$work/index.sqlite" > "$work/index.sql"
-# With Miniflare 5 available to Node, test an ephemeral local database.
+# Check the integrated router, preview gate and archive workflow. GUIDE_DIR is optional.
+DOCUMENT_INDEX_FILE="$work/index.sqlite" node --test tests/document-index.test.js
+# With Miniflare 5 and esbuild available to Node, test the full Worker locally.
 node research/documents/test-d1.mjs "$work/index.sqlite"
 ```
 

@@ -1,19 +1,27 @@
 // Local D1 smoke test, with Miniflare 5 installed outside the project.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { readFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 const { Miniflare, convertV4MiniflareOptions } = createRequire(import.meta.url)('miniflare')
-const script = readFileSync(new URL('../../worker/document-index.js', import.meta.url), 'utf8')
+const { buildSync } = createRequire(import.meta.url)('esbuild')
+const script = buildSync({
+  entryPoints: [fileURLToPath(new URL('../../worker/index.js', import.meta.url))],
+  format: 'esm',
+  platform: 'browser',
+  bundle: true,
+  write: false,
+  target: 'es2022',
+  logLevel: 'silent',
+}).outputFiles[0].text
 const mf = new Miniflare(
   convertV4MiniflareOptions({
     modules: true,
     compatibilityDate: '2025-04-01',
     d1Databases: ['DOCUMENT_INDEX'],
-    script: script + '\nexport default {fetch:documentIndex}',
+    script,
   }),
 )
 try {
@@ -54,6 +62,14 @@ try {
   const first = await query('opportunities?priority=A&limit=24')
   assert.equal(first.opportunities.length, 24)
   const page = await query('documents/return-1906?page=14')
+  const library = await mf.dispatchFetch('https://local.test/library')
+  assert.ok((await library.text()).includes(page.pages[0].library))
+  const search = await mf.dispatchFetch('https://local.test/library?q=Sebago')
+  assert.ok((await search.text()).includes(page.pages[0].library))
+  const reader = await mf.dispatchFetch('https://local.test' + page.pages[0].library)
+  const body = await reader.text()
+  assert.match(body, /Sebago/)
+  assert.equal(body.match(/Research brief \(JSON\)/g)?.length, 12)
   assert.equal(page.ships, manifest.priorityOnly ? 12 : 15)
   assert.equal((await query(page.shipsUrl.slice(5) + '&limit=24')).ships.length, page.ships)
   assert.equal((await query('opportunities?priority=A&shared=true&limit=3')).opportunities.length, 3)

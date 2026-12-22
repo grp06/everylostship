@@ -94,7 +94,7 @@ async function route(req, env, u, s) {
     !(await env.LIMIT.limit({ key: 'operations:' + user.person })).success
   )
     return error(429)
-  if (env.LIMIT && get && /^\/(api|case|finding|library|discover)(\/|$)/.test(path)) {
+  if (env.LIMIT && (get || req.method === 'HEAD') && /^\/(api|case|finding|library|discover)(\/|$)/.test(path)) {
     if (
       !(await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') })).success
     )
@@ -161,7 +161,12 @@ export default {
     try {
       r = await route(
         req,
-        { ...env, DB: metered(env.DB, stats), CATALOG: metered(env.CATALOG, stats) },
+        {
+          ...env,
+          DB: metered(env.DB, stats),
+          CATALOG: metered(env.CATALOG, stats),
+          DOCUMENT_INDEX: env.DOCUMENT_INDEX && metered(env.DOCUMENT_INDEX, stats),
+        },
         u,
         stats,
       )

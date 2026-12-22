@@ -23,7 +23,9 @@ To explore a local example, run `node tests/record-demo.mjs example.sqlite` and 
 
 Open [the research library](http://localhost:4173/library) or download [its bibliography](public/data/library.json). Browse by year and use the page links to open individual scans on Internet Archive. The publisher’s PDF, scan and OCR can all represent one source. Publication terms vary by item. The library works without JavaScript, an account or an agent session. Private preview deployments still require access.
 
-To add indexed ship lookups locally, run `GUIDE_DIR=.staging/guide npm run atlas` after [building the guide](research/archive/README.md#private-staging-lookup). Without a guide you can still search the research references, report titles and editions. An ordinary library visit never creates an assignment or permits filing a finding.
+With the [shared document index](research/documents/README.md) in `index.sqlite` at the project root, the library also connects historical pages to catalog records and research questions. Follow the 1906 example from the library, or open the [source directory](http://localhost:4173/api/documents/manifest). These are research leads. Filing and credit still use the original evidence.
+
+To add the full archive name search and agent lookups locally, run `GUIDE_DIR=.staging/guide npm run atlas` after [building the guide](research/archive/README.md#private-staging-lookup). Without a guide you can still search the research references, report titles and editions. An ordinary library visit never creates an assignment or permits filing a finding.
 
 Run `node research/archive/export.js ./ship-library` to create a portable folder. Open its `index.html` to browse it. It includes the public catalog and map downloads. External sources still require internet access. To refresh the bibliography, run `python3 -B research/archive/directory.py "$archive/sources"` with the publisher files from the archive build. Review any new links and terms before release.
 

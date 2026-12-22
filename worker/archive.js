@@ -1,3 +1,4 @@
+import { withPageLinks } from './document-index.js'
 import { readingLinks } from './source-links.js'
 import { normalize } from './evidence.js'
 
@@ -226,8 +227,16 @@ export async function searchArchive(ctx) {
     assignment,
   )
   check(saved.meta.changes === 1, 'Assignment no longer active.', 409)
+  // The snapshot is a reading aid only. Keep it out of saved hits and blind assignments.
+  const results = ctx.settings.mode === 'coast-blind' ? hits : await withPageLinks(env, hits)
   return data({
-    hits,
+    hits: results,
+    ...(results !== hits
+      ? {
+          sharedPageNotice:
+            'Shared pages link possible matches. Check the assigned vessel against the original. A linked record is not independent evidence.',
+        }
+      : {}),
     totals: matches.totals,
     ...((await otherName(ctx, assignment, vessel))
       ? {

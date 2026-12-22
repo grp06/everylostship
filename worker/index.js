@@ -1,3 +1,4 @@
+import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
 import { journal } from './journal.js'
@@ -973,7 +974,7 @@ export default {
       if (
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
-        req.method === 'GET' &&
+        ['GET', 'HEAD'].includes(req.method) &&
         /^\/(api|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
       )
         check(
@@ -982,6 +983,7 @@ export default {
           'Try again in a minute.',
           429,
         )
+      if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
       if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
         if (u.pathname === '/discover' || u.pathname.startsWith('/discover/')) {

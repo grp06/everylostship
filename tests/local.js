@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { atlasHeaders } from '../worker/atlas-headers.js'
+import { openIndex } from '../research/documents/local.js'
 import worker from '../worker/index.js'
 
 export function database(filename = ':memory:') {
@@ -51,6 +52,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const DB = database(process.env.RESEARCH_FILE),
     CATALOG = database()
   const file = process.env.CATALOG_FILE || (existsSync('edition.sqlite') && 'edition.sqlite')
+  const documents = process.env.DOCUMENT_INDEX_FILE || (existsSync('index.sqlite') && 'index.sqlite')
+  const DOCUMENT_INDEX = documents ? openIndex(documents).binding : undefined
   const PACKED = !!file
   if (PACKED) CATALOG.db.prepare('ATTACH DATABASE ? AS catalog').run(file)
   else CATALOG.db.exec(readFileSync('catalog/fixture.sql', 'utf8'))
@@ -92,6 +95,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         {
           DB,
           CATALOG,
+          DOCUMENT_INDEX,
           PACKED,
           WORLD_INDEX: !!world,
           localGuide: process.env.GUIDE_DIR

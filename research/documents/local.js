@@ -20,7 +20,7 @@ export function openIndex(path) {
       },
     },
   }
-  return { db, fetch: (request) => documentIndex(request, env) }
+  return { db, binding: env.DOCUMENT_INDEX, fetch: (request) => documentIndex(request, env) }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1,4 +1,4 @@
-// Standalone public snapshot. The router may call this before authentication.
+// Read-only public snapshot, separate from the contributions database.
 // No calls to the agent, identity, scoring or publication stores.
 const site = 'https://everylostship.com'
 const notice =
@@ -91,6 +91,7 @@ function representation(document, ed, r) {
     system: r.system,
     url,
     metadata: catalog + '?pageId=' + r.id,
+    library: '/library?pageId=' + r.id,
     ...(document.kind === 'annual_return'
       ? { scan: document.original.slice(0, -4) + '/page/n' + (r.number - 1) + '.jpg' }
       : {}),
@@ -293,7 +294,7 @@ async function document(db, url, id, ships) {
 
 // Resolve known aliases locally. Never fetch a supplied URL or discard an
 // arbitrary publisher query string. Archive leaves start at zero, PDFs at one.
-async function resolve(db, value) {
+function sourceLocation(value) {
   let url
   try {
     url = new URL(value)
@@ -324,6 +325,10 @@ async function resolve(db, value) {
     } else expect(!url.pathname.endsWith('.pdf'), 'Unknown page notation.')
     link = link.split('#')[0]
   }
+  return { link, n }
+}
+async function resolve(db, value) {
+  const { link, n } = sourceLocation(value)
   const hit = await db.one(
     `SELECT e.document,e.id edition FROM edition e JOIN representation r ON r.edition=e.id WHERE r.url=?
       UNION SELECT d.id,e.id FROM document d JOIN edition e ON e.document=d.id WHERE d.original=? ORDER BY 2 LIMIT 1`,
@@ -623,4 +628,88 @@ export async function documentIndex(request, env) {
       ? send({ error: e.message }, e.status)
       : send({ error: 'Document index unavailable.' }, 503)
   }
+}
+
+function pageReference(r) {
+  return representation({ id: r.document, original: r.original, kind: r.kind }, r.edition, r)
+}
+
+// Match only a known physical page, never a vessel name or a whole volume.
+// One indexed lookup for the entire result set. Skip ambiguous editions.
+export async function withPageLinks({ DOCUMENT_INDEX }, hits) {
+  if (!DOCUMENT_INDEX) return hits
+  try {
+    const pages = hits.flatMap(({ url, source }, i) => {
+      if (source !== 'returns' && source !== 'register') return []
+      const { link, n } = sourceLocation(url)
+      return n == null ? [] : [[i, link, n]]
+    })
+    if (!pages.length) return hits
+    const rows = await dbReader(DOCUMENT_INDEX).all(
+      `SELECT json_extract(x.value,'$[0]') AS i, d.id document,d.original,d.kind,l.*,t.ships
+       FROM json_each(?) x
+       CROSS JOIN document d ON d.original=json_extract(x.value,'$[1]')
+       CROSS JOIN edition e ON e.document=d.id
+       CROSS JOIN leaf l ON l.edition=e.id AND l.number=json_extract(x.value,'$[2]')
+       CROSS JOIN totals t ON t.edition=e.id AND t.number=l.number
+       WHERE t.ships>0 GROUP BY i HAVING COUNT(*)=1`,
+      JSON.stringify(pages),
+    )
+    if (!rows.length) return hits
+    const result = hits.slice()
+    for (const r of rows) {
+      const page = pageReference(r)
+      result[r.i] = { ...hits[r.i], sharedPage: { ...page, linkedShips: r.ships } }
+    }
+    return result
+  } catch {
+    // A missing snapshot must never prevent following or filing an archive citation.
+    return hits
+  }
+}
+
+// A small reader projection. Keep all references available through the paged JSON endpoint.
+export async function indexedPage(env, id) {
+  const db = dbReader(env.DOCUMENT_INDEX)
+  const leaf = await db.one(
+    `SELECT l.*,d.id document,d.title,d.kind,d.original FROM leaf l
+     JOIN edition e ON e.id=l.edition JOIN document d ON d.id=e.document WHERE l.id=?`,
+    id,
+  )
+  if (!leaf) return null
+  const page = pageReference(leaf)
+  const rows = await db.all(
+    `SELECT DISTINCT s.slug,s.name,s.year,o.key,coalesce(json_extract(o.info,'$.question'),p.question) question
+     FROM citation c INDEXED BY by_page
+     CROSS JOIN subject s ON s.id=c.subject
+     LEFT JOIN opportunity o INDEXED BY by_ship ON o.subject=s.id AND o.priority='A'
+     LEFT JOIN prompt p ON p.reason=o.reason
+     WHERE c.edition=? AND c.number=? AND s.kind='catalog'
+     ORDER BY o.key IS NULL,s.name,s.slug,o.key LIMIT 65`,
+    leaf.edition,
+    leaf.number,
+  )
+  return { page, title: leaf.title, rows: rows.slice(0, 64), more: rows.length > 64 }
+}
+
+// The portable edition has no private archive guide. Match an exact folded vessel name
+// through the indexed opportunities and offer the corresponding physical source pages.
+export async function pagesByName(env, name) {
+  const rows = await dbReader(env.DOCUMENT_INDEX).all(
+    `SELECT DISTINCT l.*, d.id document, d.title, d.original, d.kind, t.ships
+     FROM opportunity o INDEXED BY by_vessel
+     CROSS JOIN citation c INDEXED BY citation_once ON c.subject=o.subject
+     CROSS JOIN leaf l ON l.edition=c.edition AND l.number=c.number
+     CROSS JOIN edition e ON e.id=l.edition
+     CROSS JOIN document d ON d.id=e.document
+     CROSS JOIN totals t ON t.edition=l.edition AND t.number=l.number
+     WHERE o.vessel=? AND c.basis IN ('ocr_candidate','register_candidate')
+     ORDER BY d.kind,d.title,l.number LIMIT 11`,
+    fold(name),
+  )
+  return rows.map((r) => ({
+    title: r.title,
+    ...pageReference(r),
+    linkedShips: r.ships,
+  }))
 }
