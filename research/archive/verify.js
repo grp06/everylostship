@@ -44,4 +44,28 @@ check('Abbé Garos', undefined, { fr: [{ label: 'ABBE GAROS' }] })
 assert.equal(new Set(cases.map(c => c.source)).size, Object.keys(sources).length)
 assert.equal(lookup(lib, { name: 'NonexistentVesselZzqvq' }).results.length, 0)
 lib.db.close()
+
+// Compare the bounded staging index to the full offline search on this edition.
+if (process.argv.includes('--guide')) {
+  const { readFileSync } = await import('node:fs')
+  const { gunzipSync } = await import('node:zlib')
+  const { createHash } = await import('node:crypto')
+  const { candidates } = await import('../../worker/archive.js')
+  const read = key => JSON.parse(gunzipSync(readFileSync('.staging/guide/' + key)))
+  const metadata = read('sources')
+  for (const { name, year, source, expected, url } of cases) {
+    const term = name.normalize('NFKD').replace(/\p{M}/gu, '').toUpperCase()
+    const hash = createHash('sha256').update(term).digest('hex')
+    const entry = read(hash.slice(0, 2))[hash.slice(2, 26)]
+    assert.ok(entry?.name, name)
+    const { hits } = candidates(entry, metadata, term, year, source)
+    const hit = hits.find(row => source === 'das' ? row.locator.includes('Voyage ' + expected.voyage + ',')
+      : source === 'mupc' ? row.locator.includes(String(year)) : row.url === url)
+    assert.ok(hit, JSON.stringify({ name, year, source, expected }))
+    for (const key of ['occurrence', 'published', 'date']) {
+      if (expected[key]) assert.ok(hit.locator.includes(expected[key]), hit.locator)
+    }
+    if (source === 'das' && expected.year === null) assert.match(hit.locator, /departure unknown/)
+  }
+}
 console.log(JSON.stringify({ coverage, cases }, null, 2))

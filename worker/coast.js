@@ -1,3 +1,4 @@
+import { archiveNote, searchArchive } from './archive.js'
 import { normalize } from './evidence.js'
 import { openSource, dailyLimit } from './open-sources.js'
 import { read, reading, trails, handoff } from './readings.js'
@@ -27,12 +28,15 @@ const fields = (ctx, keys) =>
   )
 const questionSQL = `SELECT c.id AS question,c.place,c.prompt,c.first_year,c.last_year,c.focus_month,c.focus_craft,p.name
   FROM coast_questions c JOIN coast_places p ON p.id=c.place`
-export const publicSQL = `SELECT v.id,v.question,v.kind,v.state,v.gap,v.method,v.outcome,
+export const publicSQL = `SELECT v.id,v.question,v.kind,
+ CASE WHEN EXISTS(SELECT 1 FROM coast_readings d WHERE d.note=v.id AND d.signal='archive')
+ THEN 'archive lead' ELSE v.state END AS state,v.gap,v.method,v.outcome,
  CASE WHEN v.kind!='attempt' THEN COALESCE(p.github,p.alias) END AS byline,
  (SELECT prev.id FROM coast_visible prev WHERE prev.id=v.tests) AS tests,
  v.citation,v.event,v.event_date,v.craft,v.name,v.relation,v.lhs,v.rhs,
  m.anchor,m.role AS placeRole,
- CASE WHEN EXISTS(SELECT 1 FROM coast_readings d WHERE d.note=v.id AND d.signal='document') THEN 1 ELSE 0 END AS documentOnly,
+ CASE WHEN EXISTS(SELECT 1 FROM coast_readings d WHERE d.note=v.id AND d.signal IN ('document','archive')) THEN 1 ELSE 0 END AS documentOnly,
+ (SELECT json_extract(c.private_json,'$.locator') FROM coast_notes c WHERE c.id=v.id AND json_extract(c.private_json,'$.kind')='archive') AS archiveLocator,
  s.id AS source,s.archive,
  (SELECT q.place FROM coast_questions q WHERE q.id=v.question) AS place
  FROM coast_visible v JOIN people p ON p.id=v.person LEFT JOIN discovery_mentions m ON m.note=v.id
@@ -358,12 +362,14 @@ function publish(ctx, id, owner) {
 async function save(ctx) {
   const { b, settings, r, check, clean, digest, q, one, env, data, uuid } = ctx
   const closing = ctx.path === '/api/coast/file'
+  const archived = b.kind === 'archive'
   const dated = b.kind === 'reading'
   const external = b.kind === 'source'
   let kind = dated ? 'fact' : b.kind
   const props = {
     ...(r.area.startsWith('grid-')
       ? {
+          ...(closing && env.ARCHIVE_KEY ? { archive: ['hit'] } : {}),
           ...(closing ? { source: ['url', 'excerpt', 'anchor', 'vessel'] } : {}),
           reading: [
             'url',
@@ -440,8 +446,9 @@ async function save(ctx) {
     )
     if (!note) return
     check(note.payload_hash === hash, 'Retry key already used with a different payload.', 409)
-    const outcome =
-      b.kind === 'attempt'
+    const outcome = archived
+      ? 'partial'
+      : b.kind === 'attempt'
         ? b.outcome
         : ['matched', 'proposed', 'comparison'].includes(note.state)
           ? 'found'
@@ -449,7 +456,7 @@ async function save(ctx) {
     const result = {
       id: note.id,
       ...(closing ? { finished: note.finished } : {}),
-      state: note.state,
+      state: archived ? 'archive lead' : note.state,
       ...(external
         ? {
             sourceCheck: note.checkResult,
@@ -458,10 +465,13 @@ async function save(ctx) {
         : {}),
       reportBody: { assignment: b.assignment, outcome, gap: b.gap },
     }
+    if (archived) result.notice = 'Unverified archive pointer only. No location, event date or points.'
     if (settings.mode !== 'coast-blind') {
       result.posted = !!note.posted
       result.duplicate =
-        !!(note.shared || (settings.share && r.area.startsWith('grid-'))) && !!note.existing && !note.posted
+        !!(note.shared || (!archived && settings.share && r.area.startsWith('grid-'))) &&
+        !!note.existing &&
+        !note.posted
       if (result.duplicate) result.existing = note.existing
     }
     return data(result)
@@ -484,7 +494,14 @@ async function save(ctx) {
   )
   let mention = kind === 'fact' && r.area.startsWith('grid-') ? await checkAnchor(ctx, task) : null
   if (dated) check(mention?.role === 'town', 'Choose a town in this circle.')
-  let note
+  let note, archiveRecord
+  if (archived) {
+    const result = await archiveNote(ctx)
+    archiveRecord = result.ref
+    note = result.note
+    kind = 'fact'
+    mention = { name: 'Unplaced lead', role: 'unplaced' }
+  }
   if (external) {
     const result = await openSource(ctx, hash)
     kind = result.kind
@@ -551,15 +568,24 @@ async function save(ctx) {
     note.outcome,
     key,
     JSON.stringify(
-      external
+      archived
         ? {
             ...b,
-            printedDate: note.detail ? readDate(normalize(b.excerpt)) : undefined,
-            checkResult: note.reason || 'passage matched',
+            vessel: archiveRecord.vessel,
+            url: archiveRecord.url,
+            locator: archiveRecord.locator,
+            collection: archiveRecord.collection,
+            match: archiveRecord.match,
           }
-        : dated
-          ? { ...b, excerpt: note.excerpt, contextText: note.contextText }
-          : b,
+        : external
+          ? {
+              ...b,
+              printedDate: note.detail ? readDate(normalize(b.excerpt)) : undefined,
+              checkResult: note.reason || 'passage matched',
+            }
+          : dated
+            ? { ...b, excerpt: note.excerpt, contextText: note.contextText }
+            : b,
     ),
   ].map((x) => x ?? null)
   batch.push(
@@ -604,10 +630,11 @@ async function save(ctx) {
         id,
       ),
     )
-  if (settings.share) batch.push(publish(ctx, id, r.person))
+  if (settings.share && !archived) batch.push(publish(ctx, id, r.person))
   if (closing) {
-    const outcome =
-      kind === 'attempt'
+    const outcome = archived
+      ? 'partial'
+      : kind === 'attempt'
         ? note.outcome
         : ['matched', 'comparison', 'proposed'].includes(note.state)
           ? 'found'
@@ -727,13 +754,17 @@ async function log(ctx) {
       person.id,
       offset,
     ),
-    notes: notes.slice(0, 50).map(({ private_json, shared, posted, ...x }) => ({
-      ...x,
-      posted: !!posted,
-      shared: !!shared,
-      shareable: ['matched', 'proposed', 'comparison', 'coverage'].includes(x.state),
-      reading: JSON.parse(private_json),
-    })),
+    notes: notes.slice(0, 50).map(({ private_json, shared, posted, ...x }) => {
+      const reading = JSON.parse(private_json)
+      return {
+        ...x,
+        ...(reading.kind === 'archive' ? { state: 'archive lead' } : {}),
+        posted: !!posted,
+        shared: !!shared,
+        shareable: ['matched', 'proposed', 'comparison', 'coverage'].includes(x.state),
+        reading,
+      }
+    }),
     next: notes.length > 50 ? offset + 50 : null,
     credit,
     points: credit.reduce((s, row) => s + row.points, 0),
@@ -753,6 +784,7 @@ export function coast(ctx) {
     if (path === '/api/next') return next(ctx)
     if (path === '/api/coast/contribute' || (path === '/api/coast/file' && ctx.b.kind === 'reference'))
       return contribute(ctx)
+    if (path === '/api/coast/archive') return searchArchive(ctx)
     if (path === '/api/coast/read') return read(ctx)
     if (path === '/api/notes' || path === '/api/coast/file') return save(ctx)
     if (path === '/api/report') return finish(ctx)

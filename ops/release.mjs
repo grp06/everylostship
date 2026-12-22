@@ -1,3 +1,4 @@
+import { prepareGuide } from './guide.mjs'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -42,6 +43,7 @@ function build() {
       hash.update(name).update(bytes)
     }
   }
+  prepareGuide(dir, dest, used, hash)
   for (const file of fs.readdirSync(dest, { recursive: true }))
     if (!fs.statSync(dest + file).isDirectory())
       assert(used.has(file), 'Remove obsolete staging asset ' + file)
@@ -93,7 +95,7 @@ if (mode === 'dry') {
         keys.OPS_KEY !== keys.STAGE_KEY,
     )
     assert(
-      Object.keys(keys).every((k) => ['STAGE_KEY', 'OPS_KEY', 'ADMIN_EMAIL', 'ACCESS_EMAILS'].includes(k)),
+      Object.keys(keys).every((k) => ['STAGE_KEY', 'OPS_KEY', 'ADMIN_EMAIL', 'ACCESS_EMAILS', 'ARCHIVE_KEY'].includes(k)),
     )
     execFileSync('npm', ['test'], { stdio: 'inherit' })
     for (const name of ['test:atlas', 'test:world']) execFileSync('npm', ['run', name], { stdio: 'inherit' })

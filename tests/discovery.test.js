@@ -539,7 +539,9 @@ test('a new publisher can leave a document lead, with one check per task and no 
     assert.equal(init.redirect, 'manual')
     assert.equal(init.method, 'POST')
     assert.deepEqual(Object.keys(JSON.parse(init.body)).sort(), ['advanced_settings', 'objective', 'urls'])
-    assert.deepEqual(JSON.parse(init.body).advanced_settings, { full_content: { max_chars_per_result: 80000 } })
+    assert.deepEqual(JSON.parse(init.body).advanced_settings, {
+      full_content: { max_chars_per_result: 80000 },
+    })
     for (const value of [entry.excerpt, entry.reasoning, entry.anchor, entry.vessel, sourceKey])
       assert(!init.body.includes(value))
   }
@@ -771,4 +773,151 @@ test('same name in two towns gives the next reader a reversible cross-reference,
   const refreshed = await call('/api/next', reader.trip.key, {})
   assert.deepEqual(refreshed.workflow.followUp.related, [])
   assert(!JSON.stringify(refreshed).includes(first.id))
+})
+
+async function archiveFixture(t) {
+  const f = await setup(t)
+  const { createCipheriv, randomBytes } = await import('node:crypto')
+  const { gzipSync } = await import('node:zlib')
+  const { digest } = await import('../worker/index.js')
+  const code = await digest('WINTER FINCH')
+  const key = randomBytes(32)
+  f.env.ARCHIVE_KEY = key.toString('base64')
+  f.env.STAGING_HOST = 'preview.test'
+  const payload = {
+    sources: { editions: [['register1912', 1911, 1912]], reports: [] },
+    [code.slice(0, 2)]: {
+      [code.slice(2, 26)]: {
+        name: 'Winter Finch',
+        returns: [[1912, 5, 'line']],
+        register: [[0, 22]],
+        das: [
+          [1911, '1234.1', [1912]],
+          [1913, '5678.1', []],
+        ],
+      },
+    },
+  }
+  f.env.ASSETS = {
+    fetch: async (url) => {
+      const name = url.match(/guide\/(\w+).bin$/)[1]
+      const iv = randomBytes(12)
+      const cipher = createCipheriv('aes-256-gcm', key, iv)
+      cipher.setAAD(Buffer.from(name))
+      return new Response(
+        Buffer.concat([
+          iv,
+          cipher.update(gzipSync(JSON.stringify(payload[name] || {}))),
+          cipher.final(),
+          cipher.getAuthTag(),
+        ]),
+      )
+    },
+  }
+  f.lookup = (a, b = {}, status = 200) =>
+    f.call(
+      '/api/coast/archive',
+      a.trip.key,
+      { assignment: a.task.assignment, name: 'Winter Finch', year: 1912, ...b },
+      status,
+    )
+  return f
+}
+const archiveLead = (hit) => ({
+  kind: 'archive',
+  hit,
+  retry: 'archive-note',
+  reasoning: 'Private clue about the two similar vessels.',
+  gap: 'identity',
+})
+test('archive handles stay scoped and owners can hand off and withdraw unplaced citations', async (t) => {
+  const { call, owners, lookup, DB } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { mode: 'blind', share: false })
+  assert(a.task.workflow.archive)
+  assert(!JSON.stringify(a.task).includes('https://'))
+  const result = await lookup(a)
+  assert.equal(result.hits.length, 3)
+  assert.match(result.hits.find((h) => h.source === 'das').match, /notes only/)
+  const lead = archiveLead(result.hits[0].hit)
+  const second = await voyage(call, owners[1], { share: false })
+  await file(call, second, lead, 409)
+  await lookup(second, { assignment: a.task.assignment }, 409)
+  await file(call, a, { ...lead, url: 'https://example.com' }, 400)
+  const saved = await file(call, a, lead)
+  assert(saved.finished)
+  assert.equal(saved.state, 'archive lead')
+  assert.equal(saved.reportBody.outcome, 'partial')
+  assert.equal(
+    DB.db.prepare('select outcome from coast_tasks where id=?').get(a.task.assignment).outcome,
+    'partial',
+  )
+  assert.deepEqual(await file(call, a, lead), saved)
+  await lookup(a, {}, 409)
+  assert.equal(DB.db.prepare('select count(*) n from coast_visible').get().n, 0)
+  await a.share(saved.id)
+  const b = await voyage(call, owners[2], { mode: 'extend', share: false })
+  assert.equal(b.task.notes.find((n) => n.id === saved.id).state, 'archive lead')
+  assert.equal(b.task.workflow.followUp.status, 'archive lead')
+  assert.equal(b.task.workflow.followUp.locators[0].locator, '1912 volume, PDF page 5')
+  assert((await lookup(b)).hits[0].alreadyCited)
+  const blind = await voyage(call, owners[0], { mode: 'blind' })
+  const blindResult = (await lookup(blind)).hits[0]
+  assert.equal(blindResult.alreadyCited, undefined)
+  const unshared = await file(call, blind, archiveLead(blindResult.hit))
+  assert(!DB.db.prepare('SELECT 1 FROM coast_publications WHERE note=?').get(unshared.id))
+  const record = b.task.workflow.history.threads[0].sources[0]
+  assert.equal(record.day, null)
+  assert.match(record.locator, /page 5/)
+  for (const term of [lead.hit, lead.reasoning, a.trip.key]) assert(!JSON.stringify(b.task).includes(term))
+  const [other] = (await lookup(b, { source: 'register' })).hits
+  const next = await file(call, b, archiveLead(other.hit))
+  await b.share(next.id)
+  assert.equal(DB.db.prepare('select count(*) n from coast_credit').get().n, 0)
+  await a.share(saved.id, false)
+  const fresh = await voyage(call, owners[3], { mode: 'challenge' })
+  assert(!JSON.stringify(fresh.task).includes('1912.pdf'))
+  assert.match(JSON.stringify(fresh.task), /leaf 22/)
+})
+test('archive rejects malformed filters, closed or revoked grants, corrupt files and excess calls', async (t) => {
+  const { call, owners, lookup, env } = await archiveFixture(t)
+  const a = await voyage(call, owners[0])
+  for (const params of [
+    { source: '__proto__' },
+    { year: '1912' },
+    { offset: 1 },
+    { name: 'http://example.com' },
+    { foo: 1 },
+  ])
+    await lookup(a, params, 400)
+  assert.equal((await lookup(a, { name: 'No such vessel' })).hits.length, 0)
+  await Promise.all(Array.from({ length: 9 }, () => lookup(a)))
+  await lookup(a, {}, 409)
+  const b = await voyage(call, owners[1])
+  env.ASSETS.fetch = () => new Response('bad data')
+  await lookup(b, {}, 503)
+  await owners[1]('/api/stop', { id: b.trip.id })
+  await lookup(b, {}, 401)
+  delete env.ARCHIVE_KEY
+  const c = await voyage(call, owners[2])
+  assert.equal(c.task.workflow.archive, undefined)
+  await lookup(c, {}, 403)
+})
+
+test('sharing one voyage does not mark every voyage on the same website as cited', async (t) => {
+  const { call, owners, lookup } = await archiveFixture(t)
+  const a = await voyage(call, owners[0], { share: true })
+  const matches = await lookup(a, { year: undefined, source: 'das' })
+  assert.equal(matches.hits.length, 2)
+  const saved = await file(call, a, archiveLead(matches.hits[0].hit))
+  const mine = await owners[0]('/api/coast/me', {})
+  assert.equal(mine.notes[0].state, 'archive lead')
+  assert.equal(mine.notes[0].shared, false)
+  await a.share(saved.id)
+  const b = await voyage(call, owners[1], { mode: 'extend' })
+  const { hits } = await lookup(b, { year: undefined, source: 'das' })
+  assert.equal(hits[0].url, hits[1].url)
+  assert.deepEqual(
+    hits.map((h) => !!h.alreadyCited),
+    [true, false],
+  )
 })
