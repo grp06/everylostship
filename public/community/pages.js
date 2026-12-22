@@ -133,6 +133,18 @@ function record(r, notification) {
   time.dateTime = r.timestamp
   const eyebrow = el('div', 'metadata', notification ? null : el('strong', '', types[r.type]), time)
   if (r.status !== 'published') eyebrow.append(el('span', 'status ' + r.status, statuses[r.status]))
+  else if (r.confidence)
+    eyebrow.append(
+      el(
+        'span',
+        'status',
+        r.confidence === 'well_supported'
+          ? 'Well supported'
+          : r.confidence === 'corroborated'
+            ? 'Corroborated'
+            : 'Reported',
+      ),
+    )
   const body = el('div', 'record-body')
   if (notification) {
     const reply = el(

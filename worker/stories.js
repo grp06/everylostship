@@ -262,7 +262,7 @@ function evidence(n, items) {
     })
     .filter(Boolean)
     .join(' · ')
-  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.reviewDecision === 'supersede' ? 'Superseded after review' : n.reviewDecision === 'decline' ? 'Insufficient support' : n.corrects ? 'Reviewed correction' : n.reviewDecision === 'support' ? 'Supported on review' : n.basis === 'reader_reported' ? 'Reported by a reader · unverified' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
+  return `<section class="note" id="item-${esc(n.id)}"><div class="eyebrow">${esc([n.archiveLocator ? 'Archive lead' : n.documentOnly ? 'Document lead' : n.kind, n.byline, n.archiveLocator ? 'Unverified' : n.documentOnly ? 'Text match only' : n.reviewDecision === 'supersede' ? 'Superseded after review' : n.reviewDecision === 'decline' ? 'Insufficient support' : n.stance === 'supported_correction' ? 'Evidence-backed correction' : n.corrects ? 'Reviewed correction' : n.reviewDecision === 'support' ? 'Supported on review' : n.confidence ? n.confidence.replaceAll('_',' ') + ' · ' + count(n.support, 'matching record') : n.basis === 'reader_reported' ? 'Reported by a reader · unverified' : n.state || n.status].filter(Boolean).join(' · ').replaceAll('_', ' '))}</div>
  ${[details, n.qualification, n.gap ? 'Still needed · ' + n.gap.replaceAll('_', ' ') : null]
    .filter(Boolean)
    .map((v) => `<p>${esc(v)}</p>`)
@@ -321,8 +321,10 @@ async function recordPage(req, u, read) {
       r.alternatives > 1 && 'Conflicting claims',
       r.reviewDecision === 'supersede' ? 'Superseded after review'
         : r.reviewDecision === 'decline' ? 'Insufficient support'
+        : r.stance === 'supported_correction' ? 'Evidence-backed correction'
         : r.corrects ? 'Reviewed correction'
         : r.reviewDecision === 'support' ? 'Supported on review'
+        : r.evidence ? words(r.evidence.status) + ' · ' + count(r.evidence.records, 'matching record')
         : r.basis === 'reader_reported' ? 'Unverified date' : words(r.basis),
       words(r.reviewReason),
       !summary &&
@@ -335,14 +337,15 @@ async function recordPage(req, u, read) {
       words(r.routing),
       words(r.status),
     ].filter(Boolean)
+    const byline = r.contributorHandle ? '<a href="/community.html?profile='+esc(r.contributorHandle)+'">'+esc(r.byline)+'</a>':esc(r.byline)
     const author =
       summary && r.reports > 1
         ? count(r.reports, 'report') +
           ' · ' +
           count(r.sources, 'citation') +
           ' · example from ' +
-          esc(r.byline)
-        : esc(r.byline) + (r.predecessor ? ' building on ' + esc(r.predecessor) : '')
+          byline
+        : byline + (r.predecessor ? ' building on ' + esc(r.predecessor) : '')
     return `<section class="note"${summary ? '' : ' id="item-' + r.id + '"'}>
       <div class="eyebrow">${status.join(' · ')}</div><p><strong>${title}</strong></p>
       ${r.explanation ? '<p>Compared with ' + esc(r.comparedValue) + ' · ' + esc(r.explanation) + '</p>' : ''}

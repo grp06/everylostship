@@ -1,3 +1,4 @@
+import { verification } from './peer.js'
 import { record, eventInstructions } from './record.js'
 import { archiveQuestions, archiveState } from './archive-handoff.js'
 import { archiveNote, archivePolicy, searchArchive } from './archive.js'
@@ -157,6 +158,7 @@ async function start(ctx) {
   fields(ctx, [
     'minutes',
     'share',
+    'shareChecked',
     'mode',
     'scope',
     ...(explore ? ['join', 'checkSources'] : ['place', 'question']),
@@ -164,6 +166,7 @@ async function start(ctx) {
   const { mode = 'explore', minutes = 15, share = false } = b
   check(
     ['explore', 'blind', 'extend', 'challenge'].includes(mode) &&
+      (b.shareChecked === undefined || typeof b.shareChecked === 'boolean') &&
       typeof share === 'boolean' &&
       [15, 30, 60, 120, 240, 480].includes(minutes),
     'Invalid expedition settings.',
@@ -207,6 +210,7 @@ async function start(ctx) {
       region?.question ?? b.question,
       id,
     ),
+    ...(b.shareChecked ? [q('INSERT INTO peer_consent SELECT id FROM runs WHERE id=?', id)] : []),
     ...(b.checkSources ? [q('INSERT INTO source_consent SELECT id FROM runs WHERE id=?', id)] : []),
     ...(explore ? areaWrites(ctx, region, id) : await scopeWrites(ctx, id, b.place)),
   ])
@@ -291,18 +295,21 @@ async function next(ctx) {
   const workflow = r.area.startsWith('grid-')
     ? await handoff(ctx, task, question, blind, !!dispatch, routes)
     : null
+  const verify = !blind && !dispatch ? await verification(ctx, task, question, workflow?.followUp) : null
   const shared =
     !blind && notes.some((n) => n.kind !== 'attempt')
       ? await record(ctx, question, { queue: memory.queue, routes })
       : null
   if (shared) {
     // The public record describes all work. This agent can only inherit the task it won.
-    const active = dispatch || workflow?.followUp
+    const active = dispatch || verify || workflow?.followUp
     shared.nextCheck = active
       ? { subject: active.subject, prompt: active.check?.question || active.prompt }
       : null
   }
   return data({
+    ...(verify ? { verification: verify } : {}),
+    ...(await one('SELECT 1 FROM peer_consent WHERE run=?', r.id) ? { shareChecked: true } : {}),
     ...(workflow ? { workflow } : {}),
     ...(shared
       ? {
@@ -362,7 +369,7 @@ async function next(ctx) {
        WHERE question=? AND kind='attempt' GROUP BY method,outcome,gap ORDER BY attempts DESC,method LIMIT 32`,
           question,
         ),
-    nextTest: dispatch?.prompt || workflow?.followUp?.prompt || (focus ? gaps[focus.gap] : brief.prompt),
+    nextTest: dispatch?.prompt || verify?.prompt || workflow?.followUp?.prompt || (focus ? gaps[focus.gap] : brief.prompt),
     gaps,
     outcomes,
     craftTypes,
@@ -713,7 +720,12 @@ async function save(ctx) {
         id,
       ),
     )
-  if (settings.share && !archived && !pause) batch.push(publish(ctx, id, r.person))
+  // The owner's separate consent covers only matched observations and
+  // pointers returned by the catalogue. Never publish a private lead, an
+  // agent's free text, a proposed identity or a request to stop searching.
+  const shareMatch = kind === 'fact' && note.state === 'matched' &&
+    await one('SELECT 1 FROM peer_consent WHERE run=?', r.id)
+  if (shareMatch || (settings.share && !archived && !pause)) batch.push(publish(ctx, id, r.person))
   if (closing) {
     const outcome = archived
       ? 'partial'

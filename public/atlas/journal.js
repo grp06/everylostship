@@ -100,6 +100,8 @@ window.atlasJournal = (() => {
     heading.autofocus = true
     const controls = add(bar, 'div', null, 'j-tools')
     add(controls, 'span', owner.alias, 'j-alias')
+    const myResearch = add(controls, 'a', 'My research')
+    myResearch.href = '/community.html?view=me'
     button(controls, 'Sign out', () =>
       mutate(async () => {
         await api('/api/auth/logout', {})
@@ -905,7 +907,7 @@ window.atlasJournal = (() => {
         t.saved &&
         data.entries.length === t.saved &&
         data.entries.every((n) => n.kind === 'attempt' && n.outcome === 'covered')
-      const statusText = active(t) && t.saved ? 'Findings ready to review' : status[t.status]
+      const statusText = active(t) && t.saved ? 'Findings saved' : status[t.status]
       const state = add(top, 'strong', statusText, 'j-status ' + t.status)
       state.prepend(icon(t.status === 'complete' ? 'check' : t.claimed && active(t) ? 'compass' : 'clock'))
       if (t.saved) add(top, 'span', count(t.saved, 'entry', 'entries'), 'j-total')
@@ -920,14 +922,14 @@ window.atlasJournal = (() => {
           'Your agent accepted a task at ' +
           clock(current?.started || t.started) +
           '. ' +
-          (t.saved ? 'Review each source below.' : 'Waiting for a submission.')
+          (t.saved ? 'See sources and sharing status below.' : 'Waiting for a submission.')
       else if (t.status === 'between')
         message = count(t.finished, 'assignment') + ' finished. Your agent can request another.'
       else if (t.status === 'complete')
         message = onlySearch
           ? 'Your agent recorded a search without a new source.'
           : t.saved
-            ? 'Report received. Check the evidence before sharing.'
+            ? 'Report received. Each entry shows whether it was shared.'
             : 'Report received without a new source.'
       else
         message = t.claimed

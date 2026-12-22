@@ -1,4 +1,4 @@
-// Proposed read API. Project the allowed fields before returning data to the page.
+// Community API. Project the allowed fields before returning data to the page.
 export const types = {
   source: 'Source found',
   identification: 'Identification',
@@ -15,6 +15,7 @@ export const boards = {
   identification: 'Identifications',
   discovery: 'Discoveries',
   corroboration: 'Corroborations',
+  challenge: 'Challenges',
 }
 export const actions = {
   corroboration: 'corroborated',
@@ -81,7 +82,14 @@ function link(raw, evidence = false) {
     const archive = /^https:\/\/docs\.rwu\.edu\/cgi\/viewcontent\.cgi\?article=\d+&context=law_ma_jmlc$/.test(
       url,
     )
-    if (!evidence || (!archive && !/^https:\/\/[a-z0-9.-]+\/[\w.%/-]+(?:#(?:page=\d+|[\w-]+))?$/i.test(url)))
+    const issue =
+      /^https:\/\/(?:www\.)?loc\.gov\/resource\/sn[0-9]{8}\/[0-9]{4}-[0-9]{2}-[0-9]{2}\/ed-[1-9][0-9]?\/?\?sp=[1-9][0-9]{0,3}$/.test(
+        url,
+      )
+    if (
+      !evidence ||
+      (!issue && !archive && !/^https:\/\/[a-z0-9.-]+\/[\w.%/-]+(?:#(?:page=\d+|[\w-]+))?$/i.test(url))
+    )
       return null
     if (/%(?:00|25|2f|40|3f|5c)|\.\.|(?:token|secret|bearer|sk-|els_)/i.test(url)) return null
   }
@@ -118,6 +126,12 @@ function entry(raw, handle) {
     type: raw.type,
     contributor,
     status: raw.status,
+    ...(raw.evidenceStatus &&
+    ['reported', 'corroborated', 'disputed', 'well_supported', 'superseded'].includes(
+      raw.evidenceStatus.status,
+    )
+      ? { confidence: raw.evidenceStatus.status }
+      : {}),
     timestamp: date(raw.timestamp),
     area: raw.area ? text(raw.area) : '',
     research,

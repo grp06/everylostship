@@ -1,3 +1,4 @@
+import { checkEvent, evidenceStatus } from './peer.js'
 import { articleURL } from './open-sources.js'
 import { reference } from './readings.js'
 import { normalize, inspectClaim, allowed } from './evidence.js'
@@ -48,7 +49,7 @@ export const relations = {
   ],
 }
 // These are dated interpretations of a public observation. They are never
-// text matches, answers to verified requests, identity links or game credit.
+// identity links or answers to verified requests. Evidence checks are separate.
 export const datedEvents = [
   'grounding', 'collision', 'fire', 'explosion', 'breakup', 'abandonment',
   'rescue', 'bombing', 'sinking', 'refloating', 'arrival', 'scuttling', 'scrapping',
@@ -269,8 +270,11 @@ export async function contribute(ctx) {
   async function receipt() {
     const row = await one(
       `SELECT i.id,i.basis,i.payload_hash,t.finished,
+   (SELECT method FROM peer_checks WHERE item=i.id) checked,
+   peer.status AS confidence,peer.support,peer.matched,peer.counted,peer.countReason,
    EXISTS(SELECT 1 FROM research_public p WHERE p.id=i.id) AS posted
    FROM research_items i JOIN coast_tasks t ON t.id=i.task
+   LEFT JOIN peer_public peer ON peer.item=i.id
    WHERE t.run=? AND i.task=? AND i.retry=?`,
       r.id,
       b.assignment,
@@ -285,8 +289,10 @@ export async function contribute(ctx) {
       ...(ref || event ? { finished: row.finished } : {}),
       ...(event
         ? {
-            notice:
-              'Reader interpretation only. Owner may share the date, event and URL. No location, confirmation or credit.',
+            ...(row.confidence ? { evidence: evidenceStatus(row) } : {}),
+            sourceCheck: row.checked || 'unmatched',
+            notice: row.checked ? 'A passage matches the vessel, event and date. Public evidence is assessed automatically.' :
+              'Reader interpretation. No matching passage retrieved. Leave room for another source.',
           }
         : {}),
     })
@@ -360,6 +366,8 @@ export async function contribute(ctx) {
       note = { basis: 'question', dedup: ['request', anchor.id, b.predicate, b.target || null] }
     }
   }
+  const proof = event ? await checkEvent(ctx, anchor, note, hash) : null
+  const auto = proof?.family && await one('SELECT 1 FROM peer_consent WHERE run=?', r.id)
   const now = Date.now(),
     item = uuid(),
     key = await digest(JSON.stringify(note.dedup))
@@ -426,6 +434,11 @@ export async function contribute(ctx) {
       b.target ?? null,
     ),
   )
+  if (proof) {
+    batch.push(q(`INSERT INTO peer_checks(item,method,family,fingerprint,sequences)
+      SELECT id,?,?,?,? FROM research_items WHERE id=?`, proof.method, proof.family, proof.fingerprint, proof.sequences, item))
+    if (auto) batch.push(q('UPDATE research_items SET shared=1 WHERE id=?', item))
+  }
   if (ref || event)
     batch.push(
       q(
@@ -519,15 +532,18 @@ export const itemSQL = `SELECT i.id,i.kind,i.question,i.subject,i.predicate,i.ob
  (SELECT prior.id FROM research_public prior WHERE prior.id=i.target) AS target,
  (SELECT d.verdict FROM recognition_current d WHERE d.item=i.id) AS reviewDecision,
  (SELECT d.reason FROM recognition_current d WHERE d.item=i.id) AS reviewReason,
- (SELECT d.item FROM recognition_current d JOIN research_public live ON live.id=d.item WHERE d.replacement=i.id) AS corrects,
+ peer.status AS confidence,peer.support,peer.matched,peer.counted,
+ coalesce(peer.corrects,(SELECT d.item FROM recognition_current d JOIN research_public live ON live.id=d.item WHERE d.replacement=i.id)) AS corrects,
  i.method,i.citation,s.id AS source,s.archive,coalesce(p.github,p.alias) AS byline,
- CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN recognition_entries live ON live.id=d.item
+ CASE WHEN peer.replacement IS NOT NULL THEN 'superseded'
+ WHEN peer.corrects IS NOT NULL THEN 'supported_correction'
+ WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN recognition_entries live ON live.id=d.item
   WHERE d.replacement=i.id) THEN 'reviewed_correction'
  WHEN EXISTS(SELECT 1 FROM recognition_current d WHERE d.item=i.id AND d.verdict='supersede') THEN 'superseded'
  WHEN i.target IS NOT NULL AND i.kind='claim' THEN
   (SELECT CASE WHEN lower(prior.object)=lower(i.object) THEN 'supports' ELSE 'alternative' END
   FROM research_public prior WHERE prior.id=i.target) END AS stance
- FROM research_public i JOIN people p ON p.id=i.person
+ FROM research_public i JOIN people p ON p.id=i.person LEFT JOIN peer_state peer ON peer.item=i.id
  LEFT JOIN coast_passages h ON h.id=i.passage LEFT JOIN coast_sources s ON s.id=h.source`
 
 // Stable mention IDs distinguish the event, the observed vessel and a
@@ -568,9 +584,9 @@ export function graph(notes, items) {
         predicate: i.predicate,
         to: mention,
         evidence: i.id,
-        status: i.corrects ? 'reviewed_correction' : i.reviewDecision === 'supersede' ? 'superseded'
+        status: i.confidence || (i.corrects ? 'reviewed_correction' : i.reviewDecision === 'supersede' ? 'superseded'
           : i.reviewDecision === 'decline' ? 'not_supported'
-          : i.basis === 'reference_only' ? 'reference_only' : i.stance || 'proposed',
+          : i.basis === 'reference_only' ? 'reference_only' : i.stance || 'proposed'),
       })
     } else if (i.kind === 'review') {
       edges.push({ from: i.other, predicate: i.predicate, to: i.subject, evidence: i.id, status: i.basis })
@@ -583,7 +599,7 @@ export async function sharedMemory(ctx, question) {
   const items = await ctx.all(
     itemSQL +
       ` WHERE i.question=? AND i.kind!='request'
- AND NOT EXISTS(SELECT 1 FROM recognition_current d WHERE d.item=i.id AND d.verdict IN ('supersede','decline'))
+ AND peer.replacement IS NULL AND NOT EXISTS(SELECT 1 FROM recognition_current d WHERE d.item=i.id AND d.verdict IN ('supersede','decline'))
  ORDER BY i.predicate='contradicts' DESC,stance='alternative' DESC,i.created DESC,i.id LIMIT 40`,
     question,
   )
@@ -781,7 +797,7 @@ export function explain(notes, references, memory) {
       reading: i.predicate,
       inputs: [i.subject, i.other, i.target].filter(Boolean),
       caution: i.qualification,
-      stage: i.corrects ? 'reviewed_correction' : i.stance || i.basis,
+      stage: i.stance || i.confidence || i.basis,
       object: i.object,
       citation: i.citation,
     }

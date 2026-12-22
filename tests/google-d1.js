@@ -50,6 +50,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
       await apply(db, 'worker/' + file + '.sql')
     await apply(db, 'worker/welcome.sql')
     await apply(db, 'worker/recognition.sql')
+    await apply(db, 'worker/peer.sql')
     const counter = await mf.dispatchFetch(origin + '/api/welcome/count', {
       method: 'POST',
       headers: { origin, 'content-type': 'text/plain' },
@@ -58,6 +59,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     assert.equal(counter.status, 204)
     await apply(db, 'worker/welcome.sql')
     await apply(db, 'worker/recognition.sql')
+    await apply(db, 'worker/peer.sql')
     const report = async () =>
       Object.fromEntries(
         (await db.prepare(readFileSync('worker/welcome-report.sql', 'utf8')).all()).results.map((r) => [
@@ -162,8 +164,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
         reviewer,
       )
     }
-    assert.deepEqual((await (await inspect(null, '?first=1')).json()).items, [])
-    assert.equal((await (await inspect()).json()).items[0].id, saved.id)
+    assert.deepEqual((await (await inspect()).json()).items, [])
     const decline = { item: saved.id, revision: 0, verdict: 'decline', reason: 'insufficient_evidence' }
     const race = await Promise.all([inspect(decline), inspect(decline)])
     assert.deepEqual(
@@ -208,6 +209,50 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
       assert.equal(result.status, status, path + ' ' + JSON.stringify(d.error))
       return d
     })
+    // Exercise source matching, dispatch and automatic publication in workerd.
+    await owners[0]('/api/coast/share', { id: saved.id, share: true })
+    const checkedDates = []
+    for (const [index, url, text] of [
+      [1, 'https://www.archives.gov/marine/finch', 'Winter Finch sank on 15 October 2012 near the coast.'],
+      [2, 'https://www.loc.gov/finch', 'On October 15, 2012 the Winter Finch foundered.'],
+    ]) {
+      documents.set(url, '<p>' + text + '</p>')
+      const { key, id } = await owners[index](
+        '/api/coast/start',
+        { ...area, mode: 'extend', shareChecked: true },
+        201,
+      )
+      const t = await call('/api/next', key, {})
+      assert(t.shareChecked)
+      if (index === 2) assert.equal(t.verification.target, checkedDates[0])
+      const payload = {
+        assignment: t.assignment,
+        retry: 'confirm-date',
+        subject: saved.id,
+        kind: 'event',
+        predicate: 'sinking',
+        url,
+        value: '2012-10-15',
+        qualification: 'incomplete',
+        reasoning: 'Private workerd account of this date.',
+        ...(index === 2 ? { target: checkedDates[0] } : {}),
+      }
+      const receipt = await call('/api/coast/file', key, payload)
+      assert(receipt.posted)
+      assert.equal(receipt.sourceCheck, 'direct')
+      assert.deepEqual(await call('/api/coast/file', key, payload), receipt)
+      checkedDates.push(receipt.id)
+      await owners[index]('/api/stop', { id })
+      documents.delete(url)
+    }
+    const live = async () => (await call('/api/community/contribution/' + checkedDates[0])).contribution
+    assert.equal((await live()).assessment, 'corroborated')
+    assert.equal((await live()).points, 5)
+    await owners[2]('/api/coast/share', { id: checkedDates[1], share: false })
+    assert.equal((await live()).assessment, 'reported')
+    await owners[0]('/api/coast/share', { id: saved.id, share: false })
+    assert.deepEqual((await call('/api/community/activity')).items, [])
+    console.log('PASS workerd + D1 automatic publication, second reader, credit and withdrawal')
     await fromBlank(call, owners, documents)
     const readers = await Promise.all(
       ['one-reader', 'two-reader', 'three-reader'].map(async (name) => {

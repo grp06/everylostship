@@ -15,22 +15,8 @@ export async function review(req, env, actor) {
   if (req.method === 'GET') {
     const url = new URL(req.url)
     const history = url.searchParams.get('history') === '1'
-    const first = url.searchParams.get('first') === '1'
-    if (first && history) return invalid()
-    const cursor =
-      url.searchParams.get(first ? 'after' : 'before') || String(first ? 0 : Number.MAX_SAFE_INTEGER)
+    const cursor = url.searchParams.get('before') || String(Number.MAX_SAFE_INTEGER)
     if (!/^\d{1,16}$/.test(cursor) || !Number.isSafeInteger(+cursor)) return invalid()
-    // Pick one pending, reviewable citation per new author before applying
-    // pagination. A burst of submissions never takes the next author's turn.
-    const selection = first
-      ? `seq>?2 AND seq IN (
-     SELECT min(a.seq) FROM recognition_assessed a JOIN verified_people v ON v.id=a.person
-     WHERE a.kind IN ('fact','claim') AND a.citation IS NOT NULL AND a.basis<>'reference_only'
-     AND coalesce(a.verdict,'reopen')='reopen'
-     AND NOT EXISTS (SELECT 1 FROM recognition_current fix WHERE fix.replacement=a.id)
-     AND NOT EXISTS (SELECT 1 FROM recognition_ledger l WHERE l.person=a.person AND l.delta>0)
-     GROUP BY a.person)`
-      : 'seq<?2'
     const { results } = await statement(
       `SELECT id,kind,question,subject,predicate,value,citation,byline,status,vessel,area,trip,points,
    EXISTS(SELECT 1 FROM recognition_entries e JOIN recognition_entries b ON b.id=e.target
@@ -47,11 +33,11 @@ export async function review(req, env, actor) {
    AND b.person<>?1 AND coalesce(b.verdict,'') NOT IN ('supersede','decline')
    AND (f.basis='reader_reported' OR raw.target=b.id OR alt.target=f.id)
    AND NOT EXISTS(SELECT 1 FROM recognition_current c WHERE c.replacement=b.id)) alternatives,
-   basis,coalesce(revision,0) revision,verdict,reason,seq FROM recognition_feed f
-   WHERE person<>?1 AND ${selection} AND kind<>'request'
+   basis,coalesce(revision,0) revision,verdict,reason,seq FROM community_feed f
+   WHERE person<>?1 AND seq<?2 AND (?3 OR status='disputed') AND kind<>'request'
    AND NOT EXISTS(SELECT 1 FROM recognition_current fix WHERE fix.replacement=f.id)
    AND (verdict IS NOT NULL AND verdict<>'reopen')=?3
-   ORDER BY seq ${first ? 'ASC' : 'DESC'} LIMIT 26`,
+   ORDER BY seq DESC LIMIT 26`,
       actor,
       +cursor,
       +history,

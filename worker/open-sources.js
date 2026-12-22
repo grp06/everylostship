@@ -24,7 +24,10 @@ export async function sourcePolicy(ctx, anchors) {
 const fold = (s) =>
   s
     .replace(/\[([^\]\n]{1,240})\]\(https?:\/\/[^\s)]{1,1024}(?:\s+"[^"\r\n]{0,240}")?\)/gi, '$1')
-    .replace(/(^|[^\p{L}\p{N}])(\*{1,2}|_{1,2})([\p{L}\p{N} .‘’“”"',-]{1,160})\2(?=[^\p{L}\p{N}]|$)/gu, '$1$3')
+    .replace(
+      /(^|[^\p{L}\p{N}])(\*{1,2}|_{1,2})([\p{L}\p{N} .‘’“”"',-]{1,160})\2(?=[^\p{L}\p{N}]|$)/gu,
+      '$1$3',
+    )
     .normalize('NFC')
     .replace(/[’‘]/gu, "'")
     .replace(/[“”]/gu, '"')
@@ -107,7 +110,7 @@ function inArticle(text, excerpt, url) {
   }
   return block()
 }
-async function verify(env, url, excerpt) {
+async function verify(env, url, excerpt, inspect) {
   try {
     const response = await fetch('https://api.parallel.ai/v1/extract', {
       method: 'POST',
@@ -129,6 +132,8 @@ async function verify(env, url, excerpt) {
     if (hit.url !== url || (hit.final_url && hit.final_url !== url) || !Array.isArray(hit.excerpts)) return
     // Ask once for the page as well. A ranked excerpt can omit the very
     // paragraph the reader found, or hide its linked preview heading.
+    if (inspect)
+      return typeof hit.full_content === 'string' ? inspect(foldMarkdown(hit.full_content)) : undefined
     if (typeof hit.full_content === 'string' && hit.full_content.trim())
       return inArticle(hit.full_content, excerpt, url)
     return hit.excerpts.some((p) => typeof p === 'string' && inArticle(p, excerpt, url))
@@ -137,6 +142,14 @@ async function verify(env, url, excerpt) {
   }
 }
 
+function foldMarkdown(text) {
+  // A single newline can be a soft break in an archival transcript. Keep
+  // headings, lists, block quotes, table rows and separate paragraphs apart.
+  return text
+    .split(/\r?\n\s*\r?\n/)
+    .filter((block) => !/^[ \t]*(?:[|#>]|\[|[-*] )/m.test(block))
+    .map((block) => fold(block.replace(/\s+/g, ' ')))
+}
 export async function openSource(ctx, hash) {
   const { b, clean, check, digest, one, run, r, env } = ctx
   const cap = dailyLimit(env)
@@ -183,33 +196,7 @@ export async function openSource(ctx, hash) {
       (mention.role === 'unplaced' || contains(excerpt, mention.name)),
     'Choose one continuous passage naming the ship, town and casualty together. Otherwise record a private attempt.',
   )
-  const now = Date.now(),
-    day = Math.floor(now / 86400000)
-  const reserved = await run(
-    `INSERT OR IGNORE INTO source_checks(task,person,day,payload)
- SELECT t.id,r.person,?,? FROM coast_tasks t JOIN runs r ON t.run=r.id
- WHERE t.id=? AND t.run=? AND t.finished IS NULL AND r.stopped=0 AND r.expires>?
- AND (SELECT count(*) FROM source_checks WHERE day=?)<?
- AND (SELECT count(*) FROM source_checks WHERE day=? AND person=r.person)<6`,
-    day,
-    hash,
-    b.assignment,
-    r.id,
-    now,
-    day,
-    cap,
-    day,
-  )
-  if (!reserved.meta.changes) {
-    const other = await one('SELECT payload FROM source_checks WHERE task=?', b.assignment)
-    check(
-      !other,
-      other?.payload === hash
-        ? 'Check already started. Retry the same request shortly.'
-        : 'One check per assignment. File a private attempt if needed.',
-      409,
-    )
-  }
+  const reserved = await reserveCheck(ctx, hash, cap)
   const verified = reserved.meta.changes ? await verify(env, u.href, excerpt) : null
   if (!verified)
     return {
@@ -255,4 +242,44 @@ export async function openSource(ctx, hash) {
       detail: { signal: 'document', topic, edition: fingerprint, derivative: 0 },
     },
   }
+}
+
+async function reserveCheck({ b, run, r, one, check }, hash, cap) {
+  const now = Date.now(),
+    day = Math.floor(now / 86400000)
+  const reserved = await run(
+    `INSERT OR IGNORE INTO source_checks(task,person,day,payload)
+ SELECT t.id,r.person,?,? FROM coast_tasks t JOIN runs r ON t.run=r.id
+ WHERE t.id=? AND t.run=? AND t.finished IS NULL AND r.stopped=0 AND r.expires>?
+ AND (SELECT count(*) FROM source_checks WHERE day=?)<?
+ AND (SELECT count(*) FROM source_checks WHERE day=? AND person=r.person)<6`,
+    day,
+    hash,
+    b.assignment,
+    r.id,
+    now,
+    day,
+    cap,
+    day,
+  )
+  if (!reserved.meta.changes) {
+    const other = await one('SELECT payload FROM source_checks WHERE task=?', b.assignment)
+    check(
+      !other,
+      other?.payload === hash
+        ? 'Check already started. Retry the same request shortly.'
+        : 'One check per assignment. File a private attempt if needed.',
+      409,
+    )
+  }
+  return reserved
+}
+
+// One opt-in provider retrieval per assignment, sharing the same budget
+// as document checks. Neither the answer nor the private notes are sent.
+export async function eventExtract(ctx, hash, url, inspect) {
+  const cap = dailyLimit(ctx.env)
+  if (!cap || !(await ctx.one('SELECT 1 FROM source_consent WHERE run=?', ctx.r.id))) return
+  const reserved = await reserveCheck(ctx, hash, cap)
+  if (reserved.meta.changes) return verify(ctx.env, url, null, inspect)
 }

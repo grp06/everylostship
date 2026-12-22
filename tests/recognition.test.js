@@ -14,11 +14,14 @@ async function setup(t) {
   const env = fixture(),
     db = env.DB.db
   const sources = new Map(documents)
-  t.mock.method(
-    globalThis,
-    'fetch',
-    async (url) => new Response(sources.get(url) || '', { status: sources.has(url) ? 200 : 404 }),
-  )
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    const source = sources.get(url)
+    if (typeof source === 'function') return source(opts)
+    return new Response(source || '', {
+      status: source ? 200 : 404,
+      headers: { 'content-type': source?.startsWith('<p') ? 'text/html' : 'text/plain' },
+    })
+  })
   const all = (s, ...values) => db.prepare(s).all(...values)
   const verify = () => {
     assert.deepEqual(all('pragma foreign_key_check'), [])
@@ -54,12 +57,18 @@ async function setup(t) {
     assert.match(res.headers.get('cache-control'), /no-store/)
     return res.json()
   }
-  const start = async (auth) => {
-    const { key, id } = await call('/api/coast/start', auth, { ...area, mode: 'extend', share: false }, 201)
+  const start = async (auth, opts = {}) => {
+    const { key, id } = await call(
+      '/api/coast/start',
+      auth,
+      { ...area, mode: 'extend', share: false, ...opts },
+      201,
+    )
     const agent = { authorization: 'Bearer ' + key }
-    const { assignment, dispatch } = await call('/api/next', agent, {})
+    const { assignment, dispatch, verification } = await call('/api/next', agent, {})
     return {
       agent,
+      verification,
       dispatch,
       stop: () => call('/api/stop', auth, { id }),
       save: (note) => call('/api/notes', agent, { assignment, ...note }),
@@ -80,7 +89,7 @@ async function setup(t) {
     await share(auth, saved.id)
     return saved.id
   }
-  const report = async (auth, subject, date, url, target, publish = true) => {
+  const report = async (auth, subject, date, url, target, publish = true, qualification = 'incomplete') => {
     const session = await start(auth)
     const payload = {
       subject,
@@ -88,7 +97,7 @@ async function setup(t) {
       value: date,
       url,
       kind: 'event',
-      qualification: 'incomplete',
+      qualification,
       retry: 'check-date',
       reasoning: 'Private interpretation of a dated source.',
       ...(target ? { target } : {}),
@@ -235,6 +244,7 @@ test('disagreement is free, a reviewed correction is reversible, source credit s
   assert.equal((await call(record)).counts.disputes, 1)
   const before = all('SELECT * FROM recognition_ledger')
   db.exec(readFileSync('worker/recognition.sql', 'utf8'))
+  db.exec(readFileSync('worker/peer.sql', 'utf8'))
   assert.deepEqual(all('SELECT * FROM recognition_ledger'), before)
   assert.throws(() => db.exec('DELETE FROM recognition_ledger'), /reversal/)
   assert.throws(() => db.exec("UPDATE recognition_reviews SET reason='test'"), /Append/)
@@ -336,8 +346,8 @@ test('approval and credit are atomic even when the ledger cannot be written', as
   await decide(anchor, 'reopen', dropped.revision, 'new_evidence')
   assert.deepEqual(await scores(), [4, 5, 0])
 })
-test('high-value area and vessel awards require narrow reviewed evidence and expire with the underlying observations', async (t) => {
-  const { env, call, get, share, a, b, c, sources, decide, scores } = await setup(t)
+test('automatic area and vessel awards require distinct sources and an outside comparison and expire with the underlying observations', async (t) => {
+  const { env, call, get, share, a, b, c, sources, scores } = await setup(t)
   const { scope, aNote, bNote, opinion } = await import('./discovery-flow.js')
   const catalog = env.CATALOG.db
   env.PACKED = false
@@ -358,9 +368,7 @@ test('high-value area and vessel awards require narrow reviewed evidence and exp
     other = await voyage(b, bNote)
   const reader = await voyage(c)
   const proposal = await call('/api/coast/assess', reader.agent, opinion(reader, first, other))
-  assert.deepEqual(await scores(), [2, 2, 0])
-  await decide(first.id, 'support', 0, 'incident_area')
-  await decide(proposal.id, 'support', 0, 'identity_checked')
+  assert.equal(env.DB.db.prepare('SELECT count(*) n FROM recognition_reviews').get().n, 0)
   assert.deepEqual(await scores(), [15, 2, 25])
   assert.equal((await get('leaderboard?category=identification')).items[0].value, 25)
   await share(a, first.id, false)
@@ -423,41 +431,6 @@ test('ruling out an assigned answer releases the question without erasing its hi
   await decide(answer.id, 'reopen', review.revision, 'review_error')
   assert.deepEqual(results(), [answer.id])
 })
-test('first-credit review shares attention across new contributors, oldest first', async (t) => {
-  const { a, b, c, publish, report, call, admin, decide, share } = await setup(t)
-  const subject = await publish(a)
-  const first = await report(b, subject, one, initial.url)
-  const second = await report(b, subject, two, recovery.url)
-  const third = await report(c, subject, two, 'https://www.thegazette.co.uk/notice/34336')
-  const pending = async (after = 0) => (await call(ops + '?first=1&after=' + after, admin)).items
-  const waiting = await pending()
-  assert.deepEqual(
-    waiting.map((r) => r.id),
-    [first, third],
-  )
-  assert.deepEqual(
-    (await pending(waiting[0].seq)).map((r) => r.id),
-    [third],
-  )
-  await decide(first, 'decline', 0, 'wrong_event')
-  assert.deepEqual(
-    (await pending()).map((r) => r.id),
-    [second, third],
-  )
-  await decide(second)
-  assert.deepEqual(
-    (await pending()).map((r) => r.id),
-    [third],
-  )
-  await share(b, second, false)
-  assert.deepEqual(
-    (await pending()).map((r) => r.id),
-    [third],
-  )
-  await share(c, third, false)
-  assert.deepEqual(await pending(), [])
-  await call(ops + '?history=1&first=1', admin, undefined, 400)
-})
 test('withdrawn original cannot lock the surviving citation against independent review', async (t) => {
   const { a, b, admin, publish, report, decide, share, call, get, scores } = await setup(t)
   const anchor = await publish(a)
@@ -468,7 +441,7 @@ test('withdrawn original cannot lock the surviving citation against independent 
   await share(a, original, false)
   assert.deepEqual(await scores(), [2, 0, 0])
   const queue = await call(ops, admin)
-  assert.equal(queue.items[0].id, correction)
+  assert.deepEqual(queue.items, [])
   assert(!JSON.stringify([queue, await get('activity'), await call(record)]).includes(original))
   await decide(correction)
   assert.deepEqual(await scores(), [2, 5, 0])
@@ -476,4 +449,262 @@ test('withdrawn original cannot lock the surviving citation against independent 
   assert.deepEqual(await scores(), [2, 5, 0])
   assert.equal((await call(record)).counts.disputes, 0)
   assert.equal((await get('contribution/' + correction)).contribution.assessment, 'reviewed')
+})
+
+const archives = 'https://www.archives.gov/marine/finch'
+const library = 'https://www.loc.gov/marine/finch'
+const museum = 'https://www.iwm.org.uk/finch'
+const sinking = (subject, url, value = one, target) => ({
+  subject,
+  kind: 'event',
+  predicate: 'sinking',
+  value,
+  url,
+  ...(target ? { target } : {}),
+  qualification: 'incomplete',
+  retry: 'check-date',
+  reasoning: 'A private note that must never appear publicly.',
+})
+const passage = '<p>Winter Finch sank on October 15, 2012 near the weathered stone lighthouse.</p>'
+const second = '<p>On 15 October 2012 the Winter Finch foundered off Florida.</p>'
+test('a single checked report is visible with credit, another reader gets the check, and withdrawal reopens it', async (t) => {
+  const { a, b, c, admin, all, db, call, get, publish, start, sources, share, scores } = await setup(t)
+  const anchor = await publish(a)
+  let fetched = 0
+  sources.set(archives, () => {
+    fetched++
+    return new Response(passage, { headers: { 'content-type': 'text/html' } })
+  })
+  const run = await start(a, { shareChecked: true })
+  const payload = sinking(anchor, archives)
+  await run.file({ ...payload, matched: true }, 400)
+  const first = await run.file(payload)
+  assert.equal(first.sourceCheck, 'direct')
+  assert(first.posted)
+  assert.equal(first.evidence.countReason, 'counted')
+  assert.deepEqual(await run.file(payload), first)
+  assert.equal(fetched, 1)
+  assert.deepEqual(await scores(), [7, 0, 0])
+  assert.deepEqual((await call(ops, admin)).items, [])
+  assert.equal((await start(a)).verification, undefined)
+  assert.equal((await start(c, { mode: 'blind' })).verification, undefined)
+  const next = await start(b)
+  assert.equal(next.verification.target, first.id)
+  assert.equal(next.verification.prior[0].citation, archives)
+  assert.equal((await start(c)).verification, undefined)
+  await next.stop()
+  const checking = await start(c, { shareChecked: true })
+  assert.equal(checking.verification.subject, anchor)
+  sources.set(library, second)
+  const check = await checking.file(sinking(anchor, library, one, first.id))
+  assert(check.posted)
+  const status = async () => (await get('contribution/' + first.id)).contribution.assessment
+  assert.equal(await status(), 'corroborated')
+  assert.deepEqual(await scores(), [9, 0, 5])
+  assert.equal((await get('me/notifications')).items[0].action, 'corroboration')
+  assert(!JSON.stringify(await get('activity')).includes('private note'))
+  const third = await start(b, { shareChecked: true })
+  assert.equal(third.verification.status, 'corroborated')
+  sources.set(museum, '<p>Winter Finch was sunk in a storm on October 15, 2012.</p>')
+  const last = await third.file(sinking(anchor, museum, one, first.id))
+  assert(last.posted)
+  assert.equal(await status(), 'well_supported')
+  assert.deepEqual(await scores(), [9, 5, 5])
+  const fourth = await start(admin, { shareChecked: true })
+  assert.equal(fourth.verification, undefined)
+  const extra = 'https://www.noaa.gov/finch'
+  sources.set(extra, '<p>Winter Finch sank on October 15, 2012 off a small fishing island.</p>')
+  const repeated = await fourth.file(sinking(anchor, extra, one, first.id))
+  assert.equal((await get('contribution/' + repeated.id)).contribution.points, 0)
+  assert.equal(repeated.evidence.records, 4)
+  await share(admin, repeated.id, false)
+  const total = all('SELECT * FROM recognition_ledger')
+  db.exec(readFileSync('worker/peer.sql', 'utf8'))
+  assert.deepEqual(all('SELECT * FROM recognition_ledger'), total)
+  await share(c, check.id, false)
+  assert.equal(await status(), 'corroborated')
+  assert.deepEqual(await scores(), [9, 5, 0])
+  await share(b, last.id, false)
+  assert.equal(await status(), 'reported')
+  assert.deepEqual(await scores(), [7, 0, 0])
+  assert.equal((await start(b)).verification.target, first.id)
+  assert.deepEqual(all('select * from recognition_reviews'), [])
+})
+test('same account, publisher aliases, and copies cannot add support. Private dates and unmatched material never auto-publish', async (t) => {
+  const { a, b, c, start, publish, report, sources, share, get, all, scores } = await setup(t)
+  const anchor = await publish(a)
+  sources.set(library, passage)
+  const first = await report(a, anchor, one, library, undefined, false)
+  assert.deepEqual(all('select * from peer_state'), [])
+  await share(a, first)
+  const reason = async (id) => (await get('contribution/' + id)).contribution.evidenceStatus.countReason
+  const alias = 'https://guides.loc.gov/record'
+  sources.set(alias, second)
+  assert.equal(await reason(await report(b, anchor, one, alias, first)), 'same_publisher')
+  sources.set(archives, second)
+  assert.equal(await reason(await report(a, anchor, one, archives)), 'same_contributor')
+  sources.set(museum, passage.replace('<p>', '<p>The daily record states that '))
+  assert.equal(await reason(await report(c, anchor, one, museum, first)), 'overlapping_text')
+  assert.deepEqual(await scores(), [7, 0, 0])
+  assert.equal(all('select * from peer_support').length, 1)
+  for (const source of [
+    undefined,
+    '<p>Winter Finch did not sink on October 15, 2012.</p>',
+    () => new Response(null, { status: 302, headers: { location: library } }),
+  ]) {
+    const user = await start(c, { shareChecked: true })
+    const url = 'https://www.noaa.gov/finch'
+    sources.set(url, source)
+    const saved = await user.file(sinking(anchor, url))
+    assert.equal(saved.sourceCheck, 'unmatched')
+    assert(!saved.posted)
+  }
+})
+test('two checked dates correct a specifically challenged unsupported report, and roll back when evidence changes', async (t) => {
+  const { a, b, c, admin, report, publish, all, sources, share, get, scores, call } = await setup(t)
+  const anchor = await publish(a)
+  const original = await report(a, anchor, one, initial.url)
+  sources.set(library, passage.replace('15', '16'))
+  sources.set(museum, second.replace('15', '16'))
+  const fix = await report(b, anchor, two, library, original, true, 'date_conflict')
+  const status = async (id) => (await get('contribution/' + id)).contribution
+  assert.equal((await status(original)).assessment, 'disputed')
+  const other = await report(c, anchor, two, museum, fix)
+  assert.equal((await status(original)).assessment, 'superseded')
+  assert.equal((await status(fix)).type, 'correction')
+  assert.equal((await call(record)).counts.disputes, 0)
+  assert.deepEqual(await scores(), [4, 10, 5])
+  assert.equal((await get('me/notifications')).items.find((r) => r.response.id === fix).action, 'correction')
+  await share(c, other, false)
+  assert.equal((await status(original)).assessment, 'disputed')
+  assert.equal((await call(record)).counts.disputes, 1)
+  assert.deepEqual(await scores(), [2, 5, 0])
+  await share(c, other)
+  assert.equal((await status(original)).assessment, 'superseded')
+  sources.set(archives, '<p>Winter Finch sank near a pier in heavy seas on 15 October 2012.</p>')
+  const contrary = await report(admin, anchor, one, archives, fix, true, 'date_conflict')
+  assert.equal((await status(contrary)).type, 'challenge')
+  assert.equal((await status(contrary)).points, 5)
+  for (const id of [original, fix, other, contrary]) assert.equal((await status(id)).assessment, 'disputed')
+  assert.deepEqual(await scores(), [4, 5, 5])
+  await share(admin, contrary, false)
+  assert.equal((await status(original)).assessment, 'superseded')
+  await share(a, original, false)
+  assert(!JSON.stringify(await get('activity')).includes(original))
+  assert.deepEqual(all('select * from recognition_reviews'), [])
+})
+
+test('date checks never trust an agent quote, search snippet, unsupported site, redirected article, or unconsented external check', async (t) => {
+  const { a, b, c, sources, db, env, all, start, publish, share, get } = await setup(t)
+  const anchor = await publish(a)
+  env.PARALLEL_API_KEY = 'test-fixture'
+  env.PARALLEL_DAILY_LIMIT = '4'
+  db.exec('UPDATE ops_limits SET daily=4')
+  const provider = []
+  let result
+  sources.set('https://api.parallel.ai/v1/extract', ({ body }) => {
+    const query = JSON.parse(body)
+    provider.push(query)
+    return Response.json({ results: [{ url: query.urls[0], excerpts: [passage], ...result }], errors: [] })
+  })
+  const check = async (person, url, consent = true) => {
+    const run = await start(person, { shareChecked: true })
+    if (consent) db.exec('INSERT OR IGNORE INTO source_consent SELECT id FROM runs WHERE stopped=0')
+    const payload = sinking(anchor, url)
+    const saved = await run.file(payload)
+    assert.deepEqual(await run.file(payload), saved)
+    await run.stop()
+    return saved
+  }
+  result = { full_content: 'October 20, 2012.\n\nWinter Finch\nsank on 15 October 2012.' }
+  assert(!(await check(a, library, false)).posted)
+  assert.equal(provider.length, 0)
+  const good = await check(a, library)
+  assert(good.posted)
+  assert.equal(good.sourceCheck, 'parallel')
+  assert.deepEqual(provider[0].urls, [library])
+  assert(!/2012|private note|Winter Finch|els_a_/.test(JSON.stringify(provider)))
+  const other = await check(b, 'https://history.unknownpublisher.org/finch')
+  assert(!other.posted)
+  assert.equal(other.sourceCheck, 'parallel')
+  await share(b, other.id)
+  assert.equal(
+    (await get('contribution/' + other.id)).contribution.evidenceStatus.countReason,
+    'unclassified_publisher',
+  )
+  result = { full_content: 'Winter Finch sank on 15 October 2012.', final_url: library }
+  assert.equal((await check(b, museum)).sourceCheck, 'unmatched')
+  result = {}
+  assert.equal((await check(c, archives)).sourceCheck, 'unmatched')
+  result = { full_content: 'Winter Finch sank on 15 October 2012.' }
+  assert.equal((await check(c, museum)).sourceCheck, 'unmatched')
+  assert.equal(provider.length, 4)
+  assert.equal(all('SELECT * FROM source_checks').length, 4)
+})
+test('automatic event publication and points roll back together on failure', async (t) => {
+  const { a, sources, db, all, start, publish, get } = await setup(t)
+  const anchor = await publish(a)
+  sources.set(archives, passage)
+  const run = await start(a, { shareChecked: true })
+  const claim = sinking(anchor, archives)
+  db.exec(
+    "CREATE TRIGGER fail_post BEFORE INSERT ON recognition_ledger BEGIN SELECT RAISE(ABORT,'unavailable'); END",
+  )
+  await run.file(claim, 503)
+  assert.deepEqual(all('SELECT * FROM peer_checks'), [])
+  assert.deepEqual(all('SELECT * FROM research_items'), [])
+  assert.equal((await get('activity')).items.length, 1)
+  db.exec('DROP TRIGGER fail_post')
+  assert((await run.file(claim)).posted)
+})
+test('only an unambiguous event in a single affirmative sentence qualifies', async () => {
+  const { matchEvent } = await import('../worker/peer.js')
+  const matches = (text) => matchEvent([text], 'Winter Finch', 'sinking', one)
+  assert(matches('On 15 October 2012 the Winter Finch sank in heavy weather.'))
+  assert(matches('The sinking of Winter Finch on October 15, 2012 caused extensive damage.'))
+  for (const text of [
+    'Winter Finch did not sink on October 15, 2012.',
+    'Winter Finch never sank on October 15, 2012.',
+    'Winter Finch reportedly sank on October 15, 2012.',
+    'Did Winter Finch sink on October 15, 2012?',
+    'Winter Finch sank on October 15, 2012?',
+    'The newspaper reported on 15 October 2012 that Winter Finch sank.',
+    'Winter Finch arrived on 15 October 2012 and sank.',
+    'On October 15, 2012, Winter Finch watched Black Gull sink.',
+    'On October 15, 2012, Winter Finch watched Black Gull as she sank.',
+    'On October 15, 2012, Winter Finch sank the Black Gull.',
+    'Black Gull sank alongside Winter Finch on 15 October 2012.',
+    'Black Gull sank near Winter Finch on 15 October 2012.',
+    'Winter Finch probably sank on 15 October 2012.',
+    'Winter Finch was afloat. Black Gull sank on October 15, 2012.',
+    'Winter Finch sank on 14 and 15 October 2012.',
+    'Winter Finch sank between October 14 and October 15, 2012.',
+    'Winter Finch sank on October 15, 2012 and was scrapped in 2014.',
+    'Other names included Winter Finch. She sank on October 15, 2012.',
+    'Winter Finch grounded on October 15, 2012 but sank later.',
+    'Winter Finch sank on October 15. The year was 2012.',
+    'Winter Finch sank in October 2012.',
+    'Winter Finch sank on October 15, 2012 according to the Associated Press.',
+    'Winter Finch sank on October 15, 2013.',
+    'Winter Finchley sank on 15 October 2012.',
+  ])
+    assert.equal(matches(text), undefined, text)
+})
+test('release dates, catalog dates and article sidebars cannot supply the event date', async (t) => {
+  const { a, start, publish, sources } = await setup(t)
+  const anchor = await publish(a)
+  const article = 'https://www.canada.ca/en/news/archive/finch'
+  const aside =
+    '<aside><p>16 October 2012</p><p>The sinking of <abbr>SS</abbr> <em>Winter Finch</em> on 15 October 2012 prompted an inquiry.</p></aside>'
+  const testPage = async (value, body) => {
+    sources.set(article, () => new Response(body, { headers: { 'content-type': 'text/html' } }))
+    const user = await start(a, { shareChecked: true })
+    const result = await user.file(sinking(anchor, article, value))
+    await user.stop()
+    return result.posted
+  }
+  const release = '<main><h2>News Release</h2>' + aside + '</main>'
+  assert.equal(await testPage(two, release), false)
+  assert.equal(await testPage(one, '<main><h2>News</h2>' + aside + '</main>'), false)
+  assert.equal(await testPage(one, release), true)
 })

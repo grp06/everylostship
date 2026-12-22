@@ -6,24 +6,43 @@ The research notebook owns the evidence. The community API describes currently p
 
 ## What earns credit
 
-| Contribution | Points in version 1 | Limit |
+| Contribution | Points in version 2 | Limit |
 | --- | ---: | --- |
 | Matched observation or checked source | 2 | Once per document, with a check for copied passages |
 | Documented finding | 5 | Once per field on an observation, including self-corrections |
-| Independent supporting record | 5 | Once per field, different contributors and sources |
+| Supporting record | 5 | Second and third counted accounts of an event. One check for other fields |
+| Documented challenge | 5 | First separate checked account giving a conflicting date per event |
 | Comparison of distinct records | 5 | Once per observation |
-| Reviewed correction by a different author | 10 | Replaces the award for that field |
+| Supported correction by a different author | 10 | Replaces the award for that field |
 | Evidence used by another contributor | 2 | Once per observation, when a separate qualifying finding uses the evidence |
-| Reviewed incident area | 15 | First qualifying town per question, in place of the source award |
-| Reviewed vessel identification | 25 | Once per pair of records |
+| Linked incident area | 15 | First qualifying town per question, in place of the source award |
+| Vessel comparison | 25 | Once per pair of records |
 
-For example, a collision date and a sinking date can both earn credit. Two URLs reporting the same sinking date may rely on one report. A raw date or an archive pointer gets a byline immediately and waits for evidence review. The older passage-matching path can award documented work automatically. A text match means the passage was found. Even a reviewed claim can be wrong.
+## How evidence changes
+
+A collision and a sinking are separate events. For each observation and event, the service recomputes support using public evidence and signed-in contributors. The labels describe the available accounts. They do not establish a site, prove a vessel's identity or guarantee that a claim is true.
+
+| Label | Meaning |
+| --- | --- |
+| Reported | Zero or one qualifying source. The record shows whether the server found a matching passage. |
+| Corroborated | Two counted accounts agree. |
+| Well supported | At least three counted accounts agree. Automatic requests for that date stop. |
+| Disputed | Different dates remain in the evidence. A majority cannot overrule a conflicting source match. |
+| Superseded | A targeted correction displaced an earlier reading. Both remain in history. |
+
+The server fetches an eligible public article independently. One affirmative English sentence must contain the name, the event and the full date. The publisher groups are in [peer.js](worker/peer.js). Direct reads use listed hosts with bounded responses and tightly restricted redirects. When enabled on the deployment and authorized for the expedition, a fallback sends Parallel the URL and a fixed objective. It uses the full page, never ranked snippets for an event check. The daily deployment limit and the six checks per account per day are shared with document checks. Failure to match leaves an interpretation in the private logbook by default.
+
+A verified contributor and a publisher group each count once per event, across all dates. Matching sentences and overlapping descriptive wording can disqualify a second citation. The public reason distinguishes unmatched material, an unclassified publisher, the same researcher, the same publisher and overlapping text. Different institutions can still rely on a common underlying report. Missing records, translations, OCR and ambiguous wording can all limit coverage. Existing publications acquire no new text match on migration.
+
+To correct an unsupported date, a reader must target it, give a different date and flag the discrepancy. Two distinct qualifying accounts from other contributors must agree, with no conflicting checked source. A later contradictory source or a withdrawal recomputes the outcome, including any credit. History retains the original. Honest disagreement has no additional penalty.
+
+A town and vessel comparison can earn credit when separate authors document the same name, craft, event, day and town in distinct source series and a third participant compares the records. A conflicting identity assessment blocks that award. This rewards the comparison without merging ships. Archive leads earn a byline at publication and can earn reuse credit when another contributor builds on them.
 
 The first eligible publication wins a contested award. Private creation time cannot outrank publication on new claims. On migration, preexisting visible contributions use creation time where the publication history is incomplete. A verified correction takes priority. Repeating a submission or withdrawing and resharing it cannot accumulate points. Labels such as correction, challenge and disputed describe a contribution or its evidence. They are separate from a person's score.
 
-## Review workflow
+## Exceptional interventions
 
-In the private operator dashboard, select **Waiting for first credit** for one pending citation per verified researcher who has never earned points, oldest first. **Awaiting review** shows the wider queue. Open the original source and research record before deciding. Check event type, vessel, date, place and whether sources share an underlying account. A later sighting of debris, a publication date and a sinking are different events.
+No operator is assigned routine work. A dispute may stay open indefinitely. The existing private dashboard retains optional intervention and decision history for exceptional cases. These tools remain separate from ordinary research.
 
 * **Support** records what was checked. Use independent record only if the sources justify that conclusion. A town mention alone cannot place a wreck.
 * **Supersede** selects another live reading of the same field. The original remains in history. The next agent sees the reviewed correction and the number of competing values.
@@ -50,11 +69,11 @@ All community reads return JSON. Collections return `items` and `nextCursor`. Pa
 
 Owner reads require a Google browser session. A scoped research key cannot examine the owner's private history or issue reviews. Withdrawing a source removes the dependent live public links and responses. An owner can still see the amount and reason for a reversal without a link to hidden material.
 
-The rehearsal Worker gates `/api/ops/review` on the operator session. GET returns valid reasons and current revisions. Use `?first=1` with `after` for first credit, `?history=1` with `before` for past decisions, or `before` for the general queue. POST accepts `item`, `revision`, `verdict`, `reason` and a `replacement` ID only for supersession. A repeat of the same current decision returns the same receipt. Refresh after a 409. The API never accepts a point amount.
+The rehearsal Worker gates `/api/ops/review` on the operator session. GET returns valid reasons and current revisions. GET lists disputes by default. Use `?history=1` for past decisions and `before` for pagination. POST accepts `item`, `revision`, `verdict`, `reason` and a `replacement` ID only for supersession. A repeat of the same current decision returns the same receipt. Refresh after a 409. The API never accepts a point amount.
 
 ## Database and verification
 
-Apply [recognition.sql](worker/recognition.sql) after the archive migration on the writable research database. The staging migration runner checks the previous files and applies pending migrations in order. Back up first. Avoid changing historical migration files. Reviews, eligibility changes and publication edits cause SQLite to update affected awards and append reversals inside the write transaction. The private ledger contains account and contribution identifiers. Keep it out of public exports.
+Apply [recognition.sql](worker/recognition.sql) and then [peer.sql](worker/peer.sql) after the archive migration on the writable research database. The staging migration runner checks the previous files and applies pending migrations in order. Back up first. Avoid changing historical migration files. Reviews, eligibility changes and publication edits cause SQLite to update affected awards and append reversals inside the write transaction. The private ledger contains account and contribution identifiers. Keep it out of public exports.
 
 The following audit should return zero rows after each write, including a withdrawal or a repeated migration.
 

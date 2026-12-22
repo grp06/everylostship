@@ -270,7 +270,6 @@ refresh()
 
 const reviewURL = '/api/ops/review'
 let historyMode = false,
-  firstCredit = false,
   pageBefore = ''
 function reviewLink(url, label) {
   const a = make('a', label)
@@ -340,7 +339,7 @@ function reviewRow(item, reasons) {
         body: JSON.stringify({ item: item.id, verdict, reason, revision: item.revision, replacement }),
       })
       if (!result.ok) throw Error()
-      await queue(historyMode, pageBefore, 'Review recorded.', firstCredit)
+      await queue(historyMode, pageBefore, 'Review recorded.')
     } catch {
       el('review-status').textContent =
         'Review could not be confirmed. Reload this list to check the latest evidence.'
@@ -364,32 +363,29 @@ function reviewRow(item, reasons) {
   section.append(itemRow, controls)
   return section
 }
-async function queue(history, before = '', message = '', first = false) {
-  const nav = [el('first-review'), el('pending'), el('decided'), el('older')]
+async function queue(history, before = '', message = '') {
+  const nav = [el('pending'), el('decided'), el('older')]
   nav.forEach((b) => (b.disabled = true))
   el('queue').replaceChildren()
   el('older').hidden = true
   el('review-status').textContent = 'Checking published contributions…'
   try {
-    const result = await fetch(
-      reviewURL + (first ? '?first=1&after=' : '?history=' + Number(history) + '&before=') + before,
-      { cache: 'no-store', redirect: 'error' },
-    )
+    const result = await fetch(reviewURL + '?history=' + Number(history) + '&before=' + before, {
+      cache: 'no-store',
+      redirect: 'error',
+    })
     if (!result.ok) throw Error()
     const { items, next, reasons } = await result.json()
-    firstCredit = first
     historyMode = history
     pageBefore = before
     list('queue', items, (x) => reviewRow(x, reasons))
     el('older').hidden = !next
-    el('older').onclick = () => queue(history, next, '', first)
+    el('older').onclick = () => queue(history, next)
     el('review-status').textContent = [
       message,
-      first
-        ? 'One open citation per researcher who has never earned credit, oldest first. Check each source before deciding.'
-        : history
-          ? 'Past decisions. Reopen a decision to reconsider it.'
-          : 'Review the original sources. A new URL alone does not establish independence.',
+      history
+        ? 'Past decisions. Reopen a decision to reconsider it.'
+        : 'Disputed evidence stays visible. Another researcher can check these dates at any time.',
     ].join(' ')
   } catch {
     el('review-status').textContent = 'Unable to read the review queue. Check operator access and retry.'
@@ -397,6 +393,5 @@ async function queue(history, before = '', message = '', first = false) {
     nav.forEach((b) => (b.disabled = false))
   }
 }
-el('first-review').onclick = () => queue(false, '', '', true)
 el('pending').onclick = () => queue(false)
 el('decided').onclick = () => queue(true)

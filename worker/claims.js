@@ -20,7 +20,7 @@ const pad = (n) => String(n).padStart(2, '0')
 const uncertain =
   /\b(?:possibly|probably|perhaps|unconfirmed|alleged|apparently|believed|might|could|may have|uncertain|unknown|if|rumou?red|doubt\w*)\b/
 const negative = /\b(?:not|never|failed|unable|unsuccessful|without|didn t|couldn t|wasn t)\b/
-function date(text) {
+export function date(text) {
   const matches = [...text.matchAll(fullDate)]
   if (matches.length !== 1) return
   const [, a, b, c, d, y] = matches[0]
@@ -325,12 +325,12 @@ export function sourceOrigin(b, result) {
 // Shared six-word sequences can indicate a copied passage even when two
 // quotations start or stop at different places. These fingerprints are only
 // a veto. A hash collision can never create corroboration. Never expose them.
-export function sequences(passage) {
+export function sequences(passage, width = 6) {
   const words = normalize(passage).split(' ')
   return JSON.stringify(
-    words.slice(5).map((_, i) => {
+    words.slice(width - 1).map((_, i) => {
       let hash = 0
-      for (const c of words.slice(i, i + 6).join(' ')) hash = (Math.imul(hash, 31) + c.charCodeAt(0)) | 0
+      for (const c of words.slice(i, i + width).join(' ')) hash = (Math.imul(hash, 31) + c.charCodeAt(0)) | 0
       return hash
     }),
   )

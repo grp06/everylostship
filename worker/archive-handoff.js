@@ -28,7 +28,7 @@ export function archiveRoutes(group) {
   const routes = new Map()
   for (const s of group) {
     let route = 'check'
-    if (s.handoff === 'stop' || s.paused) route = 'stop'
+    if (s.handoff === 'stop' || s.paused || s.settled) route = 'stop'
     else if (answered.has(s.note)) route = 'reviewed'
     else {
       const seen = new Set([s.note])
@@ -83,11 +83,17 @@ export async function archiveState({ all }, question) {
     const rows=await all(`SELECT d.note,d.topic,d.seq,d.name,n.gap,
        json_extract(n.private_json,'$.handoff') handoff,json_extract(n.private_json,'$.checkFor') checkFor,
        l.subject parent,
+       (n.gap='dates' AND json_extract(n.private_json,'$.checkFor') IS NULL
+        AND EXISTS (SELECT 1 FROM peer_state s WHERE s.subject=d.note AND s.status='well_supported')
+        AND NOT EXISTS(SELECT 1 FROM peer_state s WHERE s.subject=d.note AND s.status NOT IN ('well_supported','superseded'))
+        AND NOT EXISTS(SELECT 1 FROM research_public i WHERE i.subject=d.note AND i.basis='reader_reported'
+          AND NOT EXISTS (SELECT 1 FROM peer_state p WHERE p.item=i.id))) settled,
        CASE WHEN n.gap='dates' THEN (SELECT json_group_array(json_object(
         'predicate',predicate,'value',object,'alternatives',alternatives)) FROM (
           SELECT predicate,object,count(*) OVER(PARTITION BY predicate) alternatives
           FROM research_public i WHERE i.question=d.question AND i.subject=d.note AND i.kind='claim'
-           AND i.basis='reader_reported' AND NOT EXISTS(SELECT 1 FROM recognition_current r
+           AND i.basis='reader_reported' AND NOT EXISTS(SELECT 1 FROM peer_state p WHERE p.item=i.id AND p.replacement IS NOT NULL)
+           AND NOT EXISTS(SELECT 1 FROM recognition_current r
             WHERE r.item=i.id AND r.verdict IN ('supersede','decline')) GROUP BY predicate,object
            ORDER BY alternatives DESC, object,predicate LIMIT 6
        )) END dates,

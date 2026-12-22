@@ -1,3 +1,4 @@
+import { evidenceStatus } from './peer.js'
 import { readingLinks } from './source-links.js'
 import { archiveQuestion, archiveState } from './archive-handoff.js'
 import { datedEvents, dateDifferences, workQueue } from './research.js'
@@ -46,14 +47,16 @@ const ledger = `WITH facts AS MATERIALIZED (
  SELECT * FROM entries WHERE ?2='' OR (?2 IN (subject,other,target) AND EXISTS (SELECT 1 FROM facts WHERE id=?2 AND kind='fact'))
 ), positions AS (
  SELECT subject,predicate,lower(value) value,
- coalesce(min(CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN items old ON old.id=d.item
+ coalesce(min(CASE WHEN EXISTS(SELECT 1 FROM peer_state ps WHERE ps.item=scoped.id AND ps.corrects IS NOT NULL) THEN id END),
+ min(CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN items old ON old.id=d.item
   WHERE d.replacement=scoped.id) THEN id END),
+  min(CASE WHEN EXISTS(SELECT 1 FROM peer_state ps WHERE ps.item=scoped.id AND ps.counted=1) THEN id END),
   min(CASE WHEN target IS NOT NULL AND caution IN ('later_observation','different_stage','time_zone','publication_date') THEN id END),
    min(CASE WHEN target IS NOT NULL THEN id END),min(id)) sample,count(*) reports,
  count(distinct citation) citations,max(created) latest,
  max(scoped.target IS NOT NULL AND EXISTS(SELECT 1 FROM items prior WHERE prior.id=scoped.target AND prior.kind='claim'
    AND lower(prior.object)<>lower(scoped.value))) challenged
- FROM scoped WHERE NOT EXISTS(SELECT 1 FROM recognition_current d
+ FROM scoped WHERE NOT EXISTS(SELECT 1 FROM peer_state p WHERE p.item=scoped.id AND p.replacement IS NOT NULL) AND NOT EXISTS(SELECT 1 FROM recognition_current d
  WHERE d.item=scoped.id AND d.verdict IN ('supersede','decline')) AND ((kind='claim' AND basis!='reference_only')
     OR (kind='fact' AND predicate!='mention' AND length(value)=10)) GROUP BY subject,predicate,lower(value)
 ), issues AS (
@@ -79,11 +82,14 @@ const ledger = `WITH facts AS MATERIALIZED (
 )
  SELECT x.section,x.reports,x.alternatives,x.sources,e.id,e.created,e.kind,e.subject,e.predicate,
  e.other,e.target,e.value,e.citation,e.basis,e.caution,e.locator,e.gap,e.anchor,
+ h.handle contributorHandle,peer.status confidence,peer.support,peer.matched,peer.counted,peer.countReason,
  decision.verdict AS reviewDecision,decision.reason AS reviewReason,
- replacement.id AS replacedBy,former.id AS corrects,
+ coalesce(replacement.id,peer.replacement) AS replacedBy,coalesce(former.id,peer.corrects) AS corrects,
  coalesce(a.name,a.craft) vessel,coalesce(p.github,p.alias) byline,
  CASE WHEN e.person<>original.id THEN coalesce(original.github,original.alias) END predecessor,
- CASE WHEN former.id IS NOT NULL THEN 'reviewed_correction'
+ CASE WHEN peer.corrects IS NOT NULL THEN 'supported_correction'
+ WHEN peer.replacement IS NOT NULL THEN 'superseded'
+ WHEN former.id IS NOT NULL THEN 'reviewed_correction'
  WHEN decision.verdict='supersede' THEN 'superseded'
  WHEN e.kind='claim' AND prior.kind='claim' THEN
    CASE WHEN lower(e.value)=lower(prior.object) THEN 'supports' ELSE 'alternative' END END stance,
@@ -96,6 +102,8 @@ const ledger = `WITH facts AS MATERIALIZED (
  LEFT JOIN coast_visible paired ON paired.id=e.other
  LEFT JOIN facts parent ON parent.id=e.target
  JOIN people original ON original.id=coalesce(prior.person,parent.person,a.person)
+ LEFT JOIN peer_public peer ON peer.item=e.id
+ LEFT JOIN contributor_handles h ON h.person=e.person
  LEFT JOIN recognition_current decision ON decision.item=e.id
  LEFT JOIN items replacement ON replacement.id=decision.replacement
  LEFT JOIN recognition_current fix ON fix.replacement=e.id
@@ -128,7 +136,7 @@ const connections = `WITH terms AS MATERIALIZED (
 
 const id = /^[a-f0-9]{32}$/
 export const eventInstructions = {
-  file: 'For an exact date from a source you read, POST /api/coast/file with kind event, assignment, retry, subject (public named fact ID), predicate, value YYYY-MM-DD, url (public HTTPS article or the original citation), qualification (incomplete, namesake, date_conflict, reprint, translation, different_voyage or unclear_identity), optionally target (another reader’s visible event claim on this subject and predicate, checked with a different URL), and private notes as specified in /coast.txt. The owner must approve the public URL and date. An interpretation is not confirmation. Leave uncertain dates open.',
+  file: 'For an exact date from a source you read, POST /api/coast/file with kind event, assignment, retry, subject (public named fact ID), predicate, value YYYY-MM-DD, url (public HTTPS article or the original citation), qualification (incomplete, namesake, date_conflict, reprint, translation, different_voyage or unclear_identity), optionally target (another reader’s visible event claim on this subject and predicate, checked with a different URL), and private notes as specified in /coast.txt. Publication is private unless the owner opted in to shareChecked and the server matches an eligible passage. Verification is automatic after sharing. Leave uncertain dates open.',
   predicates: datedEvents,
   whenDisagreeing:
     'When a different date is explicitly targeted, you may use one of these qualifications as a possible explanation.',
@@ -148,6 +156,13 @@ export async function record(ctx, question, { subject = '', before = '', queue, 
     rows
       .filter((r) => r.section === name)
       .map(({ section, contributions, contributors, citations, disputes, statements, challenges, ...r }) => {
+        if (r.confidence) {
+          r.evidence = evidenceStatus(r)
+          delete r.countReason
+          delete r.support
+          delete r.matched
+          delete r.counted
+        }
         // alternatives includes the current reading for older clients.
         if (r.alternatives) r.competingValues = r.alternatives - 1
         if (r.comparedValue && r.basis === 'reader_reported' && Object.hasOwn(dateDifferences, r.caution))
@@ -214,6 +229,6 @@ export async function record(ctx, question, { subject = '', before = '', queue, 
     history: history.slice(0, 25),
     next,
     notice:
-      'Only currently shared evidence. The overview is selective. Follow next for older contributions. Review decisions describe evidence. Dates may change. Multiple URLs may repeat one account. Names alone never merge vessels.',
+      'Only currently shared evidence. The overview is selective. Follow next for older contributions. A source match confirms wording. Dates may change. Multiple URLs may repeat one account. Names alone never merge vessels.',
   }
 }

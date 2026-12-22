@@ -16,13 +16,11 @@ Open [Mara's example profile](http://127.0.0.1:4387/community.html?profile=q7L2k
 
 The small preview serves synthetic community data and local investigation stories. People, claims, points and milestones are illustrative. The studies and source URLs come from the site. External source links leave the preview. The demo has no live sign-in, catalog service or private logbook. Use the browser test below for the full logbook handoff. Nothing in public/ references the demo. Missing APIs show an unavailable state.
 
-## Wire it up
+## Connected pages
 
-1. Serve `public/community.html` and `public/community/` alongside the existing fonts, mark, boat and welcome map. No build step, client dependency, new Worker route or schema change is needed for the static files.
-2. Supply the six same-origin reads below. If the backend shape differs, translate it in `public/community/adapter.js`. The renderer in `pages.js` consumes its projected data. Keep authorization, visibility, totals, ordering, reputation, awards and all scoring decisions on the server.
-3. Validate with two disposable signed-in contributors and a signed-out visitor. Inspect raw responses as well as rendered pages. Check that an individual source or correction can earn recognition without replies. Withdraw a shared item, then revisit its history, filtered activity, response, profile totals, leaderboard, facets and destination in all sessions. An anonymous contribution must never become attributable by filtering or by its destination.
-4. Once the reads work, add **Community** beside the homepage's shared research link, **My research** inside the signed-in logbook, and public profile links on attributed investigation bylines where a public handle is explicitly available. Keep **My logbook** pointing at `/atlas.html#logbook`. The proposed page already links back. Shared navigation files are unchanged.
-5. The static shell sets noindex and no-referrer. Share copies only the public profile URL or uses the native share sheet. Decide separately whether public pages need search indexing or server-rendered link previews. Private pages should always stay out of search indexes.
+The homepage links to Community. My research in the logbook opens the signed-in dashboard. Attributed bylines on research records link to public profiles. The Worker supplies the community reads and decisions described in [Research credit](RECOGNITION.md). The browser displays the evidence state returned by the server. It does not calculate scores.
+
+For the integrated build apply the research migrations through `worker/peer.sql` and serve `public/` alongside the Worker. The fixture demo above remains separate. The browser suite signs in through a disposable test session and verifies activity, owner responses, investigation links, withdrawal and an unavailable API.
 
 | Destination | Browser URL |
 | --- | --- |
@@ -34,7 +32,7 @@ The small preview serves synthetic community data and local investigation storie
 
 Activity accepts optional `type`, `area` and `researcher` (public handle). Profiles accept `type` and `area`. Filter changes restart paging. Cursors stay out of the page URL and share link.
 
-## Proposed GET contract
+## Community page reads
 
 All paths below start with `/api/community`. Return JSON with no redirects. The public reads omit credentials, even for a signed-in visitor. The last two require an authorized same-origin session. Use private, no-store caching for owner responses and prevent stale public responses after withdrawals. Missing or withdrawn profiles should return 404 or 410. Sessions that need sign-in should return 401 or 403. Do not echo secrets or private details in errors. The UI never displays the raw error body.
 
@@ -60,7 +58,8 @@ type Kind = 'source' | 'identification' | 'correction' | 'discovery'
 type Contribution = Public & {
   id: string, type: Kind, title: string, summary: string,
   timestamp: string, area?: string, status: 'published' | 'disputed' | 'corrected',
-  research: Link, evidence: Link[]
+  research: Link, evidence: Link[],
+  evidenceStatus?: { status: string, records: number, matched: boolean, counted: boolean, countReason: string }
 } & (
   { anonymous: false, contributor: Person, points: number, explanation: string }
   | { anonymous: true, contributor: null, points: null, explanation: null }
@@ -103,4 +102,4 @@ TEST_BROWSER=/path/to/chromium SHOTS=/tmp/els-community node tests/community-ui.
 TEST_BROWSER=/path/to/chromium npm run test:logbook
 ```
 
-Use an installed Chromium and resolvable playwright-core as for the existing logbook tests. SHOTS is optional. The community suite exercises four viewport widths, local story links, filtering, sharing and clipboard fallback, empty and disputed states, withdrawals, retries, signed-out access, long histories and tab restoration. External requests are blocked. With Atlas.sqlite, World.sqlite and edition.sqlite present it also runs the existing disposable logbook harness. It serves the new static assets through the Worker, substitutes the two proposed owner reads, opens a real shared item from the seeded activity and checks withdrawal. It also checks an unconfigured public API without any substitution. This does not validate a deployed ledger or live session service.
+Use an installed Chromium and resolvable playwright-core as for the existing logbook tests. SHOTS is optional. The community suite exercises four viewport widths, local story links, filtering, sharing and clipboard fallback, empty and disputed states, withdrawals, retries, signed-out access, long histories and tab restoration. External requests are blocked. With Atlas.sqlite, World.sqlite and edition.sqlite present it also runs the existing disposable logbook harness. It uses the Worker for both owner reads, opens a shared item from the seeded activity and checks withdrawal. It simulates a 503 separately to check the unavailable state. This does not validate a deployed ledger or live session service.

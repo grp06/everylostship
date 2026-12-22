@@ -381,7 +381,7 @@ const entities = {
   ndash: '–',
   mdash: '\u2014',
 }
-function visibleText(html) {
+export function visibleText(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')

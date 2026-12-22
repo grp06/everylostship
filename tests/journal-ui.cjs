@@ -163,7 +163,7 @@ async function run() {
       reasoning: 'Checked the available independent reports.',
     })
     assert.equal(saved.posted, false)
-    await state('Findings ready to review')
+    await state('Findings saved')
     await at('.j-timeline summary').click()
     await d.send('report', auth, { assignment, outcome: 'covered', gap: 'independent' })
     await state('Completed')
@@ -185,7 +185,7 @@ async function run() {
     await page.goto(d.origin + '/replay')
     await state('Waiting for agent')
     await state('Assignment accepted')
-    await state('Findings ready to review')
+    await state('Findings saved')
     await state('Completed')
     await checkText('.j-card', recovery.excerpt)
     assert.equal(await card.count(), 1)

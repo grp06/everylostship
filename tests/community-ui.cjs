@@ -235,7 +235,7 @@ async function run() {
     assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth))
     assert.deepEqual(errors, [])
     if (['Atlas', 'World', 'edition'].every((file) => fs.existsSync(file + '.sqlite'))) {
-      // The real app serves the new static files. Only the two pending owner reads are intercepted.
+      // The real app serves the new static files. Use real owner sessions and the Worker for the entire round trip.
       const journal = await (await import('./journal-demo.mjs')).demo()
       try {
         const integrated = await browser.newPage()
@@ -243,18 +243,6 @@ async function run() {
         await integrated.route('**/*', async (route) => {
           const u = new URL(route.request().url())
           if (u.origin !== journal.origin) return route.abort()
-          if (u.pathname === '/api/community/me/notifications') {
-            // Only the test harness bridges to the existing, disposable owner's feed.
-            const { activity } = await journal.send('logbook', journal.alice, { view: 'activity', offset: 0 })
-            const items = activity.map(({ id, handle }) => {
-              const item = structuredClone(fixture(u).items[2])
-              item.response.research.url = '/discover/shared/' + handle + '#item-' + id
-              item.response.title = 'Winter Finch recovery'
-              return item
-            })
-            return route.fulfill({ json: { items, nextCursor: null } })
-          }
-          if (u.pathname === '/api/community/me') return route.fulfill({ json: fixture(u) })
           return route.continue()
         })
         await integrated.goto(journal.origin + '/preview')
@@ -275,10 +263,17 @@ async function run() {
         await integrated.goto(responses)
         await integrated.getByText('No responses yet').waitFor()
         await integrated.goto(journal.origin + '/community.html')
+        await integrated.locator('article.record').first().waitFor()
+        assert((await integrated.locator('main').innerText()).includes('Winter Finch'))
+        assert.equal(await integrated.locator('.demo').count(), 0)
+        await integrated.route('**/api/community/activity*', (route) =>
+          route.fulfill({ status: 503, json: {} }),
+        )
+        await integrated.reload()
         await integrated.getByText('Research unavailable').waitFor()
         assert.equal(await integrated.locator('article,.demo').count(), 0)
         await integrated.close()
-        console.log('Logbook round trip, anchored public evidence, withdrawal and unconfigured API passed')
+        console.log('Logbook round trip, anchored public evidence, withdrawal and API failure passed')
       } finally {
         journal.close()
       }
