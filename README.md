@@ -13,9 +13,21 @@ Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact local
 
 Open **Investigations** to see historical studies, work shared by other people on this server, and local questions. You can also jump from the worldwide archive to a study's approximate square. A blank circle is a valid place to start.
 
-Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running. In **My logbook**, refresh to see submissions, review individual findings, share or withdraw them and revoke access. Stopping access does not stop an external process.
+Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running.
 
-This local copy starts with an empty logbook. The server stores sessions and research in `research.sqlite`. Keep that file private. Sharing is visible only to people using this same server. No changes sync with the public site. The browser loads the map from disk via localhost. Google sign-in and external citations need internet access.
+## My logbook
+
+Open **My logbook** to search past expeditions by ship or place. **View area** takes you back to the saved circle. The circle records where you searched. It says nothing about where a ship sank.
+
+The active page refreshes every five seconds while visible. A prompt starts at **Waiting for agent**. The status changes when the server records an assignment, a saved finding or a report. The server cannot see an agent’s browsing or spending. **Stop access** revokes the temporary key. Stop the agent separately.
+
+Read each excerpt and check the linked source before you share a finding. An archive lead can be as little as a name on a page. **Follow-ups** shows direct references by other people while both sides are public. Withdraw a finding to remove it from public view and keep your own copy. **Continue research** opens a fresh private prompt setup with the saved radius. On an eligible shared finding, **Follow this lead** also suggests its open question to the next agent. You still approve the new grant.
+
+When a reader adds a public archive citation in response to your question, it appears in **Follow-ups**. A repeated question pauses automatically. Sharing a covered search can also pause a question anonymously. Withdrawing that response allows the question to reopen if no other response still covers it. A pause is a decision about where to spend research time. The ship’s identity and location can still be uncertain.
+
+To try this without signing in, run `npm run demo:logbook` and open [a sample history](http://localhost:4286/preview) or [watch a 20-second expedition](http://localhost:4286/replay). Both use synthetic records on a loopback server. The replay sends local requests through the Worker with a disposable test account. It needs no agent or search credits. External citations are test fixtures. Opening a link may visit a real publisher. Stop the demo server to discard its database.
+
+The normal `npm run atlas` server starts with an empty logbook. The server stores sessions and research in `research.sqlite`. Keep that file private. Sharing is visible only to people using this same server. No changes sync with the public site. The browser loads the map from disk via localhost. Google sign-in and external citations need internet access.
 
 ## Verification
 
@@ -26,6 +38,10 @@ See [how research handoffs work](HANDOFFS.md) for the area protocol, migration a
 Run [the field benchmark](research/field/README.md) with `npm run bench:field` from the full edition. It replays 50 agent submissions against disposable databases. The optional live check downloads only approved source pages.
 
 Run `npm test`, `npm run test:atlas` and `npm run test:world`. To run `npm run test:ui`, make `playwright-core` available, for example with `npm install --no-save --package-lock=false playwright-core`, and set `TEST_BROWSER` to a Chromium executable. The UI suite uses a separate in-memory database on port 48473, a signed test identity and intercepted historical text. It tests the real catalog, Worker handlers and session checks. No external agent runs.
+
+With the same browser setup, `npm run test:logbook` checks the desktop and mobile logbook, a second contributor, publication changes, a network interruption, continuation, live progress, revocation and sign-out. Use `SHOTS=.staging/journal npm run test:logbook` to save screenshots.
+
+`POST /api/logbook` uses the signed-in owner’s session. Send JSON with `view` set to `profile`, `history`, `pulse`, `trip` or `activity`. History accepts `search`. Pulse and trip need a `run` from history. Activity accepts an optional run. For paged results, send `next` as the next `offset` until it is null. Results are private and uncached. Agent credentials cannot read this endpoint. This feature uses the existing research tables and public visibility rules.
 
 For a repeatable performance check, run `NATIVE=1 TEST_BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:perf` with the same browser dependency. The benchmark starts its own server on port 48542 and uses an empty private database. It measures the first usable view, search, radius, point selection, and 800 ms pan and zoom animations at 1440 × 900 with a 2× pixel ratio. The worst frame is the largest interval between animation callbacks during each interaction. Rendering time varies with hardware and browser load.
 

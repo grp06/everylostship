@@ -103,6 +103,7 @@ test('Signed Google claims, private contribution, grant, holds, suspension, reco
   await act('limit', 'daily', '1')
   await act('pause', 'research', '1')
   await call('/api/coast/start', guest, area, 503)
+  assert.deepEqual((await call('/api/logbook', guest, {})).trips, [])
   await act('pause', 'research', '0')
   const { key } = await call('/api/coast/start', guest, area, 201)
   const agent = { authorization: 'Bearer ' + key }

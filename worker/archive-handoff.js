@@ -45,10 +45,14 @@ export function archiveRoutes(group) {
   return routes
 }
 
+export function archiveQuestion(source) {
+  return archiveQuestions[source.checkFor]?.[1] || checks[source.gap]
+}
+
 export function archiveCheck(source, group) {
   const inspect = [source, ...group.sources.filter((s) => s !== source)].map((s) => s.note)
   return {
-    question: archiveQuestions[source.checkFor]?.[1] || checks[source.gap],
+    question: archiveQuestion(source),
     inspect,
     stop: 'Read the listed citations first. Seek a new record only if this question remains open. If the evidence runs out, record the limitation. Repeating a question pauses this branch.',
   }

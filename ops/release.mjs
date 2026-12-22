@@ -100,7 +100,7 @@ if (mode === 'dry') {
     execFileSync('npm', ['test'], { stdio: 'inherit' })
     for (const name of ['test:atlas', 'test:world']) execFileSync('npm', ['run', name], { stdio: 'inherit' })
     if (process.env.FULL_CHECKS === '1') {
-      for (const name of ['test:d1', 'test:ui', 'test:stories', 'test:welcome'])
+      for (const name of ['test:d1', 'test:ui', 'test:logbook', 'test:stories', 'test:welcome'])
         execFileSync('npm', ['run', name], { stdio: 'inherit' })
     }
     build()
