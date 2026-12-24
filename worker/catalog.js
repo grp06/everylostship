@@ -654,7 +654,7 @@ async function detailPage(req, env, slug, api) {
   const body = `<article class="story"><div class="crumbs"><a href="/wrecks">Shipwrecks</a>${parent ? ' / <a href="' + areaLink(parent) + '">' + esc(parent[1]) + '</a>' : ''} / ${isFeature ? 'Ship history' : study ? 'Archive study' : d.comparison ? 'Record comparison' : 'Archive entry'}</div>
  ${heading(kindLabel, name, study?.summary || intro)}
  ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
- <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a></p>
+ <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a>${env.DOCUMENT_INDEX && year ? '<a href="/campaign/ship/'+esc(slug)+'">Research log ↗</a>':''}</p>
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
  ${relatedSection}
  ${reading(status, research, q)}

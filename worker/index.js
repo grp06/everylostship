@@ -1047,13 +1047,17 @@ export default {
         if (u.pathname.startsWith('/finding/')) result.headers.set('X-Robots-Tag', 'noindex')
         return result
       }
+      const researchPage = /^\/campaign(?:\/(?:ship\/)?[a-z0-9][a-z0-9-]{0,124})?\/?$/.test(u.pathname)
+      if (u.pathname.startsWith('/campaign/')&&!researchPage)
+        return new Response('Unknown question.',{status:404})
       const origin = new URL(env.ASSETS ? u.origin : env.FRONTEND)
-      origin.pathname =
+      origin.pathname = researchPage ? (env.ASSETS ? '/campaign.html':'/campaign') :
         env.ASSETS && !u.pathname.includes('.')
           ? u.pathname === '/'
             ? '/index.html'
             : u.pathname + '.html'
           : u.pathname
+      if(researchPage) origin.search=''
       const serve = env.ASSETS ? env.ASSETS.fetch.bind(env.ASSETS) : fetch
       const res = await serve(env.ASSETS ? origin.href : origin, {
         method: req.method,
@@ -1074,7 +1078,12 @@ export default {
       h.set('Referrer-Policy', 'no-referrer')
       for (const [k, v] of Object.entries(atlasHeaders(u.pathname))) h.set(k, v)
       h.set('X-Content-Type-Options', 'nosniff')
-      return new Response(res.body, { status: res.status, headers: h })
+      if(researchPage) {
+        h.set('Cache-Control','private, no-store, no-transform')
+        h.set('X-Robots-Tag','noindex, follow')
+        h.set('Cross-Origin-Opener-Policy','same-origin-allow-popups')
+      }
+      return new Response(req.method==='HEAD'?null:res.body, { status: res.status, headers: h })
     } catch (e) {
       if (e instanceof Invalid) return data({ error: e.message }, e.status)
       if (env.STAGING_HOST && e.message?.includes('Publication held'))

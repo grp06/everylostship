@@ -563,6 +563,12 @@ const survey = (() => {
         a.href = '/wrecks/' + encodeURIComponent(r.slug)
         a.target = '_blank'
         a.rel = 'noopener noreferrer nofollow ugc'
+        if (r.year && r.slug) {
+          const record = add(p, 'a', 'Research this ship ↗')
+          record.href = '/campaign/ship/' + encodeURIComponent(r.slug)
+          record.target = '_blank'
+          record.rel = 'noopener noreferrer'
+        }
         primary('Research this area  →', () => launch())
       }
     })

@@ -103,6 +103,8 @@ if (mode === 'dry') {
       for (const name of ['test:d1', 'test:ui', 'test:logbook', 'test:stories', 'test:welcome'])
         execFileSync('npm', ['run', name], { stdio: 'inherit' })
       execFileSync(process.execPath, ['tests/review-ui.mjs'], { stdio: 'inherit' })
+      for (const script of ['tests/campaign-runtime.mjs', 'tests/campaign-ui.cjs'])
+        execFileSync(process.execPath, [script], { stdio: 'inherit' })
     }
     build()
     wrangler(['deploy', '--config', config, '--dry-run'], true)

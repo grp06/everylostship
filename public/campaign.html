@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Research log · Every Lost Ship</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/campaign.css" />
+    <script src="/campaign.js" type="module"></script>
+  </head>
+  <body>
+    <a href="#log" class="skip">Skip to research</a>
+    <header class="mast">
+      <nav class="wrap" aria-label="Site">
+        <a class="home" href="/"><img src="/mark.svg" width="34" height="34" alt="" />Every Lost Ship</a>
+        <a href="/atlas.html">Atlas</a><a href="/campaign" class="current" aria-current="page">Research</a
+        ><a href="/library" class="lib">Library</a>
+        <button id="notebook" class="outline">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 18a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h11v16zM16 14H5a2 2 0 0 0-2 2M7 2v12M10 6h4" /></svg
+          >My log
+        </button>
+      </nav>
+    </header>
+    <main id="log" tabindex="-1">
+      <div class="waiting" role="status">Opening the research log…</div>
+      <noscript
+        >Use <a href="/library">the document library</a> or turn on JavaScript to follow active
+        research.</noscript
+      >
+    </main>
+    <footer class="wrap">
+      <a class="home" href="/"><img alt="" src="/mark.svg" width="27" height="27" />Every Lost Ship</a>
+      <a href="/wrecks">Catalog</a><a href="/library">Sources</a><a href="/community.html">Contributors</a
+      ><a href="/api/campaign/queue">Open data</a>
+    </footer>
+    <dialog aria-labelledby="panel-title" id="drawer">
+      <div class="bar">
+        <h2 tabindex="-1" id="panel-title"></h2>
+        <button aria-label="Close" class="close" id="dismiss">×</button>
+      </div>
+      <div id="sheet"></div>
+    </dialog>
+  </body>
+</html>
