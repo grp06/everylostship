@@ -1,5 +1,44 @@
 import rows from './campaign-news.json' with { type: 'json' }
 
+import nearby from './campaign-areas.json' with { type: 'json' }
+import { incidentLabels } from './campaign-prose.js'
+import { normalize } from './evidence.js'
+
+const labels = incidentLabels()
+function broadLookup(key, fingerprint) {
+  if (!Object.hasOwn(nearby, key)) return
+  const [digest, wording, relation, method, kind, label] = nearby[key]
+  // Bind this question's exact name, day and revision first. A generated
+  // file with a site label or a drifted row can never introduce search text.
+  if (digest !== fingerprint || !labels.has(normalize(label))) return
+  const [field, value] = labels.get(normalize(label))
+  if (field !== kind || value !== label) return
+  const context =
+    method === 'water'
+      ? 'opening water'
+      : method === 'coast'
+        ? 'coast description'
+        : method === 'qualifier'
+          ? 'regional qualifier'
+          : 'opening word'
+  return {
+    method: 'first-clause-1',
+    status: 'search term only',
+    wording,
+    relation,
+    context,
+    field,
+    value,
+    support: 0,
+    use:
+      'Try “' +
+      value +
+      '” with “' +
+      wording +
+      '” as search terms. Check the opening incident clause yourself. A regional qualifier can refer to the coast, and the ship may have moved before it sank. Require separate evidence that identifies the ship and the stage. Never assign a map position from this hint.',
+  }
+}
+
 // Research navigation only. Our catalog and its list have the same ancestry.
 // Never pass this to a verifier, the blind packet, the timeline or the scorer.
 export function listPointer(brief) {
@@ -36,6 +75,7 @@ export function listPointer(brief) {
       craft +
       '”. Check which stage of the incident these words describe.'
     : 'Check the entire description for a route, a rescue, or several different incidents.'
+  const searchArea = broadLookup(brief.key, fingerprint)
   const inspect = 'Find ' + name + ' in the table headed ' + day + '. ' + stage
   return {
     method: 'list-1',
@@ -60,6 +100,7 @@ export function listPointer(brief) {
     tableDay: day,
     ...(wording ? { craft, wording } : {}),
     newspapers,
+    ...(searchArea ? { searchArea } : {}),
     inspect,
     warning:
       'The catalog draws on this list. Its heading groups entries by day and may cover several stages. We have not checked the newspaper pages cited by this list. Publication dates cannot establish the day of the incident.',
@@ -75,6 +116,7 @@ export function newsInstructions(hint) {
   )
   return [
     hint.inspect,
+    hint.searchArea?.use,
     suggestions.length ? 'The list cites ' + suggestions.join(' and ') + '.' : '',
     hint.warning,
     hint.next,

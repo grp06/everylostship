@@ -659,6 +659,16 @@ function sources(parent, b) {
           'minor',
         )
       }
+      if (pointer.searchArea) {
+        const clue = pointer.searchArea
+        label(block, 'Try a regional search')
+        say(block, clue.value + ' · ' + clue.wording + ' · ' + clue.context)
+        say(
+          block,
+          'Check the opening sentence. The ship may have moved before sinking. This search term comes from the same list and adds no independent support.',
+          'minor',
+        )
+      }
       if (pointer.newspapers?.length) {
         label(block, 'Follow the footnotes')
         const journals = el('ul', block, 'press')
