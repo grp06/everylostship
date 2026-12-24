@@ -70,6 +70,7 @@ const families = [
   ['www.bl.uk'],
 ]
 const publishers = new Map(families.flatMap((group) => group.map((host) => [host, group[0]])))
+export const publisherSeries = (hostname) => publishers.get(hostname)
 const verbs = {
   grounding: /\b(?:grounded|ran aground|went aground|stranded|grounding)\b/,
   collision: /\b(?:collided|collision|rammed|(?:struck|hit) (?:an? |the )?iceberg)\b/,
@@ -177,7 +178,7 @@ export function matchEvent(paragraphs, name, predicate, value) {
     }
   }
 }
-async function direct(u) {
+export async function direct(u) {
   let target = new URL(u)
   const signal = AbortSignal.timeout(7000)
   for (let i = 0; i < 3; i++) {

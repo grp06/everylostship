@@ -1,0 +1,689 @@
+import { library, questionID, keyBySlug, fromLibrary, priorityDeck, link } from './campaign-index.js'
+import {
+  briefForTask,
+  issueSummary,
+  overview,
+  direction,
+  loadBrief,
+  routeOrder,
+  failures,
+  qualifications,
+  unknown,
+} from './campaign-brief.js'
+import { preparedSource, receipt } from './campaign-prose.js'
+import { dailyLimit } from './open-sources.js'
+import { publish } from './coast.js'
+
+const age = 15 * 60000
+const canonical = (obj) => JSON.stringify(obj, Object.keys(obj).sort())
+function allowed(ctx, keys) {
+  ctx.check(
+    Object.keys(ctx.b).every((k) => keys.includes(k)),
+    'Unexpected field.',
+  )
+}
+const specificity = 'Use one opportunity key, one catalog slug, a library region or the priority deck.'
+const conditions =
+  'Broad incident areas from the words of a historical account only. No precise wreck sites. Keep disagreements visible and separate.'
+export async function start(ctx) {
+  const { one, b, person, env, digest, uuid, q, data, check } = ctx
+  allowed(ctx, ['key', 'slug', 'area', 'share', 'blind', 'checkSources', 'minutes', 'limit'])
+  const { share = false, blind = false, checkSources = false, minutes = 30, limit = 2 } = b
+  check(
+    typeof share === 'boolean' &&
+      typeof blind === 'boolean' &&
+      typeof checkSources === 'boolean' &&
+      Number.isInteger(limit) &&
+      limit >= 1 &&
+      limit <= 6 &&
+      [15, 30, 60, 120].includes(minutes),
+    'Invalid campaign settings.',
+  )
+  check(
+    !checkSources || dailyLimit(env),
+    'Third-party checks disabled. Start without external checks or try again later.',
+  )
+  check(
+    [b.key, b.slug, b.area].filter((x) => x !== undefined).length <= 1 && (b.area === undefined || !!b.area),
+    specificity,
+  )
+  const key = b.slug !== undefined ? await keyBySlug(ctx, b.slug) : b.key
+  if (key !== undefined) await fromLibrary(ctx, key)
+  else await priorityDeck(ctx, b.area)
+  const id = uuid(),
+    token = 'els_a_' + uuid(),
+    now = Date.now(),
+    expires = now + 60000 * minutes
+  const target = key ? questionID(key) : null
+  const [insert] = await env.DB.batch([
+    q(
+      `INSERT INTO runs(id,token,person,area,ship,started,expires,allowance)
+  SELECT ?,?,?,?,'',?,?,? WHERE (SELECT count(*) FROM runs WHERE person=? AND stopped=0 AND expires>?)<4`,
+      id,
+      await digest(token),
+      person.id,
+      library,
+      now,
+      expires,
+      limit,
+      person.id,
+      now,
+    ),
+    q(
+      `INSERT INTO preferences(run,share,mode,target) SELECT id,?,'campaign',? FROM runs WHERE id=?`,
+      +share,
+      target,
+      id,
+    ),
+    q(
+      `INSERT INTO campaign_scopes SELECT id,?,?,?,?,? FROM runs WHERE id=?`,
+      key ?? null,
+      b.area || null,
+      key ? 'specific' : b.area ? 'region' : 'priority',
+      +blind,
+      +checkSources,
+      id,
+    ),
+    ...(checkSources ? [q('INSERT INTO source_consent SELECT id FROM runs WHERE id=?', id)] : []),
+  ])
+  check(insert.meta.changes === 1, 'Stop a previous search first.', 409)
+  return data(
+    {
+      id,
+      key: token,
+      mode: 'campaign',
+      expires,
+      limit,
+      minutes,
+      share,
+      blind,
+      checkSources,
+      subject: key || null,
+      area: b.area || null,
+      next: '/api/next',
+      submit: '/api/campaign/file',
+      visibility: share ? 'public matched records' : 'private',
+      notice: 'One expiring grant. Use only on this origin. Stop or withdraw in your notebook.',
+    },
+    201,
+  )
+}
+
+// The catalog binding never sees credentials. The research binding receives
+// only stable public keys. Filter the chosen deck before taking a lease. A
+// private attempt never consumes a public slot or moves the research queue.
+export async function deckFor(ctx, scope, who) {
+  const rows = await priorityDeck(ctx, scope.area)
+  const now = Date.now()
+  const [{ results: live }, { results: opened }, { results: prior }] = await ctx.env.DB.batch([
+    ctx.q(
+      `SELECT question, count(*) busy FROM campaign_live WHERE public=1 AND expires>? AND deadline>? GROUP BY question LIMIT 2000`,
+      now,
+      now,
+    ),
+    ctx.q(`SELECT question,checked,backed,citations,disputed,updated FROM campaign_progress
+   WHERE citations>0 ORDER BY updated DESC LIMIT 1400`),
+    ctx.q(
+      `SELECT DISTINCT t.question FROM runs r JOIN coast_tasks t ON r.id=t.run
+    WHERE r.person=? AND r.area=? AND (r.started>? OR r.id=?) LIMIT 1900`,
+      who || '',
+      library,
+      now - 3 * 86400000,
+      scope.run || '',
+    ),
+  ])
+  const p = new Map(opened.map((x) => [x.question, x]))
+  const active = new Set(live.map((x) => x.question)),
+    seen = new Set(prior.map((x) => x.question))
+  const mine = who
+    ? await ctx.all('SELECT question FROM campaign_support WHERE person=? LIMIT 1500', who)
+    : []
+  for (const row of mine) seen.add(row.question)
+  const fresh = rows.filter((x) => !active.has(questionID(x.key)) && !seen.has(questionID(x.key)))
+  // Use public evidence to trigger one test or reconciliation. Give untouched
+  // cases space in every batch. Attempts alone can never outrank a fresh case.
+  const turn = who
+    ? parseInt((await ctx.digest(who + ':' + Math.floor(now / 1800000))).slice(0, 6), 16)
+    : Math.floor(now / 1800000)
+  const ordered = fresh.length
+    ? [...fresh.slice(turn % fresh.length), ...fresh.slice(0, turn % fresh.length)]
+    : []
+  const disputes = [],
+    tests = [],
+    leads = [],
+    unexplored = [],
+    other = []
+  for (const row of ordered) {
+    const x = p.get(questionID(row.key))
+    const target = x?.disputed
+      ? disputes
+      : x?.checked && !x?.backed
+        ? tests
+        : x?.checked
+          ? other
+          : x
+            ? leads
+            : unexplored
+    target.push(row)
+  }
+  const ranking =
+    turn % 3 === 0 ? [unexplored, disputes, tests, leads, other] : [disputes, tests, unexplored, leads, other]
+  return ranking.flat()
+}
+
+const active = `SELECT t.id task,t.question,t.method lane,c.snapshot,c.brief,a.purpose,a.expires,a.stamp,a.revision,a.blind,a.public
+ FROM coast_tasks t JOIN campaign_cases c ON c.question=t.question JOIN campaign_assignments a ON a.task=t.id
+ WHERE t.run=? AND t.finished IS NULL`
+
+async function claim(ctx, scope, key) {
+  const { env, q, r, settings, uuid, one, all, digest, check } = ctx
+  const question = questionID(key),
+    subject = await loadBrief(ctx, key)
+  const snapshot = JSON.stringify(subject),
+    edition = await digest(
+      JSON.stringify([subject.key, subject.slug, subject.editions, subject.year, subject.vessel]),
+    )
+  const p = await one('SELECT * FROM campaign_progress WHERE question=?', question)
+  const attempts = await all(
+    `SELECT route,count(DISTINCT outcome) tried FROM campaign_activity
+  WHERE question=? GROUP BY route`,
+    question,
+  )
+  const purpose = direction(subject, p)
+  const blind = !!scope.blind || purpose === 'check'
+  const order = routeOrder(subject, purpose, attempts)
+  const task = uuid(),
+    stamp = uuid(),
+    now = Date.now(),
+    expires = Math.min(r.expires, now + age)
+  const prompt = subject.vessel + ' · ' + subject.year + ' · ' + subject.question
+  const share = +settings.share
+  const batch = [
+    q(
+      'INSERT OR IGNORE INTO coast_questions(id,place,prompt,first_year,last_year) VALUES(?,?,?,?,?)',
+      question,
+      library,
+      prompt,
+      subject.year,
+      subject.year,
+    ),
+    q(
+      `INSERT OR IGNORE INTO campaign_cases(question,brief,slug,vessel,year,catalog_date,focus,edition,snapshot)
+    SELECT id,?,?,?,?,?,?,?,? FROM coast_questions WHERE id=? AND place=?`,
+      key,
+      subject.slug,
+      subject.vessel,
+      subject.year,
+      subject.catalogDate,
+      subject.focus,
+      edition,
+      snapshot,
+      question,
+      library,
+    ),
+    // Retire only this reader's expired work. Other owners' private lanes are
+    // not exposed or used to throttle the queue.
+    q(
+      `UPDATE coast_tasks SET finished=?,outcome='expired' WHERE run=? AND finished IS NULL
+     AND id IN(SELECT task FROM campaign_assignments WHERE expires<=?)`,
+      now,
+      r.id,
+      now,
+    ),
+    q(
+      `INSERT OR IGNORE INTO coast_tasks(id,run,question,method,started)
+   SELECT ?,a.id,c.question,l.value,? FROM campaign_cases c JOIN runs a ON a.id=? JOIN json_each(?) l
+   WHERE c.question=? AND c.edition=? AND a.stopped=0 AND a.expires>?
+   AND (SELECT count(*) FROM coast_tasks WHERE run=a.id)<a.allowance
+   AND NOT EXISTS(SELECT 1 FROM coast_tasks t WHERE t.run=a.id AND (t.finished IS NULL OR t.method=l.value))
+   AND NOT EXISTS(SELECT 1 FROM coast_tasks t WHERE t.question=c.question AND t.run=a.id AND t.finished IS NOT NULL)
+   AND NOT EXISTS(SELECT 1 FROM campaign_live n WHERE n.question=c.question AND n.expires>? AND n.deadline>? AND
+    (n.person=a.person OR (? AND n.public AND (n.lane=l.value OR ?))))
+   AND (NOT ? OR (SELECT count(*) FROM campaign_live n WHERE n.question=c.question
+     AND n.public AND n.expires>? AND n.deadline>?)<3)
+   AND (? OR ? OR NOT EXISTS(SELECT 1 FROM campaign_support x WHERE x.question=c.question AND x.person=a.person))
+   AND coalesce((SELECT revision FROM campaign_progress WHERE question=c.question),0)=?
+   ORDER BY l.key LIMIT 1`,
+      task,
+      now,
+      r.id,
+      JSON.stringify(order),
+      question,
+      edition,
+      now,
+      now,
+      now,
+      share,
+      +!scope.subject,
+      share,
+      now,
+      now,
+      +!!scope.subject,
+      +!share,
+      p?.revision || 0,
+    ),
+    q(
+      `INSERT OR IGNORE INTO campaign_assignments
+    SELECT id,question,method,?,?,?,?,?,? FROM coast_tasks WHERE id=? AND run=? AND finished IS NULL`,
+      purpose,
+      expires,
+      stamp,
+      p?.revision || 0,
+      +blind,
+      share,
+      task,
+      r.id,
+    ),
+  ]
+  await env.DB.batch(batch)
+  return one(active, r.id)
+}
+
+async function next(ctx) {
+  const { check, one, r, data, b, all } = ctx
+  allowed(ctx, [])
+  const scope = await one('SELECT * FROM campaign_scopes WHERE run=?', r.id)
+  check(scope, 'Campaign expired.', 409)
+  const now = Date.now()
+  const existing = await one(active, r.id)
+  if (existing?.expires > now) return briefForTask(ctx, existing)
+  if (existing)
+    await ctx.run(
+      "UPDATE coast_tasks SET finished=?,outcome='expired' WHERE id=? AND finished IS NULL",
+      now,
+      existing.task,
+    )
+  const counts = await one('SELECT count(*) n FROM coast_tasks WHERE run=?', r.id)
+  if (counts.n >= r.allowance || (scope.subject && counts.n)) return data({ done: true, completed: counts.n })
+  const options = scope.subject ? [{ key: scope.subject }] : await deckFor(ctx, scope, r.person)
+  for (const row of options.slice(0, 3)) {
+    const task = await claim(ctx, scope, row.key)
+    if (task) return briefForTask(ctx, task)
+  }
+  const repeat = await one(active, r.id)
+  if (repeat) return briefForTask(ctx, repeat)
+  return data({
+    done: false,
+    busy: true,
+    retrySeconds: 65,
+    reason: scope.subject
+      ? 'This question has all available checks in progress. Try again later.'
+      : 'The deck changed. Retry or choose another record.',
+  })
+}
+
+export async function campaign(ctx) {
+  const { path, person, query, data, check, r } = ctx
+  if (query) {
+    if (path === '/api/campaign/brief') {
+      check([...query].length === 1, 'Choose a single question or ship.')
+      const key = query.has('slug') ? await keyBySlug(ctx, query.get('slug')) : query.get('key')
+      const brief = await loadBrief(ctx, key)
+      return data(await overview(ctx, brief))
+    }
+    if (path === '/api/campaign/queue') return queue(ctx)
+  }
+  if (person && path === '/api/campaign/start') return start(ctx)
+  if (person && path === '/api/campaign/me') return mine(ctx)
+  if (person && path === '/api/campaign/share') return visibility(ctx)
+  if (r && path === '/api/next') return next(ctx)
+  if (r && path === '/api/campaign/file') return file(ctx)
+  check(false, 'Unknown campaign action.', 404)
+}
+
+function assertShape(ctx) {
+  const { b, check } = ctx
+  allowed(ctx, ['assignment', 'stamp', 'url', 'excerpt', 'qualification', 'outcome'])
+  check(
+    typeof b.assignment === 'string' &&
+      /^[a-f0-9]{32}$/.test(b.assignment) &&
+      typeof b.stamp === 'string' &&
+      /^[a-f0-9]{32}$/.test(b.stamp),
+    'Supply assignment and stamp from /api/next.',
+  )
+  if (Object.hasOwn(b, 'outcome')) {
+    check(
+      failures.includes(b.outcome) && Object.keys(b).length === 3,
+      'Choose a search outcome without any other answer fields.',
+    )
+    return
+  }
+  check(
+    qualifications.includes(b.qualification) && typeof b.excerpt === 'string' && typeof b.url === 'string',
+    'Supply url, one complete excerpt and its qualification, or one outcome.',
+  )
+}
+
+export async function statusFor(ctx, task, payload, duplicate) {
+  const { r, settings, one, check } = ctx
+  const item = await one(
+    `SELECT c.note,c.payload,c.outcome,c.completed,a.revision,t.question,
+  x.confidence,x.claims,x.series,x.method,n.state,n.gap,
+  EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=c.note) shared,
+  EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=c.note) visible,
+  EXISTS(SELECT 1 FROM campaign_support v WHERE v.item=c.note) counted,
+  p.points,p.rule,coalesce(w.revision,0) current,s.brief
+  FROM campaign_reports c JOIN campaign_assignments a ON a.task=c.task
+  JOIN coast_notes n ON n.id=c.note JOIN coast_tasks t ON t.id=c.task
+  JOIN campaign_cases s ON s.question=t.question LEFT JOIN campaign_receipts x ON x.note=n.id
+  LEFT JOIN recognition_awards p ON p.item=c.note AND p.slot GLOB 'campaign:*'
+  LEFT JOIN campaign_progress w ON w.question=t.question
+  WHERE t.run=? AND t.id=?`,
+    r.id,
+    task,
+  )
+  if (!item) return null
+  check(item.payload === payload, 'This assignment already has a different final report.', 409)
+  return {
+    done: true,
+    id: item.note,
+    assignment: task,
+    completed: item.completed,
+    replay: !!duplicate,
+    outcome: item.outcome,
+    confidence: item.confidence || null,
+    method: item.method || null,
+    signals: item.claims ? JSON.parse(item.claims) : undefined,
+    shared: !!item.shared,
+    visible: !!item.visible,
+    counted: !!item.counted,
+    credit: item.rule ? { rule: item.rule, points: item.points } : null,
+    scope: !settings.share
+      ? 'private run'
+      : item.visible
+        ? 'visible'
+        : item.shared
+          ? 'duplicate or withdrawn dependency'
+          : 'private',
+    record: link(item.brief),
+    currentRevision: item.current,
+    filedAgainst: item.revision,
+    guidance:
+      item.outcome === 'unmatched'
+        ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
+        : item.counted
+          ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
+          : item.confidence
+            ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
+            : unknown,
+    next: '/api/next',
+  }
+}
+
+async function file(ctx) {
+  const { one, b, r, settings, check, data, digest, env, q, uuid } = ctx
+  assertShape(ctx)
+  const payload = await digest(canonical(b))
+  const prior = await statusFor(ctx, b.assignment, payload, true)
+  if (prior) return data(prior)
+  const task = await one(active, r.id)
+  const now = Date.now()
+  check(
+    task && task.task === b.assignment && task.stamp === b.stamp && task.expires > now,
+    'Expired, stopped or mismatched assignment.',
+    409,
+  )
+  const brief = JSON.parse(task.snapshot)
+  const qn = task.question
+  const attempt = !!b.outcome
+  let evidence = null
+  if (!attempt) {
+    const source = preparedSource(ctx, brief, b)
+    evidence = await receipt(ctx, payload, brief, source)
+  }
+  const outcome = attempt ? b.outcome : !evidence ? 'unmatched' : evidence.confidence
+  const mode = attempt ? 'attempt' : evidence ? 'fact' : 'attempt'
+  const state = attempt ? 'coverage' : evidence ? 'matched' : 'private lead'
+  const reason = attempt
+    ? 'Search ended without a usable passage.'
+    : evidence
+      ? 'Test the date, the subject and the stage in an independent account.'
+      : 'The server could not reproduce the passage.'
+  const signature = await digest(
+    JSON.stringify([
+      'campaign-v1',
+      qn,
+      ...(evidence
+        ? ['citation', evidence.document]
+        : attempt
+          ? ['attempt', task.lane, outcome]
+          : ['unchecked', task.task]),
+    ]),
+  )
+  const passage = evidence ? await digest(JSON.stringify([evidence.source, '', evidence.fingerprint])) : null
+  const note = uuid()
+  const privateJSON = JSON.stringify({
+    kind: mode,
+    assignment: b.assignment,
+    outcome,
+    qualification: b.qualification || null,
+    excerpt: evidence ? b.excerpt.trim() : '',
+    url: evidence?.citation || null,
+    reason,
+    route: task.lane,
+    checked: !!evidence,
+  })
+  const time = Date.now()
+  const ok = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
+    JOIN campaign_assignments a ON a.task=t.id WHERE t.id=? AND t.run=? AND t.finished IS NULL
+    AND r.stopped=0 AND a.expires>? AND r.expires>? AND a.stamp=?`
+  const guard = [task.task, r.id, time, time, task.stamp]
+  const batch = []
+  if (evidence) {
+    batch.push(
+      q(
+        `INSERT OR IGNORE INTO coast_sources(id,record,archive)
+      SELECT ?,?,? WHERE EXISTS(${ok})`,
+        evidence.source,
+        evidence.citation,
+        evidence.archive,
+        ...guard,
+      ),
+      q(
+        `INSERT OR IGNORE INTO coast_passages(id,source,fingerprint,sequences)
+      SELECT ?,?,?,? WHERE EXISTS(${ok})`,
+        passage,
+        evidence.source,
+        evidence.fingerprint,
+        evidence.sequences,
+        ...guard,
+      ),
+    )
+  }
+  const values = [
+    note,
+    task.task,
+    'campaign',
+    payload,
+    time,
+    state,
+    mode,
+    passage,
+    evidence?.citation || null,
+    null,
+    evidence ? 'mention' : null,
+    null,
+    null,
+    evidence ? brief.vessel : null,
+    reason,
+    attempt ? b.outcome : evidence ? 'found' : 'partial',
+    signature,
+    privateJSON,
+  ]
+  batch.push(
+    q(
+      `INSERT OR IGNORE INTO coast_notes(id,task,retry,payload_hash,created,state,kind,passage,citation,origin,event,event_date,craft,name,gap,outcome,dedup,private_json)
+ SELECT ${values.map(() => '?').join()} WHERE EXISTS(${ok})`,
+      ...values,
+      ...guard,
+    ),
+  )
+  if (evidence)
+    batch.push(
+      q(
+        `INSERT INTO campaign_receipts(note,question,document,series,event,confidence,method,version,content,quote,overlap,claims)
+    SELECT id,?,?,?,?,?,?,?,?,?,?,? FROM coast_notes WHERE id=? AND task=?`,
+        qn,
+        evidence.document,
+        evidence.series,
+        evidence.event,
+        evidence.confidence,
+        evidence.method,
+        evidence.version,
+        evidence.content,
+        evidence.quote,
+        evidence.overlap,
+        JSON.stringify(evidence.claims),
+        note,
+        task.task,
+      ),
+    )
+  if (attempt)
+    batch.push(
+      q(
+        `INSERT INTO campaign_attempts(task,question,route,outcome,at,note)
+     SELECT task,?,?,?,?,id FROM coast_notes WHERE id=? AND task=?`,
+        qn,
+        task.lane,
+        outcome,
+        time,
+        note,
+        task.task,
+      ),
+    )
+  batch.push(
+    q(
+      `INSERT INTO campaign_reports(task,note,payload,outcome,completed)
+    SELECT task,id,?,?,? FROM coast_notes WHERE id=? AND task=?`,
+      payload,
+      outcome,
+      time,
+      note,
+      task.task,
+    ),
+    q(
+      `UPDATE coast_tasks SET finished=?,outcome=?,gap=?,report_hash=?
+   WHERE id=? AND finished IS NULL AND EXISTS(SELECT 1 FROM campaign_reports WHERE task=coast_tasks.id AND note=?)`,
+      time,
+      attempt ? b.outcome : evidence ? 'found' : 'partial',
+      reason,
+      payload,
+      task.task,
+      note,
+    ),
+  )
+  if (settings.share && (evidence || attempt)) batch.push(publish(ctx, note, r.person))
+  const changes = await env.DB.batch(batch)
+  const result = await statusFor(ctx, task.task, payload, !changes.at(-1).meta.changes)
+  check(result, 'Assignment stopped, expired or unavailable. No new publication.', 409)
+  return data(result)
+}
+
+async function mine(ctx) {
+  const { b, all, person, data, check } = ctx
+  allowed(ctx, ['cursor'])
+  const cursor = b.cursor ?? Date.now() + 1
+  check(Number.isSafeInteger(cursor) && cursor > 0, 'Invalid cursor.')
+  const notes = await all(
+    `SELECT n.id,c.brief,c.vessel,c.year,k.id search,n.created,n.citation,n.state,n.private_json,
+  x.confidence,x.claims,x.series,p.rule,p.points,k.expires,
+  EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=n.id) shared,
+  EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=n.id) visible
+  FROM runs k JOIN coast_tasks t ON t.run=k.id JOIN campaign_cases c ON c.question=t.question
+  JOIN coast_notes n ON n.task=t.id LEFT JOIN campaign_receipts x ON x.note=n.id
+  LEFT JOIN recognition_awards p ON p.item=n.id AND p.slot GLOB 'campaign:*'
+  WHERE k.person=? AND n.created<? ORDER BY n.created DESC,n.id DESC LIMIT 51`,
+    person.id,
+    cursor,
+  )
+  const active = await all(
+    `SELECT k.id,k.started,k.expires,k.allowance,p.share,s.subject,s.area,
+  (SELECT count(*) FROM coast_tasks t WHERE t.run=k.id AND t.finished IS NOT NULL) completed
+  FROM runs k JOIN preferences p ON p.run=k.id JOIN campaign_scopes s ON s.run=k.id
+  WHERE k.person=? AND k.stopped=0 AND k.expires>? ORDER BY k.started DESC LIMIT 4`,
+    person.id,
+    Date.now(),
+  )
+  return data({
+    sessions: active,
+    notes: notes
+      .slice(0, 50)
+      .map(({ private_json, claims, ...n }) => ({
+        ...n,
+        claims: claims && JSON.parse(claims),
+        details: JSON.parse(private_json),
+        canPublish: ['matched', 'coverage'].includes(n.state),
+      })),
+    cursor: notes.length > 50 ? notes[49].created : null,
+  })
+}
+async function visibility(ctx) {
+  const { b, check, data, person, one, run } = ctx
+  allowed(ctx, ['id', 'share'])
+  check(
+    typeof b.id === 'string' && /^[a-f0-9]{32}$/.test(b.id) && typeof b.share === 'boolean',
+    'Choose a citation and sharing preference.',
+  )
+  const owned = await one(
+    `SELECT 1 FROM campaign_reports c JOIN coast_tasks t ON t.id=c.task
+    JOIN runs r ON r.id=t.run WHERE c.note=? AND r.person=?`,
+    b.id,
+    person.id,
+  )
+  check(owned, 'No such receipt.', 404)
+  if (b.share) await publish(ctx, b.id, person.id).run()
+  else await run('DELETE FROM coast_publications WHERE note=?', b.id)
+  const row = await one(
+    `SELECT EXISTS(SELECT 1 FROM coast_publications WHERE note=?) shared,
+  EXISTS(SELECT 1 FROM coast_visible WHERE id=?) visible`,
+    b.id,
+    b.id,
+  )
+  check(!b.share || row.shared, 'Only matched passages and bounded search outcomes can be shared.', 409)
+  return data({ shared: !!row.shared, visible: !!row.visible })
+}
+async function queue(ctx) {
+  const { query, data, check, all } = ctx
+  const area = query.get('area'),
+    take = Number(query.get('limit') || 12)
+  check(
+    [...query].every(([k]) => ['area', 'limit'].includes(k)) &&
+      Number.isInteger(take) &&
+      take > 0 &&
+      take <= 24,
+    'Choose a region and a limit from 1 to 24.',
+  )
+  const deck = await deckFor(ctx, { area }, null)
+  const priority = deck.slice(0, take)
+  if (!priority.length) return data({ area, questions: [], busy: true })
+  const records = await ctx.env.DOCUMENT_INDEX.prepare(
+    `SELECT o.key,s.name,s.year,s.craft,o.type,o.priority FROM opportunity o
+  JOIN subject s ON s.id=o.subject WHERE o.key IN (SELECT value FROM json_each(?))`,
+  )
+    .bind(JSON.stringify(priority.map((x) => x.key)))
+    .all()
+  const subjects = new Map(records.results.map((x) => [x.key, x]))
+  const totals = await all(
+    `SELECT c.brief,p.* FROM campaign_cases c JOIN campaign_progress p ON p.question=c.question
+  WHERE p.citations+p.attempts>0 AND c.brief IN(SELECT value FROM json_each(?))`,
+    JSON.stringify(priority.map((x) => x.key)),
+  )
+  const stats = new Map(totals.map((p) => [p.brief, p]))
+  return data({
+    area,
+    questions: priority.map((row) => {
+      const p = stats.get(row.key)
+      return {
+        ...subjects.get(row.key),
+        path: link(row.key),
+        purpose: direction({ focus: row.type }, p),
+        revision: p?.revision || 0,
+        citations: p?.citations || 0,
+        checked: p?.checked || 0,
+        attempts: p?.attempts || 0,
+      }
+    }),
+    policy: conditions,
+    checks: !!dailyLimit(ctx.env),
+  })
+}

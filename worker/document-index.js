@@ -63,7 +63,7 @@ function fold(name) {
     .trim()
     .replace(/^(ss|rms|mv|hms|uss|sv|fv|s s|m v) /, '')
 }
-function dbReader(db) {
+export function dbReader(db) {
   const query = (sql, vars) => (vars.length ? db.prepare(sql).bind(...vars) : db.prepare(sql))
   return {
     all: async (sql, ...vars) => (await query(sql, vars).all()).results,
@@ -157,7 +157,7 @@ function subject(r) {
     opportunities: jobs + '?ship=' + r.slug,
   }
 }
-async function bySubject(db, ids) {
+export async function bySubject(db, ids) {
   const vars = marks(ids)
   const records = await db.all('SELECT * FROM subject WHERE id IN (' + vars + ')', ...ids)
   const found = new Map(records.map((r) => [r.id, { ...subject(r), citations: [], readings: [] }]))
@@ -483,7 +483,7 @@ async function draw(db, select, source, where, values, broad) {
   return db.all(select + where + ' LIMIT 1 OFFSET ?', ...values, Math.floor(Math.random() * n))
 }
 
-async function opportunities(db, url, id) {
+export async function opportunities(db, url, id) {
   const random = id === 'random'
   const keys = [
     'type',
@@ -543,6 +543,7 @@ async function opportunities(db, url, id) {
     return {
       id: r.key,
       url: jobs + '/' + r.key,
+      ...(known.kind === 'catalog' && known.year ? { campaign: '/campaign/' + r.key } : {}),
       type: r.type,
       priority: r.priority,
       difficulty: r.difficulty,

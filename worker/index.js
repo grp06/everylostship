@@ -1,3 +1,4 @@
+import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
@@ -244,6 +245,13 @@ async function api(req, env, path) {
     check(!bound || bound === new URL(req.url).origin, 'Origin mismatch.', 403)
   if (req.method === 'GET' && path.startsWith('/api/community/'))
     return community({ req, path, query: new URL(req.url).searchParams, data, check, one, all, digest })
+  const voyage = (context) =>
+    campaign({ path, data, check, clean, sourceURL, digest, uuid, one, all, q, run, env, ...context })
+  if (req.method === 'GET' && path.startsWith('/api/campaign/')) {
+    const result = await voyage({ query: new URL(req.url).searchParams })
+    result.headers.set('access-control-allow-origin', '*')
+    return result
+  }
   const pilot = (context) =>
     coast({ path, data, check, clean, sourceURL, digest, uuid, one, all, q, run, env, ...context })
   if (req.method === 'GET' && path.startsWith('/api/coast/')) {
@@ -373,6 +381,7 @@ async function api(req, env, path) {
     const current = await one('SELECT * FROM work WHERE run=? AND finished IS NULL', r.id)
 
     const settings = await one('SELECT * FROM preferences WHERE run=?', r.id)
+    if (settings?.mode === 'campaign') return voyage({ b, r, settings })
     if (settings?.mode.startsWith('coast-')) return pilot({ b, r, settings })
     const shipID = current ? current.mission.slice(0, current.mission.lastIndexOf(':')) : r.ship
     let catalogCase = catalogShip(shipID) ? await subject(env, shipID) : null
@@ -616,6 +625,7 @@ async function api(req, env, path) {
   if (path === '/api/community/me/notifications/read') return acknowledge({ person, b, check, run, data })
   if (path === '/api/logbook')
     return journal({ b, person, one, all, data, check, t, sourceChecks: !!dailyLimit(env) })
+  if (path.startsWith('/api/campaign/')) return voyage({ b, person })
   if (path.startsWith('/api/coast/')) return pilot({ b, person })
   if (path === '/api/contribute') {
     const prepare = () => manual(env, person, { ...b }, { check, clean, digest, sourceURL, data, one })

@@ -21,7 +21,7 @@ export async function sourcePolicy(ctx, anchors) {
 }
 // Parallel returns visible text as Markdown. Preserve words, including
 // linked text, without treating markup destinations as source quotations.
-const fold = (s) =>
+export const fold = (s) =>
   s
     .replace(/\[([^\]\n]{1,240})\]\(https?:\/\/[^\s)]{1,1024}(?:\s+"[^"\r\n]{0,240}")?\)/gi, '$1')
     .replace(
@@ -142,7 +142,7 @@ async function verify(env, url, excerpt, inspect) {
   }
 }
 
-function foldMarkdown(text) {
+export function foldMarkdown(text) {
   // A single newline can be a soft break in an archival transcript. Keep
   // headings, lists, block quotes, table rows and separate paragraphs apart.
   return text

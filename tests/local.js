@@ -19,6 +19,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/archive.sql', 'utf8'))
   db.exec(readFileSync('worker/recognition.sql', 'utf8'))
   db.exec(readFileSync('worker/peer.sql', 'utf8'))
+  db.exec(readFileSync('worker/campaign.sql', 'utf8'))
   return {
     db,
     fixtureAuth: 'legacy-test',
@@ -28,7 +29,7 @@ export function database(filename = ':memory:') {
         bind(...a) {
           return {
             first: () => st.get(...a),
-            run: () => ({ meta: st.run(...a) }),
+            run: () => st.columns().length ? { results: st.all(...a), meta: { changes: 0 } } : { meta: st.run(...a) },
             all: () => ({ results: st.all(...a) }),
           }
         },

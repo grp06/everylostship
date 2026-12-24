@@ -392,7 +392,7 @@ const live = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
 const targetGuard = `(n.kind!='link' OR
  (SELECT COUNT(*) FROM coast_visible v WHERE v.id IN (n.lhs,n.rhs)
     AND (v.id=n.rhs OR v.question=t.question) AND v.kind='fact')=2)`
-function publish(ctx, id, owner) {
+export function publish(ctx, id, owner) {
   return ctx.q(
     `INSERT OR IGNORE INTO coast_publications(note)
     SELECT n.id FROM coast_notes n JOIN coast_tasks t ON t.id=n.task JOIN runs r ON r.id=t.run
