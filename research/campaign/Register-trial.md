@@ -28,3 +28,20 @@ The attribution appears on every pointer. See the [Nova Scotia publication](http
 - Run `python3 -B research/campaign/registers.py SOURCE_DIR --audit` against the two licensed inputs and the expanded document index. The script checks each input and each public gzip against the pinned edition digests.
 - Review the [70 answers](museum-readings.json) with `node --test tests/campaign-register.test.js`. The original isolated packet journal is external. With those receipt files and the matching original edition, `python3 -B research/campaign/register-score.py PRIVATE_PACKETS SOURCE_DIR/extras/ns.csv` rebuilds the paired readings.
 - The [paired field probe](paired-registers.json) takes five of five published typed records with explicit broad context and seven other correctly transcribed, previously unassigned dates ordered by SHA-256 of `catalog-probe/` plus key. Attempt a new unprimed search and a search with the informed public brief on each ship. Count actual checks against independently written reporting separately from mere discoveries and repeated register entries. Each assignment has up to three Parallel Advanced searches and two page opens. Keep failures and copied material in the denominator. No prediction of general yield follows from this purposive selection.
+
+### Field results
+
+An isolated run of each of the 24 live filing volunteers completed. The first pair comprised one informed reader and one vessel/year-only reader in two empty databases. They both located [the same published appellate opinion](https://www.courtlistener.com/opinion/1544687/publicover-v-alcoa-s-s-co/). The two private excerpts overlapped. They describe two ships, and the day appears in a different sentence from the named ship. The reproduced passage carries no typed claim, corroboration or credit. External readers could not make a deposit of invented details or change the date. No second independent document was on file.
+
+| Result | Vessel and year | With register pointer |
+| --- | ---: | ---: |
+| Successful Parallel Advanced searches | 35 | 34 |
+| Page requests including reuse | 11 | 10 |
+| At least one readable extract | 9/12 | 8/12 |
+| No record filed | 10/12 | 10/12 |
+| Unclear or cannot quote | 1/12 | 1/12 |
+| Server reopened and matched actual passage | 1/12 | 1/12 |
+| Checked events and points | 0 | 0 |
+| Replay and visibility checks completed | 12/12 | 12/12 |
+
+There were 16 fresh extracts and five reuses across both groups. The registers help with inspection. These trials offer no measurable case for sending a broad second wave of agents with the same sources. We should help readers already holding a relevant page distinguish who acted, when and what event a document actually states. Each request went through the same assignment, publication, retry and withdrawal paths as the web client, using the test fixture. The [private journal checker](register-field.mjs) verifies the workflow and the two receipts against the archived provider bytes. No search text is required to use the research pointer.
