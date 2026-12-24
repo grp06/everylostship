@@ -188,7 +188,7 @@ export function issueSummary(brief, readings, attempts) {
           : areaNeeded
             ? 'Look for incident wording that names the water or broad land area directly. A departure, route, search area or rescue is insufficient.'
             : anchor.length
-              ? 'Check the next missing stage or field in the sequence.'
+              ? 'Find out what happened after the first recorded incident. Check for a dated rescue, recovery or final loss in a separate account.'
               : Object.keys(fields).length
                 ? 'Test the reported day and incident against a different publication.'
                 : attempts.length
@@ -205,7 +205,10 @@ export function issueSummary(brief, readings, attempts) {
   }
 }
 
-export async function evidenceFor(ctx, question, limit = 40) {
+export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
+  const after = cursor ? ' AND (s.item IS NOT NULL,r.seq)<(?,?)' : ''
+  const params = cursor ? [cursor.checked, cursor.seq] : []
+
   // A single read snapshot covers membership and totals even on a live question.
   const [head, raw, rows, efforts] = await ctx.env.DB.batch([
     ctx.q('SELECT * FROM campaign_progress WHERE question=?', question),
@@ -216,13 +219,14 @@ export async function evidenceFor(ctx, question, limit = 40) {
    FROM campaign_public r JOIN contributor_handles h ON h.person=r.person
    JOIN people u ON u.id=r.person LEFT JOIN campaign_support s ON s.item=r.note
    LEFT JOIN recognition_awards a ON a.item=r.note AND a.slot GLOB 'campaign:*'
-   WHERE r.question=? ORDER BY counted DESC,r.seq DESC LIMIT ?`,
+   WHERE r.question=?${after} ORDER BY counted DESC,r.seq DESC LIMIT ?`,
       question,
-      limit,
+      ...params,
+      limit + 1,
     ),
     ctx.q(
       `SELECT field,value,sum(counted) votes,count(*) n FROM campaign_fields
-    WHERE question=? GROUP BY field,value ORDER BY field,value LIMIT 300`,
+    WHERE question=? GROUP BY field,value ORDER BY sum(counted) DESC,field,value LIMIT 301`,
       question,
     ),
     ctx.q(
@@ -237,7 +241,7 @@ export async function evidenceFor(ctx, question, limit = 40) {
     count: x.n,
     lastDay: new Date(x.latest).toISOString().slice(0, 10),
   }))
-  const citations = raw.results.map((row) => ({
+  const citations = raw.results.slice(0, limit).map((row) => ({
     id: row.note,
     url: row.citation,
     publisher: new URL(row.citation).hostname,
@@ -277,18 +281,53 @@ export async function evidenceFor(ctx, question, limit = 40) {
     contributor: { handle: row.handle, name: row.byline, profile: '/community.html?profile=' + row.handle },
     contribution: '/api/community/contribution/' + row.note,
   }))
-  return { p, readings: rows.results, citations, attempts }
+  const tail = raw.results[limit - 1]
+  const continuation =
+    raw.results.length > limit ? [p?.revision || 0, tail.counted, tail.seq].join(':') : null
+  return {
+    p,
+    readings: rows.results.slice(0, 300),
+    citations,
+    attempts,
+    continuation,
+    overflow: rows.results.length > 300,
+  }
+}
+
+export async function citationPage(ctx) {
+  const { query, check, data } = ctx
+  const key = query.get('key'),
+    m = /^([1-9]\d{0,14}):([01]):([1-9]\d{0,14})$/.exec(query.get('after'))
+  check([...query].length === 2 && m && key, 'Use a question and the continuation from its current reading.')
+  await loadBrief(ctx, key)
+  const page = await evidenceFor(ctx, questionID(key), 60, { checked: +m[2], seq: +m[3] })
+  check(page.p?.revision === +m[1], 'This record changed. Refresh it before continuing.', 409)
+  return data({ citations: page.citations, revision: page.p.revision, after: page.continuation })
 }
 
 export async function overview(ctx, brief) {
-  const { p, readings, citations, attempts } = await evidenceFor(ctx, questionID(brief.key), 60)
-  const status = issueSummary(brief, readings, attempts)
+  const { p, readings, citations, attempts, continuation, overflow } = await evidenceFor(
+    ctx,
+    questionID(brief.key),
+    60,
+  )
+  const status = issueSummary(brief, overflow ? [] : readings, attempts)
+  // Never infer agreement from a truncated group. Direct the next
+  // contributor to the primary documents until the full reading fits.
+  if (overflow) {
+    status.next = 'Too many distinct readings to summarize safely. Compare the original documents.'
+    status.disputed = !!p?.disputed
+    status.firstGap = 'compare readings'
+    status.precautions.push({ type: 'summary limit', message: status.next })
+  }
   return {
     id: brief.key,
     url: '/api/campaign/brief?key=' + brief.key,
     record: link(brief.key),
     brief,
     revision: p?.revision || 0,
+    checks: !!dailyLimit(ctx.env),
+    after: continuation,
     checked: p?.checked || 0,
     sourceCount: p?.citations || 0,
     outstanding: status.firstGap,
@@ -372,7 +411,7 @@ export async function briefForTask(ctx, task) {
     ...(task.blind || inquiryFor(known) ? [inquiryInstructions()] : []),
     'For prose, quote a single complete sentence as printed, with the exact catalog vessel name, the year and an incident verb together. Prefer an explicit calendar day, one incident verb and a broad incident region. Keep surrounding rescue or voyage details in the source. Try an exact date search in public archives where needed. Spell out the craft when the document does. Avoid coordinates, directions, wreck IDs and sensitive personal data.',
     'Distinguish grounding, collision, foundering, rescue, later loss and a date of publication. A destination, a registry, the home of a survivor or a later rescue is never a loss location. Avoid a second incident, another ship or uncertainty in the selected sentence.',
-    'File just the strongest record. If none is usable, report one concrete search outcome. One retrieval per assignment. Allow time to retry the same request. No routine reviewer will complete missing information.',
+    'File just the strongest record. If none is usable, report one concrete search outcome. One retrieval per assignment. For a slow response, retry only the same request. If another copy is in progress, wait a minute before retrying. No routine reviewer will complete missing information.',
   ]
   return data({
     done: false,

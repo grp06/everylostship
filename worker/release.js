@@ -191,6 +191,8 @@ export default {
     if (env.STAGING_HOST === host && env.ARCHIVE_KEY)
       ctx.waitUntil(env.DB.prepare('DELETE FROM archive_searches WHERE expires<=?').bind(Date.now()).run())
     if (env.STAGING_HOST === host)
+      ctx.waitUntil(env.DB.prepare('DELETE FROM campaign_intake WHERE expires<=?').bind(Date.now()).run())
+    if (env.STAGING_HOST === host)
       ctx.waitUntil(
         env.DB.prepare('DELETE FROM ops_metrics WHERE hour<?')
           .bind(Math.floor(Date.now() / 3600000) - 24 * 30)

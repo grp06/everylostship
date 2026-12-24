@@ -193,6 +193,8 @@ test('an assignment stamp authorizes only that assignment, only one final body s
     await a.file(body, 400)
   assert.deepEqual(counts, {})
   const responses = await Promise.all(Array.from({ length: 50 }, () => a.file(quote())))
+  assert.equal(counts[paper], 1)
+  assert.equal(n('campaign_intake'), 0)
   assert.equal(new Set(responses.map((x) => x.id)).size, 1)
   assert.equal(responses.filter((x) => !x.replay).length, 1)
   assert.equal(n('campaign_reports'), 1)
@@ -487,4 +489,39 @@ test('a reader who first found a mirror can still produce the independent check.
     [original.id, c.id].sort(),
   )
   verify()
+})
+
+test('an expired fetch cannot overwrite a later answer or create a spare citation', async (t) => {
+  const { start, articles, html, n, db, brief, counts } = await environment(t)
+  const a = await start('renew')
+  const { resolve: arrive, promise: pending } = Promise.withResolvers()
+  const { resolve: resume, promise: unblock } = Promise.withResolvers()
+  articles.set(paper, async () => {
+    arrive()
+    await unblock
+    return html(first)
+  })
+  const late = a.file(quote(), 409)
+  await pending
+  try {
+    assert.equal(n('campaign_intake'), 1)
+    await a.file({ outcome: 'ocr' }, 409)
+    await a.file(quote(journal, second), 409)
+    assert.equal(counts[journal], undefined)
+    assert.equal(n('campaign_reports'), 0)
+    db.prepare('update campaign_intake set expires=? where task=?').run(0, a.plan.assignment)
+    const won = await a.file(quote(journal, second))
+    assert.ok(won.counted)
+    assert.equal(n('campaign_intake'), 0)
+  } finally {
+    resume()
+  }
+  await late
+  assert.equal(n('campaign_reports'), 1)
+  assert.equal(n('campaign_receipts'), 1)
+  assert.equal(n('coast_sources'), 1)
+  const record = await brief()
+  assert.equal(record.sourceCount, 1)
+  assert.equal(record.citations[0].url, journal)
+  assert.ok(!JSON.stringify(record).includes(paper))
 })

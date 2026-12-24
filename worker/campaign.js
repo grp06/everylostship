@@ -1,6 +1,7 @@
 import { library, questionID, keyBySlug, fromLibrary, priorityDeck, link } from './campaign-index.js'
 import {
   briefForTask,
+  citationPage,
   issueSummary,
   overview,
   direction,
@@ -343,6 +344,8 @@ export async function campaign(ctx) {
       const brief = await loadBrief(ctx, key)
       return data(await overview(ctx, brief))
     }
+    if (path === '/api/campaign/citations') return citationPage(ctx)
+    if (path === '/api/campaign/recent') return recent(ctx)
     if (path === '/api/campaign/queue') return queue(ctx)
   }
   if (person && path === '/api/campaign/start') return start(ctx)
@@ -444,12 +447,17 @@ export async function statusFor(ctx, task, payload, duplicate) {
 }
 
 async function file(ctx) {
-  const { one, b, r, settings, check, data, digest, env, q, uuid } = ctx
+  const { one, b, r, check, data, digest, uuid } = ctx
   assertShape(ctx)
   const payload = await digest(canonical(b))
   const prior = await statusFor(ctx, b.assignment, payload, true)
   if (prior) return data(prior)
   const task = await one(active, r.id)
+  if (!task || task.task !== b.assignment) {
+    // A concurrent commit can fall between the first lookup and this read.
+    const saved = await statusFor(ctx, b.assignment, payload, true)
+    if (saved) return data(saved)
+  }
   const now = Date.now()
   check(
     task && task.task === b.assignment && task.stamp === b.stamp && task.expires > now,
@@ -457,16 +465,66 @@ async function file(ctx) {
     409,
   )
   const brief = JSON.parse(task.snapshot)
+  // Validate without holding a lease or opening anything. Each isolate can
+  // serve unrelated readers and each database can have several isolates.
+  const source = b.outcome || b.section ? null : preparedSource(ctx, brief, b)
+  const owner = uuid()
+  const held = await ctx.run(
+    `INSERT INTO campaign_intake(task,owner,payload,expires)
+     SELECT a.task,?,?,? FROM campaign_assignments a JOIN coast_tasks t ON t.id=a.task
+     JOIN runs r ON r.id=t.run WHERE a.task=? AND t.run=? AND a.stamp=?
+     AND t.finished IS NULL AND r.stopped=0 AND a.expires>? AND r.expires>?
+     ON CONFLICT(task) DO UPDATE SET owner=excluded.owner,payload=excluded.payload,expires=excluded.expires
+     WHERE campaign_intake.expires<=?`,
+    owner,
+    payload,
+    now + 60000,
+    b.assignment,
+    r.id,
+    b.stamp,
+    now,
+    now,
+    now,
+  )
+  if (!held.meta.changes) {
+    // An exact delivery racing a final commit may receive its original answer.
+    // Bound polling tightly so an unavailable publisher cannot occupy a Worker.
+    const lease = await one('SELECT payload FROM campaign_intake WHERE task=?', b.assignment)
+    if (lease?.payload === payload) {
+      for (const wait of [55, 155, 350, 680]) {
+        await new Promise((done) => setTimeout(done, wait))
+        const saved = await statusFor(ctx, b.assignment, payload, true)
+        if (saved) return data(saved)
+      }
+    } else {
+      const saved = await statusFor(ctx, b.assignment, payload, true)
+      if (saved) return data(saved)
+    }
+    check(
+      false,
+      'Another filing is in progress or this assignment stopped. Retry the identical request in a minute. Check My log if needed.',
+      409,
+    )
+  }
+  try {
+    const evidence = b.outcome
+      ? null
+      : b.section
+        ? await inquiryReceipt(ctx, brief, b)
+        : await receipt(ctx, payload, brief, source)
+    return await recordFile(ctx, task, brief, payload, evidence, owner)
+  } catch (error) {
+    // A failed parser or D1 batch leaves the task open for a corrected request.
+    // A missing cleanup is bounded by the short lease. A replacement owns itself.
+    await ctx.run('DELETE FROM campaign_intake WHERE task=? AND owner=?', task.task, owner).catch(() => {})
+    throw error
+  }
+}
+
+async function recordFile(ctx, task, brief, payload, evidence, owner) {
+  const { b, r, settings, check, data, digest, env, q, uuid } = ctx
   const qn = task.question
   const attempt = !!b.outcome
-  let evidence = null
-  if (!attempt) {
-    if (b.section) evidence = await inquiryReceipt(ctx, brief, b)
-    else {
-      const source = preparedSource(ctx, brief, b)
-      evidence = await receipt(ctx, payload, brief, source)
-    }
-  }
   const outcome = attempt ? b.outcome : !evidence ? 'unmatched' : evidence.confidence
   const mode = attempt ? 'attempt' : evidence ? 'fact' : 'attempt'
   const state = attempt ? 'coverage' : evidence ? 'matched' : 'private lead'
@@ -502,8 +560,9 @@ async function file(ctx) {
   const time = Date.now()
   const ok = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
     JOIN campaign_assignments a ON a.task=t.id WHERE t.id=? AND t.run=? AND t.finished IS NULL
-    AND r.stopped=0 AND a.expires>? AND r.expires>? AND a.stamp=?`
-  const guard = [task.task, r.id, time, time, task.stamp]
+    AND r.stopped=0 AND a.expires>? AND r.expires>? AND a.stamp=?
+    AND EXISTS (SELECT 1 FROM campaign_intake i WHERE i.task=t.id AND i.owner=? AND i.expires>?)`
+  const guard = [task.task, r.id, time, time, task.stamp, owner, time]
   const batch = []
   if (evidence) {
     batch.push(
@@ -609,8 +668,9 @@ async function file(ctx) {
     ),
   )
   if (settings.share && (evidence || attempt)) batch.push(publish(ctx, note, r.person))
+  batch.push(q('DELETE FROM campaign_intake WHERE task=? AND owner=?', task.task, owner))
   const changes = await env.DB.batch(batch)
-  const result = await statusFor(ctx, task.task, payload, !changes.at(-1).meta.changes)
+  const result = await statusFor(ctx, task.task, payload, !changes.at(-2).meta.changes)
   check(result, 'Assignment stopped, expired or unavailable. No new publication.', 409)
   return data(result)
 }
@@ -725,4 +785,15 @@ async function queue(ctx) {
     policy: conditions,
     checks: !!dailyLimit(ctx.env),
   })
+}
+
+// Progress, timestamps and revisions derive only from the public projection.
+// Do not expose blind leases, stalled private searches or notebook edits.
+async function recent({ query, data, check, all }) {
+  check(![...query].length, 'Recent citations take no parameters.')
+  const rows =
+    await all(`SELECT c.brief,c.vessel,c.year,c.focus,p.citations,p.checked,p.disputed,p.backed,p.updated
+  FROM campaign_progress p JOIN campaign_cases c ON p.question=c.question
+  WHERE p.citations>0 ORDER BY p.updated DESC,p.question LIMIT 12`)
+  return data({ records: rows.map(({ brief, ...x }) => ({ ...x, path: link(brief) })) })
 }
