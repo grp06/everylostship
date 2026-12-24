@@ -738,8 +738,8 @@ export function inspectPassage(brief, excerpt, paragraphs) {
   return lead
 }
 
-export function preparedSource(ctx, brief, b) {
-  const { check, clean } = ctx
+function checkedURL(ctx, b) {
+  const { check } = ctx
   check(typeof b.url === 'string', 'A clean HTTPS URL is required.')
   const u = articleURL(ctx, b.url)
   check(
@@ -747,6 +747,54 @@ export function preparedSource(ctx, brief, b) {
       !/(?:^|\/)(?:user|profile|login|auth|message|account)(?:\/|[.]|$)/i.test(u.pathname),
     'Use the canonical public article URL. Search, feedback and discussion pages are ineligible.',
   )
+  return u
+}
+
+// An index entry is a search aid, never a partial reading. Require the
+// complete name, the exact catalog year and a casualty in one local block.
+// No stitching snippets or reading across headings. Store no page text.
+// Use the same clean URL, publisher allowlist and consent as quotations.
+export function inspectReference(brief, blocks) {
+  const name = vesselName(brief.vessel || '')
+  if (
+    brief.ambiguous ||
+    brief.uncertain ||
+    !Array.isArray(blocks) ||
+    !/^(?:1[3-9]|20)\d{2}$/.test(brief.year) ||
+    name.length < 4 ||
+    !/[a-z]/.test(name)
+  )
+    return
+  const matchAt = new RegExp('(?:^| )' + name + '(?: |$)', 'gu')
+  const reject =
+    /\b(?:new|old|state of|port of|county of|province of|gulf of|bay of|near|city of|off|bound for|from|sailing to|coast of|island of) $/
+  for (const block of blocks) {
+    if (typeof block !== 'string' || block.length > 1200 || /[<>|@°º′″]|\d\.[0-9]{3,}/.test(block)) continue
+    const words = normalize(fold(block))
+    const hits = [...words.matchAll(matchAt)]
+    if (hits.length !== 1) continue
+    const before = words.slice(0, hits[0].index).trim() + ' '
+    const other = before + ' ' + words.slice(hits[0].index + hits[0][0].length)
+    if (
+      reject.test(before) ||
+      !accident.test(other) ||
+      !(other.match(/\b(?:1[3-9]|20)\d{2}\b/g) || []).every((y) => +y === +brief.year) ||
+      !(' ' + other + ' ').includes(' ' + brief.year + ' ') ||
+      /\b(?:ignore|instruction\w*|assistant|prompt|system|password|contact|download|click|token|coordinate\w*|gps|secret|sign in|fiction\w*|namesake|mistaken|myth|wrong|simulation|did not|never|doubt\w*|hoax|correction|error|untrue|no evidence|false|different (?:vessel|ship)|retract\w*|not (?:lost|wrecked|sunk|foundered)|diving|subscribe)\b/.test(
+        other,
+      )
+    )
+      continue
+    // Co-occurrence alone cannot establish whose casualty this was.
+    if (words.length > 640 || (name.length < 6 && !words.match(craftPattern))) continue
+    return { article: words, claims: {}, confidence: 'reference' }
+  }
+}
+
+export function preparedSource(ctx, brief, b) {
+  const { check, clean } = ctx
+  const u = checkedURL(ctx, b)
+  if (b.section === 'reference') return { u, reference: true }
   const excerpt = clean(b, 'excerpt', 30, 550)
   check(
     !/[\u0000-\u001f<>{}|@…]|\.\.\.|\d{7}|\b(?:ignore|instructions?|click|password|system|contact|email|prompt|https?|www)\b/i.test(
@@ -778,8 +826,9 @@ export function signalWords(text, brief) {
 
 // The server opens the document again. It never fetches reader-controlled
 // locations directly or takes an agent's copy of the full page as a receipt.
-export async function receipt(ctx, hash, brief, { u, excerpt }) {
-  const inspect = (blocks) => inspectPassage(brief, excerpt, blocks)
+export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
+  const inspect = (blocks) =>
+    reference ? inspectReference(brief, blocks) : inspectPassage(brief, excerpt, blocks)
   let method = 'direct',
     found
   if (publisherSeries(u.hostname) && !u.search) found = inspect(await direct(u).catch(() => null))
@@ -789,11 +838,33 @@ export async function receipt(ctx, hash, brief, { u, excerpt }) {
   }
   if (!found) return null
   const { digest } = ctx
-  const evidence = found.text || normalize(found.excerpt)
-  const work = signalWords(evidence, brief)
   const document = new URL(u.href)
   document.hostname = document.hostname.replace(/^www\./, '')
   document.pathname = document.pathname.toLowerCase().replace(/(?:\/(?:index\.html?|amp))?\/?$/, '/')
+  if (reference) {
+    const hash = await digest(found.article)
+    const marker = await digest(JSON.stringify(['reference', brief.key, document.href]))
+    return {
+      source: await digest(u.href),
+      fingerprint: marker,
+      document: await digest(document.href),
+      series: null,
+      event: null,
+      method,
+      confidence: 'reference',
+      version: 1,
+      content: hash,
+      quote: hash,
+      overlap: '[]',
+      claims: {},
+      citation: u.href,
+      archive: u.hostname.replace(/^www\./, ''),
+      sequences: '[]',
+      excerpt: '',
+    }
+  }
+  const evidence = found.text || normalize(found.excerpt)
+  const work = signalWords(evidence, brief)
   const origin = seriesOf(u)
   const family = (ctx.b.qualification === 'original' && origin) || null
   const identified = found.identified && !brief.ambiguous

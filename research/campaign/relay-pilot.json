@@ -1,0 +1,192 @@
+[
+  {
+    "index": 4,
+    "link": "7e1b8062df1eda73f23f82b91348ad3447fc82226f808b6efa93797272458be2",
+    "handoff": true,
+    "open": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 2,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 2,
+      "reads": 2
+    },
+    "frozen": true
+  },
+  {
+    "index": 17,
+    "link": "dbc411df3177a69882b756bff9b6c6e791d09e133bb93ce1c915444315e6deaa",
+    "handoff": true,
+    "open": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "frozen": true
+  },
+  {
+    "index": 44,
+    "link": "bc97c02fd11d2d5f7ad644746900a3cad90cd78a7bc1d1c0ffbf01fcde80546f",
+    "handoff": true,
+    "open": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 2,
+      "reads": 2
+    },
+    "frozen": true
+  },
+  {
+    "index": 46,
+    "link": "a6e9bb9d742be9ab3ccbcc4abe9d2a816fa38d52318581b72d12cd6eba1b3ca0",
+    "handoff": true,
+    "open": {
+      "outcome": "unmatched",
+      "retrieved": true,
+      "source": "68aac4b617003c3482992ad4c46e300279f021d6d9e8e4a677010cffb60921c1",
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 2,
+      "reads": 2
+    },
+    "frozen": true
+  },
+  {
+    "index": 62,
+    "link": "b80535f974301a4efbbbf62e1c337590c50baa6ae024efb6e9ea9f1424ebf8c3",
+    "handoff": true,
+    "open": {
+      "outcome": "passage",
+      "retrieved": true,
+      "source": "b80535f974301a4efbbbf62e1c337590c50baa6ae024efb6e9ea9f1424ebf8c3",
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "passage",
+      "retrieved": true,
+      "source": "b80535f974301a4efbbbf62e1c337590c50baa6ae024efb6e9ea9f1424ebf8c3",
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 1
+    },
+    "frozen": false
+  },
+  {
+    "index": 87,
+    "link": "562f7b5f97c2493f449ef49a678ed3b2fa8374f3163f561bc3bd23d01bcd4faa",
+    "handoff": true,
+    "open": {
+      "outcome": "reading",
+      "retrieved": true,
+      "source": "562f7b5f97c2493f449ef49a678ed3b2fa8374f3163f561bc3bd23d01bcd4faa",
+      "supported": false,
+      "points": 0,
+      "fields": [
+        "grounding.date",
+        "grounding.year",
+        "vessel.craft"
+      ],
+      "searches": 1,
+      "reads": 1
+    },
+    "blind": {
+      "outcome": "reading",
+      "retrieved": true,
+      "source": "562f7b5f97c2493f449ef49a678ed3b2fa8374f3163f561bc3bd23d01bcd4faa",
+      "supported": false,
+      "points": 0,
+      "fields": [
+        "grounding.date",
+        "grounding.year",
+        "vessel.craft"
+      ],
+      "searches": 1,
+      "reads": 1
+    },
+    "frozen": true
+  },
+  {
+    "index": 96,
+    "link": "644d09a11411854f072d50d387ace3405103ec549fdf99492bd075fb40d4590b",
+    "handoff": true,
+    "open": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 1,
+      "reads": 2
+    },
+    "blind": {
+      "outcome": "cannot_quote",
+      "retrieved": false,
+      "source": null,
+      "supported": false,
+      "points": 0,
+      "fields": [],
+      "searches": 2,
+      "reads": 1
+    },
+    "frozen": true
+  }
+]

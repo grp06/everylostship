@@ -61,6 +61,8 @@ function summary(r, state) {
     if (state === 'disputed') return 'The published readings disagree. Compare the stages and their sources.'
     return (
       {
+        document_link:
+          'A lead for another researcher. The document mentions the name, year and a casualty. It has no vote.',
         inquiry_link: 'The official report was located. It did not pass the checks for a dated reading.',
         library_reading:
           'One dated reading counts toward this record. Open the record for the current support behind each field.',

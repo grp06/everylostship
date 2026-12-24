@@ -537,9 +537,11 @@ function citation(where, c, opened = false) {
         ? 'Excluded from the current reading.'
         : c.status === 'unverified'
           ? 'Waiting for eligibility.'
-          : c.method === 'maib'
-            ? 'The report link matches the library. No date earned support.'
-            : 'The wording matched. This link adds no independent support.',
+          : c.confidence === 'reference'
+            ? 'The document mentions this name, year and a casualty together. They could refer to different ships. This link carries no evidence or points.'
+            : c.method === 'maib'
+              ? 'The report link matches the library. No date earned support.'
+              : 'The wording matched. This link adds no independent support.',
       'minor',
     )
   const by = el('div', entry, 'credit')
@@ -547,13 +549,20 @@ function citation(where, c, opened = false) {
   a(by, c.contributor.name || '@' + c.contributor.handle, c.contributor.profile)
   if (c.recognition) el('span', by, 'good', ' · ' + words(c.recognition.rule) + ' +' + c.recognition.points)
   const detail = el('details', entry)
-  el('summary', detail, '', 'How to check this reading')
+  el(
+    'summary',
+    detail,
+    '',
+    c.confidence === 'reference' ? 'How to check this lead' : 'How to check this reading',
+  )
   if (opened) detail.open = true
   if (c.locator) say(detail, c.locator + '. ' + (c.stageNotice || ''))
   else
     say(
       detail,
-      'Open the document and search for the vessel and year. Check the complete passage, its author and its date.',
+      c.confidence === 'reference'
+        ? 'Look up the catalog name and year. Check what happened to this particular ship and when. If you can quote the event, submit a complete sentence from the original.'
+        : 'Open the document and search for the vessel and year. Check the complete passage, its author and its date.',
     )
   if (c.attribution) {
     say(detail, c.attribution)
@@ -565,6 +574,7 @@ function citation(where, c, opened = false) {
     'muted',
   )
   if (c.proof) say(detail, 'Passage fingerprint ' + c.proof, 'digest')
+  if (c.matchedParagraph) say(detail, 'Paragraph fingerprint · ' + c.matchedParagraph, 'digest')
   a(detail, 'Public receipt', c.contribution, 'text').append(icon('go'))
 }
 async function page(r) {
@@ -724,6 +734,8 @@ function shipRecord(r) {
       say(article, 'More than one account names ' + Array.from(new Set(found)).join(', ') + '.', 'good')
   }
   say(article, r.next, 'next')
+  if (r.followUp)
+    external(article, 'Check article at ' + new URL(r.followUp.url).hostname, r.followUp.url, 'text')
   for (const w of r.precautions)
     say(
       article,
@@ -732,7 +744,7 @@ function shipRecord(r) {
       'warning',
     )
   const counts = el('div', article, 'totals')
-  const n = r.sourceCount
+  const n = r.documentCount ?? r.sourceCount
   const left = el('span', counts)
   el('strong', left, '', String(n))
   left.append(n === 1 ? ' shared source' : ' shared sources')
@@ -1068,6 +1080,9 @@ async function manual(s) {
   el('h3', p, '', job.question)
   say(p, job.method)
   say(p, job.goal, 'muted')
+  const pending = job.progress?.followUp
+  if (job.job === 'follow' && pending)
+    external(p, 'Check article at ' + new URL(pending.url).hostname, pending.url, 'text')
   if (job.excludePublishers?.length)
     say(p, 'Try a separate publisher from ' + job.excludePublishers.join(', ') + '.', 'minor')
   const more = el('details', p)
@@ -1081,6 +1096,7 @@ async function manual(s) {
     x.value = v
   }
   option('quote', 'A complete passage')
+  if (job.file.reference) option('reference', 'A document to check')
   if (job.file.section) option('occurrence', 'UK investigation date')
   option('coverage', 'A search outcome')
   function field(tag, label, hint = '') {
@@ -1138,9 +1154,11 @@ async function manual(s) {
     guide.textContent =
       mode === 'coverage'
         ? 'A search outcome can inform future assignments. It earns no points.'
-        : mode === 'occurrence'
-          ? job.file.section
-          : job.file.citation
+        : mode === 'reference'
+          ? job.file.reference
+          : mode === 'occurrence'
+            ? job.file.section
+            : job.file.citation
   }
   type.onchange = set
   set()
@@ -1157,8 +1175,8 @@ async function manual(s) {
       ...job.file.required,
       ...(type.value === 'coverage'
         ? { outcome: gap.value }
-        : type.value === 'occurrence'
-          ? { section: 'occurrence', url: url.value.trim() }
+        : ['reference', 'occurrence'].includes(type.value)
+          ? { section: type.value, url: url.value.trim() }
           : { url: url.value.trim(), excerpt: text.value.trim(), qualification: basis.value }),
     }
     send.disabled = true
@@ -1175,13 +1193,15 @@ async function manual(s) {
         'h3',
         p,
         '',
-        receipt.method === 'maib'
-          ? receipt.counted
-            ? 'Printed date checked'
-            : 'Report located'
-          : receipt.counted
-            ? 'Passage supports a reading'
-            : words(receipt.outcome),
+        receipt.confidence === 'reference'
+          ? 'Document to check'
+          : receipt.method === 'maib'
+            ? receipt.counted
+              ? 'Printed date checked'
+              : 'Report located'
+            : receipt.counted
+              ? 'Passage supports a reading'
+              : words(receipt.outcome),
       )
       if (receipt.signals)
         for (const [k, v] of Object.entries(receipt.signals)) say(p, claimName(k) + ' · ' + datum(k, v))
@@ -1192,7 +1212,7 @@ async function manual(s) {
           'good',
         )
       if (receipt.guidance) say(p, receipt.guidance)
-      if (receipt.visible)
+      if (receipt.visible && receipt.confidence !== 'reference')
         say(p, 'A checked document can earn credit. Another independent document can change what we know.')
       const tools = el('div', p, 'actions')
       act(

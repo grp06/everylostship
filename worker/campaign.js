@@ -212,7 +212,16 @@ async function claim(ctx, scope, key) {
   WHERE question=? GROUP BY route`,
     question,
   )
-  const purpose = direction(subject, p)
+  // Verification of an existing reading remains blind. A checked link
+  // with no answer needs an open second retrieval before there is a reading.
+  const revisit =
+    !scope.blind &&
+    p?.citations &&
+    !p.checked &&
+    !subject.ambiguous &&
+    !subject.uncertain &&
+    (await one('SELECT 1 FROM campaign_followup WHERE question=? AND person<>? LIMIT 1', question, r.person))
+  const purpose = revisit ? 'follow' : direction(subject, p)
   const blind = !!scope.blind || purpose === 'check'
   const order = routeOrder(subject, purpose, attempts)
   const task = uuid(),
@@ -375,8 +384,10 @@ function assertShape(ctx) {
   }
   if (Object.hasOwn(b, 'section')) {
     check(
-      b.section === 'occurrence' && Object.keys(b).length === 4 && typeof b.url === 'string',
-      'Provide only the assignment fields, url and the printed field selector occurrence.',
+      ['occurrence', 'reference'].includes(b.section) &&
+        Object.keys(b).length === 4 &&
+        typeof b.url === 'string',
+      'Provide only the assignment fields, url and section occurrence or reference.',
     )
     return
   }
@@ -433,15 +444,17 @@ export async function statusFor(ctx, task, payload, duplicate) {
     guidance:
       item.outcome === 'unmatched'
         ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
-        : item.method === 'maib'
-          ? item.counted
-            ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
-            : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
-          : item.counted
-            ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
-            : item.confidence
-              ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
-              : unknown,
+        : item.confidence === 'reference'
+          ? 'The document includes the name, year and a casualty in one paragraph. These may refer to different events. Reopen it to check the details. No claims or points.'
+          : item.method === 'maib'
+            ? item.counted
+              ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
+              : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
+            : item.counted
+              ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
+              : item.confidence
+                ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
+                : unknown,
     next: '/api/next',
   }
 }
@@ -467,7 +480,12 @@ async function file(ctx) {
   const brief = JSON.parse(task.snapshot)
   // Validate without holding a lease or opening anything. Each isolate can
   // serve unrelated readers and each database can have several isolates.
-  const source = b.outcome || b.section ? null : preparedSource(ctx, brief, b)
+  if (b.section === 'reference')
+    check(
+      !brief.ambiguous && !brief.uncertain,
+      'File a passage or search outcome until this catalog identity is clear.',
+    )
+  const source = b.outcome || b.section === 'occurrence' ? null : preparedSource(ctx, brief, b)
   const owner = uuid()
   const held = await ctx.run(
     `INSERT INTO campaign_intake(task,owner,payload,expires)
@@ -509,7 +527,7 @@ async function file(ctx) {
   try {
     const evidence = b.outcome
       ? null
-      : b.section
+      : b.section === 'occurrence'
         ? await inquiryReceipt(ctx, brief, b)
         : await receipt(ctx, payload, brief, source)
     return await recordFile(ctx, task, brief, payload, evidence, owner)
@@ -530,15 +548,17 @@ async function recordFile(ctx, task, brief, payload, evidence, owner) {
   const state = attempt ? 'coverage' : evidence ? 'matched' : 'private lead'
   const reason = attempt
     ? 'Search ended without a usable passage.'
-    : evidence
-      ? 'Test the date, the subject and the stage in an independent account.'
-      : 'The server could not reproduce the passage.'
+    : outcome === 'reference'
+      ? 'Open this source and check whether the ship and casualty belong together. A reference is a search aid only.'
+      : evidence
+        ? 'Test the date, the subject and the stage in an independent account.'
+        : 'The server could not reproduce the passage.'
   const signature = await digest(
     JSON.stringify([
       'campaign-v1',
       qn,
       ...(evidence
-        ? ['citation', evidence.document]
+        ? [outcome === 'reference' ? 'lookup' : 'citation', evidence.document]
         : attempt
           ? ['attempt', task.lane, outcome]
           : ['unchecked', task.task]),
@@ -551,7 +571,7 @@ async function recordFile(ctx, task, brief, payload, evidence, owner) {
     assignment: b.assignment,
     outcome,
     qualification: b.qualification || null,
-    excerpt: evidence ? evidence.excerpt || b.excerpt.trim() : '',
+    excerpt: evidence ? (evidence.excerpt ?? b.excerpt.trim()) : '',
     url: evidence?.citation || null,
     reason,
     route: task.lane,

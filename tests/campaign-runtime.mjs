@@ -179,6 +179,7 @@ try {
     'campaign',
     'campaign-feed',
     'campaign-intake',
+    'campaign-references',
     'ops',
   ])
     if (file === 'ops') {
