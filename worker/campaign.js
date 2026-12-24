@@ -181,8 +181,29 @@ async function claim(ctx, scope, key) {
     subject = await loadBrief(ctx, key)
   const snapshot = JSON.stringify(subject),
     edition = await digest(
-      JSON.stringify([subject.key, subject.slug, subject.editions, subject.year, subject.vessel]),
+      JSON.stringify([
+        subject.key,
+        subject.slug,
+        subject.editions,
+        subject.year,
+        subject.vessel,
+        subject.catalogDate,
+        subject.craft,
+        subject.ambiguous,
+        subject.uncertain,
+        subject.caution,
+        subject.focus,
+      ]),
     )
+  const pinned = await one('SELECT edition FROM campaign_cases WHERE question=?', question)
+  if (pinned && pinned.edition !== edition) {
+    check(
+      !scope.subject,
+      'The library edition changed. This record is paused for reconciliation. Choose another record.',
+      409,
+    )
+    return null
+  }
   const p = await one('SELECT * FROM campaign_progress WHERE question=?', question)
   const attempts = await all(
     `SELECT route,count(DISTINCT outcome) tried FROM campaign_activity
@@ -606,14 +627,12 @@ async function mine(ctx) {
   )
   return data({
     sessions: active,
-    notes: notes
-      .slice(0, 50)
-      .map(({ private_json, claims, ...n }) => ({
-        ...n,
-        claims: claims && JSON.parse(claims),
-        details: JSON.parse(private_json),
-        canPublish: ['matched', 'coverage'].includes(n.state),
-      })),
+    notes: notes.slice(0, 50).map(({ private_json, claims, ...n }) => ({
+      ...n,
+      claims: claims && JSON.parse(claims),
+      details: JSON.parse(private_json),
+      canPublish: ['matched', 'coverage'].includes(n.state),
+    })),
     cursor: notes.length > 50 ? notes[49].created : null,
   })
 }
