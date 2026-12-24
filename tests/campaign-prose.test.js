@@ -25,6 +25,16 @@ test('replay rescue, incident and destination from development', () => {
     'vessel.craft': 'steamship',
     'capsizing.water': 'Chicago River',
   })
+  const end =
+    'The SS Eastland overturned in the Chicago River on July 24, 1915, and took the lives of 844 people who had gathered for an outing.'
+  assert.deepEqual(verify(end, ship).claims, {
+    'capsizing.year': '1915',
+    'capsizing.date': '1915-07-24',
+    'capsizing.water': 'Chicago River',
+  })
+  missing(end.replace('844 people', '844 people who later sank'), ship)
+  missing(end.replace('844 people', '844 people in the 1918 incident'), ship)
+  missing(end.replace('844 people', '844 people but the date is disputed'), ship)
   const two = anchor + ' It was rescued not by the fire department, but by a private vessel.'
   assert.deepEqual(verify(anchor, ship, [two]).claims, verify(anchor, ship).claims)
   assert.equal(verify(two, ship).confidence, 'passage')
@@ -212,6 +222,7 @@ test('manually recognized publisher names and aliases require an article path', 
   for (const url of [
     'https://www.noaa.gov/guest/post',
     'https://www.archives.gov/feedback/submit',
+    'https://www.britannica.com/event/Eastland-disaster/article-feedback',
     'https://www.loc.gov/collections/search',
     'https://www.nps.gov/wordpress/research',
     'https://www.loc.gov/articles/item?page=2',

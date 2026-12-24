@@ -235,6 +235,10 @@ for (const [field, areas] of Object.entries(groups))
   for (const area of areas) if (!broad.has(normalize(area))) broad.set(normalize(area), [field, area])
 for (const [k, v] of Object.entries(variants)) broad.set(k, broad.get(normalize(v)))
 
+// Offline return reader uses exact broad table labels only.
+export const incidentLabels = () =>
+  new Map([...broad.values()].map(([field, value]) => [normalize(value), [field, value]]))
+
 const vessels = {
   schooner: 'schooner',
   liner: 'liner',
@@ -395,7 +399,7 @@ export function eventReading(brief, sentence) {
   // casualties. Test uncertainty and competing verbs in the full sentence
   // before accepting the finite clause. Ignore destinations of the victims.
   const ending =
-    /,\s*(?:resulting in (?:the )?(?:deaths?|loss) of|killing|taking the lives of|causing the deaths of) (?:over |nearly |about |at least |more than )?[0-9,]+ (?:people|passengers?|men|women|children|lives|members|persons?|crew)\b/i
+    /,\s*(?:resulting in (?:the )?(?:deaths?|loss) of|killing|taking the lives of|and took the lives of|causing the deaths of) (?:over |nearly |about |at least |more than )?[0-9,]+ (?:people|passengers?|men|women|children|lives|members|persons?|crew)\b/i
   const head = raw.split(ending)[0]
   const whole = normalize(raw)
   if (
@@ -633,6 +637,7 @@ const publishers = [
   ],
   ['www.titanicbelfast.com', 'titanicbelfast.com'],
   ['www.britannica.com', 'britannica.com'],
+  ['www.newberry.org', 'newberry.org'],
   ['www.nps.gov', 'nps.gov'],
   ['www.navy.mil', 'www.history.navy.mil', 'www.uscg.mil', 'www.history.uscg.mil', 'www.dco.uscg.mil'],
   ['www.noaa.gov', 'noaa.gov'],
@@ -650,6 +655,10 @@ for (const set of publishers) {
   const owner = set.map((host) => publisherSeries(host) || accepted.get(host)).find(Boolean) || set[0]
   for (const host of set) accepted.set(host, owner)
 }
+// Search sometimes returns the publisher's report-an-error form. It can
+// display the whole article. Its URL is still a form, never a second work.
+const formOrForum =
+  /(?:^|\/)(?:(?:article|image|video)-feedback|feedback|suggest(?:ion|ions|-an-edit)?|submit|discussion|discuss|responses?|reviews?|forum|community|blog|contributions?|guest|users?|collections?\/search|search|comment|profiles?|threads?|wordpress)(?:[./]|$)/i
 export function seriesOf(u) {
   if (
     u.protocol !== 'https:' ||
@@ -659,9 +668,8 @@ export function seriesOf(u) {
     u.hash ||
     !/^\/[a-z0-9]/i.test(u.pathname) ||
     u.search ||
-    /(?:^|\/)(?:feedback|tags?|topics?|category|index|forum|community|blog|contributions?|guest|users?|collections?\/search|search|comment|profiles?|threads?|lives|wordpress)(?:[./]|$)/i.test(
-      u.pathname,
-    )
+    formOrForum.test(u.pathname) ||
+    /(?:^|\/)(?:quizzes?|tags?|topics?|category|index|lives)(?:[./]|$)/i.test(u.pathname)
   )
     return null
   return accepted.get(u.hostname) || publisherSeries(u.hostname) || null
@@ -735,10 +743,9 @@ export function preparedSource(ctx, brief, b) {
   check(typeof b.url === 'string', 'A clean HTTPS URL is required.')
   const u = articleURL(ctx, b.url)
   check(
-    !/(?:^|\/)(?:user|forum|comment|profile|search|login|auth|guest|users|feedback|community|message|account)(?:\/|[.]|$)/i.test(
-      u.pathname,
-    ),
-    'Use a public article, not a search page or comment.',
+    !formOrForum.test(u.pathname) &&
+      !/(?:^|\/)(?:user|profile|login|auth|message|account)(?:\/|[.]|$)/i.test(u.pathname),
+    'Use the canonical public article URL. Search, feedback and discussion pages are ineligible.',
   )
   const excerpt = clean(b, 'excerpt', 30, 550)
   check(
@@ -795,7 +802,9 @@ export async function receipt(ctx, hash, brief, { u, excerpt }) {
   // A disclaimer cannot turn a mirror, namesake or different incident
   // into a typed reading, even for the public leads section.
   const publicFields =
-    ['namesake', 'other_event'].includes(ctx.b.qualification) || brief.ambiguous ? {} : found.claims
+    ['namesake', 'other_event'].includes(ctx.b.qualification) || brief.ambiguous || brief.uncertain
+      ? {}
+      : found.claims
   return {
     source: await digest(u.href),
     fingerprint: await digest(normalize(excerpt)),

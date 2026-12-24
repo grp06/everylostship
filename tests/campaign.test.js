@@ -25,6 +25,11 @@ test('two checks, third disagreement, three withdrawals, reversible awards and d
   const b = await start('second')
   assert.equal(b.plan.job, 'independent search')
   assert.ok(b.plan.blind && !b.plan.progress)
+  assert.deepEqual(b.plan.excludePublishers, ['www.nps.gov'])
+  assert.doesNotMatch(JSON.stringify(b.plan), /1914-02-|County Wexford|vessel-grounding[.]htm|February 20/)
+  const strictlyBlind = await start('protocol', { blind: true, share: false })
+  assert.ok(!strictlyBlind.plan.excludePublishers)
+  await strictlyBlind.stop()
   const s = await b.file(quote(journal, second))
   assert.equal(s.credit?.rule, 'corroboration')
   assert.equal(n('campaign_support'), 2)
@@ -407,4 +412,41 @@ test('private sessions cannot change a public queue, personal keys never pass to
   assert.notEqual(q.anchor.vessel, 'Mexico')
   assert.equal(n('coast_publications'), 0)
   verify()
+})
+
+test('the given date and name are a clue, including records with no opportunity under that name', async (t) => {
+  const { brief, call, start, articles, awards } = await environment(t)
+  const other = 'record-advance-1885-735e4793425a'
+  const key = 'gap-advance-1885-af8597554f7c'
+  const a = await brief(other),
+    b = await brief(key)
+  for (const [row, alternate] of [
+    [a, key],
+    [b, other],
+  ]) {
+    assert.equal(row.brief.ambiguous, true)
+    assert.equal(row.brief.otherRecords[0].key, alternate)
+    assert.equal(row.brief.otherRecords[0].year, 1885)
+    assert.ok((await call('campaign/brief?slug=' + row.brief.slug)).brief.ambiguous)
+  }
+  const x = await start('namesake', { key: other })
+  assert.equal(x.plan.job, 'distinguish')
+  articles.set(paper, 'On 12 July 1885 the schooner Advance ran aground off the coast of County Wexford.')
+  const item = await x.file(quote(paper, articles.get(paper)))
+  assert.equal(item.counted, false)
+  assert.deepEqual(item.signals, {})
+  assert.deepEqual(awards(), [])
+  assert.equal((await brief(key)).sourceCount, 0)
+  assert.equal((await brief(other)).sourceCount, 1)
+})
+
+test('a feedback form cannot carry public evidence or consume the assignment', async (t) => {
+  const { start, counts, articles } = await environment(t)
+  const a = await start('feedback')
+  const page = 'https://www.britannica.com/event/Mexico/article-feedback'
+  articles.set(page, first)
+  await a.file(quote(page), 400)
+  assert.ok(!counts[page])
+  assert.equal((await a.next()).stamp, a.plan.stamp)
+  assert.equal((await a.file(quote())).counted, true)
 })

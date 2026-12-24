@@ -1,3 +1,4 @@
+import { namesakes } from './campaign-names.js'
 // A read-only reference to one versioned library subject. A name is never
 // a relationship between records. Even a hand-picked brief goes through the
 // same indexed lookup as the public deck.
@@ -126,11 +127,5 @@ export async function priorityDeck(ctx, area) {
 
 export async function neighbors(ctx, subject) {
   // Show possible namesakes as lookup hints, never as alias assertions or support.
-  if (!subject.year) return []
-  return await reader(ctx).all(
-    `SELECT o.key,s.name,s.slug,s.year,s.craft FROM opportunity p
- JOIN opportunity o ON o.vessel=p.vessel AND o.year BETWEEN p.year-1 AND p.year+1 AND p.id<>o.id
- JOIN subject s ON s.id=o.subject AND s.kind='catalog' WHERE p.key=? ORDER BY o.year,o.id LIMIT 5`,
-    subject.key,
-  )
+  return namesakes(reader(ctx), subject)
 }
