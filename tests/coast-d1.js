@@ -52,6 +52,7 @@ try {
   await apply('worker/recognition.sql')
   await apply('worker/peer.sql')
   await apply('worker/campaign.sql')
+  await apply('worker/campaign-feed.sql')
   assert.equal((await call('/api/me', old, {})).alias, alias)
   const verify = async (key, id) => {
     const user = (await call('/api/me', key, {})).challenge.split('/').at(-1)
@@ -105,6 +106,7 @@ try {
   await apply('worker/recognition.sql')
   await apply('worker/peer.sql')
   await apply('worker/campaign.sql')
+  await apply('worker/campaign-feed.sql')
   assert.deepEqual(await call(book), before)
   const a = await owner(call, { share: true })
   const receipts = await Promise.all(Array.from({ length: 4 }, () => a.save(initial)))
@@ -123,6 +125,7 @@ try {
   await apply('worker/recognition.sql')
   await apply('worker/peer.sql')
   await apply('worker/campaign.sql')
+  await apply('worker/campaign-feed.sql')
   const result = await call('/api/coast/search?place=cocoa-beach&q=manifest&kind=claim')
   assert.equal(result.items.length, 2)
   assert.deepEqual((await db.prepare('PRAGMA foreign_key_check').all()).results, [])

@@ -33,7 +33,7 @@ export async function review(req, env, actor) {
    AND b.person<>?1 AND coalesce(b.verdict,'') NOT IN ('supersede','decline')
    AND (f.basis='reader_reported' OR raw.target=b.id OR alt.target=f.id)
    AND NOT EXISTS(SELECT 1 FROM recognition_current c WHERE c.replacement=b.id)) alternatives,
-   basis,coalesce(revision,0) revision,verdict,reason,seq FROM community_feed f
+   basis,coalesce(revision,0) revision,verdict,reason,seq FROM contribution_feed f
    WHERE person<>?1 AND seq<?2 AND (?3 OR status='disputed') AND kind<>'request'
    AND NOT EXISTS(SELECT 1 FROM recognition_current fix WHERE fix.replacement=f.id)
    AND (verdict IS NOT NULL AND verdict<>'reopen')=?3

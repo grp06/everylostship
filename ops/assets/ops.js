@@ -352,7 +352,8 @@ function reviewRow(item, reasons) {
       .join(' · ')
       .replaceAll('_', ' '),
     reviewLink(
-      '/discover/record/' + item.question + '?subject=' + item.subject + '#item-' + item.id,
+      item.question.startsWith('library-') ? '/campaign/'+item.question.slice(8)+'#item-'+item.id:
+       '/discover/record/' + item.question + '?subject=' + item.subject + '#item-' + item.id,
       'Research record',
     ),
     ...(item.citation ? [reviewLink(item.citation, 'Source')] : []),

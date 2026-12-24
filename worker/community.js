@@ -25,8 +25,17 @@ const id = /^[a-f0-9]{32}$/
 const iso = (n) => new Date(n).toISOString()
 const identity = (row) => ({ visibility: 'public', anonymous: false, handle: row.handle, name: row.byline })
 const link = (url, label) => ({ visibility: 'public', url, label })
+// The library has a public case key and no public run handle. Never use
+// the private runs.id as a fallback for an activity or award link.
+const casePath = (row) =>
+  /^library-(?:gap|compare|review|record)-[a-z0-9][a-z0-9-]{0,115}$/.test(row.trip)
+    ? '/campaign/' + row.trip.slice(8)
+    : null
 const research = (row) =>
-  link('/discover/shared/' + row.trip + '#item-' + row.id, row.vessel || 'View investigation')
+  link(
+    (casePath(row) || '/discover/shared/' + row.trip) + '#item-' + row.id,
+    row.vessel || 'View investigation',
+  )
 const words = (value) => value.replaceAll('_', ' ')
 const pageSize = 20
 function page(rows, project, cursor = (row) => String(row.seq)) {
@@ -38,6 +47,8 @@ function page(rows, project, cursor = (row) => String(row.seq)) {
 function assessment(row) {
   if (row.verdict === 'supersede') return 'superseded'
   if (row.verdict === 'decline') return 'not_supported'
+  if (casePath(row) && !row.verdict)
+    return row.status === 'disputed' ? 'disputed' : row.counted ? 'reading' : 'lead'
   if (row.confidence && !row.corrected && row.verdict !== 'support') return row.confidence
   if (row.status === 'disputed') return 'disputed'
   if (row.corrected || row.verdict === 'support') return 'reviewed'
@@ -46,6 +57,19 @@ function assessment(row) {
   return row.kind === 'fact' || row.kind === 'request' || row.basis === 'reference_only' ? 'lead' : 'reported'
 }
 function summary(r, state) {
+  if (casePath(r) && !r.verdict) {
+    if (state === 'disputed') return 'The published readings disagree. Compare the stages and their sources.'
+    return (
+      {
+        inquiry_link: 'The official report was located. It did not pass the checks for a dated reading.',
+        library_reading:
+          'One dated reading counts toward this record. Open the record for the current support behind each field.',
+        overlapping_reading:
+          'Matched text, with no separate vote. Check the contributor, publisher and wording.',
+        passage_match: 'The words match a passage in the source. The link is available for further research.',
+      }[r.basis] || 'A source for the research library.'
+    )
+  }
   if (r.peerFix)
     return (
       'Two or more checked accounts support ' +
@@ -106,6 +130,12 @@ function entry(r) {
   const rules = r.rules?.split(',') || []
   const state = assessment(r)
   const explanation =
+    (casePath(r) &&
+      {
+        finding: 'First eligible dated reading for this research question.',
+        corroboration: 'A separate eligible source checks a previously read field.',
+        challenge: 'An eligible source reads a field differently. The question remains open.',
+      }[r.rules]) ||
     rules.map((k) => labels[k]).join('. ') ||
     (state === 'superseded'
       ? 'Stronger evidence replaced this reading.'
@@ -113,10 +143,16 @@ function entry(r) {
         ? 'Review found insufficient support.'
         : state === 'disputed'
           ? 'Different readings remain open. Disagreement alone does not change credit.'
-          : state === 'reported' || state === 'lead'
-            ? 'Published with attribution. Points follow a source match or qualifying reuse.'
-            : 'No additional award for this evidence under the current rules.')
-  const topic = words(r.predicate || r.kind)
+          : casePath(r)
+            ? 'Published with attribution. Only distinct, eligible dated readings can earn points here.'
+            : state === 'reported' || state === 'lead'
+              ? 'Published with attribution. Points follow a source match or qualifying reuse.'
+              : 'No additional award for this evidence under the current rules.')
+  const topic = casePath(r)
+    ? r.counted
+      ? 'Investigation source'
+      : 'Document lead'
+    : words(r.predicate || r.kind)
   const value =
     r.basis === 'reader_reported'
       ? new Date(r.value + 'T00:00:00Z').toLocaleDateString('en-GB', {
@@ -148,15 +184,18 @@ function entry(r) {
     awards: rules,
     research: research(r),
     details: '/api/community/contribution/' + r.id,
-    record: '/discover/record/' + r.question + '?subject=' + r.subject,
-    evidence: r.citation
-      ? [
-          link(r.citation, 'Open source'),
-          ...(r.confidence || r.corrected || r.new_value
-            ? [link('/discover/record/' + r.question, 'Compare evidence')]
-            : []),
-        ]
-      : [],
+    record: casePath(r) || '/discover/record/' + r.question + '?subject=' + r.subject,
+    evidence:
+      casePath(r) && r.citation
+        ? [link(r.citation, 'Open source'), link(casePath(r), 'Compare evidence')]
+        : r.citation
+          ? [
+              link(r.citation, 'Open source'),
+              ...(r.confidence || r.corrected || r.new_value
+                ? [link('/discover/record/' + r.question, 'Compare evidence')]
+                : []),
+            ]
+          : [],
   }
 }
 const orderKey = (query, check) => {
@@ -168,23 +207,22 @@ async function profile(ctx, handle) {
   const { one, all, check } = ctx
   const row = await one(
     `SELECT handle,byline,min(published) joined,count(*) contributions,
- count(DISTINCT vessel) ships,count(DISTINCT CASE WHEN citation IS NOT NULL THEN source END) sources,
+ count(DISTINCT CASE WHEN vessel IS NOT NULL THEN CASE WHEN trip LIKE 'library-%' THEN trip ELSE vessel END END) ships,count(DISTINCT CASE WHEN citation IS NOT NULL THEN source END) sources,
  sum(points) points,sum(verdict='support' OR corrected IS NOT NULL) reviewed,
  sum(status='corrected') superseded,sum(status='disputed') disputed
- FROM community_feed WHERE handle=? GROUP BY handle`,
+ FROM contribution_feed WHERE handle=? GROUP BY handle`,
     handle,
   )
   check(row, 'No shared profile.', 404)
   const [areas, vessels, earned, peer] = await Promise.all([
-    all('SELECT DISTINCT area FROM community_feed WHERE handle=? ORDER BY area LIMIT 24', handle),
+    all('SELECT DISTINCT area FROM contribution_feed WHERE handle=? ORDER BY area LIMIT 24', handle),
     all(
-      `SELECT vessel,trip,id FROM (SELECT vessel,trip,id,row_number() OVER(PARTITION BY vessel ORDER BY seq DESC) n
- FROM community_feed WHERE handle=? AND vessel IS NOT NULL) WHERE n=1 ORDER BY vessel LIMIT 24`,
+      `SELECT vessel,trip,id FROM (SELECT vessel,trip,id,row_number() OVER(PARTITION BY CASE WHEN trip LIKE 'library-%' THEN trip ELSE vessel END ORDER BY seq DESC) n
+ FROM contribution_feed WHERE handle=? AND vessel IS NOT NULL) WHERE n=1 ORDER BY vessel LIMIT 24`,
       handle,
     ),
     all(
-      `SELECT a.rule,count(*) n FROM recognition_awards a JOIN contributor_handles h USING(person)
- WHERE h.handle=? GROUP BY a.rule ORDER BY a.rule`,
+      `SELECT a.rule,count(*) n FROM recognition_awards a JOIN contribution_feed f ON f.id=a.item AND f.person=a.person WHERE f.handle=? GROUP BY a.rule ORDER BY a.rule`,
       handle,
     ),
     one(
@@ -229,7 +267,7 @@ async function activity(ctx, handle) {
     'Invalid activity filter.',
   )
   const rows = await all(
-    `SELECT * FROM community_feed WHERE seq<? AND (?='' OR type=?) AND
+    `SELECT * FROM contribution_feed WHERE seq<? AND (?='' OR type=?) AND
  (?='' OR area=?) AND (?='' OR handle=?) ORDER BY seq DESC LIMIT 21`,
     key,
     type,
@@ -240,13 +278,13 @@ async function activity(ctx, handle) {
     researcher,
   )
   const areas = await all(
-    "SELECT DISTINCT area FROM community_feed WHERE (?='' OR handle=?) ORDER BY area LIMIT 60",
+    "SELECT DISTINCT area FROM contribution_feed WHERE (?='' OR handle=?) ORDER BY area LIMIT 60",
     researcher,
     researcher,
   )
   const names = handle
     ? []
-    : await all('SELECT handle,byline FROM community_feed GROUP BY handle ORDER BY max(seq) DESC LIMIT 60')
+    : await all('SELECT handle,byline FROM contribution_feed GROUP BY handle ORDER BY max(seq) DESC LIMIT 60')
   return { ...page(rows, entry), areas: areas.map((r) => r.area), researchers: names.map(identity) }
 }
 
@@ -262,7 +300,7 @@ async function board({ all, query, check }) {
     `WITH ranked AS (
  SELECT *,sum(points) OVER(PARTITION BY handle) AS score,
  row_number() OVER(PARTITION BY handle ORDER BY points DESC,seq DESC) AS chosen
- FROM community_feed WHERE points>0 AND (?='all' OR type=?)
+ FROM contribution_feed WHERE points>0 AND (?='all' OR type=?)
  ), leaders AS (
  SELECT *,rank() OVER(ORDER BY score DESC) AS position FROM ranked WHERE chosen=1)
  SELECT * FROM leaders WHERE ?=0 OR score<? OR (score=? AND handle>?)
@@ -314,13 +352,13 @@ async function notifications(ctx, me) {
     `WITH inbox AS (
  SELECT n.seq,n.item,coalesce(max(CASE WHEN a.target=n.original THEN n.original END),min(n.original)) original FROM recognition_notifications n JOIN recognition_entries a ON a.id=n.item
  WHERE recipient=? AND n.seq<? GROUP BY n.seq,n.item ORDER BY n.seq DESC LIMIT 21)
- SELECT f.*,i.seq marker,i.original FROM inbox i JOIN community_feed f ON f.id=i.item
+ SELECT f.*,i.seq marker,i.original FROM inbox i JOIN contribution_feed f ON f.id=i.item
  ORDER BY i.seq DESC`,
     me.person,
     key,
   )
   const parents = await ctx.all(
-    'SELECT * FROM community_feed WHERE id IN (SELECT value FROM json_each(?))',
+    'SELECT * FROM contribution_feed WHERE id IN (SELECT value FROM json_each(?))',
     JSON.stringify(rows.map((r) => r.original)),
   )
   const byId = new Map(parents.map((r) => [r.id, entry(r)]))
@@ -344,7 +382,7 @@ async function ledger(ctx, me) {
   const key = orderKey(ctx.query, ctx.check)
   const rows = await ctx.all(
     `SELECT l.seq,l.at,l.delta,l.version,l.rule,l.cause,f.trip,f.id,f.vessel
- FROM recognition_ledger l LEFT JOIN community_feed f ON f.id=l.item AND f.person=l.person
+ FROM recognition_ledger l LEFT JOIN contribution_feed f ON f.id=l.item AND f.person=l.person
  WHERE l.person=? AND l.seq<? ORDER BY l.seq DESC LIMIT 21`,
     me.person,
     key,
@@ -361,7 +399,7 @@ async function ledger(ctx, me) {
 }
 
 async function detail(ctx, item) {
-  const row = await ctx.one('SELECT * FROM community_feed WHERE id=?', item)
+  const row = await ctx.one('SELECT * FROM contribution_feed WHERE id=?', item)
   ctx.check(row, 'No public contribution.', 404)
   const decisions = await ctx.all(
     `SELECT d.seq,d.at,d.reason,d.verdict,b.id replacement
@@ -399,7 +437,7 @@ export async function community(ctx) {
   if (match) {
     if (!match[2]) return data(await profile(ctx, match[1]))
     check(
-      await one('SELECT 1 FROM community_feed WHERE handle=? LIMIT 1', match[1]),
+      await one('SELECT 1 FROM contribution_feed WHERE handle=? LIMIT 1', match[1]),
       'No shared profile.',
       404,
     )
@@ -412,12 +450,12 @@ export async function community(ctx) {
   const mine = await activity(ctx, me.handle)
   const counts = await one(
     `SELECT count(*) entries,count(*) FILTER(WHERE points>0) recognized,
- count(*) FILTER(WHERE status='disputed') disputed FROM community_feed WHERE person=?`,
+ count(*) FILTER(WHERE status='disputed') disputed FROM contribution_feed WHERE person=?`,
     me.person,
   )
   const decisions = await ctx.all(
     `SELECT d.verdict,d.reason,d.at,f.id,f.vessel,f.trip FROM recognition_reviews d
- JOIN community_feed f ON f.id=d.item WHERE f.person=? ORDER BY d.seq DESC LIMIT 10`,
+ JOIN contribution_feed f ON f.id=d.item WHERE f.person=? ORDER BY d.seq DESC LIMIT 10`,
     me.person,
   )
   const { unread } = await one(

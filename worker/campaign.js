@@ -619,7 +619,11 @@ async function mine(ctx) {
   const { b, all, person, data, check } = ctx
   allowed(ctx, ['cursor'])
   const cursor = b.cursor ?? Date.now() + 1
-  check(Number.isSafeInteger(cursor) && cursor > 0, 'Invalid cursor.')
+  // Many findings can arrive in the same millisecond. Keep the old
+  // timestamp boundary for clients with a saved cursor.
+  const match = typeof cursor === 'string' && /^([1-9]\d{0,15}):([a-f0-9]{32})$/.exec(cursor)
+  const before = match ? Number(match[1]) : cursor
+  check(Number.isSafeInteger(before) && before > 0, 'Invalid cursor.')
   const notes = await all(
     `SELECT n.id,c.brief,c.vessel,c.year,k.id search,n.created,n.citation,n.state,n.private_json,
   x.confidence,x.claims,x.series,p.rule,p.points,k.expires,
@@ -628,9 +632,10 @@ async function mine(ctx) {
   FROM runs k JOIN coast_tasks t ON t.run=k.id JOIN campaign_cases c ON c.question=t.question
   JOIN coast_notes n ON n.task=t.id LEFT JOIN campaign_receipts x ON x.note=n.id
   LEFT JOIN recognition_awards p ON p.item=n.id AND p.slot GLOB 'campaign:*'
-  WHERE k.person=? AND n.created<? ORDER BY n.created DESC,n.id DESC LIMIT 51`,
+  WHERE k.person=? AND (n.created,n.id)<(?,?) ORDER BY n.created DESC,n.id DESC LIMIT 51`,
     person.id,
-    cursor,
+    before,
+    match ? match[2] : '',
   )
   const active = await all(
     `SELECT k.id,k.started,k.expires,k.allowance,p.share,s.subject,s.area,
@@ -648,7 +653,7 @@ async function mine(ctx) {
       details: JSON.parse(private_json),
       canPublish: ['matched', 'coverage'].includes(n.state),
     })),
-    cursor: notes.length > 50 ? notes[49].created : null,
+    cursor: notes.length > 50 ? notes[49].created + ':' + notes[49].id : null,
   })
 }
 async function visibility(ctx) {

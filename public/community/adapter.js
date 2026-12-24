@@ -75,7 +75,7 @@ function link(raw, evidence = false) {
   if (typeof url !== 'string' || unsafe.test(url)) return null
   // Public reader routes only. No sign-in links, API requests, redirects or query secrets.
   const internal =
-    /^\/(?:wrecks\/[a-z0-9-]+|discover\/(?:shared|ship|record)\/[a-zA-Z0-9_-]+|discover\/[a-z0-9-]+|discover|library|atlas\.html)(?:#item-[\w-]+)?$/
+    /^\/(?:wrecks\/[a-z0-9-]+|campaign\/(?:gap|compare|review|record)-[a-z0-9][a-z0-9-]{0,115}|discover\/(?:shared|ship|record)\/[a-zA-Z0-9_-]+|discover\/[a-z0-9-]+|discover|library|atlas\.html)(?:#item-[\w-]+)?$/
   const local = internal.test(url)
   if (!local) {
     // The library also cites numeric university repository records.

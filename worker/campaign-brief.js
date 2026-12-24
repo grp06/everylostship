@@ -206,7 +206,9 @@ export async function evidenceFor(ctx, question, limit = 40) {
     ctx.q(
       `SELECT r.note,r.seq,r.citation,r.series,r.event,r.confidence,r.method,r.version,r.created,r.eligibility,
    r.claims,r.source,r.quote,s.item IS NOT NULL counted,
-   a.rule,a.points FROM campaign_public r LEFT JOIN campaign_support s ON s.item=r.note
+   a.rule,a.points,h.handle,coalesce(u.github,u.alias) byline
+   FROM campaign_public r JOIN contributor_handles h ON h.person=r.person
+   JOIN people u ON u.id=r.person LEFT JOIN campaign_support s ON s.item=r.note
    LEFT JOIN recognition_awards a ON a.item=r.note AND a.slot GLOB 'campaign:*'
    WHERE r.question=? ORDER BY counted DESC,r.seq DESC LIMIT ?`,
       question,
@@ -266,6 +268,7 @@ export async function evidenceFor(ctx, question, limit = 40) {
       : {}),
     recognition: row.rule ? { rule: row.rule, points: row.points } : null,
     created: row.created,
+    contributor: { handle: row.handle, name: row.byline, profile: '/community.html?profile=' + row.handle },
     contribution: '/api/community/contribution/' + row.note,
   }))
   return { p, readings: rows.results, citations, attempts }

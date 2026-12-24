@@ -20,6 +20,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/recognition.sql', 'utf8'))
   db.exec(readFileSync('worker/peer.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign.sql', 'utf8'))
+  db.exec(readFileSync('worker/campaign-feed.sql', 'utf8'))
   return {
     db,
     fixtureAuth: 'legacy-test',
