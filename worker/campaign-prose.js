@@ -761,7 +761,7 @@ export function preparedSource(ctx, brief, b) {
   return { u, excerpt }
 }
 
-function signalWords(text, brief) {
+export function signalWords(text, brief) {
   return text
     .replace(vesselName(brief.vessel), ' ')
     .replace(modes, ' ')

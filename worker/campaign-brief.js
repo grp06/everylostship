@@ -1,3 +1,4 @@
+import { inquiryFor, inquiryInstructions } from './campaign-inquiry.js'
 import { pageHint, lookupInstructions } from './campaign-returns.js'
 import { link, neighbors, questionID, fromLibrary } from './campaign-index.js'
 import { dailyLimit } from './open-sources.js'
@@ -93,6 +94,12 @@ export async function loadBrief(ctx, key) {
 export function issueSummary(brief, readings, attempts) {
   const fields = {}
   const precautions = []
+  if (readings.some((x) => x.field === 'occurrence.date'))
+    precautions.push({
+      type: 'report metadata',
+      message:
+        'Date of occurrence is the inquiry’s label for the incident. It cannot date a later sinking, loss assessment or rescue. The catalog entry can derive from the same source.',
+    })
   const differentCell = brief.archiveHint?.dayCheck === 'different month or day'
   if (differentCell)
     precautions.push({
@@ -121,13 +128,13 @@ export function issueSummary(brief, readings, attempts) {
       // an undifferentiated catalog date. Flag the discrepancy separately.
       precautions.push({ type: 'date check', event: group.event, baseline: brief.catalogDate })
     }
-    if (group.state === 'corroborated' && group.attribute === 'date')
+    if (group.state === 'corroborated' && group.attribute === 'date' && group.event !== 'occurrence')
       chosen.push({ event: group.event, date: top.value })
   }
   chosen.sort((a, b) => a.date.localeCompare(b.date))
   const events = []
   for (const g of Object.values(fields)) {
-    if (g.event === 'vessel' || events.some((x) => x.type === g.event)) continue
+    if (['occurrence', 'vessel'].includes(g.event) || events.some((x) => x.type === g.event)) continue
     const group = Object.values(fields).filter((x) => x.event === g.event)
     const days = group.find((x) => x.attribute === 'date')
     events.push({
@@ -152,7 +159,9 @@ export function issueSummary(brief, readings, attempts) {
     })
   if (brief.caution) precautions.push({ type: 'catalog qualification', message: brief.caution })
   const differences = Object.values(fields).filter((g) => g.state === 'disputed')
-  const anchor = Object.values(fields).filter((g) => g.state === 'corroborated' && g.attribute === 'date')
+  const anchor = Object.values(fields).filter(
+    (g) => g.state === 'corroborated' && g.attribute === 'date' && g.event !== 'occurrence',
+  )
   const gapped = (g) => !g || g.state !== 'corroborated'
   const areaNeeded =
     brief.focus === 'location' &&
@@ -236,13 +245,25 @@ export async function evidenceFor(ctx, question, limit = 40) {
       : row.eligibility !== 'eligible'
         ? row.eligibility
         : row.confidence !== 'reading'
-          ? 'passage'
+          ? row.method === 'maib'
+            ? 'document link'
+            : 'passage'
           : !row.series
             ? 'independence unknown'
             : 'overlap',
     claims: row.eligibility === 'eligible' ? JSON.parse(row.claims) : {},
     document: row.source,
     proof: row.quote,
+    ...(row.method === 'maib'
+      ? {
+          locator: 'Investigation report, Date of occurrence and Summary',
+          attribution:
+            'UK Marine Accident Investigation Branch. Contains public sector information licensed under the Open Government Licence v3.0.',
+          licence: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+          stageNotice:
+            'Occurrence is the inquiry’s index day. It can be a different stage from the loss. The report and catalog can share a source.',
+        }
+      : {}),
     recognition: row.rule ? { rule: row.rule, points: row.points } : null,
     created: row.created,
     contribution: '/api/community/contribution/' + row.note,
@@ -335,7 +356,8 @@ export async function briefForTask(ctx, task) {
             '. Use a different source family and look for separately composed words. These names are search exclusions only. Do not treat them as evidence. If all you can find is a copy, report already_known.',
         ]
       : []),
-    'Quote a single complete sentence as printed, with the exact catalog vessel name, the year and an incident verb together. Prefer an explicit calendar day, one incident verb and a broad incident region. Keep surrounding rescue or voyage details in the source. Try an exact date search in public archives where needed. Spell out the craft when the document does. Avoid coordinates, directions, wreck IDs and sensitive personal data.',
+    ...(task.blind || inquiryFor(known) ? [inquiryInstructions()] : []),
+    'For prose, quote a single complete sentence as printed, with the exact catalog vessel name, the year and an incident verb together. Prefer an explicit calendar day, one incident verb and a broad incident region. Keep surrounding rescue or voyage details in the source. Try an exact date search in public archives where needed. Spell out the craft when the document does. Avoid coordinates, directions, wreck IDs and sensitive personal data.',
     'Distinguish grounding, collision, foundering, rescue, later loss and a date of publication. A destination, a registry, the home of a survivor or a later rescue is never a loss location. Avoid a second incident, another ship or uncertainty in the selected sentence.',
     'File just the strongest record. If none is usable, report one concrete search outcome. One retrieval per assignment. Allow time to retry the same request. No routine reviewer will complete missing information.',
   ]
@@ -373,6 +395,12 @@ export async function briefForTask(ctx, task) {
       required: { assignment: task.task, stamp: task.stamp },
       citation:
         'Include url, excerpt (30-550 characters), qualification (original|reprint|namesake|other_event|uncertain). Original means an independently written account, never a mirror or a reprint. Include no proposed answers. Unknown fields are rejected.',
+      ...(task.blind || inquiryFor(known)
+        ? {
+            section:
+              'For a UK marine investigation linked to this assignment, supply only the required fields plus url and section "occurrence" instead of a quotation. The server reads the printed field, checks the summary and derives any signals. Never supply dates or labels.',
+          }
+        : {}),
       attempt:
         'Instead, send outcome (no_record|unclear|blocked|ocr|wrong_ship|wrong_event|already_known|cannot_quote|out_of_time). Neither an unsupported citation nor a failed lookup will receive points.',
       privacy:
@@ -381,7 +409,8 @@ export async function briefForTask(ctx, task) {
           : 'Private. Nothing you file will be shared by this session.') +
         (checks
           ? ' Only the article URL can go to Parallel for server retrieval.'
-          : ' Server checking is limited to supported publishers.'),
+          : ' Server checking is limited to supported publishers.') +
+        ' A UK inquiry check reopens the pinned GOV.UK report. Your notes and identity stay here.',
     },
   })
 }

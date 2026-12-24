@@ -12,6 +12,7 @@ import {
 } from './campaign-brief.js'
 import { preparedSource, receipt } from './campaign-prose.js'
 import { dailyLimit } from './open-sources.js'
+import { inquiryReceipt } from './campaign-inquiry.js'
 import { publish } from './coast.js'
 
 const age = 15 * 60000
@@ -354,7 +355,7 @@ export async function campaign(ctx) {
 
 function assertShape(ctx) {
   const { b, check } = ctx
-  allowed(ctx, ['assignment', 'stamp', 'url', 'excerpt', 'qualification', 'outcome'])
+  allowed(ctx, ['assignment', 'stamp', 'url', 'excerpt', 'qualification', 'section', 'outcome'])
   check(
     typeof b.assignment === 'string' &&
       /^[a-f0-9]{32}$/.test(b.assignment) &&
@@ -366,6 +367,13 @@ function assertShape(ctx) {
     check(
       failures.includes(b.outcome) && Object.keys(b).length === 3,
       'Choose a search outcome without any other answer fields.',
+    )
+    return
+  }
+  if (Object.hasOwn(b, 'section')) {
+    check(
+      b.section === 'occurrence' && Object.keys(b).length === 4 && typeof b.url === 'string',
+      'Provide only the assignment fields, url and the printed field selector occurrence.',
     )
     return
   }
@@ -422,11 +430,15 @@ export async function statusFor(ctx, task, payload, duplicate) {
     guidance:
       item.outcome === 'unmatched'
         ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
-        : item.counted
-          ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
-          : item.confidence
-            ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
-            : unknown,
+        : item.method === 'maib'
+          ? item.counted
+            ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
+            : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
+          : item.counted
+            ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
+            : item.confidence
+              ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
+              : unknown,
     next: '/api/next',
   }
 }
@@ -449,8 +461,11 @@ async function file(ctx) {
   const attempt = !!b.outcome
   let evidence = null
   if (!attempt) {
-    const source = preparedSource(ctx, brief, b)
-    evidence = await receipt(ctx, payload, brief, source)
+    if (b.section) evidence = await inquiryReceipt(ctx, brief, b)
+    else {
+      const source = preparedSource(ctx, brief, b)
+      evidence = await receipt(ctx, payload, brief, source)
+    }
   }
   const outcome = attempt ? b.outcome : !evidence ? 'unmatched' : evidence.confidence
   const mode = attempt ? 'attempt' : evidence ? 'fact' : 'attempt'
@@ -478,7 +493,7 @@ async function file(ctx) {
     assignment: b.assignment,
     outcome,
     qualification: b.qualification || null,
-    excerpt: evidence ? b.excerpt.trim() : '',
+    excerpt: evidence ? evidence.excerpt || b.excerpt.trim() : '',
     url: evidence?.citation || null,
     reason,
     route: task.lane,
