@@ -83,7 +83,7 @@ def measure(packets, source, write=False):
         require(
             p["row"] in candidates
             and (subject, day, term, craft)
-            == (p["name"], p["date"], p["field"], p["craft"]),
+            == (p["name"], p["date"], p["field"], p["craft"] or ""),
             f"Wrong transcription at index {idx}",
         )
         row = projection.get(key)
