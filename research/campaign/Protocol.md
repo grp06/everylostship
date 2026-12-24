@@ -73,3 +73,22 @@ The field name for capsize is `capsizing`. Compare it to the reference term `cap
 
 Freeze the second inquiry reader before collecting the later field submissions. SHA-256 `acb1ba359c01e1a779f8c738de94704805470239a25d6d72cd49c9983fd6ec7e` on worker/campaign-inquiry.js. The earlier 59 remain development material. Do not move them to the new holdout. In matching, score the stage key actually emitted by the worker and map capsizing to capsize on the reference side. Treat one official document per question as a single family.
 
+## Unassisted water investigation
+
+The [first hundred](waters.json) come from the remaining priority A list questions. The agents get a name and approximate year, no catalog labels or inputs. Freeze the first submitted event as the unit for passage recovery. Separate a proposed account, an opened text, a reproducible quote, checked typed support and an independent reading. Keep unknowns in the denominator. See [results](Waters-trial.md).
+
+## Date and publisher hints
+
+Run 100 fresh sessions on the same 100 questions. They may consult the day, event wording, index of printed returns and issue references available via the API. Do not give them a reference answer, a region guess, the unassisted agent's results or a publisher allowlist. Other years or stages remain possible. Allow two searches and two extracts per assignment. This comparison estimates discovery with these hints and search budget. It does not measure the validity of proposed dates or area precision and does not treat the list or its register as an independent account. Keep the earlier 20/100 and 18/100 for the two retrieval baselines. Do not let a generated search clue act as an independent check of itself.
+
+## Incident context
+
+Use only the catalog list lookup, exact vessel and exact date. Match the opening incident clause. Accept an explicit broad name, a link with the same surface words, or an enumerated landmark to broad region association. Exclude uncertain names, namesakes, route-only text, rescue clauses, contradictory stage roles, compound narratives and sensitive sites or precision. Never place a ship, cast a vote, issue credit or overwrite the source grouping. Use only historical public data. Never print shipwreck coordinates. Freeze decision rules using the non-held trial rows, then take the reserved hundred as a single transfer test. The reserved keys are a sample reserved from the agent runs. Their aggregate eligibility for the existing geographic reader has already been counted, so a separate untouched sample from the wider dated collection will be required for any precision estimate on new readers.
+
+
+### Unseen historical tables
+
+The [opening reader](area.py) and its broad place vocabulary are fixed before opening any of the extra tables selected here. The 100 withheld priority rows are a transfer check only since we already saw aggregate eligibility. In a separate test, discard every page in the old geography manifest. Sample seven whole titles by sorted SHA-256 of `broad-opening/1/` plus URL in each of four periods starting in 1790, 1830, 1870 and 1890 and ending before 1914. Require at least 84 unversioned dated questions for each eligible title. Match name exactly (case and spacing folded), one unique entry under the nominal event day and an actual section. Require a version number in the pinned HTML. Sort the unique matches by SHA-256 of the same prefix plus question key. Keep the first 400 before any scoring. [Replay](area-check.py) records every revision and matched row digest, including abstentions.
+
+Two readers per frozen row see a short masked incident sentence, no ship, date, predicted area or grammar. Ask them to classify the opening event and an explicitly associated broad water, region or country. Prefer an explicitly attached water over a province and a province over a country. Allow modern spelling variants of the same word only. Never infer that a route or the flag is the incident area. Keep readers separate and keep unrecognized or missing values. Score one suggestion as supported by the row only if both readers independently agree on the event and the same broad word. An unresolved or missing reference reduces measured precision. Report agreement, abstention, all suggestions / all questions and the total supported suggestions / all questions. These are readings of the same printed catalog ancestor. The independent historical support count for any such lookup remains zero.
+

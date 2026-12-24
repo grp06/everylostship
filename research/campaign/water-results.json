@@ -1,0 +1,3076 @@
+[
+  {
+    "key": "gap-george-c-perkins-1907-f003bf801a81",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-araya-mendi-1925-4c6f5dbf18c0",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-reform-1906-789144a90e8a",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-harriet-and-vivian-1953-99936fd61e6d",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-professor-gruvel-1927-f9f9d0c777ac",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "7e1b8062df1eda73f23f82b91348ad3447fc82226f808b6efa93797272458be2",
+      "content": "163965339da5742dfc83c205099b0faabcc16409eadf24e59ab84c1870bc5b54",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-kyoto-maru-1928-3ef49f5dcad7",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-hertha-1937-3aa3b9c040b7",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 2,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-emerald-1906-6cff13ff3306",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-jennie-stella-1905-4affc27595e7",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-silva-rios-1928-e27892c9d33b",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-jarstein-1927-2df72c497406",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-harlem-1898-14a01c7f2806",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-dimitrios-1920-d61a04a90826",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-copenhagen-1927-2b32848e7ba5",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "6e09ba52ece17c9cf3ec502e94ba3a14939cb06c55ce48136ccd31026c9d7af4",
+      "content": "6f907aee90281fc643fa131835f1b78313b1c2a90b539ee402131d6d869af658",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "outside",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-solhav-1999-56e5705b6e76",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "184013da3bb84dd277a7aadad32e8092029de8f3fe7174662cba15a0b7df735b",
+      "content": "d3f2185a7d9c65015584a57e1ba2baa29b31930f49077b9294bad5a6f2ef3378",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-araucania-1926-217a8883a1c5",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-australia-1909-8ecc9a49c9bc",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-conehatta-1929-d102843e8df8",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "dbc411df3177a69882b756bff9b6c6e791d09e133bb93ce1c915444315e6deaa",
+      "content": "7e1de957e99d9386ebdd45380cfed00295cf5c75bc2af1d120162e1b200d3a45",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "dbc411df3177a69882b756bff9b6c6e791d09e133bb93ce1c915444315e6deaa",
+      "content": "7e1de957e99d9386ebdd45380cfed00295cf5c75bc2af1d120162e1b200d3a45",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-lord-nelson-1996-a384d56a5185",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "b80d89dd4f729f661cecdae4508160b6ad7eea8c25699614c5af90d1f1fe77f4",
+      "content": "64a589cc2069cc5310f29b21d076aed1f74c4dc551abd2822d620c9dcdcb0365",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "b80d89dd4f729f661cecdae4508160b6ad7eea8c25699614c5af90d1f1fe77f4",
+      "content": "64a589cc2069cc5310f29b21d076aed1f74c4dc551abd2822d620c9dcdcb0365",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-venezuela-1920-c984b381ad57",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "93f3126df32aa27a7177473bc74ced93731b741af610dd360cd452763746a1c5",
+      "content": "be9d6b4d3eaae6578fff86fea450349032da3da8cabd32eb16a62f6ea5c9f98a",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "93f3126df32aa27a7177473bc74ced93731b741af610dd360cd452763746a1c5",
+      "content": "be9d6b4d3eaae6578fff86fea450349032da3da8cabd32eb16a62f6ea5c9f98a",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-pendleton-sisters-1905-dd1b1571ca81",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "898f895345d5bc7ace4d6863e2c53a5bc475078dd9da56215f95a954a642cd81",
+      "content": "788b4cc416e84406a56ea12f2a23d433a171606f18d163e417144769e9cd5012",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "898f895345d5bc7ace4d6863e2c53a5bc475078dd9da56215f95a954a642cd81",
+      "content": "788b4cc416e84406a56ea12f2a23d433a171606f18d163e417144769e9cd5012",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-vlassios-1920-7ef13e2033bd",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-yosemite-1909-8d5e4e79257f",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "31319d01d4872c0f1d32f3aa7eea8d75322c076f998b5950202719c26da15972",
+      "content": "bf37c77d4014fcaa4d705975884a250824814b75b4524f178d016250110597a6",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": false,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "outside",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "67ed371b044ea4f8cb38aba233b811bef58dacb32b8f928e881d1e35cc814677",
+      "content": "7b267d3be13ce0bd5d8266a627d2ff7cc977801f493558474d64d3ebf00f1498",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-westphalia-1906-f3b41afc6bce",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-umberto-i-1906-4503a16c2a07",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-nephrite-1927-713b203a6c69",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-hokuyu-maru-1906-967e2fa44436",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-antverpia-1904-a8609239f40e",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-ida-schnauer-1908-52be9dcdf200",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-security-1946-141ff7dafcf5",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "a618184b0cd2261ff312fefcd7bed2b4661e677df4fdb79ab7d19fd538a72d67",
+      "content": "070cdadecfd0a7a285ac91fc163af7f290b83c6f43e42b716c73920ad2a66dc7",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-derwentwater-1890-161ceb5bb251",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-gustav-schindler-1928-14ab360d702c",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "8e19d58ad6fe8fd77eba61e3f6b4be5374866544c496cf6d561053b5e0efce07",
+      "content": "3c788cb43109e16fe966de1ff7d64ff639766edc206c9f2a413798e55545ef24",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-alfred-1906-59dc2d988e4b",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-louise-anna-1906-976dcb41153f",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-le-chatelier-1890-bcc4b1370f8a",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-henry-whitney-1905-e8d6d578baf9",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-chevalier-1927-951bd94e1a56",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-angele-achaque-1927-4562cd6c8792",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-james-c-clifford-1909-8b004ede25bd",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-nordpol-1926-2b79d81de345",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-anyo-maru-no-1-1999-3980a4ab4e91",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "d9958dfb259c36cdafc47ddfe0003d9556b75bef1598ce74eb95838c54329b1b",
+      "content": "ce193e1b22018b952f78f5c682d7e5c8365bf079665d98ba4a1af27e79b87637",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "d9958dfb259c36cdafc47ddfe0003d9556b75bef1598ce74eb95838c54329b1b",
+      "content": "ce193e1b22018b952f78f5c682d7e5c8365bf079665d98ba4a1af27e79b87637",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-clan-macwilliam-1927-4aec035ea70c",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "53417072c80678819945e18ada401df57fe468bfd041605d820496e8f9597acd",
+      "content": "12a920e2b387b91f2ab8d104d908e8270e24abe69449e46ab689655a5c5756a7",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "53417072c80678819945e18ada401df57fe468bfd041605d820496e8f9597acd",
+      "content": "12a920e2b387b91f2ab8d104d908e8270e24abe69449e46ab689655a5c5756a7",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-yoshi-maru-no-28-1998-3e68d920fae0",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-camara-pestana-1996-04e48874fc8a",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-portland-1905-cbc471d6ff06",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "bc97c02fd11d2d5f7ad644746900a3cad90cd78a7bc1d1c0ffbf01fcde80546f",
+      "content": "8a406305809c68e232f2566ec9d8c41fd78ea66dbc0cafddc2a4cb0cd8775c6d",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "unknown",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-queen-s-county-1928-7134237a35c3",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "0ab2f533c2de864bb4a573221455622703bbb32d9a5bb1cb8890ebeba5adade6",
+      "content": "1978b8188c29bf0763182624f715260a3a69382e381d911307978b4e01a95a38",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "1f7559a50d6ea48518d2505d7c80d15fc17ab1b8727b02ad55e93175fdef0de0",
+      "content": "37f6f193f25c4565e3caabf2053dce94272b4734ccd15a8fc912f6c4d3b263bd",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-neebing-1937-e14a9b1122f6",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "a6e9bb9d742be9ab3ccbcc4abe9d2a816fa38d52318581b72d12cd6eba1b3ca0",
+      "content": "6f08e9ed9d7cd3fba6663603f7d6d05eb6985398a07353a708d487e2686c1397",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "a6e9bb9d742be9ab3ccbcc4abe9d2a816fa38d52318581b72d12cd6eba1b3ca0",
+      "content": "6f08e9ed9d7cd3fba6663603f7d6d05eb6985398a07353a708d487e2686c1397",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-mazzini-1925-ec8784cd49c6",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "low",
+      "document": "c67088fa2d49d57ebc9cc825b392375c9fc8b6b1d9f3bf3c07b3b8c3d7b15a75",
+      "content": "89af960d3f9714fb3906f29d599ecdb4ce7fe4c6e456aee63f8905269c3f90cd",
+      "readings": [
+        {
+          "broad": true,
+          "exact": false,
+          "subject": false,
+          "year": false,
+          "inLimit": false,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": false,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "ea5731ae7f8b8d463b61002105ba9b580df4759a27dcf45ad8081999360a798c",
+      "content": "c582ecffbe5ebde1f63019ea9136b53ac35c7b12b1a8418f1efc94bf9040980b",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-h-e-thompson-1908-d66c641fc51d",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-aslaug-1929-63860c797231",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "97e45115a1ca4cba3658baa10f6c2762ec012cb810cae16a803b6620acc8ade9",
+      "content": "c6aabf9c9094f92c73b038c46b9d193e3c3f5033d4a06bfd56393cdfb4908949",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-parkfield-1895-79c3028a6425",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-cabo-quintres-1953-610ef9e7d20d",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "d3778992e0b33118874a4f249fff7abbbb0eec8e7b1dbb3e0833925e93134235",
+      "content": "041b71e00c3262ce899a556fa9ea3865dd994ceb552a89ebedce6d86959bb8af",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "d3778992e0b33118874a4f249fff7abbbb0eec8e7b1dbb3e0833925e93134235",
+      "content": "041b71e00c3262ce899a556fa9ea3865dd994ceb552a89ebedce6d86959bb8af",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-sphene-1946-4d6c9f78a061",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "5074f03740f18dc2a899d23c41eeee38615e1ee8c162b13bc48a22b27ac10275",
+      "content": "1b4e2fa8f04357442340dff0b133caade1ae1774e88cfa2f2744d908999d9fce",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-marie-f-cummins-1908-b87ec855e9cf",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-alican-deval-1999-e0e056e23c23",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-inzhener-gulyayev-1998-0797b61a8024",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-osceola-1996-62cc477a9a58",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-kentish-coast-1928-9535521815cb",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "f373fbf2ddd9cc366dc7b82a59207539b8858854dfc46aa5375b9d50a3bbbb30",
+      "content": "bc46e5ee87c14f10298c840fc9c8487db37b6b3c16bb5fcadedf4eab7787b67b",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-les-aulnays-1920-1dd550f204ee",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-raicho-maru-1999-f87988e6f158",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-ymuiden-1895-56bd159e21ed",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-fort-sumter-1946-bc46492040d6",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-solano-1907-595f13625438",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "low",
+      "document": "c01001b15503682f414da805e1183d741b360988c19740105ed28478e4332004",
+      "content": "bfa45036b9e47c38a1dc85ef54357d53424c671de7ce03a3efe13e3d3c1fbb72",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "b80535f974301a4efbbbf62e1c337590c50baa6ae024efb6e9ea9f1424ebf8c3",
+      "content": "7b2b8b32b4fdcb39b222d98331e550f503b63ede03673f00786e6cab959ea83e",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-galapagos-explorer-1996-86f469ab8c06",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-europa-1927-03ceaa16cb9a",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-velenje-1998-3f7ff8cc5c31",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "92c562073fb963986bab0e8be9a7df38e772bed5dc20532b98f1f02f251cce9d",
+      "content": "e13fa7660812f7a8077a4b5f076b31a41efc194596fa320ca681432d1f04a1c1",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 2,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-clara-e-rogers-1906-25cbd5953267",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-bimas-raya-ii-1999-38882bb3606b",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "5f1d5e1049ee6c83c652fe9d9122c071919e9f68e88c0dd16405b6afb8d4f9c7",
+      "content": "562cbb436f53f8628b3d0842654e3e5ccc8c7e3558e9d0977dff04647d47bfbf",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-sunny-glory-1998-37d6baa0b90f",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-federico-barreras-1996-4a17eeb0b697",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-am-mer-mar-1946-7d2fbe08875b",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 2,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-pregel-1920-26b990e5e2db",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-port-kembla-1926-be9aa8fc9d01",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-horieh-1999-7a740ee84941",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-argyle-1946-7dcc1199a4ee",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-speedwell-1920-91953e8f5d99",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-loch-leven-1928-c51d5ea82a9b",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-aldabi-1937-8561fca926fe",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-albatros-1928-9eebcee9c3d3",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-steingrim-1927-cdbb9fb3e7c9",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "023b31b31eb02df757372b1f7a51610daf41c1e0a62660117f23f1e2fe29421b",
+      "content": "77324dc09c20dd62e7e9cd6c2253430009bd3c73e6b744db506dacc2ce2e8879",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-norman-1908-1473497e5a20",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-burnside-1928-6a2fd4de6ea7",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-ringleader-1906-791c652ee2ea",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "low",
+      "document": "b9069b86f1d8d5a9b798d9b0ce64ca94aacc225a75168e9e90400c8833f767f5",
+      "content": "2f1f03a33616b74ce8bfedd7961dc911c5be71e4c03e6370b3356d542f88b41f",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-paraguay-1927-996421607ae4",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "1d0f21648f6aacc66f76b0950406246c37e04da8c9ab671040c3afdc0c544a5f",
+      "content": "50b6b52fe50088abe9dafe8fcbff929575e8871fafa429934bd82f95428b17c0",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": false,
+          "publisher": true,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "1d0f21648f6aacc66f76b0950406246c37e04da8c9ab671040c3afdc0c544a5f",
+      "content": "50b6b52fe50088abe9dafe8fcbff929575e8871fafa429934bd82f95428b17c0",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": false,
+          "publisher": true,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-sendeja-1928-fdbc2632ce73",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-paradise-queen-ii-1998-0cac13896133",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "f4de451828c35435b25610eb269c9aee862c368d1a67baabf78cd01f05b178d2",
+      "content": "5569c94311a7ac9a071912a6ec84027ce9eca4cf3284d19ddcd179c70b022cd5",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "f4de451828c35435b25610eb269c9aee862c368d1a67baabf78cd01f05b178d2",
+      "content": "5569c94311a7ac9a071912a6ec84027ce9eca4cf3284d19ddcd179c70b022cd5",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": true,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-narvik-1900-97c12756c805",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-roche-castle-1937-7d0e58113063",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "562f7b5f97c2493f449ef49a678ed3b2fa8374f3163f561bc3bd23d01bcd4faa",
+      "content": "9714e58c5aaf4bd886dbb652183e891f76bff04375f97a06d778bfed40a7e9cd",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "same",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-skjalm-hvide-1906-38306f7667f5",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "4a06e4b7772a310c0bfa18d9c286917a36495dc5bd677c217f01b53508684226",
+      "content": "fda4f7d929796b6e18124ea5b20c11a0372e480338563bd21336c98236bb28a6",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-port-elliot-1924-65a7f7df7089",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "b607a35a07865b9b2b6c50db24afef8d7176629259bc9141b8e996c408a284b6",
+      "content": "52c3a82ab0d441bdeed6dc881e8bb58529cfabe38937a4657c3dda02e67cbc80",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-sarrebourg-1927-3b0f7d7e4f58",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "8fc033e10c7297d05219ccedd81ae9c36ae7e8e716033f7671c49e8a24fa647c",
+      "content": "8aa0ac3338e0728077c5c3978716807fc5add9ca2068a306e4c4326af78a3485",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-sorknes-1920-77b36b92a05c",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "0ffe2f4dacc142ea90e62ae51c4076d708a94fcb350e81a1e75aa1a7826bc6d5",
+      "content": "cea678355ef7481725eaea3fb17661b52cad7fdd5b98ff2499f8610afda7e7c5",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": true,
+          "inLimit": false,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-lismore-1924-4cb6f0f21501",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "46176944fdc0447257bd869c913b54327c30155ee64bf13ac9bba0771e6c5287",
+      "content": "bc198de9de3885ed0e5842a2b8ea34a3227b0c10e6607c1b29f40f4f82ebdae9",
+      "readings": [
+        {
+          "broad": true,
+          "exact": false,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "high",
+      "document": "a693f6c9ccdc2125d37605d3b0b964a48f119155778f503d0422240318836458",
+      "content": "243a327009b0fa16d9332795600163d68046a30c4c92f899fd5341f771f432e3",
+      "readings": [
+        {
+          "broad": true,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": true,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": true,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-crown-prince-1900-087e5d659821",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-zahari-stoianov-1999-4f2b3c4b1fae",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "low",
+      "document": "1fc886d8a6938ff98c94cbf15d878449535da94b073878c913c5c4201b01abd4",
+      "content": "fca37878aff00d18a09dea015c8b3dab6b6d4527baa0da29974739680012f64a",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": true,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "low",
+      "document": "9d75fffb42b02ea44718e0a63f893c0c47293091cbe3e46b92838f66684aef30",
+      "content": "a0db179606b862807643a4db265f3832bb904fd31ebdb19afb42872a5bcf0aeb",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": true,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "different",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        },
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "unknown",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-reliant-1925-1c5299a885a2",
+    "A": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "379588464ed4dd94342c12826cdfb5943fda90058175dd3ffb4669642241ba97",
+      "content": "c66c4391cb55d9ccb56d367004ae64c535fd4fa6c587de92e770dc6bed39903b",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-clan-macmillan-1924-e9a1648278c7",
+    "A": {
+      "search": 1,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "644d09a11411854f072d50d387ace3405103ec549fdf99492bd075fb40d4590b",
+      "content": "8ef18f0d3b4bbc259359a2223f9fddc136a3ae19dda095cb136675ab1387e455",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    },
+    "B": {
+      "search": 1,
+      "extract": 1,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "received",
+      "opened": true,
+      "confidence": "medium",
+      "document": "644d09a11411854f072d50d387ace3405103ec549fdf99492bd075fb40d4590b",
+      "content": "8ef18f0d3b4bbc259359a2223f9fddc136a3ae19dda095cb136675ab1387e455",
+      "readings": [
+        {
+          "broad": false,
+          "exact": true,
+          "subject": false,
+          "year": false,
+          "inLimit": true,
+          "publisher": false,
+          "timing": "partial",
+          "recovered": false,
+          "typed": false,
+          "fields": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "gap-ansa-9-1996-bfa1c5b361d8",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 2,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-ferryland-1953-007e3d0e3a24",
+    "A": {
+      "search": 2,
+      "extract": 2,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 2,
+      "cached": 1,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  },
+  {
+    "key": "gap-walter-holken-1926-134ccabf02d1",
+    "A": {
+      "search": 2,
+      "extract": 0,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    },
+    "B": {
+      "search": 2,
+      "extract": 1,
+      "cached": 0,
+      "searchReuse": 0,
+      "state": "unable"
+    }
+  }
+]
