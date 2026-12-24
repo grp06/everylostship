@@ -253,3 +253,52 @@ test('a failed or ambiguous official check cannot be converted to support', asyn
   assert.equal(Object.keys(counts).length, 1)
   assert.equal(awards().length, 0)
 })
+
+test('opening calendars belong to a specific subject and event, including clock qualifiers', () => {
+  const event = '2012-04-03'
+  function parse(line, headline = title) {
+    const link = { ...reference, title: headline }
+    return (
+      readInquiry({ ...subject, existing: [link] }, link, { ...report(line), title: headline })?.fields || {}
+    )
+  }
+  for (const when of [
+    'At about 0325 (UTC plus 1) on 3 April 2012',
+    'On 3 April 2012 at 0540 local time',
+    'On the 3 April 2012',
+    'In the early hours of 3 April 2012',
+    'On the evening of 3 April 2012',
+    'At approximately 0112 UTC on 3 April 2012',
+  ]) {
+    const line = when + ', the 9.8m wooden trawler Carrier BCK 300 grounded near the quay.'
+    assert.equal(parse(line)['grounding.date'], event, line)
+    const v = parse(
+      when + ', the 13.6 metre beam trawler Carrier capsized suddenly while turning.',
+      'Capsize and sinking of trawler Carrier',
+    )
+    assert.equal(v['capsizing.date'], event, line)
+    assert.equal(v['sinking.date'], undefined, line)
+    assert.equal(parse(line, 'Capsize of trawler Carrier')['grounding.date'], undefined)
+  }
+  for (const line of [
+    'On 3 April 2012, the trawler Carrier grounded on rocks and sank.',
+    'On 3 April 2012, the trawler Carrier grounded in the North Sea?',
+    'On 3 April 2012, the trawler Carrier grounded in the North Sea in a simulation.',
+    'On 3 April 2012, the trawler Carrier grounded in the North Sea in a drill.',
+    'At 2401 on 3 April 2012, the carrier Carrier grounded.',
+    'Between 0150 and 0350 on 3 April 2012, the cargo vessel Carrier grounded.',
+    'At 0330 on or before 3 April 2012, the vessel Carrier grounded.',
+    'On 3 April 2012 at 0130 and 0310 the trawler Carrier grounded.',
+    'On 3 April 2012, the trawler Carrier II grounded near the quay.',
+    'On 3 April 2012, the trawler Carrier was found grounded.',
+    'On 3 April 2012, the trawler Carrier grounded another boat.',
+    'On 3 April 2012, the trawler Carrier grounded while the cargo vessel Star capsized.',
+    'On 3 April 2012, the trawler Carrier did not run aground.',
+    'On 3 April 2012, the trawler Carrier was en route to assist a grounded vessel.',
+  ])
+    assert.deepEqual(
+      Object.keys(parse(line)).filter((k) => !k.startsWith('occurrence.')),
+      [],
+      line,
+    )
+})

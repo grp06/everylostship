@@ -1,0 +1,448 @@
+[
+  {
+    "key": "gap-kuzma-minin-2018-2d0a98053723",
+    "url": "https://www.gov.uk/maib-reports/grounding-of-bulk-carrier-kuzma-minin",
+    "summarySha": "59c318fd3f5225a9ccbc17cb329cec393749d67541ad587bd0f70520281f93b8",
+    "contentSha": "f4bf7cd28c9bdc7b1975953f5062494f010f4780b619320d455b970d695ac15f",
+    "listed": "2018-12-18",
+    "dayInFirstParagraph": false,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/5d402009e5274a401464760b/2019_-_11_-_Kuzma_Minin.pdf",
+    "events": [
+      [
+        "grounding",
+        "2018-12-18"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "index",
+    "fields": {},
+    "credit": 0,
+    "source": "9ca9c6a36f5aca185daafa2d1c189f9893af5929acad510ef74d6a9523e7e93b",
+    "proof": "5f8154c673c544d89aacba6bad536006053fcbc598d70dc8f0373cbf22743197"
+  },
+  {
+    "key": "gap-stolt-groenland-2019-12d4bc211fc9",
+    "reason": "reported search outcome",
+    "ref": "https://assets.publishing.service.gov.uk/media/60f93e2cd3bf7f044c51590b/2021-09-StoltGroenland-Report.pdf",
+    "events": [
+      [
+        "explosion",
+        "2019-09-28"
+      ],
+      [
+        "fire",
+        "2019-09-28"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unclear",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-chem-alya-2021-99ef55dd8b74",
+    "reason": "source unmatched",
+    "ref": "https://www.gov.uk/maib-reports/grounding-of-chemical-tanker-chem-alya",
+    "events": [
+      [
+        "grounding",
+        "2021-10-25"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-silver-cloud-2025-8f83d65fbd1d",
+    "reason": "reported search outcome",
+    "ref": "https://assets.publishing.service.gov.uk/media/6a79dd269fad0e27bebabea2/2026-17-SilverCloudII-Report.pdf",
+    "events": [
+      [
+        "grounding",
+        "2025-10-14"
+      ],
+      [
+        "breakup",
+        null
+      ],
+      [
+        "loss",
+        null
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "wrong_ship",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-baltic-arrow-2024-d8a179caaaaf",
+    "reason": "source unmatched",
+    "ref": "https://www.gov.uk/maib-reports/grounding-of-general-cargo-vessel-baltic-arrow",
+    "events": [
+      [
+        "grounding",
+        "2024-06-25"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "record-njord-2022-10ab794006d1",
+    "url": "https://www.gov.uk/maib-reports/capsize-and-sinking-of-fishing-vessel-njord-with-loss-of-1-life",
+    "summarySha": "ddd071676d9df4412cb47d09f50db963131ad997df0e493459dd30223e2c0909",
+    "contentSha": "ba4fe55f87c4bffe4b6425b0f3fdd3081253ba4450000581cd0dfbf04e8febe7",
+    "listed": "2022-03-06",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/686f7a3510d550c668de3d6d/2025-2-Njord-Report.pdf",
+    "events": [
+      [
+        "capsize",
+        "2022-03-06"
+      ],
+      [
+        "sinking",
+        "2022-03-06"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "index",
+    "fields": {},
+    "credit": 0,
+    "source": "c584f1b7a14a54d95dbb2a2376fb0449ddbde7e61445c2907634b5dc278365b1",
+    "proof": "4454322fe5a5b689831816a1d6dd1bd9e5b5b4a4e22fa670e5ba5e0466d79fc6"
+  },
+  {
+    "key": "gap-altay-2025-b0ea1668a998",
+    "reason": "source unmatched",
+    "ref": "https://www.gov.uk/maib-reports/cargo-hold-fire-on-the-bulk-carrier-altay-while-loading-scrap-metal",
+    "events": [
+      [
+        "fire",
+        "2025-06-27"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-argos-georgia-2024-b1fc1ca42e0b",
+    "reason": "reported search outcome",
+    "ref": "https://assets.publishing.service.gov.uk/media/6aba6c15734e2435f202f18a/2026-19-ArgosGeorgia-ReportAndAnnexes.pdf",
+    "events": [
+      [
+        "sinking",
+        "2024-07-22"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unclear",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-priscilla-2018-8323bfdf2f1e",
+    "url": "https://www.gov.uk/maib-reports/grounding-of-general-cargo-vessel-priscilla",
+    "summarySha": "4d0a3654422558c29ad69ed5adbe8373947808c78c62fbf082d0179d5cd88da5",
+    "contentSha": "0c991588293e4496df550b6dbe67cbf7040b0235ff672341c08626d54fb7e4cd",
+    "listed": "2018-07-18",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/5d93631a40f0b65e5ec0dd35/2019-12-Priscilla.pdf",
+    "events": [
+      [
+        "grounding",
+        "2018-07-18"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2018-07-18",
+      "grounding.date": "2018-07-18",
+      "grounding.year": "2018"
+    },
+    "credit": 5,
+    "source": "e6380260c53424446ba50a2bd55a91dcd81055f41cb3ad07ce5986fc4bfe5345",
+    "proof": "a30902c326ec3511aa04d907c289a6e890a224a468c99619637cefa1203076c5"
+  },
+  {
+    "key": "gap-verity-2023-9fff1c17b393",
+    "reason": "source unmatched",
+    "ref": "https://assets.publishing.service.gov.uk/media/69a59f41bc86a487b52c7180/2026-5-Polesie-Verity-ReportAndAnnexes.pdf",
+    "events": [
+      [
+        "collision",
+        "2023-10-24"
+      ],
+      [
+        "sinking",
+        "2023-10-24"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "gap-resolute-2025-cffa33d878ec",
+    "url": "https://www.gov.uk/maib-reports/grounding-and-subsequent-loss-of-the-guard-vessel-resolute",
+    "summarySha": "134a7b5c5fbab8f76b2398261daa30f0fe5b36576865af0644ca7268d4255c3e",
+    "contentSha": "d99b332a0fed35b2b30b2cc9a47179d158d82028c3735c6901586e6c7d97e047",
+    "listed": "2025-12-11",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/6b16bc70b04836b2d1124038/2026-24-Resolute-Report.pdf",
+    "events": [
+      [
+        "grounding",
+        "2025-12-11"
+      ],
+      [
+        "loss",
+        null
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2025-12-11"
+    },
+    "credit": 5,
+    "source": "4dc155b0ffc69cb970fc38259feab13d1474e3e6afefb238eff165f6a119e951",
+    "proof": "372e0c2b31f68d78278ca055c6354bd747fe381aa4a5f04c22f9972196298910"
+  },
+  {
+    "key": "gap-nicola-faith-2021-cf33b8e149c6",
+    "url": "https://www.gov.uk/maib-reports/capsize-and-sinking-of-whelk-potter-nicola-faith-with-loss-of-3-lives",
+    "summarySha": "f8c1cf0f70a1425b02739d76f602b3362f5b0ff7c731e529eff8aa746c81ceb8",
+    "contentSha": "da61b4d7d5dfbfefeb3c5ab2af99fad9de2436420b281b89547e4f3d6c980d58",
+    "listed": "2021-01-27",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/62b08c828fa8f53574bf8ba5/2022-8-NicolaFaith-Report__1_.pdf",
+    "events": [
+      [
+        "sinking",
+        "2021-01-27"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2021-01-27"
+    },
+    "credit": 5,
+    "source": "f28eba5067bb6333da17532700d7ad17143efca46d19ec50d26ef6f0accd9a5c",
+    "proof": "8688d50928b9bf435e0266ef64b4e9fa97bc7839bf9f58c7f6b42d54943217b3"
+  },
+  {
+    "key": "record-diamond-d-2020-9bf8ebc6981e",
+    "url": "https://www.gov.uk/maib-reports/flooding-capsize-and-sinking-of-prawn-trawler-diamond-d",
+    "summarySha": "9ce2b9c0eec678cf2129612f3469cfd0aec1bea2c199c68c240af8dbb206f162",
+    "contentSha": "0aaefd1aabccc90740f7ff34f8bac496bd567934def4630c3e9f21b052622496",
+    "listed": "2020-08-16",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/62011608e90e0768a2b28ba3/2022-2-DiamondD-Report.pdf",
+    "events": [
+      [
+        "sinking",
+        "2020-08-16"
+      ],
+      [
+        "capsize",
+        "2020-08-16"
+      ],
+      [
+        "abandonment",
+        "2020-08-16"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2020-08-16"
+    },
+    "credit": 5,
+    "source": "ba54218ffb29d4c46de31525277b0d06e3d8196b7d3f2671fba8219d6e6ea587",
+    "proof": "45ee53fc9e94269151140686de9de7e2d05e8b6c810f8a557489f038c1306a79"
+  },
+  {
+    "key": "gap-coelleira-2019-8ceeffac09ce",
+    "url": "https://www.gov.uk/maib-reports/grounding-and-loss-of-fishing-vessel-coelleira",
+    "summarySha": "075d5353b42719ac19ae9f732760c792bae743fb73bbb4db30debcb0ed3573f1",
+    "contentSha": "f13f8a640dcb1c0abf131f08e461b9a0f836a3c07d87d98dc4b97ef6686b80dd",
+    "listed": "2019-08-04",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/5e73aba6d3bf7f467a27a17b/2020-08-Coelleira.pdf",
+    "events": [
+      [
+        "grounding",
+        "2019-08-04"
+      ],
+      [
+        "breakup",
+        null
+      ],
+      [
+        "sinking",
+        null
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2019-08-04"
+    },
+    "credit": 5,
+    "source": "6ebb8927fd29f5658c27e6c814d07ff545c3895cfd2ca28b06b16985da9cad0a",
+    "proof": "fa3b5343f6170fa8239a1ff894d0f2ba73aabb749dfa7c2535488394d602feb4"
+  },
+  {
+    "key": "gap-indian-partnership-2023-def1502e6528",
+    "reason": "source unmatched",
+    "ref": "https://www.gov.uk/maib-reports/grounding-of-bulk-carrier-indian-partnership",
+    "events": [
+      [
+        "grounding",
+        "2023-04-23"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "record-ocean-quest-2019-cf685ba04998",
+    "url": "https://www.gov.uk/maib-reports/flooding-and-sinking-of-trawler-ocean-quest",
+    "summarySha": "b8c4c8a887e1cd1f2cea8527e75ebe03bd7e1850269301896865c06812dfafc4",
+    "contentSha": "e1ef72919f1298d2e87c9e0c7e5c2d66d581521b0bc28360384656a1a7b68ce4",
+    "listed": "2019-08-18",
+    "dayInFirstParagraph": true,
+    "vesselInTitle": true,
+    "ref": "https://assets.publishing.service.gov.uk/media/606caccdd3bf7f400cd5c129/2021-03-OceanQuest-Report.pdf",
+    "events": [
+      [
+        "sinking",
+        "2019-08-18"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "reading",
+    "fields": {
+      "occurrence.date": "2019-08-18"
+    },
+    "credit": 5,
+    "source": "4f260aa6e1a99c0f9eef1116e62b08cdb4d38aa44235e7806720ad81c8ca62dd",
+    "proof": "6d017541d6250fed4a926f368a0cabf5e1df7dac71564016050de00c70b1d0a0"
+  },
+  {
+    "key": "record-odyssey-2024-776b4fd44bd2",
+    "reason": "source unmatched",
+    "ref": "https://www.gov.uk/maib-reports/capsize-and-foundering-of-the-prawn-trawler-odyssey-fr-70",
+    "events": [
+      [
+        "capsize",
+        "2024-10-29"
+      ],
+      [
+        "sinking",
+        "2024-10-29"
+      ],
+      [
+        "abandonment",
+        "2024-10-29"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  },
+  {
+    "key": "record-freedom-ii-2024-0b3f49bba268",
+    "reason": "source unmatched",
+    "ref": "https://assets.publishing.service.gov.uk/media/69ca6e08b111d64c49bb3d23/2026-8-FreedomII-ReportAndAnnex.pdf",
+    "events": [
+      [
+        "capsize",
+        "2024-02-21"
+      ],
+      [
+        "sinking",
+        "2024-02-21"
+      ]
+    ],
+    "searches": [
+      1,
+      1
+    ],
+    "filed": "unmatched",
+    "fields": {},
+    "credit": 0
+  }
+]

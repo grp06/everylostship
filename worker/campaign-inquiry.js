@@ -110,12 +110,17 @@ function opening(body) {
 }
 const wordMonth = 'January|February|March|April|May|June|July|August|September|October|November|December'
 const printDay = new RegExp('(?:^| )(?:[0-2]?\\d|3[01]) (?:' + wordMonth + ') (?:19|20)\\d\\d(?= |$)', 'gi')
-const clock = '(?:at (?:[0-2][0-9])(?:[0-5][0-9]) (?:utc |gmt |bst |hours )?)?'
-const headDate = new RegExp(
-  '^' + clock + 'on [0-9]{1,2} (?:' + wordMonth.toLowerCase() + ') (?:19|20)[0-9]{2} ',
-)
+// A time expression can precede or follow the calendar prefix. It never
+// supplies a year by itself. Allow no range, alternative or second clock.
+const clock =
+  'at (?:(?:about|around|approximately) )?(?:[01][0-9]|2[0-3])[0-5][0-9] (?:local time |utc plus [0-9] |utc |gmt |bst |hours )?'
+const prefixDay =
+  '(?:on (?:the )?|in the early hours of |on the (?:morning|evening|afternoon|night) of )(?:[0-2]?[0-9]|3[01]) (?:' +
+  wordMonth.toLowerCase() +
+  ') (?:19|20)[0-9]{2} '
+const headDate = new RegExp('^(?:' + clock + prefixDay + '|' + prefixDay + '(?:' + clock + ')?)')
 const classOfVessel =
-  '(?:(?:uk|irish|dutch|spanish|british|scottish|english|welsh|french|german|registered|general|high|speed|fast|fishing|passenger|crude|oil|fully|laden|motor|twin|rig|rigged|stern|side|prawn|scallop|steel|wooden|beam|crab|cargo|ro ro|[0-9]{1,3} (?:[0-9]{1,2}m|m|metre|metres)) ){0,7}(?:ship|vessel|trawler|tanker|yacht|crabber|seiner|ferry|tug|dredger|boat|catamaran|vessels|ships|trawlers|ferries) '
+  '(?:(?:uk|irish|dutch|netherlands|spanish|british|scottish|english|welsh|french|german|registered|bulk|container|refrigerated|inbound|outbound|general|high|speed|fast|fishing|passenger|crude|oil|fully|laden|motor|twin|rig|rigged|stern|side|prawn|scallop|steel|wooden|beam|crab|cargo|ro ro|(?:[0-9]{1,3} )?[0-9]{1,3}(?:m| m| metre| metres)) ){0,7}(?:ship|vessel|trawler|tanker|yacht|crabber|seiner|ferry|tug|dredger|boat|catamaran|carrier|vessels|ships|trawlers|ferries) '
 const single = new RegExp('^(?:the |an? )?' + classOfVessel + '$')
 const firstOfPair = new RegExp('^the ' + classOfVessel + '[a-z]{3,}(?: [a-z0-9]{1,10}){0,2}$')
 const acts = new Map(
@@ -151,6 +156,12 @@ const printedPlace = new Set([
 function broad(event, text) {
   // Only the closed final adjunct of the reported event, no inferred port
   // or onward journey. An exact site is never returned by this extractor.
+  if (
+    /\b(?:destination|registered at|search|published|returning|left|depart|carrying|headed|en route|rescue|help|away|rescued|towards)\b/.test(
+      text,
+    )
+  )
+    return {}
   const v = text.match(/^(?:at|in|off|near|on|to|miles? (?:east|west|north|south)) (.+)$/)?.[1]
   if (
     !v ||
@@ -177,7 +188,15 @@ function broad(event, text) {
     return {}
   return { [event + '.' + field]: area }
 }
-function stages(name, start, day) {
+const headlineStage = {
+  grounding: /\b(?:grounding|grounded|aground|stranding)\b/,
+  collision: /\bcollision\b/,
+  fire: /\bfire\b/,
+  sinking: /\b(?:sinking|foundering)\b/,
+  capsizing: /\b(?:capsize|capsizing)\b/,
+}
+
+function stages(name, start, day, title) {
   // A content field alone never supplies a casualty date. Insist on an
   // actual date in the event sentence. Do not chain a rescue or "she".
   const s = start.split(/(?<=[.?!]) (?=[A-Z0-9])/u)[0]
@@ -185,13 +204,12 @@ function stages(name, start, day) {
   const dayInText = uniqueDate(s)
   if (dayInText !== day || !s.endsWith('.')) return {}
   const text = normalize(s)
+  // The verb must precede any rescue or route. A following contextual
+  // clause cannot move the stage or designate a location on its own.
   if (
     printedHazards.test(text) ||
     disallow.test(text) ||
-    /\b(?:manoeuvre|training|exercise|could|would|witness|warning|warning of|demonstration|unsuccessful|nearly|claimed|underway to|reporting|previously|as reported|publication|according|on board another|an earlier|managed to avoid|prior)\b/.test(
-      text,
-    ) ||
-    /\b(?:destination|registered at|search|published|was returning from|left|depart|carrying|headed|en route|rescue|help|away|rescued|towards)\b/.test(
+    /\b(?:allegedly|estimate|assumption|speculation|disputed|reportedly|hypothetical|no|negated|counterfactual|rather than|mistake|around midnight|some time between|incorrect|tomorrow|for example|if|instead|except|falsely|during a drill|simulation|training|exercise|could|would|witness|warning|warning of|demonstration|unsuccessful|nearly|claimed|underway to|reporting|previously|as reported|publication|according|on board another|an earlier|managed to avoid|prior)\b/.test(
       text,
     )
   )
@@ -206,11 +224,14 @@ function stages(name, start, day) {
     tail = ''
   if (atFront && before && single.test(before + ' ')) {
     const subject = after.match(
-      /^(?:[a-z]{1,2} ?\d{1,5} )?(grounded|ran aground|went aground|sank|foundered|capsized|caught fire|collided)\b(.*)$/,
+      /^(?:[a-z]{1,3} ?\d{1,5} )?(grounded|ran aground|went aground|sank|foundered|capsized|caught fire|collided)\b(.*)$/,
     )
     if (subject) {
       stage = acts.get(subject[1])
       tail = subject[2].trim()
+      // Even a headline with two events does not attach the printed day
+      // to both. Leave a combined clause for the public reading.
+      if (casualty.test(tail)) return {}
       if (
         stage === 'collision' &&
         (!tail.startsWith('with ') || /\b(?:shore|ground|coast|quay)\b/.test(tail))
@@ -219,7 +240,7 @@ function stages(name, start, day) {
       if (
         stage !== 'collision' &&
         tail &&
-        !/^(?:off|in|at|near|on|close|outside|alongside|within|approximately|about|some|several|shortly|during|while|as|immediately|following|west|east|south|north|[0-9]{1,3} (?:miles?|nm))\b/.test(
+        !/^(?:off|in|at|near|on|close|outside|alongside|within|approximately|about|some|several|shortly|during|while|as|immediately|following|when|west|east|south|north|[0-9]{1,3} (?:(?:nautical )?miles?|nm)|suddenly while)\b/.test(
           tail,
         )
       )
@@ -274,7 +295,7 @@ function stages(name, start, day) {
       tail = action[2]
     }
   }
-  if (!stage) return {}
+  if (!stage || !headlineStage[stage].test(normalize(title))) return {}
   return { [stage + '.date']: day, [stage + '.year']: day.slice(0, 4), ...broad(stage, tail) }
 }
 
@@ -327,10 +348,10 @@ export function readInquiry(brief, reference, page) {
     !/\b(?:did not|never|nearly|reportedly|was not|a drill|could have|before the|another incident|hypothetical|not on|might have|training exercise|tabletop|pretend)\b/.test(
       normalize(summary.split(/(?<=[.?!]) (?=[A-Z0-9])/u)[0]),
     ) &&
-    !/\b(?:potentially|alleged|hypothetical|allegedly|probable|probably|believed|uncertain|suspected|not actually|would have|denied|sister ship|rumou?red|mistaken|incorrect|erroneous|error in|fiction|drill|unconfirmed|correction|corrected|disputed|retracted|several days|multiple accidents|different ships?|namesakes?|incorrectly|withdrawn|mistakenly|wrong date|may have|possibly|no such|not (?:the |on|in)|wrongly|separately on)\b/.test(
+    !/\b(?:speculation|indicative only|potentially|alleged|hypothetical|allegedly|probable|probably|believed|uncertain|suspected|not actually|would have|denied|sister ship|rumou?red|mistaken|incorrect|erroneous|error in|fiction|drill|unconfirmed|correction|corrected|disputed|retracted|several days|multiple accidents|different ships?|namesakes?|incorrectly|withdrawn|mistakenly|wrong date|may have|possibly|no such|not (?:the |on|in)|wrongly|separately on)\b/.test(
       normalize(summary),
     )
-  const typed = accepted ? stages(name, summary, when) : {}
+  const typed = accepted ? stages(name, summary, when, page.title) : {}
   const substantive = Object.keys(typed).length > 0
   const fields = accepted ? { 'occurrence.date': when, ...typed } : {}
   return {

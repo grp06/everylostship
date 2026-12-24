@@ -31,7 +31,7 @@ The attribution appears on every pointer. See the [Nova Scotia publication](http
 
 ### Field results
 
-An isolated run of each of the 24 live filing volunteers completed. The first pair comprised one informed reader and one vessel/year-only reader in two empty databases. They both located [the same published appellate opinion](https://www.courtlistener.com/opinion/1544687/publicover-v-alcoa-s-s-co/). The two private excerpts overlapped. They describe two ships, and the day appears in a different sentence from the named ship. The reproduced passage carries no typed claim, corroboration or credit. External readers could not make a deposit of invented details or change the date. No second independent document was on file.
+An isolated run of each of the 24 live filing volunteers completed. The first pair comprised one informed reader and one vessel/year-only reader in two empty databases. They both located [the same published appellate opinion](https://www.courtlistener.com/opinion/1544687/publicover-v-alcoa-s-s-co). The two private excerpts overlapped. They describe two ships, and the day appears in a different sentence from the named ship. The reproduced passage carries no typed claim, corroboration or credit. External readers could not make a deposit of invented details or change the date. No second independent document was on file.
 
 | Result | Vessel and year | With register pointer |
 | --- | ---: | ---: |
