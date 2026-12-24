@@ -450,3 +450,41 @@ test('a feedback form cannot carry public evidence or consume the assignment', a
   assert.equal((await a.next()).stamp, a.plan.stamp)
   assert.equal((await a.file(quote())).counted, true)
 })
+
+test('a reader who first found a mirror can still produce the independent check. Reversals re-evaluate accepted overlap', async (t) => {
+  const { start, task, articles, brief, awards, verify, share, n } = await environment(t)
+  const a = await start('initial')
+  const original = await a.file(quote())
+  const b = await start('later')
+  // A real article on another domain, with identical formal wording and extra surrounding text.
+  const copied = first + ' The investigating committee sat for twelve days and issued its report.'
+  articles.set(estimate, copied)
+  const copy = await b.file(quote(estimate, first))
+  assert.equal(copy.visible, true)
+  assert.equal(copy.counted, false)
+  assert.equal(copy.credit, null)
+  const fresh = await task(b.auth)
+  const c = await fresh.file(quote(journal, second))
+  assert.equal(c.counted, true)
+  assert.equal(c.credit.rule, 'corroboration')
+  assert.equal(claim(await brief()).state, 'corroborated')
+  assert.equal(n('campaign_support'), 2)
+  // The first account goes away. A new reading that was previously
+  // ineligible replaces it. This person now only has one vote.
+  await share(a.auth, original.id, false)
+  assert.equal(n('campaign_support'), 1)
+  assert.equal(claim(await brief()).state, 'one reading')
+  assert.equal(awards()[0].item, copy.id)
+  await share(b.auth, copy.id, false)
+  assert.equal(awards()[0].item, c.id)
+  await share(a.auth, original.id, true)
+  await share(b.auth, copy.id, true)
+  assert.equal(claim(await brief()).state, 'corroborated')
+  assert.deepEqual(
+    awards()
+      .map((x) => x.item)
+      .sort(),
+    [original.id, c.id].sort(),
+  )
+  verify()
+})

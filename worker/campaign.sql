@@ -83,13 +83,18 @@ CREATE VIEW IF NOT EXISTS campaign_work AS
 -- Members of the same contributor or publisher family cannot vote twice.
 -- Compare the entire document, the selected sentence, and overlapping text
 -- regardless of the submitted URL or field. A different sign is not a new source.
-CREATE VIEW IF NOT EXISTS campaign_independent AS
- SELECT a.question,a.note,a.person,a.series,a.document,a.quote,a.seq
- FROM campaign_work a WHERE NOT EXISTS (
-   SELECT 1 FROM campaign_work b WHERE b.question=a.question AND b.seq<a.seq AND
-   (b.person=a.person OR b.series=a.series OR b.document=a.document OR b.quote=a.quote
-    OR b.content=a.content OR EXISTS(
-     SELECT 1 FROM json_each(b.overlap) x JOIN json_each(a.overlap) y ON y.value=x.value)));
+-- Greedy by original publication. A copy that lost its vote must not
+-- reserve that person's *next* reading, or the publisher of an unrelated
+-- original. Check earlier accepted rows as the ordered insert executes.
+CREATE TRIGGER IF NOT EXISTS campaign_no_copy BEFORE INSERT ON campaign_support
+WHEN EXISTS(SELECT 1 FROM campaign_support s JOIN campaign_receipts b ON b.note=s.item
+ JOIN campaign_receipts a ON a.note=NEW.item
+ WHERE s.question=NEW.question AND (
+   b.content=a.content OR EXISTS(
+     SELECT 1 FROM json_each(b.overlap) x JOIN json_each(a.overlap) y ON x.value=y.value)))
+BEGIN
+ SELECT RAISE(IGNORE);
+END;
 
 CREATE VIEW IF NOT EXISTS campaign_readings AS
  SELECT f.*,coalesce((SELECT sum(x.counted) FROM campaign_fields x
@@ -126,7 +131,8 @@ BEGIN
  DELETE FROM campaign_support WHERE question=OLD.question;
  DELETE FROM campaign_fields WHERE question=OLD.question;
  INSERT OR IGNORE INTO campaign_support
- SELECT * FROM campaign_independent WHERE question=OLD.question ORDER BY seq,note;
+ SELECT question,note,person,series,document,quote,seq FROM campaign_work
+ WHERE question=OLD.question ORDER BY seq,note;
  INSERT INTO campaign_fields
  SELECT a.question,a.note,x.key,x.value,a.person,s.item IS NOT NULL,a.seq
  FROM campaign_public a JOIN json_each(a.claims) x LEFT JOIN campaign_support s ON s.item=a.note
