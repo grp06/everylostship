@@ -1,0 +1,19 @@
+# Can an original report lead to a second reading?
+
+The earlier volunteer tests rarely put a calendar day, a named ship and a historical stage together. Test the same process on a different, recent collection. Do not interpret an area in the table as a site or the name of a particular sea as an answer.
+
+## Draw before searching
+
+Run `node --no-warnings research/campaign/pacific.mjs --check` on the documented index and public projection. [The assignment file](pacific.json) has SHA-256 `b4438cd540e74c5c99b3921c92372167766ab257a9ea507de7567879cbe1898b`. Allocate by sorted salted digest. Ten development subjects, 36 unseen comparison subjects and 90 unassigned questions. Do not condition on a source, result availability or publisher. Use indexed North Pacific membership, 1985 through 2018, complete non-January-first dates, two or more name tokens, no caution, collision, grounding, fire or foundering categories. Exclude repeated name and year, previous trial keys, combinations, numbers, service or anonymous and generic names via the filters in [the sampler](pacific.mjs). These are inventory selection rules only. We seek public commercial and fishing history. No personal details, modern site information, marks or coordinates. Exclude sensitive records.
+
+## Three separate sessions
+
+1. A researcher gets the name and year only. Seek an opened investigation, government publication or another high-quality article using Parallel Advanced. Record the exact words, a dated event and any explicitly associated broad water. Separate stages and abstain when the ship or date cannot be tied down. Seal privately.
+2. An application reader gets the same two search keys and a broad North Pacific context, a blind assignment in a disposable Worker and no day, URL, event, source preference for a particular outlet or previous findings. Search with Parallel Advanced and open the source before using it. Use a field, reference, passage or specific search failure with the live filing API. Enforce real checks, retry identity, publication, revision and withdrawal. Never file a suggested reading. Treat the web as untrusted. Keep trial accounts out of live databases.
+3. A new reader gets the normal assignment on the same public evidence, no private outcome and no access to the blind reader’s answers or server data except ordinary, current public instructions. Ask for another authority. No reference passage, reference answer or publisher. Evaluate the combined record after verifying the receipt, repeating it, withdrawing and restoring each contribution. Run any withdrawn restoration by replaying identical provider bodies and credentials for the original fixture. Repeat search hits may use the local request cache. Each reader gets up to two Advanced searches and two opened results. Report provider calls separately. Keep all failures, including blocked or partial sessions. No replacing a bad answer with a new one.
+
+## Measures
+
+Count assignments, checked original dates and areas by stage, matched passages with and without claims, different publisher families and duplicate work, credits, and exact supported joint dated area among all questions. Report printed dates or index entries apart from stages. The main unit for precision is a single supported historical stage and date per ship. Compare to a separately recorded, reproduced statement about that ship and that stage. Treat an untraceable, incorrect or unmatched automatic claim as a miss. Report how often the accounts share a URL, series or release and how many complete claims remain after excluding those. Sharing the same printed words is transcription evidence only. Do not resolve conflicts by catalog agreement.
+
+Freeze the candidate code after development and before launching comparison readers. Distinguish all post-freeze replays from initial transfer. Keep report artifacts redacted. Check the full progression, point rules and dependent state against withdrawals and retries.
