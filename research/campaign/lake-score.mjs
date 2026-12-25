@@ -3,7 +3,8 @@
 // answers, page fragments or site data. A deployment has no access to the keys.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readSanctuary, readFinalVoyage } from '../../worker/campaign-lakes.js'
 import { inspectReference, inspectPassage, seriesOf } from '../../worker/campaign-prose.js'
@@ -108,7 +109,7 @@ function eventDetails(brief, e, blocks) {
     linked: exact && printed && phrase(q, canonical(brief.vessel)) && regionWord,
   }
 }
-function packet(log, session, docs) {
+export function packet(log, session, docs) {
   const search = log.filter((z) => z.method === 'search'),
     extract = log.filter((z) => z.method === 'extract')
   assert.ok(search.every((z) => z.mode === 'advanced'))
@@ -149,7 +150,7 @@ function packet(log, session, docs) {
   })
   return { base, chunks, compact }
 }
-function tooSimilar(a, b) {
+export function tooSimilar(a, b) {
   if (!a.length || !b.length) return false
   // Diagnostic only. Matching a chunk from the two opened documents prevents
   // a work-independence claim. Its absence never proves independent origin.
@@ -158,7 +159,7 @@ function tooSimilar(a, b) {
   const lower = new Set(tokens(a))
   return tokens(b).some((x) => lower.has(x))
 }
-async function reproduction(brief, session, check, assessment, folder) {
+export async function reproduction(brief, session, check, assessment, folder) {
   const answer = session.body
   const res = session.response
   if (answer.outcome) return { kind: 'search', exact: !res.counted, claims: {} }
@@ -407,18 +408,20 @@ function summarize(samples) {
   )
   return result
 }
-if (process.argv[2] === '--replay') {
-  const folder = process.argv[3]
-  assert.ok(folder && folder.startsWith('/'))
-  const record = await replay(folder, Number(process.argv[4] || 32))
-  if (record.length === 32) {
-    const summary = summarize(record)
-    console.log(summary)
-    if (process.argv.includes('--save'))
-      writeFileSync(result, JSON.stringify(record, null, 2) + '\n', { flag: 'wx' })
-    else assert.deepEqual(record, data(result))
-  } else console.log('partial', record.length)
-} else {
-  assert.equal(process.argv.length, 2)
-  console.log(summarize(data(result)))
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv[2] === '--replay') {
+    const folder = process.argv[3]
+    assert.ok(folder && folder.startsWith('/'))
+    const record = await replay(folder, Number(process.argv[4] || 32))
+    if (record.length === 32) {
+      const summary = summarize(record)
+      console.log(summary)
+      if (process.argv.includes('--save'))
+        writeFileSync(result, JSON.stringify(record, null, 2) + '\n', { flag: 'wx' })
+      else assert.deepEqual(record, data(result))
+    } else console.log('partial', record.length)
+  } else {
+    assert.equal(process.argv.length, 2)
+    console.log(summarize(data(result)))
+  }
 }

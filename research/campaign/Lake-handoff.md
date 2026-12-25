@@ -11,3 +11,31 @@ Use the [frozen Great Lakes selection](Lakes-protocol.md), first 20 reserve keys
 
 The historical reader is fixed at cc3ee84. The pilot for transport is reserve index zero and stays in the denominator. The first header or delivery failure counts even if the assignment is recovered. Hash exact receipt bodies locally. Do not publish or import the article responses.
 
+
+## What happened
+
+Sixty isolated reader sessions completed, three per question. They used 79 Parallel Advanced searches (26 opening, 25 fresh, 28 routed), 36 live extract calls and 41 locally reused extracts. There were 23 server requests for Parallel retrieval among the 51 checks. The treatment database also restored 20 initial submissions from archived responses without searching again. Those restorations do not enter the research or award counts. Control results were compared offline with the opening publication, so that arm could earn recognition in an empty database. Never sum treatment and control points as if one ledger had paid them.
+
+| Outcome | Opening | Fresh | Routed |
+| --- | ---: | ---: | ---: |
+| Questions | 20 | 20 | 20 |
+| Agent opened and filed URL | 19 | 18 | 14 |
+| Server could reproduce original document or passage | 10 | 10 | 3 |
+| Public document after ledger checks | 10 | 10 | 2 |
+| Eligible printed labels | 6 | 6 | 0 |
+| Checked incident date with named stage and area | 0 | 0 | 0 |
+| Completed retry, withdrawal and restoration checks | 20 | 20 | 20 |
+
+The two follow-up conditions had ten openings with an actual public citation. The initial sharing decision was enforced. A private failure was never disclosed as a lead. A public coverage report can still change a search method. Six follow-ups received a publisher exclusion, two got a link, and progression was hidden on eight independent checks. The blind control had neither prior citations nor exclusions. The order of the two subsequent searches alternated. In all branches only the fields enumerated above were passed from the live task to the reader. In particular, no answer, contributor label, full notebook, stage hypothesis or catalog day was forwarded.
+
+| When the opening was citable | Fresh | Routed |
+| --- | ---: | ---: |
+| Submitted the same page | 8 | 2 |
+| Submitted a different publisher | 2 | 4 |
+| Filed no URL | 0 | 4 |
+| Filed a URL that remained private | 1 | 5 |
+| Public contribution of a passage or reading from another publisher | 0 | 0 |
+
+**The prespecified outcome tied on all 20 questions.** Exact reuse includes aliases after removing www, a trailing slash and case differences. Different publishers conservatively use an editorial series for recognized domains and a hostname-based grouping otherwise. Distinct hosts can repeat the same underlying report. One follow-up turned a lead into a server-matched passage on that same document and earned no event claim or point. The other matched the original passage and was not counted twice. No historical event gained an independent vote. Asking a reader to switch publishers traded duplicate submissions for more abstentions and failed source matches. Withdrawing a private attempted citation changed no public fields. The file receipts were retried identically, and the visible ledger returned to the correct earlier contribution after each reversible publication change.
+
+Run `node research/campaign/handoff-score.mjs` for the [redacted summaries](handoff-results.json). With the private receipts and original index add `--replay /absolute/path 20`. The two agents sharing a database get separate account and contribution identifiers. Local comparison reopens retained responses through the frozen source readers. The live test also checks replay identity, public field state, points, withdrawal and restoration. The journal contains no publisher response text or event values in the repository. The reproducible coverage denominator is 20. Historical precision on jointly supported claims is undefined.
