@@ -464,16 +464,22 @@ export async function overview(ctx, brief) {
 // Exclude families of checked readings and eligible passages. Reveal no answers, private
 // notes, URL path or contributor identity. Stay within the reader's brief.
 // Explicit blind benchmark runs receive exactly the original blind protocol.
-async function avoidFamilies(ctx, task) {
+async function avoidPublishers(ctx, task) {
   if (!task.public) return []
   const scope = await ctx.one('SELECT blind FROM campaign_scopes WHERE run=?', ctx.r.id)
   if (scope?.blind) return []
+  // A server-matched passage can have no voting series, e.g. an
+  // unclassified journal or a reprint. Avoid another lookup of that article.
+  // This search hint never supplies an independent vote or exposes the path.
   const rows = await ctx.all(
-    `SELECT r.series FROM campaign_public r LEFT JOIN campaign_support s ON s.item=r.note
-  WHERE r.question=? AND r.series IS NOT NULL AND r.eligibility='eligible' GROUP BY r.series ORDER BY max(s.item IS NOT NULL) DESC, r.series LIMIT 8`,
+    `SELECT coalesce(r.series,u.archive) publisher
+     FROM campaign_public r JOIN coast_sources u ON u.id=r.source
+     LEFT JOIN campaign_support s ON s.item=r.note
+    WHERE r.question=? AND r.confidence!='reference' AND r.eligibility='eligible'
+    GROUP BY 1 ORDER BY max(s.item IS NOT NULL) DESC, max(r.seq) DESC LIMIT 8`,
     task.question,
   )
-  return rows.map((x) => x.series).filter((s) => /^[a-z0-9.-]{3,112}$/.test(s))
+  return rows.map((x) => x.publisher).filter((s) => typeof s === 'string' && /^[a-z0-9.-]{3,112}$/.test(s))
 }
 
 export async function briefForTask(ctx, task) {
@@ -482,12 +488,12 @@ export async function briefForTask(ctx, task) {
   const checks = !!(dailyLimit(ctx.env) && (await one('SELECT 1 FROM source_consent WHERE run=?', r.id)))
   const record = task.blind ? null : await overview(ctx, known)
   const avoid = task.blind
-    ? await avoidFamilies(ctx, task)
+    ? await avoidPublishers(ctx, task)
     : [
         ...new Set(
           record.citations
             .filter((c) => c.eligibility === 'eligible' && c.confidence !== 'reference')
-            .map((c) => c.series || c.publisher)
+            .map((c) => c.series || c.publisher.replace(/^www\./, ''))
             .filter(Boolean),
         ),
       ].slice(0, 10)
@@ -536,9 +542,9 @@ export async function briefForTask(ctx, task) {
     ...(!task.blind && known.listHint ? [newsInstructions(known.listHint)] : []),
     ...(avoid.length
       ? [
-          'Other readers have already used these public publishers: ' +
+          'These publishers already have a public passage or reading: ' +
             avoid.join(', ') +
-            '. Use a different source family and look for separately composed words. These names are search exclusions only. Do not treat them as evidence. If all you can find is a copy, report already_known.',
+            '. Use a different source family and look for separately composed words. These names are search exclusions only. Do not treat them as evidence. A separate publisher can still repeat the same article. If all you can find is a copy, report already_known.',
         ]
       : []),
     ...(task.blind || inquiryFor(known) ? [inquiryInstructions()] : []),
