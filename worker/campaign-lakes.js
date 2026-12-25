@@ -4,7 +4,8 @@ import { normalize, readBytes } from './evidence.js'
 import { date, sequences } from './claims.js'
 import { articleURL } from './open-sources.js'
 
-const noaa = /^https:\/\/thunderbay\.noaa\.gov\/shipwrecks\/[a-z][a-z0-9_]{2,69}\.html$/
+const noaa =
+  /^https:\/\/thunderbay\.noaa\.gov\/shipwrecks\/(?=.{3,70}\.html$)[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*\.html$/
 const wi = /^https:\/\/www\.wisconsinshipwrecks\.org\/Vessel\/Details\/[1-9]\d{0,4}$/
 const titleName = /^[A-Za-z][A-Za-z .'-]{2,62}$/
 const year = '(?:1[5-9]|20)\\d{2}'
@@ -58,6 +59,9 @@ export function readSanctuary(brief, raw, page) {
     !titleName.test(name) ||
     head !== name + ' | Thunder Bay National Marine Sanctuary' ||
     !exact(name, brief.vessel) ||
+    // These pages are stable named histories. Do not silently translate
+    // initials, numbers or aliases on a page with a different vessel slug.
+    raw.slice(raw.lastIndexOf('/') + 1, -5).replace(/[-_]/g, '') !== normalize(name).replaceAll(' ', '') ||
     normalize(name).length < 4 ||
     (page.match(/\bWrecked\s*:/gi) || []).length !== 1
   )

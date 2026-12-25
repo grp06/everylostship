@@ -90,6 +90,30 @@ test('a unique explicit dated label on a first party page dates only the printed
   ])
     assert.equal(read(article, {}, link), undefined)
 })
+test('underscore and hyphen slugs still have to identify the displayed vessel exactly', () => {
+  const link = (stem) => url.replace('william_h_stevens', stem)
+  for (const stem of ['william-h-stevens', 'william_h_stevens', 'williamhstevens']) {
+    assert.equal(readSanctuary(topic, link(stem), article).printed, '1863-11-15')
+  }
+  for (const stem of [
+    'stevens',
+    'the-william-h-stevens',
+    'william_h_stevens2',
+    'william.h.stevens',
+    'william--h-stevens',
+    'william__h_stevens',
+    'william-%68-stevens',
+    '-william-h-stevens',
+    'william-h-stevens-',
+    'william-h-stevens/',
+    'william_h-stevens/index',
+    'william+h+stevens',
+    'william-h-stevens.html#',
+    'william-h-stevens_',
+    'william-h-stevenſ',
+  ])
+    assert.equal(readSanctuary(topic, link(stem), article), undefined)
+})
 test('a Wisconsin chapter never becomes a typed reading, including its calendar heading', () => {
   const check = (line, subject = {}) => readFinalVoyage({ vessel: 'Arrow', year: 1883, ...subject }, wu, line)
   const ref = check(tale)
@@ -220,7 +244,7 @@ test('a dated voyage is passed on for context with no claim, credit or coordinat
 test('a rejected publisher URL reports a client error and frees the same assignment for a correction', async (t) => {
   const { start, articles, counts, n, awards, verify } = await environment(t)
   const a = await start('recover-link', { key: dev[2] })
-  const untitled = { ...entry, url: url.replace('william_h_stevens', 'non-canonical-name') }
+  const untitled = { ...entry, url: url.replace('william_h_stevens', 'non--canonical-name') }
   assert.match((await a.file(untitled, 400)).error, /exact NOAA/)
   assert.equal(n('campaign_intake'), 0)
   assert.equal(n('campaign_receipts'), 0)
@@ -232,5 +256,21 @@ test('a rejected publisher URL reports a client error and frees the same assignm
   assert.equal(n('campaign_intake'), 0)
   assert.equal(n('campaign_receipts'), 1)
   assert.equal(awards().length, 1)
+  verify()
+})
+
+test('the public article path can use hyphens without authorizing an arbitrary vessel', async (t) => {
+  const { start, articles, brief, verify } = await environment(t)
+  const key = dev[2]
+  const doc = (stem) => ({ ...entry, url: url.replace('william_h_stevens', stem) })
+  for (const [i, stem] of ['another-wreck', 'william-h-stevens'].entries()) {
+    const a = await start('compound-name-' + i, { key })
+    const b = doc(stem)
+    articles.set(b.url, () => new Response(article, { headers: { 'content-type': 'text/html' } }))
+    const r = await a.file(b)
+    assert.equal(r.counted, i === 1)
+    assert.equal(r.visible, i === 1)
+    assert.equal((await brief(key)).citations.length, i)
+  }
   verify()
 })
