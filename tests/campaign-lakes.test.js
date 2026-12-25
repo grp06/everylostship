@@ -90,6 +90,57 @@ test('a unique explicit dated label on a first party page dates only the printed
   ])
     assert.equal(read(article, {}, link), undefined)
 })
+test('the same label can move one space over the end of emphasis without relaxing name or day', () => {
+  const read = (s) => readSanctuary(topic, url, s)
+  const shifted = article.replaceAll(':</strong> ', ': </strong>').replaceAll('</p>', ' </p>')
+  assert.deepEqual(read(shifted), read(article))
+  const main = shifted.replace('<article', '<main role="main"><article') + '</main>'
+  assert.deepEqual(read(main), read(article))
+  assert.equal(read(main.replace('<main role="main">', '<main hidden>')), undefined)
+  assert.equal(read(main + '<main role="main"></main>'), undefined)
+  assert.deepEqual(read(article.replace('abandoned.</p>', 'abandoned. </p>')), read(article))
+  for (const bad of [
+    shifted.replace(' </strong>1844', '  </strong>1844'),
+    shifted.replace(' </strong>1844', ' </strong><i>1844</i>'),
+    shifted.replace(' </strong>November', ' </strong>Not November'),
+    shifted.replace(' </strong>November', '</strong>November'),
+    shifted.replace(' </strong>November', ' </strong><br/>November'),
+    shifted.replace('Wrecked: ', 'Wrecked: </strong><p><strong>Wrecked: '),
+    shifted.replace(' </strong>November', ' </strong>December 32, 1863 or November'),
+    shifted.replace(' </strong>November', ' </strong><script>November'),
+    shifted.replace(' </strong>November', ' </strong><!--November'),
+    shifted.replace('</section>', '<p>Corrected in an erratum.</p></section>'),
+    shifted.replace('</section>', '<p><strong>Wrecked circa</strong> 1862</p></section>'),
+    shifted.replace('schooner <em>', 'schooner <em>Other '),
+    shifted.replace('by the test firm', 'by the wrong firm, possibly'),
+  ])
+    assert.equal(read(bad), undefined)
+})
+
+test('the single unprefixed class requires a matching class and subject in the first sentence', () => {
+  const read = (s) => readSanctuary(topic, url, s)
+  const barge = article
+    .replace('Sail: test vessel', 'Barge')
+    .replace('The schooner', 'The barge')
+    .replace('Built:</strong> ', 'Built: </strong>')
+  const printed = read(barge)
+  assert.equal(printed.printed, read(article).printed)
+  assert.equal(printed.label, read(article).label)
+  assert.notEqual(printed.work, read(article).work)
+  for (const bad of [
+    barge.replace('The barge', 'The schooner'),
+    barge.replace('The barge', 'Another vessel towed the barge'),
+    barge.replace('The barge', 'The barge <em>Another</em> and'),
+    barge.replace('Barge', 'Schooner'),
+    barge.replace('Barge', 'Barge?'),
+    barge.replace('The barge', 'The hidden barge'),
+    barge.replace('The barge', 'The barge that carried'),
+    barge.replace('1844', '1863'),
+    barge.replace('</em> was', '</em> may have been'),
+  ])
+    assert.equal(read(bad), undefined)
+})
+
 test('an earlier NOAA layout pairs title, launch year, name, day and description without sharing site fields', () => {
   const source = article
     .replace('<title>', '<title> ')
@@ -331,12 +382,17 @@ test('the selected Wrecked day survives site edits, rejects ambiguous templates 
     verify()
   }
   await compare(article.replace('private fragment', 'a new field'), 'same', 1)
+  await compare(
+    article.replace('Wrecked:</strong> ', 'Wrecked: </strong>').replace('abandoned.</p>', 'abandoned. </p>'),
+    'same',
+    1,
+  )
   await compare(article + article, 'inconclusive', 1)
   await compare(template('Another Name'), 'inconclusive', 1)
   await compare(template(name, 'November 16, 1863'), 'changed', 0)
   assert.equal((await brief(key)).citations[0].recheck.hold, 'changed')
   await compare(article, 'same', 1)
-  assert.equal(n('campaign_rechecks'), 5)
+  assert.equal(n('campaign_rechecks'), 6)
   assert.equal(n('campaign_reopening'), 0)
 })
 

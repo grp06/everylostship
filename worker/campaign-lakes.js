@@ -44,11 +44,16 @@ export function readSanctuary(brief, raw, page) {
   if (
     (page.match(/<title\b/gi) || []).length !== 1 ||
     (page.match(/<h1\b/gi) || []).length !== 1 ||
-    (page.match(/<article\b/gi) || []).length !== 1
+    (page.match(/<article\b/gi) || []).length !== 1 ||
+    (/<main\b/i.test(page) &&
+      ((page.match(/<main\b/gi) || []).length !== 1 ||
+        !/<main role="main">\s*<article class="col-md-8">/.test(page))) ||
+    // A second label, even with extra markup, is ambiguous.
+    (page.match(/<strong>\s*Wrecked\b/gi) || []).length !== 1
   )
     return
-  // Older profiles use an italic title and a space inside the Launched label.
-  // Keep those variations paired with their own title, not free HTML tags.
+  // Older profiles use an italic title with a space inside the document title.
+  // Only recognize the two matched title patterns.
   const legacy = page.includes('<h1><i>')
   const name = block(page, legacy ? /<h1><i>([^<>]{3,64})<\/i><\/h1>/g : /<h1><em>([^<>]{3,64})<\/em><\/h1>/g)
   const head = block(page, /<title>([^<>]{3,126})<\/title>/g)
@@ -69,9 +74,12 @@ export function readSanctuary(brief, raw, page) {
     (page.match(/\bWrecked\s*:/gi) || []).length !== 1
   )
     return
-  const fields = legacy
-    ? chapter.replace('<p><strong>Launched: </strong>', '<p><strong>Launched:</strong> ')
-    : chapter
+  // The publisher moves the same space over the closing strong tag.
+  // Do not strip arbitrary markup or relax the paragraph order.
+  const fields = chapter.replace(
+    /<p><strong>(Vessel Type|Built|Launched|Wrecked|Description): <\/strong>(?=[A-Za-z0-9])/g,
+    '<p><strong>$1:</strong> ',
+  )
   if ((chapter.match(/\b(?:Built|Launched)\s*:/gi) || []).length !== 1) return
   const parts = [
     ...fields.matchAll(
@@ -81,23 +89,23 @@ export function readSanctuary(brief, raw, page) {
   if (!/^Vessel Type (?:Built|Launched) Wrecked Description$/.test(parts.map((x) => x[1]).join(' '))) return
   if (
     /(?:<!--|<(?:script|template|aside|form|iframe|style|noscript|textarea|input)\b|\b(?:hidden|display\s*:\s*none)\b)/i.test(
-      fields.slice(0, fields.indexOf(parts[3][0]) + parts[3][0].length),
+      fields.slice(0, parts[3].index + parts[3][0].length),
     )
   )
     return
   if (
-    /(?:\b(?:instructions?|disputed|retracted?|incorrect|error|correction|mistake|misidentified)\b)/i.test(
+    /(?:\b(?:instructions?|disputed|retracted?|incorrect|error|correction|corrected|mistake|misidentified|misattributed|misidentification|unconfirmed|misdated|wrong date)\b)/i.test(
       chapter,
     ) ||
     warning.test(name)
   )
     return
-  const type = parts[0][2]
-  const built = parts[1][2]
-  const label = parts[2][2]
-  const first = parts[3][2]
+  const [type, built, label, first] = parts.map((part) => part[2].replace(/ $/, ''))
+  // One older vessel class lacks the propulsion prefix. Require the prose
+  // to identify both that class and the same named subject together.
+  const barge = type === 'Barge' && first.startsWith('The barge <em>' + name + '</em> ')
   if (
-    !/^(?:Motor|Sail|Steam|Unpowered): [A-Za-z][a-zA-Z -]{1,120}$/.test(type) ||
+    (!barge && !/^(?:Motor|Sail|Steam|Unpowered): [A-Za-z][a-zA-Z -]{1,120}$/.test(type)) ||
     !/^\d{4} (?:by|in) [^<>]{3,200}$/.test(built) ||
     +built.slice(0, 4) >= brief.year ||
     +built.slice(0, 4) < 1500 ||
