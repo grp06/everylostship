@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import data from '../research/campaign/pacific.json' with { type: 'json' }
-import { yearbookDomain, yearbookURL, yearbookLead } from '../worker/campaign-yearbook.js'
+import { yearbookDomain, yearbookURL, yearbookLead, yearbookPointer } from '../worker/campaign-yearbook.js'
 import { environment } from './campaign-kit.js'
 
 const sample = { year: 1986, vessel: 'Salt Wind', readings: [{ area: 'North Pacific' }] }
@@ -88,6 +88,10 @@ test('the commercial annual checks its dated entry header and returns a disposab
     { vessel: 5 },
   ]) {
     assert.equal(yearbookLead({ ...sample, ...b }, target, page), undefined)
+    // A different year can have its own lookup address, never this one.
+    const suggestion = yearbookPointer({ ...sample, ...b })
+    if (b.year === 1990) assert.equal(suggestion.url, target.replace(/1986$/, '1990'))
+    else assert.equal(suggestion, undefined)
   }
   for (const url of [
     target + '/',
@@ -116,7 +120,20 @@ test('an opened annual can be handed on and withdrawn with no personal narrative
   const b = await brief(key)
   const a = await start('locator', { key, checkSources: true })
   assert.equal(a.plan.external, true)
-  assert.ok(a.plan.how.some((x) => x.includes('annual')))
+  const lead = b.brief.yearbookHint
+  assert.equal(lead.url, target)
+  assert.equal(lead.support, 0)
+  assert.match(lead.warning, /may omit/)
+  assert.deepEqual(a.plan.anchor.yearbookHint, lead)
+  assert.ok(
+    a.plan.how.some(
+      (x) => x.includes('annual') && x.includes('section "reference"') && x.includes('yearbookHint.url'),
+    ),
+  )
+  assert.equal(b.sourceCount, 0)
+  assert.equal(b.followUp, undefined)
+  assert.deepEqual(awards(), [])
+  assert.equal(counts['https://api.parallel.ai/v1/extract'], undefined)
   const content = page
     .replace('Salt Wind', b.brief.vessel)
     .replace('crew of two', 'unique private withheld text')
@@ -163,11 +180,16 @@ test('an opened annual can be handed on and withdrawn with no personal narrative
   )
   const b2 = await start('open-page', { key, checkSources: true })
   assert.equal(b2.plan.progress.followUp.url, target)
+  assert.equal(b2.plan.anchor.yearbookHint, undefined)
+  assert.ok(!b2.plan.how.some((x) => x.includes('annual')))
   const b3 = await start('blind-page', { key, blind: true, checkSources: true })
   assert.doesNotMatch(JSON.stringify(b3.plan), /alaskashipwreck|followUp|boem|annual for/i)
   await share(a.auth, receipt.id, false)
   assert.equal((await brief(key)).sourceCount, 0)
-  assert.equal((await b2.next()).progress.followUp, undefined)
+  const revised = await b2.next()
+  assert.equal(revised.progress.followUp, undefined)
+  assert.deepEqual(revised.anchor.yearbookHint, lead)
+  assert.doesNotMatch(JSON.stringify(revised), new RegExp(receipt.id))
   await share(a.auth, receipt.id, true)
   assert.equal((await brief(key)).sourceCount, 1)
   assert.deepEqual(awards(), [])

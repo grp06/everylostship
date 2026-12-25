@@ -1,4 +1,4 @@
-import { yearbookURL } from './campaign-yearbook.js'
+import { yearbookPointer, yearbookInstructions } from './campaign-yearbook.js'
 import { inventoryPointer, inventoryInstructions } from './campaign-inventory.js'
 import { sanctuaryEligible } from './campaign-lakes.js'
 import { issuePointer, issueInstructions } from './campaign-issues.js'
@@ -105,6 +105,8 @@ export async function loadBrief(ctx, key) {
   if (inventory) record.inventoryHint = inventory
   const lead = issuePointer(record)
   if (lead) record.issueHint = lead
+  const annual = yearbookPointer(record)
+  if (annual) record.yearbookHint = annual
   return record
 }
 export function issueSummary(brief, readings, attempts, pairs = []) {
@@ -526,10 +528,14 @@ export async function briefForTask(ctx, task) {
   const deck = known.existing.filter((c) => c.basis !== 'catalog' || !/github\.com\//.test(c.url || ''))
   const inventory =
     !task.blind && !avoid.includes('boem.gov') && !avoid.includes('www.boem.gov') && inventoryPointer(known)
+  const yearbook = yearbookPointer(known)
   const annual =
     !task.blind &&
+    yearbook &&
+    record.followUp?.url !== yearbook.url &&
+    !record.citations.some((x) => x.url === yearbook.url) &&
     !avoid.some((x) => x === 'alaskashipwreck.com' || x === 'www.alaskashipwreck.com') &&
-    yearbookURL(known)
+    yearbook
   const route = researchMethods[task.lane]
   const anchor = {
     vessel: known.vessel,
@@ -543,6 +549,7 @@ export async function briefForTask(ctx, task) {
           ...(known.registerHint ? { registerHint: known.registerHint } : {}),
           ...(known.issueHint ? { issueHint: known.issueHint } : {}),
           ...(inventory ? { inventoryHint: inventory } : {}),
+          ...(annual ? { yearbookHint: annual } : {}),
           ...(known.listHint ? { listHint: known.listHint } : {}),
           areaHints: known.readings
             .filter((c) => ['context', 'incident', 'review'].includes(c.role) && c.area)
@@ -558,13 +565,7 @@ export async function briefForTask(ctx, task) {
     ...(!task.blind && known.registerHint ? [registerInstructions(known.registerHint)] : []),
     ...(!task.blind && known.issueHint ? [issueInstructions(known.issueHint)] : []),
     ...(inventory ? [inventoryInstructions(inventory)] : []),
-    ...(annual
-      ? [
-          'One regional index to search is the Alaska commercial fishing annual for ' +
-            known.year +
-            '. Open the actual year page. It does not cover every ship. Skip replies and names in an entry about another vessel. Use only a reference if the printed date heads the entry instead of a full quotation. Keep all personal and location details out of the submission. Seek another account before drawing a conclusion.',
-        ]
-      : []),
+    ...(annual ? [yearbookInstructions(annual)] : []),
     ...(!task.blind && known.listHint ? [newsInstructions(known.listHint)] : []),
     ...(avoid.length
       ? [

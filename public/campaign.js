@@ -451,7 +451,13 @@ function reading(parent, r) {
   if (!r.fields.length) {
     el('h2', sec, '', 'What we can check')
     const b = r.brief,
-      lead = b.archiveHint || b.issueHint || b.inventoryHint || b.listHint || b.registerHint
+      lead =
+        b.archiveHint ||
+        b.issueHint ||
+        b.inventoryHint ||
+        b.listHint ||
+        b.registerHint ||
+        (!r.sourceCount && b.yearbookHint)
     say(
       sec,
       r.sourceCount
@@ -464,7 +470,7 @@ function reading(parent, r) {
       let p = el('div', box)
       label(p, 'First lead')
       say(p, lead.inspect)
-      if (lead === b.inventoryHint) say(p, lead.warning, 'minor')
+      if (lead.warning) say(p, lead.warning, 'minor')
       if (lead.newspapers?.[0]?.browse) {
         const x = lead.newspapers[0]
         external(p, 'Browse ' + niceDay(x.published) + ' · Issue ' + x.issue, x.browse, 'text')
@@ -666,7 +672,7 @@ function ledger(parent, r) {
     }
   }
 }
-function sources(parent, b) {
+function sources(parent, b, sources) {
   const sec = el('section', parent, 'library')
   sec.id = 'originals'
   el('h2', sec, '', 'Starting documents')
@@ -676,6 +682,15 @@ function sources(parent, b) {
     'muted',
   )
   const list = el('div', sec, 'pointers')
+  if (b.yearbookHint && !sources.some((row) => row.url === b.yearbookHint.url)) {
+    const hint = b.yearbookHint
+    const block = el('div', list, 'source')
+    label(block, 'Annual index · lookup only')
+    external(block, hint.source + ' · ' + hint.year, hint.url, 'text')
+    say(block, hint.inspect)
+    say(block, hint.warning, 'minor')
+    say(block, hint.next)
+  }
   if (b.inventoryHint) {
     const hit = b.inventoryHint
     const block = el('div', list, 'source')
@@ -834,7 +849,7 @@ function shipRecord(r) {
   else a(counts, 'View documents', '#originals', 'text')
   reading(article, r)
   ledger(article, r)
-  sources(article, b)
+  sources(article, b, r.citations)
   const policies = el('details', article, 'guide')
   el('summary', policies, '', 'How support and credit work')
   say(policies, r.readingPolicy)
