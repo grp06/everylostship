@@ -2,7 +2,7 @@ import test from 'node:test'
 import { environment } from './campaign-kit.js'
 import assert from 'node:assert/strict'
 import { rankQuestions } from '../worker/campaign.js'
-import { questionID } from '../worker/campaign-index.js'
+import { priorityDeck, questionID } from '../worker/campaign-index.js'
 const conflict = { disputed: 1 },
   independent = { checked: 1 },
   lead = { citations: 1 },
@@ -151,4 +151,86 @@ test('fifty readers see the same two public choices while other questions remain
   const same = await Promise.all(Array.from({ length: 10 }, () => volunteers[0].next()))
   assert.ok(same.every((answer) => answer.assignment === tasks[0].assignment))
   assert.equal(n('coast_tasks'), 50)
+})
+
+test('only the fixed public list survives a metrics wrapper, area and edition change', async () => {
+  const { metered } = await import('../worker/operations.js')
+  const reads = []
+  async function draw(release, marker, area) {
+    const stats = { reads: 0, writes: 0, queries: 0 }
+    const binding = {
+      prepare: (sql) => ({
+        bind() {
+          return this
+        },
+        all() {
+          reads.push(marker)
+          return { results: [{ key: marker }], meta: { rows_read: 77 } }
+        },
+      }),
+    }
+    const rows = await priorityDeck(
+      { env: { DOCUMENT_INDEX: metered(binding, stats), RELEASE: release }, check: assert.ok },
+      area,
+    )
+    assert.equal(stats.queries * 77, stats.reads)
+    return rows
+  }
+  const a = await draw('library-1', 'first')
+  assert.equal(a[0].key, 'first')
+  assert.throws(() => a.push({ key: 'garbage' }), TypeError)
+  assert.throws(() => {
+    a[0].key = 'garbage'
+  }, TypeError)
+  assert.equal(await draw('library-1', 'repeat'), a)
+  assert.equal((await draw('library-1', 'area', 'Ireland'))[0].key, 'area')
+  assert.equal((await draw('library-1', 'area2', 'Ireland'))[0].key, 'area2')
+  assert.equal((await draw('library-2', 'changed'))[0].key, 'changed')
+  assert.equal((await draw(undefined, 'test'))[0].key, 'test')
+  assert.deepEqual(reads, ['first', 'area', 'area2', 'changed', 'test'])
+})
+
+test('queue reads start with the chosen deck, live leases, and the requesting contributor', async (t) => {
+  const { env, db, rows, owner } = await environment(t)
+  const { deckFor } = await import('../worker/campaign.js')
+  const ctx = {
+    env,
+    check: assert.ok,
+    q: (sql, ...args) => env.DB.prepare(sql).bind(...args),
+    digest: async () => '123456',
+  }
+  const queries = []
+  const old = ctx.q
+  ctx.q = (sql, ...args) => {
+    queries.push([sql, args])
+    return old(sql, ...args)
+  }
+  await deckFor(ctx, {}, 'fictional')
+  const plan = (needle) => {
+    const [sql, args] = queries.find(([s]) => s.includes(needle))
+    return rows('EXPLAIN QUERY PLAN ' + sql, ...args)
+      .map((x) => x.detail)
+      .join(' ')
+  }
+  assert.match(plan('FROM campaign_live'), /campaign_expir/)
+  assert.match(plan('FROM runs'), /USING INDEX runs_/)
+  assert.match(plan('FROM campaign_support'), /campaign_person/)
+  assert.match(plan('FROM json_each'), /SEARCH p USING INDEX/)
+
+  await owner('verified-lookup')
+  const a = rows('SELECT id FROM verified_people LIMIT 1')[0].id
+  // Either sign-in path is sufficient. A dual-linked account still has one vote.
+  const count = () => rows('select count(*) n from verified_people where id=?', a)[0].n
+  assert.equal(count(), 1)
+  db.prepare('update people set github_id=7718823 where id=?').run(a)
+  assert.equal(count(), 1)
+  db.prepare('delete from google_accounts where person=?').run(a)
+  assert.equal(count(), 1)
+  db.prepare('update people set github_id=NULL where id=?').run(a)
+  assert.equal(count(), 0)
+  const planPublic = rows('EXPLAIN QUERY PLAN SELECT * FROM campaign_public WHERE question=?', 'test')
+    .map((x) => x.detail)
+    .join(' ')
+  assert.doesNotMatch(planPublic, /MATERIALIZE verified_people|SCAN p\b/)
+  assert.match(planPublic, /SEARCH \w+ USING (?:COVERING )?INDEX sqlite_autoindex_people/)
 })

@@ -202,6 +202,7 @@ try {
     'campaign-joint',
     'campaign-checks',
     'campaign-roots',
+    'campaign-lookup',
     'ops',
   ])
     if (file === 'ops') {
@@ -468,6 +469,13 @@ try {
     ),
     [],
   )
+  // Bound read amplification on this fixed fixture, independent of host
+  // speed. Include catalog lookups, hot-subject collisions and retries.
+  const meter = await all(
+    'select status,sum(hits) n,sum(reads) reads,sum(writes) writes from ops_metrics group by status',
+  )
+  const rowsRead = meter.reduce((n, s) => n + s.reads, 0)
+  if (people >= 500) assert.ok(rowsRead < people * 5000, 'Campaign rehearsal read ' + rowsRead + ' rows')
   console.log(
     JSON.stringify({
       people,
@@ -480,9 +488,7 @@ try {
       expired: expired.length,
       revoked: killed.length,
       milliseconds: measures(),
-      meter: await all(
-        'select status,sum(hits) n,sum(reads) reads,sum(writes) writes from ops_metrics group by status',
-      ),
+      meter,
     }),
   )
 } finally {

@@ -94,6 +94,7 @@ export async function fromLibrary(ctx, key) {
 // D1 has a separate catalog binding. Read a compact, bounded priority list
 // there, never scan the catalog or cache live contributor evidence.
 const decks = new WeakMap()
+let pinned
 export async function priorityDeck(ctx, area) {
   const db = reader(ctx)
   if (area) {
@@ -115,12 +116,19 @@ export async function priorityDeck(ctx, area) {
     )
     return rows
   }
-  let deck = decks.get(ctx.env.DOCUMENT_INDEX)
+  // The release gate pins one immutable edition per Worker release. Request
+  // telemetry wraps the database anew on every call. Retain only the last
+  // resolved public list, never an I/O promise or any personal routing state.
+  const { RELEASE, DOCUMENT_INDEX: binding } = ctx.env
+  if (RELEASE && pinned?.release === RELEASE) return pinned.rows
+  let deck = decks.get(binding)
   if (!deck) {
-    deck = await db.all(
+    const rows = await db.all(
       `SELECT key,type,priority FROM opportunity WHERE priority='A' AND year IS NOT NULL ORDER BY id LIMIT 1200`,
     )
-    decks.set(ctx.env.DOCUMENT_INDEX, deck)
+    deck = Object.freeze(rows.map((row) => Object.freeze(row)))
+    if (RELEASE) pinned = { release: RELEASE, rows: deck }
+    else decks.set(binding, deck)
   }
   return deck
 }
