@@ -1,0 +1,17 @@
+# A full baseline for the printed incident line
+
+The original [19 context checks](Context-trial.md) stay at zero. A second attempt using wider images on the same predictions yielded 12/19 complete readings. A different selector with a named first line yielded 6/6 matches on additional development rows. All 25 are development, including one excluded by the last geometry change. The historical question and the transcription question are different. Two readings of one volume can at most help find a passage.
+
+## Freeze before nomination
+
+Use [baseline-read.mjs](baseline-read.mjs) and [the masked reader instructions](baseline-prompt.mjs). From the unplaced historical register, exclude all 846 pages touched by previous placements and the prior opportunity samples. Keep the enumerated pre-1939 civilian screen, selected years and causes even where nothing is readable. The frozen frame contains 407 subjects on 152 pages, SHA-256 of ordered JSON keys `63c10197d045997af87a168e413eeffdb213d2287b0c072548c082c1de96ed04`. These are pages unused in evaluation, not necessarily different volumes. The other development keys remain excluded even if the new algorithm would nominate them.
+
+Reuse the two layouts from the [reserve test](Reserve-trial.md). Require a matched printed name, no known ambiguity and two exact matching first-line labels beginning with “in” or “in the” and a known broad body of water. Do not use a voyage, sentence continuation or route to infer a label. Use only the immediately preceding heading and keep the register page version. Nominate every pass with no discretionary additions or exclusions after opening the cohort.
+
+All transforms are in units of thousandths of page width, using a 3,000 pixel grayscale rendering. Use x for the date column, y for the name baseline, t for the date header and n for the name start. Show the heading from x − 216 to x − 24 horizontally and t − 32 to t + 20 vertically. Show the name from max(70, n − 9) to max(228, n + 154) and the incident opening from x − 220 to x − 18, both from y − 24 to y + 10. Preserve horizontal alignment of the baselines. Mark the heading A, and B directly to the left at y − 7. The agent sees no page ID, prompts about candidate answers or previous readings.
+
+## Pass criteria
+
+Start two fresh tool-free sessions independently on each packet. Use the first completed transcription in each, never regenerate an answer due to illegibility or disagreement. Mark a missing answer wrong. Require both complete using [compareColumns](context-score.mjs), including the name, heading, same row, legibility, relation and broad wording. Accumulate joint passes per candidate and per 407, plus distinct pages. No new public wording if fewer than ten nominations on distinct pages or any failure. Even a pass qualifies only as a document lookup hint. No evidence, credited research, geography, stage, corroboration or precise site can derive from this exercise. The repeated readings share a page and a reader family. They cannot certify history.
+
+Use `node research/campaign/baseline-read.mjs "$private"` on the original private files to count the frame. With `--sealed` the draw emits an exclusive local pair of jobs and nominations. Unavailable pages and missed rows remain in the denominator. Keep marked-up crops and third-party text out of the repository. Run the synthetic boundary cases with `node --test tests/campaign-baseline.test.js`.
