@@ -1,0 +1,287 @@
+[
+  {
+    "order": 0,
+    "unit": "75a165c2837b38391df7f4b28fa0c5203116928bf1b7d1f744e17a7b664276b5",
+    "group": "later",
+    "source": "2430619ebd23d2b92fc566c8a8701b66c1ec131dad0f0fc8821f0f7e2a97cd01",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 1,
+    "unit": "c1bbb90bdf132a254c52a5cc9f133a2c9340f0d5ac51b54c8e2f309275258f81",
+    "group": "later",
+    "source": "9f34d303cf89489028fe78ba4dddba7c22f81095d80181620119408e1faff513",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": false,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 2,
+    "unit": "5fbf6d52f8ef5d7fe2b821224b5e0c6c93bc92c7654457f03fa971e60b2e6eaa",
+    "group": "cohort",
+    "source": "8e347a0df07c159688f23a6d0fd131c90e7c8ef40b713a40bde158ce900852a0",
+    "score": {
+      "title": true,
+      "name": false,
+      "relation": false,
+      "broad": false,
+      "aligned": false,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 3,
+    "unit": "68ec52aaded8796e8b83d49a9e4aeef81cc0708b223ed3c0c04f75dd94dd93d5",
+    "group": "cohort",
+    "source": "c22756ed662e49539c9d24f08f3ec6e60eb75fde0792e858936adba29196a48d",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 4,
+    "unit": "50843ac7c04307e3e5da6b776b89fb70196417a039c377a97b5bf6f198e87995",
+    "group": "cohort",
+    "source": "7cc4f6f365e1adc5b2e25b49059744fc8c52a8e5f94e3a90b040b0641bec9d23",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 5,
+    "unit": "82d32e99b9619481cf4b0bb52d20e2ecca82259f108ff04f0b486f240f62e1b4",
+    "group": "cohort",
+    "source": "b2fecd68333a7cef1d824b2ab68edf6ca1ba46d878d547411456d78da125cb04",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 6,
+    "unit": "1d6d2f61e131f3406023751feb3e1da7bac218c32e0dae774e7b2a68e0892ce5",
+    "group": "later",
+    "source": "0a8b1dc266e1e87c75a350c54957753db3d2fc8d035ac4a9b78f17a958e5c570",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 7,
+    "unit": "21815751380c07a9c288b25ccfb971a1e7c4e96c5e0b383789c17eea85425aba",
+    "group": "cohort",
+    "source": "442eff4ee867ec75adf1670a403f59fbe85079f4e0855e5a7a48a9eb44456aa9",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 8,
+    "unit": "30702641d01b692667985401e29b947a82c5c4c105bbb986d3ef999438316717",
+    "group": "cohort",
+    "source": "a8a5e955325bdd2ebea03974d543c6383fabfe58e6fd98a8be70a3988a8b1f29",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 9,
+    "unit": "6bda620dfcd9913c45c1227486c4d517e05ea5bf0757c79abe8cf1d22afddb72",
+    "group": "later",
+    "source": "df6ca75f25a7014e4bebe1bc913396dd5c49db00e6cd94c4600d559fc5af8063",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 10,
+    "unit": "d3ae787ad72b9521068351ab57b3b46a1016a89fa0d800d3f04164806e0d7fdd",
+    "group": "later",
+    "source": "aefa2c28289235e6cf50dcaf9c7fe5292d8e1db1da389b7b814ba3ebe1b2040a",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 11,
+    "unit": "fa2b0b9a8f2c5a717a149aa568e1bac1c827e6c670a36956a46efed422620605",
+    "group": "later",
+    "source": "8c38dbcd960298ff7fa95a001c5b75fd6d2c078da3fe3f421cdd5bfa01654f49",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 12,
+    "unit": "818ce9a34eb20bd5f920c7d32294233c271c190332b49cebf038efcf0008a201",
+    "group": "later",
+    "source": "2551a7a21285ae0873359cea76e6b4a499f591e5973c8d21b967490263ab3627",
+    "score": {
+      "title": true,
+      "name": false,
+      "relation": false,
+      "broad": false,
+      "aligned": false,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 13,
+    "unit": "b64a3ac4f2632f7259f41d5f95894a14bc323ce8170c386db01f5d5ea76dd550",
+    "group": "cohort",
+    "source": "4726f99139bcf9a3c61c9f9bc9f0ef576c129fb11ef28899526e97d7a6bf7276",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 14,
+    "unit": "845e383bbd66212b5e8f16da7d86cec200d4216d3ebd0248c14db362f61c1f4c",
+    "group": "cohort",
+    "source": "3772f3376ed3600dfc728b8f8c2d89f0d8c9e759b3a0bea4221669b5dfcdb2c9",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 15,
+    "unit": "d9ebb10b64b68a203c1e3efa626639fcb34c01613059b3bd834b9a2eac9519c7",
+    "group": "later",
+    "source": "5fbb2d2dd27b53a76e0252b53ef3832518cab7eb9ba57d68e8e7df592c668704",
+    "score": {
+      "title": true,
+      "name": false,
+      "relation": false,
+      "broad": false,
+      "aligned": false,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 16,
+    "unit": "dabe7293ec8c83f934b741798cc619762bc5b1c98e431d919ab590d5a38a0ee6",
+    "group": "cohort",
+    "source": "a2b0e0363eb380f49ea29397d61ebe833b6b0d5bd694bd5a49a9e8fe1e35cb0b",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": false,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 17,
+    "unit": "faa6d304ef5aee4de8770edc5b6284e971325145c1d70714b65d883fef552485",
+    "group": "later",
+    "source": "009b94573839398c354dd00f1cbc53e6ee142bead8d769c030e20264ffdb2710",
+    "score": {
+      "title": true,
+      "name": true,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  },
+  {
+    "order": 18,
+    "unit": "4ca2f1eb32a79372cde462b45033fea2b210fa1c9da9b583fd46cff8c471dcbe",
+    "group": "later",
+    "source": "6356ed862e0f7f32ff8fc892a941bd58d402d708afb58f97ae639343f657cbc2",
+    "score": {
+      "title": true,
+      "name": false,
+      "relation": false,
+      "broad": false,
+      "aligned": true,
+      "plain": false,
+      "complete": false
+    }
+  }
+]
