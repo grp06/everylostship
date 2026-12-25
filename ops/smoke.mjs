@@ -1,10 +1,11 @@
+import { campaignSmoke } from './campaign-smoke.mjs'
 import { target, guard } from './target.mjs'
 import { dir } from './cloud.mjs'
 import { readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { setTimeout as wait } from 'node:timers/promises'
 
-export async function smoke(release) {
+export async function smoke(release, library = false) {
   assert.equal(target.host, 'everylostship-staging.gpickett00.workers.dev')
   const origin = 'https://' + target.host
   const { STAGE_KEY, OPS_KEY } = JSON.parse(readFileSync(dir + 'secrets.json'))
@@ -88,6 +89,7 @@ export async function smoke(release) {
   assert(area.totalRecords > 0 && area.questions.length)
   assert((await (await get('/api/atlas/places?q=Apia', reader)).json()).places.length)
   assert((await (await get('/api/atlas/coverage', reader)).json()).pages === 268139)
+  if (library) await campaignSmoke(get, reader)
   const report = await currentReport()
   console.log(
     'Private gate, roles, assets, Google challenge, catalog, places, radius and operator data passed',
@@ -97,5 +99,5 @@ export async function smoke(release) {
 }
 if (process.argv[2] === 'smoke') {
   await guard()
-  await smoke()
+  await smoke(undefined, true)
 }

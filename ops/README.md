@@ -27,6 +27,20 @@ The existing public configuration in `wrangler.toml` belongs to the live site. *
 - The last 24 hourly buckets report response status, estimated p95 time to headers, application cache hits and D1 row metadata. Requests are grouped by a fixed route family. The scheduled job prunes metrics older than 30 days. Aggregates are best effort. Provider billing and access logs are separate. Dashboard costs use illustrative rates for measured requests and D1 row activity, excluding CPU, background writes, assets, subscriptions, external searches and allowances. The sequential probe adds one estimated metrics write per request. Neither figure is an invoice.
 - The isolate cache contains only four unfiltered public catalog projections, keyed by release. Filtered results, investigation data and authorization are never reused. The world summary table is derived from the same atlas edition.
 
+## Research library in the private preview
+
+Use one immutable database per library edition. The library contains the public [historical records](../research/documents/README.md). Its binding is separate from both researcher notebooks and atlas data. The release checks the manifest, all 13 counts, indexes, the priority list and an official citation before touching the writable schema.
+
+On a fresh preview, or when adding this edition to the older two-database preview, use the following commands after staging authentication is set up. Keep the original protected target and version history. The first command only adds the missing edition on an established preview after it confirms ownership of the active release and both previous database IDs. It will not adopt a same-name database. The second imports only an empty unbound database from the pinned edition. It fails closed on an unexpected export hash. A repeated install verifies the already populated copy. Choose a new binding name and digest for a future edition.
+
+```sh
+node ops/cloud.mjs create
+DOCUMENT_INDEX_FILE=index.sqlite node ops/library.mjs install
+node ops/library.mjs check
+```
+
+After deployment the sign-in gate is checked on the question queue, the record page, its brief and the linked opportunity. An authorized read must agree on the vessel, year and first-party report through the opportunity, question key and ship slug. The provider allowance on this site remains zero. This test creates no search grant and performs no delegated query. `node ops/release.mjs verify` and the automatic rollback routine use the binding inventory of the release being checked. `node ops/smoke.mjs smoke` requires the current edition.
+
 ## Release commands
 
 Run from the project root with Node 24, Python 3, sqlite3 with FTS5, and an authenticated Wrangler 4 installation. The rehearsal used Wrangler 4.173.1. Set `WRANGLER` to its JS entry point if not on PATH. Browser tests use `playwright-core` and `TEST_BROWSER` pointing to a Chrome executable. The workerd suite uses `ELS_RUNTIME_MODULES` pointing to the directory containing Miniflare and esbuild. The catalog tests need the public SQLite files and the two compressed imports.
@@ -47,7 +61,7 @@ The local load comparison runs two identical warm bursts on SQLite. It checks re
 
 Provisioning was completed once. For a new, empty staging account matching the pinned configuration, run `node ops/cloud.mjs create` with `ADMIN_EMAIL` set, `python3 -B ops/catalog.py`, then `node ops/target.mjs catalog`. Existing resources cannot be adopted by a fresh checkout. Recover the private target manifest, version history and secrets from the existing worktree instead. The catalog import refuses unexpected tables, checks the fixed edition counts and skips an existing catalog. For a new edition, build and validate a separate database before changing the pinned binding.
 
-Deploy runs the backend, atlas and world suites and a dry build. `FULL_CHECKS=1` also runs local D1 and browser suites. It checks the research log UI and the offline mixed-client exercise. It checkpoints both D1 databases, verifies a local restore of the research export on subsequent releases, validates migration history, applies pending SQL, and checks foreign keys. Append migrations to the ordered list in `ops/migrate.mjs`. Editing historical migrations fails closed. Use backward-compatible additive changes so the previous Worker can run against the upgraded schema. Smoke tests run after deployment. A failed smoke test triggers a switch back when a previously verified version is available.
+Deploy runs the backend, atlas and world suites and a dry build. `FULL_CHECKS=1` also runs local D1 and browser suites, including a complete snapshot import into an isolated local Worker. It checks the research log UI and the offline mixed-client exercise. It checkpoints both D1 databases, verifies a local restore of the research export on subsequent releases, validates migration history, applies pending SQL, and checks foreign keys. Append migrations to the ordered list in `ops/migrate.mjs`. Editing historical migrations fails closed. Use backward-compatible additive changes so the previous Worker can run against the upgraded schema. Smoke tests run after deployment. A failed smoke test triggers a switch back when a previously verified version is available.
 
 ## Recovery
 

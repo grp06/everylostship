@@ -3,7 +3,11 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
 export const workerName = 'everylostship-staging'
-export const names = { DB: workerName + '-research', CATALOG: workerName + '-catalog' }
+export const names = {
+  DB: workerName + '-research',
+  CATALOG: workerName + '-catalog',
+  DOCUMENT_INDEX: workerName + '-library-5874d9ce',
+}
 export const dir = '.staging/'
 const cli = process.env.WRANGLER || 'wrangler'
 export const wrangler = (args, quiet = false) =>
@@ -57,15 +61,38 @@ async function setup() {
   const saved = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : null
   assert(!s.exists || saved?.deployed, 'Unrecognized existing Worker')
   assert(!saved || saved.host === s.host)
+  assert.equal(s.host, 'everylostship-staging.gpickett00.workers.dev')
+  if (s.exists) {
+    assert(Object.entries(saved.bindings).every(([k, v]) => v && s.bindings[k] === v))
+  }
   for (const [name, label] of Object.entries(names)) {
     if (s.bindings[name])
       assert.equal(s.bindings[name], saved?.bindings[name], 'Cannot adopt an existing database')
     else {
       assert(!saved?.bindings[name])
+      assert(label.startsWith(workerName + '-'))
+      // Never fill in a missing mutable binding on a deployed Worker.
+      if (s.exists) {
+        assert.equal(name, 'DOCUMENT_INDEX')
+        const actual = await cloud('/workers/scripts/' + workerName + '/deployments')
+        const latest = actual.deployments[0].versions
+        assert.equal(latest.length, 1)
+        assert.match(saved.deployed, /^[a-f0-9-]{36}$/)
+        assert.equal(latest[0].version_id, saved.deployed)
+        const settings = await cloud('/workers/scripts/' + workerName + '/settings')
+        const bound = settings.bindings.filter((x) => x.type === 'd1')
+        assert.equal(bound.length, Object.keys(saved.bindings).length)
+        for (const { name, id } of bound) assert.ok(id && id === saved.bindings[name])
+        assert.deepEqual(s.bindings, saved.bindings)
+      }
       const db = await cloud('/d1/database', { name: label })
+      assert(!fs.readFileSync('wrangler.toml', 'utf8').includes(db.uuid))
+      assert.equal(db.name, label)
+      assert.match(db.uuid, /^[a-f0-9-]{36}$/)
+      assert(!Object.values(s.bindings).includes(db.uuid))
       s.bindings[name] = db.uuid
       console.log('Created', label)
-      fs.writeFileSync(file, JSON.stringify(s, null, 2))
+      fs.writeFileSync(file, JSON.stringify({ ...saved, ...s }, null, 2), { mode: 0o600 })
     }
   }
   const secretPath = dir + 'secrets.json'

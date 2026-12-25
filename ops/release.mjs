@@ -6,6 +6,7 @@ import { guard, configure, config, target } from './target.mjs'
 import { cloud, workerName, dir, wrangler } from './cloud.mjs'
 import { migrate } from './migrate.mjs'
 import { smoke } from './smoke.mjs'
+import { libraryCheck } from './library.mjs'
 import assert from 'node:assert/strict'
 const mode = process.argv[2]
 assert(['dry', 'deploy', 'rollback', 'verify'].includes(mode))
@@ -34,7 +35,10 @@ function build() {
         if (/\.(html|txt|js|xml)$/.test(file)) {
           let text = bytes.toString().replaceAll(/https:\/\/(?:www\.)?everylostship\.com/g, 'https://' + host)
           if (file.startsWith('welcome/') || file === 'community/adapter.js')
-            text = text.replace(/(credentials:\s*(?:owner\s*\?\s*'same-origin'\s*:\s*)?)'omit'/g, "$1'same-origin'")
+            text = text.replace(
+              /(credentials:\s*(?:owner\s*\?\s*'same-origin'\s*:\s*)?)'omit'/g,
+              "$1'same-origin'",
+            )
           bytes = Buffer.from(text)
         }
         fs.mkdirSync(dest + file.split('/').slice(0, -1).join('/'), { recursive: true })
@@ -67,7 +71,7 @@ async function rollback(prior) {
   configure()
   wrangler(['rollback', prior.id, '--config', config, '--yes', '--message', 'Revert private staging release'])
   assert.equal(await version(), prior.id)
-  await smoke(prior.release)
+  await smoke(prior.release, prior.library)
 }
 if (mode === 'dry') {
   console.log('Building', build())
@@ -82,11 +86,15 @@ if (mode === 'dry') {
   )
   if (mode === 'verify') {
     assert(previous)
-    await smoke(previous.release)
+    await smoke(previous.release, previous.library)
     previous.verified = true
     fs.writeFileSync(historyPath, JSON.stringify(history, null, 2))
   } else if (mode === 'rollback') await rollback(history.findLast((v) => v.verified && v.id !== current))
   else {
+    assert(
+      !state.exists || previous?.verified,
+      'Verify the current version or finish recovery before deploying',
+    )
     const keys = JSON.parse(fs.readFileSync(dir + 'secrets.json'))
     assert(
       /^[0-9a-f]{64}$/.test(keys.STAGE_KEY) &&
@@ -95,11 +103,28 @@ if (mode === 'dry') {
         keys.OPS_KEY !== keys.STAGE_KEY,
     )
     assert(
-      Object.keys(keys).every((k) => ['STAGE_KEY', 'OPS_KEY', 'ADMIN_EMAIL', 'ACCESS_EMAILS', 'ARCHIVE_KEY'].includes(k)),
+      Object.keys(keys).every((k) =>
+        ['STAGE_KEY', 'OPS_KEY', 'ADMIN_EMAIL', 'ACCESS_EMAILS', 'ARCHIVE_KEY'].includes(k),
+      ),
     )
     execFileSync('npm', ['test'], { stdio: 'inherit' })
     for (const name of ['test:atlas', 'test:world']) execFileSync('npm', ['run', name], { stdio: 'inherit' })
     if (process.env.FULL_CHECKS === '1') {
+      execFileSync(
+        process.execPath,
+        [
+          '--no-warnings',
+          'research/documents/test-d1.mjs',
+          process.env.DOCUMENT_INDEX_FILE || 'index.sqlite',
+        ],
+        {
+          stdio: 'inherit',
+          env: {
+            ...process.env,
+            NODE_PATH: [process.env.ELS_RUNTIME_MODULES, process.env.NODE_PATH].filter(Boolean).join(':'),
+          },
+        },
+      )
       for (const name of ['test:d1', 'test:ui', 'test:logbook', 'test:stories', 'test:welcome'])
         execFileSync('npm', ['run', name], { stdio: 'inherit' })
       execFileSync(process.execPath, ['tests/review-ui.mjs'], { stdio: 'inherit' })
@@ -108,6 +133,7 @@ if (mode === 'dry') {
     }
     build()
     wrangler(['deploy', '--config', config, '--dry-run'], true)
+    await libraryCheck()
     await migrate()
     const release = build()
     const before = await guard()
@@ -125,7 +151,7 @@ if (mode === 'dry') {
     ])
     const id = await version()
     assert(id !== current)
-    const row = { id, release, verified: false, at: new Date().toISOString() }
+    const row = { id, release, library: true, verified: false, at: new Date().toISOString() }
     history.push(row)
     const save = () => fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), { mode: 0o600 })
     save()
@@ -133,7 +159,7 @@ if (mode === 'dry') {
       mode: 0o600,
     })
     try {
-      await smoke(release)
+      await smoke(release, true)
       row.verified = true
       save()
     } catch (e) {
