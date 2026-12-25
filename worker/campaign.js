@@ -161,30 +161,45 @@ export async function deckFor(ctx, scope, who) {
   const turn = who
     ? parseInt((await ctx.digest(who + ':' + Math.floor(now / 1800000))).slice(0, 6), 16)
     : Math.floor(now / 1800000)
-  const ordered = fresh.length
-    ? [...fresh.slice(turn % fresh.length), ...fresh.slice(0, turn % fresh.length)]
-    : []
+  return rankQuestions(fresh, p, turn, !!who)
+}
+
+// Mix work one round at a time. Rotating inside each lane gives a sparse
+// dispute the same chance of being seen as a large pool of new cases.
+// The public deck keeps an open dispute first. Actual grants vary the
+// first lane so new work, second readings and shared leads can all start.
+export function rankQuestions(rows, progress, turn, personal) {
   const disputes = [],
-    tests = [],
+    checks = [],
     leads = [],
-    unexplored = [],
-    other = []
-  for (const row of ordered) {
-    const x = p.get(questionID(row.key))
-    const target = x?.disputed
-      ? disputes
-      : x?.checked && !x?.backed
-        ? tests
-        : x?.checked
-          ? other
-          : x
-            ? leads
-            : unexplored
-    target.push(row)
+    fresh = [],
+    completed = []
+  for (const row of rows) {
+    const p = progress.get(questionID(row.key))
+    if (p?.disputed) disputes.push(row)
+    else if (p?.checked && !p.backed) checks.push(row)
+    else if (p?.checked) completed.push(row)
+    else if (p?.citations) leads.push(row)
+    else fresh.push(row)
   }
-  const ranking =
-    turn % 3 === 0 ? [unexplored, disputes, tests, leads, other] : [disputes, tests, unexplored, leads, other]
-  return ranking.flat()
+  const buckets = (personal ? [fresh, disputes, checks, leads] : [disputes, checks, fresh, leads]).filter(
+    (group) => group.length,
+  )
+  const head = personal && buckets.length ? turn % buckets.length : 0
+  const ordered = buckets.slice(head).concat(buckets.slice(0, head))
+  const out = []
+  const height = Math.max(0, ...buckets.map((lane) => lane.length))
+  // Once every bucket has had a turn, advance one card in each bucket.
+  // A simple turn % length would starve some cards on the first draw
+  // whenever a common divisor links the number of buckets and cards.
+  const start = personal ? Math.floor(turn / (buckets.length || 1)) : turn
+  for (let i = 0; i < height; i++) {
+    for (const lane of ordered) {
+      if (i < lane.length) out.push(lane[(start + i) % lane.length])
+    }
+  }
+  for (let j = 0; j < completed.length; j++) out.push(completed[(turn + j) % completed.length])
+  return out
 }
 
 const active = `SELECT t.id task,t.question,t.method lane,c.snapshot,c.brief,a.purpose,a.expires,a.stamp,a.revision,a.blind,a.public

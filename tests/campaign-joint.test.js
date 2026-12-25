@@ -237,10 +237,17 @@ test('a busy region cannot hide an older dispute and old rows are upgraded witho
     db.exec(`CREATE TEMP TABLE elsewhere AS WITH RECURSIVE i(k) AS (VALUES(1) UNION ALL SELECT k+1 FROM i WHERE k<2025) SELECT 'elsewhere-'||k id FROM i;
      INSERT INTO coast_questions(id,place,prompt,first_year,last_year) SELECT id,'grid-library','fixture',1914,1914 FROM elsewhere;
      INSERT INTO campaign_progress SELECT id,1,1,0,0,0,0,999999 FROM elsewhere;`)
-    const q = await call('campaign/queue?limit=20')
-    const item = q.questions.find((x) => x.key === before.id)
-    assert.ok(item)
-    assert.equal(item.purpose, 'reconcile')
+    const realNow = Date.now()
+    const at = t.mock.method(Date, 'now', () => realNow)
+    for (let minute = 0; minute < 90; minute += 30) {
+      at.mock.mockImplementation(() => realNow + minute * 60000)
+      const q = await call('campaign/queue?limit=20')
+      const item = q.questions.find((x) => x.key === before.id)
+      assert.ok(item)
+      assert.equal(item.purpose, 'reconcile')
+      assert.ok(q.questions.slice(0, 3).some((x) => x.citations === 0))
+    }
+    at.mock.restore()
     const ctx = {
       env,
       check: assert.ok,
