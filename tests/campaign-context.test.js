@@ -224,7 +224,7 @@ test('a complete publisher withdrawal around an unchanged original quote pauses 
   assert.equal(after.backed, false)
   assert.equal(after.citations.find((c) => c.id === x.id).recheck.hold, 'withdrawn')
   assert.equal(awards().length, 1)
-  assert.equal(rows('select reader from campaign_rechecks order by seq desc limit 1')[0].reader, 2)
+  assert.equal(rows('select reader from campaign_rechecks order by seq desc limit 1')[0].reader, 3)
   assert.equal(await check(first + '</p><p>Reprinted by permission.'), 'inconclusive')
   assert.equal((await brief()).checked, 1)
   assert.equal(await check(first), 'same')

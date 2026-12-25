@@ -486,6 +486,8 @@ function reading(parent, r) {
     return
   }
   el('h2', sec, '', 'What the evidence says')
+  if (r.fields.some((f) => f.state === 'corroborated'))
+    say(sec, 'Agreement counts publishers and wording. The original records may still be the same.', 'muted')
   if (r.disputed)
     say(
       sec,
@@ -533,7 +535,7 @@ function reading(parent, r) {
         'span',
         bar,
         'signal ' + (g.state === 'corroborated' ? 'green' : g.state === 'disputed' ? 'red' : ''),
-        cap(g.state),
+        g.state === 'corroborated' ? 'Accounts agree' : cap(g.state),
       )
       for (const v of g.values) linkClaims(group, r, g, v)
     }
@@ -551,6 +553,14 @@ function citation(where, c, opened = false) {
   const publisher = external(head, c.publisher.replace(/^www\./, ''), c.url, 'publisher')
   publisher.title = c.url
   el('span', head, 'signal ' + (c.checked ? 'green' : ''), c.checked ? 'Checked reading' : words(c.status))
+  if (c.creditNotice === 'attributed')
+    say(
+      entry,
+      'This account credits an earlier source. Follow that lead to the original record. It adds no vote or points.',
+      'minor',
+    )
+  if (c.creditNotice === 'shared reference')
+    say(entry, 'Another account links to the same website. Check which records each author used.', 'minor')
   const claims = Object.entries(c.claims)
   if (claims.length) {
     for (const [k, v] of claims) {
@@ -563,7 +573,7 @@ function citation(where, c, opened = false) {
     say(
       entry,
       c.status === 'source changed'
-        ? 'The publisher changed or withdrew this reading. It remains in the history with no current support or credit.'
+        ? 'The publisher changed the account, its attribution or its status. This reading stays in the history with no current support or credit.'
         : c.status === 'excluded'
           ? 'Excluded from the current reading.'
           : c.status === 'unverified'

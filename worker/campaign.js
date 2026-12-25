@@ -467,6 +467,8 @@ function filingGuidance(item) {
     return 'This citation remains in the history. Its source changed. The original fields and credit are suspended. Read the current document and look for independent evidence.'
   if (item.shared && !item.visible)
     return 'This shared filing is suppressed. Check the current public record before searching again. Do not submit the same document for a second vote.'
+  if (item.uses_prior)
+    return 'The publisher credits an earlier record. This is a lead with no vote or credit. Look for the original account and check it separately.'
   return item.outcome === 'unmatched'
     ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
     : item.method === 'alaska-annual'
@@ -493,6 +495,7 @@ export async function statusFor(ctx, task, payload, duplicate) {
   const item = await one(
     `SELECT c.note,c.payload,c.outcome,c.completed,a.revision,t.question,
   x.confidence,x.claims,x.series,x.method,n.state,n.gap,json_extract(n.private_json,'$.snapshotDay') snapshot_day,
+  json_extract(n.private_json,'$.usesPrior') uses_prior,
   (SELECT h.paused FROM campaign_checks h JOIN campaign_public v ON v.note=h.item WHERE h.item=c.note) paused,
   EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=c.note) shared,
   EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=c.note) visible,
@@ -538,6 +541,13 @@ export async function statusFor(ctx, task, payload, duplicate) {
     guidance: filingGuidance(item),
     next: '/api/next',
   }
+}
+
+// Internal reference digests are never returned, even to the contributor.
+function logDetails(payload) {
+  const details = JSON.parse(payload)
+  delete details.roots
+  return details
 }
 
 async function file(ctx) {
@@ -666,6 +676,8 @@ async function recordFile(ctx, task, brief, payload, evidence, owner) {
     route: task.lane,
     checked: !!evidence,
     ...(evidence?.snapshotDay ? { snapshotDay: evidence.snapshotDay } : {}),
+    ...(evidence?.usesPrior ? { usesPrior: true } : {}),
+    ...(evidence?.roots?.length ? { roots: evidence.roots } : {}),
   })
   const time = Date.now()
   const ok = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
@@ -836,7 +848,7 @@ async function mine(ctx) {
       ...n,
       paused: n.visible ? n.paused : null,
       claims: claims && !(n.paused && n.visible) ? JSON.parse(claims) : undefined,
-      details: JSON.parse(private_json),
+      details: logDetails(private_json),
       canPublish: ['matched', 'coverage'].includes(n.state),
     })),
     cursor: notes.length > 50 ? notes[49].created + ':' + notes[49].id : null,

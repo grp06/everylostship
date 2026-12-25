@@ -28,6 +28,71 @@ const invisible = (a) =>
   ) ||
   /(?:^|\s)(?:hidden|visually-hidden|sr-only|screen-reader-text|d-none)(?:\s|$)/i.test(a.class)
 
+// Upstream links are private negative context, never sources to retrieve.
+// Ignore the path, fragment and query. Do not persist a link label or use
+// a destination to fill an event field. Only a small, fixed warning leaves
+// the Worker when two currently public documents mention the same archive.
+function archiveHost(value) {
+  if (typeof value !== 'string' || value.length > 1550) return
+  const match = /^https?:\/\/(?:www\.)?([a-z0-9][a-z0-9.-]{2,93}[a-z0-9])(?:[/?#]|$)/i.exec(value)
+  if (!match || !/^(?:[a-z0-9-]{1,53}\.)+[a-z]{2,21}$/i.test(match[1])) return
+  const host = match[1].toLowerCase()
+  // Menus, sharing and templates cannot establish common ancestry.
+  if (
+    /(?:^|\.)(?:facebook|instagram|linkedin|twitter|youtube|flickr|tiktok|addtoany|wikimedia|google|github|wikipedia|youtu|reddit|pinterest|x|example)\.(?:org|com|net|gov|io|uk|be|edu|ai|test)$/i.test(
+      host,
+    )
+  )
+    return
+  return host
+}
+
+function collect(set, href) {
+  if (set.size >= 16) return
+  const host = archiveHost(href)
+  if (host) set.add(host)
+}
+
+function references(text) {
+  const seen = new Set()
+  for (const link of text.matchAll(/\]\((https?:\/\/[^\s)]{4,1550})\)/gi)) {
+    collect(seen, link[1])
+    if (seen.size >= 16) break
+  }
+  return [...seen]
+}
+
+// Only in the immediate editorial context. A general list of further
+// reading, a link or a photograph credit cannot prove reuse by itself.
+const reliesOn =
+  /\b(?:according to|as (?:stated|recounted|noted|recorded|described|related|told|given|reported|printed) (?:in|by)|(?:the|a) (?:report|account|inquiry|register|paper|newspaper) (?:says|said|states|records|reported|describes)|(?:our|the|my) (?:only )?source (?:is|was)|(?:information|details?|facts?|material|wording|text) (?:of (?:this |the )?(?:casualty|loss|incident) )?(?:was |is |were |are )?(?:taken|obtained|supplied|provided|drawn|derived) (?:from|by))\b/
+const commonWork =
+  /\b(?:this|the above|the following|the foregoing|the preceding|our) (?:text|reading|story|information|report|account|paragraph|passage|entry|statement|date|history|article|narrative|summary|material|chronology|timeline|description|version|item|extract|section|details|data|record|conclusion|wording) (?:is |was |has been )?(?:based on|drawn from|derived from|follows|relies on|relies upon|uses|comes from)\b/
+const dependency =
+  /^(?:sources?|according to|based on|from the (?:report|records?|register) of|data from|compiled from|primary source|credit for (?:the )?text|story by|text by)\b/
+const crossReference =
+  /\b(?:historical society|state archives|national archives|archive|records?|commission of inquiry|inquiry report|annual report|library|museum|collection|court|testimony|manuscripts?|official report|society|newspaper|register|logbook|primary source|references?|further reading|external links|official site)\b/
+
+export function attributionAt(blocks, index) {
+  const group = blocks[index]
+  const nearby = blocks.slice(Math.max(0, index - 2), index + 3)
+  const attributed = nearby.some(
+    (b) =>
+      !b.art &&
+      (reliesOn.test(b.words) || commonWork.test(b.words) || dependency.test(b.words)) &&
+      (b.section === group.section || b.sourceLine || b.section === undefined || group.section === undefined),
+  )
+  // An explicit story credit remains informative beyond the excerpt.
+  if (attributed || blocks.some((b) => b.reliance)) return { attributed: true }
+  const hosts = new Set()
+  for (const b of blocks) {
+    if (!b.links?.length || b.art || (!b.eligible && !b.sourceLine && !b.referenceList)) continue
+    if (!b.referenceList && !crossReference.test(b.words) && !(nearby.includes(b) && b.eligible)) continue
+    for (const h of b.links) if (hosts.size < 16) hosts.add(h)
+  }
+  return { links: [...hosts] }
+}
+
 // Keep non-paragraph editorial material as negative context only. Headings,
 // credits and notes must not silently disappear between a quote and a warning.
 export function publisherBlocks(html, movedTo) {
@@ -40,7 +105,8 @@ export function publisherBlocks(html, movedTo) {
   const reject = (text) => {
     if (text.trim()) excluded.push(text)
   }
-  let parts = [],
+  let links = new Set(),
+    parts = [],
     length = 0,
     eligible = false,
     blocked = false
@@ -50,12 +116,14 @@ export function publisherBlocks(html, movedTo) {
       if (text)
         blocks.push({
           text,
+          ...(links.size ? { links: [...links] } : {}),
           eligible: eligible && !blocked,
           section: frames.at(-1)?.section,
           editorial: !!frames.at(-1)?.editorial,
         })
       parts = []
       length = 0
+      links = new Set()
     }
   }
   let size = 0
@@ -86,6 +154,7 @@ export function publisherBlocks(html, movedTo) {
         eligible = tag === 'p'
         blocked = !!restricted || tag === 'br'
       } else if (parent?.paragraph && (ignore || restricted)) blocked = true
+      if (tag === 'a' && !ignore && !restricted && parent?.paragraph) collect(links, attrs.href)
       frames.push({
         section: /^(?:article|section|main|aside|footer|nav)$/.test(tag) ? size : parent?.section,
         ignore,
@@ -150,6 +219,7 @@ export function providerBlocks(page) {
     return {
       text: fold(p.replace(/[\t ]+/g, ' ').replace(/\s+/g, ' ')).replace(/\]\(\S+\)/g, ']'),
       eligible: eligible && !dirty,
+      ...(!dirty && !fenced && !fence && /\]\(https?:\/\//i.test(p) ? { links: references(p) } : {}),
     }
   })
 }
@@ -191,8 +261,34 @@ export function articleBlocks(input) {
       /\b(?:source|dispatch|reprint|by arrangement with)\s*[:：]|(?:compiled|adapted|culled|copied|transcribed|obtained|quoted|condensed) (?:from|by)|\b(?:dispatch|transcript) (?:of|from|which)\b|\b(?:thanks to|compiled by|material from) (?:the )?researchers? (?:from|at|of|with)/i.test(
         line,
       )
+    const sourceLine =
+      /^(?:sources?|references?|further reading|external links|primary source|bibliography|text by|dispatch|based on)\b/i.test(
+        creditLine,
+      )
+    const heading = blocks.at(-1)
+    const referenceList = !!(
+      element?.links?.length &&
+      ((/^\s*[-*]\s+\[/.test(line) && crossReference.test(words)) ||
+        (heading?.section === element?.section &&
+          /^(?:sources|references|external websites|further reading|bibliography|external links|primary sources)$/.test(
+            heading?.words,
+          )))
+    )
     blocks.push({
       line,
+      sourceLine,
+      referenceList,
+      art,
+      links: element?.links,
+      reliance:
+        !art &&
+        (commonWork.test(words) ||
+          /^(?:based on|compiled from|primary source for this (?:account|text|article)|wording from)\b/.test(
+            words,
+          ) ||
+          /^(?:this (?:article|account|text|story|statement) (?:draws|relies)|bibliographic source|article (?:based on|provided by)|source of (?:the )?(?:wording|text|account))\b/.test(
+            words,
+          )),
       words,
       section: element?.section,
       editorial: element?.editorial === true,
@@ -217,6 +313,29 @@ export function contextAt(blocks, i) {
   // page furniture. It cannot lend support by moving beyond the local text.
   if (blocks.some((b) => b.wire || notice.test(b.words))) return false
   return true
+}
+
+// A new explicit dependency in the article can remove support for
+// independence. Require one non-visual statement, in the same editorial
+// section, attached to the exact reading. Ignore links and generic notes.
+export function sourceChange(blocks, index) {
+  const cited = blocks.filter((b) => b.reliance && b.eligible && b.section === blocks[index]?.section)
+  if (cited.length !== 1 || Math.abs(index - blocks.indexOf(cited[0])) !== 1) return
+  if (blocks.some((b, i) => i !== index && b !== cited[0] && b.eligible && b.words.split(' ').length >= 12))
+    return
+  if (
+    !/^(?:this|our) (?:article|text|account|narrative|statement|entry|story|report|wording|passage|paragraph|history) (?:is |was )?(?:based on|derived from|drawn from|follows|relies on) (?:the |a |an )?[a-z]+(?: [a-z]+){1,22}$/.test(
+      cited[0].words,
+    )
+  )
+    return
+  if (
+    /\b(?:other|another|not|never|if|instead|unrelated|picture|image|photo|caption|date|vessel|ship|reportedly|disputed|dispute|except|rumor|may|might|could|claim|sister|alleged)\b/.test(
+      cited[0].words,
+    )
+  )
+    return
+  return cited[0].words
 }
 
 // Exact publisher notices on a complete page can get a dated observation.

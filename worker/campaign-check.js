@@ -12,7 +12,7 @@ const day = 24 * hour
 const lifetime = 30000
 // Change this when observation semantics change, separately from the
 // frozen passage reader version on the original filing.
-const reader = 2
+const reader = 3
 export const checkable = (c) =>
   c.confidence === 'reading' &&
   (supported.includes(c.method) || reopensArticle(c)) &&
@@ -47,7 +47,7 @@ async function compare(ctx, row) {
         ? await revisitSanctuary(ctx, subject, row.citation)
         : await revisitPassage(ctx, subject, row)
   if (!retrieved) return { result: 'unavailable' }
-  if (retrieved.result === 'withdrawn') return retrieved
+  if (['changed', 'withdrawn'].includes(retrieved.result)) return retrieved
   const { fresh } = retrieved
   if (
     !fresh ||

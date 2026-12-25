@@ -7,6 +7,8 @@ import { date, sequences } from './claims.js'
 import { direct, publisherSeries } from './peer.js'
 import { articleURL, eventExtract, fold } from './open-sources.js'
 import {
+  attributionAt,
+  sourceChange,
   publisherBlocks,
   providerBlocks,
   articleBlocks,
@@ -773,7 +775,7 @@ function readBlocks(brief, excerpt, paragraphs, only) {
         .slice(Math.max(0, i - 2), i + 3)
         .filter((b) => b !== paragraphs[i] && b.eligible)
         .map((b) => b.words.split(' ').slice(0, 42).join(' '))
-      return { ...lead, ...reading, neighbors, confidence: 'reading' }
+      return { ...lead, ...reading, neighbors, ...attributionAt(paragraphs, i), confidence: 'reading' }
     }
   }
   return lead
@@ -914,7 +916,11 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
         !target ||
         !current ||
         normalize(body.excluded || '').includes(target) ||
-        current.some((b, i) => b.wire || (b.words.includes(target) && !contextAt(current, i)))
+        current.some(
+          (b, i) =>
+            b.wire ||
+            (b.words.includes(target) && (!contextAt(current, i) || attributionAt(current, i).attributed)),
+        )
       )
         return null
     }
@@ -959,14 +965,20 @@ async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
   const evidence = found.text || normalize(found.excerpt)
   const work = signalWords(evidence, brief)
   const origin = seriesOf(u)
-  const family = (ctx.b.qualification === 'original' && origin) || null
+  const family = (ctx.b.qualification === 'original' && !found.attributed && origin) || null
   const identified = found.identified && !brief.ambiguous
   const strong = found.confidence === 'reading' && found.exact && identified && !brief.uncertain
-  const reading = strong && !['reprint', 'namesake', 'other_event', 'uncertain'].includes(ctx.b.qualification)
+  const reading =
+    strong &&
+    !found.attributed &&
+    !['reprint', 'namesake', 'other_event', 'uncertain'].includes(ctx.b.qualification)
   // A disclaimer cannot turn a mirror, namesake or different incident
   // into a typed reading, even for the public leads section.
   const publicFields =
-    ['namesake', 'other_event'].includes(ctx.b.qualification) || brief.ambiguous || brief.uncertain
+    found.attributed ||
+    ['namesake', 'other_event'].includes(ctx.b.qualification) ||
+    brief.ambiguous ||
+    brief.uncertain
       ? {}
       : found.claims
   return {
@@ -974,6 +986,21 @@ async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
     fingerprint: await digest(normalize(excerpt)),
     document: await digest(document.href),
     series: family,
+    ...(found.attributed ? { usesPrior: true } : {}),
+    // Keep only one-way comparisons of publisher-controlled links. Never
+    // reveal hostnames, credit lines or hashes outside the private receipt.
+    ...(reading && family
+      ? {
+          roots: await Promise.all(
+            [
+              ...new Set([
+                u.hostname.replace(/^www\./, ''),
+                ...(found.links || []).filter((h) => !h.endsWith('.' + u.hostname.replace(/^www\./, ''))),
+              ]),
+            ].map((h) => digest('reading-link/v1:' + h)),
+          ),
+        }
+      : {}),
     event: Object.keys(publicFields).length ? found.event || null : null,
     method,
     confidence: reading ? 'reading' : found.confidence === 'reading' ? 'candidate' : 'passage',
@@ -1027,6 +1054,18 @@ export async function revisitPassage(ctx, brief, row) {
       const found = readBlocks(brief, sentence, blocks, position)
       if (found?.confidence !== 'reading' || found.event !== row.event || !found.identified || !found.exact)
         continue
+      // An explicit attribution of these exact words to an earlier account
+      // changes the basis of the original vote even when the date is intact.
+      // A shared link, nearby byline, general source list or ambiguous note
+      // cannot trigger a hold. Bind the private proof to both passages.
+      if (found.attributed && (await ctx.digest(found.text)) === row.quote) {
+        const credit = sourceChange(blocks, position)
+        if (credit)
+          return {
+            result: 'changed',
+            proof: await ctx.digest(JSON.stringify(['publisher-credit', row.quote, credit])),
+          }
+      }
       const fresh = await readingReceipt(
         { ...ctx, b: { qualification: 'original' } },
         brief,

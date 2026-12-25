@@ -39,6 +39,9 @@ async function run() {
       await s.file(b)
       await s.stop()
     }
+    const reference = 'https://archive.museum.org/records'
+    rig.articles.set(paper, quote().excerpt + '</p><p>Visit the <a href="' + reference + '">archive</a>.</p>')
+    rig.articles.set(journal, second + '</p><p>See the <a href="' + reference + '">register</a>.</p>')
     await mint(202, quote())
     await mint(203, quote(journal, second))
     const notes = await call('campaign/brief?key=' + mexico)
@@ -185,6 +188,8 @@ async function run() {
       await tap('Read two accounts', dated)
       await drawer.locator('.evidence').nth(1).waitFor()
       assert.equal(await drawer.locator('.evidence').count(), 2)
+      assert.equal(await drawer.getByText(/Another account links to the same website/).count(), 2)
+      assert.ok(!(await drawer.innerText()).includes('archive.museum.org'))
       assert.ok(!(await drawer.innerText()).includes(second))
       await close()
       await width(320)
@@ -310,6 +315,7 @@ async function run() {
       await historical.getByText('Source changed', { exact: true }).waitFor()
       await historical.getByText(/Source checked /).waitFor()
       assert.equal(rig.counts[paper], sourceChecks + 1)
+      assert.equal(await page.getByText(/Another account links to the same website/).count(), 0)
       assert.equal(await page.locator('.joint').count(), 0)
       assert.equal((await rig.brief()).checked, 1)
       assert.equal((await rig.brief()).backed, false)

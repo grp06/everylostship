@@ -851,6 +851,8 @@ async function log(ctx) {
     ),
     notes: notes.slice(0, 50).map(({ private_json, shared, posted, ...x }) => {
       const reading = JSON.parse(private_json)
+      // The shared notes table also holds campaign-only comparison keys.
+      delete reading.roots
       return {
         ...x,
         ...(reading.kind === 'archive' && x.state === 'matched' ? { state: 'archive lead' } : {}),
