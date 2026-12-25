@@ -178,7 +178,7 @@ export function matchEvent(paragraphs, name, predicate, value) {
     }
   }
 }
-export async function direct(u) {
+export async function direct(u, complete = false) {
   let target = new URL(u)
   const signal = AbortSignal.timeout(7000)
   for (let i = 0; i < 3; i++) {
@@ -207,11 +207,12 @@ export async function direct(u) {
     }
     if (
       !r.ok ||
+      (complete && (r.status !== 200 || r.redirected || (r.url && r.url !== target.href))) ||
       !/^text\/html\b/i.test(r.headers.get('content-type') || '') ||
       Number(r.headers.get('content-length')) > 1500000
     )
       return
-    const html = new TextDecoder().decode(await readBytes(r.body, 1500000))
+    const html = new TextDecoder('utf-8', { fatal: complete }).decode(await readBytes(r.body, 1500000))
     const content = html
       .replace(/<!--[\s\S]*?-->/g, ' ')
       .replace(/<(script|style|noscript|template|head|footer|nav|table|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')

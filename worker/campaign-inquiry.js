@@ -471,6 +471,17 @@ function stages(name, start, day, title, description) {
 // Its occurrence can be the opening of a longer sequence or one vessel
 // in a multi-incident report. No position, recovery, identity merge or
 // undifferentiated loss value can come from this path.
+function officialReport(doc, path) {
+  return !!(
+    doc?.document_type === 'maib_report' &&
+    doc.schema_name === 'specialist_document' &&
+    doc.locale === 'en' &&
+    doc.base_path === path &&
+    Array.isArray(doc.links?.primary_publishing_organisation) &&
+    doc.links.primary_publishing_organisation.length === 1 &&
+    doc.links.primary_publishing_organisation[0]?.base_path === org
+  )
+}
 export function readInquiry(brief, reference, page) {
   const p = page?.details,
     m = p?.metadata
@@ -480,16 +491,11 @@ export function readInquiry(brief, reference, page) {
     !pinned ||
     pinned.url !== reference.url ||
     pinned.title !== reference.title ||
-    !page ||
-    page.document_type !== 'maib_report' ||
-    page.schema_name !== 'specialist_document' ||
-    page.locale !== 'en' ||
-    page.base_path !== new URL(reference.url).pathname ||
+    !officialReport(page, new URL(reference.url).pathname) ||
+    !page.withdrawn_notice ||
     typeof page.withdrawn_notice !== 'object' ||
-    page.withdrawn_notice === null ||
+    Array.isArray(page.withdrawn_notice) ||
     Object.keys(page.withdrawn_notice).length ||
-    page.links?.primary_publishing_organisation?.length !== 1 ||
-    page.links.primary_publishing_organisation[0]?.base_path !== org ||
     m?.report_type !== 'investigation-report' ||
     typeof page.title !== 'string' ||
     typeof reference.title !== 'string' ||
@@ -563,6 +569,37 @@ export async function inquiryReceipt(ctx, brief, b) {
   ctx.sourceURL(hint.url)
   const page = await reopen(u).catch(() => null)
   if (!page) return
+  return inquiryReading(ctx, brief, u, hint, page)
+}
+
+// Treat a publisher withdrawal as a positive observation only on the
+// same versioned, pinned official report. Never infer withdrawal from a 404.
+export async function revisitInquiry(ctx, brief, url) {
+  const hint = inquiryFor(brief)
+  if (!hint || hint.url !== url) return
+  const u = new URL(hint.url)
+  const page = await reopen(u).catch(() => null)
+  if (!page) return
+  const doc = page.doc
+  const notice = doc?.withdrawn_notice
+  if (
+    officialReport(doc, u.pathname) &&
+    typeof doc.title === 'string' &&
+    doc.title.length <= 480 &&
+    normalize(doc.title) === normalize(hint.title) &&
+    notice &&
+    !Array.isArray(notice) &&
+    typeof notice.explanation === 'string' &&
+    notice.explanation.trim() &&
+    typeof notice.withdrawn_at === 'string' &&
+    /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[.]\d{1,8})?(?:Z|[+-]\d\d:\d\d)$/.test(notice.withdrawn_at) &&
+    Date.parse(notice.withdrawn_at) <= Date.now()
+  )
+    return { result: 'withdrawn', proof: await ctx.digest(page.text) }
+  return { fresh: await inquiryReading(ctx, brief, u, hint, page) }
+}
+async function inquiryReading(ctx, brief, u, hint, page) {
+  const { digest } = ctx
   const match = readInquiry(brief, hint, page.doc)
   if (!match) return
   const description = page.doc.description

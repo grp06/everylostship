@@ -302,3 +302,36 @@ test('the public article path can use hyphens without authorizing an arbitrary v
   }
   verify()
 })
+
+test('the selected Wrecked day survives site edits, rejects ambiguous templates and loses support only on an independently read different label', async (t) => {
+  const { articles, start, brief, call, owner, n, awards, verify, db } = await environment(t)
+  const key = dev[2]
+  const a = await start('collection', { key })
+  articles.set(url, () => new Response(article, { headers: { 'content-type': 'text/html' } }))
+  const receipt = await a.file(entry)
+  assert.equal(receipt.counted, true)
+  const initial = awards()
+  const auth = await owner(68)
+  let now = Date.now()
+  t.mock.method(Date, 'now', () => now)
+  const compare = async (page, want, n) => {
+    now += 7 * 3600000
+    db.exec('UPDATE web_sessions SET expires=' + (now + 99999999))
+    articles.set(url, () => new Response(page, { headers: { 'content-type': 'text/html' } }))
+    const result = await call('campaign/check', auth, { id: receipt.id })
+    assert.equal(result.result, want)
+    const record = await brief(key)
+    assert.equal(record.checked, n)
+    assert.deepEqual(awards(), n ? initial : [])
+    assert.equal(record.fields.length > 0, !!n)
+    verify()
+  }
+  await compare(article.replace('private fragment', 'a new field'), 'same', 1)
+  await compare(article + article, 'inconclusive', 1)
+  await compare(template('Another Name'), 'inconclusive', 1)
+  await compare(template(name, 'November 16, 1863'), 'changed', 0)
+  assert.equal((await brief(key)).citations[0].recheck.hold, 'changed')
+  await compare(article, 'same', 1)
+  assert.equal(n('campaign_rechecks'), 5)
+  assert.equal(n('campaign_reopening'), 0)
+})

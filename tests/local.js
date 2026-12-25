@@ -24,6 +24,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/campaign-intake.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-references.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-joint.sql', 'utf8'))
+  db.exec(readFileSync('worker/campaign-checks.sql', 'utf8'))
   return {
     db,
     fixtureAuth: 'legacy-test',

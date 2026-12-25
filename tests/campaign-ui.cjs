@@ -276,7 +276,7 @@ async function run() {
       await capture(page, 'manual')
       const mode = drawer.getByLabel('Kind of finding')
       await mode.selectOption('reference')
-      await drawer.getByText(/checks for the catalog name/).waitFor()
+      await drawer.getByText(/checks for a name, year and accident/).waitFor()
       await drawer.locator('input[type=url]:visible').waitFor()
       assert.equal(await drawer.locator('textarea:visible').count(), 0)
       await mode.selectOption('coverage')
@@ -295,6 +295,35 @@ async function run() {
       await drawer.getByText('Finding withdrawn.').waitFor()
       assert.equal((await rig.brief()).attempts.length, 0)
       await close()
+      // Open the original reading. No check runs until the contributor
+      // explicitly requests it. The current conclusion and its credit
+      // must change together without a hard reload or any quotation.
+      await ready(startPath, '.evidence')
+      const publication = (await rig.brief()).citations.find((c) => c.url === paper)
+      const historical = page.locator('#note-' + publication.id)
+      rig.articles.set(paper, alternative)
+      await historical.locator('details').evaluate((d) => {
+        d.open = true
+      })
+      const sourceChecks = rig.counts[paper]
+      await tap('Check source again', historical)
+      await historical.getByText('Source changed', { exact: true }).waitFor()
+      await historical.getByText(/Source checked /).waitFor()
+      assert.equal(rig.counts[paper], sourceChecks + 1)
+      assert.equal(await page.locator('.joint').count(), 0)
+      assert.equal((await rig.brief()).checked, 1)
+      assert.equal((await rig.brief()).backed, false)
+      assert.equal(
+        await historical
+          .locator('details')
+          .first()
+          .evaluate((d) => d.open),
+        true,
+      )
+      assert.equal((await historical.innerText()).includes(alternative), false)
+      assert.equal(JSON.stringify(seen).includes('https://'), false)
+      await width(320)
+      await width(1366)
       await ready('/campaign?view=recent', '.line')
       await ready('/campaign?area=Ireland', '.line')
       await ready('/campaign?q=Mexico', '.line')

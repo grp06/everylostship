@@ -503,3 +503,47 @@ test('a qualifier cannot supply an omitted area, move it from a later activity o
   for (const status of [{ ambiguous: true }, { uncertain: true }, { caution: 'a namesake' }, { year: 2011 }])
     assert.equal(read(shoreDoc(), status)?.fields['grounding.country'], undefined)
 })
+
+test('the same investigation can withdraw and later restore its own authority. An outage, an unrelated notice or an edited footer cannot', async (t) => {
+  const { articles, start, brief, call, owner, n, awards, verify, db } = await environment(t)
+  const a = await start('official', { key })
+  articles.set(api, () => Response.json(shoreDoc()))
+  const receipt = await a.file(urlBody)
+  assert.equal(receipt.counted, true)
+  const initial = awards()
+  const auth = await owner(67)
+  let now = Date.now()
+  t.mock.method(Date, 'now', () => now)
+  const compare = async (doc, want, n) => {
+    now += 7 * 3600000
+    db.exec('UPDATE web_sessions SET expires=' + (now + 99999999))
+    articles.set(api, () => Response.json(doc))
+    const result = await call('campaign/check', auth, { id: receipt.id })
+    assert.equal(result.result, want)
+    const record = await brief(key)
+    assert.equal(record.checked, n)
+    assert.deepEqual(awards(), n ? initial : [])
+    assert.equal(record.fields.length > 0, !!n)
+    verify()
+  }
+  const withdrawn = {
+    explanation: 'The publisher has replaced this investigation.',
+    withdrawn_at: '2024-03-05T12:00:00+00:00',
+  }
+  const report = { ...shoreDoc(), withdrawn_notice: withdrawn }
+  await compare({ ...report, base_path: '/maib-reports/another-document' }, 'inconclusive', 1)
+  await compare({ ...report, links: {} }, 'inconclusive', 1)
+  await compare({ ...report, withdrawn_notice: { ...withdrawn, withdrawn_at: 'unknown' } }, 'inconclusive', 1)
+  await compare({ ...report, withdrawn_notice: { ...withdrawn, explanation: '' } }, 'inconclusive', 1)
+  await compare({ ...shoreDoc(), public_updated_at: '2026-03-05T12:00:00+00:00' }, 'same', 1)
+  await compare(report, 'withdrawn', 0)
+  const held = await brief(key)
+  assert.equal(held.citations[0].recheck.hold, 'withdrawn')
+  const history = await call('campaign/me', a.auth, {})
+  assert.equal(history.notes[0].paused, 'withdrawn')
+  assert.equal(history.notes[0].claims, undefined)
+  await compare({ ...shoreDoc(), details: {} }, 'inconclusive', 0)
+  await compare(shoreDoc(), 'same', 1)
+  assert.equal(n('campaign_rechecks'), 8)
+  assert.equal(n('campaign_reopening'), 0)
+})

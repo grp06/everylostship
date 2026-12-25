@@ -562,17 +562,29 @@ function citation(where, c, opened = false) {
   } else
     say(
       entry,
-      c.status === 'excluded'
-        ? 'Excluded from the current reading.'
-        : c.status === 'unverified'
-          ? 'Waiting for eligibility.'
-          : c.confidence === 'reference'
-            ? 'The page mentions the ship, year and a casualty. Reopen the source to check whether they belong together. This link adds no claims or points.'
-            : c.method === 'maib'
-              ? 'The report link matches the library. No date earned support.'
-              : 'The wording matched. This link adds no eligible vote.',
+      c.status === 'source changed'
+        ? 'The publisher changed or withdrew this reading. It remains in the history with no current support or credit.'
+        : c.status === 'excluded'
+          ? 'Excluded from the current reading.'
+          : c.status === 'unverified'
+            ? 'Waiting for eligibility.'
+            : c.confidence === 'reference'
+              ? 'The page mentions the ship, year and a casualty. Reopen the source to check whether they belong together. This link adds no claims or points.'
+              : c.method === 'maib'
+                ? 'The report link matches the library. No date earned support.'
+                : 'The wording matched. This link adds no eligible vote.',
       'minor',
     )
+  if (c.recheck) {
+    const at = niceDay(new Date(c.recheck.at).toISOString().slice(0, 10))
+    const note =
+      c.recheck.result === 'same'
+        ? 'The dated passage still matched.'
+        : c.recheck.result === 'unavailable' || c.recheck.result === 'inconclusive'
+          ? 'The last check was inconclusive. The previous assessment stands.'
+          : 'Support and credit are on hold.'
+    say(entry, 'Source checked ' + at + '. ' + note, 'minor')
+  }
   const by = el('div', entry, 'credit')
   by.append('Found by ')
   a(by, c.contributor.name || '@' + c.contributor.handle, c.contributor.profile)
@@ -610,6 +622,40 @@ function citation(where, c, opened = false) {
         c.matchedParagraph,
       'digest',
     )
+  if (c.canCheck) {
+    const note = say(
+      detail,
+      'The server can reopen this citation and compare the original passage. A broken link alone will not remove credit.',
+      'minor',
+    )
+    note.setAttribute('role', 'status')
+    act(
+      detail,
+      'Check source again',
+      async (btn) => {
+        const label = btn.textContent
+        btn.textContent = 'Checking…'
+        try {
+          const check = await api('campaign/check', { id: c.id })
+          if (['same', 'changed', 'withdrawn'].includes(check.result)) {
+            await render(true)
+            if (dialog.open) dialog.close()
+            const holder = byId('note-' + c.id)
+            const proof = holder?.querySelector('details')
+            if (proof) proof.open = true
+            holder?.scrollIntoView({ block: 'nearest' })
+          } else
+            note.textContent =
+              'The publisher could not be compared with this reading just now. Support is unchanged.'
+        } catch (error) {
+          note.textContent = error.status === 401 ? 'Sign in through My log and try again.' : error.message
+        } finally {
+          btn.textContent = label
+        }
+      },
+      'outline',
+    )
+  }
   a(detail, 'Public receipt', c.contribution, 'text').append(icon('go'))
 }
 async function page(r) {
@@ -1389,6 +1435,8 @@ async function mine(message = '') {
             '',
             join([today(n.created), words(n.state), n.rule ? words(n.rule) + ' +' + n.points : null]),
           )
+          if (n.paused)
+            say(detail, 'Source changed. Support and credit for this citation are on hold.', 'minor')
           for (const [k, v] of Object.entries(n.claims || {})) say(detail, claimName(k) + ' · ' + datum(k, v))
           if (n.details.excerpt) say(detail, n.details.excerpt, 'quote')
           for (const k of ['reason', 'qualification', 'route', 'outcome'])

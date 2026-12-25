@@ -693,6 +693,16 @@ function relevant(candidate, brief) {
   }
   return true
 }
+function printedSentences(line) {
+  // A period after a printed initial or ship prefix is not a boundary.
+  return line
+    .replace(
+      /(?:\b(?:[A-Z]\.){2,}|\b[A-Z]\.(?= [A-Z])|\b(?:St|Mt|Mr|Dr|Jan|Feb|Mar|Apr|Aug|Sep|Sept|Oct|Nov|Dec)\.)/g,
+      (m) => m.replaceAll('.', '·'),
+    )
+    .split(/(?<=[.!?])(?:["'] )?\s+(?=["'(\p{Lu}\d])/u)
+    .map((p) => p.replaceAll('·', '.'))
+}
 export function inspectPassage(brief, excerpt, paragraphs) {
   if (!Array.isArray(paragraphs) || !(typeof excerpt === 'string' && excerpt.length > 18)) return
   const target = fold(excerpt)
@@ -717,15 +727,7 @@ export function inspectPassage(brief, excerpt, paragraphs) {
       )
     )
       continue
-    // A period after a printed initial or ship prefix is not a boundary.
-    const sentences = line
-      .replace(
-        /(?:\b(?:[A-Z]\.){2,}|\b[A-Z]\.(?= [A-Z])|\b(?:St|Mt|Mr|Dr|Jan|Feb|Mar|Apr|Aug|Sep|Sept|Oct|Nov|Dec)\.)/g,
-        (m) => m.replaceAll('.', '·'),
-      )
-      .split(/(?<=[.!?])(?:["'] )?\s+(?=["'(\p{Lu}\d])/u)
-      .map((p) => p.replaceAll('·', '.'))
-    for (const sentence of sentences) {
+    for (const sentence of printedSentences(line)) {
       if (
         !sentence.includes(target) ||
         sentence.length > 590 ||
@@ -884,6 +886,10 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
       excerpt: '',
     }
   }
+  return readingReceipt(ctx, brief, u, excerpt, method, found, document)
+}
+async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
+  const { digest } = ctx
   const evidence = found.text || normalize(found.excerpt)
   const work = signalWords(evidence, brief)
   const origin = seriesOf(u)
@@ -914,4 +920,43 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
     archive: u.hostname.replace(/^www\./, ''),
     sequences: sequences(excerpt),
   }
+}
+
+// Use only the exact recorded public URL, through the same publisher policy.
+// Do not send a stored quotation to an extractor. If the original excerpt
+// crossed a formatting boundary, the same normalized full sentence suffices.
+// A positively dated reading on the same subject and stage is needed before
+// a missing passage can count as a change. Navigation, paywalls and gaps fail
+// open. Multiple plausible incidents on one page make a change inconclusive.
+export async function revisitPassage(ctx, brief, row) {
+  const u = checkedURL(ctx, { url: row.citation })
+  if (!publisherSeries(u.hostname) || u.search || !seriesOf(u)) return
+  const blocks = await direct(u, true).catch(() => null)
+  if (!blocks?.length) return
+  let revision
+  const candidates = new Set()
+  let count = 0
+  for (const paragraph of blocks) {
+    if (typeof paragraph !== 'string' || paragraph.length > 5400 || !relevant(paragraph, brief)) continue
+    for (const sentence of printedSentences(fold(paragraph))) {
+      if (++count > 200) return {}
+      if (sentence.length > 590 || !relevant(sentence, brief)) continue
+      const found = inspectPassage(brief, sentence, [paragraph])
+      if (found?.confidence !== 'reading' || found.event !== row.event || !found.identified || !found.exact)
+        continue
+      const fresh = await readingReceipt(
+        { ...ctx, b: { qualification: 'original' } },
+        brief,
+        u,
+        sentence,
+        'direct',
+        found,
+        u,
+      )
+      if (fresh.quote === row.quote) return { fresh }
+      candidates.add(fresh.quote)
+      revision = fresh
+    }
+  }
+  return { fresh: candidates.size === 1 ? revision : null }
 }

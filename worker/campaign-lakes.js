@@ -214,6 +214,16 @@ export async function sanctuaryReceipt(ctx, brief, b) {
   )
   const u = articleURL(ctx, b.url)
   const page = await reopen(u.href).catch(() => null)
+  return sanctuaryReading(ctx, brief, u, page)
+}
+export async function revisitSanctuary(ctx, brief, url) {
+  if (!sanctuaryEligible(brief) || !sanctuaryPage(url)) return
+  const page = await reopen(url).catch(() => null)
+  if (!page) return
+  return { fresh: await sanctuaryReading(ctx, brief, new URL(url), page) }
+}
+async function sanctuaryReading(ctx, brief, u, page) {
+  const { digest } = ctx
   const match = readSanctuary(brief, u.href, page)
   if (!match) return
   return {

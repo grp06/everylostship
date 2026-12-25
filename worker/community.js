@@ -47,6 +47,7 @@ function page(rows, project, cursor = (row) => String(row.seq)) {
 function assessment(row) {
   if (row.verdict === 'supersede') return 'superseded'
   if (row.verdict === 'decline') return 'not_supported'
+  if (row.basis === 'source_changed' && !row.verdict) return 'source_changed'
   if (casePath(row) && !row.verdict)
     return row.status === 'disputed' ? 'disputed' : row.counted ? 'reading' : 'lead'
   if (row.confidence && !row.corrected && row.verdict !== 'support') return row.confidence
@@ -57,6 +58,8 @@ function assessment(row) {
   return row.kind === 'fact' || row.kind === 'request' || row.basis === 'reference_only' ? 'lead' : 'reported'
 }
 function summary(r, state) {
+  if (state === 'source_changed')
+    return 'This source changed. The historical citation remains available. Its reading and points are suspended until the publisher confirms the original again.'
   if (casePath(r) && !r.verdict) {
     if (state === 'disputed') return 'The published readings disagree. Compare the stages and their sources.'
     return (
@@ -132,6 +135,8 @@ function entry(r) {
   const rules = r.rules?.split(',') || []
   const state = assessment(r)
   const explanation =
+    (state === 'source_changed' &&
+      'Support and any points for this reading are on hold because the source changed.') ||
     (casePath(r) &&
       {
         finding: 'First eligible dated reading for this research question.',

@@ -1,3 +1,4 @@
+import { recheck, revisitDue } from './campaign-check.js'
 import { sanctuaryReceipt } from './campaign-lakes.js'
 import { library, questionID, keyBySlug, fromLibrary, priorityDeck, link } from './campaign-index.js'
 import {
@@ -359,7 +360,14 @@ async function next(ctx) {
   const options = scope.subject ? [{ key: scope.subject }] : await deckFor(ctx, scope, r.person)
   for (const row of options.slice(0, 3)) {
     const task = await claim(ctx, scope, row.key)
-    if (task) return briefForTask(ctx, task)
+    if (task) {
+      try {
+        await revisitDue(ctx, task)
+      } catch {
+        // Retry on a later assignment without blocking the reader.
+      }
+      return briefForTask(ctx, task)
+    }
   }
   const repeat = await one(active, r.id)
   if (repeat) return briefForTask(ctx, repeat)
@@ -385,6 +393,10 @@ export async function campaign(ctx) {
     if (path === '/api/campaign/citations') return citationPage(ctx)
     if (path === '/api/campaign/recent') return recent(ctx)
     if (path === '/api/campaign/queue') return queue(ctx)
+  }
+  if (person && path === '/api/campaign/check') {
+    allowed(ctx, ['id'])
+    return recheck(ctx)
   }
   if (person && path === '/api/campaign/start') return start(ctx)
   if (person && path === '/api/campaign/me') return mine(ctx)
@@ -431,6 +443,8 @@ function assertShape(ctx) {
 }
 
 function filingGuidance(item) {
+  if (item.paused && item.visible)
+    return 'This citation remains in the history. Its source changed. The original fields and credit are suspended. Read the current document and look for independent evidence.'
   if (item.shared && !item.visible)
     return 'This shared filing is suppressed. Check the current public record before searching again. Do not submit the same document for a second vote.'
   return item.outcome === 'unmatched'
@@ -459,6 +473,7 @@ export async function statusFor(ctx, task, payload, duplicate) {
   const item = await one(
     `SELECT c.note,c.payload,c.outcome,c.completed,a.revision,t.question,
   x.confidence,x.claims,x.series,x.method,n.state,n.gap,
+  (SELECT h.paused FROM campaign_checks h JOIN campaign_public v ON v.note=h.item WHERE h.item=c.note) paused,
   EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=c.note) shared,
   EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=c.note) visible,
   EXISTS(SELECT 1 FROM campaign_support v WHERE v.item=c.note) counted,
@@ -483,7 +498,8 @@ export async function statusFor(ctx, task, payload, duplicate) {
     outcome: item.outcome,
     confidence: item.confidence || null,
     method: item.method || null,
-    signals: item.claims ? JSON.parse(item.claims) : undefined,
+    signals: item.claims && !(item.paused && item.visible) ? JSON.parse(item.claims) : undefined,
+    ...(item.paused && item.visible ? { sourceChange: item.paused } : {}),
     shared: !!item.shared,
     visible: !!item.visible,
     counted: !!item.counted,
@@ -742,6 +758,20 @@ async function recordFile(ctx, task, brief, payload, evidence, owner) {
   if (settings.share && (evidence || attempt)) batch.push(publish(ctx, note, r.person))
   batch.push(q('DELETE FROM campaign_intake WHERE task=? AND owner=?', task.task, owner))
   const changes = await env.DB.batch(batch)
+  // A newly filed conflicting account at the exact same public URL is
+  // a reason to compare the *old* sentence immediately. Never rely on the
+  // filing itself. Reopen only after the filing is committed and visible.
+  if (settings.share && task.public && evidence?.confidence === 'reading' && changes.at(-2).meta.changes) {
+    // Only a committed, public reading may cause another GET. The run
+    // cannot see blind evidence. Never fail a filing after its commit.
+    try {
+      if (await ctx.one("SELECT 1 FROM campaign_public WHERE note=? AND eligibility='eligible'", note)) {
+        await revisitDue(ctx, task, evidence)
+      }
+    } catch {
+      // Retry on a later engaged assignment.
+    }
+  }
   const result = await statusFor(ctx, task.task, payload, !changes.at(-2).meta.changes)
   check(result, 'Assignment stopped, expired or unavailable. No new publication.', 409)
   return data(result)
@@ -759,6 +789,7 @@ async function mine(ctx) {
   const notes = await all(
     `SELECT n.id,c.brief,c.vessel,c.year,k.id search,n.created,n.citation,n.state,n.private_json,
   x.confidence,x.claims,x.series,p.rule,p.points,k.expires,
+  (SELECT paused FROM campaign_checks h WHERE h.item=n.id AND EXISTS(SELECT 1 FROM campaign_public v WHERE v.note=n.id)) paused,
   EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=n.id) shared,
   EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=n.id) visible
   FROM runs k JOIN coast_tasks t ON t.run=k.id JOIN campaign_cases c ON c.question=t.question
@@ -781,7 +812,8 @@ async function mine(ctx) {
     sessions: active,
     notes: notes.slice(0, 50).map(({ private_json, claims, ...n }) => ({
       ...n,
-      claims: claims && JSON.parse(claims),
+      paused: n.visible ? n.paused : null,
+      claims: claims && !(n.paused && n.visible) ? JSON.parse(claims) : undefined,
       details: JSON.parse(private_json),
       canPublish: ['matched', 'coverage'].includes(n.state),
     })),

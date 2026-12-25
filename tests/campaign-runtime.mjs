@@ -181,6 +181,7 @@ try {
     'campaign-intake',
     'campaign-references',
     'campaign-joint',
+    'campaign-checks',
     'ops',
   ])
     if (file === 'ops') {
@@ -284,6 +285,47 @@ try {
   assert.ok(race.filter(Number.isInteger).length >= 13)
   await show(c, true)
   await stable(true)
+  // One publisher observation, made in the actual Worker under contention.
+  // Every racing request either acquires the one document lease or observes
+  // it and leaves the evidence untouched. None propose an alternate value.
+  const hitsBefore = retrievals
+  documents.set(paper, alternative)
+  const results = await Promise.all(
+    range(50).map(async (_, i) => {
+      const response = await mf.dispatchFetch(origin + '/api/campaign/check', {
+        headers: { ...sample[i % sample.length], origin, 'content-type': 'application/json' },
+        method: 'POST',
+        body: JSON.stringify({ id: a.item }),
+      })
+      const result = await response.json()
+      assert.ok([200, 409].includes(response.status), JSON.stringify(result))
+      return result.result || 'busy'
+    }),
+  )
+  assert.equal(results.filter((x) => x === 'changed').length, 1)
+  assert.equal(results.filter((x) => x === 'busy').length, 49)
+  assert.equal(retrievals - hitsBefore, 1)
+  const amended = await brief()
+  assert.equal(amended.citations.find((c) => c.id === a.item).status, 'source changed')
+  assert.equal(amended.checked, 2)
+  // The other two accounts now report different days and locations.
+  assert.equal(amended.joint.length, 2)
+  assert.ok(
+    amended.joint.every((p) => p.support === 1 && p.state === 'disputed' && !p.evidence.includes(a.item)),
+  )
+  assert.equal(amended.backed, false)
+  assert.equal(amended.disputed, true)
+  assert.equal(await n('campaign_reopening'), 0)
+  assert.equal(await n('campaign_rechecks'), 1)
+  assert.equal(
+    (await points()).some((x) => x.item === a.item),
+    false,
+  )
+  assert.equal(
+    await n("recognition_ledger WHERE item='" + a.item + "' AND cause='source_changed' AND delta<0"),
+    1,
+  )
+  documents.set(paper, first)
   await pool(assigned, (s) => show(s, false))
   assert.equal((await brief()).sourceCount, 0)
   assert.deepEqual(await points(), [])

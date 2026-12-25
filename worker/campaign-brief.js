@@ -1,3 +1,4 @@
+import { checkable } from './campaign-check.js'
 import { yearbookPointer, yearbookInstructions } from './campaign-yearbook.js'
 import { inventoryPointer, inventoryInstructions } from './campaign-inventory.js'
 import { sanctuaryEligible } from './campaign-lakes.js'
@@ -302,7 +303,7 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
       question,
     ),
     ctx.q(
-      `SELECT r.note,r.seq,r.citation,r.series,r.event,r.confidence,r.method,r.version,r.created,r.eligibility,
+      `SELECT r.note,r.seq,r.citation,r.series,r.event,r.confidence,r.method,r.version,r.created,r.eligibility,r.paused,r.last_result,r.checked_at,r.verified_at,
    r.claims,r.source,r.quote,s.item IS NOT NULL counted,
    a.rule,a.points,h.handle,coalesce(u.github,u.alias) byline
    FROM campaign_public r JOIN contributor_handles h ON h.person=r.person
@@ -348,6 +349,10 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
     version: row.version,
     confidence: row.confidence,
     eligibility: row.eligibility,
+    ...(checkable(row) ? { canCheck: true } : {}),
+    ...(row.last_result
+      ? { recheck: { at: row.checked_at, result: row.last_result, hold: row.paused, since: row.verified_at } }
+      : {}),
     checked: !!row.counted,
     status: row.counted
       ? 'counted'
@@ -434,6 +439,12 @@ export async function overview(ctx, brief) {
     60,
   )
   const status = issueSummary(brief, overflow ? [] : readings, attempts, overflow ? [] : pairs)
+  if (citations.some((x) => x.eligibility === 'source changed'))
+    status.precautions.push({
+      type: 'source changed',
+      message:
+        'An earlier reading no longer matches the publisher. It remains in the record with no live claims or credit. Seek the current wording and an independent account.',
+    })
   // A reference reserves no publisher. Hand it off for a new, independent
   // retrieval. Check beyond the first page, suppress checked or removed URLs,
   // and never expose raw text, agent-chosen titles or instructions.
