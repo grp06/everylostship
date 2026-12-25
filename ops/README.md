@@ -54,10 +54,11 @@ FULL_CHECKS=1 node ops/release.mjs deploy
 node ops/release.mjs verify
 node ops/signin.mjs
 node ops/browser.mjs
+node ops/library-browser.mjs
 node tests/staging-probe.mjs
 ```
 
-The local load comparison runs two identical warm bursts on SQLite. It checks response equivalence and grant counts. It models no network or provider latency. The remote probe makes 20 sequential requests. The browser check creates a temporary test identity, signs in using a ten-minute test session, exercises real grants, removes the test identity and grants, and leaves aggregate events, audit entries and any new empty geographic cells. The separate sign-in check renders Google without submitting a personal credential. The automated credential callback uses a locally signed fixture.
+The local load comparison runs two identical warm bursts on SQLite. It checks response equivalence and grant counts. It models no network or provider latency. The remote probe makes 20 sequential requests. The browser check creates a temporary test identity, signs in using a ten-minute test session, exercises real grants, removes the test identity and grants, and leaves aggregate events, audit entries and any new empty geographic cells. The library check links the queue to an indexed report and retries an unfiled private assignment on mobile. It removes its test reader without creating a historical report. The separate sign-in check renders Google without submitting a personal credential. The automated credential callback uses a locally signed fixture.
 
 Provisioning was completed once. For a new, empty staging account matching the pinned configuration, run `node ops/cloud.mjs create` with `ADMIN_EMAIL` set, `python3 -B ops/catalog.py`, then `node ops/target.mjs catalog`. Existing resources cannot be adopted by a fresh checkout. Recover the private target manifest, version history and secrets from the existing worktree instead. The catalog import refuses unexpected tables, checks the fixed edition counts and skips an existing catalog. For a new edition, build and validate a separate database before changing the pinned binding.
 
