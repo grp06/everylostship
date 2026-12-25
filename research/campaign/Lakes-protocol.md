@@ -1,0 +1,17 @@
+# A dated incident on a Great Lake
+
+This transfer test asks how often a historical account can be found, opened, counted and tested by a second reader. It uses a group with better archive discoverability than a random draw. The catalog collection is a sampling frame and can contain mistakes. It is never the answer key.
+
+## Before discovery
+
+Run `node research/campaign/lakes.mjs --check`. SHA-256 of the [assignment file](lakes.json) is `dad36aed482777a704bd5dbdefbe2525da0105e96cfab55bc06a9dc83d83ee8e`. There are 129 Great Lakes catalog rows in this source, 84 eligible unique name/year subjects dated 1860 to 1980. Require a printed calendar day other than January 1, no catalog qualification, a recorded loss category, an ordinary vessel name and no previously assigned key in the listed cohorts. Sort by salted digest. Allocate eight development and 32 comparison questions. The remaining keys are reserved. Use the public projection without coordinates. Keep failures, uncertain cases and mismatches.
+
+Each case has two real readers operating in separate, isolated sessions with a limit of two Parallel Advanced searches and two opened pages each. The reference receives the ship name, calendar year and request for a separately written account, preferably from a public historical institution. The field reader gets a fresh blind campaign packet with region-wide search context. Neither gets catalog day, specific water, correct stage, URLs, archive lookup values, reader code or another researcher's output. Neither can use a list entry as the second account. The field reader may submit one article with a continuous excerpt, a reference or a bounded failure through the ordinary HTTP protocol. Check retrieval, replay, traceability, withdrawal, re-publication and points in a fresh private database. Do not import benchmark labels into records or publish excerpts.
+
+## Decisions before the comparison
+
+- Require a match to the exact retrieved version of the submitted page, eligible event and strong subject for counted claims. The restricted server reader is the only code that can check prose. A reader agreement can never change eligibility.
+- Separate article receipt, authenticated reading, award, historical agreement and two different contemporary authorities. Report agent sessions, Advanced requests, extraction calls and cache hits separately.
+- Count each stage, day and broad water independently. Score day and area together only when both are attached to the same casualty in each record. Same family, same URL, equivalent page or reuse of the same report cannot serve as independent validation. A matching catalog entry is descriptive only. A reference to the destination, route, home port, later discovery or rescue is a failure if promoted as a casualty place.
+- Reproduce the archived reference reading before using its labels. If the outside account concerns another event or is temporally vague do not guess a day. Treat unassessable counted results as errors in a lower bound. Count exact independently supported questions over all 32 with missing cases retained. No desired minimum can justify tweaking labels.
+- Run the development eight first. Declare changes and freeze the reader before opening comparison questions. Assess the claim precision target from [Protocol.md](Protocol.md) on supported questions only. Grouping or tuning after outcomes yields a replay. No review, release or map update depends on any research agent's judgment.
