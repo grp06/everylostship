@@ -1,0 +1,942 @@
+[
+  {
+    "id": "d8ef74f4ecc73331021f3340942fee2b4fb30b15e957bcc99b4a891905c9d97e",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "3cdfb6a711ef36a3ed7d664827f81f4fe0c419311ef1fcaac6902e7aa0887fc6",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "ocr",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "dc0196372e8fa2f71dc3d73daa8fc3182a670fc272dff7e79e40befc9f4cd546",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "0ccb8146a36bc72375d3e35d0f620650acf15410fb99f04b8c64b8e13cac1a8e",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "de001e014fd2c6c147860653307b91f6cd9424ee75bcfbc1e437e2b6267eff02",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "77db3c10303cc761711459665c57d330ad21fd9ab68d75a6dd838502f5cc562b",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "document": "6b4487c4e26b20a028978e84b276fff77e6178bf9e648133b33561e1ae279332",
+      "readings": [
+        {
+          "stage": "loss",
+          "exact": true,
+          "name": true,
+          "calendar": "none",
+          "full": false,
+          "area": true,
+          "calendarAgrees": null
+        }
+      ]
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "unclear",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "unclear",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "7ebe7613f9682cedce56c58ddc098c913e9c7e7f8161fd5aba69b32feba0de3f",
+    "R": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 1,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "9e7484ee56bcdb84ae576d03633ab56dfc9f91c6064dd5501431ab5eff14236d",
+    "R": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 0,
+      "document": "aec834f3934b82a607990efdf9ebf00e9ce5551aab3167a0b74dfff5b6d0e7d3",
+      "readings": [
+        {
+          "stage": "loss",
+          "exact": true,
+          "name": true,
+          "calendar": "day",
+          "full": true,
+          "area": false,
+          "calendarAgrees": true
+        }
+      ]
+    },
+    "P": {
+      "search": 1,
+      "extract": 1,
+      "reuse": 0,
+      "document": "7e93ea93388798312e3c967e107fe79f4a41e03556f096f8e53c18beaba9c6af",
+      "outcome": "reference",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2,
+      "reason": "lead"
+    },
+    "H": {
+      "search": 1,
+      "extract": 2,
+      "reuse": 1,
+      "document": "083060d4a213188fdb0774683e16d5a52c6f35093753f0ce02b4db343065d3a0",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "excluded block"
+    }
+  },
+  {
+    "id": "a10eaeefa77cd22db15a6422e5ab3d2bb9f38f8829337a41215b75fe414031b2",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "document": "c63c5ea8648c6d1e0614b6e37134ae08276aa48b92d239468a586429148a0beb",
+      "readings": [
+        {
+          "stage": "grounding",
+          "exact": true,
+          "name": false,
+          "calendar": "day",
+          "full": true,
+          "area": false,
+          "calendarAgrees": false
+        },
+        {
+          "stage": "stranding",
+          "exact": true,
+          "name": false,
+          "calendar": "day",
+          "full": false,
+          "area": false,
+          "calendarAgrees": false
+        }
+      ]
+    },
+    "H": {
+      "search": 1,
+      "extract": 1,
+      "reuse": 0,
+      "document": "ea00138ca6df62bc219b8d1637db2a1ceedec64deda9d2df09e7527c3e1e99c6",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "year absent"
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "50843ac7c04307e3e5da6b776b89fb70196417a039c377a97b5bf6f198e87995",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "ocr",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "876c4d3a454619e7cb84721534118753297d4adaae91d193cd2bafe5a7d5fc6e",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "980861a86dab96e95bb96e23c3a748572635060256faa474c963b94acbd7839a",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "b64a3ac4f2632f7259f41d5f95894a14bc323ce8170c386db01f5d5ea76dd550",
+    "R": {
+      "search": 1,
+      "extract": 2,
+      "reuse": 0,
+      "document": "8cf7a994f23b6838db93487029a430aee5e281ce78a468990bacd5bde31ff710",
+      "readings": [
+        {
+          "stage": "grounding",
+          "exact": false,
+          "name": true,
+          "calendar": "day",
+          "full": true,
+          "area": false,
+          "calendarAgrees": false
+        },
+        {
+          "stage": "breakup",
+          "exact": true,
+          "name": true,
+          "calendar": "day",
+          "full": false,
+          "area": false,
+          "calendarAgrees": true
+        }
+      ]
+    },
+    "H": {
+      "search": 1,
+      "extract": 1,
+      "reuse": 1,
+      "document": "8cf7a994f23b6838db93487029a430aee5e281ce78a468990bacd5bde31ff710",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "multiple mentions"
+    },
+    "P": {
+      "search": 1,
+      "extract": 1,
+      "reuse": 1,
+      "document": "8cf7a994f23b6838db93487029a430aee5e281ce78a468990bacd5bde31ff710",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "multiple mentions"
+    }
+  },
+  {
+    "id": "aa0e58b3e61a9634c9859c8ad0681ff0c3a268372f0c93d9fd8a00a5d8346b6c",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "5fbf6d52f8ef5d7fe2b821224b5e0c6c93bc92c7654457f03fa971e60b2e6eaa",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "4d49c8c7474f569b15c4ce3ff558b3eca554804ac94d910ae295a081d3155278",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "74763606161f68d5346188d25f33788b9d39d6d023f8fee3bb2f217d55176158",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "48b3b7cff00d1fa0338b8b4a050fec97459743fea07656a125e75f31d9c8d921",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "791b5a63a5011151adf492e061283b2125794d3bebec3556f349b8e6e517c414",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "9aef47f90c988661d6f87f2e8fa00010b283b29b50bf1498b6058ce4bd100315",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "unclear",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "c90552c0d6f09e59c95f43a2e43d5be920971a901d3d0cbf4a3796554cb79caa",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "5259d24fd60051fa3a48fc6d31d6acb529983439d1be51e13c74e1abd0013a6b",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "28f9f16c4df07ac77107d909ff4e982175a9471babab766f58656be68f78861d",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 0,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 2,
+      "outcome": "blocked",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "71ada4ed9e1e6958258e0124504297c9bedef80667e54e19c68b56dffa5c5272",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "b60d1d56f26f3bb8d96f235db482b0bface6da975d8b9b73f58d6ca6e819522e",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "96c669f845fb5f573ebddba6b9c4cfe1f3474b06e35aab8dcfeca256855606d5",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 1,
+      "extract": 1,
+      "reuse": 0,
+      "document": "372a16bf38151b28e070fbe83ad5227c954415433cb388acea6dc4a7b87622d5",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "oversize"
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "document": "372a16bf38151b28e070fbe83ad5227c954415433cb388acea6dc4a7b87622d5",
+      "outcome": "unmatched",
+      "visible": false,
+      "revision": 0,
+      "withdrawn": 0,
+      "reason": "oversize"
+    }
+  },
+  {
+    "id": "de5c8c880c08265acf4a7d56764c52029b21e48f89026f46293467826fd5bd17",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "cannot_quote",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "0efd64db94c602c783bfb907ca6842d8873403f148f9b00b1cdaed66504bb2cb",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "2fb980018f3a1d33a334077912cde132558faad88a057f47e9f160f21f11931c",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "70473d1db60b44d5de46a0fa4e31d0c161ad50475cbac4af8192ffdb2d1f396a",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "53138ed11bc1799dbc40f3bafe725cfe109854ff1c93d3e839746d20ece5ea7b",
+    "R": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "readings": []
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "ocr",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "P": {
+      "search": 2,
+      "extract": 0,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  },
+  {
+    "id": "6c19cf5e710acd0c563df7f232966095c6375cc8c9ed138efd7a5b2c24c0f221",
+    "R": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 0,
+      "readings": []
+    },
+    "P": {
+      "search": 2,
+      "extract": 2,
+      "reuse": 0,
+      "outcome": "no_record",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    },
+    "H": {
+      "search": 2,
+      "extract": 1,
+      "reuse": 1,
+      "outcome": "wrong_ship",
+      "visible": true,
+      "revision": 1,
+      "withdrawn": 2
+    }
+  }
+]
