@@ -1,0 +1,4628 @@
+{
+  "frozen": "9750229447aa336272dbcf16c933374c2210bb768938040b1b6184e8c4866f10",
+  "measurements": {
+    "cases": 85,
+    "subjects": 78,
+    "unmatched": 37,
+    "index": 6,
+    "dated": 42,
+    "stages": 3,
+    "area": 0,
+    "printedIndex": 85,
+    "datedCoverage": {
+      "n": 42,
+      "total": 85,
+      "Wilson95": [
+        39.04,
+        59.83
+      ]
+    },
+    "printMatch": {
+      "n": 42,
+      "total": 42,
+      "Wilson95": [
+        91.62,
+        100
+      ]
+    },
+    "eventCoverage": {
+      "n": 3,
+      "total": 85,
+      "Wilson95": [
+        1.21,
+        9.87
+      ]
+    },
+    "rendered": {
+      "n": 3,
+      "total": 3,
+      "Wilson95": [
+        43.85,
+        100
+      ]
+    },
+    "masked": {
+      "dated": 38,
+      "unavailable": 37,
+      "error": 2,
+      "abstained": 8,
+      "tentative": 0
+    },
+    "maskedPrinted": 38,
+    "maskedVisible": 36,
+    "maskedEvent": {
+      "n": 3,
+      "total": 3,
+      "Wilson95": [
+        43.85,
+        100
+      ]
+    },
+    "public": {
+      "sessions": 85,
+      "searches": 87,
+      "liveSearch": 87,
+      "extracts": 91,
+      "liveExtract": 87,
+      "opened": 82,
+      "documents": 79,
+      "states": {
+        "government file": 35,
+        "government page": 46,
+        "other publisher": 1,
+        "abstained": 3,
+        "interrupted": 0
+      },
+      "labels": 88,
+      "exact": 88,
+      "subject": 73,
+      "calendar": 48,
+      "quotedNameAndDay": 48,
+      "subjectWordsAndEvent": 46,
+      "dayAgrees": 42,
+      "stageDay": 3,
+      "supported": {
+        "n": 3,
+        "total": 3,
+        "Wilson95": [
+          43.85,
+          100
+        ]
+      },
+      "withArea": 0
+    },
+    "independent": {
+      "sessions": 85,
+      "searches": 146,
+      "liveSearch": 146,
+      "extracts": 58,
+      "liveExtract": 56,
+      "opened": 29,
+      "documents": 29,
+      "states": {
+        "government file": 0,
+        "government page": 0,
+        "other publisher": 29,
+        "abstained": 56,
+        "interrupted": 0
+      },
+      "labels": 31,
+      "exact": 30,
+      "subject": 24,
+      "calendar": 12,
+      "quotedNameAndDay": 10,
+      "subjectWordsAndEvent": 10,
+      "dayAgrees": 18,
+      "stageDay": 1,
+      "supported": {
+        "n": 0,
+        "total": 3,
+        "Wilson95": [
+          0,
+          56.15
+        ]
+      },
+      "withArea": 0
+    },
+    "agree": {
+      "n": 3,
+      "total": 85,
+      "Wilson95": [
+        1.21,
+        9.87
+      ]
+    },
+    "followUpExamples": 32,
+    "agreeWhenEmitted": {
+      "n": 3,
+      "total": 3,
+      "Wilson95": [
+        43.85,
+        100
+      ]
+    },
+    "alsoSecondPublisher": {
+      "n": 0,
+      "total": 3,
+      "Wilson95": [
+        0,
+        56.15
+      ]
+    }
+  },
+  "rows": [
+    {
+      "token": "264d582a7afa24087dd191fcc5aea863332befadada8cfb3058d527ad1b2f3d2",
+      "group": 0,
+      "api": "be0e6ee4cb7eb355ad57a0dd4d0433c1df43695c9fb73ecbb55912ef39c58cfe",
+      "html": "8504be821bac87958a4db3f9684d82b7f768f1f5a4adc4e337177cbc9b52ce58",
+      "printedIndex": true,
+      "outcome": "stage",
+      "fieldReproduced": true,
+      "stage": "grounding",
+      "caption": true,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": true,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "43338536cda9f59479f3dc110b095d4a749c579214513620664c920168206e67",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": true,
+            "narrative": true,
+            "renderedAgain": true,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "29c6fb2c18f818cdb9e47677c357576b63ebcb235ab0078e2d6c12b965baf599",
+      "group": 1,
+      "api": "8824a7a0f2fcdb2cc83dc9d29dfc63a4d23944c4fd93e60e544bc00906b99de9",
+      "html": "0f5fc2ec25f9ffec5ac36f15d52a6ae35627fbd37c6a40867f56c7bd8d5bf6fb",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "88ada0bf41b7e7921c74d7686da057b44de78077e5f626224e5b054b0cbf8dbc",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "349766c656da27e52c1eb01ace343b845c52ef1c161dd91eb5189e03ac0fba0d",
+      "group": 2,
+      "api": "cb8eb0cb6d30af49a8c841818cb1a32652e0f7022d78f48b5c3cb351b2f43fb8",
+      "html": "76e65dd14c755c6c1901be90de13f6fb5a8067e8c903b403e758b7e8b4eb5a29",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "4acaa6e107d2bb110faede503426c577cfe4144214a4d36cc85e86ff644ba203",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "388b7b5eab5c876ae775ec36b9bc5d384ca9ca0db77d095bc13cc43904ad3b1e",
+      "group": 3,
+      "api": "a3bb7321dc0363f5a5c6f4b19d90449e798064d58b04e00d4f5534ed6af8f9e0",
+      "html": "03a9083b00678629d732c8053a89ac670f49768a7749e18fae26665592da4f3a",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "c49fc526dbedf1f42d6825d3291f3d4d134dfa8bc0602b874e787b41cc0bb63f",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "38f9aa97a3b07dc92f8d45d84142cf9145da5ad4f5f2073be473e97c60fa7ab6",
+      "group": 4,
+      "api": "755142565022983e9146445e2e3375f1525f7916b61c79202860a13e3c659a02",
+      "html": "f133d5410e1349858e617d0fa595f97b260fffd33f4108be75c6be236db4a061",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "754cf16526e1cc24ffeca84043f6a13bcda5618c6890388bf6f2b7651ed5106d",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "392e016777782a7dd5df680e1ebc2777709f98791a4ad6eb417790a0eab787c6",
+      "group": 5,
+      "api": "7a235911b578579fe994ab9ce7cd0058accf3ce63e23878d5644e6308dea33fa",
+      "html": "3f3bee01fc07ec246f8e17652d767afbed35931c8b22c3bf99afccd93e95b2b2",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "c9e41065cceebfc78a649250e2f2561011015a6bce0e0224eec62c7ad4305591",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "3a5deac64c1bf67883ea970e65b8cc3189913d77e375b1bff8b963f2f6e3577d",
+      "group": 6,
+      "api": "0294ee11857c32b475d7d31659bf3336a7d32ca41018255b212c1507873d20dd",
+      "html": "1fa09f49addf9d2f32bfea2dc7937ae38192763b4c61f675c26b0045c6552c27",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "e8fff9dde1629b8c6e7d076bfdcc4031520f2b2c6ed15403599815f824188e7b",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "d1087768b1ac718a0847b356d06e7c7a5c098106ff3f789b7ffbaa9b3d9807c2",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "3b07fa2f1c9f3e191e5027f662355d287707fc37d0d1c52120e9fe6f4f0d2d6e",
+      "group": 7,
+      "api": "af712b0a0e7c38fea4211d6b9f0e632864f058f562b7dd6312ce6470d483b458",
+      "html": "85600eed76fb0f12ea16b87733a9563aaa1da6768c38bcf50ee7aaf75d273b76",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "52cbd993b589f7383f1afb8335a53e13e8d1b1bec8ace36a2020e5fcca760421",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "3e00db5f37347a2a2d593ba61217c52839ed7387a0ff62b663eaf61bfd9a7c2d",
+      "group": 8,
+      "api": "59f7b27c8daab1d76c58f37f8065bf205e07e8920e583e3982d3f1a9b0097b51",
+      "html": "9c72c6c6764f148e319cff3905c71f872e637551409c29c8274bed149bbb1614",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "943b02d3015d1b1eb9a35bc17210f726a39e4abf0239f5787bd8092d4376608d",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "3e2542cd6e944318b2267789dc77fb1a300a8c59cc4dacc0bb07d42a40a57bb8",
+      "group": 9,
+      "api": "720b1b0807d7e6b8cd0076425d1417b6d2d0a6f3c6cad28d5b2f8fcfabe5459e",
+      "html": "c9e3e141cd5c0e6f4d2d64f28922bd620e11f258d9aa9bba1bee757f61a3538b",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "bd0919edd7dd637ad730b53d60f74652b243667187450b6b63e0cc9de8addb0e",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "40402a74bb04f2735aea8c661e05c53e6aa6962aaed7fddb0a48950f003929f4",
+      "group": 10,
+      "api": "5c7d6c5bad3a6c1aced1948a1c2c9a9dafffc81ac5ef3a8cbf70f6fbeed27138",
+      "html": "b3fdf32fec918c3a17567ee7098474c05296b8b0ab3bc6277aea9d4e1c49b177",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "142857b83a0533cb8077e72806d0e22d3227f2af38565ed9abb468eb427bac7e",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "412f4ff2518545ffef9d1ae668d4203e285807a0c683ac2998000a47ed3e2d31",
+      "group": 11,
+      "api": "acc3e3381c0fac5697674890c29085a913d4c590993b94b88059e4a0d2225e91",
+      "html": "9c931d69b2bdeeed43e276b7fd4a3b529992159c289512fc60f34e873b6515fc",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "0ff7907ca85dd292390faa0c810a171ab0c137f9d47f7bf168d8df2617e19041",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "4183e368059c778f125592cde0d66037e8833adea6f927a69ff868104dda155e",
+      "group": 12,
+      "api": "5b4499718e6567b902ffba249d8d236abbf326887c801ac32e3d4edf0b2953cb",
+      "html": "5295a1f792dc7e9f06444ccf02a0a3166d0f5a92f90526a8c408a04f76a04923",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "fa5c574553eea86b1b7b13ef4b6d42f905ebf5031cfe3cf78708a0de44b986c7",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "42b721580d7ed50d6332d4dedcc3bb1fec9ca3ca6fc13d3da515ec87aa54550d",
+      "group": 13,
+      "api": "97ef9ec2c4786d87fd7605ef3272733be0856b6f49ce55ebbf63446445863b33",
+      "html": "4b60d4faa7377432534a9066e3ae94d46840a27635f6a0b6a08dadf894c613a7",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "f03e7ba52ffade0cdd0bc23137b1406b036431f114456096bbc4aeae3223c1e7",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "452d32162459da242b3316913950660770cd414c172d7a72f7bd0406e601ead0",
+      "group": 14,
+      "api": "1d0e00d0365e51e97dff450c91873a3e78ade4ecb7d51e0d702fac09948e48b6",
+      "html": "bb737f26e9547857439f8c06e0cc1d8c58298c8eab6b84b49610ec57befef01d",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "230382742e4436ace3de586c66ddba834c67259198fc9ed374ea68674e15a05e",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "5b99091433db260459eb9f6fcd00dfc1a5600f545a99e6ccca74909da736fbaf",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "45ce22a4a162f7ce6fc413fdd51039a9d997782eafc3d54977b89eeb368fad15",
+      "group": 15,
+      "api": "3610ba76b08feda9a69f4dd799b362e3986adc48fc236fc07481bec8144ede89",
+      "html": "338a01ba5b2e8e921107d4ca516a17a42c571508a25e4dadc6b8314f1c1a78c2",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "00c8e4116f79980560ffde915ee238aedc04ab3e69278df3385a234a0b1c5a49",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "475247e22ae90beb049d0d614488da61c54f6e94eb539084a66c41f7f7a8af0e",
+      "group": 16,
+      "api": "f5eadf7ed28f6e3bacd01cd737d5af9925908922d1ac127ee52b6b8be2e3e954",
+      "html": "f9a8700b897ede616505d468db6c736842ac4591fcbd17d474115069ed27b943",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "fb16977e93d0ae162965f6dddef1ad2932baa6bfad87832582f20a17d3e36bca",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "4bcd4d7f92dbeaabca130781ea802ee4623b81074240fba381c1508913edc82e",
+      "group": 17,
+      "api": "1d10e307c2096d3aff5f6207fad5936cb6e986c46852fbdbc39882625af0e6d1",
+      "html": "77237bcce2a0596adf32adb17305e628d9effa8c488b4321f8b1d09c1e105285",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "8c2f41d78fbfc3f986e4dcb63c7af9c415a17aa981fd7f9111a89b14f9138d46",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "136f9cc0cbb7d0c814d679786af1cb4cac67b5224216092f72fe1cd6a419c3ca",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "51399cc6f927684f81de0d0c278f429ce65fc60c8df3da02aed9fc560f68789d",
+      "group": 18,
+      "api": "bd0d2499ffc980e9430711b07347eb6125ac51e0f7a1e18386658f31a6b1d6ce",
+      "html": "bab7190e12b0f8764cdb548496a5ad7e82d5e560ad987c60dfafe41284400220",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "efee60613a4899fd65331e6e3ec579b513a225c8a1a9af32724f12b38f85c01c",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "4680b4a18792456888bdb904546ed09f7107e772b0cf079ffc463519cbbaaf52",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "516cc951bf4aa2141fc233670a42a9b4c3807a9fd14cd3b02681a73d56ff615f",
+      "group": 19,
+      "api": "96607668afb44cca90a53ad6e8d1bc7248d46bed6ba3c768d632307caeea0bb1",
+      "html": "e719f3bb0bb019f94ec5e71d3682f5dac20ad233e98fa45c347758a77e15cfbe",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "5d140e821dce7f6bb32fef3b05b070edd87ee861a8ef445d00c2f920ea2a6607",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "9696c42bfb217334d6d1eb8450ab08990be8de9d142a786912aeeb4d94a9d414",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "52b1e3443fe16e8c82b68189a769128ae72a1a7de35605768db119f373bdd65f",
+      "group": 20,
+      "api": "90b1fbc12ae2e99f51771e5aa40e500dde0dbc453e9c0d73dd16597b30f944dc",
+      "html": "cdc0068ccaa19e3679599d56aef8b71cd0fbcc0dfa918b70835eed0041764b31",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "7e4f49826a7f4aa0b34adda0a38dc99c83466cc6016c501b82e33ba920913aef",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "646005de252887cfc7db704a7def6901caddc2ba7c01f72b8a5a47202882cf10",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "542a0885d680a810b670fc5e70bbd771aba85fe524dd29f308c1b743d6ab389e",
+      "group": 21,
+      "api": "a72d57c736ab007245442e1d67d296afecfa44ed6a81a5c686a0d32faee127e6",
+      "html": "fe9d8dd8696e299b699e21de32654a49554b7c71ded0e040d4789ade8e1041bc",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "error",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "7d3753a68aee04270d2ed1ba579876edc5ae2e7bd717812984ff8f032e6b0231",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "54b8a2cd8fe40d51bfcaffc1018e660c015c8436cfb6089cbe44fb6275c90854",
+      "group": 22,
+      "api": "2d321fc4dac6fea073f5e6ebf53d78192123b7c0e76e6eabe0cbd35a469fbb26",
+      "html": "848b44b9fae3028db6ce55a078451b4aedd415ff3a5bbbac2fa38d1d7d69d5cf",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "75f1d38efcadf88687e7a43cee3f7813558389d999d4f763308ccbc337c95865",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "5acfaf44626d7245db9466acbd9f279707998d3adbd5c106da48ba25850ca05c",
+      "group": 23,
+      "api": "8abe83bb374807c9c2fd59ddb809a334a5ee013b281861a96ea59fd71c312f0b",
+      "html": "6188ebb4ee6371456fa4fb85f33513da8234ba754471ad0f4b60f1ae52c94cd6",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "557752f7613ea771c5dfb661169ae917869439f18607e1f07b8a06500dc66886",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "5f56da5ae3fd060723bbffd57edb865495c85a3fd756998f69bfac37ddbe06ad",
+      "group": 24,
+      "api": "a4fd71f55112cdd15b734d63f3acf6144dc3de029fbe301a735ae1cd89a6b1cc",
+      "html": "2ddac89de5e7a889af5b85f33b2d4904caba5657f55c0c0c36e1feeffe04671a",
+      "printedIndex": true,
+      "outcome": "stage",
+      "fieldReproduced": true,
+      "stage": "grounding",
+      "caption": true,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": true,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "9f3eb8f6393417ff174cadf8d009bfe416e549fb9a4768f381d1de2e05e21cb6",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": true,
+            "narrative": true,
+            "renderedAgain": true,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "5fbc836560e6ef8c15c700accb67d8b082c90f72c1a10281674a7b49af198890",
+      "group": 25,
+      "api": "7452df05ebdacb066b106c11e21f7a27934b99d69226a1ff51f8ef36882b210f",
+      "html": "fa2e0d3607807335212b50b65c38b366386bee46db3ad24d6977a174ba59d394",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "96b741326a1bfe6ca4754c38b40cc884ed72fa8f0b8198875cf711e0da2d9d67",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "ed77e9b550a4434c434564d48391c406e0fb55aa8aa45edbfc42fbb085de2256",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "65a80bc1c3c3124f2a4038e011a45e4ace51c6a994c1b03b7c980d5091189a46",
+      "group": 26,
+      "api": "b34fa9da10f986d9a7b172c12bf44b10dfb09a548b9974f0fa73c955879b4d40",
+      "html": "fe6cfc3f66c290b3389536b298838141a967487e478908df7014c0b71622bd94",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      },
+      "independent": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "65c6545a03becc5900e4012263da7e8bf635f9ccec9da76a1fa699e5923dd783",
+      "group": 27,
+      "api": "5337bb8938fcea25af5942eb2ba6e78dd3a1b35e41d097191351bbaa593da37d",
+      "html": "7a992102473c77530583da74cd2101facb944fef1d7de29f9243f2a724505a83",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "db43a331e3a5a90671f0f68e965a0217d85a41f63ba3c31bae780727a01c431d",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "6696d28847d6043d54f9b433c7a9e7900120a3543fba65acfd61d0dec2fad064",
+      "group": 28,
+      "api": "4f650d1a6be79470ad4c810eed0901d81c94b6af04c4a8fa66794766375b88c5",
+      "html": "ce3206ec1c3d4bf4364185bbc4a1ac220667cd85749227a529522a606e73ea40",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "e5a69d2deb109116913b9b7935e24ef128767e1dddc5ef1d23f60d78fb157b77",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "6ee2b2cc4647cf8ca2f7c1b8bf82c69d5cc5d224b77a8dbc671514dea2a9dbfa",
+      "group": 29,
+      "api": "02435f0573fda00eb21d0dbd034c104427322c8f722db7f355a190a81290e2ad",
+      "html": "8f35051b31e2fe813be80bf7d69b6d32ef74f737e0abf0ea394cfc84d505e51d",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "6624495cca87c7ec1de05cfa9c0964dbeb3817c613722472fd9743d1117cd99a",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "717345fa1f6f7674a1a9f4525d7c54c8c71225e77b601dd59bfe77bb60eccbdf",
+      "group": 30,
+      "api": "58088dc42fc63da8658da8c23eb4d366afd89d2b7c1d107a2b9c119172db32da",
+      "html": "5af7c603b2c10d56681058c6141833169f6a61bd7286c84b61be8e868831ed2a",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "805f1c971adb55b28309981779c10f8c613ed78a016d33e99743127813080891",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "77521d498bce5c4262b163fbf744738765b4327f0a2a730ca3c681ebf0e73793",
+      "group": 31,
+      "api": "b921bb8f20e4be9b2d3f37af85db15a373e2542b6330b18beeae3d59ee3a679e",
+      "html": "03d138545cbf2bfb095c2892f9b01ba465301ebfb216a9be2734c7e7c7596c57",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "66d20f97b9a5010f77faf73cdd1be45eab7cff6f44748e85d74e4552513c9bc8",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "77b937eea59a4cb400e922fb0a90fd72a7286b048cd451479f4a24cce4082b03",
+      "group": 32,
+      "api": "d53db20b3a021a2f5d42980fc721ea7f1168f9987168f9d826360c8d6bfa5f08",
+      "html": "7a08fa7afe9180e11d4549412dd8db0c606a6c3d319d3d67bc5de824eec186d7",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "06f6f9af64d8f14c59973bf190d263a8286ab88bc32766cf3132d0092fe09c1a",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "7903cf893df968afb1571bab889a8c0f6b19ceb4af85886d4e6ba9ab5eb6c11a",
+      "group": 33,
+      "api": "458446c88b0138f5cf807b3b867cfd758472eb88265e657308e93f8bf69b1337",
+      "html": "8b1b59c3e50f124047245edb433c66568d54b48cdb21a3be898a2c29691ccd2b",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "dca84c370696edca76a97c7c6440a41886215ffcfac7276160bef7c1fbfc4590",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "5e117fcd0f8a556aa926f97fec2f41f82ab5c7a14c24a57318c34fdee60e2d75",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "797abdef65a181749c51669b704621d342d9cb6dd0a429860b3b9db7933da392",
+      "group": 34,
+      "api": "548aed27dbfe4494f63f7708a4bc178c83730ac9c1714919ec92dd457ec86e50",
+      "html": "fc054f4fa44d58be1d3c823f8edfe38a6c14bf749e899855a969bef88655d334",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "f743d63cf1088f906b901919a1747f5b7ebe50284682be091594e9113ef175b3",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "7a547b795af2bdb623c9650f33b0c4037130883ac71b73d53e5503ab1334af70",
+      "group": 35,
+      "api": "19c2ea011edcb85aec1a288f8dd6d2e127f8aa01111655717d6e90922d5ff180",
+      "html": "94faccad4be35f63721aae995b3c18046185f751be55961c9a29de30c2d11fe2",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "b743c9a745a7a9cb7b7d49dbeffda8fac4606a22e3ea8724becd5736d66fdd19",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "7a7f8bc5083ba419a1681b0d9e47841d4654c91dd46b631a9527bd51bf8f4a0b",
+      "group": 36,
+      "api": "a045bc7cb1ec088f388f26589aa4df59ecea85b77a043dfa4c1596648cc0e724",
+      "html": "10f2828e7270f613c49f716b0453c369bcb727c094626cd6a234ba87e4bd519a",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "8fa0a268ff1c868fb657e6b1fb0b5cf20b101c2b419d82bccd7241661e4c52ed",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "7d1c4e19a16aeed6d33453e7950824502782c02d0c4228e13fab42e4be5cba26",
+      "group": 37,
+      "api": "f9e2bde35e1cd06aa845754d4b53a4825dc8266311c0e64f0917b93e58df37d6",
+      "html": "786601c0be671de58b9ae63418cb76a847e427355a217966163ab88c3e7fd8ce",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "f8957cbdaa7472bd30f74bf837b49baa369d6c07028d786596a2439e6bdb3594",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "84bdb9fa59355b5d906ad3aa0abb63fef1c5e93c6bb984b80952c5c7ce118afc",
+      "group": 38,
+      "api": "8527c8d25a36c71a9f618ce600ac7862714137708b2118b08d82e67fd8d0635a",
+      "html": "d697e0981d2851b46665d0db0ea2579fca0fbb371e38df603bcc4daec574357a",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 2,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "ad61b9c4644f37d6c47049d776c43dfd90a4ce76ab218df2f6fce1687ec5ed40",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "86089c52096633d6920408a39ccca027a2157f051c1e412dc54c5c848b469531",
+      "group": 39,
+      "api": "5cc55988d370cc10978e9f65475cfd512f472510d995d644710bcdc2563b7d04",
+      "html": "bf8819c7d8b71629b7346b75858d74950daa63d8b93e2e1b9eded5359d481e6f",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "0d4e651bca3e7a2e2d5e9d23368ff1bb6849ffcb64029cf0ce4a8757ae1eb549",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "8625b70a9eba53983d76534d87f2d87b95c387481f02f86f84f49a9a0e5e1222",
+      "group": 40,
+      "api": "ca131141b3e608e7a15ea5208000aac9f6c47c2258f227fbe9fedbf01dd11671",
+      "html": "1544d862527a5dad8cdf07e8e23e5083d19ef116c5547716551aee042b546a90",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "53997073cdfed09f548915912d26db11c1169e919a0c0f33e60f493f682e92bd",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "7df05dc593515ace1905634ea17cc411fce2d450cf28d824220db7ea7e030fc9",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "87630e678d56c49de3a20674a2b41b7515d51122c4d1d815abd0bf367c5d19dc",
+      "group": 40,
+      "api": "5309882aa1bc97b26684bf504e95ab45d7089106e3b966d88424b9b125e925fa",
+      "html": "897be7233becdf4084736138718741c8bd09f5d96782851597538f9ce713194a",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "819948ff29b2ffd3cbb563efce4c2406cf2172a325a53acba86898dd39d8e108",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": false,
+        "pinned": false,
+        "file": "7cd6a7e66330a0b1d48e9d59e55045a94b685a5d56b56a711370ed1624eb2efd",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "881397e7d3e7a1b413c196dcadc4e2c698f8ee33d7a11b19e96e81a4dfc99204",
+      "group": 41,
+      "api": "cdeacf1aeb884abf734d52f9d51bc57fa00d6e36f71ec59fdf60556369028c57",
+      "html": "29b262aefdb531b2b9483a526434d304b6e0868bb0aa19205f53672b72cecd26",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "de65f28bb822c536cd79332837a61dda470b3e2e33e4e36979d64e047aa9354c",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "6f3e232a82d15a99fb9668bcf77c09d6f7e13fabe0792736a72b693d641fff83",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "885087a7de1996fe9edb3d79bad17ebc0ab9030ef27b16562f373249e436f960",
+      "group": 42,
+      "api": "0ae827f48494c508e376eb4d72ed4996f8bd7804f2bc22daf9b7339cd8a68aed",
+      "html": "490e5f6edabe830c5742ebca25ba3480c0a18b5f3aae427368cc6e463363a45c",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      },
+      "independent": {
+        "search": 2,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "8fe408811759bd35f6ed666c040dcd3070dd0fc213c529ac44e77c040d692339",
+      "group": 43,
+      "api": "cefdabe1cb0b71f705452bae0d9fdb4d8901ca8a5d6bbb17521548090da05fe8",
+      "html": "194ed0bb27349cf723cb0ac88c4fea295b75e4de0cbe1d2ecefee3414941e836",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "86ab45db022fa04903845a8464778a0a8077b80416d717e04c253d1b22d75785",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "40c97a4616a52be64eee537abf1fbd205bd909ed5714c0a94c16de230e052944",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "954d505ac2a97b082b5e33a72f31e0c08a424ad8ac11a721eb0f6212a3716964",
+      "group": 44,
+      "api": "5e03bca0485f1451f195efaf04b797b82c8122a0db40de3cab3599f633df9055",
+      "html": "d4bbad83f1991a7981518ef92a1c4a1f9c3ad3e6c1b7ee58d06c9c19a901fbfb",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "42189ec95c7d4ab9fc568907eaaba53453479724139d279bec1401f05b881c21",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "9781159c76dba0b37379e6578f5c7a60fad461022cc4061f4444c6c48a65f0b9",
+      "group": 1,
+      "api": "06be5f1740b1d00d19dc1bacf84cb8f41be5a10a27e46e6b44eff3b307ed1366",
+      "html": "a7cf1d52e26bf6b1d3e048a6e003801f08657f28881149003d1f5d3173ae39cb",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 1,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "88ada0bf41b7e7921c74d7686da057b44de78077e5f626224e5b054b0cbf8dbc",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 1,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "9849d1aa0938c9998e29a215b500b08bdb149020aca85f889a65f9d943cf8da2",
+      "group": 45,
+      "api": "737c83ac80a6ca1cfbd134d43d3ab80dc61a0f33d79283c26c4bc090b056a1f7",
+      "html": "8147387ff578280f2033c10cdb2c09a55b5eb89fc450a2a3306659d5749e2114",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "24b45f3bd115cf0217243406af4097ed0df6ca4102ee84a0361f689500d8d314",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "4cc1c0d13ecd02e440923c50ac2c365b02bcc8f25836b8b82e4c06303a3fac9a",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "a2b51d1d4ebe5e97ac910079ae251fc5c25a4115fa3445eab3a0ebba65183ebe",
+      "group": 46,
+      "api": "ff0ceb0f4a1ed9a213d08474383918b910fbb316685b1d86074716732cf6b7ca",
+      "html": "cbd9e218394f594eff10d38386d668da0af5e4acba72bcb40ad40081a3ad4b54",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "07113c88a2af6779373e63ada3896413381636e8ee87afa479ebf9c2a9309ee0",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "a314e6e380a3b87a92a846ce39ae55af5efe9f2666f59c61b36bbea23625a7af",
+      "group": 47,
+      "api": "6ec5395a7c56e36be23367443ef41daa013e2df88865d56e937cc0e7af1d3158",
+      "html": "ef8d1a6a0b241b04e8a183502949ecf2cd8d0a22b603915e4d5a93e444f93354",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "34d8f897fa46a112a3507e7ae62b13465cc882edf74dc3424a1a6b8263095b1f",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "a706368d8cfa16a2264b50849861c78299b302217da5035d15995373f9d972a1",
+      "group": 38,
+      "api": "51b98eef42c401ca4b03ba5317b98b99b5d7ac61e9c365982121a3f2d3973fd6",
+      "html": "d4329c2636c890d904ad94c562a0c735d34dd230f1b3cddf6441522b6f7bbb46",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "ad61b9c4644f37d6c47049d776c43dfd90a4ce76ab218df2f6fce1687ec5ed40",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "09a98397f0e3149475311c9d23dc442da61bb9da514e9f632855834695e4d3dc",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "aa683666bd1cde871a88e5daef5550ddd2f9b06feef7e1495d7c1ca4bb1f9e68",
+      "group": 48,
+      "api": "56b3ef82b5e554556e1f0ded8763f46f51595e71038fe0da1221fccca01127cb",
+      "html": "ceccbc2d6f05440094d0dac225ebe7f0d1a33399a38e6a4b9813485f34945157",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "b83a3119a297be8cd498e48e44459b09877992067170e6073edb3906027d7590",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "abe668ea8035b4e2cc0777968c7f420a083b690ef296caf3b5ea82432d39c054",
+      "group": 49,
+      "api": "249cbbd8ccfb8f62220112ea5c52dd20bf74fc6bad36ce3ba586bbb4a916c9b4",
+      "html": "70f6bfa61e7042775d9cc7748b6257814b1f3220a20140ba87719f86cddba2da",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "9fa39705d73989efecd38052eeac87c4b666f2187770dd42a59c4cf904add492",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "f883605fec859eb3dcd167de4da0b43d1980d42e2a1afe1ecd50acc1ca055b4a",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "b23430833676977eee855d80cb7e7bc61051f4da7fee3775ee6b8eceb7cd5148",
+      "group": 50,
+      "api": "6269eb2e2d83ead6c068935f5ac28541e9fd08b26d3c061b377e97631d0ece3a",
+      "html": "5b4922fdd8fc7cd58cb58a2a98fe70645909a69f457b8ede5387b19220c40759",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "cab94d5b819c765a14e3517de42cc296390eccd997fb2cdf0b07bef81060cc95",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "3eac484423300376c70e7f3370920e8022a36bb27c5d2b7cfa3ab5493a344355",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "bab5aea8c5e33ddffd28fd2bea7bd84111df96d20c627272b65d6de5f967a44d",
+      "group": 51,
+      "api": "db83bda46368692f72f6aa4aebf4544043328627c195795d61879d71ffe24675",
+      "html": "96e740fad5e51cc91326d9d47a8a25a31f6879233819ca204cd25918c043fa39",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "385b24f01dc64f1c5e0de6417bbf53dae7e524dd4bc0b9e768ab7349700b8594",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "bd7ce76521a6e6dee0da62f5b0ff69e66e582c65be5ae677c71637eff9d17f16",
+      "group": 52,
+      "api": "50852efad80a00cea30c6159d0cce39995d2ee00d2204d9a1bfdc2db5f506d1b",
+      "html": "bbbb4e81c0138c8f24e5193a8b7222edd67f6a8cd4d8bbe6c349fb1cafc9538c",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "c2103719807015c3846463a87def4dc1f8d04d5de9bf75e976afb5ca35fb3055",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "6bbde95ac7f4804cdbc09a7d09a220b0b7b2abd96b34fd7ed77193b96fc317f1",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "bdf4688ca92970896b90be3050a1b012b2ee361aa60302a5e3c4fccecab6fd2e",
+      "group": 53,
+      "api": "fd39fd2c59e605c82147b166eb88ad1aeb27135cc1e90a06fe409a9d8787766c",
+      "html": "a4d14133c4416ae84811429fe4c6d661c4274319ba80d9d19d9b059c523511cf",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "a75a861239f7a1d1c1b859e9ad7cae0a148fc19e70c33e8275c7007e07ef79e9",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "be793b683b1d264fece934fc7f3cac388c26d35163332afa6ede841aa1f058aa",
+      "group": 54,
+      "api": "d00cc642f260b482d3249571eb8e279cd102192797e0a5a7e75154b7a169c1b0",
+      "html": "d0685ced28fa525cd3bc39a68743737d66c1daab67d517615a220f98b7c71e42",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "9450439051608775c8270b80a072877e32d3c5471ed2529faa94613a1feb4909",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "bf9b2e0b3759cb81fa9b10c9faf351d8ac67905018dfec03b9bed91dc50659d7",
+      "group": 55,
+      "api": "17c39c7a635366603750facac2327b1e8378cd1c7d0539ffa3b9a1327d5a3c9a",
+      "html": "7281ca90c088da5d7e80086168c4db5717c9fe1c28abf59b819cc1df856c7ebc",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "8203b3303d3915aa18c7c61cf743c1256ffc25a3be26843b902563ea6a00860a",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "c635bc01a124f3218ea944141bb759a7812383401ae57abe9d3c571c87356ef0",
+      "group": 56,
+      "api": "c5b2c20829c546b6f8121d3ef6a2b20d2f4a0712c72cc124be9b520cef02c9f6",
+      "html": "cf7f6e5342d11f886ffa5a47773f2895140557cff34b0b56c47714c08513ec58",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "599d7edab462e5fb585d1ae231cddc2ba741e312ae5eae096b40636dccfb55d8",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "c8a9400af58778eef85109037e0b7f355d40a7d4f927eff4a1ca5fc0fae4c514",
+      "group": 57,
+      "api": "90c5b2dc75ab1601f6b6fa431f813e39bb96d7ac0e50f396bb26f5781d7cff77",
+      "html": "a58d6e75db637024abfd35f68f336513208b140f15fe5dd8078e69acf642405c",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "error",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "ff9245b81c684309e6c028a8ca2112e13234391fb5eaa7b6487fea4fe908c689",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "ac27b20127ad48bca83c69b7d5aa465dddd6a6fb840a8abd564560345da2f282",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "c948589a4c4ed011370e3d4fde3e02d88400cdbf5d5939c4bd1202b0210a4dec",
+      "group": 58,
+      "api": "cd1d4de998b8db0cc7f56c937c26311365302e9cc05de9436778ef9f4d2fad4c",
+      "html": "60f7f8d854fd518f1bad1506b2f777615abbf66f079f401b11bf1c8e68e7041e",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "b660816db522b1ebafca1a0040293a590f5de243c55dc5c6434e7d15624cd3e2",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "bc5831fbe00489cab142790150666aaea4d712837d2d2b77743e11ec3950573c",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "ccba9a0228585619cc9ad27ea66ff2f13842e0f9f4c547c579dbc0042bf0a3ee",
+      "group": 59,
+      "api": "3b20c2e5ff11377b29a2554e6099fb73c6591efd5335293afc93bdebc70df4b5",
+      "html": "5f65fe8f90e07f9bdefdc965c43d81e38686cce4158a1ca9df7a9bddd66f894b",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "6b8c33ba2c61e821ff7670f97f0e0de3719956f6c8c651740b62d5c406b847a9",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "3a94a3bb65f54e28170b86fad802f94b890ffd9042bd991ee7e81cbf440dac3c",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "cf64ffa04822b90f3e7b9d9695d1d9e1df1ae2de3a3df04c1a80e427ab9af4b8",
+      "group": 60,
+      "api": "d4c46823a687600c0293800e5f0aff9852faabc8b89d6974a0e9f5d126c76b1c",
+      "html": "8ebf6b125cefcd3bfc38475d243da1d81f0b50801e3f4ffdf3e77bd4083997ff",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "6a4e89b0696572b1f4c3ea208d36eb761d0d8917e43680aa0b25fbdb86ec7826",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "40c442c1188333953bc30afd8c45f1a72015187cb0a3ad2b8a3a4affedc7a3ec",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "d0e7c997767afda283cc29df32f58be240d90c8903edcd78b0d6227eb4c93cf8",
+      "group": 61,
+      "api": "9b07cc986f5419dcb77805391facf6d88c1d96f04aa790fae05a091485a7b13b",
+      "html": "936a3b01ca2b452c9a2c6e55b1b46229f0c2d637a6a29008abcd6e50ddc693fb",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "45c43bf00acd9b2b9c1241546498d5cf74147bf7c8779b571a3ce658d8f6151e",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "97e3221ddaf90e9b0f867842150fb3e72df6b50fc4fcdb94a80b7c10627dd2ef",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "d1d263d5f5a5e6c86131dc6962c261b71165345b869595d1e1dd3cde6c1a5cd4",
+      "group": 51,
+      "api": "af50058c00653736b14e44c22028cdd1b2a4b26368f017620dcdb69404db3c2e",
+      "html": "a3ef19e9e58c947dd3015f36e088f2f3dd045da9c1d0a2ca4e669400dfa51186",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "1d0abaaea9b294b0021143312f5521c52ff75fa3afa6af7edf8b44abab862106",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "cebf4ead529b3c2529eaca7da949150d732321098376a6e04733c45cb6a09a2b",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "d3e93661ad34a19466f3cfa58e63f4c35621b90a2cbf060b353b86176d24a822",
+      "group": 62,
+      "api": "c2c30a22a08e6bad6987ad3a9bf7c1e834602d514910b39aaeb043950910508a",
+      "html": "6efe12871942a4d05690bc2f216b4eed141c274d6e006bf3812deaca90b88532",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "3a4ac652fa136bda740997786711aa8915a20d4c72f1563dffb4b337a458b111",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "d5443fd69d0f990f9f8e43ed7f9546807bbcd815ec85e54bef3981dcf57e95e4",
+      "group": 63,
+      "api": "f21fe4fd8690b89b81262d2de0049d0e9826fb6efe1fb109a2eb5da81d9e84d9",
+      "html": "c9f4bdd1d909fc772e6e428de70feaf50b63c9c5af6fad48f771ae2dab500125",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "8c4fa1773fb8b884042950936e73f33477e276ef9653fb02c43c8d47e0a49864",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "d9b522ffa5145733ac5a8fbdfaab051667b3af0acaca1f049e4c26b62f5f2d6d",
+      "group": 64,
+      "api": "8207a6847bc7ed1c42ae30e21d451b6529f23313d149c245ccd2468870cf9cb9",
+      "html": "4d4b513bb45d5d26f2e241dff2da7d7a998a822672e49b702abc981ff4b069c0",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "93265a61ab18cb1cb0c24b4f9d7c642bed270700589f138c30a47d6bd1ba4d8c",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          },
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "f944518cbba238bdc65561c7ac4f61fc52d91f31ea56c7c71748c58fe239eb51",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "d9c9f96e51cd95cc4a9fe48f496cc79530310b6fe8f2711c5d7a2499fd4d5870",
+      "group": 65,
+      "api": "f8643a4a8dcd89fd4196eec935b770d1bd3528666da2923ddb59a34dc2f8ee34",
+      "html": "38889a04b74dea325332f07f72790db609bfc34eb899f67ca81d93bcea343b0d",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "41f1121b4a2878b4cc1292c37f144dd63462910f9018d9606df63c91e9b5a45d",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "db1b1bb641eb4aadd0779138ccff922ea60392344bd21234d88cbad19e3be1e7",
+      "group": 66,
+      "api": "a37eeb30b7d885a4dc971e9d38838c60f9b700d5efcc6c612adb6c5d58a65e9d",
+      "html": "ff872ec76479c42bdb418d24dedbc3b250c3ac67d96943560109943c9e461385",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "ef853bf806ad27c63c1734a958eb1f6a207da628d6cd7046b9a069732f0ed923",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "df9f9af26c91ba197a622cf24d57d39e086d2aae011d0930eaa04a1df80737b6",
+      "group": 67,
+      "api": "a1738c6397ae2db1437384da015fe862573265c70fcf19240a78f0e8c434b41a",
+      "html": "e7672782ab1fc6a13632ca2cd69d3cd0b637544ae03962d38ee1c061e42c486e",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "5a43eb624f54e92a824e858e541f708eead61721a0bf2981cd14964ee6c2626b",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "154661411e01b2ef405d8109d0aab2693950d2b629e7c7bcf657473b18315409",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "e2d9b8651016b702fad0cde987ee025840f253857f1fcc2f3a2e8141212af2cf",
+      "group": 68,
+      "api": "73f3f63fdda7bd136ef78526323a30e478dc8f184152e476ad5ba5f5780b1b26",
+      "html": "c1b9bd5e558787e1fc1be18debe42475d35eacb38fc1bdb842d595d9f8611526",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "8b2ce7c0d15b38f912f72bcb352e43bcaf05423a2d56b0c0776d6f2a9c7a08f1",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "e39b3646c1d9cfbfe264c2d7d82998a9cd3060f2ce75dc98e1afa98e2e1d42b2",
+      "group": 69,
+      "api": "65d623a9f1034c3661a45d348b0e4bf57c19ad29e2ba041d1329cef8ed29e1a8",
+      "html": "6d7b8a521d0b570006cfe69190ca82fd95496eabf8074484b156debb57613d93",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "863e77bf54a3cbebab0cc40844117282562d738ed8651dcb199fc58bf0975625",
+        "labels": [
+          {
+            "exact": true,
+            "subject": false,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "ea4112f481628878581df32470444f2622198a9143bda81368d02c52f4dcd967",
+      "group": 56,
+      "api": "b6503637de2e5b50dde6f5b373264bac98051f7501d16e35c9f87f7e6f311bbb",
+      "html": "7ba67b452e6f573a12557924dd2a244d34fff3c7fb89903daddc2036a22e60a7",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 1,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "599d7edab462e5fb585d1ae231cddc2ba741e312ae5eae096b40636dccfb55d8",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 1,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "ed08a62afea1ce35ceaa7c71228b861c39e26614d114eb649edfbbdeacd7cb64",
+      "group": 70,
+      "api": "d5f1dc24c062eaf03bc8d9d3e2ba7314cb5da3ecf851075786afea1c472e094d",
+      "html": "8909e881e5c5a59c37fab115397963326d081285841f11866e8376187e61fd6e",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "7177a06d25089ba66bf8eda4c3d56263f47da2c3ce8798485c32f86aef64d1e3",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "f02bad56ff92732169b10f11614cae7521bffda76b9909dbfd98a57b1a0f3001",
+      "group": 71,
+      "api": "29b5ec6764f3a895ef53e1260aa7e0e7cffd4b2b8eb52a3fd8d796e0f2e62fbd",
+      "html": "c402f974e9f6ae634b14fc031cf4f265b69e76759084f921ff49384cbbaaf50f",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "abstained",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "9d9f2b73452f39680b2923810a4d466481f80239b9792599c4fb8c94142940de",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "2cfaeffab21023374a7e4224acc3b438f6239872d0fa896f543452095b1c11e0",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "f298c219de0528005d6f04ebfaa130b6c2136fc163714009095801bfae770a96",
+      "group": 72,
+      "api": "35155c9722e99808980b09631d6535e0b35253d804d7c15143abac1e59eed20b",
+      "html": "e8762c155e9ee51055dfd06671a9af5c1fb49d0aef5d8d46b0a03937dcf48dd2",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "73aa62bb2ce310b1a3721fae2cd931bdc4c888a7dc520ed33c7f3091bfd4f2a6",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "f309aca54ec2ea8bbc8ea76906db8a1d4d2eae3fc5381cae7a29832aa594830e",
+      "group": 73,
+      "api": "bb390c978841e46c10691de1cc745391c3edbba612da209d4fa0bc67a220507a",
+      "html": "338dfc9d97b81e1059b2b5246c2c4a366431d4d7ada7aa1f24b09c7155a68a8d",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "b6c6c5ca5c4d384e9639593367cb7592f31e2522bdbef7311a6386551506cba6",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "f33558a6de409dbf8776eeba06d56e40b1376709e815680e389a39daa9e56e66",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": false,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "f5ea6366a31ca5228d1afcf5f855cb99af36ed0c9f5ecfb41ca0beb2fe4be409",
+      "group": 10,
+      "api": "5af2249627dfe77fb067c936d3431fce2bbdbf33fa44be203f23a42d09bc4219",
+      "html": "f2ae6fc6f2ab76023f9c6903daef33bbcafbaefde891d5de800a0023b7f6b813",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "24232f1e71d997fa4fc16ecdf91f77e7c7883919caa5b3d07690afc5cb986cd8",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": false,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "f8bd428b0d68fbc16691f21c2c0c8d8500508538a23b7149acd253244212b8b7",
+      "group": 74,
+      "api": "e7752fc56ab5edd66a6a0819a3640918b473e5310a14c1426a47647ec22a333c",
+      "html": "93c871732da38789402d1e563951772f44cbcb22f3aac8b161442ea81b9374cc",
+      "printedIndex": true,
+      "outcome": "stage",
+      "fieldReproduced": true,
+      "stage": "grounding",
+      "caption": true,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": true,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "7f81163160a15f0d854ad3641ed7793ec8bf5629ea60fe7cb76790ada4ce36fa",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": true,
+            "narrative": true,
+            "renderedAgain": true,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "905bf3561c3dfcc2911d70559aba6287d517e3fa077cdaa9b9a1a507ca4c0c07",
+        "labels": [
+          {
+            "exact": false,
+            "subject": true,
+            "stageWord": false,
+            "calendar": true,
+            "day": true,
+            "stage": true,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "fb089c5824e5c9a083002fb30966c41e14370d87fd9e75757fa298920ad24e9d",
+      "group": 75,
+      "api": "04ef889a9d527cd55f926f6c5ed2fb9c3f2f3e4ed05b99c37757f0cd242115e8",
+      "html": "2b55160749435e9b0db61ca95a9762f8f85206d4fc06f1ddfb084477b22c8556",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "1082aee857e214a922e741c5204f6280a5e28065e21d40d981389db454f95fb2",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 2,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "fbd040bdb29f8a306b7c85a3e9c3365aa0a88cbeba76bf36a1f10486d6cf81be",
+      "group": 56,
+      "api": "06723deca245f0f70ba8c9fef34b9574e4c2ff36acbfe3eaafd3a80d6f3e094f",
+      "html": "52f65cd81a02052e23cdc1b9e07425b4d8fe570ad84e973372c0dcc6ceb91d37",
+      "printedIndex": true,
+      "outcome": "index",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government file",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "7b4eb577c522439c41eaae3118ed32d8a8b040e9aee1d050bef8944fce7b7db3",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "other publisher",
+        "subjectSomewhere": true,
+        "pinned": false,
+        "file": "108c0cbb5372d21c81335e261387baef69cbcab5e6a72eaa7b848d6680a70126",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": false,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      }
+    },
+    {
+      "token": "fe351dd9b6b210ba7a939aabfbcc10690543f9fb4bfa99358b72cd9b29af1d50",
+      "group": 76,
+      "api": "6bffbd132abc9ad184a1ae901a57cbc85873213efb2d114ff0764026f0a616b0",
+      "html": "26c48496174cf1b4cb57c6030d118e159b0ccbc182a4317df5798261093f1807",
+      "printedIndex": true,
+      "outcome": "unmatched",
+      "fieldReproduced": false,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "unavailable",
+      "maskedDay": false,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    },
+    {
+      "token": "ffcfacbd8d6e81a0a206e99e9b0eb0f1d517a8b397170b67d38bc8bc9b57a774",
+      "group": 77,
+      "api": "3b18464c12a7bc215bd4f3e5228df4a850f02aeae77caf58b8c0b77f4fa9412a",
+      "html": "18177aa50c1c903802ec2a2839954a32efc6ed750e1760b4d18569c598a8c8f8",
+      "printedIndex": true,
+      "outcome": "occurrence",
+      "fieldReproduced": true,
+      "stage": null,
+      "caption": false,
+      "area": false,
+      "masked": "dated",
+      "maskedDay": true,
+      "maskedEvent": false,
+      "maskedArea": false,
+      "public": {
+        "search": 1,
+        "extract": 1,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "government page",
+        "subjectSomewhere": true,
+        "pinned": true,
+        "file": "99155973c268c847eb6fa153678dd4ecd7fcef03b911d54df76f59c1a5d71f57",
+        "labels": [
+          {
+            "exact": true,
+            "subject": true,
+            "stageWord": true,
+            "calendar": true,
+            "day": true,
+            "stage": false,
+            "narrative": false,
+            "renderedAgain": false,
+            "area": false
+          }
+        ]
+      },
+      "independent": {
+        "search": 2,
+        "extract": 0,
+        "reuseSearch": 0,
+        "reuseExtract": 0,
+        "kind": "abstained",
+        "labels": []
+      }
+    }
+  ]
+}
