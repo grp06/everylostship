@@ -1,0 +1,930 @@
+{
+  "pdf": "38e4df55e5fc31b940b53d84e918030048063326ce3d930241f492168257b157",
+  "catalog": "d7b84362bd68aba2eb03d6fc54dc112b43039324baa24d2f673455b7a5bf9285",
+  "rows": {
+    "record-alament-1989-deb79952676b": [
+      "Alament",
+      "1989-01-10",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      476
+    ],
+    "record-alaskan-spirit-1995-d71ec69b864e": [
+      "Alaskan Spirit",
+      "1995-12-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      521
+    ],
+    "record-all-alaskan-1987-4215f7c50780": [
+      "All Alaskan",
+      "1987-03-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      457
+    ],
+    "record-all-hands-1994-1fb8f02f33b8": [
+      "All Hands",
+      "1994-02-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      511
+    ],
+    "record-almighty-1991-f670befb2d18": [
+      "Almighty",
+      "1991-05-28",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      493
+    ],
+    "record-aloha-1983-37018e1a444a": [
+      "Aloha",
+      "1983-04-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      439
+    ],
+    "record-ambition-1996-d080aadb3c2e": [
+      "Ambition",
+      "1996-02-07",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      522
+    ],
+    "record-angel-marie-1979-b377c21cc838": [
+      "Angel Marie",
+      "1979-10-08",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      423
+    ],
+    "record-angela-marie-1994-2b8346e9772b": [
+      "Angela Marie",
+      "1994-02-15",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      512
+    ],
+    "record-arctic-wind-1979-710d561d1f5e": [
+      "Arctic Wind",
+      "1979-12-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      424
+    ],
+    "record-bernice-1983-0917521e313b": [
+      "Bernice",
+      "1983-08-24",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      440
+    ],
+    "record-bertha-1985-d2fb0e5cedfc": [
+      "Bertha",
+      "1985-04-29",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      445
+    ],
+    "record-betty-b-1991-ae6003a241bf": [
+      "Betty B",
+      "1991-06-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      494
+    ],
+    "record-blue-pacific-1979-6abd4d27f0a1": [
+      "Blue Pacific",
+      "1979-08-05",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      422
+    ],
+    "record-bristol-storm-1996-ef54080e9e76": [
+      "Bristol Storm",
+      "1996-11-04",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      525
+    ],
+    "record-buzzard-1990-415a629faad1": [
+      "Buzzard",
+      "1990-04-29",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      486
+    ],
+    "record-cajun-mama-1992-305330104d15": [
+      "Cajun Mama",
+      "1992-05-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      503
+    ],
+    "record-cape-chacon-1996-18359626e664": [
+      "Cape Chacon",
+      "1996-01-10",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      521
+    ],
+    "record-carolyn-jean-1985-4a777ad97154": [
+      "Carolyn Jean",
+      "1985-10-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      448
+    ],
+    "record-castle-cape-1994-d1ff143ec69c": [
+      "Castle Cape",
+      "1994-08-11",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      515
+    ],
+    "record-chapeasue-1984-f98a7ce923fb": [
+      "ChapeaSue",
+      "1984-08-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      443
+    ],
+    "record-charmer-1991-3325e1185436": [
+      "Charmer",
+      "1991-07-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      495
+    ],
+    "record-chevak-1994-c785d0c8611f": [
+      "Chevak",
+      "1994-02-22",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      512
+    ],
+    "record-christina-marie-1983-d22174d5f2df": [
+      "Christina Marie",
+      "1983-09-04",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      440
+    ],
+    "record-cimbria-1984-290feb5f929b": [
+      "Cimbria",
+      "1984-11-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      444
+    ],
+    "record-city-of-seattle-1981-1dc89d02b239": [
+      "City of Seattle",
+      "1981-09-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      432
+    ],
+    "record-crest-1999-72e7fd7177aa": [
+      "Crest",
+      "1999-08-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      560
+    ],
+    "record-crusader-1991-7c32187893c3": [
+      "Crusader",
+      "1991-06-11",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      494
+    ],
+    "record-cygnet-1995-9a956e4d0d8e": [
+      "Cygnet",
+      "1995-11-17",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      521
+    ],
+    "record-danube-1986-770f5f6d365b": [
+      "Danube",
+      "1986-10-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      454
+    ],
+    "record-daydreamer-1996-76de6c9c8863": [
+      "Daydreamer",
+      "1996-01-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      521
+    ],
+    "record-deann-1996-1400b3805d82": [
+      "Deann",
+      "1996-12-03",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      525
+    ],
+    "record-debbie-ann-1989-760c8bf767d9": [
+      "Debbie Ann",
+      "1989-05-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      480
+    ],
+    "record-destiny-1994-5c14266f4d47": [
+      "Destiny",
+      "1994-06-22",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      514
+    ],
+    "record-destiny-2000-9714e2bafa31": [
+      "Destiny",
+      "2000-04-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      580
+    ],
+    "record-dominion-1998-ac3dcada3866": [
+      "Dominion",
+      "1998-01-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      534
+    ],
+    "record-donny-boy-1982-069ac74b5760": [
+      "Donny Boy",
+      "1982-06-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      436
+    ],
+    "record-dutchess-1992-0a7a6a4a4014": [
+      "Dutchess",
+      "1992-05-17",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      503
+    ],
+    "record-eagle-1994-9a18e43a486e": [
+      "Eagle",
+      "1994-02-09",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      511
+    ],
+    "record-easy-rider-1991-a66086a26447": [
+      "Easy Rider",
+      "1991-11-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      500
+    ],
+    "record-el-dan-1996-a862ff9dff4b": [
+      "El Dan",
+      "1996-12-05",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      525
+    ],
+    "record-elusive-1981-e4577f5d5701": [
+      "Elusive",
+      "1981-10-22",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      433
+    ],
+    "record-emily-brooke-1998-477056f2670a": [
+      "Emily Brooke",
+      "1998-12-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      539
+    ],
+    "record-estella-1996-2358db62ba96": [
+      "Estella",
+      "1996-07-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      523
+    ],
+    "record-evanick-1989-036d2538f4ed": [
+      "Evanick",
+      "1989-06-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      481
+    ],
+    "record-fleet-commander-1989-a04db454a8f1": [
+      "Fleet Commander",
+      "1989-06-02",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      480
+    ],
+    "record-florence-d-1980-543d0996772c": [
+      "Florence D",
+      "1980-04-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      427
+    ],
+    "record-foxfire-1990-9ff647a443cc": [
+      "Foxfire",
+      "1990-05-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      487
+    ],
+    "record-frisco-2000-02921e8b10f8": [
+      "Frisco",
+      "2000-08-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      599
+    ],
+    "record-gray-fox-1989-811ed23e735c": [
+      "Gray Fox",
+      "1989-08-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      481
+    ],
+    "record-gray-ghost-1995-cfa1bc26c8f2": [
+      "Gray Ghost",
+      "1995-03-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      517
+    ],
+    "record-happy-hooker-ii-1997-f3ad139fa116": [
+      "Happy Hooker II",
+      "1997-12-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      534
+    ],
+    "record-heidi-marie-1978-e76fefb3defb": [
+      "Heidi Marie",
+      "1978-11-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      419
+    ],
+    "record-hetta-1987-220d88a3220f": [
+      "Hetta",
+      "1987-01-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      456
+    ],
+    "record-high-tide-1978-b5c026e52d70": [
+      "High Tide",
+      "1978-09-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      416
+    ],
+    "record-hoover-1995-f61fa6899ce0": [
+      "Hoover",
+      "1995-09-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      521
+    ],
+    "record-hotline-1987-99f15eff331d": [
+      "Hotline",
+      "1987-05-06",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      458
+    ],
+    "record-hustler-1995-1b6eb7e25c27": [
+      "Hustler",
+      "1995-01-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      517
+    ],
+    "record-interceptor-1992-b91d7e41bfc6": [
+      "Interceptor",
+      "1992-09-07",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      504
+    ],
+    "record-jeanie-1984-9509cb919a16": [
+      "Jeanie",
+      "1984-09-03",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      443
+    ],
+    "record-joseph-1995-0cf55e5b97fd": [
+      "Joseph",
+      "1995-07-17",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      519
+    ],
+    "record-joy-seas-1990-2bff6cf10950": [
+      "Joy Seas",
+      "1990-10-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      489
+    ],
+    "record-justy-1990-5917b126b025": [
+      "Justy",
+      "1990-06-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      487
+    ],
+    "record-kachemak-lady-1989-298b3844df02": [
+      "Kachemak Lady",
+      "1989-04-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      480
+    ],
+    "record-kamishak-queen-1996-521f2e6ce5d8": [
+      "Kamishak Queen",
+      "1996-07-02",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      523
+    ],
+    "record-karen-lee-1990-57f9264688a5": [
+      "Karen Lee",
+      "1990-08-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      488
+    ],
+    "record-kathy-joanne-1983-a79b6ce2abab": [
+      "Kathy Joanne",
+      "1983-01-15",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      438
+    ],
+    "record-ku-sun-k-1990-5f34b4f2d05e": [
+      "Ku Sun K",
+      "1990-09-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      488
+    ],
+    "record-lady-ann-1992-c13dd2db1fd1": [
+      "Lady Ann",
+      "1992-02-22",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      501
+    ],
+    "record-lady-c-1984-ad72ffdc2c3c": [
+      "Lady C",
+      "1984-08-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      443
+    ],
+    "record-lady-lee-1980-47bf507429dc": [
+      "Lady Lee",
+      "1980-01-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      426
+    ],
+    "record-laura-1986-439fb5394250": [
+      "Laura",
+      "1986-12-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      455
+    ],
+    "record-lavelta-lynn-1984-5f04c67faf4f": [
+      "Lavelta Lynn",
+      "1984-08-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      443
+    ],
+    "record-lela-may-1989-b27f6a374b3d": [
+      "Lela May",
+      "1989-06-18",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      481
+    ],
+    "record-lily-marlene-1993-bbba35648386": [
+      "Lily Marlene",
+      "1993-08-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      510
+    ],
+    "record-longliner-1983-c0522f54abad": [
+      "Longliner",
+      "1983-04-28",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      439
+    ],
+    "record-lora-lee-1986-b24cee5c41c9": [
+      "Lora Lee",
+      "1986-05-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      450
+    ],
+    "record-lorvon-1998-5e8e62073c15": [
+      "Lorvon",
+      "1998-05-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      535
+    ],
+    "record-louis-g-1981-3dfb0f549d85": [
+      "Louis G",
+      "1981-08-04",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      432
+    ],
+    "record-lucky-pierre-1995-190c1b86bf60": [
+      "Lucky Pierre",
+      "1995-05-08",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      517
+    ],
+    "record-maia-d-1994-eeab3f805c8c": [
+      "Maia D",
+      "1994-05-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      513
+    ],
+    "record-marge-1987-45fd065af85d": [
+      "Marge",
+      "1987-07-29",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      461
+    ],
+    "record-marine-view-1989-43d865a751f9": [
+      "Marine View",
+      "1989-03-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      479
+    ],
+    "record-marva-anne-1999-c14fac2e1076": [
+      "Marva Anne",
+      "1999-10-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      569
+    ],
+    "record-mary-anne-1992-eb173ef9b9f5": [
+      "Mary Anne",
+      "1992-10-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      505
+    ],
+    "record-mary-jane-1980-e148b75135fa": [
+      "Mary Jane",
+      "1980-11-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      430
+    ],
+    "record-mary-l-1989-6c1f4f6fb45b": [
+      "Mary L",
+      "1989-10-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      484
+    ],
+    "record-massacre-bay-1993-97bd9cca6c23": [
+      "Massacre Bay",
+      "1993-01-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      506
+    ],
+    "record-merit-1998-eafd773fe31f": [
+      "Merit",
+      "1998-05-28",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      536
+    ],
+    "record-merrie-colleen-1993-633f1f1e18da": [
+      "Merrie Colleen",
+      "1993-09-11",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      510
+    ],
+    "record-mia-dawn-1984-e8626e60ee53": [
+      "Mia Dawn",
+      "1984-02-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      442
+    ],
+    "record-michael-lee-1980-b19a322bc6a0": [
+      "Michael Lee",
+      "1980-06-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      428
+    ],
+    "record-miranda-rose-1995-578e137f211e": [
+      "Miranda Rose",
+      "1995-07-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      520
+    ],
+    "record-miss-mari-1997-b47db7393806": [
+      "Miss Mari",
+      "1997-07-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      530
+    ],
+    "record-miss-universe-1987-c37a964802fd": [
+      "Miss Universe",
+      "1987-06-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      459
+    ],
+    "record-mistress-1999-f029b4d7d0a6": [
+      "Mistress",
+      "1999-11-03",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      571
+    ],
+    "record-moon-song-1985-f11ab3fb1289": [
+      "Moon Song",
+      "1985-04-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      445
+    ],
+    "record-mystic-lady-1994-3d514ffcc382": [
+      "Mystic Lady",
+      "1994-09-09",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      515
+    ],
+    "record-naknek-1987-613f182b7a5b": [
+      "Naknek",
+      "1987-04-08",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      457
+    ],
+    "record-new-star-1992-c10f25ad8ffb": [
+      "New Star",
+      "1992-10-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      505
+    ],
+    "record-noreen-ann-1983-ecebf07b19ea": [
+      "Noreen Ann",
+      "1983-05-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      439
+    ],
+    "record-northern-traveler-1999-3a68e636d43b": [
+      "Northern Traveler",
+      "1999-09-23",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      565
+    ],
+    "record-ocean-beauty-1996-6a6d18da190b": [
+      "Ocean Beauty",
+      "1996-08-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      523
+    ],
+    "record-oceanus-1989-13e5bb832ade": [
+      "Oceanus",
+      "1989-05-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      480
+    ],
+    "record-oregon-dawn-1980-83940755cc67": [
+      "Oregon Dawn",
+      "1980-02-17",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      426
+    ],
+    "record-pacific-mist-1994-9e8e7906f458": [
+      "Pacific Mist",
+      "1994-09-09",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      515
+    ],
+    "record-pacific-pride-1979-c2d1fe5e2965": [
+      "Pacific Pride",
+      "1979-03-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      421
+    ],
+    "record-pasqualle-1997-b05474a55eff": [
+      "Pasqualle",
+      "1997-07-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      530
+    ],
+    "record-point-sophia-1992-86d3baa2e6e4": [
+      "Point Sophia",
+      "1992-05-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      503
+    ],
+    "record-polar-express-1989-7e11fa3bc10b": [
+      "Polar Express",
+      "1989-04-28",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      480
+    ],
+    "record-preston-brooks-1993-447a1966b58f": [
+      "Preston Brooks",
+      "1993-08-07",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      508
+    ],
+    "record-princess-tamara-1983-49b8f86fe154": [
+      "Princess Tamara",
+      "1983-08-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      440
+    ],
+    "record-providence-1983-4b990252987f": [
+      "Providence",
+      "1983-08-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      440
+    ],
+    "record-rainer-ii-1982-543fa2695a45": [
+      "Rainer II",
+      "1982-02-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      434
+    ],
+    "record-rebecca-b-1996-22686b02a5b7": [
+      "Rebecca B",
+      "1996-10-24",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      524
+    ],
+    "record-rocket-1978-12efa2d0cef5": [
+      "Rocket",
+      "1978-05-29",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      414
+    ],
+    "record-rose-ann-hess-1991-0d959be2901b": [
+      "Rose Ann Hess",
+      "1991-10-31",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      500
+    ],
+    "record-rosie-g-1997-ed66cd9e382f": [
+      "Rosie G",
+      "1997-01-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      528
+    ],
+    "record-rough-draft-1979-89b4e8268905": [
+      "Rough Draft",
+      "1979-12-19",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      424
+    ],
+    "record-roughneck-1994-a4d9bed5091b": [
+      "Roughneck",
+      "1994-09-18",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      516
+    ],
+    "record-sacco-1983-bbaf262290d8": [
+      "Sacco",
+      "1983-09-05",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      440
+    ],
+    "record-sand-pebble-1986-93df49ea57c5": [
+      "Sand Pebble",
+      "1986-03-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      450
+    ],
+    "record-sanda-1990-22c74744ab6c": [
+      "Sanda",
+      "1990-09-16",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      489
+    ],
+    "record-sandra-j-1988-d091a2549b3e": [
+      "Sandra J",
+      "1988-05-24",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      467
+    ],
+    "record-sarah-marie-1988-36a7131e58a9": [
+      "Sarah Marie",
+      "1988-10-03",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      472
+    ],
+    "record-sea-foam-1981-452867bf38f4": [
+      "Sea Foam",
+      "1981-09-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      433
+    ],
+    "record-sea-fox-1991-f6c95b49221a": [
+      "Sea Fox",
+      "1991-08-17",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      497
+    ],
+    "record-sea-hawk-1983-8cdd583de367": [
+      "Sea Hawk",
+      "1983-03-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      439
+    ],
+    "record-sea-lion-1996-9c71ec6237ea": [
+      "Sea Lion",
+      "1996-09-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      524
+    ],
+    "record-sea-maid-1991-5abc046b699f": [
+      "Sea Maid",
+      "1991-09-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      498
+    ],
+    "record-sea-quail-1999-559e69cf2763": [
+      "Sea Quail",
+      "1999-02-18",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      543
+    ],
+    "record-sea-raider-1986-c727138f8df4": [
+      "Sea Raider",
+      "1986-05-30",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      450
+    ],
+    "record-sentinel-1982-367dc1b7a9ce": [
+      "Sentinel",
+      "1982-05-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      435
+    ],
+    "record-silver-bullit-1992-3919fc825905": [
+      "Silver Bullit",
+      "1992-10-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      505
+    ],
+    "record-silver-star-1992-b6a342046168": [
+      "Silver Star",
+      "1992-03-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      502
+    ],
+    "record-sirius-1979-e8e00c96fd1e": [
+      "Sirius",
+      "1979-02-28",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      421
+    ],
+    "record-skylo-1988-b82b5378d148": [
+      "Skylo",
+      "1988-10-04",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      472
+    ],
+    "record-sonar-1994-8cbac3953831": [
+      "Sonar",
+      "1994-08-21",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      515
+    ],
+    "record-sonny-boy-1992-36756994dc94": [
+      "Sonny Boy",
+      "1992-02-23",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      501
+    ],
+    "record-spencer-ii-1989-3d32ba295903": [
+      "Spencer II",
+      "1989-03-05",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      479
+    ],
+    "record-spirit-1979-d98c097918d0": [
+      "Spirit",
+      "1979-06-12",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      421
+    ],
+    "record-spring-1981-8e2f4e6a68cc": [
+      "Spring",
+      "1981-09-14",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      432
+    ],
+    "record-starlite-1996-79215fcdf0aa": [
+      "Starlite",
+      "1996-06-20",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      523
+    ],
+    "record-summer-gale-1995-ee45e2d04f30": [
+      "Summer Gale",
+      "1995-08-10",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      520
+    ],
+    "record-tamora-2000-6d979698226f": [
+      "Tamora",
+      "2000-08-25",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      600
+    ],
+    "record-tamra-dawn-1996-7868fb370809": [
+      "Tamra Dawn",
+      "1996-11-26",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      525
+    ],
+    "record-thomas-w-1996-536265f52327": [
+      "Thomas W",
+      "1996-09-02",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      523
+    ],
+    "record-tonquin-1991-f30915555937": [
+      "Tonquin",
+      "1991-10-13",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      500
+    ],
+    "record-transformer-1990-6ee4bf128a76": [
+      "Transformer",
+      "1990-12-31",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      491
+    ],
+    "record-valerie-g-1988-422441914fed": [
+      "Valerie G",
+      "1988-11-27",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      473
+    ],
+    "record-venus-1991-eabfae98566a": [
+      "Venus",
+      "1991-04-11",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      492
+    ],
+    "record-verma-1990-bf2c91631a94": [
+      "Verma",
+      "1990-08-24",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      488
+    ],
+    "record-vicky-lynn-1984-c75f2ee6b594": [
+      "Vicky Lynn",
+      "1984-08-05",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      443
+    ],
+    "record-westerly-1994-a95cddef320e": [
+      "Westerly",
+      "1994-02-15",
+      "ed-9c0b0297778ccbca7b8dfd8e",
+      512
+    ]
+  }
+}

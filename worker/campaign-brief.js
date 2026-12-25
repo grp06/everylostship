@@ -1,3 +1,4 @@
+import { inventoryPointer, inventoryInstructions } from './campaign-inventory.js'
 import { sanctuaryEligible } from './campaign-lakes.js'
 import { issuePointer, issueInstructions } from './campaign-issues.js'
 import { registerPointer, registerInstructions } from './campaign-register.js'
@@ -99,6 +100,8 @@ export async function loadBrief(ctx, key) {
   if (entry) record.listHint = entry
   const source = registerPointer(record)
   if (source) record.registerHint = source
+  const inventory = inventoryPointer(record)
+  if (inventory) record.inventoryHint = inventory
   const lead = issuePointer(record)
   if (lead) record.issueHint = lead
   return record
@@ -513,6 +516,8 @@ export async function briefForTask(ctx, task) {
         : task.purpose
   const goal = meaning[purpose]
   const deck = known.existing.filter((c) => c.basis !== 'catalog' || !/github\.com\//.test(c.url || ''))
+  const inventory =
+    !task.blind && !avoid.includes('boem.gov') && !avoid.includes('www.boem.gov') && inventoryPointer(known)
   const route = researchMethods[task.lane]
   const anchor = {
     vessel: known.vessel,
@@ -525,6 +530,7 @@ export async function briefForTask(ctx, task) {
           ...(known.archiveHint ? { archiveHint: known.archiveHint } : {}),
           ...(known.registerHint ? { registerHint: known.registerHint } : {}),
           ...(known.issueHint ? { issueHint: known.issueHint } : {}),
+          ...(inventory ? { inventoryHint: inventory } : {}),
           ...(known.listHint ? { listHint: known.listHint } : {}),
           areaHints: known.readings
             .filter((c) => ['context', 'incident', 'review'].includes(c.role) && c.area)
@@ -539,6 +545,7 @@ export async function briefForTask(ctx, task) {
     ...(!task.blind && known.archiveHint ? [lookupInstructions(known.archiveHint)] : []),
     ...(!task.blind && known.registerHint ? [registerInstructions(known.registerHint)] : []),
     ...(!task.blind && known.issueHint ? [issueInstructions(known.issueHint)] : []),
+    ...(inventory ? [inventoryInstructions(inventory)] : []),
     ...(!task.blind && known.listHint ? [newsInstructions(known.listHint)] : []),
     ...(avoid.length
       ? [
