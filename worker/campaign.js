@@ -559,7 +559,12 @@ async function file(ctx) {
   } catch (error) {
     // A failed parser or D1 batch leaves the task open for a corrected request.
     // A missing cleanup is bounded by the short lease. A replacement owns itself.
-    await ctx.run('DELETE FROM campaign_intake WHERE task=? AND owner=?', task.task, owner).catch(() => {})
+    try {
+      await ctx.run('DELETE FROM campaign_intake WHERE task=? AND owner=?', task.task, owner)
+    } catch {
+      // Keep the original status. A D1 error cannot replace the filing error
+      // and the lease still expires if cleanup is unavailable.
+    }
     throw error
   }
 }

@@ -216,3 +216,21 @@ test('a dated voyage is passed on for context with no claim, credit or coordinat
   assert.equal((await brief(key)).followUp, undefined)
   verify()
 })
+
+test('a rejected publisher URL reports a client error and frees the same assignment for a correction', async (t) => {
+  const { start, articles, counts, n, awards, verify } = await environment(t)
+  const a = await start('recover-link', { key: dev[2] })
+  const untitled = { ...entry, url: url.replace('william_h_stevens', 'non-canonical-name') }
+  assert.match((await a.file(untitled, 400)).error, /exact NOAA/)
+  assert.equal(n('campaign_intake'), 0)
+  assert.equal(n('campaign_receipts'), 0)
+  assert.deepEqual(counts, {})
+  assert.equal((await a.next()).assignment, a.plan.assignment)
+  articles.set(url, () => new Response(article, { headers: { 'content-type': 'text/html' } }))
+  const report = await a.file(entry)
+  assert.equal(report.counted, true)
+  assert.equal(n('campaign_intake'), 0)
+  assert.equal(n('campaign_receipts'), 1)
+  assert.equal(awards().length, 1)
+  verify()
+})
