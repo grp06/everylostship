@@ -1,3 +1,4 @@
+import { issuePointer, issueInstructions } from './campaign-issues.js'
 import { registerPointer, registerInstructions } from './campaign-register.js'
 import { listPointer, newsInstructions } from './campaign-news.js'
 import { inquiryFor, inquiryInstructions } from './campaign-inquiry.js'
@@ -97,6 +98,8 @@ export async function loadBrief(ctx, key) {
   if (entry) record.listHint = entry
   const source = registerPointer(record)
   if (source) record.registerHint = source
+  const lead = issuePointer(record)
+  if (lead) record.issueHint = lead
   return record
 }
 export function issueSummary(brief, readings, attempts) {
@@ -408,6 +411,7 @@ export async function briefForTask(ctx, task) {
           cause: known.cause,
           ...(known.archiveHint ? { archiveHint: known.archiveHint } : {}),
           ...(known.registerHint ? { registerHint: known.registerHint } : {}),
+          ...(known.issueHint ? { issueHint: known.issueHint } : {}),
           ...(known.listHint ? { listHint: known.listHint } : {}),
           areaHints: known.readings
             .filter((c) => ['context', 'incident', 'review'].includes(c.role) && c.area)
@@ -421,6 +425,7 @@ export async function briefForTask(ctx, task) {
     'Use Parallel Search in advanced mode if available. Open the canonical article itself before filing. Avoid feedback pages, search pages and discussion forms even when they show the article text. Use the archive links as lookup hints only. Do not treat a search excerpt or a table of results as a document. Check whether two publishers repeat a single account.',
     ...(!task.blind && known.archiveHint ? [lookupInstructions(known.archiveHint)] : []),
     ...(!task.blind && known.registerHint ? [registerInstructions(known.registerHint)] : []),
+    ...(!task.blind && known.issueHint ? [issueInstructions(known.issueHint)] : []),
     ...(!task.blind && known.listHint ? [newsInstructions(known.listHint)] : []),
     ...(avoid.length
       ? [

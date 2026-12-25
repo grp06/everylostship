@@ -1,0 +1,91 @@
+{
+  "availability": {
+    "keys": 2004,
+    "questions": 553,
+    "citations": 611,
+    "ambiguous": 1451
+  },
+  "citations": {
+    "crowded": {
+      "total": 85,
+      "publication": 85,
+      "issue": 80,
+      "missingIssue": 5,
+      "both": 80
+    },
+    "pilot": {
+      "total": 15,
+      "publication": 15,
+      "issue": 11,
+      "missingIssue": 4,
+      "both": 11
+    },
+    "solo": {
+      "total": 12,
+      "publication": 12,
+      "issue": 10,
+      "missingIssue": 2,
+      "both": 10
+    }
+  },
+  "lookup": {
+    "days": 26,
+    "images": 137,
+    "groups": {
+      "crowded": {
+        "attempted": 85,
+        "completeCalendar": 85,
+        "located": 0,
+        "multiple": 0
+      },
+      "solo": {
+        "attempted": 12,
+        "completeCalendar": 12,
+        "located": 1,
+        "multiple": 0,
+        "confirmedOnPage": 1
+      }
+    }
+  },
+  "field": {
+    "edition": {
+      "blindRuns": 12,
+      "blindCitations": 0,
+      "blind-unclear": 1,
+      "blindSearches": 23,
+      "blindExtracts": 7,
+      "openRuns": 12,
+      "openCitations": 1,
+      "open-cannot_quote": 9,
+      "openSearches": 24,
+      "openExtracts": 10,
+      "blind-cannot_quote": 8,
+      "openCachedExtracts": 3,
+      "blindCachedExtracts": 1,
+      "blind-no_record": 3,
+      "open-no_record": 3,
+      "questions": 12,
+      "supported": 0,
+      "points": 0
+    },
+    "access": {
+      "blindRuns": 30,
+      "blindCitations": 0,
+      "blind-no_record": 28,
+      "blindSearches": 75,
+      "openRuns": 30,
+      "openCitations": 30,
+      "open-no_record": 27,
+      "openSearches": 80,
+      "openExtracts": 23,
+      "blind-cannot_quote": 2,
+      "blindExtracts": 8,
+      "blindCachedExtracts": 1,
+      "open-cannot_quote": 3,
+      "openCachedExtracts": 4,
+      "questions": 30,
+      "supported": 0,
+      "points": 0
+    }
+  }
+}

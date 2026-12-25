@@ -444,7 +444,7 @@ function reading(parent, r) {
   if (!r.fields.length) {
     el('h2', sec, '', 'What we can check')
     const b = r.brief,
-      lead = b.archiveHint || b.listHint || b.registerHint
+      lead = b.archiveHint || b.issueHint || b.listHint || b.registerHint
     say(
       sec,
       r.sourceCount
@@ -457,7 +457,11 @@ function reading(parent, r) {
       let p = el('div', box)
       label(p, 'First lead')
       say(p, lead.inspect)
-      if (lead.pdf || lead.url)
+      if (lead.newspapers?.[0]?.browse) {
+        const x = lead.newspapers[0]
+        external(p, 'Browse ' + niceDay(x.published) + ' · Issue ' + x.issue, x.browse, 'text')
+        say(p, 'Publication day only. Check the issue and the vessel in the paper.', 'minor')
+      } else if (lead.pdf || lead.url)
         external(
           p,
           lead.pdf ? 'Open page ' + lead.physicalPage : 'Read the original',
@@ -645,7 +649,7 @@ function sources(parent, b) {
   const list = el('div', sec, 'pointers')
   for (const [i, c] of b.existing.entries()) {
     if (!c.url) continue
-    const pointer = [b.archiveHint, b.registerHint, b.listHint].find((x) => x?.document === c.id)
+    const pointer = [b.archiveHint, b.issueHint, b.registerHint, b.listHint].find((x) => x?.document === c.id)
     const block = el('div', list, 'source')
     const row = el('div', block, 'group')
     row.prepend(icon('book', 21))
@@ -680,20 +684,18 @@ function sources(parent, b) {
         )
       }
       if (pointer.newspapers?.length) {
-        label(block, 'Follow the footnotes')
+        label(block, pointer === b.issueHint ? 'Publication dates' : 'Follow the footnotes')
         const journals = el('ul', block, 'press')
         for (const x of pointer.newspapers) {
-          el(
-            'li',
-            journals,
-            '',
-            join([
-              x.title,
-              niceDay(x.published),
-              x.issue ? 'Issue ' + x.issue : '',
-              x.page ? 'p. ' + x.page : '',
-            ]),
-          )
+          const item = el('li', journals)
+          const ref = join([
+            x.title,
+            niceDay(x.published),
+            x.issue ? 'Issue ' + x.issue : '',
+            x.page ? 'p. ' + x.page : '',
+          ])
+          if (x.browse) external(item, ref + ' · Open month', x.browse, 'text')
+          else item.textContent = ref
         }
       }
       const detail = el('details', block)
@@ -707,6 +709,10 @@ function sources(parent, b) {
       )
       if (pointer.next) say(detail, pointer.next)
       if (pointer.attribution) say(detail, pointer.attribution)
+      if (pointer === b.issueHint) {
+        say(detail, pointer.credit)
+        say(detail, 'Scans hosted by the U.S. Philatelic Classics Society. Check the source for reuse terms.')
+      }
       if (pointer.licence) external(detail, 'Licence', pointer.licence, 'text')
       if (pointer.history) external(detail, 'Version history', pointer.history, 'text')
       if (pointer.edition) say(detail, 'Edition ' + pointer.edition, 'digest')

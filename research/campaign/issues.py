@@ -12,6 +12,7 @@ import gzip
 import hashlib
 import json
 import re
+import sqlite3
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -178,7 +179,60 @@ def selection(refs):
 
 
 def body(data):
-    return (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode()
+    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def publish(refs, index=ROOT / "index.sqlite"):
+    """Materialize literal citations as questions. Never emit names from private data."""
+    slip = json.loads((ROOT / "worker/campaign-tables.json").read_text())["publications"]["ie"]
+    raw = PIN["sha256"]
+    if (
+        slip["rawSha256"] != raw
+        or slip["url"] != PIN["url"]
+        or slip["version"] != PIN["edition"]
+        or slip["licence"] != PIN["licenseUrl"]
+        or slip["sha256"] != hashlib.sha256(PUBLIC.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Pinned register changed")
+
+    eligible_slugs = {r[0] for r in refs}
+    notes = {}
+    with sqlite3.connect(f"file:{index}?mode=ro", uri=True) as db:
+        query = """
+            SELECT s.slug,s.name,s.date,s.year,s.status,d.original,c.locator,
+              e.id,coalesce(o.key,'record-'||s.slug) k, e.digest
+            FROM citation c JOIN subject s ON c.subject=s.id
+            JOIN edition e ON c.edition=e.id JOIN document d ON d.id=e.document
+            LEFT JOIN opportunity o ON s.id=o.subject
+            WHERE s.kind='catalog' AND d.collection='ie' AND c.basis='catalog'
+        """
+        for slug, name, loss, year, caution, url, row, edition, key, digest in db.execute(query):
+            if slug not in eligible_slugs:
+                continue
+            expected = (slip["edition"], slip["url"], slip["sha256"])
+            if slug in notes or (edition, url, digest) != expected:
+                raise ValueError("Repeated row or edition")
+            notes[slug] = (name, loss, year, caution, row, key)
+
+    work = {}
+    for slug, line, name, loss, issue, day in refs:
+        n, date, yr, warning, ref, key = notes[slug]
+        if (
+            (n, date, yr, warning, ref) != (name, loss, int(loss[:4]), None, "row-" + str(line))
+            or key not in ("gap-" + slug, "record-" + slug)
+        ):
+            raise ValueError("Catalog binding drift")
+        work.setdefault(key, [line, n, loss, []])[3].append([issue, day])
+    return {
+        "edition": slip["edition"],
+        "raw": raw,
+        "digest": slip["sha256"],
+        "subjects": {k: v for k, v in work.items() if len(v[-1]) <= 3},
+    }
+
+
+def compact(tree):
+    return (json.dumps(tree, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode()
 
 
 def main():
@@ -187,6 +241,8 @@ def main():
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--lock", action="store_true")
     parser.add_argument("--check-lock", action="store_true")
+    parser.add_argument("--emit", action="store_true")
+    parser.add_argument("--audit", action="store_true")
     args = parser.parse_args()
     refs, measures = pinned(args.raw)
     print(measures)
@@ -200,6 +256,15 @@ def main():
             raise ValueError("Transfer frame changed")
         print(hashlib.sha256(where.read_bytes()).hexdigest())
         print({k: sum(map(len, v.values())) for k, v in release.items()})
+    if args.audit or args.emit:
+        data = publish(refs)
+        payload = compact(data)
+        if args.emit:
+            RELEASE.write_bytes(payload)
+        if RELEASE.read_bytes() != payload:
+            raise ValueError("Projection changed")
+        records = data["subjects"]
+        print("references", sum(len(v[3]) for v in records.values()), "before identity check", len(records))
     if args.show:
         print(Counter(y[:4] for *_, y in refs).most_common(8))
         print(Counter(Counter(y for *_, y in refs).values()).most_common(10))
