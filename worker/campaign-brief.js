@@ -105,6 +105,12 @@ export async function loadBrief(ctx, key) {
 export function issueSummary(brief, readings, attempts, pairs = []) {
   const fields = {}
   const precautions = []
+  if (readings.some((x) => x.field === 'sanctuary.date'))
+    precautions.push({
+      type: 'publication label',
+      message:
+        'Wrecked is NOAA’s printed label. It cannot date a sinking, destruction, grounding or rescue. Check a separate account for each stage.',
+    })
   if (readings.some((x) => x.field === 'occurrence.date'))
     precautions.push({
       type: 'report metadata',
@@ -139,13 +145,18 @@ export function issueSummary(brief, readings, attempts, pairs = []) {
       // an undifferentiated catalog date. Flag the discrepancy separately.
       precautions.push({ type: 'date check', event: group.event, baseline: brief.catalogDate })
     }
-    if (group.state === 'corroborated' && group.attribute === 'date' && group.event !== 'occurrence')
+    if (
+      group.state === 'corroborated' &&
+      group.attribute === 'date' &&
+      !['occurrence', 'sanctuary'].includes(group.event)
+    )
       chosen.push({ event: group.event, date: top.value })
   }
   chosen.sort((a, b) => a.date.localeCompare(b.date))
   const events = []
   for (const g of Object.values(fields)) {
-    if (['occurrence', 'vessel'].includes(g.event) || events.some((x) => x.type === g.event)) continue
+    if (['occurrence', 'sanctuary', 'vessel'].includes(g.event) || events.some((x) => x.type === g.event))
+      continue
     const group = Object.values(fields).filter((x) => x.event === g.event)
     const days = group.find((x) => x.attribute === 'date')
     events.push({
@@ -177,7 +188,9 @@ export function issueSummary(brief, readings, attempts, pairs = []) {
   )
   const days = Object.values(fields).filter(
     (g) =>
-      g.state === 'corroborated' && g.attribute === 'date' && !['recovery', 'occurrence'].includes(g.event),
+      g.state === 'corroborated' &&
+      g.attribute === 'date' &&
+      !['recovery', 'occurrence', 'sanctuary'].includes(g.event),
   )
   const joint = pairs.map((r) => ({
     stage: r.stage,
@@ -343,16 +356,29 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
     claims: row.eligibility === 'eligible' ? JSON.parse(row.claims) : {},
     document: row.source,
     ...(row.confidence === 'reference' ? { matchedParagraph: row.quote } : { proof: row.quote }),
-    ...(row.method === 'maib'
+    ...(row.method === 'thunderbay'
       ? {
-          locator: 'Investigation report, Date of occurrence and Summary',
-          attribution:
-            'UK Marine Accident Investigation Branch. Contains public sector information licensed under the Open Government Licence v3.0.',
-          licence: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
-          stageNotice:
-            'Occurrence is the inquiry’s index day. It can be a different stage from the loss. The report and catalog can share a source.',
+          locator: 'Thunder Bay vessel record, Wrecked',
+          attribution: 'NOAA, Thunder Bay National Marine Sanctuary',
+          stageNotice: 'The Wrecked field cannot assign this day to any particular incident stage.',
         }
-      : {}),
+      : row.method === 'wisconsin'
+        ? {
+            locator: 'Vessel history, Final Voyage',
+            attribution: 'Wisconsin Historical Society',
+            stageNotice:
+              'Reopen the article to identify the ship and the incident. This reference supplies no reading.',
+          }
+        : row.method === 'maib'
+          ? {
+              locator: 'Investigation report, Date of occurrence and Summary',
+              attribution:
+                'UK Marine Accident Investigation Branch. Contains public sector information licensed under the Open Government Licence v3.0.',
+              licence: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+              stageNotice:
+                'Occurrence is the inquiry’s index day. It can be a different stage from the loss. The report and catalog can share a source.',
+            }
+          : {}),
     recognition: row.rule ? { rule: row.rule, points: row.points } : null,
     created: row.created,
     contributor: { handle: row.handle, name: row.byline, profile: '/community.html?profile=' + row.handle },
@@ -565,9 +591,16 @@ export async function briefForTask(ctx, task) {
       ...(!known.ambiguous && !known.uncertain
         ? {
             reference:
-              'For a document worth checking, send only the required fields plus url and section "reference". The service checks for the catalog name, year and a maritime incident in one paragraph. This is a lead only. No credit or claims. Skip namesakes, doubtful cases, duplicates, sensitive links and other events.',
+              'For a document worth checking, send only the required fields plus url and section "reference". The service checks for the catalog name, year and a maritime incident in one paragraph, or in a Wisconsin Shipwrecks Final Voyage section. This is a lead only. No credit or claims. Skip namesakes, doubtful cases, duplicates, sensitive links and other events.',
           }
         : {}),
+      ...(!known.ambiguous && !known.uncertain && !known.caution
+        ? {
+            wrecked:
+              'For a ship history at thunderbay.noaa.gov/shipwrecks/, send the required fields plus only url and section "wrecked". The server reads the printed Wrecked field. It cannot date a specific stage. Never send a date, site or coordinates.',
+          }
+        : {}),
+      formats: [['url', 'excerpt', 'qualification'], ['url', 'section'], ['outcome']],
       citation:
         'Include url, excerpt (30-550 characters), qualification (original|reprint|namesake|other_event|uncertain). Original means an independently written account, never a mirror or a reprint. Include no proposed answers. Unknown fields are rejected.',
       ...(task.blind || inquiryFor(known)
@@ -585,7 +618,7 @@ export async function briefForTask(ctx, task) {
         (checks
           ? ' Only the article URL can go to Parallel for server retrieval.'
           : ' Server checking is limited to supported publishers.') +
-        ' A UK inquiry check reopens the pinned GOV.UK report. Your notes and identity stay here.',
+        ' A UK inquiry check reopens the pinned GOV.UK report. A NOAA Wrecked check or a Wisconsin Final Voyage reference opens the ship history at its publisher. Your notes and identity stay here.',
     },
   })
 }

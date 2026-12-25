@@ -383,6 +383,7 @@ function anchorBox(wrap, r) {
 }
 const incidents = {
   occurrence: 'Date of occurrence',
+  sanctuary: 'NOAA’s Wrecked field',
   grounding: 'Grounding',
   sinking: 'Sinking',
   capsizing: 'Capsize',
@@ -397,7 +398,11 @@ const incidents = {
 }
 const datum = (code, v) => (code.endsWith('.date') ? niceDay(v) : String(v))
 const claimName = (f) =>
-  f === 'occurrence.date' ? 'Report occurrence' : words(f.replace('vessel.', 'ship.'))
+  f === 'sanctuary.date'
+    ? 'NOAA Wrecked'
+    : f === 'occurrence.date'
+      ? 'Report occurrence'
+      : words(f.replace('vessel.', 'ship.'))
 function linkClaims(parent, r, g, v) {
   const items = () => r.citations.filter((c) => c.claims?.[g.field] === v.value)
   const line = el('div', parent, 'reading')
@@ -487,6 +492,12 @@ function reading(parent, r) {
     const card = el('div', sec, 'stage')
     const top = el('div', card, 'group')
     el('h3', top, '', incidents[stage] || words(stage))
+    if (stage === 'sanctuary')
+      say(
+        card,
+        'This is the day NOAA lists under Wrecked. A grounding, a sinking and a rescue can have different dates.',
+        'muted',
+      )
     if (stage === 'occurrence')
       say(
         card,
@@ -549,7 +560,7 @@ function citation(where, c, opened = false) {
         : c.status === 'unverified'
           ? 'Waiting for eligibility.'
           : c.confidence === 'reference'
-            ? 'The document mentions this name, year and a casualty together. They could refer to different ships. This link carries no evidence or points.'
+            ? 'The page mentions the ship, year and a casualty. Reopen the source to check whether they belong together. This link adds no claims or points.'
             : c.method === 'maib'
               ? 'The report link matches the library. No date earned support.'
               : 'The wording matched. This link adds no eligible vote.',
@@ -1144,6 +1155,7 @@ async function manual(s) {
   }
   option('quote', 'A complete passage')
   if (job.file.reference) option('reference', 'A document to check')
+  if (job.file.wrecked) option('wrecked', 'NOAA Wrecked date')
   if (job.file.section) option('occurrence', 'UK investigation date')
   option('coverage', 'A search outcome')
   function field(tag, label, hint = '') {
@@ -1203,9 +1215,11 @@ async function manual(s) {
         ? 'A search outcome can inform future assignments. It earns no points.'
         : mode === 'reference'
           ? job.file.reference
-          : mode === 'occurrence'
-            ? job.file.section
-            : job.file.citation
+          : mode === 'wrecked'
+            ? job.file.wrecked
+            : mode === 'occurrence'
+              ? job.file.section
+              : job.file.citation
   }
   type.onchange = set
   set()
@@ -1222,7 +1236,7 @@ async function manual(s) {
       ...job.file.required,
       ...(type.value === 'coverage'
         ? { outcome: gap.value }
-        : ['reference', 'occurrence'].includes(type.value)
+        : ['reference', 'occurrence', 'wrecked'].includes(type.value)
           ? { section: type.value, url: url.value.trim() }
           : { url: url.value.trim(), excerpt: text.value.trim(), qualification: basis.value }),
     }
@@ -1242,13 +1256,15 @@ async function manual(s) {
         '',
         receipt.confidence === 'reference'
           ? 'Document to check'
-          : receipt.method === 'maib'
-            ? receipt.counted
-              ? 'Printed date checked'
-              : 'Report located'
-            : receipt.counted
-              ? 'Passage supports a reading'
-              : words(receipt.outcome),
+          : receipt.method === 'thunderbay'
+            ? 'NOAA label checked'
+            : receipt.method === 'maib'
+              ? receipt.counted
+                ? 'Printed date checked'
+                : 'Report located'
+              : receipt.counted
+                ? 'Passage supports a reading'
+                : words(receipt.outcome),
       )
       if (receipt.signals)
         for (const [k, v] of Object.entries(receipt.signals)) say(p, claimName(k) + ' · ' + datum(k, v))

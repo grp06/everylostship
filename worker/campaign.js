@@ -1,3 +1,4 @@
+import { sanctuaryReceipt } from './campaign-lakes.js'
 import { library, questionID, keyBySlug, fromLibrary, priorityDeck, link } from './campaign-index.js'
 import {
   briefForTask,
@@ -18,10 +19,10 @@ import { publish } from './coast.js'
 
 const age = 15 * 60000
 const canonical = (obj) => JSON.stringify(obj, Object.keys(obj).sort())
-function allowed(ctx, keys) {
+function allowed(ctx, keys, help) {
   ctx.check(
     Object.keys(ctx.b).every((k) => keys.includes(k)),
-    'Unexpected field.',
+    help || 'Unexpected field.',
   )
 }
 const specificity = 'Use one opportunity key, one catalog slug, a library region or the priority deck.'
@@ -380,7 +381,11 @@ export async function campaign(ctx) {
 
 function assertShape(ctx) {
   const { b, check } = ctx
-  allowed(ctx, ['assignment', 'stamp', 'url', 'excerpt', 'qualification', 'section', 'outcome'])
+  allowed(
+    ctx,
+    ['assignment', 'stamp', 'url', 'excerpt', 'qualification', 'section', 'outcome'],
+    'Unexpected field. Include assignment and stamp. Add just one set of fields: url + excerpt + qualification, url + section, or outcome alone. Omit unused keys entirely.',
+  )
   check(
     typeof b.assignment === 'string' &&
       /^[a-f0-9]{32}$/.test(b.assignment) &&
@@ -397,10 +402,10 @@ function assertShape(ctx) {
   }
   if (Object.hasOwn(b, 'section')) {
     check(
-      ['occurrence', 'reference'].includes(b.section) &&
+      ['occurrence', 'wrecked', 'reference'].includes(b.section) &&
         Object.keys(b).length === 4 &&
         typeof b.url === 'string',
-      'Provide only the assignment fields, url and section occurrence or reference.',
+      'For a section send only assignment, stamp, url and section (reference, occurrence or wrecked). Omit excerpt and qualification.',
     )
     return
   }
@@ -457,17 +462,21 @@ export async function statusFor(ctx, task, payload, duplicate) {
     guidance:
       item.outcome === 'unmatched'
         ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
-        : item.confidence === 'reference'
-          ? 'The document includes the name, year and a casualty in one paragraph. These may refer to different events. Reopen it to check the details. No claims or points.'
-          : item.method === 'maib'
-            ? item.counted
-              ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
-              : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
-            : item.counted
-              ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
-              : item.confidence
-                ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
-                : unknown,
+        : item.method === 'thunderbay'
+          ? 'NOAA prints a Wrecked day. It cannot date a particular stage. Check the original logs and independent accounts.'
+          : item.method === 'wisconsin'
+            ? 'The Wisconsin ship history includes a dated Final Voyage. Confirm which event it describes. It earns no claims or points.'
+            : item.confidence === 'reference'
+              ? 'The document includes the name, year and a casualty in one paragraph. These may refer to different events. Reopen it to check the details. No claims or points.'
+              : item.method === 'maib'
+                ? item.counted
+                  ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
+                  : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
+                : item.counted
+                  ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
+                  : item.confidence
+                    ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
+                    : unknown,
     next: '/api/next',
   }
 }
@@ -498,7 +507,8 @@ async function file(ctx) {
       !brief.ambiguous && !brief.uncertain,
       'File a passage or search outcome until this catalog identity is clear.',
     )
-  const source = b.outcome || b.section === 'occurrence' ? null : preparedSource(ctx, brief, b)
+  const source =
+    b.outcome || ['occurrence', 'wrecked'].includes(b.section) ? null : preparedSource(ctx, brief, b)
   const owner = uuid()
   const held = await ctx.run(
     `INSERT INTO campaign_intake(task,owner,payload,expires)
@@ -542,7 +552,9 @@ async function file(ctx) {
       ? null
       : b.section === 'occurrence'
         ? await inquiryReceipt(ctx, brief, b)
-        : await receipt(ctx, payload, brief, source)
+        : b.section === 'wrecked'
+          ? await sanctuaryReceipt(ctx, brief, b)
+          : await receipt(ctx, payload, brief, source)
     return await recordFile(ctx, task, brief, payload, evidence, owner)
   } catch (error) {
     // A failed parser or D1 batch leaves the task open for a corrected request.

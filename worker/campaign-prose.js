@@ -1,3 +1,4 @@
+import { voyageReference, voyagePage } from './campaign-lakes.js'
 // Extract the words that a single, complete statement puts in a specific role.
 // Do not take a volunteer's proposed label, dates or interpretation as inputs.
 import { normalize } from './evidence.js'
@@ -640,7 +641,7 @@ const publishers = [
   ['www.newberry.org', 'newberry.org'],
   ['www.nps.gov', 'nps.gov'],
   ['www.navy.mil', 'www.history.navy.mil', 'www.uscg.mil', 'www.history.uscg.mil', 'www.dco.uscg.mil'],
-  ['www.noaa.gov', 'noaa.gov'],
+  ['www.noaa.gov', 'noaa.gov', 'thunderbay.noaa.gov'],
   ['www.wcmu.org', 'wcmu.org', 'www.cmich.edu'],
   ['www.bl.uk'],
   ['www.nls.uk'],
@@ -831,7 +832,11 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
     reference ? inspectReference(brief, blocks) : inspectPassage(brief, excerpt, blocks)
   let method = 'direct',
     found
-  if (publisherSeries(u.hostname) && !u.search) found = inspect(await direct(u).catch(() => null))
+  if (reference && voyagePage(u.href)) {
+    method = 'wisconsin'
+    found = await voyageReference(brief, u.href)
+    if (!found) return null
+  } else if (publisherSeries(u.hostname) && !u.search) found = inspect(await direct(u).catch(() => null))
   if (!found) {
     method = 'parallel'
     found = await eventExtract(ctx, hash, u.href, inspect)

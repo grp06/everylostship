@@ -1,0 +1,218 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { environment } from './campaign-kit.js'
+import { readFinalVoyage, readSanctuary } from '../worker/campaign-lakes.js'
+import { seriesOf } from '../worker/campaign-prose.js'
+import { issueSummary } from '../worker/campaign-brief.js'
+
+const dev = JSON.parse(readFileSync('research/campaign/lakes.json')).explore
+const url = 'https://thunderbay.noaa.gov/shipwrecks/william_h_stevens.html'
+const entry = { url, section: 'wrecked' }
+const name = 'William H. Stevens'
+const topic = { vessel: name, year: 1863 }
+const label = 'November 15, 1863'
+function template(vessel = name, printed = label) {
+  return `<title>${vessel} | Thunder Bay National Marine Sanctuary</title>
+<article class="col-md-8"><section>
+<h1><em>${vessel}</em></h1>
+<p><strong>Vessel Type:</strong> Sail: test vessel</p>
+<p><strong>Restricted:</strong> private fragment</p>
+<p><strong>Built:</strong> 1844 by the test firm</p>
+<p><strong>Wrecked:</strong> ${printed}</p>
+<p><strong>Description:</strong> The schooner <em>${vessel}</em> was stranded. A later sinking happened after the ship was abandoned.</p>
+</section></article>`
+}
+const article = template()
+const wu = 'https://www.wisconsinshipwrecks.org/Vessel/Details/37'
+const tale =
+  '<title>Arrow (1852) - WI Shipwrecks</title><span class="title one">Arrow (1852)</span>' +
+  '<div class="f-data">Year Built: <span>1852 </span></div><div class="title one">Final Voyage</div><div class="spacer-orange"></div>' +
+  '<br />April 30, 1883. The schooner <i>Arrow</i> ran aground during a fierce winter storm.</div>'
+
+test('a unique explicit dated label on a first party page dates only the printed field', () => {
+  const read = (page, a = {}, link = url) => readSanctuary({ ...topic, ...a }, link, page)
+  assert.equal(read(article).printed, '1863-11-15')
+  assert.equal(seriesOf(new URL(url)), seriesOf(new URL('https://www.noaa.gov/news/one')))
+  for (const invalid of [
+    template('William Stevens'),
+    template('William H. Stevens II'),
+    template('William H. Stevens?'),
+    article.replace('<title>William', '<title>Walter'),
+    article.replace('schooner <em>William', 'schooner <em>Andrew'),
+    article.replace('The schooner', 'Her sister ship, the schooner'),
+    article.replace('was stranded', 'was misidentified'),
+    article.replace('<p><strong>Wrecked:', '<div hidden><p><strong>Wrecked:'),
+    article.replace('</section>', '<p>Correction: the label was wrong.</p></section>'),
+    article.replace('was stranded', 'was possibly lost'),
+    article.replace('Built:', 'Rebuilt:'),
+    article.replace('1844 by', '1864 by'),
+    article.replace('<p><strong>Wrecked:', '<!--<p><strong>Wrecked:'),
+    article + '<h1>other</h1>',
+    article.replace('Wrecked:', 'Wrecked: November 12, 1863'),
+    article.replace('Wrecked:', 'Recovered:'),
+    article.replace('1863', '186\u202e3'),
+    article.replace('Wrecked:</strong>', 'Wrecked:</strong> not'),
+    article.replace('Wrecked:', 'Possibly Wrecked:'),
+    article.repeat(2),
+    article + ' Wrecked: February 9, 1863',
+    template(name, 'November 31, 1863'),
+    template(name, 'February 29, 1863'),
+    template(name, 'November 1863'),
+    template(name, 'November 15, 1863/64'),
+    template(name, 'November 15, 1864'),
+    template(name, 'November 15, 1862'),
+    article.replace('Wrecked:', 'Wrecked:</strong> <script>bad</script><strong>'),
+    article + 'x'.repeat(190000),
+    null,
+    {},
+    false,
+  ])
+    assert.equal(read(invalid), undefined)
+  for (const b of [
+    { ambiguous: true },
+    { uncertain: true },
+    { caution: 'possibly' },
+    { vessel: 'Stevens' },
+    { vessel: 'W. H. Stevens' },
+    { year: 1864 },
+  ])
+    assert.equal(read(article, b), undefined)
+  for (const link of [
+    'http://example.com/',
+    url + '#wrecked',
+    url + '?notes=yes',
+    url.replace('https://', 'http://'),
+    url.replace('noaa.gov', 'noaa.gov.ex.co'),
+    url.replace('thunderbay', 'bad'),
+    url.replace('.html', '%2ehtml'),
+    url.replace('/shipwrecks/', '/login/'),
+  ])
+    assert.equal(read(article, {}, link), undefined)
+})
+test('a Wisconsin chapter never becomes a typed reading, including its calendar heading', () => {
+  const check = (line, subject = {}) => readFinalVoyage({ vessel: 'Arrow', year: 1883, ...subject }, wu, line)
+  const ref = check(tale)
+  assert.deepEqual(Object.keys(ref), ['article'])
+  for (const p of [
+    tale.replace('1883', '1882'),
+    tale.replace('Arrow', 'New Arrow'),
+    tale.replace('<i>Arrow', '<i>Quiver'),
+    tale.replace('Year Built: <span>1852', 'Year Built: <span>1832'),
+    tale.replace('ran aground', 'did not run aground'),
+    tale.replace('Final Voyage', 'Service History'),
+    tale.replace('30,', '31,'),
+    tale + tale,
+    tale.replace('<i>Arrow', '<script>Arrow'),
+    tale.replace('ran aground', 'was a visitor'),
+  ])
+    assert.equal(check(p), undefined)
+  assert.equal(check(tale, { ambiguous: true }), undefined)
+})
+
+test('a metadata day cannot back a stage, a joint reading, a goal or a chronology', () => {
+  const summary = issueSummary(
+    { catalogDate: '1863-11-15', focus: 'date' },
+    [{ field: 'sanctuary.date', value: '1863-11-15', n: 2, votes: 2 }],
+    [],
+  )
+  assert.deepEqual(summary.events, [])
+  assert.deepEqual(summary.chronology, [])
+  assert.match(summary.precautions[0].message, /printed label/)
+})
+test('only the server reads the label, fields cannot be supplied and a withdrawal removes its single family vote and credit', async (t) => {
+  const { start, brief, articles, counts, awards, share, verify, n } = await environment(t)
+  const key = dev[2]
+  const a = await start('lake-author', { key })
+  assert.match(a.plan.file.wrecked, /printed/i)
+  assert.ok(a.plan.file.formats)
+  for (const b of [
+    { ...entry, day: label },
+    { ...entry, excerpt: label },
+    { ...entry, qualification: 'original' },
+    { ...entry, url: url + '?x=2' },
+    { ...entry, url: url + '#field' },
+    { ...entry, url: url.replace('gov', 'gov.net') },
+    { ...entry, url: wu },
+  ])
+    await a.file(b, 400)
+  assert.deepEqual(counts, {})
+  articles.set(url, (opt) => {
+    assert.equal(opt.redirect, 'manual')
+    return new Response(article, { headers: { 'content-type': 'text/html;charset=utf-8' } })
+  })
+  const posted = await a.file(entry)
+  assert.equal(posted.counted, true)
+  assert.equal(posted.method, 'thunderbay')
+  assert.deepEqual(posted.signals, { 'sanctuary.date': '1863-11-15' })
+  assert.equal(counts[url], 1)
+  assert.equal((await a.file(entry)).replay, true)
+  assert.equal(counts[url], 1)
+  const b = await brief(key)
+  assert.equal(b.checked, 1)
+  assert.equal(b.backed, false)
+  assert.equal(b.citations[0].stage, 'sanctuary')
+  assert.ok(b.citations[0].locator.includes('Wrecked'))
+  assert.doesNotMatch(JSON.stringify(b), /private fragment|was stranded|was abandoned|schooner|Bearer /)
+  assert.equal(n('campaign_pairs'), 0)
+  assert.equal(n('campaign_incident_days'), 0)
+  assert.equal(awards().length, 1)
+  const c = await start('same-authority', { key })
+  const second = await c.file(entry)
+  assert.equal(second.counted, false)
+  assert.equal(awards().length, 1)
+  await share(a.auth, posted.id, false)
+  assert.equal(awards().length, 1)
+  assert.equal(awards()[0].item, second.id)
+  assert.equal((await brief(key)).checked, 1)
+  await share(c.auth, second.id, false)
+  assert.equal(awards().length, 0)
+  assert.equal((await brief(key)).fields.length, 0)
+  await share(a.auth, posted.id, true)
+  assert.equal(awards().length, 1)
+  verify()
+})
+test('no fallback to another page, ranked extracts, redirected pages, current site data or unsupported markup', async (t) => {
+  const { start, articles, brief, counts, awards, verify } = await environment(t)
+  const key = dev[2]
+  const responses = [
+    () => Response.redirect('https://www.noaa.gov', 302),
+    () => new Response(article, { headers: { 'content-type': 'application/javascript' } }),
+    () =>
+      new Response(article.replace('Wrecked:', 'Recorded:'), { headers: { 'content-type': 'text/html' } }),
+    () => new Response(article + 'x'.repeat(181000), { headers: { 'content-type': 'text/html' } }),
+    () => {
+      throw Error('time limit')
+    },
+  ]
+  for (const [i, upstream] of responses.entries()) {
+    articles.set(url, upstream)
+    const r = await (await start('blocked' + i, { key })).file(entry)
+    assert.equal(r.outcome, 'unmatched')
+    assert.equal(r.visible, false)
+    assert.equal(r.counted, false)
+  }
+  assert.equal(counts[url], responses.length)
+  assert.deepEqual((await brief(key)).fields, [])
+  assert.deepEqual(awards(), [])
+  verify()
+})
+test('a dated voyage is passed on for context with no claim, credit or coordinates', async (t) => {
+  const { start, brief, articles, awards, share, verify } = await environment(t)
+  const key = dev[3]
+  const a = await start('voyage', { key })
+  articles.set(wu, tale)
+  const r = await a.file({ url: wu, section: 'reference' })
+  assert.equal(r.confidence, 'reference')
+  assert.equal(r.method, 'wisconsin')
+  assert.equal(r.counted, false)
+  const b = await brief(key)
+  assert.equal(b.followUp.url, wu)
+  assert.deepEqual(b.fields, [])
+  assert.equal(b.checked, 0)
+  assert.equal(awards().length, 0)
+  assert.doesNotMatch(JSON.stringify(b), /winter storm|30, 1883|Year Built/)
+  await share(a.auth, r.id, false)
+  assert.equal((await brief(key)).followUp, undefined)
+  verify()
+})
