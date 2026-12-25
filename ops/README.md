@@ -64,6 +64,12 @@ Provisioning was completed once. For a new, empty staging account matching the p
 
 Deploy runs the backend, atlas and world suites and a dry build. `FULL_CHECKS=1` also runs local D1 and browser suites, including a complete snapshot import into an isolated local Worker. It checks the research log UI and the offline mixed-client exercise. It checkpoints both D1 databases, verifies a local restore of the research export on subsequent releases, validates migration history, applies pending SQL, and checks foreign keys. Append migrations to the ordered list in `ops/migrate.mjs`. Editing historical migrations fails closed. Use backward-compatible additive changes so the previous Worker can run against the upgraded schema. Smoke tests run after deployment. A failed smoke test triggers a switch back when a previously verified version is available.
 
+## Check a restored campaign
+
+Backups with the `campaign-roots` migration automatically run the independent campaign check. To check one trusted local copy again, use `node --no-warnings ops/campaign-audit.mjs /path/to/restored.sqlite` with Node 24. Use a consistent backup under the same access restrictions as the database. The command opens it read-only, runs in one transaction and prints counts only. Exit 0 means the history and the current projections agree, 1 means a difference, 2 means an incomplete check. Preserve the original backup on failure. Compare against a second restore and investigate before releasing. Never repair by editing past receipts.
+
+The replay follows assignments through completed reports and URL and passage hashes. It reconstructs public copies, publisher holds, distinct readers and publications, incident dates paired with areas, disagreements, contributor credit and net ledger balances. It uses the saved readings. A clean result cannot certify that a document was true, is still online or was interpreted correctly. It also cannot detect a coordinated rewrite of the original history and every derived record. Keep release backups separately.
+
 ## Recovery
 
 - To switch the staging Worker, run `node ops/release.mjs rollback`. It selects a different previously verified version and repeats smoke checks. Inspect `.staging/versions.json` before acting. Cloudflare restores versioned secrets and assets with the code. Check access policy and credential rotation before switching. The command leaves D1 untouched.

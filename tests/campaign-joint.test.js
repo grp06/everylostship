@@ -260,10 +260,10 @@ test('a busy region cannot hide an older dispute and old rows are upgraded witho
     const people = rows('select distinct person from campaign_support')
     for (const x of people)
       assert.ok(!(await deckFor(ctx, {}, x.person)).some((row) => row.key === before.id))
-    verify()
   } finally {
     db.exec(
       "DELETE FROM campaign_progress WHERE question GLOB 'elsewhere-*'; DELETE FROM coast_questions WHERE id GLOB 'elsewhere-*'; DROP TABLE IF EXISTS elsewhere",
     )
+    verify()
   }
 })

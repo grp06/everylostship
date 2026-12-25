@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { verifyCampaign } from './campaign-audit.mjs'
 
 export function exportResearch() {
   configure()
@@ -40,6 +41,10 @@ export function exportResearch() {
       assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0)
       assert(db.prepare('SELECT count(*) n FROM ops_migrations').get().n > 0)
       db.prepare('SELECT count(*) FROM research_fts').get()
+      // Older backups must remain restorable during the first campaign upgrade.
+      if (db.prepare("SELECT 1 FROM ops_migrations WHERE name='campaign-roots'").get()) {
+        console.log('Verified campaign replay', JSON.stringify(verifyCampaign(db)))
+      }
     } finally {
       db.close()
     }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { verifyCampaign } from '../ops/campaign-audit.mjs'
 import { readFileSync } from 'node:fs'
 import app from '../worker/release.js'
 import { openIndex } from '../research/documents/local.js'
@@ -42,6 +43,7 @@ export async function environment(t) {
   })
   const verify = () => {
     assert.deepEqual(rows('PRAGMA foreign_key_check'), [])
+    verifyCampaign(db)
     for (const table of ['recognition_dirty', 'recognition_refresh']) assert.equal(n(table), 0)
     for (const [left, right] of [
       ['recognition_entries', 'recognition_inputs'],
