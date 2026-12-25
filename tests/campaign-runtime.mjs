@@ -180,6 +180,7 @@ try {
     'campaign-feed',
     'campaign-intake',
     'campaign-references',
+    'campaign-joint',
     'ops',
   ])
     if (file === 'ops') {
@@ -236,6 +237,11 @@ try {
   const stable = async (shared) => {
     const r = await brief()
     assert.equal(r.disputed, shared)
+    assert.equal(r.backed, !shared)
+    assert.equal(r.joint.length, shared ? 2 : 1)
+    assert.equal(r.joint[0].state, shared ? 'disputed' : 'corroborated')
+    assert.deepEqual(r.joint[0].evidence.sort(), [a.item, b.item].sort())
+    assert.equal(JSON.stringify(r.joint).includes(c.item), shared)
     assert.equal(r.citations.length, shared ? 3 : 2)
     assert.equal(JSON.stringify(r).includes(estimate), shared)
     assert.equal((await points()).length, 2)
@@ -253,6 +259,17 @@ try {
       if (i === 10) return show(c, true)
       const view = await brief()
       assert.equal(view.sourceCount, view.citations.length)
+      assert.equal(view.backed, !view.disputed)
+      assert.ok(view.joint.every((x) => x.state === (view.disputed ? 'disputed' : 'corroborated')))
+      for (const pair of view.joint) {
+        assert.equal(pair.evidence.length, Math.min(pair.support, 2))
+        for (const id of pair.evidence) {
+          const source = view.citations.find((c) => c.id === id)
+          assert.ok(source?.checked)
+          assert.equal(source.claims[pair.field], pair.area)
+          assert.equal(source.claims[pair.stage + '.date'], pair.day)
+        }
+      }
       assert.equal(
         view.disputed,
         view.citations.some((x) => x.url === estimate),

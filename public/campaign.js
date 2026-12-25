@@ -388,9 +388,11 @@ const incidents = {
   capsizing: 'Capsize',
   collision: 'Collision',
   abandonment: 'Abandonment',
-  salvage: 'Salvage',
+  recovery: 'Recovery',
   fire: 'Fire',
-  rescue: 'Rescue',
+  loss: 'Loss',
+  attack: 'Attack',
+  disappearance: 'Disappearance',
   vessel: 'Vessel',
 }
 const datum = (code, v) => (code.endsWith('.date') ? niceDay(v) : String(v))
@@ -402,7 +404,7 @@ function linkClaims(parent, r, g, v) {
   const val = el('div', line)
   el('b', val, '', datum(g.field, v.value))
   if (v.support > 0) {
-    label(val, many(v.support, v.support > 1 ? 'independent reading' : 'eligible reading'))
+    label(val, many(v.support, 'eligible reading'))
     if (v.documents > v.support)
       say(
         val,
@@ -496,8 +498,13 @@ function reading(parent, r) {
       if (
         day &&
         g.attribute === 'year' &&
-        g.values.every((y) =>
-          day.values.some((d) => d.value?.startsWith(y.value + '-') && d.support === y.support),
+        g.values.every(
+          (y) =>
+            y.support > 0 &&
+            day.values.some(
+              (d) =>
+                d.value?.startsWith(y.value + '-') && d.support === y.support && d.documents === y.documents,
+            ),
         )
       )
         continue
@@ -545,7 +552,7 @@ function citation(where, c, opened = false) {
             ? 'The document mentions this name, year and a casualty together. They could refer to different ships. This link carries no evidence or points.'
             : c.method === 'maib'
               ? 'The report link matches the library. No date earned support.'
-              : 'The wording matched. This link adds no independent support.',
+              : 'The wording matched. This link adds no eligible vote.',
       'minor',
     )
   const by = el('div', entry, 'credit')
@@ -733,11 +740,45 @@ function shipRecord(r) {
   act(header, 'Refresh', () => render(true), 'plain', 'repeat')
   el('h2', article, 'question', readerQuestion(b))
   if (!r.disputed && b.focus === 'location') {
-    const found = r.fields
-      .filter((f) => ['region', 'water', 'country'].includes(f.attribute) && f.state === 'corroborated')
-      .flatMap((f) => f.values.filter((v) => v.support >= 2).map((v) => v.value))
-    if (found.length)
-      say(article, 'More than one account names ' + Array.from(new Set(found)).join(', ') + '.', 'good')
+    for (const joint of r.joint || []) {
+      if (joint.state !== 'corroborated') continue
+      const stage = incidents[joint.stage] || cap(joint.stage)
+      const box = el('div', article, 'joint')
+      say(
+        box,
+        stage +
+          ' on ' +
+          niceDay(joint.day) +
+          ' · ' +
+          joint.area +
+          '. ' +
+          many(joint.support, 'eligible account') +
+          ' give both details.',
+        'good',
+      )
+      act(
+        box,
+        'Read two accounts',
+        async () => {
+          const matching = () =>
+            r.citations.filter(
+              (c) =>
+                joint.evidence.includes(c.id) &&
+                c.checked &&
+                c.claims?.[joint.stage + '.date'] === joint.day &&
+                c.claims?.[joint.field] === joint.area,
+            )
+          await fillUntil(r, () => matching().length === 2)
+          const dialog = panel(stage + ' · ' + joint.area)
+          say(dialog, niceDay(joint.day))
+          say(dialog, r.readingPolicy, 'muted')
+          for (const c of matching()) citation(dialog, c, true)
+          if (matching().length < 2) say(dialog, 'Refresh the record to retrieve both accounts.', 'warning')
+        },
+        'text',
+        'arrow',
+      )
+    }
   }
   say(article, r.next, 'next')
   if (r.followUp)
@@ -767,7 +808,7 @@ function shipRecord(r) {
   say(policies, r.readingPolicy)
   say(
     policies,
-    'The first eligible reading earns five points. The first independent check can earn five more, even if it disagrees. A withdrawal or correction can change credit.',
+    'The first eligible reading earns five points. A second eligible account can earn five more, even if it disagrees. A withdrawal or correction can change credit.',
   )
   say(
     policies,
@@ -1219,7 +1260,7 @@ async function manual(s) {
         )
       if (receipt.guidance) say(p, receipt.guidance)
       if (receipt.visible && receipt.confidence !== 'reference')
-        say(p, 'A checked document can earn credit. Another independent document can change what we know.')
+        say(p, 'A checked document can earn credit. A further reading can change what we know.')
       const tools = el('div', p, 'actions')
       act(
         tools,

@@ -59,7 +59,7 @@ export const unknown =
   'An open question is a useful outcome. An attempt records where to try next, never that a loss did not happen.'
 
 export function direction(subject, p) {
-  if (subject.ambiguous || subject.focus === 'identify') return 'distinguish'
+  if (subject.ambiguous || ['identify', 'namesakes'].includes(subject.focus)) return 'distinguish'
   if (p?.disputed) return 'reconcile'
   if (p?.checked) return p.backed ? 'extend' : 'check'
   return p?.attempts ? 'retry' : p?.citations ? 'check' : 'prospect'
@@ -102,7 +102,7 @@ export async function loadBrief(ctx, key) {
   if (lead) record.issueHint = lead
   return record
 }
-export function issueSummary(brief, readings, attempts) {
+export function issueSummary(brief, readings, attempts, pairs = []) {
   const fields = {}
   const precautions = []
   if (readings.some((x) => x.field === 'occurrence.date'))
@@ -170,38 +170,98 @@ export function issueSummary(brief, readings, attempts) {
     })
   if (brief.caution) precautions.push({ type: 'catalog qualification', message: brief.caution })
   const differences = Object.values(fields).filter((g) => g.state === 'disputed')
-  const anchor = Object.values(fields).filter(
-    (g) => g.state === 'corroborated' && g.attribute === 'date' && g.event !== 'occurrence',
+  // Counts for day and area alone never establish who said both. Join on
+  // the receipt before aggregation, within the publication read snapshot.
+  const areas = Object.values(fields).filter(
+    (f) => f.event !== 'recovery' && ['water', 'region', 'country'].includes(f.attribute),
   )
-  const gapped = (g) => !g || g.state !== 'corroborated'
-  const areaNeeded =
-    brief.focus === 'location' &&
-    !Object.values(fields).some((f) => ['water', 'region', 'country'].includes(f.attribute) && !gapped(f))
-  const firstGap =
-    differences[0]?.field ||
-    (areaNeeded ? 'incident area' : !anchor.length ? 'event day' : 'another stage or original citation')
-  const next = brief.ambiguous
-    ? 'Distinguish the namesakes before assessing the event.'
-    : differences.length
-      ? 'Two readings disagree about ' +
-        differences[0].field.replace('.', ' ') +
-        '. Seek a third account that states the role of that detail.'
-      : precautions.some((p) => p.type === 'date check')
-        ? 'Distinguish the date of the event from the date in the catalog. Try to find a second, separately written account.'
-        : differentCell && !anchor.length
-          ? brief.archiveHint.next
-          : areaNeeded
-            ? 'Look for incident wording that names the water or broad land area directly. A departure, route, search area or rescue is insufficient.'
-            : anchor.length
-              ? 'Find out what happened after the first recorded incident. Check for a dated rescue, recovery or final loss in a separate account.'
-              : Object.keys(fields).length
-                ? 'Test the reported day and incident against a different publication.'
-                : attempts.length
-                  ? 'Try a different archive or vessel spelling. Check the craft and year.'
-                  : 'Find a passage that dates one casualty and names the ship.'
+  const days = Object.values(fields).filter(
+    (g) =>
+      g.state === 'corroborated' && g.attribute === 'date' && !['recovery', 'occurrence'].includes(g.event),
+  )
+  const joint = pairs.map((r) => ({
+    stage: r.stage,
+    day: r.day,
+    field: r.field,
+    area: r.value,
+    support: r.support,
+    state:
+      fields[r.stage + '.date']?.state === 'disputed' || fields[r.field]?.state === 'disputed'
+        ? 'disputed'
+        : r.support >= 2
+          ? 'corroborated'
+          : 'one reading',
+    evidence: [r.first, r.second].filter(Boolean),
+  }))
+  const anchored = areas.filter((f) => f.state === 'corroborated')
+  const placing = brief.focus === 'location'
+  const placed = joint.some((j) => j.state === 'corroborated')
+  const combined = anchored.find((a) => days.some((d) => d.event === a.event))
+  const hasDay = days.length > 0
+  const other = {
+    original: [
+      'original account',
+      'Trace this incident to an original account. Check its wording and who it cites.',
+    ],
+    registration: ['vessel registration', 'Check the exact vessel and port with the original ship register.'],
+    coverage: ['area coverage', 'Check the exact vessel and incident in a contemporary account.'],
+  }[brief.focus]
+  const instructions = () => {
+    if (brief.ambiguous || ['identify', 'namesakes'].includes(brief.focus))
+      return ['vessel identity', 'Distinguish the namesakes before assessing the event.']
+    if (differences.length)
+      return [
+        differences[0].field,
+        'Two readings disagree about ' +
+          differences[0].field.replace('.', ' ') +
+          '. Seek a third account that states the role of that detail.',
+      ]
+    if (precautions.some((p) => p.type === 'date check'))
+      return [
+        'date check',
+        'Distinguish the date of the event from the date in the catalog. Try to find a second, separately written account.',
+      ]
+    if (differentCell && !hasDay) return ['event day', brief.archiveHint.next]
+    if (placing && !placed) {
+      if (!anchored.length)
+        return [
+          'incident area',
+          'Look for incident wording that names the water or broad land area directly. A departure, route, search area or rescue is insufficient.',
+        ]
+      if (combined)
+        return [
+          'same day and incident area',
+          'The reported day and area have support separately. Find another dated account that names the area of the same ' +
+            combined.event +
+            ' in one statement.',
+        ]
+      return [
+        'event day',
+        'Find a separate account giving the day and broad area of the ' +
+          anchored[0].event +
+          ' together. Keep the days of different stages separate.',
+      ]
+    }
+    if (other) return other
+    if (hasDay)
+      return [
+        'another stage or original citation',
+        'Find out what happened after the first recorded incident. Check for a dated rescue, recovery or final loss in a separate account.',
+      ]
+    return [
+      'event day',
+      Object.keys(fields).length
+        ? 'Test the reported day and incident against a different publication.'
+        : attempts.length
+          ? 'Try a different archive or vessel spelling. Check the craft and year.'
+          : 'Find a passage that dates one casualty and names the ship.',
+    ]
+  }
+  const [firstGap, next] = instructions()
   return {
     fields: Object.values(fields),
     events,
+    joint,
     chronology,
     precautions,
     disputed: !!differences.length,
@@ -215,7 +275,7 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
   const params = cursor ? [cursor.checked, cursor.seq] : []
 
   // A single read snapshot covers membership and totals even on a live question.
-  const [head, raw, rows, efforts, pending] = await ctx.env.DB.batch([
+  const [head, raw, rows, efforts, pending, pairs] = await ctx.env.DB.batch([
     ctx.q(
       `SELECT p.*, (SELECT count(DISTINCT r.document) FROM campaign_public r WHERE r.question=p.question) documents
              FROM campaign_progress p WHERE p.question=?`,
@@ -243,6 +303,13 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
       question,
     ),
     ctx.q('SELECT note,citation FROM campaign_followup WHERE question=? ORDER BY seq DESC LIMIT 1', question),
+    ctx.q(
+      `SELECT stage,day,field,value,count(*) support,min(item) first,
+        CASE WHEN count(*)>1 THEN max(item) END second
+       FROM campaign_pairs WHERE question=?
+       GROUP BY field,day,value ORDER BY support DESC,day,field,value LIMIT 301`,
+      question,
+    ),
   ])
   const p = head.results[0]
   const attempts = efforts.results.map((x) => ({
@@ -298,10 +365,11 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
     p,
     pending: pending.results[0],
     readings: rows.results.slice(0, 300),
+    pairs: pairs.results.slice(0, 300),
     citations,
     attempts,
     continuation,
-    overflow: rows.results.length > 300,
+    overflow: rows.results.length > 300 || pairs.results.length > 300,
   }
 }
 
@@ -317,12 +385,12 @@ export async function citationPage(ctx) {
 }
 
 export async function overview(ctx, brief) {
-  const { p, readings, citations, attempts, continuation, overflow, pending } = await evidenceFor(
+  const { p, readings, pairs, citations, attempts, continuation, overflow, pending } = await evidenceFor(
     ctx,
     questionID(brief.key),
     60,
   )
-  const status = issueSummary(brief, overflow ? [] : readings, attempts)
+  const status = issueSummary(brief, overflow ? [] : readings, attempts, overflow ? [] : pairs)
   // A reference reserves no publisher. Hand it off for a new, independent
   // retrieval. Check beyond the first page, suppress checked or removed URLs,
   // and never expose raw text, agent-chosen titles or instructions.
@@ -349,6 +417,7 @@ export async function overview(ctx, brief) {
     checks: !!dailyLimit(ctx.env),
     after: continuation,
     checked: p?.checked || 0,
+    backed: !overflow && !brief.ambiguous && !!p?.backed,
     sourceCount: p?.citations || 0,
     // Two contributors can point to the same document when the second
     // reopens a lead as a quoted reading. Never count that as two works.
@@ -357,7 +426,7 @@ export async function overview(ctx, brief) {
     next: status.next,
     areas: 'Broad incident wording. No coordinates, search sites or changes to the atlas.',
     readingPolicy:
-      'A reference only mentions matching terms. A passage check reproduces the words. A reading ties one dated event to the catalog name. Corroboration needs two eligible contributors and distinct publisher families, documents and wordings. A dispute stays open. All conclusions change with visibility.',
+      'A reference only mentions matching terms. A passage check reproduces the words. A reading ties one dated event to the catalog name. Corroboration needs two eligible contributors and distinct publisher families, documents and wordings. A dispute stays open. A dated area needs both details for the same stage in each reading. Different publishers can still draw on a common source. Visibility changes can revise any conclusion.',
     ...status,
     citations,
     attempts,
@@ -398,7 +467,18 @@ export async function briefForTask(ctx, task) {
   // The volunteer may have state on an external site. Never promise that a
   // blind protocol prevents someone from consulting the public notebook.
   const expiredLead = task.purpose === 'follow' && !record?.followUp
-  const goal = task.blind || expiredLead ? meaning.check : meaning[task.purpose]
+  // Keep the lease, expiration and revision used by the filing protocol.
+  // A returning informed reader must use the *current* public instruction.
+  // Do not disclose whether the record changed to a blind assignment.
+  const refreshed = !task.blind && task.revision !== record.revision
+  const purpose = task.blind
+    ? 'check'
+    : expiredLead
+      ? 'check'
+      : refreshed && task.purpose !== 'follow'
+        ? direction(known, record)
+        : task.purpose
+  const goal = meaning[purpose]
   const deck = known.existing.filter((c) => c.basis !== 'catalog' || !/github\.com\//.test(c.url || ''))
   const route = researchMethods[task.lane]
   const anchor = {
@@ -457,7 +537,8 @@ export async function briefForTask(ctx, task) {
     revision: task.revision,
     share: !!task.public,
     blind: !!task.blind,
-    job: task.blind ? 'independent search' : expiredLead ? 'check' : task.purpose,
+    job: task.blind ? 'independent search' : purpose,
+    ...(refreshed ? { updatedBrief: true } : {}),
     focus: known.focus,
     anchor,
     route: task.lane,

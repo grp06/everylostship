@@ -73,7 +73,7 @@ export async function migrate() {
   const prior = exists.length ? await sql('DB', 'SELECT name,sha FROM ops_migrations ORDER BY rowid') : []
   const pending = []
   let i = 0
-  for (const name of ['schema', 'coast', 'research', 'accounts', 'discovery', 'welcome', 'ops', 'archive', 'recognition', 'peer', 'campaign', 'campaign-feed', 'campaign-intake', 'campaign-references']) {
+  for (const name of ['schema', 'coast', 'research', 'accounts', 'discovery', 'welcome', 'ops', 'archive', 'recognition', 'peer', 'campaign', 'campaign-feed', 'campaign-intake', 'campaign-references', 'campaign-joint']) {
     const file = fs.readFileSync('worker/' + name + '.sql', 'utf8')
     const sha = createHash('sha256').update(file).digest('hex')
     if (i < prior.length)

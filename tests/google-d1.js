@@ -55,6 +55,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-feed.sql')
     await apply(db, 'worker/campaign-intake.sql')
     await apply(db, 'worker/campaign-references.sql')
+    await apply(db, 'worker/campaign-joint.sql')
     const counter = await mf.dispatchFetch(origin + '/api/welcome/count', {
       method: 'POST',
       headers: { origin, 'content-type': 'text/plain' },
@@ -68,6 +69,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-feed.sql')
     await apply(db, 'worker/campaign-intake.sql')
     await apply(db, 'worker/campaign-references.sql')
+    await apply(db, 'worker/campaign-joint.sql')
     const report = async () =>
       Object.fromEntries(
         (await db.prepare(readFileSync('worker/welcome-report.sql', 'utf8')).all()).results.map((r) => [

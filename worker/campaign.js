@@ -117,30 +117,43 @@ export async function start(ctx) {
 export async function deckFor(ctx, scope, who) {
   const rows = await priorityDeck(ctx, scope.area)
   const now = Date.now()
-  const [{ results: live }, { results: opened }, { results: prior }] = await ctx.env.DB.batch([
-    ctx.q(
-      `SELECT question, count(*) busy FROM campaign_live WHERE public=1 AND expires>? AND deadline>? GROUP BY question LIMIT 2000`,
-      now,
-      now,
-    ),
-    ctx.q(`SELECT question,checked,backed,citations,disputed,updated FROM campaign_progress
-   WHERE citations>0 ORDER BY updated DESC LIMIT 1400`),
-    ctx.q(
-      `SELECT DISTINCT t.question FROM runs r JOIN coast_tasks t ON r.id=t.run
-    WHERE r.person=? AND r.area=? AND (r.started>? OR r.id=?) LIMIT 1900`,
-      who || '',
-      library,
-      now - 3 * 86400000,
-      scope.run || '',
-    ),
-  ])
+  // Bound by this deck, never by global recency. A busy region cannot
+  // evict another region's disputes, existing supporters or live leases.
+  const deck = JSON.stringify(rows.map((row) => questionID(row.key)))
+  const [{ results: live }, { results: opened }, { results: prior }, { results: mine }] =
+    await ctx.env.DB.batch([
+      ctx.q(
+        `SELECT DISTINCT question FROM campaign_live
+      WHERE question IN (SELECT value FROM json_each(?)) AND public=1 AND expires>? AND deadline>?`,
+        deck,
+        now,
+        now,
+      ),
+      ctx.q(
+        `SELECT question,checked,backed,citations,disputed FROM campaign_progress
+      WHERE question IN (SELECT value FROM json_each(?)) AND citations>0`,
+        deck,
+      ),
+      ctx.q(
+        `SELECT DISTINCT t.question FROM runs r JOIN coast_tasks t ON r.id=t.run
+      WHERE r.person=? AND r.area=? AND (r.started>? OR r.id=?)
+      AND t.question IN (SELECT value FROM json_each(?))`,
+        who || '',
+        library,
+        now - 3 * 86400000,
+        scope.run || '',
+        deck,
+      ),
+      ctx.q(
+        `SELECT question FROM campaign_support WHERE person=?
+      AND question IN (SELECT value FROM json_each(?))`,
+        who || '',
+        deck,
+      ),
+    ])
   const p = new Map(opened.map((x) => [x.question, x]))
   const active = new Set(live.map((x) => x.question)),
-    seen = new Set(prior.map((x) => x.question))
-  const mine = who
-    ? await ctx.all('SELECT question FROM campaign_support WHERE person=? LIMIT 1500', who)
-    : []
-  for (const row of mine) seen.add(row.question)
+    seen = new Set([...prior, ...mine].map((x) => x.question))
   const fresh = rows.filter((x) => !active.has(questionID(x.key)) && !seen.has(questionID(x.key)))
   // Use public evidence to trigger one test or reconciliation. Give untouched
   // cases space in every batch. Attempts alone can never outrank a fresh case.
