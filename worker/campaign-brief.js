@@ -385,12 +385,15 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
             }
           : row.method === 'maib'
             ? {
-                locator: 'Investigation report, Date of occurrence and Summary',
+                locator:
+                  row.version >= 3
+                    ? 'Investigation report, Date of occurrence, Summary and any matching Location line'
+                    : 'Investigation report, Date of occurrence and Summary',
                 attribution:
                   'UK Marine Accident Investigation Branch. Contains public sector information licensed under the Open Government Licence v3.0.',
                 licence: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
                 stageNotice:
-                  'Occurrence is the inquiry’s index day. It can be a different stage from the loss. The report and catalog can share a source.',
+                  'Occurrence is the inquiry’s index day. It can be a different stage from the loss. The report and catalog can share a source. A printed country is broad context only.',
               }
             : {}),
     recognition: row.rule ? { rule: row.rule, points: row.points } : null,

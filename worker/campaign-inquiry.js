@@ -254,7 +254,99 @@ function namedFire(before, after, title) {
     !casualty.test(after)
   )
 }
-function stages(name, start, day, title) {
+// The GOV.UK Location line also contains localities, routes and references.
+// Read only the country printed in the closing qualifier. In a single-ship
+// grounding this is usable only after the dated subject and site are bound
+// in the first sentence. This is agreement WITHIN one source, never two votes.
+const land = '(England|Scotland|Wales|Northern Ireland)'
+const mark = '[A-Z][a-zA-Z]{2,23}'
+const toponym = mark + '(?: (?:of |of the )?' + mark + '){0,3}'
+const mention = '(?:(?:at|off|near|on|in) (?:the )?|(?:at )?the entrance to )'
+const region = new RegExp(
+  '^(?:' +
+    mention +
+    ')(' +
+    toponym +
+    ')(?: in (' +
+    toponym +
+    '))?, (?:(?:North|West|South|East) )?' +
+    land +
+    '$',
+)
+const coastLine = new RegExp('^(' + toponym + ') off the (?:east|west|north|south) coast of ' + land + '$')
+const areaLine = new RegExp(
+  '^Location: (?:[Oo]ff |[Nn]ear |[Aa]t |[Tt]he |[Ee]ntrance to )?(' +
+    toponym +
+    ')(?:, ' +
+    toponym +
+    ')?, (?:(?:North|South|East|West) )?' +
+    land +
+    '\\.?$',
+)
+// Adjuncts are syntactically closed. Also exclude apparent place names
+// composed of travel, later activity or publisher terminology.
+const contextWord =
+  /\b(?:and|or|between|aboard|also|nearby|ship|north|south|east|west|northern|southern|eastern|western|pilots?|rescue\w*|salvage\w*|crew|distress|vessel|tug|shipyard|launch|recovery|bound|ahead|refuge|assistan\w*|grounded|boat|fire|shipwreck|cargo|passenger|training|tow\w*|date|citation|caption|trial|lawsuit|drill|steamer|coastguard|aircraft|helicopter|unconfirmed|afterwards|quay|statement|last|inspection|arriv\w*|depart\w*|trip|voyage|report\w*|sail\w*|search|recovered|sank|public\w*|publish\w*|investigat\w*|issue\w*|write|register\w*|call|refloat\w*|sailed|brok\w*|diver\w*|revision|incorrect|office|home|hospital|berth|interview|embark\w*|lost|harbourmaster|survey|other|sister|earlier|return\w*|destination|location|from|for|via|to|by|after|with|while|when|heading|en route|board|instead|follow\w*|approx\w*|erratum|amend\w*|review|release\w*|debris|uk|britain|ireland|scotland|wales|england)\b/i
+function countryOfOpening(where, description) {
+  if (!where || where.length > 123 || typeof description !== 'string' || description.length > 148) return
+  description = description.trim()
+  const meta = areaLine.exec(description)
+  if (!meta) return
+  const phrase = where.replace(/^[A-Z]/, (c) => c.toLowerCase())
+  // A port on a route and an earlier or subsequent location cannot
+  // qualify. Require the same closed printed qualifier on both readings.
+  const v = region.exec(phrase)
+  const shore = !v && /^on /.test(phrase) && coastLine.exec(phrase.slice(3))
+  const sites = v ? [v[1], v[2]] : shore ? [shore[1]] : []
+  const country = v?.[3] || shore?.[2]
+  if (!country || country !== meta[2] || !sites.includes(meta[1])) return
+  const parts = description
+    .slice('Location: '.length)
+    .replace(/, (?:(?:North|South|East|West) )?(?:England|Scotland|Wales|Northern Ireland)\.?$/, '')
+  if (
+    contextWord.test(parts.replace(/^(?:[Ee]ntrance to )/, '')) ||
+    sites.some((t) => t && contextWord.test(t))
+  )
+    return
+  const indicator = coarse.get(normalize(country))
+  return indicator?.[0] === 'country' && indicator[1] === country ? country : undefined
+}
+const kind =
+  '(?:general cargo (?:ship|vessel)|cargo (?:ship|vessel)|passenger (?:ship|vessel|ferry)|(?:ro ro |roll on roll off )?passenger (?:cargo )?ferry|bulk carrier|container (?:vessel|ship)|fishing (?:vessel|trawler)|(?:stern |beam |stern prawn )?trawler|(?:oil |product |chemical |oil chemical )?tanker|(?:scallop )?dredger|(?:motor )?yacht|ferry|vessel|trawler|ship)'
+const headingKind = new RegExp('^grounding of (?:the )?' + kind + '$')
+const narrativeKind = new RegExp('^(?:the )?(?:(?:[a-z]{3,17}|uk) registered )?' + kind + '$')
+const cover =
+  /^(?:MAIB )?(?:Investigation report|Report|report) (?:on (?:the investigation (?:of|into) )?|following )the grounding of (.+?) ((?:[Nn]ear|[Oo]ff|[Aa]t|[Ii]n|[Oo]n) .+?) on [0-3]?[0-9] [A-Z][a-z]+ (?:19|20)[0-9]{2}\.$/
+
+function printedGrounding(s, name, title, description, atFront, before, after) {
+  const label = normalize(title)
+  if (
+    !label.endsWith(' ' + name) ||
+    !headingKind.test(label.slice(0, -name.length).trim()) ||
+    /[^A-Za-z0-9,'’() +.\/-]/.test(s) ||
+    s.slice(0, -1).includes('.')
+  )
+    return
+  if (
+    /\b(?:other|test|proposed|maybe|training|reported|ignored|alternative|copy|grounding|linked|witness|report|and|off|uk)\b/.test(
+      name,
+    )
+  )
+    return
+  let where
+  if (atFront) {
+    const end = s.match(/ (?:ran aground|grounded) ([^.]+)\.$/)
+    if (!end || !narrativeKind.test(before) || !/^(?:ran aground|grounded) /.test(after)) return
+    where = end[1]
+  } else {
+    const caption = cover.exec(s)
+    if (!caption || normalize(caption[1]) !== name) return
+    where = caption[2]
+  }
+  return countryOfOpening(where, description)
+}
+
+function stages(name, start, day, title, description) {
   // A content field alone never supplies a casualty date. Insist on an
   // actual date in the event sentence. Do not chain a rescue or "she".
   const s = start.split(/(?<=[.?!]) (?=[A-Z0-9])/u)[0]
@@ -284,6 +376,9 @@ function stages(name, start, day, title) {
     !/\b(?:and|or|of|at|tug|ship|near|the|on|vessel)\b/.test(name)
   ) {
     const label = normalize(title)
+    const country = printedGrounding(s, name, title, description, atFront, before, after)
+    if (country)
+      return { 'grounding.date': day, 'grounding.year': day.slice(0, 4), 'grounding.country': country }
     const added = atFront
       ? namedFire(before, after, label)
         ? 'fire'
@@ -421,10 +516,10 @@ export function readInquiry(brief, reference, page) {
     !/\b(?:did not|never|nearly|reportedly|was not|a drill|could have|before the|another incident|hypothetical|not on|might have|training exercise|tabletop|pretend)\b/.test(
       normalize(summary.split(/(?<=[.?!]) (?=[A-Z0-9])/u)[0]),
     ) &&
-    !/\b(?:speculation|indicative only|potentially|alleged|hypothetical|allegedly|probable|probably|believed|uncertain|suspected|not actually|would have|denied|sister ship|rumou?red|mistaken|incorrect|erroneous|error in|fiction|drill|unconfirmed|correction|corrected|disputed|retracted|several days|multiple accidents|different ships?|namesakes?|incorrectly|withdrawn|mistakenly|wrong date|may have|possibly|no such|not (?:the |on|in)|wrongly|separately on)\b/.test(
+    !/\b(?:exercise|other ship|another incident|other incident|error|errata|erratum|inaccurate|inaccuracy|false|fictitious|misleading|misreported|retraction|denial|overturned|refuted|superseded|revised|rescinded|simulation|mock|amended|placeholder|practice run|illustrative|never happened|did not happen|not true|did not occur|untrue|speculation|indicative only|potentially|alleged|hypothetical|allegedly|probable|probably|believed|uncertain|suspected|not actually|would have|denied|sister ship|rumou?red|mistaken|incorrect|erroneous|error in|fiction|drill|unconfirmed|correction|corrected|disputed|retracted|several days|multiple accidents|different ships?|namesakes?|incorrectly|withdrawn|mistakenly|wrong date|may have|possibly|no such|not (?:the |on|in)|wrongly|separately on)\b/.test(
       normalize(summary),
     )
-  const typed = accepted ? stages(name, summary, when, page.title) : {}
+  const typed = accepted ? stages(name, summary, when, page.title, page.description) : {}
   const substantive = Object.keys(typed).length > 0
   const fields = accepted ? { 'occurrence.date': when, ...typed } : {}
   return {
@@ -470,7 +565,15 @@ export async function inquiryReceipt(ctx, brief, b) {
   if (!page) return
   const match = readInquiry(brief, hint, page.doc)
   if (!match) return
-  const quote = normalize(match.opening + ' ' + match.day + ' ' + match.summary)
+  const description = page.doc.description
+  const locator =
+    match.fields['grounding.country'] &&
+    typeof description === 'string' &&
+    description.length <= 148 &&
+    description.trimStart().startsWith('Location: ')
+      ? ' ' + description
+      : ''
+  const quote = normalize(match.opening + ' ' + match.day + ' ' + match.summary + locator)
   const claims = match.fields
   // Metadata-only support means precisely “the report lists this date”.
   // Never translate it into the date of a sinking or a publication.
@@ -493,7 +596,7 @@ export async function inquiryReceipt(ctx, brief, b) {
     confidence: eligible ? 'reading' : 'index',
     event: eligible ? match.incident || 'occurrence' : null,
     method,
-    version: 2,
+    version: 3,
     citation: u.href,
     archive: 'gov.uk',
     sequences: sequences(report),

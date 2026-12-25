@@ -187,7 +187,7 @@ test('a pinned URL is independently opened, survives retry only once, and withdr
     assert.equal(opts.method, 'GET')
     assert.equal(opts.redirect, 'manual')
     assert.equal(opts.headers.Authorization, undefined)
-    return Response.json(report())
+    return Response.json(shoreDoc())
   })
   const posted = await a.file(urlBody)
   assert.equal(posted.outcome, 'reading')
@@ -204,6 +204,18 @@ test('a pinned URL is independently opened, survives retry only once, and withdr
   assert.equal(b.events.length, 1)
   assert.equal(b.events[0].type, 'grounding')
   assert.deepEqual(b.chronology, [])
+  assert.equal(b.citations[0].version, 3)
+  assert.match(b.citations[0].locator, /Location/)
+  assert.equal(b.joint.length, 1)
+  assert.equal(b.joint[0].area, 'Scotland')
+  assert.equal(b.joint[0].day, '2012-04-03')
+  assert.equal(b.joint[0].stage, 'grounding')
+  assert.equal(b.joint[0].support, 1)
+  assert.deepEqual(b.joint[0].evidence, [posted.id])
+  assert.equal(b.fields.find((f) => f.field === 'grounding.country').state, 'one reading')
+  assert.equal(awards().length, 1)
+  assert.doesNotMatch(JSON.stringify(b), /Amber Bank|Clear Sound|Location:|example.invalid/)
+
   assert.equal(b.precautions[0].type, 'report metadata')
   assert.match(b.citations[0].contributor.name, /inquiry-reader/)
   for (const secret of [a.session.id, a.session.key, a.plan.stamp, a.plan.assignment])
@@ -212,11 +224,13 @@ test('a pinned URL is independently opened, survives retry only once, and withdr
   await share(a.auth, posted.id, false)
   const after = await brief(key)
   assert.deepEqual(after.fields, [])
+  assert.deepEqual(after.joint, [])
   assert.deepEqual(after.events, [])
   assert.deepEqual(after.citations, [])
   assert.equal(awards().length, 0)
   await share(a.auth, posted.id, true)
   assert.equal((await brief(key)).checked, 1)
+  assert.deepEqual((await brief(key)).joint, b.joint)
   assert.equal(awards().length, 1)
   const unrelated = await start('other')
   await unrelated.file(urlBody, 400)
@@ -366,4 +380,126 @@ test('the casualty caption and an opening fire must bind this name to this day',
     heading + ' then sinking',
   ])
     assert.deepEqual(stages(event, other), {})
+})
+
+// Synthetic civil reports. Only the country may become a field. The
+// publisher's location line is a second locator in the SAME document.
+const atSite = 'On 3 April 2012, the cargo vessel Carrier ran aground on Amber Bank, Scotland.'
+const qualifier = 'Location: Amber Bank, Clear Sound, Scotland.'
+const shoreDoc = (p = atSite, location = qualifier) => ({ ...report(p), description: location })
+const landOf = (p, subtitle) => read(shoreDoc(p, subtitle))?.fields['grounding.country']
+test('a printed grounding site binds the event and broad country in two parts of the same inquiry', () => {
+  const typed = read(shoreDoc())
+  assert.deepEqual(typed.fields, {
+    ...withDay,
+    'grounding.date': '2012-04-03',
+    'grounding.year': '2012',
+    'grounding.country': 'Scotland',
+  })
+  for (const [line, where, country] of [
+    [
+      'On 3 April 2012 the cargo ship Carrier grounded at Amber Bank in Belmont, North Wales.',
+      'Location: Amber Bank, Belmont, Wales.\r\n',
+      'Wales',
+    ],
+    [
+      'MAIB Report on the grounding of Carrier at the entrance to Amber Bay, Northern Ireland on 3 April 2012.',
+      'Location: Entrance to Amber Bay, Northern Ireland.',
+      'Northern Ireland',
+    ],
+    [
+      'Report on the investigation of the grounding of Carrier off Amber Bank, Wales on 3 April 2012.',
+      'Location: Off Amber Bank, Wales.',
+      'Wales',
+    ],
+    [
+      'On 3 April 2012 the cargo vessel Carrier grounded on Amber Bank off the east coast of England.',
+      'Location: Amber Bank, England.',
+      'England',
+    ],
+    [
+      'At 0350 on 3 April 2012, the UK-registered cargo ship Carrier grounded off the Isle of Oak, Scotland.',
+      'Location: Isle of Oak, Scotland.',
+      'Scotland',
+    ],
+  ]) {
+    assert.equal(landOf(line, where), country, line)
+    assert.equal(landOf(line, where.replace('Amber', 'Other').replace('Isle', 'Other')), undefined, line)
+    assert.equal(landOf(line, ''), undefined, line)
+  }
+})
+test('a qualifier cannot supply an omitted area, move it from a later activity or resolve ambiguity', () => {
+  const location = atSite.split(' on Amber')[0]
+  for (const ending of [
+    ' on Amber Bank.',
+    ' near the boat from Amber Bank, Scotland.',
+    ' on passage to Amber Bank, Scotland.',
+    ' on the journey from Amber Bank, Scotland.',
+    ' on its way to Amber Bank, Scotland.',
+    ' before a search involving Amber Bank, Scotland.',
+    ' at a buoy off Amber Bank, Scotland.',
+    ' near the vessel Amber Bank, Scotland.',
+    ' while approaching Amber Bank, Scotland.',
+    ' at Amber Bank, Scotland, with rescue at the same place.',
+    ' on Amber Bank, North Sea, England.',
+    ' while on a trip from Amber Bank, Scotland.',
+    ' in One Bay, England. Recovery was at Amber Bank, Scotland.',
+    ' near Amber Bank, Scotland on 2 April 2012.',
+    ' near Amber Bank, Scotland and a second location.',
+    ' near Amber Bank, Scotland. The location was incorrect.',
+    ' near Amber Bank, Scotland. This was an exercise.',
+    ' near Amber Bank, Scotland. This was reported in error.',
+    ' near Amber Bank, Scotland. That account was false.',
+    ' near Amber Bank, Scotland. The information was revised.',
+    ' on the route to Amber Bank, Scotland.',
+    ' on the rescue vessel Amber Bank, Scotland.',
+    ' on 50.77 N, Amber Bank, Scotland.',
+    ' on Amber Bank, Scotland?',
+    ' on Amber Bank, Scotland. Another incident involved Carrier II.',
+  ]) {
+    assert.equal(landOf(location + ending), undefined, ending)
+  }
+  for (const p of [
+    atSite.replace('Carrier', 'Carrier II'),
+    atSite.replace('Carrier', 'Carrier and Eagle'),
+    atSite.replace('Carrier', 'the tow of Carrier'),
+    atSite.replace('ran aground', 'did not run aground'),
+    atSite.replace('ran aground', 'nearly ran aground'),
+    atSite.replace('ran aground', 'reported another vessel aground'),
+    atSite.replace('3 April', '2 April'),
+    atSite.replace('April', 'May'),
+    atSite.replace('ran aground', 'capsized'),
+    'MAIB Report on the grounding of Carrier on Amber Bank, Scotland dated 3 April 2012.',
+    'MAIB Report on the grounding of Carrier on Amber Bank, Scotland published on 3 April 2012.',
+    'MAIB Report on the grounding of Carrier on Amber Bank, Scotland on 3 April 2012 at noon.',
+    'MAIB Report on the grounding of Carrier on Amber Bank, Scotland on 3 April 2012. This was a correction.',
+    'On 3 April 2012 the cargo vessel Dawn ran aground on Amber Bank, Scotland. Carrier saved the crew.',
+  ])
+    assert.equal(landOf(p), undefined, p)
+  for (const d of [
+    '',
+    'Location: Other Bank, Scotland.',
+    'Location: Amber Bank, Wales.',
+    'Location: Amber Bank, Scotland or Wales.',
+    'Location: Amber Bank, Scotland. Location: Amber Bank, Scotland.',
+    'Location: Amber Bank, Scotland. Additional words.',
+    'Location: Amber Bank, Scotland 2222.',
+    'Port: Amber Bank, Scotland.',
+    'Location: Amber Bank, Scotland / England.',
+    'Location: Amber Bank, Scotland.\nFormer location',
+    'Location: Amber Bank, Northern Scotland.',
+    'Location: Amber Bank, Rescue, Scotland.',
+    '<p>Location: Amber Bank, Scotland.</p>',
+    'Location: <em>Amber Bank</em>, Scotland.',
+    'Location: Amber Bank.',
+    'Location: Amber Bank, Scotland. ' + 'x'.repeat(170),
+    ['Location: Amber Bank, Scotland.'],
+    null,
+  ])
+    assert.equal(landOf(atSite, d), undefined, JSON.stringify(d))
+  const line = shoreDoc()
+  delete line.description
+  assert.equal(read(line)?.fields['grounding.country'], undefined)
+  for (const status of [{ ambiguous: true }, { uncertain: true }, { caution: 'a namesake' }, { year: 2011 }])
+    assert.equal(read(shoreDoc(), status)?.fields['grounding.country'], undefined)
 })
