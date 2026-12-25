@@ -177,6 +177,10 @@ test('only the server reads the label, fields cannot be supplied and a withdrawa
   const key = dev[2]
   const a = await start('lake-author', { key })
   assert.match(a.plan.file.wrecked, /printed/i)
+  assert.match(a.plan.how.join(' '), /Great Lakes handoff/)
+  const hidden = await start('lake-no-history', { key, blind: true })
+  assert.doesNotMatch(hidden.plan.how.join(' '), /Great Lakes handoff|Historical Collections/)
+  await hidden.stop()
   assert.ok(a.plan.file.formats)
   for (const b of [
     { ...entry, day: label },
@@ -334,4 +338,40 @@ test('the selected Wrecked day survives site edits, rejects ambiguous templates 
   await compare(article, 'same', 1)
   assert.equal(n('campaign_rechecks'), 5)
   assert.equal(n('campaign_reopening'), 0)
+})
+
+test('a missing space in a printed date cannot loosen the title, year or month tests', () => {
+  const read = (x) => readSanctuary(topic, url, template(name, x))
+  assert.deepEqual(read('November 15,1863'), read(label))
+  for (const bad of [
+    'November 31,1863',
+    'November 15,1864',
+    'November 15, 1863/1864',
+    'November 15,1863 or 1864',
+    'November 15,18 63',
+  ])
+    assert.equal(read(bad), undefined)
+})
+
+test('a winter fire with a date in the first sentence can only leave a link for another reader', () => {
+  const check = (page, subject = {}) => readFinalVoyage({ vessel: 'Arrow', year: 1883, ...subject }, wu, page)
+  const text = tale.replace(
+    /April.*<\/div>/,
+    'The <i>Arrow</i> was wintering at the docks of the Sample Company when, on January 12, 1883, it caught on fire and was destroyed.</div>',
+  )
+  assert.deepEqual(Object.keys(check(text)), ['article'])
+  assert.equal(check(text, { uncertain: true }), undefined)
+  for (const [a, b] of [
+    ['January', 'June 30 or January'],
+    ['12,', '32,'],
+    ['1883', '1884'],
+    ['<i>Arrow', '<i>Arrow IV'],
+    ['was wintering', 'was probably wintering'],
+    ['it caught', 'it never caught'],
+    ['it caught', 'another ship caught'],
+    ['was destroyed', 'was damaged'],
+    ['it caught', 'it <script>caught'],
+    ['Final Voyage', 'Other'],
+  ])
+    assert.equal(check(text.replace(a, b)), undefined)
 })

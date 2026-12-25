@@ -101,7 +101,7 @@ export function readSanctuary(brief, raw, page) {
     !/^\d{4} (?:by|in) [^<>]{3,200}$/.test(built) ||
     +built.slice(0, 4) >= brief.year ||
     +built.slice(0, 4) < 1500 ||
-    !/^[A-Z][a-z]{2,8} [1-9]\d?, \d{4}$/.test(label) ||
+    !/^[A-Z][a-z]{2,8} [1-9]\d?, ?\d{4}$/.test(label) ||
     warning.test(first) ||
     first.length < 40 ||
     !first.endsWith('.') ||
@@ -163,6 +163,14 @@ export function readFinalVoyage(brief, raw, page) {
     .slice(0, 900)
   const incident = normalize(intro.replace(/<\/?i>/g, ''))
   const name = normalize(brief.vessel)
+  // Some winter losses give the date after the vessel. Only take a pointer
+  // when the opening sentence names the subject and the fire together.
+  const winter =
+    /^The <i>([^<>]{3,70})<\/i> was wintering at the docks of [A-Za-z ]{3,95} when, on ([A-Z][a-z]{2,8} [1-9]\d?, ?\d{4}), it caught (?:on )?fire and was destroyed\.$/.exec(
+      intro,
+    )
+  if (winter && exact(winter[1], ship[1]) && date(normalize(winter[2]))?.slice(0, 4) === String(brief.year))
+    return { article: normalize(title + ' Final Voyage ' + incident) }
   if (
     !(' ' + incident + ' ').includes(' ' + name + ' ') ||
     !new RegExp('^([a-z]{3,9} \\d{1,2} ' + year + '|on [a-z]{3,9} \\d{1,2} ' + year + ')\\b').test(
