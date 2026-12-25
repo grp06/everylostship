@@ -305,6 +305,7 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
     ctx.q(
       `SELECT r.note,r.seq,r.citation,r.series,r.event,r.confidence,r.method,r.version,r.created,r.eligibility,r.paused,r.last_result,r.checked_at,r.verified_at,
    r.claims,r.source,r.quote,s.item IS NOT NULL counted,
+   (SELECT json_extract(n.private_json,'$.snapshotDay') FROM coast_notes n WHERE n.id=r.note) snapshot_day,
    a.rule,a.points,h.handle,coalesce(u.github,u.alias) byline
    FROM campaign_public r JOIN contributor_handles h ON h.person=r.person
    JOIN people u ON u.id=r.person LEFT JOIN campaign_support s ON s.item=r.note
@@ -349,6 +350,7 @@ export async function evidenceFor(ctx, question, limit = 40, cursor = null) {
     version: row.version,
     confidence: row.confidence,
     eligibility: row.eligibility,
+    ...(row.snapshot_day ? { snapshotDay: row.snapshot_day } : {}),
     ...(checkable(row) ? { canCheck: true } : {}),
     ...(row.last_result
       ? { recheck: { at: row.checked_at, result: row.last_result, hold: row.paused, since: row.verified_at } }

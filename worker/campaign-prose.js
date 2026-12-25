@@ -6,6 +6,14 @@ import { normalize } from './evidence.js'
 import { date, sequences } from './claims.js'
 import { direct, publisherSeries } from './peer.js'
 import { articleURL, eventExtract, fold } from './open-sources.js'
+import {
+  publisherBlocks,
+  providerBlocks,
+  articleBlocks,
+  contextAt,
+  overlapFor,
+  withdrawal,
+} from './campaign-context.js'
 
 // Each anchor is a controlled publication label, never a site or coordinates.
 // Separate land from water. A broader sea can be compatible with a province.
@@ -677,6 +685,23 @@ export function seriesOf(u) {
   return accepted.get(u.hostname) || publisherSeries(u.hostname) || null
 }
 
+// Additional hosts are permitted only for a human-readable, fixed
+// editorial section. These checks never use a provider grant or paid API.
+export const newsHost = 'www.newberry.org'
+export function directReading(u) {
+  if (u.search || !seriesOf(u)) return false
+  if (publisherSeries(u.hostname)) return true
+  return u.hostname === newsHost && /^\/news\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(u.pathname)
+}
+export function reopensArticle(item) {
+  if (!['direct', 'parallel'].includes(item.method)) return false
+  try {
+    return directReading(new URL(item.citation))
+  } catch {
+    return false
+  }
+}
+
 function relevant(candidate, brief) {
   const name = vesselName(brief.vessel)
   const words = normalize(candidate)
@@ -704,13 +729,20 @@ function printedSentences(line) {
     .map((p) => p.replaceAll('·', '.'))
 }
 export function inspectPassage(brief, excerpt, paragraphs) {
+  return readBlocks(brief, excerpt, articleBlocks(paragraphs))
+}
+function readBlocks(brief, excerpt, paragraphs, only) {
   if (!Array.isArray(paragraphs) || !(typeof excerpt === 'string' && excerpt.length > 18)) return
   const target = fold(excerpt)
   if (!target || !relevant(target, brief)) return
+  // Repeated copies in non-editorial material, or opposite accounts
+  // carrying the very same sentence, disqualify even an earlier match.
+  if (only === undefined && paragraphs.some((b) => (b.bad || !b.eligible) && b.line.includes(target)))
+    return { confidence: 'passage', excerpt: target, article: normalize(target), claims: {} }
   let lead
-  for (const block of paragraphs) {
-    if (typeof block !== 'string' || block.length > 16000) continue
-    const line = fold(block)
+  for (let i = only ?? 0; i < paragraphs.length && (only === undefined || only === i); i++) {
+    const { line } = paragraphs[i]
+    if (line.length > 16000) continue
     const index = line.indexOf(target)
     if (
       index === -1 ||
@@ -720,6 +752,7 @@ export function inspectPassage(brief, excerpt, paragraphs) {
       continue
     const article = normalize(line)
     lead ||= { confidence: 'passage', excerpt: target, article, claims: {} }
+    if (!contextAt(paragraphs, i)) return lead
     if (
       line.length > 5400 ||
       /[°º@|′″]|\b(?:fiction|fictional|myth|simulation|rumou?r|correction|hypothetical|incorrect|alternate history|earlier version|syndication|deny|namesake|mistaken|contrary|doubt\w*|disputed|transcribed|reprinted|generated|untrue|sister ship|unconfirmed|did not|never|wrong|no such|copies from|copy of|readers? comments?|different (?:ship|vessel|incident|year|day|event)|claim has been|debunk\w*|correction|hoax|retract\w*|erroneous|quoted from|not true|disproven|false|there is no evidence|according to)\b/i.test(
@@ -736,7 +769,11 @@ export function inspectPassage(brief, excerpt, paragraphs) {
         continue
       const reading = eventReading(brief, sentence)
       if (!reading) continue
-      return { ...lead, ...reading, confidence: 'reading' }
+      const neighbors = paragraphs
+        .slice(Math.max(0, i - 2), i + 3)
+        .filter((b) => b !== paragraphs[i] && b.eligible)
+        .map((b) => b.words.split(' ').slice(0, 42).join(' '))
+      return { ...lead, ...reading, neighbors, confidence: 'reading' }
     }
   }
   return lead
@@ -841,26 +878,54 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
   // not apply the generic passage reader to the rest of the page.
   const annual = yearbookDomain(u)
   if (annual && (!reference || yearbookURL(brief) !== u.href)) return null
-  const inspect = (blocks, page) =>
-    annual
+  let snapshotDay
+  const inspect = (blocks, page, acquired) => {
+    snapshotDay = acquired
+    return annual
       ? yearbookLead(brief, u.href, page)
       : reference
         ? inspectReference(brief, blocks)
-        : inspectPassage(brief, excerpt, blocks)
+        : inspectPassage(brief, excerpt, page === undefined ? blocks : providerBlocks(page))
+  }
   let method = 'direct',
     found
   if (reference && voyagePage(u.href)) {
     method = 'wisconsin'
     found = await voyageReference(brief, u.href)
     if (!found) return null
-  } else if (!annual && publisherSeries(u.hostname) && !u.search)
-    found = inspect(await direct(u).catch(() => null))
+  } else if (!annual && publisherSeries(u.hostname) && !u.search) {
+    const body = await direct(
+      u,
+      !reference,
+      reference ? undefined : publisherBlocks,
+      reference ? undefined : directReading,
+    ).catch(() => null)
+    found = inspect(body)
+    // Extractors can flatten hidden content and omit bylines. Do not allow
+    // that fallback to upgrade text which the publisher explicitly hid or
+    // qualified. Failure to obtain a page is still a normal retrieval gap.
+    if (!reference && !found && body) {
+      // A publisher's copy can be old, or it can be a different version. A
+      // quote in a non-article block or beside a warning remains ineligible
+      // even when an extractor returns the same words without their context.
+      const target = normalize(fold(excerpt))
+      const current = articleBlocks(body)
+      if (
+        !target ||
+        !current ||
+        normalize(body.excluded || '').includes(target) ||
+        current.some((b, i) => b.wire || (b.words.includes(target) && !contextAt(current, i)))
+      )
+        return null
+    }
+  }
   if (!found) {
     method = annual ? 'alaska-annual' : 'parallel'
     found = await eventExtract(ctx, hash, u.href, inspect)
   }
   if (!found) return null
   const { digest } = ctx
+  const copy = snapshotDay ? { snapshotDay } : {}
   const document = new URL(u.href)
   document.hostname = document.hostname.replace(/^www\./, '')
   document.pathname = document.pathname.toLowerCase().replace(/(?:\/(?:index\.html?|amp))?\/?$/, '/')
@@ -874,6 +939,7 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
       series: null,
       event: null,
       method,
+      ...copy,
       confidence: 'reference',
       version: 1,
       content: hash,
@@ -886,7 +952,7 @@ export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
       excerpt: '',
     }
   }
-  return readingReceipt(ctx, brief, u, excerpt, method, found, document)
+  return { ...(await readingReceipt(ctx, brief, u, excerpt, method, found, document)), ...copy }
 }
 async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
   const { digest } = ctx
@@ -914,7 +980,7 @@ async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
     version: 2,
     content: await digest(found.article),
     quote: await digest(evidence),
-    overlap: sequences(work, 4),
+    overlap: overlapFor(work, found.neighbors),
     claims: publicFields,
     citation: u.href,
     archive: u.hostname.replace(/^www\./, ''),
@@ -930,18 +996,35 @@ async function readingReceipt(ctx, brief, u, excerpt, method, found, document) {
 // open. Multiple plausible incidents on one page make a change inconclusive.
 export async function revisitPassage(ctx, brief, row) {
   const u = checkedURL(ctx, { url: row.citation })
-  if (!publisherSeries(u.hostname) || u.search || !seriesOf(u)) return
-  const blocks = await direct(u, true).catch(() => null)
+  if (!directReading(u)) return
+  const blocks = articleBlocks(await direct(u, true, publisherBlocks, directReading).catch(() => null))
   if (!blocks?.length) return
   let revision
   const candidates = new Set()
+  let unchanged
   let count = 0
-  for (const paragraph of blocks) {
-    if (typeof paragraph !== 'string' || paragraph.length > 5400 || !relevant(paragraph, brief)) continue
+  for (let position = 0; position < blocks.length; position++) {
+    const paragraph = blocks[position].line
+    if (!blocks[position].eligible || paragraph.length > 5400 || !relevant(paragraph, brief)) continue
     for (const sentence of printedSentences(fold(paragraph))) {
       if (++count > 200) return {}
       if (sentence.length > 590 || !relevant(sentence, brief)) continue
-      const found = inspectPassage(brief, sentence, [paragraph])
+      const notice = withdrawal(blocks, position)
+      if (notice) {
+        const historical = inspectPassage(brief, sentence, [paragraph])
+        if (
+          historical?.event === row.event &&
+          historical.identified &&
+          historical.exact &&
+          (await ctx.digest(historical.text)) === row.quote
+        )
+          return {
+            result: 'withdrawn',
+            proof: await ctx.digest(JSON.stringify(['withdrawal', notice, row.quote])),
+          }
+        continue
+      }
+      const found = readBlocks(brief, sentence, blocks, position)
       if (found?.confidence !== 'reading' || found.event !== row.event || !found.identified || !found.exact)
         continue
       const fresh = await readingReceipt(
@@ -949,14 +1032,34 @@ export async function revisitPassage(ctx, brief, row) {
         brief,
         u,
         sentence,
-        'direct',
+        // Compare the first-party observation with the original reader
+        // schema. No fresh provider request is made by this path.
+        row.method,
         found,
         u,
       )
-      if (fresh.quote === row.quote) return { fresh }
+      if (fresh.quote === row.quote) {
+        unchanged = fresh
+        if (!row.paused) return { fresh }
+        continue
+      }
       candidates.add(fresh.quote)
       revision = fresh
     }
+  }
+  // A restored sentence alongside a contradictory edition can be
+  // genuine history or quoted obsolete text. Neither lifts an existing hold.
+  if (unchanged) {
+    const old = JSON.parse(row.claims)
+    if (
+      candidates.size > 1 ||
+      (revision &&
+        Object.entries(old).some(
+          ([key, value]) => Object.hasOwn(revision.claims, key) && revision.claims[key] !== value,
+        ))
+    )
+      return {}
+    return { fresh: unchanged }
   }
   return { fresh: candidates.size === 1 ? revision : null }
 }

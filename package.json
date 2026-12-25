@@ -30,6 +30,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "htmlparser2": "10.1.0",
     "jose": "^6.3.1",
     "unpdf": "3.1.0"
   }

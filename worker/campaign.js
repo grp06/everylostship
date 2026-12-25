@@ -357,20 +357,40 @@ async function next(ctx) {
     )
   const counts = await one('SELECT count(*) n FROM coast_tasks WHERE run=?', r.id)
   if (counts.n >= r.allowance || (scope.subject && counts.n)) return data({ done: true, completed: counts.n })
-  const options = scope.subject ? [{ key: scope.subject }] : await deckFor(ctx, scope, r.person)
-  for (const row of options.slice(0, 3)) {
-    const task = await claim(ctx, scope, row.key)
-    if (task) {
-      try {
-        await revisitDue(ctx, task)
-      } catch {
-        // Retry on a later assignment without blocking the reader.
+  // Ranking is only a suggestion. Other runs can take the entire head
+  // after the read but before the atomic claim, especially on a small area.
+  // Refresh the whole eligible question set after a collision. A failed
+  // attempt never advances the grant or starts any source inspection.
+  const skipped = new Set()
+  const rounds = scope.subject ? 1 : 3
+  for (let round = 0; round < rounds; round++) {
+    const options = scope.subject ? [{ key: scope.subject }] : await deckFor(ctx, scope, r.person)
+    const remaining = options.filter((o) => !skipped.has(o.key))
+    if (!remaining.length) break
+    // Take the first fair pick, then probe different parts of the rest
+    // of the ranked deck with a per-session offset. Replays are stable
+    // through the active lease, regardless of this disposable read hint.
+    const spreading =
+      remaining.length > 1 && round > 0 ? parseInt((await ctx.digest(r.id + '|' + round)).slice(0, 8), 16) : 0
+    const take = round === 0 ? 2 : 3
+    for (let i = 0; i < Math.min(take, remaining.length); i++) {
+      const index = i === 0 || !spreading ? i : 1 + ((spreading + i - 1) % (remaining.length - 1))
+      const key = remaining[index].key
+      skipped.add(key)
+      const task = await claim(ctx, scope, key)
+      if (task) {
+        try {
+          await revisitDue(ctx, task)
+        } catch {
+          // Retry on a later assignment without blocking the reader.
+        }
+        return briefForTask(ctx, task)
       }
-      return briefForTask(ctx, task)
     }
+    const repeat = await one(active, r.id)
+    if (repeat) return briefForTask(ctx, repeat)
+    if (scope.subject || remaining.length <= take) break
   }
-  const repeat = await one(active, r.id)
-  if (repeat) return briefForTask(ctx, repeat)
   return data({
     done: false,
     busy: true,
@@ -472,7 +492,7 @@ export async function statusFor(ctx, task, payload, duplicate) {
   const { r, settings, one, check } = ctx
   const item = await one(
     `SELECT c.note,c.payload,c.outcome,c.completed,a.revision,t.question,
-  x.confidence,x.claims,x.series,x.method,n.state,n.gap,
+  x.confidence,x.claims,x.series,x.method,n.state,n.gap,json_extract(n.private_json,'$.snapshotDay') snapshot_day,
   (SELECT h.paused FROM campaign_checks h JOIN campaign_public v ON v.note=h.item WHERE h.item=c.note) paused,
   EXISTS(SELECT 1 FROM coast_publications v WHERE v.note=c.note) shared,
   EXISTS(SELECT 1 FROM coast_visible v WHERE v.id=c.note) visible,
@@ -498,6 +518,7 @@ export async function statusFor(ctx, task, payload, duplicate) {
     outcome: item.outcome,
     confidence: item.confidence || null,
     method: item.method || null,
+    ...(item.snapshot_day ? { snapshotDay: item.snapshot_day } : {}),
     signals: item.claims && !(item.paused && item.visible) ? JSON.parse(item.claims) : undefined,
     ...(item.paused && item.visible ? { sourceChange: item.paused } : {}),
     shared: !!item.shared,
@@ -644,6 +665,7 @@ async function recordFile(ctx, task, brief, payload, evidence, owner) {
     reason,
     route: task.lane,
     checked: !!evidence,
+    ...(evidence?.snapshotDay ? { snapshotDay: evidence.snapshotDay } : {}),
   })
   const time = Date.now()
   const ok = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run

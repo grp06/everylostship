@@ -575,6 +575,14 @@ function citation(where, c, opened = false) {
                 : 'The wording matched. This link adds no eligible vote.',
       'minor',
     )
+  if (c.method === 'parallel' && c.confidence === 'reading' && !c.recheck)
+    say(
+      entry,
+      c.snapshotDay
+        ? 'Matched a copy from ' + niceDay(c.snapshotDay) + '. No direct comparison yet.'
+        : 'Matched through Parallel. No direct comparison yet.',
+      'minor',
+    )
   if (c.recheck) {
     const at = niceDay(new Date(c.recheck.at).toISOString().slice(0, 10))
     const note =
@@ -604,6 +612,14 @@ function citation(where, c, opened = false) {
       c.confidence === 'reference'
         ? 'Look up the catalog name and year. Check what happened to this particular ship and when. If you can quote the event, submit a complete sentence from the original.'
         : 'Open the document and search for the vessel and year. Check the complete passage, its author and its date.',
+    )
+  if (c.snapshotDay)
+    say(
+      detail,
+      'Parallel supplied a copy dated ' +
+        niceDay(c.snapshotDay) +
+        '. This date refers to the copy, not when the article was written.',
+      'minor',
     )
   if (c.attribution) {
     say(detail, c.attribution)

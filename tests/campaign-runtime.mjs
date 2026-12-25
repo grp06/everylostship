@@ -25,6 +25,11 @@ const bundle = buildSync({
 })
 const tmpl = fixture()
 const { DB: unused, CATALOG, ASSETS, ...bindings } = tmpl
+// Only offline fixtures can receive an extraction request. Use a stable
+// acquisition date so the first-party handoff is immediately due.
+const extractorURL = 'https://api.parallel.ai/v1/extract'
+const copyDay = '2009-06-11'
+const mirrorURL = 'https://www.nps.gov/articles/archive/tally.html'
 const documents = new Map([
   [paper, first],
   [journal, second],
@@ -46,9 +51,23 @@ const mf = new Miniflare(
         script: bundle.outputFiles[0].text,
         compatibilityDate: '2026-05-01',
         d1Databases: ['DB', 'CATALOG', 'DOCUMENT_INDEX'],
-        bindings,
+        bindings: { ...bindings, PARALLEL_API_KEY: 'only-local', PARALLEL_DAILY_LIMIT: '12' },
         serviceBindings: { ASSETS: async () => new Response('offline') },
         async outboundService(req) {
+          if (req.url === extractorURL) {
+            const body = await req.json()
+            assert.deepEqual(body.urls, [mirrorURL])
+            return Response.json({
+              results: [
+                {
+                  url: mirrorURL,
+                  excerpts: [first],
+                  full_content: first,
+                  fetched_at: copyDay + 'T00:00:00Z',
+                },
+              ],
+            })
+          }
           if (!documents.has(req.url)) return new Response('No additional fixture', { status: 404 })
           retrievals++
           return new Response('<html><main><p>' + documents.get(req.url) + '</p></main></html>', {
@@ -182,6 +201,7 @@ try {
     'campaign-references',
     'campaign-joint',
     'campaign-checks',
+    'campaign-roots',
     'ops',
   ])
     if (file === 'ops') {
@@ -331,6 +351,38 @@ try {
   assert.deepEqual(await points(), [])
   await pool(hot, stop)
   console.log('hot subject, replay, revision, withdrawal and points passed')
+  await db.prepare('UPDATE ops_limits SET daily=12 WHERE id=1').run()
+  const synthetic = await issue(sample[4], { key: mexico, blind: true, checkSources: true })
+  synthetic.plan = await next(synthetic)
+  const duplicate = await report(synthetic, quote(mirrorURL))
+  assert.equal(duplicate.method, 'parallel')
+  assert.equal(duplicate.snapshotDay, copyDay)
+  assert.equal((await brief()).citations[0].snapshotDay, copyDay)
+  assert.equal((await brief()).citations[0].canCheck, true)
+  await stop(synthetic)
+  // The second primary publisher changes the assignment to an open
+  // handoff. Let workerd's real HTML reader observe a definite contradiction.
+  const other = await issue(sample[5], { key: mexico, blind: true })
+  other.plan = await next(other)
+  await report(other, quote(journal, second))
+  await stop(other)
+  assert.equal((await brief()).backed, true)
+  documents.set(mirrorURL, alternative)
+  const follow = await issue(sample[6], { key: mexico })
+  await next(follow)
+  const updated = (await brief()).citations.find((r) => r.id === duplicate.id)
+  assert.equal(updated.recheck.result, 'changed')
+  assert.equal(updated.checked, false)
+  assert.equal((await brief()).backed, false)
+  assert.equal(await n('campaign_rechecks'), 2)
+  assert.equal(await n('source_checks'), 1)
+  await stop(follow)
+  await show(synthetic, false)
+  await show(other, false)
+  assert.deepEqual(await points(), [])
+  assert.equal((await brief()).sourceCount, 0)
+  await db.prepare('UPDATE ops_limits SET daily=0 WHERE id=1').run()
+  console.log('copy age and source comparison on handoff passed')
   const crowd = fixtures.slice(0, people)
   const members = await pool(crowd, (owner, i) => issue(owner, { share: i % 5 !== 4 }))
   const requests = await pool(members, next)
@@ -338,7 +390,10 @@ try {
   const totals = await all(
     'SELECT question,count(*) n, count(distinct lane) lanes FROM campaign_live WHERE public=1 GROUP BY question',
   )
-  assert.ok(totals.every((x) => x.n <= 3 && x.n === x.lanes))
+  assert.ok(
+    totals.every((x) => x.n === 1 && x.lanes === 1),
+    'automatic public assignments are unique even with contention',
+  )
   assert.equal(
     totals.reduce((m, g) => m + g.n, 0),
     active.filter((x) => x.plan.share).length,
@@ -347,6 +402,14 @@ try {
   assert.equal(new Set(active.map((m) => m.plan.assignment)).size, active.length)
   assert.equal(active.length, people, 'no worker should starve while the queue has room')
   console.log('assignments', active.length, 'distinct public subjects', totals.length)
+  const raced = active.filter((m) => m.plan.share).slice(0, 10)
+  await pool(raced, async (m) => {
+    const repeat = await next(m)
+    assert.equal(repeat.assignment, m.plan.assignment)
+    assert.equal(repeat.stamp, m.plan.stamp)
+    assert.equal(repeat.path, m.plan.path)
+  })
+  assert.equal(await n('campaign_live'), active.length)
   const expired = active.filter((r) => r.i % 13 === 0)
   const killed = active.filter((r) => r.i % 13 === 1)
   const live = active.filter((r) => r.i % 13 >= 2)
@@ -374,7 +437,7 @@ try {
   assert.deepEqual(await points(), [])
   const publicN = notes.filter((r) => r.plan.share).length
   const privateN = notes.length - publicN
-  assert.equal(await n('campaign_reports'), notes.length + 3)
+  assert.equal(await n('campaign_reports'), notes.length + 5)
   assert.equal(await n('campaign_activity'), publicN)
   assert.equal(await n('campaign_attempts'), notes.length)
   assert.deepEqual((await call('campaign/recent')).records, [])

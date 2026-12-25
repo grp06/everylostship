@@ -71,6 +71,7 @@ const families = [
 ]
 const publishers = new Map(families.flatMap((group) => group.map((host) => [host, group[0]])))
 export const publisherSeries = (hostname) => publishers.get(hostname)
+export const seriesForCheck = [...new Set(publishers.values())]
 const verbs = {
   grounding: /\b(?:grounded|ran aground|went aground|stranded|grounding)\b/,
   collision: /\b(?:collided|collision|rammed|(?:struck|hit) (?:an? |the )?iceberg)\b/,
@@ -178,7 +179,38 @@ export function matchEvent(paragraphs, name, predicate, value) {
     }
   }
 }
-export async function direct(u, complete = false) {
+// For campaign articles, an archive may have reorganized its directory.
+// Only fetch a new path on the same editorial host and section with an
+// unchanged non-generic slug. The caller must independently confirm the
+// new canonical URL in the received page before inspecting its evidence.
+function movedArticle(u, to) {
+  if (u.host !== to.host || u.search || to.search || to.hash) return false
+  const split = (path) => path.replace(/\/$/, '').split('/').slice(1)
+  const a = split(u.pathname),
+    b = split(to.pathname),
+    slug = a.at(-1)
+  const directory = /^[a-z0-9][a-z0-9-]{0,65}$/i
+  return (
+    a.length >= 3 &&
+    b.length >= 3 &&
+    a.length <= 8 &&
+    b.length <= 8 &&
+    a[0] === b[0] &&
+    a.slice(0, -1).every((x) => directory.test(x)) &&
+    b.slice(0, -1).every((x) => directory.test(x)) &&
+    slug === b.at(-1) &&
+    /^[a-z0-9][a-z0-9-]{5,118}(?:\.html?)?$/i.test(slug) &&
+    !/^(?:index|archive|default|search|article|stories|category|sitemap|content|latest)(?:\.html?)?$/i.test(
+      slug,
+    ) &&
+    !b.some((p) =>
+      /^(?:user|message|login|logout|auth|account|profile|profiles|comments?|search|blog|discussion|forum|feedback|suggest|submit|wordpress|admin|redirect|api)$/i.test(
+        p,
+      ),
+    )
+  )
+}
+export async function direct(u, complete = false, inspectHTML, acceptMove) {
   let target = new URL(u)
   const signal = AbortSignal.timeout(7000)
   for (let i = 0; i < 3; i++) {
@@ -197,9 +229,11 @@ export async function direct(u, complete = false) {
         to.username ||
         to.password ||
         to.search !== u.search ||
+        !!to.hash ||
         to.hostname.replace(/^www\./, '') !== u.hostname.replace(/^www\./, '') ||
-        !publishers.has(to.hostname) ||
-        to.pathname.replace(/\/$/, '') !== u.pathname.replace(/\/$/, '')
+        (!publishers.has(to.hostname) && to.hostname !== u.hostname) ||
+        (to.pathname.replace(/\/$/, '') !== u.pathname.replace(/\/$/, '') &&
+          !(inspectHTML && acceptMove?.(to) && movedArticle(u, to)))
       )
         return
       target = to
@@ -207,12 +241,20 @@ export async function direct(u, complete = false) {
     }
     if (
       !r.ok ||
-      (complete && (r.status !== 200 || r.redirected || (r.url && r.url !== target.href))) ||
+      (complete &&
+        (r.status !== 200 ||
+          r.headers.has('content-range') ||
+          r.redirected ||
+          (r.url && r.url !== target.href))) ||
       !/^text\/html\b/i.test(r.headers.get('content-type') || '') ||
       Number(r.headers.get('content-length')) > 1500000
     )
       return
     const html = new TextDecoder('utf-8', { fatal: complete }).decode(await readBytes(r.body, 1500000))
+    if (inspectHTML) {
+      const moved = target.pathname.replace(/\/$/, '') !== u.pathname.replace(/\/$/, '')
+      return inspectHTML(html, moved ? target.href : undefined)
+    }
     const content = html
       .replace(/<!--[\s\S]*?-->/g, ' ')
       .replace(/<(script|style|noscript|template|head|footer|nav|table|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')

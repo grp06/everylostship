@@ -110,6 +110,16 @@ function inArticle(text, excerpt, url) {
   }
   return block()
 }
+// Retain only a UTC publication-copy day. This is a provider-supplied
+// acquisition date. It is neither the page's byline nor the filing time.
+// The response and headers remain ephemeral. Dates from users are ignored.
+function snapshotDay(s) {
+  if (typeof s !== 'string' || !/^[12]\d{3}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/.test(s)) return
+  const at = Date.parse(s)
+  if (!Number.isFinite(at) || at < Date.UTC(2000, 0, 1) || at > Date.now()) return
+  const day = new Date(at).toISOString().slice(0, 10)
+  if (day === s.slice(0, 10)) return day
+}
 async function verify(env, url, excerpt, inspect) {
   try {
     const response = await fetch('https://api.parallel.ai/v1/extract', {
@@ -134,7 +144,7 @@ async function verify(env, url, excerpt, inspect) {
     // paragraph the reader found, or hide its linked preview heading.
     if (inspect)
       return typeof hit.full_content === 'string'
-        ? inspect(foldMarkdown(hit.full_content), hit.full_content)
+        ? inspect(foldMarkdown(hit.full_content), hit.full_content, snapshotDay(hit.fetched_at))
         : undefined
     if (typeof hit.full_content === 'string' && hit.full_content.trim())
       return inArticle(hit.full_content, excerpt, url)
