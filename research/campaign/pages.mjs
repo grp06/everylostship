@@ -8,10 +8,11 @@ import { DatabaseSync } from 'node:sqlite'
 import { getDocumentProxy } from 'unpdf'
 import { checkVolume } from '../archive/index.js'
 
-const [scans, out, vision] = process.argv.slice(2)
+const [scans, out, vision, extent = 'initial'] = process.argv.slice(2)
+assert(['initial', 'other', 'all'].includes(extent))
 assert(
   scans && out,
-  'usage: node research/campaign/pages.mjs PATH_TO_HISTORICAL_VOLUMES PRIVATE_OUTPUT [PATH_TO_LOCAL_READER]',
+  'usage: node research/campaign/pages.mjs PATH_TO_HISTORICAL_VOLUMES PRIVATE_OUTPUT [PATH_TO_LOCAL_READER] [initial|other|all]',
 )
 mkdirSync(out, { recursive: true, mode: 0o700 })
 const folder = realpathSync(out)
@@ -21,17 +22,23 @@ mkdirSync(join(folder, 'pages'), { mode: 0o700, recursive: true })
 if (vision) mkdirSync(join(folder, 'vision'), { mode: 0o700, recursive: true })
 const db = new DatabaseSync('index.sqlite', { readOnly: true })
 const pages = new Map()
+const where = {
+  initial: "o.priority='A'",
+  other: `NOT EXISTS (SELECT 1 FROM citation r JOIN opportunity k ON k.subject=r.subject
+                       WHERE k.priority='A' AND r.basis='ocr_candidate' AND r.edition=c.edition AND r.number=c.number)`,
+  all: '1=1',
+}[extent]
 for (const r of db
   .prepare(
     `SELECT DISTINCT s.year,c.number
- FROM opportunity o JOIN subject s ON s.id=o.subject JOIN citation c ON c.subject=s.id
- WHERE o.priority='A' AND c.basis='ocr_candidate' ORDER BY s.year,c.number`,
+ FROM citation c JOIN subject s ON s.id=c.subject LEFT JOIN opportunity o ON s.id=o.subject
+ WHERE ${where} AND c.basis='ocr_candidate' ORDER BY s.year,c.number`,
   )
   .all()) {
   if (!pages.has(r.year)) pages.set(r.year, [])
   pages.get(r.year).push(r.number)
 }
-assert.equal(pages.size, 67)
+assert.equal(pages.size, { initial: 67, other: 111, all: 111 }[extent])
 db.close()
 let n = 0
 for (const [year, targets] of pages) {
@@ -79,4 +86,4 @@ for (const [year, targets] of pages) {
     )
   console.log(year, targets.length, n)
 }
-assert.equal(n, 473)
+assert.equal(n, { initial: 473, other: 1542, all: 2015 }[extent])
