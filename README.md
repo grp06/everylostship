@@ -105,6 +105,8 @@ The [leaderboard](https://everylostship.com/#leaderboard) credits a pen name or 
 
 ## What we've tried
 
+The [unattended research campaign results](research/campaign/RESULTS.md) cover the live research trials, the 500 and 1,000 person load tests, recovery and the limits of the evidence.
+
 - In a [100-case trial](research/TRIAL.md), five AI agents found 24 conflicts. For [Atlantic Conveyor](https://everylostship.com/wrecks/atlantic-conveyor-1982-a502d70b3841), the inquiry and Lloyd’s put the sinking a day earlier than the UK wreck record.
 - In a [blind study](https://everylostship.com/experiment), we hid 50 known ship names. We compared one AI researcher with two working independently. Each approach matched 35 names in the UK records, gave six different names and left nine open. Both had the same limits on searches and page inspections. We didn't measure time or token use. [See the protocol and scores](research/prospective).
 
