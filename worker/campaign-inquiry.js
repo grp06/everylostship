@@ -35,9 +35,13 @@ function realDay(s) {
   return Number.isFinite(dt.valueOf()) && dt.toISOString().slice(0, 10) === s && Date.now() >= dt.valueOf()
 }
 const uniqueDate = (txt) => {
-  const all = normalize(txt).match(/\b(?:1[3-9]|20)\d{2}\b/g)
+  // A four-digit shipboard clock such as 1950 is not a second year. Only
+  // remove that one clock at the front of the statement before validating.
+  const opening = normalize(txt)
+  const value = opening.replace(new RegExp('^' + clock + '(?=on )'), '')
+  const all = value.match(/\b(?:1[3-9]|20)\d{2}\b/g)
   if (all?.length !== 1) return
-  return date(normalize(txt))
+  return date(value)
 }
 const disallow =
   /\b(?:alleged|possible|possibly|probable|believed|nearly|suspected|unknown|claimed|might|denied|not|never|may have|later|reported to|drill|allegedly|without|but|could|appears|suggests|apparently|believe|failed to|mistaken|erratum|simulat\w*|sister|uncertain|another vessel|unconfirmed)\b/
@@ -120,7 +124,7 @@ const prefixDay =
   ') (?:19|20)[0-9]{2} '
 const headDate = new RegExp('^(?:' + clock + prefixDay + '|' + prefixDay + '(?:' + clock + ')?)')
 const classOfVessel =
-  '(?:(?:uk|irish|dutch|netherlands|spanish|british|scottish|english|welsh|french|german|registered|bulk|container|refrigerated|inbound|outbound|general|high|speed|fast|fishing|passenger|crude|oil|fully|laden|motor|twin|rig|rigged|stern|side|prawn|scallop|steel|wooden|beam|crab|cargo|ro ro|(?:[0-9]{1,3} )?[0-9]{1,3}(?:m| m| metre| metres)) ){0,7}(?:ship|vessel|trawler|tanker|yacht|crabber|seiner|ferry|tug|dredger|boat|catamaran|carrier|vessels|ships|trawlers|ferries) '
+  '(?:(?:uk|irish|dutch|netherlands|spanish|british|scottish|english|welsh|french|german|registered|bulk|container|refrigerated|inbound|outbound|general|high|speed|fast|fishing|passenger|crude|oil|fully|laden|motor|twin|rig|rigged|stern|side|prawn|scallop|steel|wooden|beam|crab|cargo|ro ro|roll on roll off|(?:[0-9]{1,3} )?[0-9]{1,3}(?:m| m| metre| metres)) ){0,7}(?:ship|vessel|trawler|tanker|yacht|crabber|seiner|ferry|tug|dredger|boat|catamaran|carrier|vessels|ships|trawlers|ferries) '
 const single = new RegExp('^(?:the |an? )?' + classOfVessel + '$')
 const firstOfPair = new RegExp('^the ' + classOfVessel + '[a-z]{3,}(?: [a-z0-9]{1,10}){0,2}$')
 const acts = new Map(
@@ -196,6 +200,60 @@ const headlineStage = {
   capsizing: /\b(?:capsize|capsizing)\b/,
 }
 
+// A report heading can be the object of "investigation of", followed
+// by a short proper noun and day. Accept only the complete historical caption.
+// Neither the report's publication day nor a place of filing can bind a verb.
+const reportOpening = /^(?:maib investigation report |report )on the investigation of the grounding of$/
+const locality = '[A-Z][a-z]{2,21}'
+const captionDate = '[0-3]?[0-9] (?:' + wordMonth + ') (?:19|20)[0-9]{2}\\.'
+const reportEnd = new RegExp(
+  '^(?:[Oo]ff ' +
+    locality +
+    ' (?:on )?|[Nn]ear ' +
+    locality +
+    ', ' +
+    locality +
+    '(?: ' +
+    locality +
+    ')? on )' +
+    captionDate +
+    '$',
+)
+function shortCaption(s, before, after, name, title) {
+  if (
+    !reportOpening.test(before) ||
+    !title.startsWith('grounding of ') ||
+    casualty.test(after) ||
+    !/^(?:MAIB Investigation report|Report) on the investigation of the grounding of /.test(s)
+  )
+    return false
+  const a = s.match(/grounding of ([^,.]{3,82}) ((?:[Oo]ff|[Nn]ear) [^.:;]{4,99}\.)$/)
+  if (!a || normalize(a[1]) !== name || !reportEnd.test(a[2])) return false
+  // The date must finish the event, with no reporting or publishing predicate.
+  return !/\b(?:published|issued|dated|revised|signed|update\w*|press|edition|review|adjusted|publication|post|trial|release\w*|inspection|investigation|report|office|statement|inquiry|survey|meeting|hearing|court|board|draft|revision|salvage|rescue|arrival|recovery|search|ceremony|began|delayed|exercise|session|conference|committee|interview|completed|pilot|refloat\w*)\b/.test(
+    after,
+  )
+}
+
+// This specific finite verb belongs to a fire in the subject's own room.
+// No engine maker, nearby vessel, rescue or copy of the index label qualifies.
+const roomFire =
+  /^a fire (?:started|broke out) in the (?:crew mess|engine|machinery|pump|generator) room of the (?:fishing vessel|trawler|cargo ship|passenger ferry|tug|tanker|passenger vessel|general cargo vessel)$/
+function namedFire(before, after, title) {
+  if (/\bresulting\b/.test(title) && !title.endsWith(' resulting in extensive damage')) return false
+  return (
+    roomFire.test(before) &&
+    /^fire (?:on|in|aboard) /.test(title) &&
+    !/\b(?:exercise|flooding|drill|rescue|reported|fault|training|suspicion|response|explosion|foundering|loss|test|assisting|practice|grounding|collision|capsize|evidence|instead|unverified|alleged|simulation|followed|suspected)\b/.test(
+      title,
+    ) &&
+    /^(?:$|(?:while |when )?(?:in|at|off|near|alongside|berthed|moored|anchored|under way)\b)/.test(after) &&
+    !/\b(?:training|exercise|reported|disputed|claimed|another|on board|earlier|incident|adjoining|instead|adjacent|explosion|salvage|past|rescue|rescuing|towing|alongside another|attending|assisting|capsizing|previous|again|suspected|or|and|after|flooding|aboard|boat|tug|capsized|tanker|trawlers?|ferries|cruise liner|ships?|vessels?|wreck|recovery)\b/.test(
+      after,
+    ) &&
+    !casualty.test(after)
+  )
+}
 function stages(name, start, day, title) {
   // A content field alone never supplies a casualty date. Insist on an
   // actual date in the event sentence. Do not chain a rescue or "she".
@@ -220,6 +278,21 @@ function stages(name, start, day, title) {
   const halves = target.split(' ' + name + ' ')
   if (halves.length !== 2) return {}
   const [before, after] = halves.map((x) => x.trim())
+  if (
+    name.length >= 4 &&
+    !casualty.test(name) &&
+    !/\b(?:and|or|of|at|tug|ship|near|the|on|vessel)\b/.test(name)
+  ) {
+    const label = normalize(title)
+    const added = atFront
+      ? namedFire(before, after, label)
+        ? 'fire'
+        : null
+      : shortCaption(s, before, after, name, label)
+        ? 'grounding'
+        : null
+    if (added) return { [added + '.date']: day, [added + '.year']: day.slice(0, 4) }
+  }
   let stage,
     tail = ''
   if (atFront && before && single.test(before + ' ')) {
@@ -420,7 +493,7 @@ export async function inquiryReceipt(ctx, brief, b) {
     confidence: eligible ? 'reading' : 'index',
     event: eligible ? match.incident || 'occurrence' : null,
     method,
-    version: 1,
+    version: 2,
     citation: u.href,
     archive: 'gov.uk',
     sequences: sequences(report),

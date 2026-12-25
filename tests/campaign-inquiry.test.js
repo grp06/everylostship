@@ -302,3 +302,68 @@ test('opening calendars belong to a specific subject and event, including clock 
       line,
     )
 })
+
+test('the casualty caption and an opening fire must bind this name to this day', () => {
+  function stages(line, headline = title) {
+    const link = { ...reference, title: headline }
+    const parsed = readInquiry({ ...subject, existing: [link] }, link, { ...report(line), title: headline })
+    return Object.fromEntries(
+      Object.entries(parsed?.fields || {}).filter(([k]) => !k.startsWith('occurrence.')),
+    )
+  }
+  const day = '2012-04-03'
+  const cover = 'Report on the investigation of the grounding of Carrier off Calder 3 April 2012.'
+  const event =
+    'At approximately 1950 on 3 April 2012, a fire started in the crew mess room of the fishing vessel Carrier while alongside in Dartmouth.'
+  const heading = 'Fire on board fishing trawler Carrier resulting in extensive damage'
+  assert.deepEqual(stages(event, heading), { 'fire.date': day, 'fire.year': '2012' })
+  assert.deepEqual(stages(event, title), {})
+  assert.deepEqual(stages(cover, heading), {})
+  assert.deepEqual(stages(cover), { 'grounding.date': day, 'grounding.year': '2012' })
+  assert.deepEqual(stages(cover.replace('off Calder', 'near Calder, South Harbour on')), stages(cover))
+  assert.deepEqual(stages('At 2011 on 3 April 2012 the fishing vessel Carrier grounded.'), stages(cover))
+  for (const bad of [
+    'Report issued on the investigation of the grounding of Carrier off Calder 3 April 2012.',
+    cover.replace('Calder', 'Calder, Published'),
+    cover.replace('Calder', 'Calder Report Approved'),
+    cover.replace('Calder', 'Calder at London'),
+    cover.replace('Calder', 'Publication'),
+    cover.replace('Calder', 'Calder after a salvage'),
+    cover.replace('Carrier', 'Carrier II'),
+    cover.replace('Carrier', 'Carrier and Boyne'),
+    cover.replace('grounding', 'alleged grounding'),
+    cover.replace('Calder', 'Calder, assisted by Boyne'),
+    cover.replace('3 April', '13 April'),
+    cover.replace('Calder 3', 'Calder from 2 to 3'),
+    cover + ' This report was withdrawn.',
+    cover.replace('3 April', '<span hidden>3 April</span>'),
+  ])
+    assert.deepEqual(stages(bad), {}, bad)
+  for (const bad of [
+    event.replace('1950', '1950 or 2150'),
+    event.replace('1950', '2459'),
+    event.replace('fire started', 'fire reportedly started'),
+    event.replace('fire started', 'fire drill started'),
+    event.replace('fire started', 'fire may have started'),
+    event.replace('crew mess room', 'cargo of the sister ship'),
+    event.replace('Carrier', 'Carrier II'),
+    event.replace('Carrier', 'Carrier and the tug Penny'),
+    event.replace('Carrier', 'Carrier on board another ship'),
+    event.replace('in Dartmouth', 'another vessel'),
+    event.replace('alongside', 'assisting a vessel'),
+    event.replace('Dartmouth', 'Dartmouth after a previous explosion'),
+    event.replace('started in', 'almost started in'),
+    event.replace('Carrier', 'Carrier near a simulation'),
+    event.replace('Carrier', 'Carrier near a drill'),
+    event.replace('3 April', '2 April'),
+    event.replace('3 April', 'March or 3 April'),
+    event + ' A dispute was reported on 19 May 2012.',
+  ])
+    assert.deepEqual(stages(bad, heading), {}, bad)
+  for (const other of [
+    heading.replace('Fire on', 'Fire drill on'),
+    heading + ' and loss',
+    heading + ' then sinking',
+  ])
+    assert.deepEqual(stages(event, other), {})
+})
