@@ -8,9 +8,17 @@ import { loadBrief } from '../../worker/campaign-brief.js'
 import { openIndex } from '../documents/local.js'
 import { createHash } from 'node:crypto'
 const hash = (s) => createHash('sha256').update(s).digest('hex')
-const path = 'research/campaign/handoff-results.json'
+const args = process.argv.slice(2)
+const transfer = args.at(-1) === '--transfer'
+if (transfer) args.pop()
+const experiment = transfer ? 'transfer' : 'handover'
+const path = 'research/campaign/' + (transfer ? 'transfer' : 'handoff') + '-results.json'
 const file = (p) => JSON.parse(readFileSync(p))
-const panel = file('research/campaign/lakes.json').reserve.slice(0, 20)
+const panel = transfer
+  ? file('research/campaign/transfer.json').questions
+  : file('research/campaign/lakes.json').reserve.slice(0, 20)
+const expected = transfer ? 24 : 20
+if (transfer) assert.deepEqual(panel, file('research/campaign/lakes.json').reserve.slice(20))
 const journal = (f) =>
   readFileSync(f, 'utf8')
     .trim()
@@ -21,8 +29,9 @@ const arms = ['A', 'B', 'R']
 const digest = /^[0-9a-f]{64}$/
 const replay = async (dir, n) => {
   const lib = openIndex('index.sqlite')
-  const requests = journal(join(dir, 'requests.jsonl')).filter((e) => /^handover-[ABR]-\d+$/.test(e.run))
-  const files = journal(join(dir, 'handovers.jsonl'))
+  const runs = new RegExp('^' + experiment + '-[ABR]-[0-9]+$')
+  const requests = journal(join(dir, 'requests.jsonl')).filter((e) => runs.test(e.run))
+  const files = journal(join(dir, experiment + 's.jsonl'))
   const ids = new Set(requests.filter((e) => e.method === 'extract').map((e) => e.id))
   const docs = new Map()
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.res'))) {
@@ -38,12 +47,13 @@ const replay = async (dir, n) => {
     const entry = { key }
     let initial
     for (const arm of arms) {
-      const id = 'handover-' + arm + '-' + i
+      const id = experiment + '-' + arm + '-' + i
       const flow = files.filter((e) => e.run === id)
       const tasks = flow.filter((e) => e.stage === 'assigned')
       assert.equal(tasks.length, 1)
       const [ask] = tasks
       assert.equal(ask.key, key)
+      if (transfer) assert.equal(ask.explained, arm === 'R' && !ask.blind)
       const done = flow.filter((e) => e.stage === 'done')
       const log = requests.filter((e) => e.run === id)
       const reader = packet(log, null, docs)
@@ -83,7 +93,14 @@ const replay = async (dir, n) => {
         assert.ok(piece)
         assert.equal(!!piece.counted, !!note.counted)
       }
-      const evidence = await reproduction(brief, receipt, flow, { citations: piece ? [piece] : [] }, dir)
+      const evidence = await reproduction(
+        brief,
+        receipt,
+        flow,
+        { citations: piece ? [piece] : [] },
+        dir,
+        transfer,
+      )
       const armResult = (entry[arm] = {
         ...base,
         ...route,
@@ -119,12 +136,12 @@ const replay = async (dir, n) => {
 }
 
 function report(rows) {
-  assert.equal(rows.length, 20)
+  assert.equal(rows.length, expected)
   assert.deepEqual(
     rows.map((r) => r.key),
     panel,
   )
-  assert.equal(new Set(panel).size, 20)
+  assert.equal(new Set(panel).size, expected)
   const out = {}
   for (const arm of arms) {
     const values = rows.map((r) => r[arm])
@@ -138,6 +155,26 @@ function report(rows) {
           row.extract <= 2,
       )
       assert.ok(!row.document || (row.opened && digest.test(row.document) && digest.test(row.series)))
+      if (transfer) {
+        assert.ok(row.search - row.reuseSearch >= 1)
+        assert.ok(!row.failed && row.replayed)
+        assert.equal(
+          !!row.document,
+          ['reference', 'passage', 'reading', 'candidate', 'unmatched'].includes(row.state),
+        )
+        assert.equal(
+          row.checked && !!row.document,
+          ['text', 'reference', 'metadata', 'event'].includes(row.kind),
+        )
+        if (row.kind === 'reference') assert.ok(!row.stages.length && !row.earned && !row.credit)
+        if (row.kind === 'metadata') assert.equal(row.state, 'reading')
+        if (arm === 'R') assert.equal(row.blind, !row.progress)
+        if (row.kind === 'unverified') assert.ok(!row.visible && !row.counted && !row.stages.length)
+        if (row.duplicate) assert.ok(!row.earned && !row.counted)
+        if (!row.document) assert.ok(!row.counted && !row.stages.length)
+        if (row.document && row.visible) assert.ok(row.revoked && row.opened && row.checked)
+        if (row.state === 'candidate') assert.ok(!row.counted && !row.earned && !row.credit)
+      }
       if (row.failed) continue
       assert.ok(!row.counted || (row.visible && row.opened && row.checked && row.stages.length))
       assert.ok(!row.visible || (row.checked && row.revoked))
@@ -182,7 +219,7 @@ function report(rows) {
     }
   }
   const opportunity = (a) => !!a?.visible && !!a?.document
-  const different = (a, b) => !!(a.document && b.document && a.series !== b.series)
+  const different = (a, b) => !!(a.document && b.document && a.series && b.series && a.series !== b.series)
   const newPassage = (a, b) =>
     !!(opportunity(a) && different(a, b) && b.visible && b.checked && ['event', 'text'].includes(b.kind))
   const trials = rows.filter((r) => opportunity(r.A))
@@ -248,20 +285,53 @@ function report(rows) {
       trials.length,
     )
   }
+  if (transfer) {
+    const newPage = (a, b) => !!(different(a, b) && a.document !== b.document)
+    const adds = (a, b) =>
+      Boolean(
+        opportunity(a) &&
+        b.visible &&
+        b.checked &&
+        (newPage(a, b) ||
+          (a.kind === 'reference' && b.document === a.document && ['event', 'text'].includes(b.kind))),
+      )
+    const gains = rows.map(({ A, B, R }) => Number(adds(A, R)) - Number(adds(A, B)))
+    const kept = (x) => x.visible && x.checked && x.document
+    result.useful = {
+      B: count(rows, (x) => adds(x.A, x.B)),
+      R: count(rows, (x) => adds(x.A, x.R)),
+      wins: gains.filter((x) => x > 0).length,
+      losses: gains.filter((x) => x < 0).length,
+      ties: gains.filter((x) => !x).length,
+      firstB: count(rows, (x) => !opportunity(x.A) && kept(x.B)),
+      firstR: count(rows, (x) => !opportunity(x.A) && kept(x.R)),
+    }
+    assert.equal(result.useful.wins - result.useful.losses, result.useful.R - result.useful.B)
+    assert.equal(result.useful.wins + result.useful.losses + result.useful.ties, expected)
+    assert.equal(
+      result.useful.B,
+      count(trials, (x) => adds(x.A, x.B)),
+    )
+    assert.equal(
+      result.useful.R,
+      count(trials, (x) => adds(x.A, x.R)),
+    )
+    assert.ok(result.useful.B <= trials.length && result.useful.R <= trials.length)
+  }
   return { sessions: out, paired: result }
 }
 
-const [mode, folder, batch] = process.argv.slice(2)
+const [mode, folder, batch] = args
 if (mode === '--replay') {
   assert.ok(folder && isAbsolute(folder))
-  const samples = await replay(folder, Number(batch || 20))
-  if (samples.length === 20) {
+  const samples = await replay(folder, Number(batch || expected))
+  if (samples.length === expected) {
     console.log(report(samples))
     if (process.argv.includes('--save'))
       writeFileSync(path, JSON.stringify(samples, null, 2) + '\n', { flag: 'wx' })
     else assert.deepEqual(samples, file(path))
   } else console.log('partial', samples.length)
 } else {
-  assert.equal(process.argv.length, 2)
+  assert.equal(args.length, 0)
   console.dir(report(file(path)), { depth: 4 })
 }

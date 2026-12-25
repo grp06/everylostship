@@ -7,7 +7,8 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readSanctuary, readFinalVoyage } from '../../worker/campaign-lakes.js'
-import { inspectReference, inspectPassage, seriesOf } from '../../worker/campaign-prose.js'
+import { providerBlocks, publisherBlocks } from '../../worker/campaign-context.js'
+import { inspectReference, inspectPassage, seriesOf, directReading } from '../../worker/campaign-prose.js'
 import { loadBrief } from '../../worker/campaign-brief.js'
 import { foldMarkdown } from '../../worker/open-sources.js'
 import { direct } from '../../worker/peer.js'
@@ -159,7 +160,7 @@ export function tooSimilar(a, b) {
   const lower = new Set(tokens(a))
   return tokens(b).some((x) => lower.has(x))
 }
-export async function reproduction(brief, session, check, assessment, folder) {
+export async function reproduction(brief, session, check, assessment, folder, contextual = false) {
   const answer = session.body
   const res = session.response
   if (answer.outcome) return { kind: 'search', exact: !res.counted, claims: {} }
@@ -188,7 +189,10 @@ export async function reproduction(brief, session, check, assessment, folder) {
         assert.equal(result.results.length, 1)
         const doc = result.results[0]
         if (doc.url !== url || (doc.final_url && doc.final_url !== url) || !doc.full_content) continue
-        lines = foldMarkdown(doc.full_content)
+        lines =
+          contextual && answer.section !== 'reference'
+            ? providerBlocks(doc.full_content)
+            : foldMarkdown(doc.full_content)
       } else {
         if (source.host !== new URL(url).hostname) continue
         // Exercise the production direct path against the archived response,
@@ -199,7 +203,10 @@ export async function reproduction(brief, session, check, assessment, folder) {
             assert.equal(String(input), url)
             return new Response(bytes, { headers: { 'content-type': 'text/html; charset=utf-8' } })
           }
-          lines = await direct(new URL(url))
+          lines =
+            contextual && answer.section !== 'reference'
+              ? await direct(new URL(url), true, publisherBlocks, directReading)
+              : await direct(new URL(url))
         } finally {
           globalThis.fetch = original
         }
@@ -210,6 +217,26 @@ export async function reproduction(brief, session, check, assessment, folder) {
           : inspectPassage(brief, answer.excerpt, lines)
     }
     if (!match) continue
+    if (contextual && (res.visible || res.counted)) {
+      // A positive match is still a candidate in an ambiguous record or
+      // when authorship, exactness or the reader's qualification preclude it.
+      let confidence = match.confidence
+      if (answer.excerpt) {
+        const eligible =
+          match.exact &&
+          match.identified &&
+          !brief.ambiguous &&
+          !brief.uncertain &&
+          !match.attributed &&
+          !['reprint', 'namesake', 'other_event', 'uncertain'].includes(answer.qualification)
+        if (match.confidence === 'reading' && !eligible) confidence = 'candidate'
+      }
+      assert.equal(confidence, res.confidence)
+      if (res.counted && answer.excerpt) {
+        assert.equal(answer.qualification, 'original')
+        assert.ok(seriesOf(new URL(url)))
+      }
+    }
     const claims = res.confidence === 'reading' ? match.claims : {}
     if (res.counted) assert.deepEqual(claims, expected)
     if (res.counted || res.visible) {
