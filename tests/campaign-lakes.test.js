@@ -90,6 +90,34 @@ test('a unique explicit dated label on a first party page dates only the printed
   ])
     assert.equal(read(article, {}, link), undefined)
 })
+test('an earlier NOAA layout pairs title, launch year, name, day and description without sharing site fields', () => {
+  const source = article
+    .replace('<title>', '<title> ')
+    .replace('<h1><em>', '<h1><i>')
+    .replace('</em></h1>', '</i></h1>')
+    .replace('Sail: test vessel', 'Motor: Tug')
+    .replace('Built:</strong> 1844 by the test firm', 'Launched: </strong>1844 in Example Harbor')
+  const read = (s) => readSanctuary(topic, url, s)
+  const result = read(source)
+  assert.equal(result.printed, '1863-11-15')
+  assert.doesNotMatch(JSON.stringify(result), /private|restricted/i)
+  for (const bad of [
+    source.replace('Launched: ', 'Launched: </strong>1847 by other<p><strong>Launched: '),
+    source.replace('Launched: ', 'Rebuilt: '),
+    source.replace('1844', '1863'),
+    source.replace('in Example Harbor', 'in <script>click</script>'),
+    source.replace('<i>', '<em>'),
+    source.replace('</i>', '</em>'),
+    source.replace('<i>', '<i hidden>'),
+    source.replace('<title> ', '<title>'),
+    source.replace('Motor: Tug', 'Motor: <i>Tug</i>'),
+    source.replace('Wrecked:', 'Former name:'),
+    source.replace('November 15, 1863', 'November 14 or 15, 1863'),
+    source.replace('The schooner <em>', 'The schooner <em>Elsewhere</em> struck the <em>'),
+  ])
+    assert.equal(read(bad), undefined)
+})
+
 test('underscore and hyphen slugs still have to identify the displayed vessel exactly', () => {
   const link = (stem) => url.replace('william_h_stevens', stem)
   for (const stem of ['william-h-stevens', 'william_h_stevens', 'williamhstevens']) {

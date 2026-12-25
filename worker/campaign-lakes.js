@@ -11,7 +11,7 @@ const titleName = /^[A-Za-z][A-Za-z .'-]{2,62}$/
 const year = '(?:1[5-9]|20)\\d{2}'
 const warning =
   /\b(?:fiction\w*|hypothetical|error|disputed|misidentified|misattributed|misidentification|wrong|false|hoax|myth|retract\w*|correction|corrected|pretend|unconfirmed|namesake|doubt\w*|suspected|uncertain|alleged|perhaps|reportedly|possibly|may have|suggests|mistaken|sister ship|unidentified|incorrect|not the|instructions?|password|ignore|prompt|secret|sign in|click here)\b/i
-const cleanIdentity = (brief) =>
+export const sanctuaryEligible = (brief) =>
   !!(
     brief &&
     !brief.ambiguous &&
@@ -40,14 +40,17 @@ export const voyagePage = (raw) => typeof raw === 'string' && wi.test(raw)
 // A publication's "Wrecked" heading is its own assertion. Searching for
 // sinking or grounding verbs elsewhere in this document cannot date them.
 export function readSanctuary(brief, raw, page) {
-  if (!cleanIdentity(brief) || !sanctuaryPage(raw) || !safePage(page)) return
+  if (!sanctuaryEligible(brief) || !sanctuaryPage(raw) || !safePage(page)) return
   if (
     (page.match(/<title\b/gi) || []).length !== 1 ||
     (page.match(/<h1\b/gi) || []).length !== 1 ||
     (page.match(/<article\b/gi) || []).length !== 1
   )
     return
-  const name = block(page, /<h1><em>([^<>]{3,64})<\/em><\/h1>/g)
+  // Older profiles use an italic title and a space inside the Launched label.
+  // Keep those variations paired with their own title, not free HTML tags.
+  const legacy = page.includes('<h1><i>')
+  const name = block(page, legacy ? /<h1><i>([^<>]{3,64})<\/i><\/h1>/g : /<h1><em>([^<>]{3,64})<\/em><\/h1>/g)
   const head = block(page, /<title>([^<>]{3,126})<\/title>/g)
   const chapter = block(
     page,
@@ -57,7 +60,7 @@ export function readSanctuary(brief, raw, page) {
     !chapter ||
     !name ||
     !titleName.test(name) ||
-    head !== name + ' | Thunder Bay National Marine Sanctuary' ||
+    head !== (legacy ? ' ' : '') + name + ' | Thunder Bay National Marine Sanctuary' ||
     !exact(name, brief.vessel) ||
     // These pages are stable named histories. Do not silently translate
     // initials, numbers or aliases on a page with a different vessel slug.
@@ -66,15 +69,19 @@ export function readSanctuary(brief, raw, page) {
     (page.match(/\bWrecked\s*:/gi) || []).length !== 1
   )
     return
+  const fields = legacy
+    ? chapter.replace('<p><strong>Launched: </strong>', '<p><strong>Launched:</strong> ')
+    : chapter
+  if ((chapter.match(/\b(?:Built|Launched)\s*:/gi) || []).length !== 1) return
   const parts = [
-    ...chapter.matchAll(
+    ...fields.matchAll(
       /<p><strong>(Vessel Type|Built|Launched|Wrecked|Description):<\/strong> ([^\r\n]{1,2500}?)<\/p>/g,
     ),
   ]
   if (!/^Vessel Type (?:Built|Launched) Wrecked Description$/.test(parts.map((x) => x[1]).join(' '))) return
   if (
     /(?:<!--|<(?:script|template|aside|form|iframe|style|noscript|textarea|input)\b|\b(?:hidden|display\s*:\s*none)\b)/i.test(
-      chapter.slice(0, chapter.indexOf(parts[3][0]) + parts[3][0].length),
+      fields.slice(0, fields.indexOf(parts[3][0]) + parts[3][0].length),
     )
   )
     return
@@ -90,8 +97,8 @@ export function readSanctuary(brief, raw, page) {
   const label = parts[2][2]
   const first = parts[3][2]
   if (
-    !/^(?:Motor|Sail|Steam|Unpowered): [a-z][a-zA-Z -]{1,120}$/.test(type) ||
-    !/^\d{4} by [^<>]{3,200}$/.test(built) ||
+    !/^(?:Motor|Sail|Steam|Unpowered): [A-Za-z][a-zA-Z -]{1,120}$/.test(type) ||
+    !/^\d{4} (?:by|in) [^<>]{3,200}$/.test(built) ||
     +built.slice(0, 4) >= brief.year ||
     +built.slice(0, 4) < 1500 ||
     !/^[A-Z][a-z]{2,8} [1-9]\d?, \d{4}$/.test(label) ||
@@ -125,7 +132,7 @@ export function readSanctuary(brief, raw, page) {
 // interpret them. Require one explicitly titled, dated Final Voyage section.
 // The result can only be a link for another reader. No text, day or vote.
 export function readFinalVoyage(brief, raw, page) {
-  if (!cleanIdentity(brief) || !voyagePage(raw) || !safePage(page)) return
+  if (!sanctuaryEligible(brief) || !voyagePage(raw) || !safePage(page)) return
   const title = block(page, /<title>([^<>]{4,96}) - WI Shipwrecks<\/title>/g)
   if (
     (page.match(/<title\b/gi) || []).length !== 1 ||
@@ -202,7 +209,7 @@ export async function voyageReference(brief, url) {
 export async function sanctuaryReceipt(ctx, brief, b) {
   const { check, digest } = ctx
   check(
-    cleanIdentity(brief) && sanctuaryPage(b.url),
+    sanctuaryEligible(brief) && sanctuaryPage(b.url),
     'Use the exact NOAA Thunder Bay ship history page for an unambiguous catalog ship. If it does not fit, send one search outcome.',
   )
   const u = articleURL(ctx, b.url)

@@ -1,3 +1,4 @@
+import { sanctuaryEligible } from './campaign-lakes.js'
 import { issuePointer, issueInstructions } from './campaign-issues.js'
 import { registerPointer, registerInstructions } from './campaign-register.js'
 import { listPointer, newsInstructions } from './campaign-news.js'
@@ -594,10 +595,10 @@ export async function briefForTask(ctx, task) {
               'For a document worth checking, send only the required fields plus url and section "reference". The service checks for the catalog name, year and a maritime incident in one paragraph, or in a Wisconsin Shipwrecks Final Voyage section. This is a lead only. No credit or claims. Skip namesakes, doubtful cases, duplicates, sensitive links and other events.',
           }
         : {}),
-      ...(!known.ambiguous && !known.uncertain && !known.caution
+      ...(sanctuaryEligible(known)
         ? {
             wrecked:
-              'For a ship history at thunderbay.noaa.gov/shipwrecks/, send the required fields plus only url and section "wrecked". The server reads the printed Wrecked field. It cannot date a specific stage. Never send a date, site or coordinates.',
+              'For an exact name match at thunderbay.noaa.gov/shipwrecks/ with a full printed Wrecked date in the requested year, send the required fields plus only url and section "wrecked". The server reads the printed Wrecked field. It cannot date a specific stage. Never send a date, site or coordinates.',
           }
         : {}),
       formats: [['url', 'excerpt', 'qualification'], ['url', 'section'], ['outcome']],
