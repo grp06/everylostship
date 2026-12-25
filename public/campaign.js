@@ -597,7 +597,13 @@ function citation(where, c, opened = false) {
     'muted',
   )
   if (c.proof) say(detail, 'Passage fingerprint ' + c.proof, 'digest')
-  if (c.matchedParagraph) say(detail, 'Paragraph fingerprint · ' + c.matchedParagraph, 'digest')
+  if (c.matchedParagraph)
+    say(
+      detail,
+      (c.method === 'alaska-annual' ? 'Entry opening fingerprint · ' : 'Paragraph fingerprint · ') +
+        c.matchedParagraph,
+      'digest',
+    )
   a(detail, 'Public receipt', c.contribution, 'text').append(icon('go'))
 }
 async function page(r) {

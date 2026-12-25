@@ -435,21 +435,23 @@ function filingGuidance(item) {
     return 'This shared filing is suppressed. Check the current public record before searching again. Do not submit the same document for a second vote.'
   return item.outcome === 'unmatched'
     ? 'Server could not reproduce the passage. This is a private lead only. An unreadable URL is not proof of an invention.'
-    : item.method === 'thunderbay'
-      ? 'NOAA prints a Wrecked day. It cannot date a particular stage. Check the original logs and independent accounts.'
-      : item.method === 'wisconsin'
-        ? 'The Wisconsin ship history includes a dated Final Voyage. Confirm which event it describes. It earns no claims or points.'
-        : item.confidence === 'reference'
-          ? 'The document includes the name, year and a casualty in one paragraph. These may refer to different events. Reopen it to check the details. No claims or points.'
-          : item.method === 'maib'
-            ? item.counted
-              ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
-              : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
-            : item.counted
-              ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
-              : item.confidence
-                ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
-                : unknown
+    : item.method === 'alaska-annual'
+      ? 'The annual has a named entry under a date in the target year. Read the whole entry, then seek an independent report. This link supports no fields or points.'
+      : item.method === 'thunderbay'
+        ? 'NOAA prints a Wrecked day. It cannot date a particular stage. Check the original logs and independent accounts.'
+        : item.method === 'wisconsin'
+          ? 'The Wisconsin ship history includes a dated Final Voyage. Confirm which event it describes. It earns no claims or points.'
+          : item.confidence === 'reference'
+            ? 'The document includes the name, year and a casualty in one paragraph. These may refer to different events. Reopen it to check the details. No claims or points.'
+            : item.method === 'maib'
+              ? item.counted
+                ? 'The authority prints this date of occurrence. Distinguish the time of each stage, the date of loss and publication. The catalog and the inquiry have one source. Seek a separately composed account.'
+                : 'The report could be located but does not establish one incident for this ship. Verify its role and distinguish namesakes.'
+              : item.counted
+                ? 'A dated reading is evidence about one incident. Another publication must be checked separately.'
+                : item.confidence
+                  ? 'The words were located. The typed readings have no independent vote. Never treat a matched passage as proof.'
+                  : unknown
 }
 
 export async function statusFor(ctx, task, payload, duplicate) {

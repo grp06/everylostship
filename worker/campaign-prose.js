@@ -1,3 +1,4 @@
+import { yearbookDomain, yearbookLead, yearbookURL } from './campaign-yearbook.js'
 import { voyageReference, voyagePage } from './campaign-lakes.js'
 // Extract the words that a single, complete statement puts in a specific role.
 // Do not take a volunteer's proposed label, dates or interpretation as inputs.
@@ -795,6 +796,12 @@ export function inspectReference(brief, blocks) {
 export function preparedSource(ctx, brief, b) {
   const { check, clean } = ctx
   const u = checkedURL(ctx, b)
+  if (yearbookDomain(u)) {
+    check(
+      b.section === 'reference' && yearbookURL(brief) && yearbookURL(brief) === u.href,
+      'Use the exact annual index URL for this year, as a document reference only. Never quote the comments or submit any identifiers.',
+    )
+  }
   if (b.section === 'reference') return { u, reference: true }
   const excerpt = clean(b, 'excerpt', 30, 550)
   check(
@@ -828,17 +835,26 @@ export function signalWords(text, brief) {
 // The server opens the document again. It never fetches reader-controlled
 // locations directly or takes an agent's copy of the full page as a receipt.
 export async function receipt(ctx, hash, brief, { u, excerpt, reference }) {
-  const inspect = (blocks) =>
-    reference ? inspectReference(brief, blocks) : inspectPassage(brief, excerpt, blocks)
+  // This publisher combines dated entries with reader comments. Do
+  // not apply the generic passage reader to the rest of the page.
+  const annual = yearbookDomain(u)
+  if (annual && (!reference || yearbookURL(brief) !== u.href)) return null
+  const inspect = (blocks, page) =>
+    annual
+      ? yearbookLead(brief, u.href, page)
+      : reference
+        ? inspectReference(brief, blocks)
+        : inspectPassage(brief, excerpt, blocks)
   let method = 'direct',
     found
   if (reference && voyagePage(u.href)) {
     method = 'wisconsin'
     found = await voyageReference(brief, u.href)
     if (!found) return null
-  } else if (publisherSeries(u.hostname) && !u.search) found = inspect(await direct(u).catch(() => null))
+  } else if (!annual && publisherSeries(u.hostname) && !u.search)
+    found = inspect(await direct(u).catch(() => null))
   if (!found) {
-    method = 'parallel'
+    method = annual ? 'alaska-annual' : 'parallel'
     found = await eventExtract(ctx, hash, u.href, inspect)
   }
   if (!found) return null

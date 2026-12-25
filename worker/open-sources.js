@@ -133,7 +133,9 @@ async function verify(env, url, excerpt, inspect) {
     // Ask once for the page as well. A ranked excerpt can omit the very
     // paragraph the reader found, or hide its linked preview heading.
     if (inspect)
-      return typeof hit.full_content === 'string' ? inspect(foldMarkdown(hit.full_content)) : undefined
+      return typeof hit.full_content === 'string'
+        ? inspect(foldMarkdown(hit.full_content), hit.full_content)
+        : undefined
     if (typeof hit.full_content === 'string' && hit.full_content.trim())
       return inArticle(hit.full_content, excerpt, url)
     return hit.excerpts.some((p) => typeof p === 'string' && inArticle(p, excerpt, url))
