@@ -1,1 +1,12 @@
-{ "framework": null, "buildCommand": null, "installCommand": null, "outputDirectory": "public" }
+{
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "git": {
+    "deploymentEnabled": {
+      "main": false,
+      "integrate/project-sync": false
+    }
+  }
+}

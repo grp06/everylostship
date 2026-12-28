@@ -175,7 +175,13 @@ Open [localhost](http://127.0.0.1:4173). The default catalog is a small offline 
 
 To search a full [catalog build](catalog/README.md), run `CATALOG_FILE=/absolute/path/to/edition.sqlite npm run dev`. The packed edition includes the ordered indexes used for pagination and comparisons.
 
+### Campaign tests on a clean checkout
+
+The campaign suite uses the complete document index if `index.sqlite` exists. Otherwise it builds a temporary test database from `tests/campaign-public.json.gz`. The fixture contains a subset of public catalog metadata, citations, credits, rights, questions and possible namesakes. It is never served by the app. Source licenses still apply, including CC BY-SA 4.0 for the adapted Wikipedia records. See [credits](CREDITS.md) and the collection metadata in the fixture. To refresh it after reviewing a new [full document index](research/documents/README.md), run `node tests/build-campaign-fixture.mjs` and compare the test results with and without the full database. Do not commit any SQLite databases or raw archives.
+
 ## Hosting
+
+Git deployments from `main` and `integrate/project-sync` are disabled in `vercel.json` for the synchronization. The public Worker still serves the earlier API. Keep the frontend paired with that Worker until a coordinated production release. During that release, verify the new bindings, migrations and rollback path in [operations](ops/README.md) before removing the Git deployment guard.
 
 Vercel serves `public/`. A Cloudflare Worker renders the catalog, serves the API and proxies static files. Both production hostnames use the same two D1 databases. The writable `DB` holds contributor accounts, sessions and evidence. The separate `CATALOG` holds the packed edition, with `PACKED = "1"` in [wrangler.toml](wrangler.toml).
 
