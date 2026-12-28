@@ -18,10 +18,9 @@ const ledger = `WITH facts AS MATERIALIZED (
  LEFT JOIN reading_leases l ON l.task=n.task AND l.expires>n.created
  LEFT JOIN reading_sources parent ON parent.note=l.subject AND parent.question=v.question
  WHERE v.question=?1 AND v.kind!='attempt'
-), items AS MATERIALIZED (
- SELECT i.id,i.kind,i.created,i.person,i.subject,i.other,i.object,i.predicate,i.citation,
- i.qualification,i.basis,(SELECT p.id FROM research_public p WHERE p.id=i.target) target
- FROM research_public i WHERE i.question=?1
+), publicItems AS MATERIALIZED (
+ SELECT id,kind,created,person,subject,other,object,predicate,citation,qualification,basis,target
+ FROM research_public WHERE question=?1
 ), proposals AS (
  SELECT i.id,i.person,i.created,i.subject,i.other FROM facts f JOIN identity_readings i ON i.subject=f.id
  UNION ALL
@@ -35,8 +34,9 @@ const ledger = `WITH facts AS MATERIALIZED (
       WHEN event='mention' THEN 'mention' ELSE state END basis,
  f.locality caution,f.locator,f.gap,f.anchor FROM facts f
  UNION ALL
- SELECT i.id,i.created,i.person,i.kind,i.subject,i.other,i.target,i.predicate,i.object,i.citation,
- i.basis,i.qualification,NULL,NULL,NULL FROM items i
+ SELECT i.id,i.created,i.person,i.kind,i.subject,i.other,
+ (SELECT p.id FROM research_public p WHERE p.id=i.target),i.predicate,i.object,i.citation,
+ i.basis,i.qualification,NULL,NULL,NULL FROM publicItems i
  UNION ALL
  SELECT i.id,i.created,i.person,'identity',i.subject,coalesce(i.other,v.ship),NULL,
  v.dimension,v.verdict,NULL,CASE WHEN EXISTS (SELECT 1 FROM visible_readings alt
@@ -48,38 +48,42 @@ const ledger = `WITH facts AS MATERIALIZED (
 ), positions AS (
  SELECT subject,predicate,lower(value) value,
  coalesce(min(CASE WHEN EXISTS(SELECT 1 FROM peer_state ps WHERE ps.item=scoped.id AND ps.corrects IS NOT NULL) THEN id END),
- min(CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN items old ON old.id=d.item
+ min(CASE WHEN EXISTS(SELECT 1 FROM recognition_current d JOIN publicItems old ON old.id=d.item
   WHERE d.replacement=scoped.id) THEN id END),
   min(CASE WHEN EXISTS(SELECT 1 FROM peer_state ps WHERE ps.item=scoped.id AND ps.counted=1) THEN id END),
   min(CASE WHEN target IS NOT NULL AND caution IN ('later_observation','different_stage','time_zone','publication_date') THEN id END),
    min(CASE WHEN target IS NOT NULL THEN id END),min(id)) sample,count(*) reports,
  count(distinct citation) citations,max(created) latest,
- max(scoped.target IS NOT NULL AND EXISTS(SELECT 1 FROM items prior WHERE prior.id=scoped.target AND prior.kind='claim'
+ max(scoped.target IS NOT NULL AND EXISTS(SELECT 1 FROM publicItems prior WHERE prior.id=scoped.target AND prior.kind='claim'
    AND lower(prior.object)<>lower(scoped.value))) challenged
  FROM scoped WHERE NOT EXISTS(SELECT 1 FROM peer_state p WHERE p.item=scoped.id AND p.replacement IS NOT NULL) AND NOT EXISTS(SELECT 1 FROM recognition_current d
  WHERE d.item=scoped.id AND d.verdict IN ('supersede','decline')) AND ((kind='claim' AND basis!='reference_only')
     OR (kind='fact' AND predicate!='mention' AND length(value)=10)) GROUP BY subject,predicate,lower(value)
-), issues AS (
- SELECT subject,predicate,CASE WHEN min(value GLOB '????-??-??') OR max(challenged) THEN count(*) ELSE 1 END alternatives
+)`
+// SQLite 3.54 expands nested views for every reference, even in materialized
+// CTEs. Compute each section separately within one atomic D1 read batch.
+// One row per issue carries its statement count and whether it is disputed.
+const countsSQL = `${ledger}, issues AS (
+ SELECT count(*) statements,
+ (min(value GLOB '????-??-??') OR max(challenged)) AND count(*)>1 disputed
  FROM positions GROUP BY subject,predicate
-), summary AS (
- SELECT count(*) contributions,count(DISTINCT person) contributors,count(DISTINCT citation) citations,
- (SELECT count(*) FROM issues WHERE alternatives>1) disputes,
- (SELECT count(*) FROM positions) statements,
- count(*) FILTER (WHERE basis='contested' OR predicate IN ('contradicts','challenge')) challenges
- FROM scoped
-), selected AS (
- SELECT 'history' section,id,NULL reports,NULL alternatives,NULL sources
- FROM (SELECT id FROM scoped WHERE (created,id)<(?3,?4) ORDER BY created DESC,id DESC LIMIT 26)
- UNION ALL
- SELECT 'claim',sample,reports,alternatives,citations FROM (
- SELECT p.*,j.alternatives FROM positions p JOIN issues j USING(subject,predicate)
- ORDER BY j.alternatives>1 DESC,latest DESC,sample LIMIT 12)
- UNION ALL
- SELECT 'challenge',id,NULL,NULL,NULL FROM (
- SELECT id FROM scoped WHERE basis='contested' OR predicate IN ('contradicts','challenge')
- ORDER BY created DESC,id LIMIT 6)
 )
+ SELECT count(*) contributions,count(DISTINCT person) contributors,count(DISTINCT citation) citations,
+ count(*) FILTER (WHERE basis='contested' OR predicate IN ('contradicts','challenge')) challenges,
+ max(totals.disputes) disputes,max(totals.statements) statements FROM scoped CROSS JOIN
+ (SELECT count(*) FILTER (WHERE disputed) disputes,coalesce(sum(statements),0) statements FROM issues) totals`
+
+const historySQL = `SELECT 'history' section,id,NULL reports,NULL alternatives,NULL sources
+ FROM (SELECT id FROM scoped WHERE (created,id)<(?3,?4) ORDER BY created DESC,id DESC LIMIT 26)`
+const concernsSQL = `SELECT 'challenge' section,id,NULL reports,NULL alternatives,NULL sources FROM (
+ SELECT id FROM scoped WHERE basis='contested' OR predicate IN ('contradicts','challenge')
+ ORDER BY created DESC,id LIMIT 6)`
+const claimsSQL = `SELECT 'claim' section,sample id,reports,alternatives,citations sources FROM (
+ SELECT positions.*, CASE WHEN min(value GLOB '????-??-??') OVER issue OR max(challenged) OVER issue
+ THEN count(*) OVER issue ELSE 1 END alternatives
+ FROM positions WINDOW issue AS (PARTITION BY subject,predicate)
+ ORDER BY alternatives>1 DESC,latest DESC,sample LIMIT 12)`
+const sectionSQL = (selection) => `${ledger}, selected AS (${selection})
  SELECT x.section,x.reports,x.alternatives,x.sources,e.id,e.created,e.kind,e.subject,e.predicate,
  e.other,e.target,e.value,e.citation,e.basis,e.caution,e.locator,e.gap,e.anchor,
  h.handle contributorHandle,peer.status confidence,peer.support,peer.matched,peer.counted,peer.countReason,
@@ -96,19 +100,18 @@ const ledger = `WITH facts AS MATERIALIZED (
  (SELECT request FROM research_results WHERE answer=e.id LIMIT 1) answers,
  prior.citation compared,prior.object comparedValue, paired.question otherQuestion,paired.name otherVessel,paired.citation otherCitation,
  (SELECT reasons FROM visible_readings v WHERE v.id=e.id AND e.kind='identity') signals,
- a.citation original,a.locator reference,s.*
+ a.citation original,a.locator reference
  FROM selected x JOIN scoped e ON x.id=e.id JOIN people p ON p.id=e.person
- JOIN facts a ON a.id=e.subject LEFT JOIN items prior ON prior.id=e.target
+ JOIN facts a ON a.id=e.subject LEFT JOIN publicItems prior ON prior.id=e.target
  LEFT JOIN coast_visible paired ON paired.id=e.other
  LEFT JOIN facts parent ON parent.id=e.target
  JOIN people original ON original.id=coalesce(prior.person,parent.person,a.person)
  LEFT JOIN peer_public peer ON peer.item=e.id
  LEFT JOIN contributor_handles h ON h.person=e.person
  LEFT JOIN recognition_current decision ON decision.item=e.id
- LEFT JOIN items replacement ON replacement.id=decision.replacement
+ LEFT JOIN publicItems replacement ON replacement.id=decision.replacement
  LEFT JOIN recognition_current fix ON fix.replacement=e.id
- LEFT JOIN items former ON former.id=fix.item
- CROSS JOIN summary s
+ LEFT JOIN publicItems former ON former.id=fix.item
  ORDER BY e.created DESC,e.id DESC`
 
 // A matching name is a lead, including a reported former name on either side.
@@ -149,13 +152,19 @@ export async function record(ctx, question, { subject = '', before = '', queue, 
   check(typeof subject === 'string' && (!subject || id.test(subject)), 'Invalid observation.')
   check(typeof before === 'string' && (!before || /^\d{1,15}-[a-f0-9]{32}$/.test(before)), 'Invalid cursor.')
   const [time, key] = before.split('-')
-  const rows = await all(ledger, question, subject, time ? +time : Number.MAX_SAFE_INTEGER, key || '')
+  const [summary, ...sections] = await ctx.env.DB.batch([
+    ctx.q(countsSQL, question, subject),
+    ctx.q(sectionSQL(historySQL), question, subject, time ? +time : Number.MAX_SAFE_INTEGER, key || ''),
+    ctx.q(sectionSQL(claimsSQL), question, subject),
+    ctx.q(sectionSQL(concernsSQL), question, subject),
+  ])
+  const rows = sections.flatMap((result) => result.results)
   if (!rows.length) return null
-  const { contributions, contributors, citations, disputes, statements, challenges } = rows[0]
+  const { contributions, contributors, citations, disputes, statements, challenges } = summary.results[0]
   const selected = (name) =>
     rows
       .filter((r) => r.section === name)
-      .map(({ section, contributions, contributors, citations, disputes, statements, challenges, ...r }) => {
+      .map(({ section, ...r }) => {
         if (r.confidence) {
           r.evidence = evidenceStatus(r)
           delete r.countReason
