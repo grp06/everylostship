@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import { issuePointer, issueInstructions } from '../worker/campaign-issues.js'
 import slips from '../worker/campaign-issues.json' with { type: 'json' }
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { loadBrief } from '../worker/campaign-brief.js'
 import { environment } from './campaign-kit.js'
 
@@ -20,7 +20,7 @@ const row = () => {
 }
 
 test('the public register leads to a newspaper month without a claim or a second publication', async (t) => {
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   t.after(() => index.db.close())
   const ctx = { env: { DOCUMENT_INDEX: index.binding }, check: assert.ok }
   const lines = row()
@@ -84,7 +84,7 @@ test('the public register leads to a newspaper month without a claim or a second
   )
 })
 test('pin exactly one public subject in the original edition and suppress drift and malformed dates', async (t) => {
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   t.after(() => index.db.close())
   const ctx = { env: { DOCUMENT_INDEX: index.binding }, check: assert.ok }
   const subject = await loadBrief(ctx, id)

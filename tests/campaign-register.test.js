@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { loadBrief } from '../worker/campaign-brief.js'
 import { registerPointer } from '../worker/campaign-register.js'
 import tables from '../worker/campaign-tables.json' with { type: 'json' }
@@ -12,7 +12,7 @@ import { environment } from './campaign-kit.js'
 
 const id = 'gap-attainment-1920-e9df21c59678'
 test('read the labeled column of one licensed edition, keep the physical inventory private', async (t) => {
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   t.after(() => index.db.close())
   const ctx = { env: { DOCUMENT_INDEX: index.binding }, check: assert.ok }
   const total = { ie: 0, ns: 0 }

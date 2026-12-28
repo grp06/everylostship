@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { loadBrief } from '../worker/campaign-brief.js'
 import index from '../worker/campaign-inventory.json' with { type: 'json' }
 import { inventoryPointer, inventoryInstructions } from '../worker/campaign-inventory.js'
@@ -14,7 +14,7 @@ test('an inventory hit locates a printed page, without releasing sites, events o
     createHash('sha256').update(readFileSync('public/data/wiki.csv.gz')).digest('hex'),
     index.catalog,
   )
-  const cache = openIndex('index.sqlite')
+  const cache = campaignIndex()
   t.after(() => cache.db.close())
   const ctx = { env: { DOCUMENT_INDEX: cache.binding }, check: assert.ok }
   const entries = Object.entries(index.rows)

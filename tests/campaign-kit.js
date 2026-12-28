@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { verifyCampaign } from '../ops/campaign-audit.mjs'
 import { readFileSync } from 'node:fs'
 import app from '../worker/release.js'
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { fixture, request, seed } from './staging-fixture.js'
 
 // Real HTTP and both database bindings. Only upstream article bodies are supplied
@@ -19,7 +19,7 @@ export const estimate = 'https://www.noaa.gov/articles/a-loss'
 
 export async function environment(t) {
   const env = fixture()
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   env.DOCUMENT_INDEX = index.binding
   const db = env.DB.db
   const rows = (sql, ...args) => db.prepare(sql).all(...args)

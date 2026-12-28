@@ -1,18 +1,19 @@
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { pageHint } from '../worker/campaign-returns.js'
 import { loadBrief, issueSummary } from '../worker/campaign-brief.js'
 import { printedDay, agree } from '../research/campaign/returns.mjs'
 import data from '../worker/campaign-returns.json' with { type: 'json' }
 import { environment, cohort } from './campaign-kit.js'
-import { sets } from '../research/campaign/returns-sample.mjs'
+import { returnSets } from '../research/campaign/return-sets.mjs'
 
 test('one pinned document and one row for every lookup, no wrong ship, volume or edition fallback', async (t) => {
-  const db = openIndex('index.sqlite')
+  const db = campaignIndex()
   t.after(() => db.db.close())
   const ctx = { env: { DOCUMENT_INDEX: db.binding }, check: assert.ok }
+  const sets = returnSets(db.db)
   const made = new Map()
   const counts = { located: 0, day: 0, table: 0, tons: 0, broad: 0, comparison: 0, different: 0 }
   for (const [id, table] of Object.entries(sets)) {

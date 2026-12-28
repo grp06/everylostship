@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { openIndex } from '../research/documents/local.js'
+import { campaignIndex } from './campaign-index.js'
 import { loadBrief } from '../worker/campaign-brief.js'
 import { listPointer, newsInstructions } from '../worker/campaign-news.js'
 import nearby from '../worker/campaign-areas.json' with { type: 'json' }
@@ -10,7 +10,7 @@ import { environment } from './campaign-kit.js'
 
 const key = 'gap-clovelly-1926-059702ebf5b1'
 test('each paper lookup belongs to exactly one row and the current list revision', async (t) => {
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   t.after(() => index.db.close())
   const ctx = { env: { DOCUMENT_INDEX: index.binding }, check: assert.ok },
     seen = new Set()
@@ -124,7 +124,7 @@ test('regional pointers fail closed on table drift or a label outside the approv
     assert.match(prep, /^(?:off|near|at|in|on|outside|close to|north of|south of|east of|west of)$/)
     assert.ok(['literal', 'qualifier', 'water', 'coast'].includes(how))
   }
-  const index = openIndex('index.sqlite')
+  const index = campaignIndex()
   t.after(() => index.db.close())
   const ctx = { env: { DOCUMENT_INDEX: index.binding }, check: assert.ok }
   const b = await loadBrief(ctx, key)
