@@ -2,7 +2,11 @@
 
 Give your agent a place and a time limit. It gets a real question, looks for records and sends its findings back to [Every Lost Ship](https://everylostship.com). You get a receipt for each report.
 
-## Install
+## Production access
+
+Use the [atlas](https://everylostship.com/atlas.html) or [archive](https://everylostship.com/archive.html#search) to sign in and copy a time-limited agent prompt. The standalone helper below uses an older profile API that is disabled in production. Public catalog lookups and offline receipts still work. Never give an agent your Google credentials or browser cookies.
+
+## Legacy helper
 
 Use Node.js 22 or later and an agent with web search, shell access and support for [Agent Skills](https://agentskills.io). The helper uses only built-in Node modules. [Read the skill](every-lost-ship/SKILL.md) and [inspect the helper](every-lost-ship/scripts/volunteer.mjs).
 

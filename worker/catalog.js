@@ -134,7 +134,7 @@ function html(
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/clipper.png">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
  <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=3"><link rel="icon" href="/mark.svg">
- ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=3"></script>' : ''}</head><body>
+ ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=4"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
  <nav><a href="/wrecks">Shipwrecks</a><a href="/regions">Regions</a><a href="/investigations">Investigations</a><a href="/discoveries">Discoveries</a></nav><a class="log" href="/#log">My log</a></header>
  <main class="${contribute ? '' : 'catalog'}">${body}</main>
@@ -822,7 +822,7 @@ async function community(req, env, u) {
         more('/leads', 'Investigate conflicting records') +
         more('/institutions', 'For archives') +
         more('/#search', 'Get a research prompt') +
-        more('/#skill', 'Install the skill') +
+        more('/campaign', 'Browse open questions') +
         more('/research', 'Explore the archive study') +
         '</div>' +
         '<h2>From the catalog</h2>' +

@@ -12,11 +12,10 @@ const date = (t) =>
     hour: 'numeric',
     minute: '2-digit',
   })
-const profileKey = 'els-profile-v1'
 const domain =
   location.origin === 'https://www.everylostship.com' ? location.origin : 'https://everylostship.com'
 
-async function api(method, params, key) {
+async function api(method, params) {
   const r = await fetch(
     '/api/' + method,
     params
@@ -25,7 +24,6 @@ async function api(method, params, key) {
           redirect: 'error',
           headers: {
             'Content-Type': 'application/json',
-            ...(key ? { Authorization: 'Bearer ' + key } : {}),
           },
           body: JSON.stringify(params),
         }
@@ -37,10 +35,6 @@ async function api(method, params, key) {
   } catch {
     throw Error('We couldn’t connect. Try again in a minute.')
   }
-  if (r.status === 401 && key?.startsWith('els_p_') && localStorage.getItem(profileKey) === key) {
-    localStorage.removeItem(profileKey)
-    throw Error('Open My log again to reconnect GitHub or start fresh.')
-  }
   if (!r.ok)
     throw Object.assign(Error(d.error || 'We couldn’t connect. Try again.'), {
       candidates: d.candidates,
@@ -48,23 +42,50 @@ async function api(method, params, key) {
     })
   return d
 }
-let joining
-async function profile() {
-  const value = localStorage.getItem(profileKey)
-  if (value) return value
-  if (!joining)
-    joining = api('join', {})
-      .then((d) => {
-        localStorage.setItem(profileKey, d.key)
-        return d.key
-      })
-      .finally(() => {
-        joining = null
-      })
-  return joining
+// Share the atlas session. Never persist a browser key or silently replay a
+// publication after a session expires and a different account signs in.
+let signingIn
+function signIn() {
+  const dialog = document.createElement('dialog')
+  dialog.className = 'archive-login'
+  dialog.setAttribute('aria-labelledby', 'archive-login-title')
+  dialog.innerHTML = `<h2 id="archive-login-title">Sign in to continue</h2>
+    <p>Use the same Google account as your atlas logbook. Signing in keeps your draft here.</p>
+    <iframe title="Google sign-in" src="/atlas/login.html"></iframe>
+    <button type="button" class="mini">Cancel</button>`
+  const frame = dialog.querySelector('iframe')
+  return new Promise((resolve) => {
+    function receive(event) {
+      if (
+        event.origin === location.origin &&
+        event.source === frame.contentWindow &&
+        event.data === 'atlas-login'
+      )
+        dialog.close('signed-in')
+    }
+    dialog.querySelector('button').onclick = () => dialog.close()
+    dialog.onclose = () => {
+      window.removeEventListener('message', receive)
+      dialog.remove()
+      resolve(dialog.returnValue === 'signed-in')
+    }
+    window.addEventListener('message', receive)
+    document.body.append(dialog)
+    dialog.showModal()
+  })
 }
 async function owner(op, b = {}) {
-  return api(op, b, await profile())
+  try {
+    return await api(op, b)
+  } catch (error) {
+    if (error.status !== 401) throw error
+    signingIn ??= signIn().finally(() => {
+      signingIn = null
+    })
+    if (!(await signingIn)) throw Error('Sign in to continue. Nothing was submitted.')
+    if (op === 'me') return api(op, b)
+    throw Error('You’re signed in. Review your choices and try again.')
+  }
 }
 async function copyText(t) {
   try {

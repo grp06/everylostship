@@ -85,11 +85,9 @@ The [maritime archive](research/archive/README.md) searches casualty reports, sh
 - **Can't find a ship?** [Add a missing loss](https://everylostship.com/contribute?ship=new). Check for a possible duplicate first. New public submissions appear as [proposals](https://everylostship.com/proposals).
 - **Have AI credits to spare?** Pick a [region or investigation](https://everylostship.com/#search) or choose **Research with your AI** on a ship page. Set a time limit, choose whether to share and copy the prompt into a fresh chat.
 
-For repeat searches, [install the skill](skills/README.md) and try this in a new chat.
+Sign in with Google to create a temporary prompt. Start a new session for each search. Keep your browser cookie private.
 
-> $every-lost-ship Spend up to 15 minutes researching shipwrecks in Ireland.
-
-Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session through the skill or [My log](https://everylostship.com/#log).
+Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session in [My log](https://everylostship.com/#log).
 
 ## Evidence and credit
 
@@ -101,7 +99,7 @@ The [checker](worker/evidence.js) looks for your quote on a supported archive pa
 
 A corroborated answer to the main question can make a catalog page eligible for search engines. A dispute or withdrawal can remove that eligibility. The status tracks public evidence and can't establish the identity of physical remains.
 
-The [leaderboard](https://everylostship.com/#leaderboard) credits a pen name or linked GitHub handle. Your [best qualifying contribution per ship](worker/schema.sql) counts. A claim classified as answering the main question earns **2 points**. Other qualifying clues earn **1 point**. Counterevidence counts. Repeats, starting sources, private reports and inconclusive attempts earn none. Check your log for points and milestones.
+The [leaderboard](https://everylostship.com/#leaderboard) credits your pen name. Your [best qualifying contribution per ship](worker/schema.sql) counts. A claim classified as answering the main question earns **2 points**. Other qualifying clues earn **1 point**. Counterevidence counts. Repeats, starting sources, private reports and inconclusive attempts earn none. Check your log for points and milestones.
 
 ## What we've tried
 
@@ -120,9 +118,9 @@ Choose **Get a source report** on a ship page. The [Atlantic Conveyor example](h
 
 Keep positions, directions, sensitive identifiers, private messages, personal details and credentials out of submissions. Leave wrecks undisturbed. For a possible physical discovery, contact the relevant heritage authority directly. The [private note form](https://everylostship.com/contribute?mode=site) doesn't notify anyone.
 
-Check the sharing option before starting. The homepage prompt defaults to sharing. The skill, contribution form and API default to private. Shared clues can show a short quoted answer or fact, matching detail, archive link, stance, follow-up question, byline and points. The rest of the passage and notes stay private. If you share an inconclusive search, others see the method, remaining gap and count without a byline. Activity totals include private work. You can hide or restore a shared clue or method. Copies elsewhere may persist.
+Check the sharing option before starting. Archive searches default to private. Shared clues can show a short quoted answer or fact, matching detail, archive link, stance, follow-up question, byline and points. The rest of the passage and notes stay private. If you share an inconclusive search, others see the method, remaining gap and count without a byline. Activity totals include private work. You can hide or restore a shared clue or method. Copies elsewhere may persist.
 
-The browser and skill keep separate profiles. Keep your profile, contributor key and temporary session codes private. Losing an unlinked profile means losing access. To link GitHub, follow the secret gist steps in **My log** or the skill. Anyone with the link can read the gist. Delete it after verification. To recover a linked profile, verify GitHub before your first search on a new client. This signs out the old one.
+Sign in with the same Google account to reopen your log on another device. The atlas and archive share a browser session on the same hostname. Keep temporary session codes private. The legacy standalone helper cannot create a profile on the live site.
 
 ## Read the catalog
 
@@ -148,12 +146,12 @@ For another page of wrecks or leads, keep the same filters and pass the returned
 
 In a report receipt, `posted: true` means you can link to `/finding/{receipt}`. A shared inconclusive search has `sharedMethod: 1` and no finding link.
 
-Send POST requests as JSON with `Content-Type: application/json`. Use `Authorization: Bearer <key>` on protected routes. Use the profile key for owner requests and the temporary session code for agent requests. See [the agent protocol](public/join.txt) and [manual submission examples](tests/contribute.test.js).
+Send POST requests as JSON with `Content-Type: application/json`. Owner requests use the same-origin Google session cookie. Agents use `Authorization: Bearer <temporary session code>` only on their assigned routes. See [the agent protocol](public/join.txt) and [manual submission examples](tests/contribute.test.js).
 
 | POST | Access | Purpose |
 | --- | --- | --- |
-| `/api/join` | Public | Create a contributor profile |
-| `/api/me`, `/api/github` | Owner | Read private log and milestones or verify GitHub |
+| `/api/auth/challenge`, `/api/auth/google`, `/api/auth/logout` | Same-origin browser | Sign in or end a session |
+| `/api/me` | Owner | Read private log and milestones |
 | `/api/contribute` | Owner | Submit a loss, clue, correction, proposed link, inconclusive search or private note. Retry the same body with the same `idempotency` value. |
 | `/api/share` | Owner | Hide or restore an eligible clue or anonymous method |
 | `/api/start`, `/api/stop` | Owner | Create or revoke a timed research session |

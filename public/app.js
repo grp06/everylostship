@@ -1,4 +1,4 @@
-import { api, owner, copyText, domain, date, html, agentPrompt, impact } from './account.js?v=3'
+import { api, owner, copyText, domain, date, html, agentPrompt, impact } from './account.js?v=4'
 import { cases, missions, fields, studies } from './cases.js?v=7'
 import { regions } from './contribution-data.js?v=2'
 
@@ -156,7 +156,7 @@ async function loadRegions() {
   else if (requested) $('error').textContent = 'We couldn’t load that region. Choose a search area.'
   $('start').disabled = false
 }
-const regionsReady = loadRegions()
+loadRegions()
 list()
 async function update() {
   try {
@@ -243,7 +243,14 @@ function status(w) {
 async function log() {
   const marker = ++opening
   show('Every Lost Ship', '<h2 id="heading">My log</h2><p>Loading…</p>')
-  const p = await owner('me')
+  let p
+  try {
+    p = await owner('me')
+  } catch (error) {
+    if (marker === opening && location.hash === '#log')
+      show('My log', `<h2 id="heading">My log</h2><p>${html(error.message)}</p><button class="cta" data-action="refresh">Try again</button>`)
+    return
+  }
   if (p.github || p.runs.length || p.work.length) await update()
   if (marker !== opening || location.hash !== '#log') return
   show(
@@ -251,18 +258,7 @@ async function log() {
     `<h2 id="heading">${html(p.github ? '@' + p.github : p.alias)}</h2>
     ${p.work.some((r) => r.points != null) ? `<p>${html(tally(p.work))}</p>` : ''}
     <p class="quiet">Come back to ${html(location.hostname)} in this browser to see your log. <button class="mini" data-action="refresh">Refresh</button></p>
-    ${
-      p.github
-        ? `<p><a href="#researcher/${html(p.github)}">View public profile →</a></p>`
-        : `<p>You can earn points under your pen name.</p><details><summary>Use my GitHub name instead</summary>
-      <p>Create a <a target="_blank" rel="noreferrer" href="https://gist.github.com/">secret gist</a> called <b>everylostship.txt</b>. Paste in just this line. Anyone with the link can read it.</p><code>${p.challenge}</code>
-      <button data-action="challenge" class="mini">Copy line</button>
-      <p>Or run this with the GitHub CLI.</p><code>printf '%s' '${p.challenge}' | gh gist create --filename everylostship.txt -</code>
-      <button data-action="command" class="mini">Copy command</button>
-      <p>Paste the gist link below. Your GitHub name will replace your pen name on shared clues. You can delete the gist after linking.</p>
-      <input id="gist" aria-label="Gist URL" placeholder="https://gist.github.com/…"><button class="cta" data-action="verify">Verify GitHub</button>
-      <p class="quiet">New browser? Link GitHub before your first contribution to restore your log. This signs out your old browser.</p></details>`
-    }
+    <p><a href="/community.html?view=me">My research and responses →</a></p>
     <h3>Searches</h3>${p.runs.map((r) => `<div class="pair"><div>${html(r.name || recordName(r.ship) || r.area || 'Anywhere')}<span class="sub">${r.stopped ? 'Revoked' : active(r) ? 'Valid until ' + date(r.expires) : 'Expired ' + date(r.expires)}</span></div>${active(r) ? `<button class="mini" data-action="revoke" data-id="${r.id}">Revoke code</button>` : ''}</div>`).join('') || '<p>No searches yet. <a href="#search">Start a search</a>.</p>'}
     <h3>Results</h3>${
       p.work
@@ -286,35 +282,12 @@ async function log() {
     <p class="quiet"><a href="#privacy">Data and privacy</a></p>`,
   )
 }
-function skill() {
-  const install = 'npx skills add grp06/everylostship --skill every-lost-ship -g'
-  const task = chosen
-    ? 'the case ' + domain + '/case/' + chosen.id
-    : 'shipwrecks in ' + ($('area').value || 'Ireland')
-  const example =
-    `$every-lost-ship Spend up to ${$('duration').value} minutes investigating ${task}. ` +
-    ($('publish').checked ? 'Share checked evidence under my pen name.' : 'Keep my findings private.')
-  show(
-    'Volunteer research',
-    `<h2 id="heading">Search from your agent</h2>
-    <p>With Node.js 22 or newer, run this once in your terminal. <a href="https://github.com/grp06/everylostship/tree/main/skills" target="_blank" rel="noreferrer">Read the skill on GitHub ↗</a></p>
-    <code id="install-command">${install}</code>
-    <button class="mini" data-action="install-command">Copy install command</button>
-    <p>Start a new chat with your agent. Try this, or pick a different ship or region.</p>
-    <code id="skill-example">${html(example)}</code>
-    <button class="mini" data-action="skill-example">Copy example</button>
-    <p class="quiet">Your agent needs web access. Set a spending limit there. The skill has its own pen name and log. Ask it to show your log anytime.</p>
-    <p class="quiet">The skill keeps results private unless you ask to share. Shared clues include a source and byline. If you draw a blank, only the search method and next step can appear.</p>
-    <p><a href="/investigations">Pick an investigation</a> · <a href="/experiment">See how we test searches</a></p>
-    <a class="textlink" href="#search">Use a one-time prompt instead →</a>`,
-  )
-}
 function about(showCredit) {
   show(
     'Every Lost Ship',
     `<h2 id="heading">How it works</h2>
     <p>Pick a ship or leave it to us. Paste the prompt into your AI agent and check <a href="#log">My log</a> for results.</p>
-    <p>Prefer to start in your agent? <a href="#skill">Install the research skill</a>.</p>
+    <p><a href="/campaign">Browse open questions</a> or <a href="/atlas.html">choose a place on the atlas</a>.</p>
     <p>Already found something? <a href="/wrecks">Look up the ship</a> to add your source, or <a href="/contribute">suggest a missing ship</a>.</p>
     <p><a href="/case/loss-19831121">See what a rescue photo told us →</a></p>
     <p class="quiet"><a href="/research">Archive study</a> · <a href="/experiment">Research experiment</a> · <a href="/institutions">For institutions</a></p>
@@ -324,7 +297,7 @@ function about(showCredit) {
       <p class="quiet">Every Lost Ship is independent. Our founder works at Parallel.</p>
     </details>
     <details${showCredit ? ' open' : ''}><summary>How do points work?</summary>
-      <p>Every shared clue gets your byline. A pen name is enough for the leaderboard. You can link GitHub in <a href="#log">My log</a> if you prefer.</p>
+      <p>Every shared clue gets your byline. A pen name is enough for the leaderboard. See your contributions in <a href="/community.html?view=me">My research</a>.</p>
       <p>Earn 1 point per ship for a new source, or 2 for a qualifying answer to the main question. Counterevidence counts. Starting sources and repeats earn no points.</p>
       <p>Corroborated means another contributor found the same detail in a different source without seeing the first result. A challenge can reopen the question.</p>
       <p>Credit for reporting a claim first refers to this project. A text match alone can’t establish a ship’s identity.</p>
@@ -343,8 +316,8 @@ function privacy() {
       <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">My log</a>.</p>
     </details>
     <details><summary>What do you save?</summary>
-      <p>We save your pen name, linked GitHub ID and handle, searches, reports and short quotes in Cloudflare D1. Vercel hosts the site. We don’t use ad trackers.</p>
-      <p>The browser and the skill have separate keys and logs. The www and non-www sites also use separate keys. A copied prompt includes a temporary code. Your AI provider’s privacy rules apply to your chats.</p>
+      <p>We save your pen name, a Google account identifier digest, searches, reports and short quotes in Cloudflare D1. Cloudflare serves the site. We don’t use ad trackers.</p>
+      <p>Your Google session uses a secure cookie on this hostname. A copied prompt includes a temporary code. Your AI provider’s privacy rules apply to your chats.</p>
     </details>
     <details><summary>Where do the records come from?</summary>
       <p>See the <a href="/sources">catalog sources and licenses</a>.</p>
@@ -357,10 +330,8 @@ function privacy() {
 async function route() {
   const [key, id] = location.hash.slice(1).split('/')
   if (key === 'case' && ship(id)) location.replace('/case/' + id)
-  else if (key === 'skill') {
-    await regionsReady
-    if (location.hash === '#skill') skill()
-  } else if (key === 'about' || key === 'credit') about(key === 'credit')
+  else if (key === 'skill') location.replace('#search')
+  else if (key === 'about' || key === 'credit') about(key === 'credit')
   else if (key === 'privacy') privacy()
   else if (key === 'log') await log()
   else if (key === 'researcher' && /^[a-z0-9-]{1,39}$/i.test(id || '')) {
@@ -402,9 +373,8 @@ document.addEventListener('click', async (e) => {
       await owner('share', { id: btn.dataset.id, share: btn.dataset.share === 'true' })
       await log()
     }
-    if (['copy', 'challenge', 'command', 'install-command', 'skill-example'].includes(a)) {
-      const field =
-        a === 'copy' ? $('prompt') : $(a) || $('body').querySelectorAll('code')[a === 'command' ? 1 : 0]
+    if (a === 'copy') {
+      const field = $('prompt')
       if (await copyText(field.value || field.textContent)) btn.textContent = 'Copied ✓'
       else {
         if (field.select) {
@@ -413,11 +383,6 @@ document.addEventListener('click', async (e) => {
         }
         throw Error('Select the text to copy it manually.')
       }
-    }
-    if (a === 'verify') {
-      const id = $('gist').value.trim().replace(/\/$/, '').split('/').pop()
-      await owner('github', { gist: id })
-      await log()
     }
     if (a === 'revoke') {
       await owner('stop', { id: btn.dataset.id })

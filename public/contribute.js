@@ -1,5 +1,5 @@
 import { regions } from './contribution-data.js?v=2'
-import { api, owner, copyText, date, html, agentPrompt, impact } from './account.js?v=3'
+import { api, owner, copyText, date, html, agentPrompt, impact } from './account.js?v=4'
 import { fields, gaps } from './cases.js?v=7'
 
 const $ = (id) => document.getElementById(id)
@@ -152,7 +152,7 @@ function agentForm() {
     <p class="hint">If you share an inconclusive search, only the method and next step appear.</p>
     <p class="hint">You’ll use your own AI account. Set a spending limit there. We only limit how long the code works.</p>
     <button>Copy prompt</button>
-    <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/#skill">Install the skill for future searches</a></p>`
+    <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/campaign">Browse open questions</a></p>`
 }
 
 function privateForm() {
@@ -477,7 +477,7 @@ async function save() {
       ${sharedMethod ? `<p>Your notes stay private. <a href="${html(recordPath(ship))}">Return to the ship →</a></p>` : response.posted ? publicResult(response) : `<p>${privateReason(response)}</p>`}
       ${revise ? '<button id="revise">Try another passage</button>' : ''}
       <p class="receipt">Receipt · ${html(response.receipt)}</p>
-      <p><a href="/#log">Open My log</a> to see your notes${response.posted ? ', hide your clue or link GitHub' : ''}.</p>`
+      <p><a href="/#log">Open My log</a> to see your notes${response.posted ? ' or hide your clue' : ''}.</p>`
     if (revise) {
       $('revise').onclick = () => {
         requestID = null

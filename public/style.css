@@ -1026,3 +1026,17 @@ figure img {
     font-size: 15px;
   }
 }
+
+dialog.archive-login {
+  width: min(396px, 94vw);
+  padding: 24px;
+}
+.archive-login h2 {
+  margin-top: 0;
+}
+.archive-login iframe {
+  display: block;
+  width: 100%;
+  height: 76px;
+  border: 0;
+}
