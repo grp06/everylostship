@@ -1,0 +1,69 @@
+
+@font-face{font-family:Atlas;src:url(f4.ttf);font-weight:600}
+@font-face{font-family:Atlas;src:url(f5.ttf);font-weight:700}
+@font-face{font-family:Sans;src:url(f2.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#172e3d;--accent:#b6381d;--paper:#fff6df;--border:1px solid #6c644b;--shadow:0 2px 1px #23362d40,0 6px 18px #14353c22}
+body{background:#82cfda;color:var(--ink);margin:0;font:15px/1.4 Sans,Arial;overflow:hidden}
+button,input{font:inherit;color:inherit;border:none;background:none}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #d55223;outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){background-color:#8f532712}
+#map,#scene,#splash{position:fixed;inset:0}
+#map{overflow:hidden;cursor:grab}
+.maplibregl-canvas-container:active{cursor:grabbing}
+#scene{pointer-events:none;overflow:hidden}
+#paint{position:absolute;transform-origin:0 0}
+#paper{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.28}
+.paper{border-radius:9px;box-shadow:var(--shadow);background:var(--paper);border:var(--border)}
+.place{position:absolute;top:24px;left:24px;overflow:hidden;width:324px}
+#where{display:flex;align-items:center;gap:13px;text-align:left;padding:11px 17px 11px 10px;width:100%}
+#where>div{flex:1;min-width:0}
+#where svg:last-child{flex:none;border-left:1px solid #afa58a;padding-left:15px;width:38px;height:30px}
+h1,h2,p{margin:0}
+h1{font:600 25px/1.15 Atlas,Georgia;letter-spacing:-.8px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+small{font:12px Sans;letter-spacing:1.45px;text-transform:uppercase;color:#76533c;display:block;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rose{width:56px;height:56px;flex:none}
+#picker{padding:10px 12px 12px;border-top:1px solid #c8bfa6}
+#q{width:100%;background:#fffaf0;border:1px solid #c8b99c;border-radius:4px;padding:10px}
+#matches button{display:flex;width:100%;align-items:center;text-align:left;gap:8px;padding:9px 7px;border-bottom:1px solid #ddd2b7}
+#matches span{margin-left:auto;color:#796450;font-size:13px;white-space:nowrap}
+#matches{max-height:min(50vh,386px);overflow:auto}
+#matches p{padding:14px 4px}
+nav{display:flex;position:absolute;bottom:27px;left:50%;transform:translateX(-50%);padding:5px;align-items:center;white-space:nowrap;gap:1px}
+nav button{font-size:15px;letter-spacing:-.2px;padding:12px 17px;border-radius:5px}
+nav button[aria-current=true],nav button[aria-current=true]:hover{background:#15374b;color:#fff6dd}
+nav button[aria-current=true]::before{content:"";display:inline-block;background:#ffa076;width:7px;height:7px;border-radius:50%;vertical-align:2px;margin-right:9px}
+#zoom{position:absolute;top:24px;right:24px;overflow:hidden}
+#zoom button{width:48px;height:48px;display:grid;place-items:center}
+#zoom button+button{border-top:1px solid #b4a990}
+svg{display:block}
+#info{position:absolute;left:25px;bottom:25px;width:34px;height:34px;background:var(--paper);border:1px solid #847859;border-radius:50%;box-shadow:var(--shadow);font:italic bold 21px Georgia}
+#readout{position:absolute;bottom:25px;right:25px;text-align:right;color:#103644;font:12px Sans;text-shadow:0 0 3px #fff6df,0 0 4px #fff6df;pointer-events:none}
+#scale{margin:6px 0 0 auto;border:1.5px solid;border-top:none;height:6px;position:relative;filter:drop-shadow(0 1px 1px #fff)}
+#boat{position:absolute;width:156px;height:156px;will-change:transform;left:0;top:0}
+#boat img{position:absolute;width:100%;inset:0;transform-origin:50% 85%;animation:bob 5s ease-in-out infinite}
+#boat svg{position:absolute;width:200%;left:-82%;bottom:-23%}
+@keyframes bob{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1deg) translateY(1.5px)}}
+@media(prefers-reduced-motion:reduce){#boat img{animation:none}}
+dialog{background:var(--paper);color:var(--ink);padding:29px 30px;border:var(--border);border-radius:10px;width:min(430px,92vw)}
+dialog::backdrop{background:#17354755}
+dialog h2{font:600 28px Atlas}
+dialog p{margin:15px 0}
+dialog button{float:right;font-size:23px}
+a{color:#90412d}
+pre{white-space:pre-wrap;font:12px/1.4 monospace}
+#splash{display:grid;place-content:center;text-align:center;background:var(--paper);font:600 28px Atlas}
+#splash small{margin-top:10px}
+@media(max-width:1100px){#readout{display:none}nav button{padding:11px 13px;font-size:14px}}
+@media(max-width:820px){
+.place{left:14px;top:14px;width:min(305px,100vw - 88px)}.rose{width:44px;height:44px}h1{font-size:21px}
+#where{padding:10px;gap:8px}small{font-size:10px}
+#zoom{top:14px;right:14px}#zoom button{width:42px;height:44px}
+nav{width:calc(100vw - 24px);bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);padding:4px}
+nav button{font-size:14px;padding:10px 2px}
+nav button[aria-current=true]::before{display:none}#info{left:16px;bottom:116px}
+#boat{width:112px;height:112px}
+}
+@media(max-height:500px){#matches{max-height:36vh}nav{display:flex;overflow:auto;width:auto;max-width:calc(100vw - 115px);bottom:12px}nav button{padding:8px}#info{bottom:13px}}

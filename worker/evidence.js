@@ -222,6 +222,9 @@ async function annualPage(year, page) {
 
 // Exact documents, not an entire site or a visitor-selected destination.
 const articles = new Map([
+  ['https://www.wftv.com/news/local/barge-beached-brevard/287786756', 'WFTV'],
+  ['https://www.usatoday.com/story/news/2019/09/04/weird-things-washed-ashore-florida-beaches/2206120001', 'USA Today'],
+  ['https://professionalmariner.com/barge-carrying-navy-torpedo-shell-casings-dry-goods-runs-aground-near-port-canaveral', 'Professional Mariner'],
   [
     'https://24kurier.pl/aktualnosci/wiadomosci/mija-40-lat-od-zatoniecia-ms-busko-zdroj',
     'Kurier Szczeciński',
@@ -566,7 +569,7 @@ export async function inspect(b, task, previous) {
     return privateOnly('archive unavailable')
   }
   if (!body) return privateOnly('archive unavailable')
-  if (answer && !verbatim(body).includes(verbatim(b.excerpt))) return privateOnly('excerpt not found')
+  if ((answer || b.field === 'coast') && !verbatim(body).includes(verbatim(b.excerpt))) return privateOnly('excerpt not found')
   const context = ' ' + normalize(body) + ' '
   const index = context.indexOf(' ' + excerpt + ' ')
   if (index === -1) return privateOnly('excerpt not found')

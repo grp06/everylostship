@@ -1,0 +1,73 @@
+{
+  "cities": 70263,
+  "waters": 295,
+  "countriesAndTerritories": 245,
+  "citiesSource": {
+    "credit": "GeoNames cities5000, selected names and centers, normalized search terms",
+    "url": "https://download.geonames.org/export/dump/cities5000.zip",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "e4d835f9d42df18f796a4d8203264d576dc9fdd10d0a41d999744a82478c3156"
+  },
+  "watersSource": {
+    "credit": "Made with Natural Earth. Marine polygons 5.1.0, rounded and labeled.",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip",
+    "license": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "a2d3395904c41e718e02c3ec5bc988712164c524c236fad32d95d282ca303b2a"
+  },
+  "charts": {
+    "credit": "NOAA Office of Coast Survey, ENC Direct to GIS. Wreck point layers aggregated by Every Lost Ship.",
+    "url": "https://nauticalcharts.noaa.gov/learn/encdirect/",
+    "bands": [
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_approach/MapServer/39",
+        "band": "approach",
+        "features": 3259,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/approach.json",
+        "sha256": "6710ba0523c80d31ed6a5edde051fe1c1e7fa8e752cfae51e5f59752214145ea"
+      },
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer/36",
+        "band": "harbour",
+        "features": 8175,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/harbour.json",
+        "sha256": "81046924a1853e919cf584289e7a68673f9f73d8b7ed3684d8326945f14c6f88"
+      },
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_coastal/MapServer/33",
+        "band": "coastal",
+        "features": 3790,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/coastal.json",
+        "sha256": "5275181f5bcf34df041ffa05ccaf6cde8b3df48d9c6df05011de7d7ae036d414"
+      },
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_general/MapServer/29",
+        "band": "general",
+        "features": 2205,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/general.json",
+        "sha256": "9e001115d8b344318db286f4f287fce276d7159f8071fc6307e413d90d8d628e"
+      },
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_overview/MapServer/24",
+        "band": "overview",
+        "features": 421,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/overview.json",
+        "sha256": "b439dd19bb08cb09bc59310719fa59fe49179578b89b55a684a2940e1bfde4fb"
+      },
+      {
+        "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_berthing/MapServer/21",
+        "band": "berthing",
+        "features": 21,
+        "retrieved": "2026-12-21",
+        "file": "/data/world/berthing.json",
+        "sha256": "3cbf2f190e1df3f9a0bc1dbd165c9b00a51975b3d502addcea05becb07bc0887"
+      }
+    ],
+    "schema": "Each cells row is south times four, west times four, feature count.",
+    "notice": "Quarter-degree cells. Scales overlap. Counts represent chart features, never unique vessels. Not for navigation."
+  }
+}

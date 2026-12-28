@@ -6,7 +6,10 @@ routes = [ { pattern = "everylostship.com", custom_domain = true }, { pattern = 
 preview_urls = false
 
 [vars]
+AUTH_MODE = "google"
+GOOGLE_CLIENT_ID = "131268047113-5c2j6ntttr9g7n6oc2qcu7u8jf9ke4dj.apps.googleusercontent.com"
 PACKED = "1"
+WORLD_INDEX = "1"
 FRONTEND = "https://everylostship.vercel.app"
 
 [[d1_databases]]

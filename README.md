@@ -1,5 +1,8 @@
 # Every Lost Ship
 
+> **Backend preview** See [DISCOVERY.md](DISCOVERY.md) before using these instructions. This checkout requires Google sessions for owner actions. The existing frontend, volunteer commands and anonymous onboarding described below belong to the earlier release. Run migrations in order and use a staging environment before switching over.
+
+
 [Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
 
 Every Lost Ship is an open catalog of shipwreck records. Look up a ship, compare accounts of what happened and help answer a question with your own research or your spare AI credits.
@@ -106,7 +109,7 @@ To search a full [catalog build](catalog/README.md), run `CATALOG_FILE=/absolute
 
 Vercel serves `public/`. A Cloudflare Worker renders the catalog, serves the API and proxies static files. Both production hostnames use the same two D1 databases. The writable `DB` holds contributor accounts, sessions and evidence. The separate `CATALOG` holds the packed edition, with `PACKED = "1"` in [wrangler.toml](wrangler.toml).
 
-For a separate installation, replace production URLs, domain routes, database names and IDs, and set `FRONTEND` to your own Vercel origin. Check CLI accounts before deploying. Apply [worker/schema.sql](worker/schema.sql) to the research database before deploying. On an existing installation this refreshes the public views and preserves the underlying reports. Build and load the catalog separately using the [refresh instructions](catalog/README.md). Keep the Worker, frontend and data manifests on the same edition. The connected Vercel project deploys on push. Deploy the Worker separately with Wrangler.
+For a separate installation, replace production URLs, domain routes, database names and IDs, and set `FRONTEND` to your own Vercel origin. Check CLI accounts before deploying. Apply [worker/schema.sql](worker/schema.sql) followed by [worker/coast.sql](worker/coast.sql), [worker/research.sql](worker/research.sql), [worker/accounts.sql](worker/accounts.sql) and [worker/discovery.sql](worker/discovery.sql) to the research database before deploying. See the [local notebook pilot](COAST.md) for API details, the offline demo and the release checklist. On an existing installation this refreshes the public views and preserves the underlying reports. Build and load the catalog separately using the [refresh instructions](catalog/README.md). Keep the Worker, frontend and data manifests on the same edition. The connected Vercel project deploys on push. Deploy the Worker separately with Wrangler.
 
 [Contributing](CONTRIBUTING.md) · [Credits and data licenses](CREDITS.md) · [Apache 2.0 software license](LICENSE)
 
