@@ -1,16 +1,26 @@
 name = "everylostship"
-main = "worker/index.js"
+main = "worker/production.js"
 compatibility_date = "2026-05-01"
 workers_dev = false
 routes = [ { pattern = "everylostship.com", custom_domain = true }, { pattern = "www.everylostship.com", custom_domain = true } ]
 preview_urls = false
+
+[assets]
+directory = ".production/assets"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[triggers]
+crons = ["17 3 * * *"]
 
 [vars]
 AUTH_MODE = "google"
 GOOGLE_CLIENT_ID = "131268047113-5c2j6ntttr9g7n6oc2qcu7u8jf9ke4dj.apps.googleusercontent.com"
 PACKED = "1"
 WORLD_INDEX = "1"
-FRONTEND = "https://everylostship.vercel.app"
+WORLD_TOTALS = "1"
+PARALLEL_DAILY_LIMIT = "0"
 
 [[d1_databases]]
 binding = "DB"
@@ -24,5 +34,10 @@ simple = { limit = 60, period = 60 }
 
 [[d1_databases]]
 binding = "CATALOG"
-database_name = "everylostship-catalog-v2"
-database_id = "c2ff5348-0cde-43ed-9c53-bf1d0ef383ab"
+database_name = "everylostship-catalog-v3"
+database_id = "706c366d-c2d9-444a-a52c-084d24289ae0"
+
+[[d1_databases]]
+binding = "DOCUMENT_INDEX"
+database_name = "everylostship-library-5874d9ce"
+database_id = "8f2f1705-1125-4c82-b9a5-ed0f47015a8d"

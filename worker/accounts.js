@@ -93,15 +93,16 @@ export async function account(ctx) {
   )
   const subject = await digest('google:' + claims.sub)
   let role
-  if (env.STAGING_HOST) {
+  if (env.STAGING_HOST || env.ADMIN_EMAIL) {
     const email = typeof claims.email === 'string' && claims.email.toLowerCase()
-    role = email === env.ADMIN_EMAIL?.toLowerCase() ? 'operator' : 'reader'
+    const operator = claims.email_verified === true && email && email === env.ADMIN_EMAIL?.toLowerCase()
+    role = operator ? 'operator' : env.STAGING_HOST ? 'reader' : undefined
     const allowed = (env.ACCESS_EMAILS || '')
       .toLowerCase()
       .split(',')
       .map((s) => s.trim())
     check(
-      claims.email_verified === true && email && (role === 'operator' || allowed.includes(email)),
+      !env.STAGING_HOST || (claims.email_verified === true && email && (operator || allowed.includes(email))),
       'Private preview.',
       403,
     )

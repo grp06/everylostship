@@ -39,7 +39,7 @@ const fold = (s) =>
 // Archive assets can only be opened inside the Worker. Authenticate the shard name too.
 async function asset(env, name) {
   if (env.localGuide) return env.localGuide(name)
-  const res = await env.ASSETS.fetch('https://' + env.STAGING_HOST + '/guide/' + name + '.bin')
+  const res = await (env.GUIDE || env.ASSETS).fetch('https://' + (env.STAGING_HOST || 'everylostship.com') + '/guide/' + name + '.bin')
   if (!res.ok) throw Error('Archive unavailable')
   const bytes = new Uint8Array(await res.arrayBuffer())
   const key = await crypto.subtle.importKey(
