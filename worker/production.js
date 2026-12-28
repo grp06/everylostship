@@ -103,6 +103,13 @@ export default {
           console.error('Aggregate update failed'),
         ),
       )
+    // Prevent edge HTML rewrites from adding third-party scripts, including in
+    // the sign-in frame. Preserve private/no-store and the existing CSP.
+    const cache = response.headers.get('cache-control') || ''
+    if (/^text\/html\b/i.test(response.headers.get('content-type') || '') && !/\bno-transform\b/i.test(cache)) {
+      response = new Response(response.body, response)
+      response.headers.append('Cache-Control', 'no-transform')
+    }
     return response
   },
   async scheduled(event, env, ctx) {

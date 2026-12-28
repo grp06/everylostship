@@ -49,6 +49,18 @@ test('Public site serves the atlas and denies raw shards, private assets and sta
   assert.equal(await status('/', { ...e, STAGING_HOST: 'private' }), 503)
   assert.equal(await status('/', { ...e, DOCUMENT_INDEX: undefined }), 503)
 })
+test('Prevent provider HTML injection without weakening sign-in or public page policies', async () => {
+  const e = production()
+  e.ASSETS.fetch = () => new Response('<html></html>', { headers: { 'content-type': 'text/html' } })
+  for (const path of ['/atlas/login.html', '/community.html', '/campaign']) {
+    const response = await app.fetch(request(path), e)
+    assert.equal(response.status, 200)
+    const cache = response.headers.get('cache-control')
+    assert.equal(cache.match(/no-transform/g).length, 1)
+    if (path === '/atlas/login.html') assert.match(cache, /no-store/)
+    assert.match(response.headers.get('content-security-policy'), /default-src 'self'/)
+  }
+})
 test('Public Google sign-in, private grant, sharing, withdrawal and verified operator gate', async (t) => {
   const e = production()
   const { publicKey, privateKey } = await generateKeyPair('RS256')
