@@ -1,0 +1,683 @@
+{
+  "cases": [
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q21",
+          "Wrecked, 483",
+          "date",
+          "first stranding",
+          "differs",
+          "The return has Flora Ross, 134 net tons, London to Leith, stranded on Holy Island. The day precedes the catalog date.",
+          "1890-11-06",
+          "casualty"
+        ],
+        [
+          "s284",
+          "F, sailing vessels, 504",
+          "identity",
+          "register candidate",
+          "possible",
+          "The 134-ton Flora Ross entry associates her with Inverkeithing and 1867. The register describes a vessel, without reporting this casualty.",
+          null,
+          null
+        ],
+        [
+          "l12",
+          "Holy Island, left column",
+          "name",
+          "spelling",
+          "differs",
+          "The rescue account calls the vessel Flower of Ross. Home port, London to Leith passage and unusual cargo agree in spite of the different name.",
+          "1890-11-06",
+          "observed"
+        ],
+        [
+          "l40",
+          "Holy Island, top left",
+          "journey",
+          "cargo",
+          "fits",
+          "Five aboard, cement and whiting, London to Leith. This repeats the February account in the same journal.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "Holy Island, 1 a.m.",
+          "date",
+          "service",
+          "context",
+          "The annual service entry falls after midnight. The date fits the rescue and need not be the day of impact.",
+          "1890-11-07",
+          "service"
+        ]
+      ],
+      "question": "Can an entry giving the vessel’s official number link the two spellings and date the first strand separately from the rescue?",
+      "slug": "flora-ross-1890-af74da533bea",
+      "state": "conflict",
+      "study": "november-1890",
+      "summary": "A London to Leith voyage and a cargo of whiting connect reports under two names. One source dates the stranding to the sixth. The lifeboat record crosses midnight.",
+      "vessel": "Flora Ross"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q21",
+          "Lost, 232",
+          "identity",
+          "surname",
+          "fits",
+          "The return prints the surname as Stonard. The return lists 140 net tons, coal and a voyage from Garston Dock to Donaghadee. The loss is in an unclassified section.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "s369",
+          "J, sailing vessels, 238",
+          "identity",
+          "official number",
+          "possible",
+          "The 140-ton entry gives official number 27763 and an 1859 build. Use the official number for the registry search, never the annual row number.",
+          null,
+          null
+        ],
+        [
+          "m",
+          "James Stonard, lifeboat paragraph",
+          "date",
+          "launch",
+          "context",
+          "The compilation puts the rescue of two survivors on the following morning. It also gives 27763. Trace its station reference before treating this as separate testimony.",
+          "1890-11-08",
+          "service"
+        ],
+        [
+          "m",
+          "James Stonard, Northern Whig",
+          "source",
+          "second-hand testimony",
+          "context",
+          "The compiler credits the Northern Whig of 15 and 20 November with accounts from the two survivors. Those original issues have yet to be examined.",
+          null,
+          null
+        ]
+      ],
+      "question": "Does the original station book give a launch on Saturday and identify the two people taken off the wreck?",
+      "slug": "james-stonard-1890-974f71e96375",
+      "state": "sequence",
+      "study": "november-1890",
+      "summary": "The loss date, a second lifeboat launch and the dates of the survivors’ statements answer different questions. The schooner and brigantine descriptions still need checking.",
+      "vessel": "James Stonard"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q21",
+          "Wrecked, 66",
+          "journey",
+          "ports",
+          "differs",
+          "The coal voyage is printed as Runcorn to Padstow. The same line describes stranding at Llanddulas. The catalog spells the destination differently.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "s506",
+          "O, sailing vessels, 63 to 65",
+          "identity",
+          "home port",
+          "fits",
+          "Of the three adjacent entries, only 65 matches both Padstow and 121 tons. The Plymouth and Jersey entries have different tonnages. Check against the original port books.",
+          null,
+          null
+        ],
+        [
+          "l19",
+          "Right column, shore awards",
+          "identity",
+          "home port",
+          "fits",
+          "The rescue account names Padstow as the home port. This is a port of registry lead, separate from the casualty locality.",
+          "1890-11-07",
+          "rescue"
+        ],
+        [
+          "l51",
+          "Awards, left column",
+          "status",
+          "rescue",
+          "fits",
+          "A later awards account describes four people rescued after repeated attempts from shore. It belongs to the same institutional record as the February notice.",
+          null,
+          null
+        ]
+      ],
+      "question": "Does the coal clearance at Runcorn give the official number for the Padstow vessel and the intended destination?",
+      "slug": "ocean-queen-1890-4ca9122da6c3",
+      "state": "identity",
+      "study": "november-1890",
+      "summary": "The register lists three sailing vessels under one name on one page. Tonnage and home port distinguish a much stronger candidate than the name alone.",
+      "vessel": "Ocean Queen"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q22",
+          "Wrecked, 651",
+          "journey",
+          "itinerary",
+          "differs",
+          "The return describes 134 net tons, coal and a Runcorn to Calstock passage. It records a stranding and wreck.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "l23",
+          "Orme’s Head, 11.20 a.m.",
+          "status",
+          "crew count",
+          "differs",
+          "The annual service count is five. The catalog says six rescued. Check the separate launch fatality under the station service rather than adding it to the ship’s crew.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l42",
+          "Orme’s Head, left column",
+          "journey",
+          "itinerary",
+          "differs",
+          "The account also gives five for the crew but names Plymouth as destination from Runcorn. Check for an intermediate or onward port.",
+          "1890-11-07",
+          "rescue"
+        ]
+      ],
+      "question": "Can a crew agreement or inquiry separate those on Planet from the people launching the rescue boat and establish the full route?",
+      "slug": "planet-1890-2536ba0b300f",
+      "state": "conflict",
+      "study": "november-1890",
+      "summary": "The station narrative and annual table agree about five crew. The catalog says six. The account also gives different voyage endpoints from the casualty list.",
+      "vessel": "Planet"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q23",
+          "Wrecked, 549, last row",
+          "outcome",
+          "survey",
+          "fits",
+          "The return describes a Norwegian three-masted schooner carrying boards to Bridgwater. It records getting her off, taking her to Padstow and condemnation. Only the original casualty is dated here.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "l23",
+          "Padstow, 10.15 a.m.",
+          "identity",
+          "rig",
+          "differs",
+          "The annual table describes Helios as a brigantine of Tonsberg. Its rescue column counts seven.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l41",
+          "Padstow, lower right",
+          "journey",
+          "cargo",
+          "fits",
+          "The journey, cargo of boards, diversion and rescue of seven connect the Padstow report to the return. The two lifeboat entries have the same reporting origin.",
+          "1890-11-07",
+          "rescue"
+        ]
+      ],
+      "question": "Can a Norwegian register or the port survey connect the rig, the cargo and the later condemnation to one official identity?",
+      "slug": "helios-1890-290e0ac13790",
+      "state": "outcome",
+      "study": "november-1890",
+      "summary": "The rescue, the recovery of the hull and its condemnation are separate events. Even the rig is described differently in the two records.",
+      "vessel": "Helios"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q24",
+          "Wrecked, 67",
+          "status",
+          "classification",
+          "fits",
+          "The 662-ton Norwegian barque carried logwood from Jamaica for Fleetwood. The wreck classification supplies no separate sinking time.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "l14",
+          "Fleetwood, left column",
+          "status",
+          "rescue",
+          "fits",
+          "The barque with the logwood cargo is distinguished from a second Fleetwood rescue in the next column. Thirteen got off by a line passed between vessels.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "Fleetwood No. 1, 6.5 a.m.",
+          "identity",
+          "two rescues",
+          "fits",
+          "The morning entry for thirteen belongs to Labora. The later Fleetwood service in this table names New Brunswick and eleven.",
+          "1890-11-07",
+          "service"
+        ]
+      ],
+      "question": "What does the harbour record say about the hull after the last crew member left it?",
+      "slug": "labora-1890-744626008e31",
+      "state": "wording",
+      "study": "november-1890",
+      "summary": "The casualty list records a wreck. The lifeboat account explains how thirteen people escaped. Neither reading by itself dates the sinking described in the catalog.",
+      "vessel": "Labora"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q17",
+          "Steam vessels, 335",
+          "journey",
+          "ports",
+          "differs",
+          "The Norwegian steamer is entered at 265 net and 428 gross tons, carrying coal from Methil for Gravelines. The catalog instead gives Grangemouth as departure.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "l12",
+          "Gorleston, right column",
+          "outcome",
+          "sequence",
+          "fits",
+          "The account pairs the Methil voyage with twelve rescued. The steamer floated again, drifted and grounded a second time while the rescuers stood by.",
+          "1890-11-07",
+          "rescue"
+        ],
+        [
+          "l23",
+          "Gorleston, 2.20 a.m.",
+          "date",
+          "call",
+          "context",
+          "The launch belongs to the early hours of the seventh. The entry associates the steamer with Stavanger, which should be checked as home port, not departure.",
+          "1890-11-07",
+          "service"
+        ]
+      ],
+      "question": "Did the vessel clear at Methil after taking on coal elsewhere, and is the second grounding recorded in the station log?",
+      "slug": "roldal-1890-f789f3fb0baa",
+      "state": "sequence",
+      "study": "november-1890",
+      "summary": "A brief release from the sand did not end the casualty. The rescue narrative reports a second grounding. Check the port of departure separately.",
+      "vessel": "Roldal"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q24",
+          "Wrecked, 322",
+          "outcome",
+          "recovery",
+          "fits",
+          "The return connects a Norwegian barque of 480 tons to a cargo of deals, the voyage from Dalhousie and a later condemnation after recovery. It does not date the inspection separately.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "s494",
+          "N, sailing vessels, 325 and 326",
+          "identity",
+          "same name",
+          "possible",
+          "Two adjacent entries share the name. The 480-ton Norwegian barque fits the casualty line. The 105-ton British ship above her should be set aside.",
+          null,
+          null
+        ],
+        [
+          "l41",
+          "Fleetwood, upper left",
+          "identity",
+          "crew",
+          "fits",
+          "The second Fleetwood rescue took eleven from New Brunswick. The preceding service concerned a different barque and thirteen people.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "Fleetwood No. 2, afternoon",
+          "date",
+          "launch",
+          "context",
+          "The afternoon entry connects this name and the eleven to the second Fleetwood boat. Date the two services separately in the station record.",
+          "1890-11-07",
+          "service"
+        ]
+      ],
+      "question": "Can the Glasson Dock arrival register identify the assisting tugs and distinguish the day she came off from the day she was surveyed?",
+      "slug": "new-brunswick-1890-9f959aa427d5",
+      "state": "sequence",
+      "study": "november-1890",
+      "summary": "The rescue is well described. A rescue count does not answer when the barque was refloated. The dated loss description needs an end to the story.",
+      "vessel": "New Brunswick"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q21",
+          "Wrecked, 392",
+          "identity",
+          "vessel particulars",
+          "differs",
+          "The 261-ton British entry pairs Dublin to Liverpool in ballast with a wreck on Hoyle Bank. It is on the same page as James Stonard but under a different heading.",
+          "1890-11-07",
+          "casualty"
+        ],
+        [
+          "s245",
+          "E, sailing vessels, 401",
+          "identity",
+          "official number and build",
+          "fits",
+          "Entry 401 links official number 51989 to 261 net tons, a build at Argyle in 1866 and the same name. Check whether the higher figure uses a different convention.",
+          null,
+          null
+        ],
+        [
+          "m",
+          "Elgin, opening and closing notes",
+          "identity",
+          "tonnage",
+          "differs",
+          "The compiler assigns a Dublin vessel of 299 tons, official number 51989, to a matching route. A register citation for the number and tonnage needs checking.",
+          null,
+          null
+        ],
+        [
+          "m",
+          "Elgin, Chester Courant of 12 November",
+          "source",
+          "vessel type",
+          "differs",
+          "The press transcription describes a different rig from the compiler’s heading. The same route and master’s name can test that alternative description in the original issue.",
+          "1890-11-12",
+          "issue"
+        ]
+      ],
+      "question": "Can the change-of-ownership record and the Dublin clearance confirm whether 261 and 299 refer to the same measurement?",
+      "slug": "elgin-1890-7b5fe49d3876",
+      "state": "identity",
+      "study": "november-1890",
+      "summary": "A short route in ballast helps isolate the wreck. The register tonnage, the compiler’s tonnage and the descriptions of the rig require a second check.",
+      "vessel": "Elgin"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "s312",
+          "G, sailing vessels, 804",
+          "identity",
+          "home port",
+          "possible",
+          "The Truro-built schooner with Penzance as port registers 103 net tons. The rescue account also points to Penzance. An official number would strengthen identification.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "Port Isaac, evening service on the seventh",
+          "date",
+          "launch",
+          "fits",
+          "The annual table dates the service to Friday night and counts five for Golden Light.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l42",
+          "Port Isaac, right column",
+          "date",
+          "landing",
+          "context",
+          "The party reached the five crew after a delay getting afloat. The narrative puts their landing at 2.30 the following morning. It does not give a time of sinking.",
+          "1890-11-08",
+          "rescue"
+        ],
+        [
+          "l42",
+          "Port Isaac, route",
+          "identity",
+          "ports",
+          "possible",
+          "A Penzance schooner carrying coal from Newport for Hayle gives a more discriminating search than the name alone.",
+          null,
+          null
+        ]
+      ],
+      "question": "Can the Port Isaac log and a later salvage notice show whether the hull was recovered after the crew left?",
+      "slug": "golden-light-1890-0ca65e5f046c",
+      "state": "sequence",
+      "study": "november-1890",
+      "summary": "The rescue began on Friday and ended after midnight. A distress sighting, a crew landing and a confirmed total loss need separate dates.",
+      "vessel": "Golden Light"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "l23",
+          "Bull Bay, 2.30 p.m.",
+          "status",
+          "rescue",
+          "fits",
+          "The list gives five and names a schooner of Fowey. Read across this line rather than using the number for the vessel above it.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l42",
+          "Bull Bay, lower left",
+          "journey",
+          "coal voyage",
+          "context",
+          "The account associates those five with a coal voyage from Runcorn to Plymouth. It describes a vessel in difficulty at anchor without documenting its eventual disposal.",
+          "1890-11-07",
+          "rescue"
+        ]
+      ],
+      "question": "Does the Fowey register close after this gale, or did the vessel sail again?",
+      "slug": "john-clark-1890-786b617d8e99",
+      "state": "source-check",
+      "study": "november-1890",
+      "summary": "Five people were brought ashore, but that fact leaves open whether the coal schooner was subsequently recovered. Check the press loss description against a port record.",
+      "vessel": "John Clark"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "s239",
+          "E, sailing vessels, 101 to 112",
+          "search",
+          "namesakes",
+          "inconclusive",
+          "The register lists a dozen entries here, including British sailing vessels of markedly different rigs and tonnages. Runcorn alone does not resolve a match among them.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "11.15 p.m. on the seventh",
+          "identity",
+          "station",
+          "differs",
+          "The table nominates St Anne’s No. 2 for Ebenezer of Runcorn. A home port is a useful check against other schooners with that name.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l42",
+          "St Anne’s, lower right",
+          "date",
+          "landing",
+          "context",
+          "The account distinguishes the late service from the following morning’s landing and says the rescuing boat also grounded.",
+          "1890-11-08",
+          "rescue"
+        ],
+        [
+          "l42",
+          "St Anne’s, middle right",
+          "journey",
+          "itinerary",
+          "fits",
+          "Salt from Runcorn to Londonderry and a complement of four support a connection. Check the original station ledger before accepting either boat name.",
+          null,
+          null
+        ]
+      ],
+      "question": "Which boat logged the four, and did the crew land at the same station that sent out the rescue?",
+      "slug": "ebenezer-1890-eb62995858c6",
+      "state": "conflict",
+      "study": "november-1890",
+      "summary": "The salt voyage and the four crew fit a single report, but the rescue station in the annual return differs from the one in the catalog.",
+      "vessel": "Ebenezer"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "s617",
+          "U, sailing vessels, 48 and 49",
+          "identity",
+          "namesakes",
+          "possible",
+          "Entry 49 is a Plymouth schooner. The adjacent vessel in row 48 is a different rig and tonnage. Use both home port and rig to narrow the search.",
+          null,
+          null
+        ],
+        [
+          "l23",
+          "Penmon, November 7",
+          "identity",
+          "crew and port",
+          "fits",
+          "The annual record pairs a Plymouth schooner with a Penmon service and five rescued.",
+          "1890-11-07",
+          "service"
+        ],
+        [
+          "l41",
+          "Penmon, top right",
+          "outcome",
+          "which vessel",
+          "context",
+          "The boat that capsized and righted after taking off five was the rescue boat. Do not apply that event to the schooner.",
+          null,
+          null
+        ],
+        [
+          "l14",
+          "Penmon, crossing columns",
+          "source",
+          "duplicate rescue",
+          "context",
+          "The February description and May service should be traced back to the same station paperwork. Treat the pair as one reporting chain.",
+          null,
+          null
+        ]
+      ],
+      "question": "What do the later tow and survey notices say about recovery dates and the identity of the hull?",
+      "slug": "undaunted-1890-6db615130995",
+      "state": "outcome",
+      "study": "november-1890",
+      "summary": "The rescue account puts five on shore after an accident involving the rescue boat itself. A later salvage report would establish the fate of the schooner.",
+      "vessel": "Undaunted"
+    },
+    {
+      "date": "1890-11-07",
+      "observations": [
+        [
+          "q20",
+          "Foundered, 775",
+          "date",
+          "return column",
+          "inconclusive",
+          "The return lists Bridget Annie, a spelling to compare against the catalog, under the foundered heading. The combination of a hundred tons and cargo of bricks and tiles helps identify the vessel. That day may be an estimate.",
+          "1890-11-07",
+          "catalog"
+        ],
+        [
+          "s180",
+          "B, sailing vessels, 816",
+          "name",
+          "name in register",
+          "differs",
+          "The spelling Bridget Annie appears with the matching hundred tons, a Barrow build in 1877 and the Walton owner. Search both forms in the catalog and press.",
+          null,
+          null
+        ],
+        [
+          "m",
+          "Bridget Annie, departure",
+          "date",
+          "last departure",
+          "context",
+          "The compiler puts her departure one day earlier. A reported sighting and recovery of a boat follow. Neither is testimony of the foundering.",
+          "1890-11-06",
+          "sailing"
+        ],
+        [
+          "m",
+          "Bridget Annie, press lead after the reports",
+          "date",
+          "later missing list",
+          "context",
+          "The compiler directs readers to the Liverpool Journal of Commerce for a missing list that also includes Ernest and Florence Emily. Check that issue and any notices amending it.",
+          "1891-08-05",
+          "issue"
+        ]
+      ],
+      "question": "Who made the last sighting, and when did the port of registry formally record the vessel as missing?",
+      "slug": "bridgit-annie-1890-f0be4fd83b65",
+      "state": "sequence",
+      "study": "november-1890",
+      "summary": "The casualty list gives a day and a possible locality for a vessel that went missing. The later compilation separates the last sighting from the eventual report of loss.",
+      "vessel": "Bridgit Annie"
+    }
+  ],
+  "study": [
+    "november-1890",
+    "One gale, different clocks",
+    "1890-11-07",
+    "1890-11-08",
+    "On the night of 6–7 November the storm overtook coasters, larger cargo ships and small craft. Start with the dated rescue services, then check identity and the eventual fate of each hull separately.",
+    "Some reports cover other ports, other days and vessels put back into service. A launch time is not a wreck time. The two lifeboat issues belong to the same reporting family. The casualty return and register also have a common publisher.",
+    [
+      "group-c0e12d666d484da8aa5ebfe5",
+      "group-795f3d30c674c75ee76d9ed2",
+      "group-a28949068849e93d63bc80c5",
+      "group-5e862e135c1e2c170e8aee17",
+      "group-7cbbeaf6c10651843675148b"
+    ]
+  ]
+}

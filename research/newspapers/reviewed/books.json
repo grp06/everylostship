@@ -1,0 +1,330 @@
+{
+  "calcutta-inquiry": {
+    "family": "calcutta-inquiry",
+    "fingerprint": "7a9dcef82668b2e3f2535a1ab404cf4ace5ee782c7b4a065e71c8da6597b29a7",
+    "issued": "1866",
+    "issuer": "James Eardley Gastrell, Henry Francis Blanford",
+    "kind": "monograph",
+    "terms": "Internet Archive. See the digitizing library, rights statement and original work before reuse.",
+    "title": "Report on the Calcutta Cyclone of the 5th October 1864",
+    "url": "https://archive.org/details/reportoncalcutt00blangoog",
+    "viewer": "https://archive.org/download/reportoncalcutt00blangoog/reportoncalcutt00blangoog.pdf"
+  },
+  "gloucester-1873": {
+    "family": "gloucester-1873",
+    "fingerprint": "7ae36e4c6cc26d43359f353e46329df7ab2b4597173bcbe9aeca72de3630606b",
+    "issued": "1873",
+    "issuer": "Procter, George H.",
+    "kind": "monograph",
+    "terms": "Internet Archive. See the digitizing library, rights statement and original work before reuse.",
+    "title": "The fishermen's memorial and record book",
+    "url": "https://archive.org/details/fishermensmemori00proc",
+    "viewer": "https://archive.org/download/fishermensmemori00proc/fishermensmemori00proc_bw.pdf"
+  },
+  "mersey-1890": {
+    "family": "liverpool-storm",
+    "fingerprint": "2c4d28063aff927385811880534af40fc075715261cef3591ca405edfb5af661",
+    "issued": null,
+    "issuer": "University of Liverpool, maritime history compilation",
+    "kind": "transcription",
+    "terms": "Refer to the university and to the credited newspapers. Selected accounts were transcribed and annotated by the compiler. The original issues require a separate reading.",
+    "title": "Storm of 7 November 1890",
+    "url": "https://www.liverpool.ac.uk/~cmi/books/miscWr/storm1890.html"
+  },
+  "register-1890": {
+    "publicDocument": "register-31f81dd0425ac1e0c32882b7"
+  },
+  "return-1890": {
+    "publicDocument": "return-1890"
+  },
+  "rnli-160": {
+    "family": "rnli-services-1890",
+    "fingerprint": "2798da4c77744db298270e46b805e2397c20b101ec0f24a7fa0d1d860f15c3db",
+    "issued": "1891-05-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "rescue-report",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 14, no. 160",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/14/160/list-of-the-rewards-for-saving-life-from-wrecks-voted-by-the-royal-national-life-boat-institution"
+  },
+  "service-1886": {
+    "family": "rnli-services-1886",
+    "fingerprint": "adaee08d49fbaec85277ec9486a7317bbddf5ac7bfa045f7afe41d031fb98d44",
+    "issued": "1887-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 13, no. 143",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/13/143/services-of-the-life-boats-of-the-institution-during-1886"
+  },
+  "service-1887": {
+    "family": "rnli-services-1887",
+    "fingerprint": "3d7089256d56ff4f98628f085f5f61b6f5e67eba87d960d19708d92e82d23cff",
+    "issued": "1888-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 13, no. 147",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/13/147/services-of-the-life-boats-of-the-institution-during-1887"
+  },
+  "service-1888": {
+    "family": "rnli-services-1888",
+    "fingerprint": "2db4c2c6d0b9ad8973481fef58057c65edb930d549ad68ed4c0064b5f339c925",
+    "issued": "1889-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 14, no. 151",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/14/151/services-of-the-life-boats-of-the-institution-during-1888"
+  },
+  "service-1889": {
+    "family": "rnli-services-1889",
+    "fingerprint": "3145b1c825efbb78dbdf0d0515d8a48c152be0517873f2eb6b533a5b72cd88f8",
+    "issued": "1890-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 14, no. 155",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/14/155/services-of-the-life-boats-of-the-institution-during-1889"
+  },
+  "service-1890": {
+    "family": "rnli-services-1890",
+    "fingerprint": "bc2c8626056dfa09718af6254f4e1ee3dd30cc4ef321105be052649fc4c27874",
+    "issued": "1891-02-02",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 14, no. 159",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/14/159/services-of-the-life-boats-of-the-institution-during-1890"
+  },
+  "service-1891": {
+    "family": "rnli-services-1891",
+    "fingerprint": "6943dcbe417ce385a7ae2e31b1e61585bdc2d05e94b4e886e35361a77411632f",
+    "issued": "1892-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 15, no. 163",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/15/163/services-of-the-life-boats-of-the-institution-during-1891"
+  },
+  "service-1892": {
+    "family": "rnli-services-1892",
+    "fingerprint": "0263d1d8b7e407361f94e65e6300efa4d4e868abf296eeaab42e1a9adde6de26",
+    "issued": "1893-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 15, no. 167",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/15/167/services-of-the-life-boats-of-the-institution-during-1892"
+  },
+  "service-1893": {
+    "family": "rnli-services-1893",
+    "fingerprint": "28b77eb74a15f1dba2494133dcd3bd607be9c7fa2750086232ca43a7e8d25e08",
+    "issued": "1894-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 15, no. 171",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/15/171/services-of-the-life-boats-of-the-institution-during-1893"
+  },
+  "service-1894": {
+    "family": "rnli-services-1894",
+    "fingerprint": "94d8114e7dfb3f695a4398e5557f0a9423ae637caaead1961306fd5e18b8cc6d",
+    "issued": "1895-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 16, no. 175",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/16/175/services-of-the-life-boats-of-the-institution-during-1894"
+  },
+  "service-1895": {
+    "family": "rnli-services-1895",
+    "fingerprint": "3e1bb8b746d3a8a74ac512d15bebf8ce4c298d498bf4364da7464de34fc63798",
+    "issued": "1896-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 16, no. 179",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/16/179/services-of-the-life-boats-of-the-institution-during-1895"
+  },
+  "service-1896": {
+    "family": "rnli-services-1896",
+    "fingerprint": "dde5ecf8434e122874e87cf9f0ee5398212d653bc4d101930cd2558f88165ff0",
+    "issued": "1897-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 16, no. 183",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/16/183/services-of-the-life-boats-of-the-institution-during-1896"
+  },
+  "service-1897": {
+    "family": "rnli-services-1897",
+    "fingerprint": "19c098cc3ac26fb4b88dd26b8f77aac66352809d9867025b8f6a6200447dee37",
+    "issued": "1898-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 17, no. 187",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/17/187/services-of-the-life-boats-of-the-institution-during-1897"
+  },
+  "service-1898": {
+    "family": "rnli-services-1898",
+    "fingerprint": "69278b2800ee04ce5ca1dea7a6181cbd78790ad1c8cb3bca8f86aa2eee898a29",
+    "issued": "1899-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 17, no. 191",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/17/191/services-of-the-life-boats-of-the-institution-during-1898"
+  },
+  "service-1899": {
+    "family": "rnli-services-1899",
+    "fingerprint": "47c7c514cb8cdf858e0bb6d52210530c48712b97f1ff2d894082bbcffb316025",
+    "issued": "1900-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 17, no. 195",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/17/195/services-of-the-life-boats-of-the-institution-during-1899"
+  },
+  "service-1900": {
+    "family": "rnli-services-1900",
+    "fingerprint": "91c306a74abc32772f3d93b059360958ac56461aabcb840ab57b9aa60f0af09e",
+    "issued": "1901-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 18, no. 199",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/18/199/services-of-the-life-boats-of-the-institution-during-1900"
+  },
+  "service-1901": {
+    "family": "rnli-services-1901",
+    "fingerprint": "35ed83d6cdd42c93d4b1c0f5b064cbe7aa984143d4c39789d0a414e3b8eb23dc",
+    "issued": "1902-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 18, no. 203",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/18/203/services-of-the-life-boats-of-the-institution-during-1901"
+  },
+  "service-1902": {
+    "family": "rnli-services-1902",
+    "fingerprint": "774209162dd9c75d0c5fa3475b86d9a43bd4d14a3d6abda4ae9482665d32e066",
+    "issued": "1903-02-02",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 18, no. 207",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/18/207/services-of-the-life-boats-of-the-institution-during-1902"
+  },
+  "service-1903": {
+    "family": "rnli-services-1903",
+    "fingerprint": "5de4b054916e1fc0eae9f531a8d5b54161301ba08cca844eba6e713f642ec6ae",
+    "issued": "1904-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 19, no. 211",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/19/211/services-of-the-life-boats-of-the-institution-during-1903"
+  },
+  "service-1904": {
+    "family": "rnli-services-1904",
+    "fingerprint": "d6b764f7eafcc9fca47c804f0104431a4db0c2af8cf34cadee6ec79007e5acef",
+    "issued": "1905-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 19, no. 215",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/19/215/services-of-the-life-boats-of-the-institution-during-1904"
+  },
+  "service-1905": {
+    "family": "rnli-services-1905",
+    "fingerprint": "76b2c31490829356b90ee0ff2badc38cfa2e1b51012981b303335c8824a7ad3f",
+    "issued": "1906-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 19, no. 219",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/19/219/services-of-the-life-boats-of-the-institution-during-1905"
+  },
+  "service-1906": {
+    "family": "rnli-services-1906",
+    "fingerprint": "66ef252cce7c014eda9179ace925c0a1f4638d35e4d882ab0387d79c6c0b9f57",
+    "issued": "1907-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 20, no. 223",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/20/223/services-of-the-life-boats-of-the-institution-during-1906"
+  },
+  "service-1907": {
+    "family": "rnli-services-1907",
+    "fingerprint": "55de2ff97742947a4fdc94582471430c16ef26a8d1fa381517dc1ba50b9eae14",
+    "issued": "1908-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 20, no. 227",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/20/227/services-of-the-life-boats-of-the-institution-during-1907"
+  },
+  "service-1908": {
+    "family": "rnli-services-1908",
+    "fingerprint": "640f3ae6b5a24971f5536abfcb5ac4ba0081db44d7b321420ea500e8e2ae693f",
+    "issued": "1909-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 20, no. 231",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/20/231/services-of-the-life-boats-of-the-institution-during-1908"
+  },
+  "service-1909": {
+    "family": "rnli-services-1909",
+    "fingerprint": "fca94cb8adae23836dd1e43cfe8ca9aea79e6c8062d5e3edb816e7ef85a91ba3",
+    "issued": "1910-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 21, no. 235",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/21/235/services-of-the-life-boats-of-the-institution-during-1909"
+  },
+  "service-1910": {
+    "family": "rnli-services-1910",
+    "fingerprint": "7a9390f90caec1616c4dd146e5c8f428ab0491c53e768a28c3544159d2a83033",
+    "issued": "1911-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 21, no. 239",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/21/239/services-of-the-life-boats-of-the-institution-during-1910"
+  },
+  "service-1911": {
+    "family": "rnli-services-1911",
+    "fingerprint": "25fb4905e8533bd34c917a48e4c49b56f3a5200c39185365489dc6891403240c",
+    "issued": "1912-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 21, no. 243",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/21/243/services-of-the-life-boats-of-the-institution-during-1911"
+  },
+  "service-1912": {
+    "family": "rnli-services-1912",
+    "fingerprint": "0070498f1492d5d8a2bd2334278fe0182584083097303650370a0ccf47f62162",
+    "issued": "1913-02-01",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 22, no. 247",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/22/247/services-of-the-life-boats-of-the-institution-during-1912"
+  },
+  "service-1913": {
+    "family": "rnli-services-1913",
+    "fingerprint": "96de50a79df1655ddfa2149fc5a40bd9d0ce7ed6a97a971eed4be76ccb8c5bfd",
+    "issued": "1914-02-02",
+    "issuer": "Royal National Lifeboat Institution",
+    "kind": "annual-services",
+    "terms": "RNLI, The Life-Boat. Citation only. Check with RNLI for reuse. No extracts included.",
+    "title": "'The Life-Boat', journal of the Royal National Life-Boat Institution, vol. 22, no. 251",
+    "url": "https://lifeboatmagazinearchive.rnli.org/volume/22/251/services-of-the-life-boats-of-the-institution-during-1913"
+  }
+}
