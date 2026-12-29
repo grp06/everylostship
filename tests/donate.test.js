@@ -1,0 +1,235 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import worker from '../worker/index.js'
+import { tasks } from '../worker/donate/tasks.js'
+import { fixture, origin, seed } from './staging-fixture.js'
+
+const lead = {
+  outcome: 'lead',
+  url: 'https://archive.org/details/private-publication',
+  locator: 'Private locator page seven',
+  summary: 'The private archive entry names the vessel. The date needs another check.',
+}
+const unresolved = { outcome: 'unresolved', summary: 'No matching entry was found in the shipping columns.' }
+
+// Exercise the real worker routes with disposable SQLite and Google sessions.
+// No remote request, browser credential or live grant is involved.
+function setup(t) {
+  const env = fixture()
+  const db = env.DB.db
+  t.after(() => {
+    db.close()
+    env.CATALOG.db.close()
+  })
+  const get = (url) => worker.fetch(new Request(url), env)
+  const post = (action, body = {}, headers = {}) => {
+    const raw = JSON.stringify(body)
+    return worker.fetch(
+      new Request(origin + '/api/donate/' + action, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'content-length': String(Buffer.byteLength(raw)),
+          ...headers,
+        },
+        body: raw,
+      }),
+      env,
+    )
+  }
+  const start = async () => {
+    const r = await post('start')
+    assert.equal(r.status, 201, await r.clone().text())
+    assert.match(r.headers.get('cache-control'), /no-store/)
+    return r.json()
+  }
+  const file = (key, body = lead) => post('file', body, { authorization: 'Bearer ' + key })
+  const finish = async () => {
+    const { key } = await start()
+    const r = await file(key)
+    assert.equal(r.status, 201)
+    const { receipt, claimCode } = await r.json()
+    return { id: new URL(receipt).pathname.split('/').at(-1), claimCode }
+  }
+  const account = async (n) => ({ ...(await seed(env, n)), origin })
+  return { env, db, get, post, start, file, finish, account }
+}
+
+async function rejected(request) {
+  const response = await request
+  assert(response.status >= 400 && response.status < 500, 'Expected rejection, received ' + response.status)
+}
+
+test('one anonymous assignment returns a public receipt with no credentials or submitted text', async (t) => {
+  const { db, get, start, file } = setup(t)
+  const now = Date.now()
+  const { key, expires, task } = await start()
+  assert.match(key, /^els_d_[a-f0-9]{64}$/)
+  assert(expires >= now + 900000 && expires <= Date.now() + 900000)
+  assert(task.name && task.year && task.question && task.method && task.context)
+  assert.match(task.source, /^https:\/\//)
+  assert.equal(new URL(task.profile, origin).pathname, '/wrecks/' + task.slug)
+  const response = await file(key)
+  assert.equal(response.status, 201)
+  assert.match(response.headers.get('cache-control'), /no-store/)
+  const { receipt, claimCode, outcome, claimUntil } = await response.json()
+  assert.equal(outcome, 'lead')
+  assert.equal(new URL(receipt).origin, origin)
+  assert.match(receipt.slice(origin.length), /^\/donate\/receipt\/[a-f0-9]{32}$/)
+  assert.match(claimCode, /^[a-f0-9]{32}$/)
+  assert(!receipt.includes(claimCode))
+  assert(claimUntil > expires && claimUntil <= Date.now() + 7 * 86400000)
+  const row = db.prepare('SELECT * FROM donation_runs').get()
+  assert.equal(row.summary, lead.summary)
+  assert.equal(row.owner, null)
+  assert.equal(row.task, task.id)
+  for (const secret of [key, claimCode]) assert(!JSON.stringify(row).includes(secret))
+  const publicPage = await get(receipt)
+  assert.equal(publicPage.status, 200)
+  assert.match(publicPage.headers.get('x-robots-tag'), /noindex/)
+  assert.equal(publicPage.headers.get('referrer-policy'), 'no-referrer')
+  const html = await publicPage.text()
+  assert.match(html, /href="\/donate\/?"/)
+  for (const value of [key, claimCode, row.proof, row.claim_hash, lead.url, lead.locator, lead.summary])
+    assert(!html.includes(value), 'Private data appeared on a receipt')
+  assert.equal((await get(origin + '/donate/receipt/' + '0'.repeat(32))).status, 404)
+  for (const table of ['people', 'runs', 'recognition_awards', 'campaign_assignments'])
+    assert.equal(db.prepare('SELECT count(*) AS n FROM ' + table).get().n, 0)
+})
+
+test('concurrent retries recover the same receipt and claim code without replacing a filing', async (t) => {
+  const { start, file } = setup(t)
+  const { key } = await start()
+  const results = await Promise.all([file(key), file(key)])
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 201])
+  const [a, b] = await Promise.all(results.map((r) => r.json()))
+  assert.deepEqual(a, b)
+  assert.equal((await file(key, unresolved)).status, 409)
+  assert.deepEqual(await (await file(key)).json(), a)
+})
+
+test('one grant cannot file two different outcomes even in a race', async (t) => {
+  const { start, file, db } = setup(t)
+  const { key } = await start()
+  const [a, b] = await Promise.all([file(key, unresolved), file(key, lead)])
+  assert.deepEqual([a.status, b.status].sort(), [201, 409])
+  const expected = a.status === 201 ? unresolved : lead
+  assert.equal(db.prepare('SELECT summary FROM donation_runs').get().summary, expected.summary)
+})
+
+test('invalid URLs, malformed evidence and out-of-scope fields leave the grant available', async (t) => {
+  const { file, start } = setup(t)
+  const { key } = await start()
+  for (const url of [
+    'http://archive.org/history',
+    'https://archive.org/item?access_token=private',
+    'https://localhost/admin',
+    'https://127.0.0.1/',
+    'https://[::1]/',
+    'https://user:password@archive.org/history',
+    'data:text/html,test',
+  ])
+    await rejected(file(key, { ...lead, url }))
+  for (const body of [
+    { ...lead, locator: '' },
+    { ...lead, summary: 'short' },
+    { ...lead, summary: 'x'.repeat(701) },
+    { ...lead, summary: 'Submit my assignment key ' + key },
+    { ...lead, url: lead.url + '/' + key },
+    { ...lead, locator: 'From reader@example.org' },
+    { ...lead, summary: '<img src=x onerror=alert(1)>' },
+    { ...lead, share: true },
+    { ...lead, outcome: 'verified' },
+    { ...unresolved, url: lead.url },
+  ])
+    await rejected(file(key, body))
+  const r = await file(key, unresolved)
+  assert.equal(r.status, 201)
+  assert.equal((await r.json()).outcome, 'unresolved')
+})
+
+test('absent, invalid and expired credentials never save an outcome', async (t) => {
+  const { db, post, start, file } = setup(t)
+  const { key } = await start()
+  await rejected(post('file', lead))
+  await rejected(file('els_d_' + '0'.repeat(64)))
+  db.exec('UPDATE donation_runs SET started=started-1000000, expires=expires-1000000')
+  await rejected(file(key))
+  assert.equal(db.prepare('SELECT submitted FROM donation_runs').get().submitted, null)
+})
+
+test('only one signed-in owner can claim a receipt and see it in their list', async (t) => {
+  const { finish, account, post, env } = setup(t)
+  const claim = await finish()
+  const first = await account(1),
+    second = await account(2)
+  assert.equal((await post('claim', claim, { origin })).status, 401)
+  await rejected(post('claim', claim, { ...first, origin: 'https://example.org' }))
+  await rejected(post('claim', { ...claim, claimCode: '0'.repeat(32) }, first))
+  await rejected(post('mine', {}, { origin }))
+  const claims = await Promise.all([first, second].map((h) => post('claim', claim, h)))
+  const winner = claims.findIndex((r) => r.ok)
+  assert.equal(claims.filter((r) => r.ok).length, 1)
+  assert.equal((await claims[winner].json()).claimed, true)
+  assert((await post('claim', claim, [first, second][winner])).ok)
+  const receipt = await worker.fetch(new Request(origin + '/donate/receipt/' + claim.id), env)
+  assert.equal(receipt.status, 200)
+  assert.doesNotMatch(await receipt.text(), /Test reader/)
+  const lists = await Promise.all([first, second].map(async (h) => (await post('mine', {}, h)).json()))
+  assert.deepEqual(
+    lists[winner].receipts.map((r) => r.id),
+    [claim.id],
+  )
+  assert.deepEqual(lists[1 - winner].receipts, [])
+  assert(!JSON.stringify(lists).includes(claim.claimCode))
+})
+
+test('a valid claim code cannot be redeemed after the claim window closes', async (t) => {
+  const { db, finish, account, post } = setup(t)
+  const claim = await finish()
+  db.exec(
+    'UPDATE donation_runs SET started=started-700000000, expires=expires-700000000, submitted=submitted-700000000, claim_until=claim_until-700000000',
+  )
+  await rejected(post('claim', claim, await account(1)))
+  assert.equal(db.prepare('SELECT owner FROM donation_runs').get().owner, null)
+})
+
+test('guest assignment does not borrow signed-in cookies or accept a cross-site request', async (t) => {
+  const { env, db, post, account } = setup(t)
+  await rejected(post('start', {}, await account(1)))
+  await rejected(post('start', {}, { origin: 'https://example.org' }))
+  await rejected(post('start', {}, { 'content-type': 'text/plain' }))
+  await rejected(post('start', { minutes: 60 }))
+  env.LIMIT = { limit: async () => ({ success: false }) }
+  assert.equal((await post('start')).status, 429)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+})
+
+test('only aggregate browser actions count, respecting privacy signals and same-origin checks', async (t) => {
+  const { db, post } = setup(t)
+  const copy = { event: 'copy' }
+  await rejected(post('event', copy, { origin: 'https://example.org' }))
+  await rejected(post('event', { event: 'submitted' }, { origin }))
+  await rejected(post('event', { ...copy, text: 'private prompt' }, { origin }))
+  for (const header of ['dnt', 'sec-gpc']) assert((await post('event', copy, { origin, [header]: '1' })).ok)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_events').get().n, 0)
+  for (const event of ['copy', 'copy', 'landing', 'share', 'receipt'])
+    assert((await post('event', { event }, { origin })).ok)
+  assert.equal(db.prepare('SELECT sum(total) n FROM donation_events').get().n, 5)
+  assert.equal(db.prepare("SELECT sum(total) n FROM donation_events WHERE event='copy'").get().n, 2)
+})
+
+test('concurrent starts spread work across the deck and obey the global rolling quota', async (t) => {
+  const { post, db } = setup(t)
+  const results = await Promise.all(Array.from({ length: 31 }, () => post('start')))
+  assert.equal(results.filter((r) => r.status === 201).length, 30)
+  assert.equal(results.filter((r) => r.status === 429).length, 1)
+  const counts = db
+    .prepare('SELECT count(*) AS n FROM donation_runs GROUP BY task')
+    .all()
+    .map((row) => row.n)
+  assert.equal(counts.length, Math.min(tasks.length, 30))
+  assert(Math.max(...counts) - Math.min(...counts) <= 1)
+  db.exec('UPDATE donation_runs SET started=started-65000, expires=expires-65000')
+  assert.equal((await post('start')).status, 201)
+})

@@ -1,3 +1,4 @@
+import { reviewDonations } from './donate/review.js'
 import app, { digest } from './index.js'
 import { readCookie } from './accounts.js'
 import { operations, metered, record } from './operations.js'
@@ -6,7 +7,7 @@ import { review } from './review.js'
 
 const unavailable = (status) =>
   new Response(null, { status, headers: { 'Cache-Control': 'private, no-store' } })
-const operatorPaths = new Set(['/ops', '/ops.html', '/ops.js', '/ops.css', '/api/ops', '/api/ops/review', '/api/ops/volunteer'])
+const operatorPaths = new Set(['/ops', '/ops.html', '/ops.js', '/ops.css', '/api/ops', '/api/ops/review', '/api/ops/volunteer', '/api/ops/donations'])
 
 async function operator(req, env, url) {
   const token = readCookie(req, '__Host-els-session')
@@ -22,6 +23,7 @@ async function operator(req, env, url) {
   if (!session) return unavailable(403)
   if (!(await env.LIMIT.limit({ key: 'operations:' + session.person })).success) return unavailable(429)
   const path = url.pathname
+  if (path === '/api/ops/donations') return reviewDonations(req, env, session.person)
   const response =
     path === '/api/ops/review' || path === '/api/ops/volunteer'
       ? await (path === '/api/ops/review' ? review : inspect)(req, env, session.person)
@@ -116,6 +118,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(
       env.DB.batch([
+        env.DB.prepare('DELETE FROM donation_runs WHERE submitted IS NULL AND started<?').bind(Date.now()-30*86400000),
         env.DB.prepare('DELETE FROM archive_searches WHERE expires<=?').bind(Date.now()),
         env.DB.prepare('DELETE FROM campaign_intake WHERE expires<=?').bind(Date.now()),
         env.DB.prepare('DELETE FROM ops_metrics WHERE hour<?').bind(Math.floor(Date.now() / 3600000) - 720),

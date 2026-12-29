@@ -30,6 +30,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/campaign-roots.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-lookup.sql', 'utf8'))
   db.exec(readFileSync('worker/expeditions.sql', 'utf8'))
+  db.exec(readFileSync('worker/donate/schema.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
     db,
@@ -87,6 +88,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       res.end()
       return
     }
+    if (['/donate', '/donate/'].includes(url.pathname)) url.pathname = '/donate/index.html'
     if (['/volunteer', '/volunteer/'].includes(url.pathname)) url.pathname = '/volunteer/index.html'
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
     if (['/histories', '/histories/'].includes(url.pathname)) url.pathname = '/histories/index.html'
