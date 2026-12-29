@@ -85,7 +85,10 @@ export async function prepare(target) {
     }
     try {
       sessionStorage.removeItem(key)
-      if (filed) sessionStorage.setItem('els-save:' + id, session.secret)
+      if (filed) {
+        sessionStorage.setItem('els-save:' + id, session.secret)
+        sessionStorage.setItem('els-open-report', id)
+      }
     } catch {
       // The claim code in chat works even if storage became unavailable.
     }
@@ -95,19 +98,22 @@ export async function prepare(target) {
     if (filed) {
       const link = document.createElement('a')
       link.href = data.receipt
-      link.textContent = 'View receipt'
+      link.textContent = 'Read your report →'
       box.append(link)
       show('filed', 'Your report is in', data.outcome === 'lead'
         ? target?.startsWith('impact')
           ? 'Open the receipt to see whether the reading changed the ship record.'
           : 'Your agent found a possible source. We’ll review the evidence.'
         : 'Your agent reported what it checked. That helps narrow the next search.')
-    } else {
-      show('expired', 'The 15-minute window closed', 'No report arrived. Stop your agent before trying again.')
+      // Never pull a donor out of a dialog or another tab. The link
+      // above still works if the browser prevents automatic navigation.
+      if (!document.hidden && !document.querySelector('dialog[open]')) location.replace(link.href)
+      return
     }
+    show('expired', 'The 15-minute window closed', 'No report arrived. Stop your agent before trying again.')
     const restart = document.createElement('button')
     restart.type = 'button'
-    restart.textContent = filed ? 'Start another search' : 'Try again'
+    restart.textContent = 'Try again'
     restart.onclick = () => location.reload()
     box.append(restart)
   }
@@ -132,7 +138,7 @@ export async function prepare(target) {
       if (data.state === 'active') {
         document.getElementById('actions').hidden = true
         if (box.dataset.state !== 'active') delay = 3000
-        show('active', 'Your agent connected', 'You can leave this page. Your agent will send the receipt in chat after filing. Keep this tab open to save it without a code.')
+        show('active', 'Your agent connected', 'You can leave this page. Your agent will send the receipt in chat after filing. Keep this tab open to see your private report automatically and save the receipt without a code.')
         if (Number.isFinite(data.expires)) countdown(data.expires, res.headers.get('date'))
       } else if (data.state === 'waiting') {
         show('waiting', 'Waiting for your agent', 'The 15 minutes begin when your agent requests the question.')

@@ -38,7 +38,7 @@ export const records = [
     followups: [
       {
         id: 'length',
-        question: 'Why do the records give Heathfield’s length as both 290 and 283.3 feet?',
+        question: 'How long was Heathfield?',
         method: 'Read the launch notice on p. 251. Find an original survey or builder’s plan for the West Hartlepool steamer, official number 94332. Cite the measurement labels, units and endpoints. Check whether the records distinguish overall length from registered length. Leave the difference open if the labels are missing.',
         source: notice,
       },

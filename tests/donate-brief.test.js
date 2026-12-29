@@ -21,7 +21,7 @@ test('refining the published launch answer keeps the evidence and follow-up inst
 
 test('each Heathfield follow-up resolves to its own question and evidence trail', async () => {
   for (const [id, question, method] of [
-    ['length', /290.*283\.3/, /survey|plan/i],
+    ['length', /How long was Heathfield/, /survey|plan/i],
     ['registry', /1875/, /register/i],
     ['yard', /yard number/i, /ledger|construction order/i],
   ]) {

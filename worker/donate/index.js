@@ -1,10 +1,12 @@
+import { records } from '../discovery/records.js'
+import { reviewUpdate } from './review.js'
 import { impactIssue, impactPool } from '../impact/questions.js'
 import { observation, saveReading } from '../impact/filing.js'
 import { receiptImpact, savedImpact } from '../impact/ledger.js'
 import { account } from '../accounts.js'
 import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
-import { featured, resolution, shipDiscovery } from '../discovery/state.js'
+import { featured, resolution, shipDiscovery, shipStates } from '../discovery/state.js'
 import { receiptId, progress, saveHere, privateResult } from './handoff.js'
 import { refine } from './brief.js'
 
@@ -37,10 +39,17 @@ export async function donate(req, env, u, helpers) {
     )
     const task = row && assigned(row.task)
     check(task, 'Receipt not found.', 404)
-    const html = renderReceipt(
-      { id: receipt[1], task, day: date(row.submitted), outcome: row.outcome, impact: await receiptImpact(env.DB, receipt[1], task) },
-      u.origin,
-    )
+    const answer = resolution(task.id)
+    const record = answer || records.find(r => r.slug === task.slug || task.id?.startsWith('ship/' + r.slug + '/'))
+    const states = record ? await shipStates(env, record.slug) : null
+    const next = record?.followups.find(f => {
+      const id = 'ship/' + record.slug + '/' + f.id
+      return id !== task.id && !states.has(id) && !resolution(id)
+    })
+    const html = renderReceipt({
+      id: receipt[1], task, day: date(row.submitted), outcome: row.outcome,
+      answer, record, next, impact: await receiptImpact(env.DB, receipt[1], task),
+    }, u.origin)
     return new Response(req.method === 'HEAD' ? null : html, {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
@@ -155,13 +164,18 @@ export async function donate(req, env, u, helpers) {
     if (url) {
       check(!/[\s\\]/.test(url), 'Remove spaces or backslashes from the document URL.')
       sourceURL(url)
+      // The National Library of Norway issues 32-hex document IDs. Match the
+      // entire public item URL so no other path, parameter or fragment is exempt.
+      const newspaper = /^https:\/\/www\.nb\.no\/items\/[a-f0-9]{32}(?:\?page=\d{1,6})?$/.test(url)
+      check(
+        newspaper || !/els_d_|[a-f0-9]{32,}|[<>]/i.test(decodeURIComponent(url)),
+        'Remove credentials or long tokens from the URL. Try the archive’s permanent link.',
+      )
     }
     check(
       !/https?:\/\/|[<>]|[\x00-\x1f]|\S+@\S+|[a-f0-9]{32}/i.test(summary + ' ' + (locator || '')),
       'Use plain text without links, personal details or credentials.',
     )
-    if (url)
-      check(!/els_d_|[a-f0-9]{32,}|[<>]/i.test(decodeURIComponent(b.url)), 'Remove credentials from the URL.')
     // Recreate the same private code after a lost response. Neither token
     // is stored in cleartext. The bearer never grants read or account access.
     const claimCode = (await digest('claim:' + key)).slice(0, 32)
@@ -211,19 +225,22 @@ export async function donate(req, env, u, helpers) {
   if (action === 'mine') {
     fields()
     const rows = await all(
-      'SELECT id,task,submitted,outcome FROM donation_runs WHERE owner=? ORDER BY submitted DESC LIMIT 50',
+      'SELECT id,task,submitted,outcome,reviewed FROM donation_runs WHERE owner=? ORDER BY submitted DESC LIMIT 50',
       person.id,
     )
     const updates = await savedImpact(env.DB, rows)
     return data({
-      receipts: rows.map((r) => ({
-        impact: updates.get(r.id),
-        id: r.id,
-        name: assigned(r.task)?.name || 'Ship research',
-        day: date(r.submitted),
-        outcome: r.outcome,
-        receipt: u.origin + publicPath(r.id),
-      })),
+      receipts: rows.map((r) => {
+        const task = assigned(r.task)
+        return {
+          impact: updates.get(r.id) || (resolution(task?.id) ? 'Question answered' : reviewUpdate(r.task, r.reviewed)),
+          id: r.id,
+          name: task?.name || 'Ship research',
+          day: date(r.submitted),
+          outcome: r.outcome,
+          receipt: u.origin + publicPath(r.id),
+        }
+      }),
     })
   }
   if (Object.hasOwn(b, 'secret')) {

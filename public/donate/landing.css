@@ -97,6 +97,9 @@ h1 { font-size: clamp(41px, 4.4vw, 55px); margin: 13px 0 16px; line-height: 1 }
 em { color: #a83820; font-style: normal }
 h1 em:first-child { font-size: .72em }
 .intro p { max-width: 475px; font-size: 19px; text-wrap: pretty }
+#context { margin-top: 6px; font-size: 16px }
+#context:not([hidden]) + #profile { margin-top: 6px }
+.intro:has(#context:not([hidden])) #question { font-weight: 700 }
 #profile { display: inline-block; margin-top: 13px; font-weight: 680; font-size: 16px }
 #profile[hidden] { display: none }
 .invitation {
@@ -109,10 +112,17 @@ h1 em:first-child { font-size: .72em }
   border-radius: 14px;
 }
 .sub { margin: 8px 0 17px; text-wrap: pretty }
-#message { border: none; margin-top: 8px }
+.tools { display: flex; align-items: flex-start; gap: 12px; color: var(--sea); font-size: 16px; margin-top: 8px }
+#message, #by-hand { border: none }
+#message[open] { flex: 1; min-width: 0 }
+#by-hand[open] { width: 100% }
+#by-hand summary { padding: 10px 0 }
+#by-hand p { margin: 0; color: var(--ink); font-weight: 500; max-width: 75ch }
+#by-hand a:not([hidden]) { display: block; width: fit-content; padding: 10px 0 }
 #message summary { color: var(--sea); padding: 10px 0; font-size: 16px }
 #message summary:hover { color: #a03620 }
 #prompt {
+  color: var(--ink);
   background: #f3eedf;
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -125,10 +135,11 @@ h1 em:first-child { font-size: .72em }
 }
 .control, .more, .notice { display: flex; gap: 15px 24px; align-items: center; flex-wrap: wrap }
 .control, .more { font-size: 16px; font-weight: 670; color: var(--sea) }
-.control > * { min-height: 44px; display: flex; align-items: center }
-#handoff { margin-left: auto }
-#copy, #handoff { text-decoration: underline; text-underline-offset: 4px }
-#copy:hover, #handoff:hover { color: var(--ink) }
+.control > :not(details) { min-height: 44px; display: flex; align-items: center }
+#handoff { margin-left: auto; min-height: 44px; font-weight: 650 }
+#select-prompt { font-size: 15px; color: var(--sea); min-height: 44px }
+#copy, #handoff, #select-prompt { text-decoration: underline; text-underline-offset: 4px }
+#copy:hover, #handoff:hover, #select-prompt:hover { color: var(--ink) }
 #copy:not([hidden]) { display: block }
 #copy svg { vertical-align: -.2em; margin-right: 3px }
 #open { text-decoration: none }
@@ -223,8 +234,11 @@ iframe { display: block; border: 0; width: 100%; height: 68px; margin: 20px auto
   .more { gap: 10px; flex-direction: column; text-align: center; font-size: 15px }
   #profile { margin-top: 5px; font-size: 14px }
   #manual-link { margin-top: 0; margin-bottom: 12px }
-  #message { margin-top: 0 }
-  #message summary { text-align: center }
+  .tools { margin-top: 0; flex-wrap: wrap; gap: 0; font-size: 14px }
+  #message[open] { flex-basis: 100% }
+  #message summary { font-size: 14px }
+  #by-hand summary { text-align: center }
+  #select-prompt { margin: 0 auto }
   .notice p { font-size: 14px }
   #status:not(:empty) { text-align: center; margin: 0 0 14px; font-size: 15px }
   .questions { display: block; padding: 28px 0 }
@@ -232,13 +246,14 @@ iframe { display: block; border: 0; width: 100%; height: 68px; margin: 20px auto
   footer { font-size: 14px }
 }
 @media (max-width: 740px), (pointer: coarse) {
-  .control #open, #copy span { display: none }
+  .control #open { display: none }
   #copy {
     background: var(--sea);
     color: #fffef2;
-    font-size: 17px;
+    font-size: 16px;
+    text-wrap: balance;
     border-radius: 7px;
-    padding: 13px 22px;
+    padding: 13px 16px;
     text-decoration: none;
   }
   #copy:hover { background: var(--ink); color: #fffef2 }

@@ -82,7 +82,7 @@ try {
   assert.deepEqual(issued.task, task)
   const privateNote = {
     outcome: 'lead',
-    url: 'https://archive.org/details/guest-test-fixture',
+    url: 'https://www.nb.no/items/f2d4e496ea7a3c7fa87f1037d7eb5fc8?page=1',
     locator: 'Private page reference',
     summary: 'The test record mentions a shipyard. A second source is needed.',
   }
@@ -96,7 +96,7 @@ try {
     body: JSON.stringify({ id: receiptId, secret }),
   })
   assert.equal(result.status, 200)
-  assert.deepEqual(await result.json(), privateNote)
+  assert.deepEqual(await result.json(), { ...privateNote, update: 'Awaiting review' })
   assert.equal(await db.prepare('SELECT owner FROM donation_runs WHERE id=?').bind(receiptId).first('owner'), null)
   const stage = async () => {
     const response = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + target)
