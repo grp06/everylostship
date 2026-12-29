@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#faf7ed" />
+    <meta
+      name="description"
+      content="Read a line from a ship register or a wreck account. Help other readers compare evidence about lost ships."
+    />
+    <title>The reading room · Every Lost Ship</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Newsreader1.woff2" crossorigin />
+    <link rel="stylesheet" href="/volunteer/viewer.css" />
+    <link rel="stylesheet" href="/volunteer/room.css" />
+    <script type="module" src="/volunteer/room.js"></script>
+  </head>
+  <body>
+    <a href="#workspace" class="bypass">Skip to the record</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="/"><img alt="" width="39" height="39" src="/mark.svg" />Every Lost Ship</a>
+        <nav aria-label="Reading room">
+          <a href="#read" data-nav="read">Read a record</a>
+          <a href="#daily" data-nav="daily">Daily mystery</a>
+          <a href="#results" data-nav="results">Results</a>
+          <a href="#history" data-nav="history"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M5 21a2.5 2.5 0 0 1 0-5H20V3H5a2.5 2.5 0 0 0-2.5 2.5v13M5 21h15v-5M8 3v13m4-9h5m-5 4h3"
+              /></svg
+            >My readings</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 id="heading">The reading room</h1>
+          <p id="dek">Help researchers trace a ship’s story, one line at a time.</p>
+        </div>
+        <img class="clipper" src="/clipper.png" width="231" height="154" alt="" />
+      </div>
+      <section id="workspace" aria-label="Reading desk" tabindex="-1">
+        <p role="status">Opening the archive…</p>
+        <noscript
+          >Enable JavaScript to contribute, or browse the <a href="/library">research library</a>.</noscript
+        >
+      </section>
+      <section class="progress" aria-label="Community progress" hidden>
+        <div>
+          <h2>Community progress</h2>
+          <a href="#results">View results →</a>
+        </div>
+        <div class="figures" id="counts"></div>
+      </section>
+      <details class="about" id="about">
+        <summary>How do readings help?</summary>
+        <div class="columns">
+          <div>
+            <h3>Read what’s on the page</h3>
+            <p>
+              Check the ship’s name, the column heading and any notes that continue on the next line. If you
+              can’t tell, say so. Skip moves on without submitting anything.
+            </p>
+            <p>
+              Agreement helps researchers search for the right ship or notice. A register entry alone can’t
+              establish a ship’s identity, where it went down or even whether it sank.
+            </p>
+          </div>
+          <div>
+            <h3>Compare separate readings</h3>
+            <p>
+              We hide other answers while you read. Two matching readings count as agreement. After a
+              disagreement, at least three must match and make up two thirds of the clear answers. Five split
+              readings or three unclear ones send an unresolved record for inspection.
+            </p>
+            <p>
+              Reviewed results can appear publicly. They never change the map, catalog or contributor scores.
+            </p>
+          </div>
+          <div>
+            <h3>Your browser holds the key</h3>
+            <p>
+              No sign-in is needed. Your private list uses a random key saved in this browser. Different keys
+              can belong to the same person. We store a hash of the key, the task, your reading and the time.
+            </p>
+            <p>
+              Withdraw in <a href="#history">My readings</a> to erase your answer and recalculate results. A
+              marker prevents repeat readings. Clearing site data loses access, and public copies can outlast
+              a withdrawal.
+            </p>
+          </div>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap">
+      <a href="/library">Research library</a>
+      <a href="/atlas.html">Explore the atlas</a>
+      <a href="/community.html">Community</a>
+      <a href="/sources">Sources &amp; credits</a>
+    </footer>
+  </body>
+</html>

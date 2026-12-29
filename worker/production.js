@@ -1,11 +1,12 @@
 import app, { digest } from './index.js'
 import { readCookie } from './accounts.js'
 import { operations, metered, record } from './operations.js'
+import { inspect } from './volunteer/review.js'
 import { review } from './review.js'
 
 const unavailable = (status) =>
   new Response(null, { status, headers: { 'Cache-Control': 'private, no-store' } })
-const operatorPaths = new Set(['/ops', '/ops.html', '/ops.js', '/ops.css', '/api/ops', '/api/ops/review'])
+const operatorPaths = new Set(['/ops', '/ops.html', '/ops.js', '/ops.css', '/api/ops', '/api/ops/review', '/api/ops/volunteer'])
 
 async function operator(req, env, url) {
   const token = readCookie(req, '__Host-els-session')
@@ -22,8 +23,8 @@ async function operator(req, env, url) {
   if (!(await env.LIMIT.limit({ key: 'operations:' + session.person })).success) return unavailable(429)
   const path = url.pathname
   const response =
-    path === '/api/ops/review'
-      ? await review(req, env, session.person)
+    path === '/api/ops/review' || path === '/api/ops/volunteer'
+      ? await (path === '/api/ops/review' ? review : inspect)(req, env, session.person)
       : path === '/api/ops'
         ? await operations(req, env, session.person)
         : await app.fetch(req, env)

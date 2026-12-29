@@ -1,3 +1,4 @@
+import { volunteer } from './volunteer/review.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
@@ -996,6 +997,7 @@ export default {
           429,
         )
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
+      if (u.pathname.startsWith('/api/volunteer/')) return await volunteer(req, env, u)
       if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
         if (u.pathname === '/discover' || u.pathname.startsWith('/discover/')) {
@@ -1054,7 +1056,9 @@ export default {
         return new Response('Unknown question.',{status:404})
       if (!env.ASSETS) return data({ error: 'Service temporarily unavailable.' }, 503)
       const asset = new URL(u.origin)
-      if (researchPage) asset.pathname = '/campaign.html'
+      const readingRoom = ['/volunteer', '/volunteer/', '/volunteer/index.html'].includes(u.pathname)
+      if (readingRoom) asset.pathname = '/volunteer/index.html'
+      else if (researchPage) asset.pathname = '/campaign.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
       const res = await env.ASSETS.fetch(asset.href, {
@@ -1069,6 +1073,7 @@ export default {
       h.set(
         'Content-Security-Policy',
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" +
+          (readingRoom ? "; img-src 'self' https://archive.org https://*.archive.org" : '') +
           (u.pathname === '/signin'
             ? "; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/"
             : ''),

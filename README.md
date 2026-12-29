@@ -29,6 +29,10 @@ To add the full archive name search and agent lookups locally, run `GUIDE_DIR=.s
 
 Run `node research/archive/export.js ./ship-library` to create a portable folder. Open its `index.html` to browse it. It includes the public catalog and map downloads. External sources still require internet access. To refresh the bibliography, run `python3 -B research/archive/directory.py "$archive/sources"` with the publisher files from the archive build. Review any new links and terms before release.
 
+## The reading room
+
+[Read a ship record](http://localhost:4173/volunteer/) without an account. Choose a register entry, an Irish casualty account or an original scan. Save a reading to compare it with the catalog, or try [a record that needs another reader](http://localhost:4173/volunteer/#review). See [the sources, review rules and tests](research/volunteer/README.md).
+
 ## My logbook
 
 Open **My logbook** to search past expeditions by ship or place. **View area** takes you back to the saved circle. The circle records where you searched. It says nothing about where a ship sank.
