@@ -1,3 +1,5 @@
+import { prepare } from './progress.js'
+
 const byId = (id) => document.getElementById(id)
 const prompt = byId('prompt')
 const copy = byId('copy')
@@ -33,9 +35,16 @@ const profile = byId('profile')
 const extended = byId('extended')
 const handoff = byId('handoff')
 const manual = byId('manual-link')
-let shareURL
+let shareURL, watchProgress
 
-// Only the public question identifier belongs in a prompt or a handoff URL.
+function invitation(task) {
+  if (!task) return 'Help me investigate one open question about a shipwreck.'
+  if (task.id === 'ship/heathfield-1910-e840d1e83880/lead')
+    return 'Help me find the launch date of the Heathfield. Two historical records disagree about the year she was built.'
+  return 'Help me investigate this question about ' + task.name + '. ' + task.question
+}
+
+// Never copy a progress link, an imported query or a fragment into the share URL.
 // Reject stale and ambiguous links rather than silently picking another ship.
 async function preview() {
   byId('unavailable').hidden = true
@@ -75,7 +84,7 @@ async function preview() {
       }
       if (data.extended) extended.href = data.extended
     } else {
-      byId('question').textContent = 'Your agent gets one question. For example, which shipyard launched the Heathfield that sank in 1910?'
+      byId('question').textContent = 'Your agent gets one question. For example, when did the Heathfield launch?'
       profile.href = '/wrecks/heathfield-1910-e840d1e83880#history'
       profile.textContent = 'See the example →'
       extended.href = '/atlas.html'
@@ -83,9 +92,13 @@ async function preview() {
     }
     profile.hidden = !profile.href
     extended.hidden = !extended.href
-    const targetLine = task ? ' Use target ' + task.id + '.' : ''
-    prompt.textContent = 'Research one question for up to 15 minutes.' + targetLine +
-      ' File a private report and tell me what you find. Follow the instructions at ' + location.origin + '/donate.md'
+    const { url, watch } = await prepare(task?.id)
+    watchProgress = watch
+    prompt.textContent = [
+      invitation(task),
+      'Spend up to 15 minutes searching public archives. Submit a private report to Every Lost Ship and tell me what you find. Use the instructions below.',
+      url,
+    ].join('\n\n')
     shareURL = location.origin + '/donate' + (task ? '?target=' + task.id : '')
     byId('open').href = 'codex://threads/new?prompt=' + encodeURIComponent(prompt.textContent)
     handoff.textContent = navigator.share ? 'Send to another device' : 'Copy page link'
@@ -104,9 +117,11 @@ copy.onclick = async () => {
   manual.hidden = true
   try {
     await navigator.clipboard.writeText(prompt.textContent)
-    status.textContent = 'Copied. Paste it into a new chat with your agent.'
+    status.textContent = 'Copied. Paste into a new chat with your agent, review the prompt and send it.'
     count('copy')
   } catch {
+    byId('message').open = true
+    prompt.scrollIntoView({ block: 'nearest' })
     const range = document.createRange()
     range.selectNodeContents(prompt)
     const selection = window.getSelection()
@@ -114,12 +129,15 @@ copy.onclick = async () => {
     selection.addRange(range)
     status.textContent = 'Copy the highlighted text, then paste it into a new chat with your agent.'
   }
+  watchProgress()
 }
+prompt.oncopy = () => watchProgress()
 
 byId('open').onclick = () => {
   manual.hidden = true
-  status.textContent = 'Review the message in the desktop app. If nothing opens, use Copy prompt.'
+  status.textContent = 'Review and send the prompt in the desktop app. If nothing opens, use Copy prompt.'
   count('handoff')
+  watchProgress()
 }
 handoff.onclick = async () => {
   status.textContent = ''

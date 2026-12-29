@@ -1,0 +1,135 @@
+const featured = 'ship/heathfield-1910-e840d1e83880/lead'
+const minute = 60_000
+const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+
+// The prompt gets only a public ticket. Its secret stays in this tab until
+// the donor explicitly chooses to save a receipt to a signed-in account.
+export async function prepare(target) {
+  const base = location.origin + '/research/' + (target === featured ? 'heathfield' : target || 'one')
+  const key = 'els-guest:' + (target || '')
+  let session, ticket
+  const box = document.getElementById('progress')
+  try {
+    session = JSON.parse(sessionStorage.getItem(key))
+    const age = Date.now() - session?.created
+    if (session?.watching !== true || typeof session.secret !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(session.secret) || !(age >= 0 && age < 60 * minute)) {
+      session = { secret: hex(crypto.getRandomValues(new Uint8Array(32))), created: Date.now(), watching: false }
+    }
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(session.secret))
+    ticket = hex(new Uint8Array(hash, 0, 16))
+    sessionStorage.setItem(key, JSON.stringify(session))
+  } catch {
+    // The agent can still file and return a receipt with a manual claim code.
+    return {
+      url: base,
+      watch() {
+        box.hidden = false
+        box.textContent = 'Live updates are unavailable in this tab. Your agent can still send you the receipt in chat.'
+      },
+    }
+  }
+
+  const title = document.createElement('strong')
+  const note = document.createElement('p')
+  const check = document.createElement('button')
+  check.type = 'button'
+  check.textContent = 'Check now'
+  check.onclick = poll
+  box.replaceChildren(title, note, check)
+  box.setAttribute('aria-live', 'polite')
+  let timer, stopAt, done = false, delay = 3000
+
+  function show(state, heading, detail) {
+    box.hidden = false
+    box.dataset.state = state
+    if (title.textContent !== heading) title.textContent = heading
+    if (note.textContent !== detail) note.textContent = detail
+  }
+
+  function finish(data) {
+    const filed = data.state === 'filed'
+    let id
+    if (filed) {
+      id = data.receipt?.split('/').pop()
+      if (!/^[a-f0-9]{32}$/.test(id) || data.receipt !== location.origin + '/donate/receipt/' + id) throw Error()
+    }
+    try {
+      sessionStorage.removeItem(key)
+      if (filed) sessionStorage.setItem('els-save:' + id, session.secret)
+    } catch {
+      // The claim code in chat works even if storage became unavailable.
+    }
+    done = true
+    document.getElementById('actions').hidden = true
+    check.remove()
+    if (filed) {
+      const link = document.createElement('a')
+      link.href = data.receipt
+      link.textContent = 'View receipt'
+      box.append(link)
+      show('filed', 'Your report is in', data.outcome === 'lead'
+        ? 'Your agent found a possible source. We’ll review the evidence.'
+        : 'Your agent reported what it checked. That helps narrow the next search.')
+    } else {
+      show('expired', 'The 15-minute window closed', 'No report arrived. Stop your agent before trying again.')
+    }
+    const restart = document.createElement('button')
+    restart.type = 'button'
+    restart.textContent = filed ? 'Start another search' : 'Try again'
+    restart.onclick = () => location.reload()
+    box.append(restart)
+  }
+
+  async function poll() {
+    clearTimeout(timer)
+    if (done || document.hidden || check.disabled) return
+    check.disabled = true
+    try {
+      const res = await fetch('/api/donate/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ticket }),
+        credentials: 'omit',
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(10000),
+      })
+      if (!res.ok) throw Error()
+      const data = await res.json()
+      if (data.state === 'filed' || data.state === 'expired') return finish(data)
+      if (data.state === 'active') {
+        document.getElementById('actions').hidden = true
+        if (box.dataset.state !== 'active') delay = 3000
+        show('active', 'Your agent connected', 'We’re waiting for a report. Check your chat to follow the research.')
+      } else if (data.state === 'waiting') {
+        show('waiting', 'Waiting for your agent', 'The 15 minutes begin when your agent requests the question.')
+      } else throw Error()
+    } catch {
+      show('error', 'Couldn’t check progress', 'Check your chat before sending the prompt again.')
+    } finally {
+      check.disabled = false
+    }
+    if (Date.now() < stopAt && !document.hidden) {
+      timer = setTimeout(poll, delay)
+      delay = Math.min(delay * 2, 30000)
+    } else if (!document.hidden) {
+      note.textContent = 'Automatic updates paused. Check again here or look in your chat.'
+    }
+  }
+
+  function watch() {
+    if (done || stopAt) return
+    session.watching = true
+    try { sessionStorage.setItem(key, JSON.stringify(session)) } catch {}
+    stopAt = Date.now() + 20 * minute
+    show('checking', 'Checking progress…', '')
+    document.addEventListener('visibilitychange', poll)
+    window.addEventListener('pagehide', () => clearTimeout(timer))
+    window.addEventListener('pageshow', event => { if (event.persisted) poll() })
+    poll()
+  }
+
+  if (session.watching) watch()
+  return { url: base + '?t=' + ticket, watch }
+}

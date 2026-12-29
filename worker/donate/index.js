@@ -1,6 +1,8 @@
 import { account } from '../accounts.js'
 import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
+import { receiptId, progress, saveHere } from './handoff.js'
+import { refine } from './brief.js'
 
 const minute = 60_000
 const day = 1440 * minute
@@ -15,7 +17,7 @@ const issue = `INSERT INTO donation_runs(id,proof,task,started,expires)
   LEFT JOIN donation_runs r ON r.task=d.value AND (r.submitted IS NOT NULL OR r.expires>?)
   WHERE (SELECT count(*) FROM donation_runs WHERE started>=?) < 500
     AND (SELECT count(*) FROM donation_runs WHERE started>=?) < 30
-  GROUP BY d.value ORDER BY count(r.id), random() LIMIT 1 RETURNING task`
+  GROUP BY d.value ORDER BY count(r.id), random() LIMIT 1 ON CONFLICT(id) DO NOTHING RETURNING task`
 
 export async function donate(req, env, u, helpers) {
   const { data, check, read, uuid, one, all, run, clean, sourceURL, digest } = helpers
@@ -53,7 +55,7 @@ export async function donate(req, env, u, helpers) {
     check(result, 'This research question is unavailable.', 404)
     return data(result)
   }
-  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event)$/)?.[1]
+  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event|progress)$/)?.[1]
   check(action, 'Unknown donation endpoint.', 404)
   check(req.method === 'POST', 'Use POST.', 405)
   check(!u.search, 'Send parameters in the JSON body.')
@@ -72,6 +74,11 @@ export async function donate(req, env, u, helpers) {
       Object.keys(b).every((k) => allowed.includes(k)),
       'Unexpected field.',
     )
+  if (action === 'progress') {
+    fields('ticket')
+    check(!req.headers.has('cookie'), 'Check progress without cookies.', 403)
+    return progress(b, u.origin, t, helpers)
+  }
   if (action === 'event') {
     fields('event')
     check(['landing', 'copy', 'receipt', 'share', 'handoff'].includes(b.event), 'Unknown event.')
@@ -84,7 +91,8 @@ export async function donate(req, env, u, helpers) {
     return data({ ok: true })
   }
   if (action === 'start') {
-    fields('target')
+    fields('target', 'ticket')
+    const runId = Object.hasOwn(b, 'ticket') ? await receiptId(b.ticket, digest, check) : uuid()
     let ids = deckIds
     if (Object.hasOwn(b, 'target')) {
       const result = await resolveTarget(env, b.target)
@@ -95,9 +103,11 @@ export async function donate(req, env, u, helpers) {
     }
     const key = 'els_d_' + uuid() + uuid()
     const expires = t + 15 * minute
-    const row = await one(issue, uuid(), await digest(key), t, expires, ids, t, t - day, t - minute)
+    const row = await one(issue, runId, await digest(key), t, expires, ids, t, t - day, t - minute)
+    if (!row && b.ticket && (await one('SELECT id FROM donation_runs WHERE id=?', runId)))
+      check(false, 'This research link was already used. Open the original tab to check progress.', 409)
     check(row, 'The guest queue is full. Please try later.', 429)
-    const task = assigned(row.task)
+    const task = refine(assigned(row.task))
     // A map link is for the visitor. The agent only needs the broad place.
     if (task.id.startsWith('place/') || task.id.startsWith('question/')) delete task.profile
     return data({ key, expires, task }, 201)
@@ -169,6 +179,10 @@ export async function donate(req, env, u, helpers) {
         receipt: u.origin + publicPath(r.id),
       })),
     })
+  }
+  if (Object.hasOwn(b, 'secret')) {
+    fields('id', 'secret')
+    return saveHere(b, person.id, t, helpers)
   }
   fields('id', 'claimCode')
   check(

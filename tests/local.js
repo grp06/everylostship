@@ -116,6 +116,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           DOCUMENT_INDEX,
           PACKED,
           WORLD_INDEX: !!world,
+          localInstructions: () => readFile('public/donate.md', 'utf8'),
           localHistory: async (file) => {
             if (!/^\/histories\/data\/[a-f0-9]{2}\.json$/.test(file)) throw Error('Invalid history file')
             return JSON.parse(await readFile('public' + file, 'utf8'))
@@ -173,6 +174,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         webp: 'image/webp',
         woff2: 'font/woff2',
         ttf: 'font/ttf',
+        md: 'text/markdown; charset=utf-8',
         js: 'text/javascript',
       }
       res.setHeader('Content-Type', mime[path.split('.').pop()] || 'text/plain')

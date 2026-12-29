@@ -13,6 +13,7 @@
     <link rel="icon" href="/mark.svg" />
     <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/donate/landing.css" />
+    <link rel="stylesheet" href="/donate/progress.css" />
     <script src="/donate/landing.js" type="module"></script>
   </head>
   <body>
@@ -49,21 +50,27 @@
           </div>
         </div>
         <div id="ready" hidden>
-          <h2 id="invite">Send this to your AI agent</h2>
-          <p class="sub">Paste it into a new chat in Codex or Claude Code. Review it before sending.</p>
-          <div id="prompt"></div>
-          <div class="control">
-            <button id="copy">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
-              Copy prompt
-            </button>
-            <a id="open">Open in Codex ↗</a>
-            <button id="handoff"></button>
+          <h2 id="invite">Check the archives with your AI</h2>
+          <div id="actions">
+            <p class="sub">Review the prompt and send it in a new chat. Your agent will search public records and send us a private report.</p>
+            <div class="control">
+              <a id="open">Open in Codex ↗</a>
+              <button id="copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+                Copy prompt<span> for another agent</span>
+              </button>
+              <button id="handoff"></button>
+            </div>
+            <input id="manual-link" readonly aria-label="Link to this question" hidden />
+            <p id="status" role="status"></p>
+            <details id="message">
+              <summary>Preview prompt</summary>
+              <div id="prompt"></div>
+            </details>
           </div>
-          <input id="manual-link" readonly aria-label="Link to this question" hidden />
-          <p id="status" role="status"></p>
+          <div id="progress" hidden></div>
           <div class="notice">
-            <p><strong>Uses your AI allowance.</strong> Your provider may charge you. We close submissions after 15 minutes, but your agent may keep running.</p>
+            <p><strong>Uses your own AI plan.</strong> Charges may apply. We accept reports for 15 minutes. Only you can stop your agent.</p>
             <p><strong>Anonymous public receipt.</strong> Others can see the subject, question, date and outcome. Notes and source links stay private.</p>
           </div>
         </div>
@@ -81,11 +88,12 @@
           <details>
             <summary>Which AI tools work?</summary>
             <p>Use an agent that can search the web and send requests to a website, such as Codex or Claude Code. If you have the desktop app, Open in Codex fills in a new chat. You choose when to send it. Copy prompt also works.</p>
-            <p>Your agent does the search. We never need your API key. If you need to stop early, stop it in the app.</p>
+            <p>Paste the prompt into a fresh chat. Allow access to public archives and permission to send one report to Every Lost Ship. We never need your API key.</p>
           </details>
           <details>
             <summary>What will I get back?</summary>
-            <p>Your agent will tell you what it found, where it looked and what’s still uncertain. It will send you a link to the receipt. A search that comes up empty can still help narrow the next one.</p>
+            <p>Your agent will tell you what it found and send you a receipt link. Even a search that comes up empty can help narrow the next one.</p>
+            <p>Keep this tab open to follow progress. When the report arrives, open the receipt here to save it with a Google account. If your browser allows temporary storage, you can skip the claim code.</p>
           </details>
           <details>
             <summary>Who sees my report?</summary>

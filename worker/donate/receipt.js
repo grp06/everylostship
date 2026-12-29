@@ -60,14 +60,14 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
     </nav>
   </header>
   <main>
-    <article data-id="${escape(id)}">
+    <article data-id="${escape(id)}" data-outcome="${lead ? 'lead' : 'unresolved'}">
       <div class="chart" aria-hidden="true">
         <div class="sail"><img src="/atlas/boat.webp" width="320" height="320" alt=""><div class="wake"><i></i><i></i><i></i><i></i></div></div>
         <div class="gulls"><i></i><i></i><i></i></div>
       </div>
       <div class="stub">
         <div class="receipt-date">Research receipt <time datetime="${escape(day)}">${date}</time></div>
-        <h1>${name}${year ? ' <span>' + year + '</span>' : ''}</h1>
+        <h1><small id="thanks" hidden></small>${name}${year ? ' <span>' + year + '</span>' : ''}</h1>
         <p class="question">${question}</p>
         <a class="profile" href="${escape(profile)}">${link} →</a>
       </div>
@@ -75,6 +75,12 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
         <h2>${status}</h2>
         <p>${description}</p>
       </div>
+      ${task.reading ? '' : `<div class="next">
+        <h3>What happens next?</h3>
+        <p>${lead
+          ? 'Reviewers check the source against the historical record before using it to update the archive.'
+          : 'Reviewers can use the search notes to see which sources were checked and where to look next.'}</p>
+      </div>`}
     </article>
     <div class="controls">
       <a class="solid" href="/donate">Donate again →</a>
@@ -85,14 +91,15 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
     <input id="manual-link" readonly aria-label="Public receipt link" hidden>
     <details id="claim" hidden>
       <summary>Save this receipt</summary>
-      <p>To keep a copy, sign in and enter the private code from your agent within seven days. The public receipt stays anonymous.</p>
+      <p id="claim-help">Find this search again in My receipts. Sign in and use the private code from your agent within seven days. The public receipt stays anonymous.</p>
       <div id="login"></div>
       <form id="claim-form" hidden autocomplete="off">
-        <label for="claim-code">Private claim code</label>
-        <div class="entry">
+        <div id="manual-code">
+          <label for="claim-code">Private claim code</label>
           <input id="claim-code" type="password" required maxlength="32" autocomplete="off" spellcheck="false">
-          <button type="submit" class="solid">Claim receipt</button>
         </div>
+        <button id="save-here" type="submit" class="solid">Save to my receipts</button>
+        <button id="use-code" type="button" hidden>Use a private code instead</button>
       </form>
       <p id="claim-status" role="status"></p>
       <button type="button" class="outline" id="retry" hidden>Try again</button>
