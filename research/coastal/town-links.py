@@ -124,7 +124,7 @@ def cities():
         db.close()
 
 
-def dated_rows(caches, reference_pins):
+def dated_rows(caches, reference_pins, *, keep_references=False):
     catalog = defaultdict(list)
     with gzip.open('public/data/wiki.csv.gz', 'rt') as stream:
         for row in csv.DictReader(stream):
@@ -145,7 +145,7 @@ def dated_rows(caches, reference_pins):
             raise ValueError('Different revision: ' + article)
         anchors = set(re.findall(rb'\bid="(\d{1,2}_[A-Z][a-z]+)"', data))
         rows = defaultdict(list)
-        for key, desc in parse(data.decode()):
+        for key, desc in parse(data.decode(), keep_references=keep_references):
             rows[key].append(desc)
         identity_counts = Counter(key for key, slug in catalog[article])
         for key, slug in catalog[article]:

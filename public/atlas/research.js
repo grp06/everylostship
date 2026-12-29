@@ -507,6 +507,16 @@ const survey = (() => {
       add(q, 'strong', 'Open ' + (report.name || 'report') + '  →')
     }
     if (!area.totalRecords) section(content, 'No mapped reports here')
+    if (coastal?.account) {
+      const r = coastal.account
+      const box = add(content, 'div', null, 'coastal')
+      titleLine(box, r.label + ' · ' + r.date)
+      const b = button(box, '', () => incidentRoom(r), 'coastal-question')
+      add(b, 'span', r.ship + ' · ' + r.place)
+      add(b, 'strong', 'Read the account  →')
+      para(box, r.summary)
+      muted(box, 'The circle includes the place named in this source. The incident may have been farther away.')
+    }
     if (history) {
       const box = add(content, 'div', null, 'coastal')
       const first = coastal.readings[0] || coastal.regional[0]
@@ -531,7 +541,7 @@ const survey = (() => {
       muted(content, 'Locations are approximate. Tap a ship for sources.')
       reportList(content)
     } else {
-      if (!history && !coastal?.navigation?.length && !coastal?.archive)
+      if (!history && !coastal?.account && !coastal?.navigation?.length && !coastal?.archive)
         para(
           content,
           'Coverage is incomplete. Look for a local shipping notice or a port register to start a new investigation.',
@@ -605,6 +615,20 @@ const survey = (() => {
     credits.href = '/data/README.txt'
     primary('Research this area  →', () => launch())
   }
+  function incidentRoom(r) {
+    const p = detail()
+    titleLine(p, r.label + ' · ' + r.date)
+    add(p, 'h2', r.ship)
+    section(p, r.place)
+    para(p, r.summary)
+    muted(p, 'This reference follows a named place. It gives no map position for the vessel.')
+    const box = add(p, 'article', null, 'card')
+    titleLine(box, r.publisher)
+    section(box, r.title)
+    para(box, r.locator)
+    link(box, r.url, 'Open the source ↗')
+    primary('Research this area  →', () => launch())
+  }
   function readingRoom({ readings, regional }) {
     const p = detail()
     add(p, 'h2', 'Coastal history')
@@ -626,7 +650,16 @@ const survey = (() => {
         titleLine(box, leadLabel(r) + ' · ' + r.area)
         section(box, r.name + ' · ' + r.year)
         para(box, r.basis)
-        para(box, r.question)
+        if (r.notice && !r.notice.url) {
+          para(box, 'Library reference from the list. Check the vessel and port in this issue.')
+          para(box, r.notice.label)
+        } else if (r.notice) {
+          para(box, 'The list cites this issue. Check the vessel and port in the original. Library access may be needed.')
+          link(box, r.notice.url, r.notice.label + ' ↗')
+        } else if (r.loss) {
+          para(box, r.loss.detail)
+          link(box, r.loss.url, r.loss.label + ' ↗')
+        } else para(box, r.question)
         link(box, r.url, r.publisher + ' ↗')
         if (r.scan) link(box, r.scan, 'Inspect a possible match in Lloyd’s returns ↗')
         link(box, location.origin + r.href, 'Check the catalog entry ↗')

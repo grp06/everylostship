@@ -93,7 +93,7 @@ function publicView(req, path, title, kicker, description, contents, actions = '
  <div class="sea-intro"><div class="vignette" aria-hidden="true">${art}</div><div class="eyebrow">${esc(kicker)}</div><h1>${esc(title)}</h1><p class="lead">${esc(description)}</p><div class="buttons">${actions}</div></div>${contents}</article>`,
   })
 }
-function coastalHistory({ mapped, readings, regional, otherTown, archive, navigation, wider, outside } = {}) {
+function coastalHistory({ account, mapped, readings, regional, otherTown, archive, navigation, wider, outside } = {}) {
   const comparison = mapped?.source
   let report = mapped
     ? `<h2>Research question</h2><a class="entry" href="/discover/ship/${esc(mapped.slug)}">${esc(mapped.question)} <span>Read the report →</span></a>`
@@ -101,6 +101,11 @@ function coastalHistory({ mapped, readings, regional, otherTown, archive, naviga
   if (comparison)
     report += `<section class="note"><p>${esc(comparison.summary)}</p>
       <p>${source(comparison.publisher, comparison.url)}${comparison.also ? ' · ' + source(comparison.credit, comparison.also) : ''}</p></section>`
+  if (account)
+    report += `<section class="note"><div class="eyebrow">${esc(account.label)} · ${esc(account.date)}</div>
+      <h2>${esc(account.ship)}</h2><h3>${esc(account.place)}</h3><p>${esc(account.summary)}</p>
+      <p>The circle includes the place named in this source. The incident may have been farther away.</p>
+      <p>${source(account.title + ' · ' + account.publisher, account.url)}<br>${esc(account.locator)}</p></section>`
   if (navigation?.length) {
     report += '<h2>Maritime history</h2><p>These records describe the area. They do not establish a wreck or its location.</p>'
     for (const r of navigation)
@@ -127,7 +132,11 @@ function coastalHistory({ mapped, readings, regional, otherTown, archive, naviga
   const labels = { water: 'Wider waters', departure: 'Departure port', destination: 'Intended destination', account: 'Port reference' }
   const leads = regional.map((r) =>
     `<section class="note"><div class="eyebrow">${labels[r.role] || 'Regional catalog'} · ${esc(r.area)}</div>
-      <h3>${esc(r.name)} · ${r.year}</h3><p>${esc(r.basis)}</p><p>${esc(r.question)}</p>
+      <h3>${esc(r.name)} · ${r.year}</h3><p>${esc(r.basis)}</p>
+      ${r.notice && !r.notice.url ? '<p>Library reference from the list. Check the vessel and port in this issue.</p><p>' + esc(r.notice.label) + '</p>'
+        : r.notice ? '<p>The list cites this issue. Check the vessel and port in the original. Library access may be needed.</p><p>' + source(r.notice.label, r.notice.url) + '</p>'
+        : r.loss ? '<p>' + esc(r.loss.detail) + '</p><p>' + source(r.loss.label, r.loss.url) + '</p>'
+        : '<p>' + esc(r.question) + '</p>'}
       <p><a href="${esc(r.url)}" rel="noreferrer">${esc(r.publisher)} ↗</a>${r.scan ? ' · ' + source('Inspect a possible match in Lloyd’s returns', r.scan) : ''} · <a href="${esc(r.href)}">Check the catalog entry →</a></p></section>`,
   )
   return report + '<h2>Coastal history</h2><p>Port and regional connections do not establish a wreck location.</p>' +

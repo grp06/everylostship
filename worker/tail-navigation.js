@@ -95,6 +95,41 @@ function voyageLead(towns) {
   }
 }
 
+// A landing record or a shore view documents the named place. These
+// sources say nothing about the presence of a wreck or a particular voyage.
+const shoreDocuments = {
+  'gn-2412992': {
+    name: 'Kerewan',
+    country: 'GM',
+    label: 'Fishing survey',
+    year: 2016,
+    summary: 'At Kerewan Bridge, Amadou Saine interviewed fishers who mainly caught shrimp. The survey shows the riverside landing and heaps of shells left by oyster collectors.',
+    question: 'Which channel did boats use at Kerewan before the bridge opened? Compare the photographs with an older river chart.',
+    title: 'Identification of Fish Spawning Sites, The Gambia · pp. 15–16, figures 9–10',
+    publisher: 'Ministry of Fisheries, The Gambia',
+    url: 'https://www.mofwr.gm/download-file/8dc063ee-c38e-11e9-b2ca-02e599c15748#page=20',
+  },
+  'gn-53157': {
+    name: 'Qandala',
+    country: 'SO',
+    label: 'Regional archive',
+    summary: 'A drawing shows Qandala from the sea. A second image compares the town with Bender Khor, also called Botiala. The archive traces the illustrations to a geographical bulletin from March 1880.',
+    question: 'Which buildings might a sailor have recognized from offshore? Compare the first drawing with the coastline in the second image.',
+    title: 'Qandala and Botiala · images 1 and 2',
+    publisher: 'Roma Tre University, Somali Studies Collection',
+    url: 'https://arcadia.sba.uniroma3.it/handle/2307/5443',
+  },
+}
+
+function shoreLead(towns) {
+  for (const town of towns) {
+    const doc = shoreDocuments[town.id]
+    if (doc && doc.name === town.name && doc.country === town.country) {
+      return { kind: 'shore', ...doc }
+    }
+  }
+}
+
 const labels = {
   log: 'Ship’s log',
   voyage: 'Voyage reference',
@@ -106,6 +141,7 @@ const labels = {
 
 export function navigationHistory(scope, towns = []) {
   return [
+    shoreLead(towns),
     voyageLead(towns),
     logLead(scope),
     chartLead(scope),

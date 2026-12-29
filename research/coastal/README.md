@@ -2,7 +2,137 @@
 
 The atlas can answer two different questions. Which public chart squares overlap this search? What could I read or investigate about this place? Only the first answer controls the reports, map, filters and totals.
 
-## Long-tail coverage
+## Newspaper and archive pass
+
+This pass deliberately researched the places in `empty.json`. Across its
+100 fixed circles of 25 km, the previous release had **six list mentions**
+of an incident at a town in scope. The new release has **86 local sources**
+with a title, publisher, original link and a locator such as a page, heading
+or paragraph. Eighty of 94 searches with no incident mention gained an
+account. Each of the original six gained one too. Only three appear to cover
+the same vessel as the earlier mention. The other three involve different
+events. One crosswalk was wrong. The Tarrafal on Santiago in the draw had
+inherited a [namesake on Santo Antão](https://www.scubago.com/en/explore/divesite/ss-marcar-122229).
+The old link is gone. The comparison keeps all six prior mentions.
+
+| Evidence returned in the original 100 | Places |
+| --- | ---: |
+| Incident involving one vessel | 68 |
+| Group of vessels in one event | 5 |
+| Rescues, breakdowns, distress or disappearance | 8 |
+| Archaeology, possible wreck or unknown loss date | 5 |
+| No account passing review | 14 |
+
+Thirty accounts describe events before 1950, including approximate dates and
+archaeological evidence. Sources include the digitized press in Trove, the
+Library of Congress, Korean and Florida newspaper archives, ten Lloyd’s
+casualty returns, inquiries, maritime museums, regional histories and recent
+local news. Access to a page can depend on the archive, browser or library.
+The previous release had a substantive citation in 92 circles. All 100
+now have one. For the 14 still without an account, the atlas links to
+background material. For Qandala the [Somali Studies
+archive](https://arcadia.sba.uniroma3.it/handle/2307/5443) supplies an 1880
+view of Qandala from the water. Amadou Saine’s [2016 Gambian fisheries
+survey](https://www.mofwr.gm/download-file/8dc063ee-c38e-11e9-b2ca-02e599c15748#page=20)
+documents the landing at Kerewan Bridge, printed pages 15–16. Both require
+the gazetteer identifier, name and country for a named town in the circle.
+Both appear as maritime history. The report grid and all mapped totals stayed fixed.
+
+Of the 73 vessel incidents, 25 predate 1950. The ten original Lloyd’s
+readings and the 18 citations added to list entries overlap. A source may
+describe a different vessel at the same port. A second citation alone
+does not establish a second casualty.
+
+### Rules for a local account
+
+* `worker/coastal-accounts.json` is an editorial index, sorted by latitude.
+  Review the source for the event, a place and a usable reference. Check
+  spelling variants, historical names and multiple places with the same name.
+  Keep conflicting dates and uncertainty in the text. A salvage or rescue can
+  supply its own locality. Never infer a sinking from distress or disappearance.
+  Exclude an investigation office, a voyage endpoint alone, a broad gulf
+  or a search route. The report of a boat near Arop was too close to the
+  boundary to resolve from the map. A geographic conflict also ruled out a
+  candidate off Vohémar.
+* The first two numbers are coarse search anchors for the **named locality**.
+  They are editorial approximations. The nearest eligible source inside
+  the actual radius can appear in another search. The rule uses no benchmark
+  identifiers. The place may be a wharf, village or harbor. Neither the grid
+  nor the API exposes a casualty position for an account. An approach offshore
+  may extend beyond the circle. The Worker adds an account only to the
+  first unfiltered page of a circle without a mapped report or a curated
+  reading.
+* Editors selected the 86 readings with this draw in view. Their availability
+  measures editorial coverage of these gaps. It cannot estimate coverage at a
+  new center. The other five cohorts have zero new accounts. This pass supersedes
+  the original long-tail table below for `empty` only.
+
+### Follow citations for the other ports
+
+`shipping-notices.py` uses the existing source SHA-256 receipts, dated row,
+unique vessel and date, and the superscripts in that vessel’s description.
+It only accepts a printed issue within 366 days after the list date, inclusive
+of the list date. It prioritizes a HathiTrust scan sequence or a Gale article
+identifier over an unlinked newspaper heading. An issue reference attached to
+a ship does not independently confirm the town, central claim or location.
+A port can be a departure, an intended destination or a mention in an account.
+Some articles require library access. The user can always inspect the pinned
+list. The atlas never fetches a paper when someone pans the chart.
+
+Of 1,556 distinct catalog leads, 1,150 have dated newspaper locators
+(975 before 1900). There are 178 HathiTrust scan locators, 153 Gale IDs
+and 819 print references. Another 18 link to reviewed images of Lloyd’s
+[casualty returns](https://archive.org/details/HECCR1890). Each lead counts
+once. An issue can serve multiple vessels. In all, 569 incident references
+and 599 route references gain a citation across 108 country and territory
+codes. This counts entries across the existing port index, never confirmed
+incident sites. Article locators follow the shipwreck lists. Most original
+issues still need to be checked against the vessel and voyage.
+
+`worker/coastal-returns.json` records the publication year, printed page,
+PDF leaf, date at the available precision and a short reading. Check the
+vessel, locality, date and casualty against the scan before adding a row.
+Use PDF page numbers in deep links. The atlas retains the dated list and
+return independently. Three day-level dates differ and one return gives
+only the month. At Maragogi the sources disagree by one day. Where several
+newspaper citations are available the builder retains one. A reviewed return
+takes priority. A later return can describe an earlier event.
+
+Attribution for `worker/coastal-notices.json` and the town and date links
+comes from Wikipedia contributors via the World Shipwrecks catalog, CC BY-SA
+4.0. See the pinned list revision on each entry and the credits in
+`public/data/README.txt`. The original publications retain their own terms.
+Source articles, local caches and OCR are excluded from the distribution.
+
+### Replay this pass
+
+Use the test setup below with the same editions. Run from this checkout.
+The baseline is the immediately preceding coastal release. The replay checks
+all atlas response fields outside coastal discovery in six distinct sets of
+100, including the mapped and unfiltered totals.
+
+```sh
+export COASTAL_BASE="$(mktemp -d)"
+git archive 5d2a330 -- worker public tests research ops catalog package.json | tar -xf - -C "$COASTAL_BASE"
+node research/coastal/press.mjs "$COASTAL_BASE/replay.json"
+node --test tests/coastal-press.test.js
+node tests/coastal-ui.cjs
+# Optional, using the two existing pinned caches and an English locale
+python3 -B research/coastal/shipping-notices.py "$GEO_LISTS" .staging/town-links-cache
+```
+
+| Searches | Local account | New issue or return | With archive link | With no mapped reports and a new issue or return |
+| --- | ---: | ---: | ---: | ---: |
+| Targeted 100 | 86 | 7 | 2 | 7 |
+| Other 500 | 0 | 172 | 47 | 15 |
+
+The last three columns overlap. A search counts only once in each. The 47
+include 40 newspaper links plus 7 register citations. A search can have
+multiple references. All 600 retained identical atlas results outside
+coastal discovery. The linked reference layer travels in the existing response
+on both the interactive and shared area pages.
+
+## Long-tail coverage before the archive pass
 
 A location with no editorial entry can still have linked evidence. A 25 km search
 can return a cited account, a port mentioned in a voyage, a regional reading,
@@ -18,8 +148,8 @@ web search, automatic geocoding of wrecks or live synthesis runs during a visit.
 | Smaller towns, independent | 74 | 77 | 98 | 98 | 1 |
 
 The baseline is the previous discovery commit `53dba75`. The first two sets
-informed source selection. The smaller towns were drawn after the final data
-selection. No sample uses hand-written town answers. The score requires an
+informed the original choice of collections. The smaller towns were drawn after the final data
+selection. That release used no town-specific answers. The score requires an
 existing mapped report or a specific citation. It excludes generic archive
 queries, other towns and all wider searches. It counts broad context. It does
 not measure local losses, reader satisfaction or historical accuracy.

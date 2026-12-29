@@ -52,7 +52,7 @@ def clean(s):
     return " ".join(unescape(re.sub("<[^>]*>", "", s)).split())
 
 
-def parse(s):
+def parse(s, *, keep_references=False):
     for title, table in TABLE.findall(s):
         hit = re.fullmatch(r"List of shipwrecks: (\d{1,2} [A-Za-z]+ \d{4})", clean(title))
         if not hit:
@@ -66,7 +66,7 @@ def parse(s):
             if len(cells) != 3:
                 continue
             name, _, desc = [re.sub(r"<sup\b.*?</sup>", "", c, flags=re.S) for c in cells]
-            yield (fold(clean(name)), day), desc
+            yield (fold(clean(name)), day), cells[2] if keep_references else desc
 
 
 def incident(desc):

@@ -16,7 +16,7 @@ const read = (key) => JSON.parse(readFileSync('research/coastal/' + key + '.json
 const results = {}
 const atlas = new DatabaseSync(process.env.ATLAS_FILE || 'Atlas.sqlite', { readOnly: true })
 const location = atlas.prepare('SELECT y,x FROM atlas WHERE slug=?')
-const evidence = (d) => Boolean(d.mapped || d.readings.length || d.regional.length || d.navigation?.length)
+const evidence = (d) => Boolean(d.account || d.mapped || d.readings.length || d.regional.length || d.navigation?.length)
 const withoutDiscovery = ({ discovery: { coastal, ...rest }, ...data }) => ({ ...data, discovery: rest })
 
 await earlierAtlas((before) => withAtlas(async (after) => {
@@ -73,19 +73,20 @@ await earlierAtlas((before) => withAtlas(async (after) => {
       } else assert.equal(outside, undefined)
       rows.push({
         ...point, reports: b.totalRecords, before: evidence(prior), after: evidence(next),
-        mapped, readings, regional, navigation, wider, outside, archive: next.archive,
+        account: next.account, mapped, readings, regional, navigation, wider, outside, archive: next.archive,
         priorRoles: prior.regional.map((r) => r.role),
       })
     }
     const count = (filter) => rows.filter(filter).length
     const summary = {
       mapped: count((r) => r.reports), before: count((r) => r.before), after: count((r) => r.after),
+      withLocalAccount: count((r) => r.account),
       withNavigation: count((r) => r.navigation.length),
       emptyWithIncidentMention: count((r) => !r.reports && r.regional.some((x) => x.role === 'account')),
       emptyWithVoyageMention: count((r) => !r.reports && !r.regional.some((x) => x.role === 'account') &&
         r.regional.some((x) => ['departure', 'destination'].includes(x.role))),
-      withoutPortIndex: count((r) => r.mapped || r.readings.length || r.regional.length || r.navigation.some((n) => n.kind !== 'port')),
-      emptyWithShipReference: count((r) => !r.reports && (r.readings.length || r.regional.length)),
+      withoutPortIndex: count((r) => r.account || r.mapped || r.readings.length || r.regional.length || r.navigation.some((n) => n.kind !== 'port')),
+      emptyWithShipReference: count((r) => !r.reports && (r.account || r.readings.length || r.regional.length)),
       onlyWiderExample: count((r) => !r.after && r.outside),
       withWiderSearch: count((r) => !r.after && r.wider),
     }
@@ -98,11 +99,12 @@ assert.equal(results.fresh.summary.before, 81)
 assert.equal(results.fresh.summary.mapped, 79)
 assert.equal(results.empty.summary.before, 0)
 assert.equal(results.fresh.summary.after, 100)
-assert.ok(results.empty.summary.after >= 92)
-assert.ok(results.empty.summary.emptyWithIncidentMention >= 6)
-assert.ok(results.empty.summary.emptyWithShipReference >= 52)
-assert.ok(results.empty.summary.after + results.empty.summary.onlyWiderExample >= 99)
-assert.ok(results.empty.summary.withoutPortIndex >= 88)
+assert.equal(results.empty.summary.after, 100)
+// The original six mentions included a namesake on another island.
+assert.equal(results.empty.summary.emptyWithIncidentMention, 5)
+assert.ok(results.empty.summary.withLocalAccount >= 86)
+assert.ok(results.empty.summary.emptyWithShipReference >= 90)
+assert.equal(results.empty.summary.withoutPortIndex, 100)
 assert.equal(results.small.summary.before, 77)
 assert.ok(results.small.summary.after >= 98)
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(results))

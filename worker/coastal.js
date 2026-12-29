@@ -1,3 +1,7 @@
+import returns from './coastal-returns.json' with { type: 'json' }
+import notices from './coastal-notices.json' with { type: 'json' }
+import accountsByPlace from './coastal-accounts.json' with { type: 'json' }
+import { nearest } from './coastal-spatial.js'
 import { navigationHistory } from './tail-navigation.js'
 import { mentionLeads, townLeads } from './coastal-mentions.js'
 import sources from './coastal-sources.json' with { type: 'json' }
@@ -86,6 +90,44 @@ export function archiveSearch({ towns = [] }) {
   }
 }
 
+// The index locates a place named in a source. Never expose the anchor,
+// interpret distance as a loss position or use it to change the report grid.
+export function incidentAccount(scope) {
+  const match = nearest(accountsByPlace, scope)
+  return match?.row[2]
+}
+
+// A citation attached to an individual ship in the pinned list. Access to
+// some newspaper collections requires a library. Keep the printed locator.
+function newspaper(slug) {
+  const row = notices[slug]
+  if (!row) return
+  const [label, id, series] = row
+  // A print locator can be useful without online access to the issue.
+  if (!id) return { label }
+  const url = typeof series === 'number'
+    ? 'https://babel.hathitrust.org/cgi/pt?id=' + id + '&view=1up&seq=' + series
+    : 'https://link.gale.com/apps/doc/' + id + '/' + series
+  return { label, url }
+}
+
+// Dates in the list and the register may describe separate stages of
+// a casualty. Keep both dates visible. Do not bind the ship to a grid cell.
+function casualtyReturn(slug) {
+  const row = returns[slug]
+  if (!row) return
+  const [year, page, leaf, date, detail] = row
+  const when = new Date(date).toLocaleDateString('en-GB', {
+    day: date.length === 7 ? undefined : 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  })
+  return {
+    label: 'Lloyd’s returns · ' + year + ' · p. ' + page + ' (PDF p. ' + leaf + ')',
+    url: 'https://archive.org/download/HECCR1890/' + year + '.pdf#page=' + leaf,
+    date,
+    detail: when + ' · ' + detail,
+  }
+}
+
 export function coastalDiscovery(geography, mapped, wider, scope, example) {
   const accounts = readings(geography)
   const seen = new Set(accounts.map((r) => r.href))
@@ -101,7 +143,9 @@ export function coastalDiscovery(geography, mapped, wider, scope, example) {
   ]
   for (const lead of ordered) {
     if (seen.has(lead.href)) continue
-    regional.push(lead)
+    const notice = lead.slug && newspaper(lead.slug)
+    const loss = lead.slug && casualtyReturn(lead.slug)
+    regional.push(notice || loss ? { ...lead, ...(notice && { notice }), ...(loss && { loss }) } : lead)
     seen.add(lead.href)
     if (regional.length === 3) break
   }
@@ -116,5 +160,6 @@ export function coastalDiscovery(geography, mapped, wider, scope, example) {
   const navigation = scope && !mapped && !accounts.length ? navigationHistory(scope, geography.towns) : []
   // A separate catalog example only when this circle lacks a ship account.
   const outside = wider && !mapped && !accounts.length && !regional.length ? example : undefined
-  return { mapped, readings: accounts, regional, wider, otherTown, archive, navigation, outside }
+  const account = scope && !mapped && !accounts.length ? incidentAccount(scope) : undefined
+  return { mapped, readings: accounts, regional, wider, otherTown, archive, navigation, outside, ...(account && { account }) }
 }
