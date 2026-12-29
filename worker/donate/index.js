@@ -1,7 +1,8 @@
 import { account } from '../accounts.js'
 import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
-import { receiptId, progress, saveHere } from './handoff.js'
+import { featured, resolution, shipDiscovery } from '../discovery/state.js'
+import { receiptId, progress, saveHere, privateResult } from './handoff.js'
 import { refine } from './brief.js'
 
 const minute = 60_000
@@ -15,7 +16,9 @@ const publicPath = (id) => '/donate/receipt/' + id
 const issue = `INSERT INTO donation_runs(id,proof,task,started,expires)
   SELECT ?,?,d.value,?,? FROM json_each(?) d
   LEFT JOIN donation_runs r ON r.task=d.value AND (r.submitted IS NOT NULL OR r.expires>?)
-  WHERE (SELECT count(*) FROM donation_runs WHERE started>=?) < 500
+  -- The separate legacy shipyard question is also answered by the launch notice.
+  WHERE d.value != 'heathfield-1910-e840d1e83880'
+    AND (SELECT count(*) FROM donation_runs WHERE started>=?) < 500
     AND (SELECT count(*) FROM donation_runs WHERE started>=?) < 30
   GROUP BY d.value ORDER BY count(r.id), random() LIMIT 1 ON CONFLICT(id) DO NOTHING RETURNING task`
 
@@ -48,14 +51,23 @@ export async function donate(req, env, u, helpers) {
       },
     })
   }
+  if (path === '/api/donate/featured') {
+    check(req.method === 'GET' && !u.search, 'Use GET without parameters.', 405)
+    return data(await featured(env))
+  }
   if (path === '/api/donate/preview') {
     check(req.method === 'GET', 'Use GET.', 405)
     check([...u.searchParams.keys()].join() === 'target', 'Choose one public question.')
     const result = await resolveTarget(env, u.searchParams.get('target'))
     check(result, 'This research question is unavailable.', 404)
+    const [kind, slug, mission] = result.task.id.split('/')
+    if (kind === 'ship' && mission) {
+      const discovery = await shipDiscovery(env, slug, mission)
+      if (discovery) result.discovery = discovery
+    }
     return data(result)
   }
-  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event|progress)$/)?.[1]
+  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event|progress|result)$/)?.[1]
   check(action, 'Unknown donation endpoint.', 404)
   check(req.method === 'POST', 'Use POST.', 405)
   check(!u.search, 'Send parameters in the JSON body.')
@@ -74,6 +86,11 @@ export async function donate(req, env, u, helpers) {
       Object.keys(b).every((k) => allowed.includes(k)),
       'Unexpected field.',
     )
+  if (action === 'result') {
+    fields('id', 'secret')
+    check(!req.headers.has('cookie'), 'Check the report without cookies.', 403)
+    return privateResult(b, t, helpers)
+  }
   if (action === 'progress') {
     fields('ticket')
     check(!req.headers.has('cookie'), 'Check progress without cookies.', 403)
@@ -97,6 +114,7 @@ export async function donate(req, env, u, helpers) {
     if (Object.hasOwn(b, 'target')) {
       const result = await resolveTarget(env, b.target)
       check(result, 'This research question is unavailable.', 404)
+      check(!resolution(result.task.id), 'This question has been resolved. Choose another question.', 410)
       // json_each binds the single approved snapshot as text. Use the same
       // atomic global caps as a random assignment.
       ids = JSON.stringify([JSON.stringify(result.task)])

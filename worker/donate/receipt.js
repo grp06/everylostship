@@ -1,3 +1,5 @@
+import { records } from '../discovery/records.js'
+
 const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -12,6 +14,9 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
   const profile = task.profile
   const link = profile.startsWith('/atlas.html') ? 'Explore the map'
     : profile.startsWith('/investigations/') ? 'Read the story' : 'View the ship record'
+  const record = records.find(r => r.slug === task.slug || task.id?.startsWith('ship/' + r.slug + '/'))
+  const isShipMission = task.id?.startsWith('ship/') && task.id.split('/').length === 3
+  const next = record?.followups.find(f => !task.id?.endsWith('/' + f.id))
   const question = escape(task.question)
   const lead = outcome === 'lead'
   const status = lead ? 'An agent submitted a lead' : 'The question is still open'
@@ -82,6 +87,13 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
           : 'Reviewers can use the search notes to see which sources were checked and where to look next.'}</p>
       </div>`}
     </article>
+    ${record ? `<section class="continue-ship">
+      <h2>Continue investigating ${escape(record.name)}</h2>
+      <a href="/wrecks/${escape(record.slug)}#discoveries">Read the evidence →</a>
+      ${next ? `<a href="/donate?target=ship/${escape(record.slug)}/${escape(next.id)}">${escape(next.question)} →</a>` : ''}
+    </section>` : isShipMission ? `<section class="continue-ship">
+      <a href="/wrecks/${escape(task.slug)}#research">Explore other questions about ${name} →</a>
+    </section>` : ''}
     <div class="controls">
       <a class="solid" href="/donate">Donate again →</a>
       <button type="button" id="copy-link" class="outline" hidden>Copy link</button>

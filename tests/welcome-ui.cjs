@@ -3,10 +3,12 @@ const { chromium } = require('playwright-core')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const fs = require('node:fs')
-const base = 'http://localhost:48586'
+const port = process.env.WELCOME_TEST_PORT || '48586'
+assert.match(port, /^\d{1,5}$/)
+const base = 'http://localhost:' + port
 async function run() {
   const server = spawn(process.execPath, ['tests/local.js'], {
-    env: { ...process.env, PORT: '48586', RESEARCH_FILE: ':memory:' },
+    env: { ...process.env, PORT: port, PARALLEL_API_KEY: '', RESEARCH_FILE: ':memory:' },
     stdio: ['ignore', 'pipe', 'inherit'],
   })
   let browser
@@ -67,13 +69,17 @@ async function run() {
     await p.waitForSelector('#feed a')
     await p.evaluate(() => document.querySelector('#chart').decode())
     assert.equal(await p.locator('#feed a[href^="/wrecks/"]').count(), 3)
-    assert.equal(await p.locator('.ask .source').getAttribute('href'), '/wrecks/heathfield-1910-e840d1e83880#history')
+    const latest = p.locator('#feed > a').first()
+    assert.equal(await latest.getAttribute('href'), '/wrecks/heathfield-1910-e840d1e83880#discoveries')
+    assert.match(await latest.innerText(), /19 September 1887/)
+    assert.match(await p.innerText('#mystery'), /malmi/i)
+    assert.equal(await p.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
     await shot(p, 'Home')
     assert(!requests.some((s) => /maplibre|places.gz|coast.bin|google|\/api\/me|cyclades|keys.webp/.test(s)))
     assert.deepEqual(events, ['landing'])
     const help = p.locator('.assist > a')
     assert.equal(new URL(await help.getAttribute('href'), base).searchParams.get('target'),
-      'ship/heathfield-1910-e840d1e83880/lead')
+      'ship/malmi-1979-10ff53a41266/voyage')
     assert(await help.evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
     for (const a of await p
       .locator('.features a, .ask a, #feed a[href^="/"], #explore, header a, footer a[href^="/"]')
@@ -185,6 +191,28 @@ async function run() {
     await small.goto(base + '/atlas.html')
     await small.click('#splash a[href="/investigations/"]')
     await small.waitForSelector('#collection .entry')
+    const review = await create(390, 844)
+    await review.route('**/api/donate/featured', (route) =>
+      route.fulfill({
+        json: {
+          current: {
+            slug: 'malmi-1979-10ff53a41266',
+            mission: 'voyage',
+            question: 'Where was Malmi bound?',
+            detail: 'A port record needs an independent check.',
+            region: 'Baltic',
+            year: 1979,
+            state: 'review',
+          },
+        },
+      }),
+    )
+    await review.goto(base)
+    await review.locator('#stage').filter({ hasText: 'Under review' }).waitFor()
+    assert.equal(await review.locator('.assist > a').getAttribute('href'), '/donate')
+    assert.equal(await review.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
+    await review.close()
+    console.log('PASS a question under review retains its source and directs guests to another assignment')
     assert.deepEqual(errors, [])
     console.log('PASS small screen, partial search outage, non-WebGL fallback and first-party traffic')
   } finally {

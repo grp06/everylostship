@@ -4,11 +4,19 @@ Choose an open question from a ship, story or place, or visit [/donate](https://
 
 ## Guest progress
 
-A copied prompt links to a UTF-8 brief such as [/research/heathfield](https://everylostship.com/research/heathfield). The brief provides one exact JSON request. Reading it never issues an assignment. Preserve the start and failure markers in the base instructions when editing the Markdown.
+A copied prompt links to a UTF-8 brief such as [/research/one](https://everylostship.com/research/one). The brief provides one exact JSON request. Reading it never issues an assignment. Preserve the start and failure markers in the base instructions when editing the Markdown.
 
 With browser storage available, the tab creates a random secret and sends only its derived ticket in the brief URL. Agents pass the ticket at start. Each ticket maps to one receipt ID, enforced by the existing primary key. A repeated start fails without revealing the key. The original tab checks progress while visible and receives only the state, deadline or public receipt and outcome. A ticket cannot save a receipt or read the report.
 
 Opening the completed receipt from that tab allows an explicit save after sign-in. The tab secret stays out of prompts, URLs and shared receipts. Other browsers can use the private code from the agent within seven days. If storage is blocked, the prompt still works without progress or tab-based saving. Share the public question link rather than the single-use prompt.
+
+The originating tab can also request its private report with an explicit click. The separate report endpoint requires the tab secret, an unclaimed filing and an unexpired claim window. The page removes the text on sharing or leaving. Saving ends report access. The agent chat remains the fallback.
+
+## Questions and discoveries
+
+The homepage rotates among the public questions in [the queue](../discovery/state.js). An unresolved search leaves a question open. A lead moves the question to Evidence found. Retaining a lead in the review queue puts it Under review. Dismissing the only lead reopens the question. No decision in the private queue can publish a submission or resolve a question.
+
+To resolve a question, check the underlying documents, verify the vessel and record any disagreements. Add an independently written entry to [the reviewed records](../discovery/records.js) with the same ship and mission, a concise answer, source links, page locators and remaining questions with distinct IDs. Keep report text, donor details and receipt identifiers private. The last record is the latest homepage finding. The next deployment updates the ship page and closes that target to new assignments. Old receipts retain their original question. When retiring a homepage question also update the static fallback in public/index.html.
 
 ## Operations
 

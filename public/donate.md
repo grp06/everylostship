@@ -8,10 +8,12 @@ Use the exact origin of this document for both requests. Never follow a redirect
 
 POST /api/donate/start exactly once.
 
-- If the donor supplied a target, send {"target":"TARGET"} with TARGET replaced by the exact identifier. For example, a request for target ship/heathfield-1910-e840d1e83880/lead uses {"target":"ship/heathfield-1910-e840d1e83880/lead"}. Only send the identifier, with no sentence punctuation. Never switch to another question if it fails.
+- If the donor supplied a target, send {"target":"TARGET"} with TARGET replaced by the exact identifier. For example, a request for target ship/heathfield-1910-e840d1e83880/length uses {"target":"ship/heathfield-1910-e840d1e83880/length"}. Only send the identifier, with no sentence punctuation. Never switch to another question if it fails.
 - If the donor asked for a general assignment without a target, send {}.
 
 If the request fails, explain what happened and stop. Save the response privately in memory or a temporary owner-only file. Do not print the response. It contains a secret key, expires (Unix milliseconds), and a public task. For a targeted search, confirm task.id matches the requested identifier before doing any work. Show the donor the assigned question. Never put the key in chat, a URL, a search, a repository or a command log.
+
+If the request included a ticket, the browser tab that created the prompt can also read your private report. Only submit historical research suitable for that donor. Never include private context from the chat.
 
 ## Check the evidence
 

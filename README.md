@@ -89,7 +89,7 @@ The [maritime archive](research/archive/README.md) searches casualty reports, sh
 
 - **Know something about a ship?** Open its page to answer a question, suggest a correction or link related entries. Cite a public record and check what will appear under your name.
 - **Can't find a ship?** [Add a missing loss](https://everylostship.com/contribute?ship=new). Check for a possible duplicate first. New public submissions appear as [proposals](https://everylostship.com/proposals).
-- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and copy a guest prompt into a fresh chat. Try [the Heathfield shipyard question](https://everylostship.com/donate?target=ship/heathfield-1910-e840d1e83880/lead) without signing in.
+- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and copy a guest prompt into a fresh chat. Try [the Heathfield length question](https://everylostship.com/donate?target=ship/heathfield-1910-e840d1e83880/length) without signing in.
 
 Sign in with Google for longer sessions and your private logbook. Start a new session for each search. Keep your browser cookie private.
 
