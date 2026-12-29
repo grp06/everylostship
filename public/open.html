@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open archive · Every Lost Ship</title>
+  <meta name="description" content="Download the shipwreck catalog, trace a finding to its sources or run a searchable copy on your own computer.">
+  <link rel="canonical" href="https://everylostship.com/open">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/open.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">Every Lost Ship</a>
+    <a href="/verify">Check evidence →</a>
+  </header>
+  <main>
+    <section class="cover">
+      <div>
+        <small>The open archive</small>
+        <h1>Take the archive with you</h1>
+        <p>Look up a vessel, compare two accounts or build a catalog of your own. The public collection works offline.</p>
+        <a class="button" href="https://github.com/grp06/everylostship-data/releases/latest">Download the data ↓</a>
+        <a class="code" href="https://github.com/grp06/everylostship">Explore the code ↗</a>
+      </div>
+      <img src="/welcome/ships.webp" alt="">
+    </section>
+    <section>
+      <small>Inside the collection</small>
+      <h2>From a ship’s name to the evidence</h2>
+      <div class="entries">
+        <article>
+          <h3><a href="/sources">Seven catalogs</a></h3>
+          <p>More than 268,000 source records. Several can refer to one ship. Keep each collection’s credit, links and reuse terms.</p>
+        </article>
+        <article>
+          <h3><a href="/field-notes">Field notes &amp; discoveries</a></h3>
+          <p>Follow the citations. See why two dates can describe one collision, or how a rescue looked from another ship.</p>
+        </article>
+        <article>
+          <h3><a href="/api/open">Contributor findings</a></h3>
+          <p>The live feed starts with causes of loss from the <a href="/impact">wartime study</a>. Only readings released for reuse appear. It may be empty.</p>
+        </article>
+      </div>
+      <p><a href="https://github.com/grp06/everylostship-data/tree/main/snapshot">Browse the latest files on GitHub ↗</a> · <a href="https://github.com/grp06/everylostship-data/releases/latest/download/everylostship.sqlite.gz">SQLite</a> · <a href="https://github.com/grp06/everylostship-data/releases/latest/download/everylostship-csv.zip">CSV</a> · <a href="https://github.com/grp06/everylostship-data/releases/latest/download/everylostship-parquet.zip">Parquet</a></p>
+    </section>
+    <section class="instructions">
+      <div>
+        <small>Keep a copy</small>
+        <h2>Run your own reading room</h2>
+        <p>With Git and Node.js 24, run these commands, then open <strong>127.0.0.1:8787</strong> in your browser. The reader needs no sign-in. Follow external source links when you’re back online.</p>
+        <a href="https://github.com/grp06/everylostship/tree/main/open/reader">Reader guide ↗</a>
+      </div>
+      <pre><code>git clone --depth 1 https://github.com/grp06/everylostship.git
+git clone --depth 1 https://github.com/grp06/everylostship-data.git
+node everylostship/open/reader/start.mjs everylostship-data/snapshot</code></pre>
+    </section>
+    <section>
+      <small>How sharing works</small>
+      <h2>You choose what travels</h2>
+      <details open>
+        <summary>Does a public receipt put my work on GitHub?</summary>
+        <p>No. Save your <a href="/donate#mine">receipt</a> and open it while signed in. For a matching public wartime reading, open the save panel to review the ship, cause and citation. You can separately release the fact under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Your private report, name and receipt stay out of the archive.</p>
+      </details>
+      <details>
+        <summary>What happens if I change my mind?</summary>
+        <p>Stop future exports on the receipt or withdraw the reading. The live feed updates immediately. The next successful daily sync updates the latest copy. CC0 is permanent. Earlier downloads, releases, Git history and other people’s copies can remain.</p>
+      </details>
+      <details>
+        <summary>How do I check a claim or suggest a correction?</summary>
+        <p>Pick a question in the <a href="/verify">verification queue</a> and find an independent account. A source match is one piece of evidence. Conflicting dates stay visible for review. <a href="https://github.com/grp06/everylostship/blob/main/GOVERNANCE.md">Read the review rules</a>.</p>
+      </details>
+    </section>
+  </main>
+  <footer><span>For historical research only. Never use these records for navigation.</span> <a href="/community.html">Community findings</a></footer>
+</body>
+</html>

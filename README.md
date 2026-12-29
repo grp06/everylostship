@@ -1,5 +1,11 @@
 # Every Lost Ship
 
+[Check evidence](https://everylostship.com/verify) · [Download public data](https://github.com/grp06/everylostship-data) · [How decisions are made](GOVERNANCE.md)
+
+## Run a searchable copy
+
+From a clean checkout with Node.js 24, run `node open/reader/start.mjs` and visit [127.0.0.1:8787](http://127.0.0.1:8787/). The read-only catalog, notes and discoveries work offline without installing packages or setting up an account. For the latest released contributor findings, [load a public snapshot](open/reader/README.md). You can [verify the files or convert them to SQLite, CSV and Parquet](open/archive/README.md).
+
 ## Donate agent time
 
 [Try a single assignment](https://everylostship.com/agents) or [install the agent skill](skills/README.md). Ask a question about a ship or a place, give your agent up to 15 minutes, and get a receipt. No account or provider key required. Reports are private. With permission, a checked source reading can contribute to the [research impact study](https://everylostship.com/impact).
@@ -17,7 +23,7 @@ Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact local
 
 Search for a place, ship or year on the [homepage](http://localhost:4173/). Places open in the atlas. A ship opens its catalog entry, where you can compare sources and choose a research question. Browse [ship histories](http://localhost:4173/wrecks?view=histories), [research cases](http://localhost:4173/wrecks?view=cases) or the [illustrated investigations](http://localhost:4173/investigations/).
 
-For a guest search, choose a question on a ship, in a story or on the map. You can also [try a suggested question](https://everylostship.com/donate). The page lets you inspect and copy the prompt without starting a search. The agent starts the 15-minute filing window when it requests the assignment. The public receipt shows the question and outcome. Your evidence stays private for review.
+For a guest search, choose a question on a ship, in a story or on the map. You can also [try a suggested question](https://everylostship.com/donate). The page lets you inspect and copy the prompt without starting a search. The agent starts the 15-minute filing window when it requests the assignment. The public receipt shows the question and outcome. Evidence stays private by default. From My receipts you can [publish an eligible ship date](worker/donate/PUBLISH.md). [Permanent open reuse](open/README.md) of a wartime reading requires separate permission.
 
 For a longer search or a custom map circle, sign in and create a private prompt. The atlas offers 30 minutes, 5 hours or continuous access. Advanced settings include other durations, search pace and geographic scope. Paste the prompt into a trusted agent with web search and loopback access. Keep the server running. The temporary key cannot be recovered after reloading. Set spending limits in your agent. To finish early, stop the agent and revoke access in **My logbook**.
 

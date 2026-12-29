@@ -342,6 +342,33 @@ async function test() {
     assert(!requests.includes(api + 'start'))
     console.log('PASS failed preview retry, safe native sharing and copy fallbacks')
 
+    const grant = await post('start', { target: 'impact/saint-mirren-1917-c21655170585', share: true })
+    const matched = await post('file', {
+      outcome: 'lead', url: grant.task.source, locator: 'Entry for May', summary,
+      reading: { method: 'gunfire', day: '1917-05-26' }, share: true,
+    }, grant.key)
+    const feed = async () => (await (await fetch(origin + '/api/open')).json()).claims
+    await desktop.goto(matched.receipt)
+    await desktop.locator('#claim > summary').click()
+    await desktop.locator('#claim-code').fill(matched.claimCode)
+    await desktop.locator('#claim-form button[type=submit]').click()
+    const choice = desktop.locator('#open-choice')
+    const allow = choice.locator('input[type=checkbox]')
+    await allow.waitFor()
+    assert(!(await allow.isChecked()))
+    await choice.locator('button').click()
+    assert.deepEqual(await feed(), [])
+    await allow.check()
+    await choice.locator('button').click()
+    await choice.getByText('Release saved.').waitFor()
+    assert.equal((await feed())[0].status, 'checked')
+    await desktop.reload()
+    if (!(await desktop.locator('#claim').evaluate(e => e.open))) await desktop.locator('#claim > summary').click()
+    await choice.getByText('Stop future exports').click()
+    await choice.getByText('Removed from the live feed.').waitFor()
+    assert.deepEqual(await feed(), [])
+    console.log('PASS separate permanent-release decision and stopping future exports after reload')
+
     // Browsers that block tab storage still get the selected question, without tracking.
     await phone.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
       get() { throw new DOMException('Storage disabled', 'SecurityError') },

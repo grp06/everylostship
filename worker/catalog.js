@@ -15,6 +15,7 @@ import { attempts, pastSearches, claimTable } from './history.js'
 import { brief, investigations, leads, paired, reviewed } from './questions.js'
 import regions from '../catalog/regions.json' with { type: 'json' }
 import redirects from '../catalog/redirects.json' with { type: 'json' }
+import { publishedEvidence } from './donate/publish.js'
 import { shipImpact } from './impact/ledger.js'
 import { panel } from './impact/page.js'
 import { features, record, search, block, comparisonPage, fold } from './library.js'
@@ -800,6 +801,7 @@ async function detailPage(req, env, slug, api) {
  ${claimTable(research)}
  ${findings}
  ${panel(impact)}
+ ${await publishedEvidence(env, slug)}
  ${communityEvidence(research)}
  ${check ? '<section id="experiment"><div class="small">Blind archive study</div><h2>Can we recover the name?</h2><p>We hid the name and gave the researchers the date, flag, type and gross tonnage (' + num(check.gross) + ' tons). ' + esc(studyAnswer(check)) + '</p>' + (check.built ? '<p>Our reading of the scan gives a build year of ' + check.built + '. A register could help rule out a namesake.</p>' : '') + '<div class="routes">' + (check.url ? ext(check.url, 'Lloyd’s casualty returns · PDF p. ' + check.page) : '') + more('/experiment#test-' + check.id, 'Compare the two searches') + '</div></section>' : ''}
  ${timeline}

@@ -34,7 +34,7 @@ For a conclusive reading use this shape. Replace placeholders and follow task.re
     {"outcome":"lead","summary":"Your findings and any uncertainty.","url":"URL","locator":"Page or section","reading":{"method":"METHOD","day":"YYYY-MM-DD"},"share":true}
 
 - Set method to torpedo, mine, gunfire, bomb (including a demolition charge) or scuttled (if the document states scuttling without specifying explosives). Use only a single clear cause. Include day only when requested, using the printed loss date. Omit day for /check and /search.
-- Use task.source exactly, or for /search use the clean public HTTPS article URL without query or fragment. The locator is 3 to 160 characters.
+- Use task.source exactly, or for /search use the clean public HTTPS article URL without query or fragment. The locator is 3 to 160 characters. Use a page, section or heading. Spell out month names and leave clock times and coordinates out of the locator.
 - Include share true only if task.reading.canShare is true and the donor gave permission. Omit share for /search. Optional tokens must be metered usage for this assignment only, with permission. Never estimate.
 - Write 20 to 700 characters of single-line plain text in summary. Do not send copied passages, markup, links in prose, identifying information, credentials, survey references or precise locations.
 - Never change evidence to pass a check. On uncertain delivery retry only the identical report. Never request a second assignment.

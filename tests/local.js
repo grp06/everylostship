@@ -35,6 +35,8 @@ export function database(filename = ':memory:') {
   if (!db.prepare("SELECT 1 FROM pragma_table_info('donation_runs') WHERE name='keep_report'").get())
     db.exec(readFileSync('worker/donate/retention.sql', 'utf8'))
   db.exec(readFileSync('worker/impact/schema.sql', 'utf8'))
+  db.exec(readFileSync('worker/open.sql', 'utf8'))
+  db.exec(readFileSync('worker/donate/publication.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
     db,
@@ -98,6 +100,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
     if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/agents') url.pathname = '/agents.html'
+    if (['/open', '/open/'].includes(url.pathname)) url.pathname = '/open.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)
     if (

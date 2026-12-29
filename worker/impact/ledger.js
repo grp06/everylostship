@@ -28,7 +28,7 @@ async function records(db, slug, selection) {
   return groups
 }
 
-function classify(ship, active) {
+export function classify(ship, active) {
   if (!active.size) return 'open'
   const list = active.get('list')
   const values = new Set([...active.values()].map((r) => r.method))

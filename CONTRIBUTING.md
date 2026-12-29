@@ -1,5 +1,7 @@
 # Contributing to Every Lost Ship
 
+Start with the [verification queue](https://everylostship.com/verify) for questions that need an independent source. See [review and correction rules](GOVERNANCE.md), [permanent release choices](open/README.md) and the [offline reader](open/reader/README.md).
+
 ## Add to the historical record
 
 You can contribute directly on the site without a GitHub account. Start by [searching the catalog](https://everylostship.com/wrecks). Try former names, spelling variants and nearby years. For a specific question, browse [records that disagree](https://everylostship.com/leads). A newspaper may have reported a loss days after it happened.

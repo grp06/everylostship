@@ -107,4 +107,9 @@ function renderPrivateReport(panel, result, { name, question, day }) {
     setTimeout(() => URL.revokeObjectURL(file.href), 1000)
   }
   panel.replaceChildren(report)
+  if (result.publication) {
+    import('./publish.js').then(({ publicationControls }) => {
+      if (panel.contains(report)) publicationControls(report, result.publication)
+    }).catch(() => line('small', 'Reopen this report to manage public evidence.'))
+  }
 }

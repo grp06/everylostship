@@ -254,3 +254,13 @@ article:has(#private-report:not([hidden])) .question {
 .continue-ship { max-width: 580px; margin: 22px auto 12px; text-align: center; }
 .continue-ship h2 { font-size: 23px; margin-bottom: 6px; }
 .continue-ship a { display: block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+
+#open-choice {
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--quiet);
+}
+#open-choice .entry { font-weight: 700; }
+#open-choice label { display: block; margin-bottom: 14px; }
+#open-choice input { width: 20px; height: 20px; vertical-align: middle; accent-color: var(--teal); }
+@media print { #open-choice { display: none; } }

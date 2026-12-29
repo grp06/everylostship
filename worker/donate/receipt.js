@@ -108,7 +108,7 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
       <button type="button" id="copy-link" class="outline" hidden>Copy link</button>
       <button type="button" id="share" class="outline" hidden>Share</button>
     </div>
-    <p id="share-status" role="status">Anyone with this link can see the question and outcome. ${impact ? 'The donor stays anonymous and notes stay private. Shared readings cite the public archive.' : 'The donor’s name, sources and notes stay private.'}</p>
+    <p id="share-status" role="status">Anyone with this link can see the question and outcome. ${impact ? 'The donor stays anonymous and notes stay private. Shared readings cite the public archive.' : 'This receipt keeps the donor’s name, sources and notes private.'}</p>
     <input id="manual-link" readonly aria-label="Public receipt link" hidden>
     <details id="claim" hidden>
       <summary>Save this receipt</summary>

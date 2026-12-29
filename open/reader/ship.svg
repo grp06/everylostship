@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke="#163e47" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V3" stroke-width=".9"/>
+    </pattern>
+    <g id="sail" fill="#faf8f0">
+      <path d="M-29 0Q-20 16-36 28Q-6 23 24 29Q18 17 21-2Z"/>
+      <path fill="url(#hatch)" stroke="none" d="M-29 0Q-20 16-36 28Q-6 23 24 29Q-20 18-20 9Z"/>
+      <path d="M-33 0L25-2M-38 29L27 27"/>
+    </g>
+    <path id="wave" d="M0 0q6-3 12 0t12 0t12 0t12 0t12 0t12 0" stroke-width=".8"/>
+  </defs>
+  <circle cx="252" cy="71" r="40" fill="#e9ad72" stroke="none"/>
+  <g stroke-width=".6" opacity=".65">
+    <path d="M9 121H343M18 114H95M293 114H347M50 51H105M37 56H94M60 46H87M282 65H350M294 71H337"/>
+    <path d="M249 84H314M241 89H320M226 95H308M231 101H297" stroke="#faf8f0" stroke-width="2"/>
+  </g>
+  <path d="M54 82q6-2 10 4q2-6 9-7M25 67q5-1 8 3q2-4 7-5M302 30q5 0 8 4q3-6 9-6"/>
+  <g stroke-width="1.5"><path d="M132 122L138 30M191 126L196 9M237 119L242 44M64 102L111 118"/></g>
+  <path d="M69 103L138 32L191 111L196 12L252 112L242 44L193 97M137 40L196 12L242 44M138 30L89 115M196 15L135 114M241 44L217 116"/>
+  <path fill="url(#hatch)" d="M77 103L128 52L104 108ZM103 108L130 61L119 113ZM242 60L269 102L239 110Z"/>
+  <use href="#sail" transform="translate(138 41) scale(.62)"/>
+  <use href="#sail" transform="translate(136 62) scale(.83)"/>
+  <use href="#sail" transform="translate(134 88) scale(.98)"/>
+  <use href="#sail" transform="translate(195 24) scale(.69)"/>
+  <use href="#sail" transform="translate(194 47) scale(.94)"/>
+  <use href="#sail" transform="translate(192 77) scale(1.16)"/>
+  <use href="#sail" transform="translate(241 56) scale(.55)"/>
+  <use href="#sail" transform="translate(239 76) scale(.71)"/>
+  <path fill="#a43f24" stroke="none" d="M196 9l30 4-30 3zM138 30l21 4-22 2zM242 44l21 4-21 2z"/>
+  <path fill="#163e47" d="M87 109Q173 123 265 106L255 123L238 131H122Q104 128 87 109Z"/>
+  <path d="M99 115Q177 128 260 112M110 121Q179 132 254 118" stroke="#faf8f0"/>
+  <use href="#wave" x="13" y="130"/><use href="#wave" x="74" y="135"/><use href="#wave" x="142" y="134"/>
+  <use href="#wave" x="212" y="132"/><use href="#wave" x="269" y="127"/><use href="#wave" x="249" y="138"/>
+  <use href="#wave" x="111" y="141"/><use href="#wave" x="169" y="143"/>
+  <path d="M78 141h20m-9 4h29m16 4h19m11 1h53m30-6h34m-68-5h25m-54 15h10"/>
+</svg>

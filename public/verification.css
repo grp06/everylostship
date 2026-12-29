@@ -1,0 +1,116 @@
+.sea {
+  background-image: url(/welcome/gulf.webp);
+  background-position: center 56%;
+}
+.sea img { aspect-ratio: 1 }
+.banner .subtitle {
+  width: 30em;
+  text-wrap: pretty;
+}
+#queue {
+  margin-block: clamp(24px, 4vw, 48px) 56px;
+  scroll-margin-top: 18px;
+}
+.heading, .summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+details, .summary, .scope, .context, .reference, .origin {
+  font-size: 14px;
+  color: var(--faint);
+}
+summary, #reset, .actions a:first-child, #empty a {
+  color: var(--sea);
+  font-weight: 650;
+}
+details[open] { width: 100% }
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 20px;
+  padding-block: 16px;
+}
+dt, dd {
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: normal;
+  margin: 0;
+}
+dt { font-weight: 700 }
+form {
+  display: grid;
+  grid-template-columns: minmax(12em, 1.6fr) minmax(13em, 1fr) minmax(10em, .8fr) auto;
+  gap: 16px;
+  align-items: end;
+  margin: 20px 0;
+}
+label { font-size: 14px; font-weight: 650; min-width: 0 }
+input, select {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 46px;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.primary { height: 46px; padding-inline: 25px }
+.summary { padding-block: 6px 12px }
+#reset, .reference { text-decoration: underline; text-underline-offset: 4px }
+ol { list-style: none; padding: 0; border-top: 3px double var(--ink) }
+li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr) 23%;
+  gap: 4%;
+  padding-block: 25px;
+  border-bottom: 1px solid var(--rule);
+}
+.origin strong {
+  display: block;
+  color: var(--sea);
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.origin strong::before {
+  content: '';
+  display: inline-block;
+  width: .48em;
+  height: .48em;
+  border: 2px solid;
+  border-radius: 100%;
+  margin-right: 8px;
+}
+[data-status="disputed"] strong, [data-status="held"] strong { color: var(--rust) }
+[data-status="disputed"] strong::before { background: currentColor }
+.context { margin: 4px 0 8px }
+.actions { text-align: right }
+.actions a { display: block; padding: 3px 0 }
+.reference { margin-top: 4px }
+#empty { padding: 32px 0; border-bottom: 1px solid var(--rule) }
+#empty p { margin: 8px 0 12px }
+.scope { margin-top: 24px; max-width: 54em }
+@media (max-width: 840px) {
+  form { grid-template-columns: 1fr 1fr; gap: 12px }
+  .primary { width: 100% }
+  li:not([hidden]) { grid-template-columns: 1fr minmax(11em, 30%); gap: 10px 5% }
+  .origin { grid-column: 1 / -1 }
+  .origin strong { display: inline; margin-right: 12px }
+}
+@media (max-width: 600px) {
+  .banner .wrap > * { max-width: 65% }
+  .banner .subtitle { font-size: 15px }
+  .sea { left: 51% }
+  .sea img { bottom: 23%; width: 60% }
+  form { grid-template-columns: minmax(0, 1fr) auto; gap: 10px }
+  label:nth-child(-n+2) { grid-column: 1 / -1 }
+  select { padding-inline: 6px 0; font-size: 16px }
+  li:not([hidden]) { grid-template-columns: 1fr; padding-block: 20px }
+  .actions { text-align: left }
+  .actions a { padding-block: 7px }
+  .reference { margin: 0 }
+  .summary, .origin { font-size: 13px }
+  .summary { gap: 5px }
+}

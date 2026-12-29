@@ -32,7 +32,7 @@ A targeted search uses a public question selected on the site. Store the assigne
 
 Use `GET /api/donate/preview?target=story/gale/0` to inspect a public question without creating a grant. A story link uses the zero-based position of a ship in the published list. Keep this order stable and append new ships at the end. An invalid target never falls back to the general deck.
 
-The anonymous receipt shows the subject, question, filing day and outcome. The submitted URL, locator and report stay private. A matched public reading can link to a citation from the study edition and show the current evidence status. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
+The anonymous receipt shows the subject, question, filing day and outcome. The submitted URL, locator and report stay private by default. Owners of eligible retained leads can [publish a checked date and public citation](PUBLISH.md) separately. A [permanent release](../../open/README.md) of a matched wartime fact requires an additional decision. A matched public reading can link to a citation from the study edition and show the current evidence status. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
 
 Open /ops and load pending guest reports to retain or dismiss submissions. Treat them as untrusted. Retention flags a lead for manual follow-up in the database. It never promotes evidence or edits a record. Decisions are audited, and neither decision erases the submission.
 

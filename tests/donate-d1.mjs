@@ -29,6 +29,12 @@ const mf = new Miniflare(
         compatibilityDate: '2026-05-01',
         d1Databases: ['DB', 'CATALOG'],
         bindings: { WORLD_INDEX: '1' },
+        outboundService(req) {
+          assert.equal(req.url, 'https://www.nps.gov/articles/edmund-fitzgerald.htm')
+          return new Response('<html><head><link rel="canonical" href="' + req.url + '"></head>' +
+            '<body><main><p>Edmund Fitzgerald sank on 10 November 1975 in Lake Superior.</p></main></body></html>',
+            { headers: { 'content-type': 'text/html' } })
+        },
         serviceBindings: {
           ASSETS(req) {
             const path = new URL(req.url).pathname
@@ -36,16 +42,17 @@ const mf = new Miniflare(
             return new Response(readFileSync('public' + path), { headers: { 'content-type': 'application/json' } })
           },
         },
-        outboundService() {
-          throw Error('Unexpected external request')
-        },
       },
     ],
   }),
 )
 try {
   const db = await mf.getD1Database('DB')
-  for (const name of ['schema', 'coast', 'donate/schema', 'impact/schema', 'donate/retention']) await apply(db, 'worker/' + name + '.sql')
+  for (const name of ['schema', 'coast', 'research', 'accounts', 'donate/schema', 'impact/schema', 'donate/retention', 'open', 'donate/publication']) await apply(db, 'worker/' + name + '.sql')
+  const feed = await mf.dispatchFetch('https://everylostship.com/api/open')
+  assert.deepEqual(await feed.json(), { schema: 1, claims: [] })
+  const published = await mf.dispatchFetch('https://everylostship.com/api/donate/evidence?slug=edmund-fitzgerald-1975')
+  assert.deepEqual((await published.json()).evidence, [])
   const catalog = await mf.getD1Database('CATALOG')
   await apply(catalog, 'catalog/world.sql')
   await catalog
@@ -187,11 +194,43 @@ try {
   const totals = async () => (await (await mf.dispatchFetch(origin+'/api/impact')).json()).totals
   assert.equal((await totals()).added,1)
   const id = answer.receipt.split('/').at(-1)
+  const person = randomBytes(16).toString('hex')
+  const token = randomBytes(32).toString('hex')
+  await db.prepare("INSERT INTO people(id,secret,alias,created) VALUES(?,?,'Test reader',1)").bind(person,person).run()
+  await db.prepare('INSERT INTO google_accounts VALUES(?,?)').bind(person,person).run()
+  await db.prepare('INSERT INTO web_sessions VALUES(?,?,?)').bind(createHash('sha256').update(token).digest('hex'),person,Date.now()+60000).run()
+  const owner = (route, body) => mf.dispatchFetch(origin + '/api/' + route, {
+    method: 'POST', headers: { origin, 'content-type': 'application/json', cookie: '__Host-els-session=' + token },
+    body: JSON.stringify(body),
+  })
+  assert.equal((await owner('donate/claim', {id, claimCode:answer.claimCode})).status,200)
+  const release = () => owner('open/choice', {id, version:0, license:'CC0-1.0', release:true})
+  const attempts = await Promise.all([release(),release()])
+  assert.deepEqual(attempts.map(r=>r.status).sort(), [200,409])
+  const releasedClaims = async () => (await (await mf.dispatchFetch(origin+'/api/open')).json()).claims
+  assert.deepEqual((await releasedClaims()).map(c=>c.status),['checked'])
   const remove = request(path,{}, {id,decision:'dismiss'})
   assert.equal((await reviewDonations(remove,{DB:db},'operator')).status,200)
+  assert.deepEqual(await releasedClaims(),[])
   assert.equal((await totals()).added,0)
   assert.equal((await totals()).single,1)
   assert.equal(await db.prepare('SELECT count(*) n FROM impact_readings').first('n'),2)
+  await apply(catalog, 'catalog/fixture.sql')
+  const vessel = 'edmund-fitzgerald-1975'
+  const guest = await (await post('start', {target:'ship/' + vessel})).json()
+  const reportData = await (await post('file', {outcome:'lead',
+    url:'https://www.nps.gov/articles/edmund-fitzgerald.htm', locator:'Page 2',
+    summary:'A private report should never appear on the public record.'}, guest.key)).json()
+  const item = reportData.receipt.split('/').at(-1)
+  assert.equal((await owner('donate/claim', {id:item, claimCode:reportData.claimCode, keepReport:true})).status,200)
+  const change = action => owner('donate/publish', {id:item, action})
+  const live = async () => (await (await mf.dispatchFetch(origin+'/api/donate/evidence?slug='+vessel)).json()).evidence
+  const response = await change('publish')
+  assert.equal(response.status,200,await response.clone().text())
+  assert.deepEqual((await live()).map(r=>r.day),['1975-11-10'])
+  assert.equal((await change('withdraw')).status,200)
+  assert.deepEqual(await live(),[])
+  console.log('PASS D1 opt-in race, removal, checked guest date and withdrawal')
   console.log('PASS exclusive impact grant, concurrent filing, independent support and correction on local D1')
 } finally {
   await mf.dispose()

@@ -203,7 +203,14 @@ function showSaved(receipt) {
   form.hidden = true
   code.value = ''
   saved.hidden = false
+  if (get('withdraw'))
+    import('/open-choice.js')
+      .then(({ openChoice }) => { if (claim.open && !saved.hidden) return openChoice(id, saved) })
+      .catch(() => { status.textContent += ' Reload to check archive settings.' })
   status.textContent = receipt.keepReport ? 'Receipt and private report saved to your account.' : 'Receipt saved to your account.'
+  if (receipt.keepReport && outcome === 'lead' && !document.querySelector('[data-impact]') &&
+      document.querySelector('article a[href^="/wrecks/"]'))
+    status.textContent += ' Open the report in My receipts to see if you can share a checked date.'
 }
 
 function failed(error) {
@@ -240,7 +247,7 @@ async function checkAccount() {
   form.hidden = true
   status.textContent = 'Checking your account…'
   try {
-    const { receipts } = await post('mine', {})
+    const { receipts } = await post('mine', { id })
     if (revision !== current) return
     const receipt = receipts.find((r) => r.id === id)
     if (receipt) return showSaved(receipt)
@@ -264,6 +271,7 @@ window.addEventListener('message', (e) => {
 })
 function reset() {
   ++revision
+  get('open-choice')?.remove()
   keepReport.checked = false
   code.value = ''
   login.replaceChildren()

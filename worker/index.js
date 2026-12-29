@@ -5,6 +5,8 @@ import { readingSources } from './volunteer/agent.js'
 import { instructions } from './donate/handoff.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
+import { verificationPage } from './verification.js'
+import { openData } from './open.js'
 import { fieldNotes } from './field-notes.js'
 import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
@@ -995,7 +997,7 @@ export default {
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
         ['GET', 'HEAD'].includes(req.method) &&
-        /^\/(api|impact|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
+        /^\/(api|impact|verify|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
       )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
@@ -1006,6 +1008,9 @@ export default {
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
       if (['/api/impact','/api/impact/withdraw','/impact','/impact/'].includes(u.pathname))
         return await impact(req, env, u, { data, check, read, digest, ...store(env.DB) })
+      if (['/verify', '/verify/', '/api/verify'].includes(u.pathname)) return await verificationPage(req, env)
+      if (u.pathname === '/api/open' || u.pathname === '/api/open/choice')
+        return await openData(req, env, u, { check, data, digest, read, ...store(env.DB) })
       if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
         return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
       if (u.pathname.startsWith('/research/')) {
@@ -1076,6 +1081,7 @@ export default {
       if (readingRoom) asset.pathname = '/volunteer/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
       else if (donationPage) asset.pathname = '/donate/index.html'
+      else if (u.pathname === '/open/') asset.pathname = '/open.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
       const res = await env.ASSETS.fetch(asset.href, {

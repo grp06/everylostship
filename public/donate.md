@@ -33,7 +33,7 @@ The labels inside the summary are optional. If the source hints at a human story
 
 For a private assignment with task.reading, you may add a reading object to a lead from task.source. Include method (torpedo, mine, gunfire, bomb including a demolition charge, or scuttled) and day (printed loss date as YYYY-MM-DD). Only do this for a unique name, year and gross tonnage match. Omit share. The private response tells you whether the reading matched the project's edition.
 
-Use a public HTTPS document URL without credentials, tracking or private data. Locator must be 3 to 160 characters. If you could not verify a passage, submit exactly these fields instead.
+Use a public HTTPS document URL without credentials, tracking or private data. Locator must be 3 to 160 characters. Use a page, section or heading. Spell out month names and leave clock times and coordinates out of the locator. If you could not verify a passage, submit exactly these fields instead.
 
     {"outcome":"unresolved","summary":"What you actually checked, what is missing and where to try next."}
 

@@ -9,6 +9,7 @@ import { renderReceipt } from './receipt.js'
 import { featured, resolution, shipDiscovery, shipStates } from '../discovery/state.js'
 import { receiptId, progress, claimReceipt, privateResult } from './handoff.js'
 import { refine } from './brief.js'
+import { publicEvidence, publish, savedPublication } from './publish.js'
 
 const minute = 60_000
 const day = 1440 * minute
@@ -77,7 +78,11 @@ export async function donate(req, env, u, helpers) {
     }
     return data(result)
   }
-  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|saved|forget|event|progress|result)$/)?.[1]
+  if (path === '/api/donate/evidence') {
+    check(req.method === 'GET', 'Use GET.', 405)
+    return publicEvidence(env, u, helpers)
+  }
+  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|saved|forget|event|progress|result|publish)$/)?.[1]
   check(action, 'Unknown donation endpoint.', 404)
   check(req.method === 'POST', 'Use POST.', 405)
   check(!u.search, 'Send parameters in the JSON body.')
@@ -220,14 +225,22 @@ export async function donate(req, env, u, helpers) {
     )
   }
   const person = await account({ ...helpers, req, env, path, b, t })
+  if (action === 'publish') {
+    fields('id', 'action')
+    check(!req.headers.has('sec-fetch-site') || req.headers.get('sec-fetch-site') === 'same-origin',
+      'Use the same origin.', 403)
+    return publish(env, b, person.id, helpers)
+  }
   if (action === 'mine') {
-    fields('page')
+    fields('page', 'id')
+    const specific = b.id !== undefined
+    check(!specific || (typeof b.id === 'string' && /^[a-f0-9]{32}$/.test(b.id) && b.page === undefined), 'Invalid receipt.')
     const page = b.page ?? 0
     check(Number.isSafeInteger(page) && page >= 0 && page <= 1000000, 'Invalid page.')
     const rows = await all(
       `SELECT id,task,submitted,outcome,reviewed,keep_report FROM donation_runs
-       WHERE owner=? ORDER BY submitted DESC,id DESC LIMIT 51 OFFSET ?`,
-      person.id, page * 50,
+       WHERE owner=? ${specific ? 'AND id=?' : ''} ORDER BY submitted DESC,id DESC LIMIT 51 OFFSET ?`,
+      person.id, ...(specific ? [b.id] : []), page * 50,
     )
     const more = rows.length > 50
     if (more) rows.pop()
@@ -262,7 +275,8 @@ export async function donate(req, env, u, helpers) {
     )
     check(row, 'This report is unavailable.', 403)
     const { task, reviewed, ...report } = row
-    return data({ ...report, question: assigned(task)?.question, update: reviewUpdate(task, reviewed) })
+    const publication = await savedPublication(env, b.id, row, helpers)
+    return data({ ...report, question: assigned(task)?.question, update: reviewUpdate(task, reviewed), publication })
   }
   fields('id', Object.hasOwn(b, 'secret') ? 'secret' : 'claimCode', 'keepReport')
   return claimReceipt(b, person.id, t, helpers)
