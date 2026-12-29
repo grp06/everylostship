@@ -80,6 +80,8 @@ async function test() {
     const first = await request(desktop, 'next', () => desktop.goto(origin + '/volunteer'))
     assert.equal(first.task.id, register)
     await desktop.locator('.vv-stage').waitFor()
+    const handoff = (page) => page.getByRole('link', { name: /Research this ship with your agent/ })
+    assert.equal(await handoff(desktop).count(), 0)
     await fits(desktop, 'First assignment')
     const field = desktop.locator('#value')
     await field.fill('1883')
@@ -114,7 +116,13 @@ async function test() {
       Math.round(performance.now() - started),
       'ms',
     )
+    assert.equal(await handoff(desktop).getAttribute('href'), '/wrecks/' + first.task.slug + '#research')
     await fits(desktop, 'Saved')
+    if (existsSync('edition.sqlite')) {
+      await handoff(desktop).click()
+      await desktop.locator('#research').waitFor()
+      assert.equal(desktop.url(), origin + '/wrecks/' + first.task.slug + '#research')
+    }
     console.log('PASS first local scan and lost-receipt recovery')
 
     const review = await task(phone, 'review')
@@ -122,6 +130,7 @@ async function test() {
     await phone.locator('.vv-stage').waitFor()
     assert.equal(await phone.inputValue('#value'), '')
     assert.doesNotMatch(await phone.locator('main').innerText(), /1883/)
+    assert.equal(await handoff(phone).count(), 0)
     await fits(phone, 'Blind review')
     await phone.fill('#value', '1883')
     const second = await request(phone, 'read', () => phone.locator('#save').click())
@@ -198,6 +207,7 @@ async function test() {
     await saved(phone)
     await phone.getByText(/The catalog lists 17 March 1906/).waitFor()
     await phone.getByRole('link', { name: /US merchant vessels/ }).waitFor()
+    assert.equal(await handoff(phone).getAttribute('href'), '/wrecks/' + day.task.slug + '#research')
     await fits(phone, 'Unclear reading')
     await request(phone, 'next', () => phone.locator('#next').click())
     const localAccount = 'event-brothers-1879-fe2e0837cffc'

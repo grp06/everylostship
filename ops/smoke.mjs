@@ -16,7 +16,7 @@ export async function smoke(release, library = false) {
     for (let i = 0; i < 5; i++) {
       res = await fetch(origin + path, {
         headers,
-        redirect: 'error',
+        redirect: status === 308 ? 'manual' : 'error',
         signal: AbortSignal.timeout(18000),
         method: body ? 'POST' : 'GET',
         body,
@@ -72,7 +72,9 @@ export async function smoke(release, library = false) {
   )
   const c = await get('/api/auth/challenge', { origin, 'content-type': 'application/json' }, 200, '{}')
   assert.match((await c.json()).clientId, /^131268047113-to29hn2h/)
-  for (const path of ['/', '/atlas.html', '/discover', '/ops', '/coast.txt']) {
+  const cases = await get('/discover', reader, 308)
+  assert.equal(cases.headers.get('location'), '/wrecks?view=cases')
+  for (const path of ['/', '/atlas.html', '/wrecks?view=cases', '/investigations/', '/ops', '/coast.txt']) {
     const text = await (await get(path, readerFor(path))).text()
     assert.match(text, /Every Lost Ship/i)
     assert(!text.includes('https://everylostship.com'), path + ' still uses live origin')

@@ -45,11 +45,12 @@ const assets = {
     }
   },
 }
-export async function demo(port = 0) {
+export async function demo(port = 0, documentIndex) {
   const { DB, CATALOG } = fixture(true)
   const env = {
     DB,
     CATALOG,
+    DOCUMENT_INDEX: documentIndex,
     PACKED: '1',
     WORLD_INDEX: '1',
     AUTH_MODE: 'google',
@@ -72,7 +73,10 @@ export async function demo(port = 0) {
   const network = globalThis.fetch
   globalThis.fetch = async (input) => {
     const url = String(input.url || input)
-    if (documents.has(url)) return new Response(documents.get(url))
+    if (documents.has(url)) {
+      const body = documents.get(url)
+      return body instanceof Response ? body.clone() : new Response(body)
+    }
     throw Error('This preview is offline')
   }
   let origin

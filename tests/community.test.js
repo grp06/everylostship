@@ -111,7 +111,8 @@ test('rejects credential-like identifiers and unsafe source and research links',
 test('all fixture ships resolve to real research pages and fixture names stay outside public files', async () => {
   for (const r of fixture(publicURL('profile/' + handle)).vessels) {
     const res = await stories(new Request('https://everylostship.com' + r.url), {}, async () => null)
-    assert.equal(res.status, 200)
+    assert.equal(res.status, 308)
+    assert.equal(res.headers.get('location'), r.url.replace('/discover/', '/wrecks/') + '#study')
   }
   for (const file of ['community.html', 'community/adapter.js', 'community/pages.js']) {
     assert.doesNotMatch(
@@ -146,4 +147,28 @@ test('keep filtered activity and paginated owner views scoped to the same public
   assert.deepEqual((await api.notifications({ handle: 'different' })).items, [])
   me.profile.milestones[0].status = 'withdrawn'
   assert.equal((await serve(me).me()).profile.milestones.length, 2)
+})
+
+test('expeditions use public handles only and retain a valid shared page cursor', async () => {
+  const id = 'a'.repeat(32),
+    next = 'c'.repeat(32)
+  const row = { id, prompt: 'Where was the ship bound?', byline: 'A reader', contributions: 2 }
+  const api = community(async (path, opts) => {
+    assert.equal(path, '/api/investigations?after=' + next)
+    assert.equal(opts.credentials, 'omit')
+    assert.equal(opts.cache, 'no-store')
+    return Response.json({
+      investigations: [
+        row,
+        { ...row, id: 'unsafe' },
+        { ...row, visibility: 'private' },
+        { ...row, withdrawn: true },
+      ],
+      next,
+    })
+  })
+  const page = await api.expeditions({ cursor: next })
+  assert.equal(page.items.length, 1)
+  assert.equal(page.items[0].research.url, '/discover/shared/' + id)
+  assert.equal(page.nextCursor, next)
 })

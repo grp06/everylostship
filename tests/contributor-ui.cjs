@@ -1,11 +1,12 @@
-// Run separately from atlas-ui.cjs, which uses the same fixed loopback fixture.
+// Use ATLAS_TEST_PORT for an isolated loopback fixture.
 // These accounts, sources and temporary grants never leave the test process.
 const assert = require('node:assert/strict')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const { chromium } = require('playwright-core')
 const fs = require('node:fs')
-const base = 'http://localhost:48473'
+const port = process.env.ATLAS_TEST_PORT || '48473'
+const base = 'http://localhost:' + port
 const aud = 'local.apps.googleusercontent.com'
 const errors = []
 async function visit(browser, sign, phone = false) {
@@ -87,7 +88,7 @@ async function visit(browser, sign, phone = false) {
   async function open() {
     await page.goto(base)
     await shot(phone ? 'Mobile-home' : 'Home')
-    await click('#choose')
+    await click('#term')
     assert(await page.evaluate(() => document.activeElement.id === 'term'))
     if (!phone) await page.route('**/api/atlas/places?*', (r) => r.abort(), { times: 1 })
     await pick('#term').fill('Cocoa Beach')
@@ -251,10 +252,10 @@ async function mobile(v, first, { initial, recovery, link }) {
   assert.equal(await pick('#km').inputValue(), '30')
   await shot('Mobile-map')
   await click('#foot .primary')
-  await pick('#setup select').selectOption('30')
+  await page.getByRole('button', { name: '30 minutes', exact: true }).click()
   await signin()
   await buttonReady(page)
-  assert.equal(await pick('#setup select').inputValue(), '30')
+  assert.equal(await page.locator('#setup select').first().inputValue(), '30')
   assert.equal(await pick('#setup input').isChecked(), false)
   assert.equal(v.writes(), 0)
   await shot('Mobile-setup')
@@ -281,7 +282,7 @@ async function mobile(v, first, { initial, recovery, link }) {
   await shot('Mobile-stopped')
   await button('Continue research')
   await shows('#setup h2', '30 km')
-  assert.equal(await pick('#setup select').inputValue(), '30')
+  assert.equal(await page.locator('#setup select').first().inputValue(), '30')
   await click('#dismiss')
   assert.equal(v.writes(), 1)
   await click('#questions')
@@ -394,11 +395,11 @@ async function openWater(v) {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto(base)
   await shot('Small-home')
-  await pick('#choose').press('Enter')
-  await shows('#lookup', 'Where should we look?')
+  await pick('#term').fill('Cocoa Beach')
+  await shows('#results a', 'Cocoa Beach')
   await shot('Small-search')
   await page.keyboard.press('Escape')
-  assert(await page.evaluate(() => document.activeElement.id === 'choose'))
+  assert(await page.evaluate(() => document.activeElement.id === 'term'))
   // An empty circle in the Pacific needs no existing research question.
   await page.setViewportSize({ width: 768, height: 1024 })
   await page.goto(base + '/atlas.html?lat=-19.34&lon=-134.26&radiusKm=25')
@@ -460,7 +461,7 @@ async function run() {
   const server = spawn(process.execPath, ['--import', './tests/atlas-fixtures.js', 'tests/local.js'], {
     env: {
       ...process.env,
-      PORT: '48473',
+      PORT: port,
       RESEARCH_FILE: ':memory:',
       GOOGLE_CLIENT_ID: aud,
       TEST_PUBLIC: JSON.stringify({ ...(await exportJWK(publicKey)), kid: 'fixture', alg: 'RS256' }),

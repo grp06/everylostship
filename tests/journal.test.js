@@ -164,3 +164,32 @@ test('Pagination covers older sessions with identical timestamps and distinguish
   } while (offset !== null)
   assert.equal(seen.size, 41)
 })
+
+test('Ship sessions are searchable by assigned vessel in the owner logbook only', async (t) => {
+  const { environment, quote, first } = await import('./campaign-kit.js')
+  const { begin, owner, call } = await environment(t)
+  const alice = await owner('journal-reader')
+  const stranger = await owner('journal-outsider')
+  const a = await begin(alice, { share: false })
+  const search = { view: 'history', search: 'Mexico' }
+  const detail = { view: 'trip', run: a.session.id }
+  assert.equal((await call('logbook', alice, detail)).trip.name, 'Ship research')
+  const plan = await a.next()
+  const result = await a.submit(plan, quote())
+  const history = await call('logbook', alice, search)
+  assert.equal(history.trips.length, 1)
+  const [trip] = history.trips
+  assert.equal(trip.grid, false)
+  assert.match(trip.ship, /^w:mexico-/)
+  assert.match(trip.name, /mexico · 1914/i)
+  assert(!JSON.stringify(history).includes(first))
+  assert.deepEqual((await call('logbook', stranger, search)).trips, [])
+  await call('logbook', stranger, detail, 404)
+  const finding = async () => (await call('logbook', alice, detail)).entries[0]
+  assert.equal((await finding()).posted, false)
+  assert.equal((await finding()).reading.excerpt, first)
+  for (const share of [true, false]) {
+    await call('campaign/share', alice, { id: result.id, share })
+    assert.equal((await finding()).posted, share)
+  }
+})

@@ -15,6 +15,31 @@ export const kinds = {
   tons: 'Gross tonnage',
   event: 'First event',
 }
+export const questionParts = {
+  year: ['When was ', ' built?'],
+  number: ['What was ', '’s official number?'],
+  tons: ['What gross tonnage is listed for ', '?'],
+  event: ['What happened to ', ' first?'],
+  day: ['What date is printed for ', '?'],
+}
+
+export function readingSource(task) {
+  if (task.source === 'ireland')
+    return {
+      source: 'Wreck Inventory of Ireland',
+      url: 'https://data.gov.ie/dataset/national-monuments-service-wreck-inventory-of-ireland',
+    }
+  if (task.source === 'returns')
+    return {
+      source: 'Lloyd’s casualty returns',
+      url: 'https://archive.org/download/HECCR1890/' + task.year + '.pdf#page=' + task.page,
+    }
+  return {
+    source: 'Lloyd’s Register of Shipping',
+    url: 'https://archive.org/details/' + task.volume + '/page/n' + task.page,
+  }
+}
+
 export const months =
   'January February March April May June July August September October November December'.split(' ')
 

@@ -208,9 +208,9 @@ function ships(s) {
       <div class="bio"><p>${esc(v.story)} ${cite(s, v)}</p>
         <h3>${esc(v.question)}</h3>
         <div class="actions">
-          ${v.slug ? `<a class="button" href="/wrecks/${v.slug}#research">Investigate this ship ${arrow}</a>` : ''}
+          ${v.slug ? `<a class="button" href="/wrecks/${v.slug}#research">Research with your agent ${arrow}</a>` : ''}
+          <button class="brief js${v.slug ? '' : ' button'}" type="button" aria-live="polite">${v.slug ? 'Copy brief' : 'Copy brief for your agent'}</button>
           <a href="/library?q=${encodeURIComponent(v.name)}">Search documents ↗</a>
-          <button class="brief js" type="button" aria-live="polite">Copy research brief</button>
           <a href="#${key(v)}" aria-label="Permalink to ${esc(v.name)}">Permalink</a>
         </div>
       </div>
@@ -342,10 +342,10 @@ export function reader(path) {
 <script type="module" src="/investigations/reader.js"></script>
 </head><body id="top">
 <header><div class="wrap">${brand}<nav aria-label="Main">
-<a href="${base}#collection">Investigations</a>
-<a href="/wrecks">Ship catalog</a><a href="/atlas">Open atlas ↗</a>
+<a href="/atlas.html">Explore</a><a href="${base}" aria-current="${s ? 'location' : 'page'}">Investigations</a>
+<a href="/community.html">Community</a><a href="/atlas.html#logbook">My logbook</a>
 </nav></div></header>
 <main>${s ? story(s) : shelf()}</main>
-<footer class="wrap">${brand}<a href="/investigations">Community investigations</a><a href="/library">Library</a><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap">${brand}<a href="/wrecks">Ship catalog</a><a href="/library">Library</a><a href="#top">Back to top ↑</a></footer>
 </body></html>`
 }

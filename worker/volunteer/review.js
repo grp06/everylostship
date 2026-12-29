@@ -186,7 +186,7 @@ async function next(db, q, reader, body, now, indexed) {
       ...(personal && { personal }),
       ...(agreed && { agreed }),
       ...((personal || agreed) && context(item)),
-      ...((personal || agreed) && indexed && { research: '/campaign/ship/' + item.slug }),
+      ...((personal || agreed) && indexed && { research: '/wrecks/' + item.slug + '#research' }),
     })
   }
   const [states, own] = await db.batch([
@@ -290,7 +290,7 @@ async function record(db, q, reader, { task, answer }, now, withdraw, indexed) {
   const saved = receipt(row, state.results[0])
   if (withdraw) return send(saved)
   const item = byId.get(task)
-  return send({ ...saved, ...context(item), ...(indexed && { research: '/campaign/ship/' + item.slug }) })
+  return send({ ...saved, ...context(item), ...(indexed && { research: '/wrecks/' + item.slug + '#research' }) })
 }
 
 const fields = {

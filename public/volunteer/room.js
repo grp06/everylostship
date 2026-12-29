@@ -1,4 +1,4 @@
-import { events, isAnswer, kinds, months, reading } from './fields.js'
+import { events, isAnswer, kinds, months, questionParts, reading, readingSource } from './fields.js'
 import { mountViewer } from './viewer.js'
 
 const desk = document.querySelector('#workspace')
@@ -11,7 +11,7 @@ const queues = {
   record: 'Written accounts',
   local: 'No external scans',
   review: 'Needs another reader',
-  daily: 'Daily mystery',
+  daily: 'Today’s record',
 }
 const states = {
   pending: 'Waiting for another reading',
@@ -157,11 +157,7 @@ function sourcePanel(panel, t, ready) {
   const { year, page, vessel, row, kind } = t
   const ireland = t.source === 'ireland',
     archive = t.source === 'returns'
-  const title = ireland
-    ? 'Wreck Inventory of Ireland'
-    : archive
-      ? 'Lloyd’s casualty returns'
-      : 'Lloyd’s Register of Shipping'
+  const { source: title, url: href } = readingSource(t)
   const ref = ireland
     ? 'Catalog row ' + fmt(row) + '  ·  ' + year
     : archive
@@ -175,11 +171,7 @@ function sourcePanel(panel, t, ready) {
   const credit = el(details, 'p', 'credit')
   if (ireland) {
     el(content, 'blockquote', '', t.excerpt)
-    link(
-      credit,
-      'Wreck Inventory of Ireland',
-      'https://data.gov.ie/dataset/national-monuments-service-wreck-inventory-of-ireland',
-    )
+    link(credit, title, href)
     credit.append(
       ' © Government of Ireland, National Monuments Service, Department of Housing, Local Government and Heritage. Selected excerpt, spacing normalized. ',
     )
@@ -188,9 +180,6 @@ function sourcePanel(panel, t, ready) {
     return
   }
   const base = 'https://archive.org/download/HECCR1890/' + year
-  const href = archive
-    ? base + '.pdf#page=' + page
-    : 'https://archive.org/details/' + t.volume + '/page/n' + page
   const src = archive ? base + '/page/n' + (page - 1) + '.jpg' : t.image
   const alt = archive
     ? 'Find ' + vessel + ' on page ' + page + ' of the ' + year + ' return.'
@@ -208,38 +197,19 @@ function sourcePanel(panel, t, ready) {
 
 function question(panel, t) {
   const french = t.page % 2 === 1
-  const [start, end, tip] = {
-    year: [
-      'When was ',
-      ' built?',
-      french
-        ? 'Read the four digits under “Quand” in the “Construit” column.'
-        : 'Find the four digits under “When” in the “Built” column.',
-    ],
-    number: [
-      'What was ',
-      '’s official number?',
-      french
-        ? 'Look just left of the name under “Numéro Officiel”. Leave out the signal letters.'
-        : 'Read “Official No.” just left of the name. Leave out the signal letters.',
-    ],
-    tons: [
-      'What gross tonnage is listed for ',
-      '?',
-      french
-        ? 'Read the top figure under “Total”, to the right of the name.'
-        : 'Read the top figure under “Gross”, to the right of the name.',
-    ],
-    event: [
-      'What happened to ',
-      ' first?',
-      'Choose the earliest event the excerpt describes for this vessel. If it says “sank after a collision”, choose collision.',
-    ],
-    day: [
-      'What date is printed for ',
-      '?',
-      'Check the full Date cell on the right, including any second line. Ignore dates in the voyage or notes.',
-    ],
+  const [start, end] = questionParts[t.kind]
+  const tip = {
+    year: french
+      ? 'Read the four digits under “Quand” in the “Construit” column.'
+      : 'Find the four digits under “When” in the “Built” column.',
+    number: french
+      ? 'Look just left of the name under “Numéro Officiel”. Leave out the signal letters.'
+      : 'Read “Official No.” just left of the name. Leave out the signal letters.',
+    tons: french
+      ? 'Read the top figure under “Total”, to the right of the name.'
+      : 'Read the top figure under “Gross”, to the right of the name.',
+    event: 'Choose the earliest event the excerpt describes for this vessel. If it says “sank after a collision”, choose collision.',
+    day: 'Check the full Date cell on the right, including any second line. Ignore dates in the voyage or notes.',
   }[t.kind]
   el(panel, 'div', 'eyebrow', 'Your reading')
   const title = el(panel, 'h2', '', start)
@@ -383,9 +353,12 @@ function explain(panel, t, r, answer) {
         : why[t.kind],
     )
   if (r.followUp) link(el(panel, 'p'), r.followUp.label, r.followUp.url, 'text')
-  if (r.research) link(el(panel, 'p'), 'Explore the research file →', r.research, 'text')
   if (r.related)
     link(el(panel, 'p'), 'Check the casualty return for ' + t.vessel + ' →', '#task=' + r.related, 'text')
+}
+
+function researchLink(panel, slug) {
+  link(panel, 'Research this ship with your agent →', '/wrecks/' + slug + '#research', 'text')
 }
 
 function showSaved(panel, t, r, advance) {
@@ -397,7 +370,7 @@ function showSaved(panel, t, r, advance) {
   explain(panel, t, r, r.answer)
   const actions = el(panel, 'div', 'actions')
   button(actions, 'Next record →', () => advance(false), 'primary').id = 'next'
-  link(panel, 'View catalog entry', '/wrecks/' + t.slug, 'text')
+  researchLink(panel, t.slug)
   focusOn(heading)
 }
 
@@ -446,7 +419,7 @@ function showTask(data, mode) {
     const actions = el(right, 'div', 'actions')
     button(actions, 'Next record →', () => advance(false), 'primary').id = 'next'
     link(right, seen ? 'My readings' : 'View results', seen ? '#history' : '#results', 'text')
-    link(el(right, 'p'), 'View catalog entry', '/wrecks/' + t.slug, 'text')
+    researchLink(el(right, 'p'), t.slug)
   } else {
     question(right, t)
     ready = answerForm(right, t, advance)
@@ -607,7 +580,7 @@ async function load() {
     : {
         results: ['Community results', 'See where readers agree and which records still need inspection.'],
         history: ['My readings', 'Your private list of readings saved in this browser.'],
-        daily: ['Daily mystery', 'Everyone gets the same record today. A new one arrives at midnight UTC.'],
+        daily: ['Today’s record', 'Everyone gets the same record today. A new one arrives at midnight UTC.'],
         check: [
           'Check a difficult date',
           'The scan trial left a gap or a conflict here. Read the page before comparing dates.',
@@ -617,7 +590,7 @@ async function load() {
   document.querySelector('#heading').textContent = title
   document.querySelector('#dek').textContent = desc
   document.title = title + ' · Every Lost Ship'
-  const section = ['history', 'results', 'daily'].includes(mode) ? mode : 'read'
+  const section = ['history', 'results'].includes(mode) ? mode : 'read'
   for (const a of document.querySelectorAll('nav a')) {
     if (a.dataset.nav === section) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')

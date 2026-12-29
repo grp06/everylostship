@@ -44,12 +44,17 @@ async function run() {
       }
       const get = (s) => page.locator(s)
       await page.goto(base + '/')
-      const entrance = get(width > 900 ? '#menu a[href="/investigations/"]' : '.read-link')
+      if (width < 900) await get('#toggle').click()
+      const entrance = get('#menu a[href="/investigations/"]')
       assert(await entrance.isVisible())
       assert((await entrance.boundingBox()).y < page.viewportSize().height)
       await entrance.click()
       await page.waitForURL(base + '/investigations/')
       await page.locator('html.live').waitFor()
+      assert.deepEqual(
+        await get('header nav a:visible').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+        ['/atlas.html', '/investigations/', '/community.html', '/atlas.html#logbook'],
+      )
       const paths = await get('.entry').evaluateAll((links) => links.map((a) => a.pathname))
       assert(paths.length >= 30)
       const polar = page.getByRole('button', { name: 'Polar voyages' })
@@ -126,6 +131,10 @@ async function run() {
           return image.naturalWidth > 600
         }),
       )
+      await visit('/investigations/gale#ship-flora-ross')
+      const research = get('#ship-flora-ross .actions .button')
+      assert(await research.isVisible())
+      assert.equal(await research.getAttribute('href'), '/wrecks/flora-ross-1890-af74da533bea#research')
       console.log(width, paths.length, 'investigations checked')
       await page.close()
     }

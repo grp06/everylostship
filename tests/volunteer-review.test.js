@@ -456,7 +456,7 @@ test('the scan trial queue serves the same blind tasks and hands off to research
   const task = found.task.id
   assert.deepEqual(await call('next', { task }), found)
   const receipt = await call('read', { task, answer: 'unclear' })
-  assert.equal(receipt.research, '/campaign/ship/' + found.task.slug)
+  assert.equal(receipt.research, '/wrecks/' + found.task.slug + '#research')
   assert.equal((await call('next', { task })).research, receipt.research)
   assert.deepEqual(await call('next', { task }, 2), found)
 })

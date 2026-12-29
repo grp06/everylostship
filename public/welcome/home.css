@@ -110,23 +110,17 @@ nav,
 .brand,
 .tools,
 .log,
-.actions,
-.primary,
-.secondary,
+#explore,
 .coast,
 .heading,
 .heading a,
-.details span,
-.example,
-#move,
-#query div {
+.field {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 header .wrap,
-.heading,
-#move {
+.heading {
   justify-content: space-between;
 }
 header .wrap {
@@ -140,14 +134,10 @@ header .wrap {
 nav,
 .tools,
 .heading a,
-.details span,
-.actions,
-.secondary,
-.primary,
+#explore,
+.field button,
 footer,
-.example,
-#optout,
-#move {
+#optout {
   font-weight: 650;
 }
 nav {
@@ -159,20 +149,13 @@ nav {
   font-size: 16px;
 }
 .tools button,
-.coast button,
-dialog form[method] button {
+.coast button {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
 }
-#find svg {
-  width: 23px;
-  height: 23px;
-}
 .log,
-.secondary,
-.primary,
 #optout {
   border-radius: 9px;
   border: 1.5px solid var(--ink);
@@ -192,13 +175,13 @@ dialog form[method] button {
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   background: #fbefd2;
   border-bottom: 1px solid var(--rule);
 }
 .water {
   position: absolute;
   z-index: -1;
+  overflow: hidden;
   width: 71%;
   height: 100%;
   top: 0;
@@ -237,8 +220,7 @@ dialog form[method] button {
   padding: clamp(70px, 6.25vw, 120px) 0 clamp(76px, 7vw, 128px);
 }
 .kicker,
-small,
-.label {
+small {
   font-size: 13px;
   text-transform: uppercase;
   color: var(--sea);
@@ -266,35 +248,24 @@ em {
   font-style: normal;
   color: var(--red);
 }
-.copy p,
-.lesson p {
+.copy > p {
   font-size: clamp(18px, 1.45vw, 23px);
   max-width: min(25em, 42vw);
   margin: 0 0 32px;
   text-wrap: pretty;
 }
-.actions {
-  gap: 14px;
-  font-size: clamp(16px, 1.27vw, 20px);
+#explore {
+  width: fit-content;
+  color: var(--sea);
+  margin-top: 12px;
+  min-height: 42px;
 }
-.secondary {
-  background: #fff6dfd9;
-}
-.primary {
-  background: var(--ink);
-  color: #fffaeb;
-}
-.coast,
-.label,
-.print span,
-dialog form[method] button {
+.coast {
   position: absolute;
   background: #fff6dfef;
   border: 1px solid var(--rule);
   box-shadow: 0 2px 6px #1238481a;
   border-radius: 30px;
-}
-.coast {
   right: max(4%, (100% - 1380px)/2);
   bottom: 26px;
   gap: 4px;
@@ -309,7 +280,7 @@ dialog form[method] button {
   transform: rotate(180deg);
 }
 .shelf,
-.lesson,
+.guide,
 .updates,
 .faq {
   padding: clamp(40px, 4.3vw, 78px) 0;
@@ -322,91 +293,49 @@ h2 {
   margin-bottom: 26px;
 }
 .heading a,
-.details span,
-.example,
 #optout,
 .faq a,
-#lesson a {
+.guide a {
   color: var(--sea);
 }
-.cards,
-#feed {
+#feed,
+.guide ol,
+.features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2vw, 36px);
 }
-.case {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #fffbf0;
-  border-radius: 15px;
-  border: 1px solid var(--rule);
+#feed > a:only-child {
+  grid-column: 1/-1;
 }
-.print {
-  aspect-ratio: 2.14;
-  background: #78c4cc url(/welcome/ships.webp) center top/100% auto no-repeat;
+.guide ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 30px 0 0;
+}
+.guide li {
+  counter-increment: step;
+  padding-left: 44px;
   position: relative;
 }
-.second {
-  background-position: center;
-}
-.third {
-  background-position: center bottom;
-}
-.print span {
-  top: 15px;
-  left: 15px;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 4px 13px;
-}
-.details {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: clamp(18px, 1.85vw, 30px);
+.guide li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--sea);
+  display: grid;
+  place-items: center;
+  font: 600 20px var(--type);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--sea);
 }
 h3 {
   font-size: clamp(24px, 2vw, 32px);
-  margin: 10px 0;
-}
-.details p {
-  margin: 0 0 22px;
-}
-.details span {
-  margin-top: auto;
-}
-.lesson,
-.faq {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 7%;
-}
-.sample {
-  position: relative;
-}
-.sample img:first-of-type {
-  display: block;
-  border-radius: 14px;
-  width: 100%;
-  height: auto;
-}
-.rose {
-  position: absolute;
-  right: 5%;
-  bottom: 9%;
-  width: 17%;
-  height: auto;
-}
-.label {
-  top: 16px;
-  left: 16px;
-  padding: 8px 13px;
-}
-.lesson h2 {
-  margin: 12px 0 18px;
+  margin: 0 0 10px;
 }
 #feed p {
   grid-column: 1/-1;
@@ -417,7 +346,7 @@ h3 {
 }
 #feed p a,
 .faq a,
-#lesson a {
+.guide a {
   display: inline;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -428,6 +357,9 @@ h3 {
   margin: 6px 0;
 }
 .faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
   align-items: start;
 }
 details + details {
@@ -470,123 +402,81 @@ footer .brand {
   margin-right: auto;
   font-size: 24px;
 }
-dialog {
-  width: min(94vw, 550px);
-  padding: 0;
-  border: 0;
-  border-radius: 18px;
-  background: var(--paper);
-  color: inherit;
-  overscroll-behavior: contain;
-  max-height: 92dvh;
+#query {
+  position: relative;
+  width: min(43vw, 500px);
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
-dialog::backdrop {
-  background: #062838b5;
-}
-dialog form[method] button {
-  top: 12px;
-  right: 12px;
-  z-index: 1;
-}
-#lookup,
-.step {
-  padding: 30px;
-}
-dialog h2 {
-  font-size: 32px;
-  margin: 10px 0 18px;
-}
-#lookup h2 {
-  padding-right: 30px;
-}
-#query div {
+.field {
   border: 1px solid var(--rule);
   background: #fffdfa;
   padding: 5px 6px 5px 13px;
   border-radius: 10px;
-  margin: 8px 0;
+  box-shadow: 0 3px 10px #12384812;
+}
+.field:focus-within {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
 }
 #term {
   border: 0;
   background: none;
   min-width: 0;
   flex: 1;
+  font-size: 16px;
+  outline: none;
 }
-#query button {
+.field button {
   background: var(--ink);
   color: white;
   padding: 9px 14px;
   border-radius: 6px;
 }
-#results a,
-.example {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule);
+#results:not(:empty) {
+  position: absolute;
+  top: calc(100% + 8px);
+  width: 100%;
+  z-index: 3;
+  background: #fffdfa;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 16px;
+  max-height: min(50dvh, 400px);
+  overflow-y: auto;
+  box-shadow: 0 8px 24px #12384829;
 }
 #results a {
+  padding: 12px 0;
   display: flex;
   justify-content: space-between;
   gap: 16px;
   align-items: center;
+  overflow-wrap: anywhere;
+}
+#results a + a {
+  border-top: 1px solid var(--rule);
 }
 #results span {
+  max-width: 42%;
   text-align: right;
   color: var(--sea);
-  font-size: 15px;
+  font-size: 14px;
 }
-#lesson button {
-  padding: 13px 16px;
-  border: 1px solid var(--rule);
-  background: #fffaf0;
-  width: 100%;
-  text-align: left;
-  border-radius: 8px;
-  margin: 4px 0;
-}
-#lesson button[aria-pressed='true'] {
-  border-color: var(--sea);
-  background: #deefe4;
-}
-#lesson p {
-  margin: 12px 0;
-}
-#move {
-  margin-top: 22px;
-  flex-wrap: wrap;
-}
-#move .primary {
-  margin-left: auto;
-  min-height: 46px;
-}
-#move button:disabled {
-  opacity: 0.5;
-}
-#stepTitle:focus {
-  outline: none;
+#results button {
+  text-decoration: underline;
+  color: var(--sea);
 }
 @media (hover: hover) {
   a:hover,
   button:not(:disabled):hover,
   summary:hover,
   #optout:hover,
-  #lesson button:hover {
-    color: var(--red);
-  }
-  .case:hover {
-    color: inherit;
-    border-color: var(--sea);
-    box-shadow: 0 5px 13px #18384713;
-  }
-  .case:hover h3,
+  #explore:hover,
   #feed a:hover strong {
     color: var(--red);
   }
-  .primary:hover,
-  button.primary:not(:disabled):hover,
-  #query button:hover {
+  .field button:hover {
     color: white;
     background: #225660;
   }
@@ -603,10 +493,7 @@ dialog h2 {
   .tools {
     font-size: 15px;
   }
-  .actions a {
-    padding: 0 15px;
-  }
-  .copy p {
+  .copy > p {
     max-width: 45vw;
   }
   .water {
@@ -646,27 +533,23 @@ dialog h2 {
   .tools {
     gap: 6px;
   }
-  .actions {
-    gap: 8px;
-  }
-  .actions a {
-    padding: 0 12px;
-    gap: 6px;
-  }
   h1 {
     font-size: 5.95vw;
   }
-  .lesson,
   .faq {
     gap: 5%;
     grid-template-columns: 0.87fr 1fr;
   }
-  .cards {
-    gap: 12px;
+  #query {
+    width: 48vw;
   }
-  .details {
-    font-size: 16px;
-    padding: 15px;
+  .guide ol,
+  #feed {
+    grid-template-columns: 1fr;
+  }
+  .field {
+    gap: 6px;
+    padding-left: 10px;
   }
 }
 @media (max-width: 760px) {
@@ -703,8 +586,7 @@ dialog h2 {
     padding: 38px 0 0;
     text-align: center;
   }
-  .kicker,
-  .actions {
+  .kicker {
     justify-content: center;
   }
   .kicker {
@@ -717,15 +599,17 @@ dialog h2 {
     font-size: clamp(39px, 10.9vw, 62px);
     margin: 13px 0 14px;
   }
-  .copy p,
-  .lesson p {
+  .copy > p {
     max-width: 25em;
     font-size: 17px;
     margin: 0 auto 22px;
   }
-  .actions a {
-    font-size: 15px;
-    min-height: 48px;
+  #query {
+    width: min(100%, 440px);
+    margin: auto;
+  }
+  #explore {
+    margin: 10px auto 0;
   }
   .water {
     order: 1;
@@ -733,7 +617,7 @@ dialog h2 {
     width: 100%;
     height: auto;
     aspect-ratio: 1.48;
-    margin-top: -24px;
+    margin-top: -5px;
   }
   .water:after {
     background: linear-gradient(#fbefd2 0, #fbefd2b3 15%, transparent 38%);
@@ -767,37 +651,15 @@ dialog h2 {
   h2 {
     font-size: clamp(26px, 6.8vw, 35px);
   }
-  .cards,
-  #feed,
-  .lesson,
   .faq {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .details {
-    padding: 20px;
-  }
-  h3 {
-    font-size: 26px;
-  }
-  .lesson {
-    text-align: center;
-  }
-  .lesson .secondary {
-    margin: auto;
+    gap: 18px;
   }
   footer .wrap {
     gap: 16px;
   }
   footer .brand {
     width: 100%;
-  }
-  #lookup,
-  .step {
-    padding: 23px 18px;
-  }
-  dialog h2 {
-    font-size: 26px;
   }
 }
 @media (max-width: 410px) {
@@ -810,20 +672,16 @@ dialog h2 {
   .log {
     font-size: 13px;
   }
-  .actions svg {
+  .field svg {
     display: none;
   }
-  .actions a {
-    padding: 0 11px;
+  .field button {
+    padding-inline: 10px;
   }
 }
 @media (max-width: 355px) {
   .brand img {
     display: none;
-  }
-  .actions a {
-    font-size: 14px;
-    padding: 0 8px;
   }
   .heading {
     align-items: start;
@@ -856,7 +714,7 @@ dialog h2 {
     top: 46%;
   }
   .route {
-    transform: translateY(-50%) translateX(14%);
+    transform: translateY(-50%) translateX(18%);
   }
 }
 @media (max-width: 390px) {
@@ -874,39 +732,16 @@ dialog h2 {
     gap: 0;
   }
 }
-@media (min-width: 761px) and (max-width: 1290px) {
-  .secondary {
-    background: #fff6df;
-  }
-}
-
 .copy .terms {
-  margin-top: 16px;
+  margin-top: 6px;
   font-size: 14px;
   color: #56513f;
-}
-#placeTip {
-  color: var(--sea);
-  margin: 0 0 18px;
-}
-#example[hidden] {
-  display: none;
-}
-#results span {
-  flex-shrink: 0;
-}
-#results button {
-  text-decoration: underline;
-  color: var(--sea);
 }
 @media (max-width: 760px) {
   .copy .terms {
     font-size: 13px;
     max-width: 27em;
     margin: 12px auto 0;
-  }
-  .water {
-    margin-top: -5px;
   }
 }
 @media (max-width: 355px) {
@@ -922,14 +757,6 @@ dialog h2 {
   }
 }
 
-.read-link {
-  display: none;
-}
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(18px, 2vw, 36px);
-}
 .features a {
   display: flex;
   align-items: center;
@@ -952,15 +779,5 @@ dialog h2 {
 @media (max-width: 900px) {
   .features {
     grid-template-columns: 1fr;
-  }
-  .read-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    min-height: 40px;
-    font-size: 15px;
-    font-weight: 650;
-    color: var(--sea);
   }
 }

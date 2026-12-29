@@ -320,8 +320,8 @@ const survey = (() => {
       parent,
       label,
       () => {
-        const url = new URL('/discover/' + path, location.origin).href
-        const about = path.startsWith('area?')
+        const url = new URL(path, location.origin).href
+        const about = path.startsWith('/discover/area?')
         el('share-title').textContent = about ? 'Share this area' : 'Share a public page'
         el('share-about').textContent = about
           ? 'This link includes the selected center and ' + radius + ' km radius.'
@@ -444,7 +444,7 @@ const survey = (() => {
     }
     primary('Research this area  →', () => launch())
     add(foot, 'small', 'Use your AI agent · Private until you share', 'cost-note')
-    publicLink(content, 'area?' + new URLSearchParams(scope), 'Share area')
+    publicLink(content, '/discover/area?' + new URLSearchParams(scope), 'Share area')
     if (tab === 'questions') return listResearch()
     if (area.totalRecords) {
       muted(content, 'Reports from overlapping chart squares. Locations are approximate.')
@@ -532,7 +532,7 @@ const survey = (() => {
     load(p, async () => {
       const d = await api(r.detail)
       return () => {
-        publicLink(p, 'ship/' + r.slug)
+        publicLink(p, '/wrecks/' + encodeURIComponent(r.slug))
         titleLine(p, [d.kind, d.year, d.region].filter(Boolean).join(' · '))
         add(p, 'h2', d.name || 'Unnamed vessel')
         muted(
@@ -559,16 +559,7 @@ const survey = (() => {
           para(p, d.question)
         }
         for (const note of d.research || []) evidence(p, note)
-        const a = add(p, 'a', 'Full catalog entry ↗')
-        a.href = '/wrecks/' + encodeURIComponent(r.slug)
-        a.target = '_blank'
-        a.rel = 'noopener noreferrer nofollow ugc'
-        if (r.year && r.slug) {
-          const record = add(p, 'a', 'Research this ship ↗')
-          record.href = '/campaign/ship/' + encodeURIComponent(r.slug)
-          record.target = '_blank'
-          record.rel = 'noopener noreferrer'
-        }
+        link(p, location.origin + '/wrecks/' + encodeURIComponent(r.slug), 'View ship and research questions ↗')
         primary('Research this area  →', () => launch())
       }
     })
@@ -688,7 +679,7 @@ const survey = (() => {
   }
   function study(s, back) {
     const p = detail(back)
-    if (s.slug) publicLink(p, s.slug)
+    if (s.slug) publicLink(p, '/wrecks/' + encodeURIComponent(s.slug) + '#study')
     titleLine(p, s.name + ' · ' + s.year)
     if (s.south !== undefined && back === archive) {
       button(p, 'Show on map', () => {
@@ -708,7 +699,7 @@ const survey = (() => {
   }
   function investigation(q, back) {
     const p = detail(back)
-    publicLink(p, 'shared/' + q.id)
+    publicLink(p, '/discover/shared/' + q.id)
     titleLine(p, q.byline)
     add(p, 'h2', q.prompt)
     investigationPage(p, q, back)
@@ -869,15 +860,26 @@ const survey = (() => {
   const duration = n => n === 'continuous' ? 'Until I stop it' : n < 60 ? n + ' minutes' : n === 60 ? '1 hour' : n / 60 + ' hours'
   const paceOptions = {standard:'Standard',intensive:'Intensive',maximum:'Maximum'}
   const ranges = {local:'This area only',expand:'Expand nearby',world:'Worldwide'}
-  function accessChoice(plan) {
-    const label = add(setup, 'label', 'Agent access', 'duration')
-    const minutes = add(label, 'select')
+  function accessChoice(plan, explain) {
+    const controls = add(setup, 'fieldset', undefined, 'access')
+    const legend = add(controls, 'legend')
+    const presets = add(controls, 'div', undefined, 'access-presets')
+    const advanced = add(controls, 'details', undefined, 'research-help')
+    add(advanced, 'summary', explain ? 'Advanced settings' : 'More durations')
+    const minutes = add(add(advanced, 'label', 'Agent access', 'duration'), 'select')
     for (const n of durations) minutes.add(new Option(duration(n), n))
-    minutes.value = String(plan.minutes)
-    minutes.onchange = () => {
-      plan.minutes = minutes.value === 'continuous' ? 'continuous' : Number(minutes.value)
+    const choices = [30, 300, 'continuous']
+    const buttons = choices.map((n) => button(presets, duration(n), () => select(n), 'access-preset'))
+    function select(n, update = true) {
+      plan.minutes = n
+      minutes.value = String(n)
+      legend.textContent = 'Agent access' + (choices.includes(n) ? '' : ' · ' + duration(n))
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(choices[i] === n)))
+      if (update) explain?.()
     }
-    return minutes
+    minutes.onchange = () => select(durations[minutes.selectedIndex])
+    select(plan.minutes, false)
+    return { controls, advanced }
   }
   function login(after, plan, expired = false) {
     sheet(
@@ -897,13 +899,15 @@ const survey = (() => {
         details,
         'Use a trusted agent with web search and permission to send requests, such as Codex or Claude Code. It will save sources in My logbook for you to review.',
       )
-    } else
+    } else {
       para(
         setup,
         expired
           ? 'Sign in with Google again to check your expedition. Your saved work is still in your logbook.'
           : 'Sign in with Google to see your expeditions, review private findings and follow other researchers’ replies.',
       )
+      add(setup, 'a', 'Earlier archive sessions').href = '/archive.html#log'
+    }
     if (
       !['http://localhost:4173', 'https://everylostship.com', 'https://www.everylostship.com'].includes(
         location.origin,
@@ -959,7 +963,7 @@ const survey = (() => {
       name = continuation?.name || title
     const plan = {
       title: (study?.name || name) + ' · ' + selection.radiusKm + ' km',
-      minutes: durations.includes(continuation?.minutes) ? continuation.minutes : 60,
+      minutes: durations.includes(continuation?.minutes) ? continuation.minutes : 30,
       pace: 'standard', range: 'local',
     }
     const prepare = (owner) => {
@@ -972,34 +976,36 @@ const survey = (() => {
       )
       if (continuation?.next) para(setup, 'Next step · ' + continuation.next, 'research-next')
       if (study) muted(setup, 'This is a lead. The agent will check its assigned question first.')
-      const minutes = accessChoice(plan)
-      function option(label,key,values) {
-        const select = add(add(setup, 'label', label, 'duration'), 'select')
-        for (const [value,text] of Object.entries(values)) select.add(new Option(text,value))
+      const { controls, advanced } = accessChoice(plan, explainPlan)
+      function option(label, key, values) {
+        const select = add(add(advanced, 'label', label, 'duration'), 'select')
+        for (const [value, text] of Object.entries(values)) select.add(new Option(text, value))
         select.value = plan[key]
-        select.onchange = () => { plan[key] = select.value; explainPlan() }
-        return select
+        select.onchange = () => {
+          plan[key] = select.value
+          explainPlan()
+        }
       }
-      const pace = option('Search pace','pace',paceOptions)
-      const reach = !q && !study ? option('Where to look','range',ranges) : null
+      option('Search pace', 'pace', paceOptions)
+      if (!q && !study) option('Where to look', 'range', ranges)
       const description = muted(setup, '')
+      description.setAttribute('aria-live', 'polite')
       function explainPlan() {
         const paths = {standard:'One search at a time.',intensive:'Up to three parallel searches.',maximum:'Up to five parallel searches. May use more credit.'}
         const scope = {local:'',expand:' Double the radius every eight assignments, up to 250 km.',world:' After eight local assignments, visit other ports around the world.'}
         description.textContent = paths[plan.pace] + scope[plan.range] + (plan.minutes === 'continuous'
-          ? ' Keep your agent running. Access renews on task requests and expires after an hour without renewal. Stop access in My logbook.'
-          : ' Access begins when you create the prompt.') + ' Set spending limits in your agent.'
+          ? ' Access renews as your agent requests work and expires after an hour without renewal.'
+          : ' Access starts when you create the prompt.') + ' Set a spending limit in your agent. Stop access in My logbook and stop your agent separately.'
       }
-      minutes.addEventListener('change',explainPlan)
       explainPlan()
       let consent
       if (owner.sourceChecks && !q?.id) {
-        const choice = add(setup, 'label')
+        const choice = add(advanced, 'label')
         consent = add(choice, 'input')
         consent.type = 'checkbox'
         choice.append(' Check new sources with Parallel')
         muted(
-          setup,
+          advanced,
           'Only the public article URL goes to Parallel for a second check. Your notes and circle stay private.',
         )
       }
@@ -1034,9 +1040,7 @@ const survey = (() => {
             body.place = q.place
           } else if (q) body.join = q.question
           start.disabled = true
-          minutes.disabled = pace.disabled = true
-          if (reach) reach.disabled = true
-          if (consent) consent.disabled = true
+          controls.disabled = true
           el('dismiss').disabled = true
           start.textContent = 'Creating…'
           const guard = (e) => e.preventDefault()
