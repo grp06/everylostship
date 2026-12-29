@@ -1,0 +1,424 @@
+{
+  "id": "coronel",
+  "title": "Two battles, one witness",
+  "topic": "The battles of Coronel and the Falkland Islands in 1914",
+  "date": "1 November – 8 December 1914",
+  "region": "Chile and the Falkland Islands",
+  "intro": "Off Chile, the crew of Glasgow lost sight of a British cruiser in the dark. Five weeks later they were out in boats under searchlights, trying to save men from Leipzig, the German cruiser that had fired on them in the first battle.",
+  "answer": {
+    "question": "Which German cruiser escaped the Battle of the Falkland Islands in 1914?",
+    "text": "Of the five German cruisers that fought at Coronel, only Dresden escaped the battle off the Falklands. On 8 December Glasgow, the only British cruiser Admiral Sturdee thought fast enough to catch her, spent over an hour fighting Leipzig. Dresden drew out of sight and the weather closed in.",
+    "refs": [
+      "consul",
+      "sturdee"
+    ]
+  },
+  "sources": [
+    {
+      "id": "consul",
+      "title": "Commemoration of the Battle of Coronel in Chile",
+      "publisher": "British Embassy Santiago · GOV.UK",
+      "url": "https://www.gov.uk/government/news/commemoration-of-battle-of-coronel-in-chile",
+      "note": "Names both squadrons and records the loss of two British ships with their entire crews."
+    },
+    {
+      "id": "german",
+      "title": "Die Seeschlacht von Coronel",
+      "publisher": "Bundesarchiv",
+      "url": "https://www.bundesarchiv.de/themen-entdecken/online-entdecken/themenbeitraege/die-seeschlacht-von-coronel",
+      "note": "The German account identifies which ships fired at each other and describes the last encounter with Monmouth."
+    },
+    {
+      "id": "glasgow",
+      "title": "HMS Glasgow, November and December 1914",
+      "publisher": "Old Weather · Naval-History.Net",
+      "url": "https://www.naval-history.net/OWShips-WW1-06-HMS_Glasgow.htm",
+      "note": "The entries for 1 November and 8 December follow both actions from the same ship."
+    },
+    {
+      "id": "cooper",
+      "title": "The Battle of the Falkland Islands, Before and After, chapter VI",
+      "publisher": "H. Spencer-Cooper · Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/50265/pg50265-images.html#CHAPTER_VI",
+      "note": "The account of Coronel includes an incomplete signal received by Otranto."
+    },
+    {
+      "id": "otranto",
+      "title": "HMS Otranto, ship history and log",
+      "publisher": "Old Weather · Naval-History.Net",
+      "url": "https://www.naval-history.net/OWShips-WW1-08-HMS_Otranto.htm",
+      "note": "The service summary identifies the former liner and her later loss in a collision."
+    },
+    {
+      "id": "canopus",
+      "title": "HMS Canopus, 8 December 1914",
+      "publisher": "Old Weather · Naval-History.Net",
+      "url": "https://www.naval-history.net/OWShips-WW1-01-HMS_Canopus.htm",
+      "note": "The log lists the targets, times and ammunition used in the defence of Stanley."
+    },
+    {
+      "id": "harbour",
+      "title": "The Battle of the Falkland Islands, Before and After, chapter X",
+      "publisher": "H. Spencer-Cooper · Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/50265/pg50265-images.html#CHAPTER_X",
+      "note": "Pages 87–94 cover the alarm, the gunfire from harbour and the hunt for the colliers."
+    },
+    {
+      "id": "sturdee",
+      "title": "Dispatch on the Battle of the Falkland Islands, 19 December 1914",
+      "publisher": "Vice Admiral Doveton Sturdee · reprinted by Spencer-Cooper",
+      "url": "https://www.gutenberg.org/cache/epub/50265/pg50265-images.html#Page_179",
+      "note": "Sections A to D give the sequence of engagements, the rescues and the escape of Dresden.",
+      "transcript": "Twelve men were rescued, but only seven survived.",
+      "rights": "Page 184, section C, on the loss of Nürnberg. The 1914 dispatch was printed in this 1919 edition, in the public domain in the United States."
+    },
+    {
+      "id": "rescue",
+      "title": "The Battle of the Falkland Islands, Before and After, chapters XI–XIII",
+      "publisher": "H. Spencer-Cooper · Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/50265/pg50265-images.html#CHAPTER_XI",
+      "note": "Chapter XII gives the author’s own count of men saved from Leipzig, which differs from the dispatch in his appendix."
+    },
+    {
+      "id": "chile",
+      "title": "Batallas en las costas chilenas",
+      "publisher": "Memoria Chilena · Biblioteca Nacional de Chile",
+      "url": "https://www.memoriachilena.gob.cl/602/w3-article-349206.html",
+      "note": "The Chilean account follows Dresden through her final days in March 1915."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "1 Nov · Afternoon",
+      "title": "Telegrams in a barrel",
+      "text": "At two in the afternoon Glasgow passed telegrams to Admiral Cradock by towing a cask across the bows of his flagship, Good Hope. Two and a half hours later the lookout saw smoke. Five German cruisers would soon face Cradock’s four ships off Chile.",
+      "refs": [
+        "glasgow",
+        "consul"
+      ],
+      "ships": [
+        "HMS Glasgow",
+        "HMS Good Hope"
+      ]
+    },
+    {
+      "when": "1 Nov · Evening",
+      "title": "The line breaks up",
+      "text": "Scharnhorst fired at Good Hope and Gneisenau at Monmouth. At 7.50 pm the officer keeping Glasgow’s log recorded an explosion aboard the flagship. Glasgow stayed with Monmouth for another hour, then lost her in the dark. Neither British armoured cruiser came home.",
+      "refs": [
+        "glasgow",
+        "german",
+        "consul"
+      ],
+      "ships": [
+        "SMS Scharnhorst",
+        "SMS Gneisenau",
+        "HMS Monmouth",
+        "HMS Good Hope"
+      ]
+    },
+    {
+      "when": "7–8 Dec · Stanley",
+      "title": "Coal dust and gunfire",
+      "text": "British reinforcements reached the Falklands on 7 December. Men were still loading coal next morning when two German cruisers appeared. From inside the harbour Canopus opened fire over the land, taking instructions by telephone from observers ashore. The approaching ships turned away.",
+      "refs": [
+        "sturdee",
+        "harbour",
+        "canopus"
+      ],
+      "ships": [
+        "HMS Canopus",
+        "HMS Inflexible",
+        "HMS Invincible"
+      ]
+    },
+    {
+      "when": "8 Dec · Late morning",
+      "title": "Three columns of smoke",
+      "text": "A report of three possible transports sent Bristol and Macedonia away from the main chase. They found two steamers carrying coal for the German squadron. Bristol took their crews aboard and sank both ships. The only trace of a possible third vessel was smoke on the horizon.",
+      "refs": [
+        "harbour",
+        "sturdee"
+      ],
+      "ships": [
+        "HMS Bristol",
+        "HMS Macedonia",
+        "SS Baden",
+        "SS Santa Isabel"
+      ]
+    },
+    {
+      "when": "8 Dec · Afternoon",
+      "title": "The pursuit divides",
+      "text": "As the British battlecruisers caught up, the three German light cruisers broke away. Glasgow held Leipzig in range until Cornwall could help. Kent went after Nürnberg. By the time the sky clouded over, Dresden had slipped away. Both of Admiral von Spee’s big cruisers sank before nightfall.",
+      "refs": [
+        "sturdee",
+        "rescue"
+      ],
+      "ships": [
+        "HMS Glasgow",
+        "HMS Cornwall",
+        "HMS Kent",
+        "SMS Nürnberg",
+        "SMS Dresden",
+        "HMS Carnarvon"
+      ]
+    },
+    {
+      "when": "8 Dec · Night",
+      "title": "Two green lights",
+      "text": "Leipzig was burning when her crew sent up two green distress lights. Small boats from Glasgow and Cornwall worked through the beams of the searchlights. Glasgow’s log puts the rescue at nine that night. It gives no count of survivors. Two published accounts do, and their totals disagree.",
+      "refs": [
+        "rescue",
+        "glasgow",
+        "sturdee"
+      ],
+      "ships": [
+        "SMS Leipzig",
+        "HMS Glasgow",
+        "HMS Cornwall"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "How many men did the British save from Leipzig?",
+    "left": {
+      "label": "The admiral’s dispatch",
+      "text": "Admiral Sturdee reported seven officers and eleven men saved from Leipzig. His total of eighteen appears in section C of the dispatch dated 19 December.",
+      "refs": [
+        "sturdee"
+      ]
+    },
+    "right": {
+      "label": "The officer’s account",
+      "text": "In chapter XII Spencer-Cooper counted six officers and nine men between the two rescuing ships. He wrote that all fifteen survived the cold. His own book prints Sturdee’s higher figure in the appendix.",
+      "refs": [
+        "rescue",
+        "sturdee"
+      ]
+    },
+    "conclusion": "Both accounts credit the boats of Glasgow and Cornwall. Glasgow’s log confirms the rescue but gives no total. Comparing the names in each ship’s prisoner list could explain the difference of three men."
+  },
+  "ships": [
+    {
+      "name": "HMS Good Hope",
+      "area": "Chile",
+      "role": "Cradock’s last flagship",
+      "story": "Admiral Christopher Cradock led his squadron into action in Good Hope. Glasgow’s watch saw the flagship leave the line ten minutes before the explosion. In the failing light nobody could give a precise time for the sinking. Cradock and his entire crew died.",
+      "question": "Which of the flagship’s signals did Glasgow acknowledge before Good Hope left the line?",
+      "refs": [
+        "glasgow",
+        "cooper",
+        "german",
+        "consul"
+      ],
+      "slug": "good-hope-1914-974858bb06f9"
+    },
+    {
+      "name": "HMS Monmouth",
+      "area": "Chile",
+      "role": "A final searchlight beam",
+      "story": "Fire aboard Monmouth forced her out of the line. The men on Glasgow could only guess who was under fire when they saw searchlights in the distance. The German account identifies Nürnberg as the ship that found and sank the disabled cruiser.",
+      "question": "What time did Nürnberg’s gunnery report give for the first sight of Monmouth’s colours?",
+      "refs": [
+        "german",
+        "glasgow"
+      ],
+      "slug": "monmouth-1914-bd73910cde1a"
+    },
+    {
+      "name": "HMS Otranto",
+      "area": "Chile",
+      "role": "An order cut short",
+      "story": "The former passenger liner picked up only part of an order from Good Hope. Unable to get it repeated, she drew away from Glasgow, concerned that her conspicuous hull would help German gunners judge the range. Otranto survived Coronel and was lost in a collision with Kashmir in 1918.",
+      "question": "How did the surviving ships enter the incomplete order about Otranto in their signal books?",
+      "refs": [
+        "cooper",
+        "otranto"
+      ],
+      "slug": "otranto-1918-e2bca0337517"
+    },
+    {
+      "name": "HMS Glasgow",
+      "area": "Chile",
+      "role": "A second encounter with Leipzig",
+      "story": "At Coronel the German light cruiser Leipzig fired on Glasgow. In December Glasgow turned her six-inch guns on the same opponent, buying time for the slower British ships to catch up. At nine that evening the watch recorded lowering boats to save the German crew.",
+      "question": "Which boats did Glasgow’s officer of the watch assign to the rescue on 8 December?",
+      "refs": [
+        "german",
+        "sturdee",
+        "glasgow"
+      ]
+    },
+    {
+      "name": "HMS Canopus",
+      "area": "Falklands",
+      "role": "Firing across the land",
+      "story": "The old battleship served as a gun battery for Stanley. Her log has both twelve-inch turrets opening fire at 9.19 am on Gneisenau and Nürnberg. By ten the crew had counted five rounds expended. The log records no hit.",
+      "question": "Did the observers ashore report where each of the five shells fell?",
+      "refs": [
+        "canopus",
+        "harbour"
+      ]
+    },
+    {
+      "name": "HMS Invincible",
+      "area": "Falklands",
+      "role": "A flagship receives survivors",
+      "story": "From his flagship, Admiral Sturdee watched Gneisenau roll over. Invincible’s crew brought 108 men out of the sea. Fourteen were found dead once aboard and were buried with naval honours.",
+      "question": "Which men from Gneisenau appear in Invincible’s burial return?",
+      "refs": [
+        "sturdee"
+      ],
+      "slug": "invincible-1916-66fdead6b097"
+    },
+    {
+      "name": "HMS Inflexible",
+      "area": "Falklands",
+      "role": "First shot in pursuit",
+      "story": "Still taking on coal when the alarm came, Inflexible caught up with the German squadron in time to open the chase with her forward turret at 12.55 pm. Later her crew picked up a commander from Gneisenau who had spent the battle fighting fires.",
+      "question": "Where does Gneisenau’s commander appear in Inflexible’s return of prisoners?",
+      "refs": [
+        "harbour",
+        "sturdee",
+        "rescue"
+      ]
+    },
+    {
+      "name": "HMS Carnarvon",
+      "area": "Falklands",
+      "role": "An unexpected family connection",
+      "story": "Too slow to catch the light cruisers, Carnarvon joined the battlecruisers. Spencer-Cooper tells of a German officer rescued by the ship who mentioned a British cousin named Stoddart. Rear Admiral Stoddart was aboard the very cruiser that had saved him.",
+      "question": "Which name in Carnarvon’s prisoner list can be traced to the Stoddart family?",
+      "refs": [
+        "sturdee",
+        "rescue"
+      ]
+    },
+    {
+      "name": "SMS Scharnhorst",
+      "area": "Falklands",
+      "role": "Von Spee’s burning flagship",
+      "story": "After taking on Cradock’s flagship at Coronel, Scharnhorst faced the British battlecruisers off the Falklands. Sturdee described the red glow of fire through holes in her side. He timed her sinking at 4.17 pm, her flag still flying.",
+      "question": "How closely do the two British battlecruisers’ logs agree on when Scharnhorst rolled over?",
+      "refs": [
+        "german",
+        "sturdee"
+      ],
+      "slug": "scharnhorst-1914-e19c014dbaaf"
+    },
+    {
+      "name": "SMS Gneisenau",
+      "area": "Falklands",
+      "role": "Hammocks for the water",
+      "story": "One gun aboard Gneisenau kept firing just as Sturdee prepared to order a ceasefire. By six the cruiser was turning over. Survivors told the British that men had fetched hammocks to keep themselves afloat.",
+      "question": "Which accounts by rescued officers describe the order to fetch hammocks?",
+      "refs": [
+        "sturdee"
+      ],
+      "slug": "gneisenau-1914-48d10e835ea4"
+    },
+    {
+      "name": "HMS Bristol",
+      "area": "Falklands",
+      "role": "Two crews taken aboard",
+      "story": "At 11.27 am Bristol passed along a sighting from a shore station. The reply put her in charge of intercepting the suspected transports. Spencer-Cooper credits Bristol with taking off both crews before sinking their ships.",
+      "question": "How many men did Bristol enter on her books from each collier?",
+      "refs": [
+        "sturdee",
+        "harbour"
+      ]
+    },
+    {
+      "name": "HMS Macedonia",
+      "area": "Falklands",
+      "role": "Smoke beyond the colliers",
+      "story": "Macedonia reached the steamers first. Beyond them her crew could make out smoke but no hull. A later story gave the unseen vessel the name Seydlitz, a claim Spencer-Cooper could find no evidence to support.",
+      "question": "Did Macedonia’s first signal mention the extra smoke later described by Spencer-Cooper?",
+      "refs": [
+        "harbour",
+        "sturdee"
+      ]
+    },
+    {
+      "name": "SS Baden",
+      "area": "Falklands",
+      "role": "Coal lost with the ship",
+      "story": "Baden was carrying fuel for the German squadron when the British intercepted her. The dispatch lists her among the enemy transports. Spencer-Cooper identifies her as one of two large colliers whose cargoes went down with them.",
+      "question": "What tonnage of coal did the loading manifest show aboard Baden?",
+      "refs": [
+        "sturdee",
+        "harbour"
+      ]
+    },
+    {
+      "name": "SS Santa Isabel",
+      "area": "Falklands",
+      "role": "The other supply steamer",
+      "story": "Macedonia’s report names Santa Isabel alongside Baden. Both crews were safe when Bristol disposed of the steamers. According to Spencer-Cooper, news of the outcome of the fighting came just half an hour too late to save the cargoes.",
+      "question": "When did Bristol record receiving the news of the German cruisers’ defeat relative to sinking Santa Isabel?",
+      "refs": [
+        "sturdee",
+        "harbour"
+      ]
+    },
+    {
+      "name": "HMS Kent",
+      "area": "Falklands",
+      "role": "A ship gone silent",
+      "story": "After the chase of Nürnberg, Kent could hear the fleet asking what had become of her. Battle damage had silenced her wireless transmitter. Meanwhile her crew had to patch holes in boats before they could pick up survivors.",
+      "question": "When did Kent’s wireless log first record a successful transmission after the battle?",
+      "refs": [
+        "rescue",
+        "sturdee"
+      ]
+    },
+    {
+      "name": "SMS Nürnberg",
+      "area": "Falklands",
+      "role": "A flag above the water",
+      "story": "The light cruiser that finished Monmouth at Coronel caught fire under Kent’s guns five weeks later. As Nürnberg sank at 7.27 pm men aboard were seen waving a German flag on a staff. Of the twelve men picked up, seven lived.",
+      "question": "Which seven names recur in Kent’s rescue records and the later prisoner rolls?",
+      "refs": [
+        "german",
+        "sturdee"
+      ],
+      "slug": "nurnberg-1914-ff9bd9c91042"
+    },
+    {
+      "name": "HMS Cornwall",
+      "area": "Falklands",
+      "role": "Two empty bunkers flooded",
+      "story": "A shell let water into two empty coal bunkers aboard Cornwall. The damage left her listing, yet she joined Glasgow in sending boats to Leipzig. When the ship reached port the repairers had to tilt her to get at the holes.",
+      "question": "Which compartments did the shipwrights mark for patching on Cornwall’s damage plan?",
+      "refs": [
+        "rescue",
+        "sturdee"
+      ]
+    },
+    {
+      "name": "SMS Leipzig",
+      "area": "Falklands",
+      "role": "The last cruiser in line",
+      "story": "At the rear of the German squadron, Leipzig became the first target of the pursuing battlecruisers. She was still afloat after dark. Survivors told the British that the crew had opened valves to let water into the ship before abandoning her.",
+      "question": "Which surviving members of Leipzig’s engine room staff gave statements about the flooding?",
+      "refs": [
+        "harbour",
+        "rescue"
+      ],
+      "slug": "leipzig-1914-1f6e4e89d604"
+    },
+    {
+      "name": "SMS Dresden",
+      "area": "Falklands",
+      "role": "Three months of reprieve",
+      "story": "Dresden escaped the British pursuit in December. In March her captain asked Chilean authorities for eight days to make repairs and was allowed just one day. When the British attacked on 14 March 1915 in neutral Chilean waters, the crew abandoned and scuttled the cruiser.",
+      "question": "What repairs did Dresden’s captain list in his request for eight days in port?",
+      "refs": [
+        "sturdee",
+        "chile"
+      ],
+      "slug": "dresden-1915-72525ebd2536"
+    }
+  ]
+}

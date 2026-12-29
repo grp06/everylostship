@@ -1,0 +1,412 @@
+{
+  "id": "pedestal",
+  "title": "The wrong ship in the smoke",
+  "topic": "Operation Pedestal and the Malta convoy of August 1942",
+  "date": "11–15 August 1942",
+  "region": "Western Mediterranean",
+  "intro": "A destroyer’s coxswain saw an arm move in a sea of burning fuel. The man clinging to a piece of wood could tell them which ship had blown up. Six years later, the published naval account gave a different name.",
+  "answer": {
+    "question": "Which ships reached Malta in Operation Pedestal?",
+    "text": "Five of the fourteen merchant ships reached Malta. Port Chalmers, Melbourne Star and Rochester Castle arrived on 13 August 1942. Brisbane Star followed on the 14th. The tanker Ohio came in with three destroyers on the 15th.",
+    "refs": [
+      "fleet",
+      "arrivals",
+      "hague",
+      "photo"
+    ]
+  },
+  "sources": [
+    {
+      "id": "fleet",
+      "title": "Report on Operation Pedestal, 25 August 1942",
+      "publisher": "Vice Admiral E. N. Syfret, The London Gazette",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38377.pdf#page=38",
+      "note": "The list on printed page 4506 separates thirteen cargo ships from the tanker. The next page describes the loss of Eagle."
+    },
+    {
+      "id": "attacks",
+      "title": "From the air attacks to the detachment of Force X",
+      "publisher": "The London Gazette, 11 August 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38377.pdf#page=41",
+      "note": "Pages 4509–4510 describe the damage to Deucalion, the change of escort and the loss of Cairo."
+    },
+    {
+      "id": "report",
+      "title": "Force X, the morning of 13 August",
+      "publisher": "The London Gazette, 11 August 1948",
+      "url": "https://www.thegazette.co.uk/London/issue/38377/supplement/4511/data.pdf",
+      "note": "Read paragraphs 20 and 23 together. The account places Clan Ferguson in the convoy at dawn and then names her in the explosion.",
+      "transcript": "Her next astern passed through the flames apparently unscathed.",
+      "rights": "British Crown copyright expired. The London Gazette, 11 August 1948, page 4511, paragraph 23."
+    },
+    {
+      "id": "arrivals",
+      "title": "The arrival of the escorts",
+      "publisher": "Vice Admiral E. N. Syfret, The London Gazette",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38377.pdf#page=36",
+      "note": "Paragraph 39 records the arrival of Penn, Ledbury and Bramham with Ohio. The daily narrative on page 4511 gives the other arrivals."
+    },
+    {
+      "id": "hague",
+      "title": "The supply of Malta, 1940–1942",
+      "publisher": "Arnold Hague, Naval-History.Net",
+      "url": "https://naval-history.net/xAH-MaltaSupply01b.htm",
+      "note": "The Pedestal section reconstructs which vessels were still with the convoy on the morning of 13 August."
+    },
+    {
+      "id": "roll",
+      "title": "Operation Pedestal, facts and figures about those fateful days in August 1942",
+      "publisher": "Times of Malta",
+      "url": "https://timesofmalta.com/article/operation-pedestal-facts-figures-fateful-days-august-1942.1049152",
+      "note": "Individual entries give masters, losses and rescues. Some times and weapons differ from the Admiralty account."
+    },
+    {
+      "id": "hill",
+      "title": "Operation Pedestal, the rescue from Ledbury",
+      "publisher": "Second World War Experience Centre",
+      "url": "https://war-experience.org/events/operation-pedestal",
+      "note": "The account of Ledbury’s commander identifies the wireless officer rescued from the fire and describes how the destroyer helped Ohio."
+    },
+    {
+      "id": "photo",
+      "title": "Ohio discharging oil at Malta, 15 August 1942",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/collections/item/object/205119570",
+      "note": "The photograph and caption identify two vessels receiving the cargo. The caption uses a different fuel description from the ship list in the Times of Malta."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "11 Aug",
+      "title": "A carrier rolls over",
+      "text": "Aircraft were leaving Furious for Malta when four torpedoes struck Eagle within about ten seconds. The carrier went over to port. While two destroyers and a tug collected survivors, the flights from Furious continued.",
+      "refs": [
+        "fleet",
+        "hague"
+      ],
+      "ships": [
+        "HMS Eagle"
+      ]
+    },
+    {
+      "when": "12 Aug · Afternoon",
+      "title": "One ship falls behind",
+      "text": "Bombs slowed the freighter Deucalion. The destroyer Bramham took her on a separate course and stayed with her through another air raid. A torpedo bomber caught the pair that evening. Bramham picked up the survivors.",
+      "refs": [
+        "attacks",
+        "hague"
+      ],
+      "ships": [
+        "Deucalion"
+      ]
+    },
+    {
+      "when": "12 Aug · Dusk",
+      "title": "The fighters lose their guides",
+      "text": "The submarine Axum hit two cruisers and the tanker Ohio. The cruisers carried the equipment that directed the fighters. With Cairo disabled and Nigeria turning back, a fresh air attack found the merchant ships scattering.",
+      "refs": [
+        "attacks",
+        "hague"
+      ],
+      "ships": [
+        "HMS Cairo",
+        "Ohio",
+        "Empire Hope",
+        "Clan Ferguson"
+      ]
+    },
+    {
+      "when": "13 Aug · Before dawn",
+      "title": "Four ships in the dark",
+      "text": "Fast boats attacked off Tunisia. Some freighters were still trying to find the convoy. Rochester Castle took a hit forward but caught up at thirteen knots. Two of the ships left behind were still afloat when their crews got away.",
+      "refs": [
+        "report",
+        "hague"
+      ],
+      "ships": [
+        "Rochester Castle",
+        "Wairangi",
+        "Almeria Lykes",
+        "HMS Manchester"
+      ]
+    },
+    {
+      "when": "13 Aug · Morning",
+      "title": "An arm above the flames",
+      "text": "Petrol drums on Waimarama’s deck burst in the fire. Men from Ledbury went over the side on ropes. The destroyer was on her way back to the convoy when the coxswain spotted movement and persuaded his commander to turn around.",
+      "refs": [
+        "hill",
+        "hague"
+      ],
+      "ships": [
+        "Waimarama",
+        "HMS Ledbury"
+      ]
+    },
+    {
+      "when": "13–15 Aug",
+      "title": "Three arrivals, then two more",
+      "text": "Three freighters came in together on Thursday evening. Brisbane Star made the crossing alone the next day. On Saturday the crowds on the fortifications watched the destroyers ease the damaged tanker into harbour.",
+      "refs": [
+        "arrivals",
+        "report",
+        "hague",
+        "hill",
+        "photo"
+      ],
+      "ships": [
+        "Port Chalmers",
+        "Melbourne Star",
+        "Rochester Castle",
+        "Brisbane Star",
+        "Ohio"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Which ship exploded on the morning of 13 August?",
+    "left": {
+      "label": "The report names Clan Ferguson",
+      "text": "The published account of Force X places Clan Ferguson second in a column at 8.10 am. It describes a direct hit and the next ship sailing through the flames. Earlier it tentatively identifies a burning ship elsewhere as Waimarama.",
+      "refs": [
+        "report"
+      ]
+    },
+    "right": {
+      "label": "The rescue points to Waimarama",
+      "text": "Ledbury’s commander remembered bringing up John Jackson, Waimarama’s wireless officer. Hague puts Waimarama in the morning attack. Both Hague and the Times of Malta date the loss of Clan Ferguson to the previous evening.",
+      "refs": [
+        "hill",
+        "hague",
+        "roll"
+      ]
+    },
+    "conclusion": "The rescue and the order of losses make Waimarama the stronger identification. The accounts disagree on how many of her men Ledbury saved. The destroyer’s list of survivors could separate them from men picked up from other ships."
+  },
+  "ships": [
+    {
+      "name": "HMS Eagle",
+      "area": "Algerian coast",
+      "role": "Eight minutes to escape",
+      "story": "None of the thirteen destroyers in the screen detected the submarine in time. Eagle sank in about eight minutes. The rescue ships picked up 927 people, including the captain.",
+      "question": "How many of the carrier’s men did the tug Jaunty record taking aboard?",
+      "refs": [
+        "fleet",
+        "hague"
+      ],
+      "slug": "eagle-1942-f0deda91ea82"
+    },
+    {
+      "name": "Deucalion",
+      "area": "Sicily Channel",
+      "role": "The first freighter hit",
+      "story": "The Blue Funnel freighter lost speed after hours of air attacks. Her escort reported collecting survivors after a torpedo set her ablaze. Accounts put her final disappearance at different hours.",
+      "question": "Did Bramham’s log time the fire and the final explosion separately?",
+      "refs": [
+        "attacks",
+        "hague",
+        "roll"
+      ],
+      "slug": "deucalion-1942-8e9d0373d251"
+    },
+    {
+      "name": "HMS Cairo",
+      "area": "Sicily Channel",
+      "role": "A missing fighter director",
+      "story": "Cairo lost her stern and the use of her engines. British forces sank the cruiser once her survivors were clear. The fighters still overhead had lost both ships that could guide them.",
+      "question": "Which cruiser received the last fighter direction signal from Cairo?",
+      "refs": [
+        "attacks",
+        "hague"
+      ],
+      "slug": "cairo-1942-f219c9b79009"
+    },
+    {
+      "name": "Empire Hope",
+      "area": "Sicily Channel",
+      "role": "A destroyer comes alongside",
+      "story": "Bombs set the freighter on fire. Penn took the crew off and the Times of Malta credits the same destroyer with torpedoing the abandoned ship. Its list records no deaths aboard Empire Hope.",
+      "question": "What time did Penn record the last transfer from Empire Hope?",
+      "refs": [
+        "attacks",
+        "hague",
+        "roll"
+      ],
+      "slug": "empire-hope-1942-29b3495caf1a"
+    },
+    {
+      "name": "Clan Ferguson",
+      "area": "Sicily Channel",
+      "role": "Petrol and explosives",
+      "story": "Hague lists aviation petrol and explosives in the cargo. He attributes the explosion to a torpedo. The Times of Malta says bombs hit the ship. Survivors reached Tunisia and faced internment.",
+      "question": "How did the survivors describe the first impact in their repatriation interviews?",
+      "refs": [
+        "hague",
+        "roll"
+      ],
+      "slug": "clan-ferguson-1942-2b7dca2af54f"
+    },
+    {
+      "name": "HMS Manchester",
+      "area": "Sicily Channel",
+      "role": "Two groups of survivors",
+      "story": "Pathfinder took off about 150 people before Manchester’s captain decided to sink the cruiser. Hours later two destroyers found a similar number on floats and saw other survivors being marched away ashore.",
+      "question": "Which names appear on Pathfinder’s first return of survivors?",
+      "refs": [
+        "report",
+        "hague"
+      ],
+      "slug": "manchester-1942-7c43c3d6c8d3"
+    },
+    {
+      "name": "Wairangi",
+      "area": "Sicily Channel",
+      "role": "Water in the engine room",
+      "story": "Flooding reached the engine room and a cargo hold. With the engines stopped, the crew abandoned ship. Eskimo’s captain still thought salvage might be possible.",
+      "question": "What did the chief engineer report about the pumps before the crew left?",
+      "refs": [
+        "report",
+        "roll"
+      ],
+      "slug": "wairangi-1942-88c1152e02fb"
+    },
+    {
+      "name": "Almeria Lykes",
+      "area": "Sicily Channel",
+      "role": "An unseen ending",
+      "story": "The American ship took a hit forward of the first hold. The naval report says the rescuers saw neither her nor Wairangi go down. A later account says someone sank Almeria Lykes deliberately at daylight.",
+      "question": "Does Somali’s action report mention firing on the abandoned freighter?",
+      "refs": [
+        "report",
+        "roll"
+      ],
+      "slug": "almeria-lykes-1942-5973da93a2a7"
+    },
+    {
+      "name": "Glenorchy",
+      "area": "Sicily Channel",
+      "role": "A witness on another bridge",
+      "story": "The published dispatch groups Glenorchy with Empire Hope in the evening attack. The master of Brisbane Star placed the loss several hours later, during the night attacks by small craft. Hague also puts her in that group.",
+      "question": "At what time did Brisbane Star’s bridge log last identify Glenorchy by name?",
+      "refs": [
+        "attacks",
+        "roll",
+        "hague"
+      ],
+      "slug": "glenorchy-1942-6831d5857e80"
+    },
+    {
+      "name": "Santa Elisa",
+      "area": "Sicily Channel",
+      "role": "Two attacks before sunrise",
+      "story": "The American freighter caught fire after a torpedo hit. Her crew had already left when aircraft attacked again. The Gazette spells her name Santa Eliza in the action report and Santa Elisa in the sailing list.",
+      "question": "Which spelling appears on the crew agreement for this voyage?",
+      "refs": [
+        "fleet",
+        "attacks",
+        "report",
+        "roll"
+      ],
+      "slug": "santa-elisa-1942-d94fd8c80e64"
+    },
+    {
+      "name": "Waimarama",
+      "area": "Sicily Channel",
+      "role": "A wireless officer on wood",
+      "story": "The man the coxswain spotted was John Jackson. He could not swim. Ledbury came close enough for him to let go of the wood and climb the netting.",
+      "question": "Which other names can be matched between Ledbury’s survivor list and Waimarama’s crew agreement?",
+      "refs": [
+        "hill",
+        "hague"
+      ],
+      "slug": "waimarama-1942-38ba9baa9654"
+    },
+    {
+      "name": "Dorset",
+      "area": "Sicily Channel",
+      "role": "A second chance lost",
+      "story": "The freighter was trying to rejoin when another attack stopped her. Three destroyers stood by Dorset and Ohio. Further bombing that evening left the tanker afloat and sent Dorset down.",
+      "question": "When did Bramham’s watch record taking Dorset’s survivors aboard?",
+      "refs": [
+        "report",
+        "hague",
+        "roll"
+      ],
+      "slug": "dorset-1942-b0af2d908f59"
+    },
+    {
+      "name": "Port Chalmers",
+      "area": "Malta",
+      "role": "A torpedo in the gear",
+      "story": "A torpedo caught in the gear that Port Chalmers streamed to protect herself from mines. The crew cleared it safely. By that evening the freighter was inside the harbour.",
+      "question": "How did the deck log describe clearing the paravane?",
+      "refs": [
+        "report",
+        "roll"
+      ]
+    },
+    {
+      "name": "Melbourne Star",
+      "area": "Malta",
+      "role": "A ship missing from the roll",
+      "story": "At dawn Melbourne Star was one of just three freighters close to the cruisers. She reached Malta with little damage to the ship, yet the Times of Malta lists five deaths among her crew.",
+      "question": "Which entries in the official log explain the five deaths?",
+      "refs": [
+        "hague",
+        "roll",
+        "report"
+      ]
+    },
+    {
+      "name": "Rochester Castle",
+      "area": "Malta",
+      "role": "Back in the column",
+      "story": "The freighter survived a hit near the bow and kept enough speed to regain the escort. Both the naval dispatch and Hague place her in the little group that formed up again by dawn.",
+      "question": "What speed did her bridge log record after the hit?",
+      "refs": [
+        "hague",
+        "report"
+      ],
+      "slug": "rochester-castle-1942-671116f384fd"
+    },
+    {
+      "name": "Brisbane Star",
+      "area": "Malta",
+      "role": "A doctor wants a port",
+      "story": "With the bow damaged, the master faced pressure to put into a French port for the wounded. French officials took a badly wounded man ashore. The ship went on to reach Malta on Friday afternoon.",
+      "question": "How many patients did the medical officer record before the French boarding party arrived?",
+      "refs": [
+        "report",
+        "hague",
+        "roll"
+      ],
+      "slug": "brisbane-star-1942-3a740c669202"
+    },
+    {
+      "name": "HMS Ledbury",
+      "area": "Malta",
+      "role": "Two days after the fire",
+      "story": "Hague credits the destroyer with rescuing at least 45 men from Waimarama. The Times of Malta counts 19. Ledbury went on to help turn Ohio’s bow towards the harbour entrance.",
+      "question": "Does Ledbury’s report distinguish men picked up from men still aboard on arrival?",
+      "refs": [
+        "hill",
+        "roll",
+        "hague",
+        "arrivals"
+      ]
+    },
+    {
+      "name": "Ohio",
+      "area": "Malta",
+      "role": "Fuel across the water",
+      "story": "Penn and Bramham came alongside the tanker, one on either side. A photograph taken after arrival shows the next stage of the rescue. Oil passed from Ohio into two smaller vessels, Boxall and Plumleaf.",
+      "question": "What quantities did Boxall and Plumleaf enter separately in their receiving logs?",
+      "refs": [
+        "roll",
+        "photo",
+        "arrivals"
+      ],
+      "slug": "ohio-1942-942ae62b129b"
+    }
+  ]
+}

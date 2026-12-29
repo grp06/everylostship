@@ -1,0 +1,404 @@
+{
+  "id": "mataafa",
+  "title": "The barge that rode it out",
+  "topic": "The 1905 Mataafa storm on Lake Superior",
+  "date": "27 November – 10 December 1905",
+  "region": "Lake Superior",
+  "intro": "Captain Richard Humble had a choice. He could stay out on Lake Superior with his barge or leave her at anchor and try for Duluth alone. The barge survived. From the beach, thousands watched men try to cross the broken deck of the steamer that let her go.",
+  "answer": {
+    "question": "Why did the crew of Mataafa have to wait overnight for rescue?",
+    "text": "On 28 November 1905, Duluth’s life-saving crew was already responding to another grounding when Mataafa struck. Heavy seas and darkness stopped the rescue attempts that evening. By morning, nine men at the stern had died. Rescuers brought 15 ashore from the bow.",
+    "refs": [
+      "canal",
+      "history",
+      "blow"
+    ]
+  },
+  "sources": [
+    {
+      "id": "history",
+      "title": "Mataafa Storm, 1905",
+      "publisher": "MNopedia, Minnesota Historical Society",
+      "url": "https://www.mnhs.org/mnopedia/search/index/event/mataafa-storm-1905",
+      "note": "The chronology gives the wind observations and the two trips to bring survivors ashore."
+    },
+    {
+      "id": "canal",
+      "title": "Massive storm led to dramatic Duluth shipwreck, 110 years ago",
+      "publisher": "Duluth News Tribune",
+      "url": "https://www.duluthnewstribune.com/news/massive-storm-led-to-dramatic-duluth-shipwreck-110-years-ago",
+      "note": "The sections on the North Shore and Duluth draw on contemporary interviews and Julius Wolff’s later history."
+    },
+    {
+      "id": "blow",
+      "title": "The Mataafa Blow, the stormy horror of 1905",
+      "publisher": "Lake Superior Magazine",
+      "url": "https://www.lakesuperior.com/the-lake/maritime/the-mataafa-blow-stormy-horror-of-1905",
+      "note": "The accounts of Madeira and William Edenborn include evidence from the masters and the chief engineer."
+    },
+    {
+      "id": "after",
+      "title": "Shipwreck, Mataafa",
+      "publisher": "Skip Gillham, Mariners Weather Log, December 2006",
+      "url": "https://www.vos.noaa.gov/MWL/dec_06/shipwreck.shtml",
+      "note": "Useful for the careers of both vessels. The printed rescue date of November 19 precedes the storm and conflicts with the Minnesota chronology."
+    },
+    {
+      "id": "coast",
+      "title": "Shipwrecks at Split Rock Lighthouse",
+      "publisher": "Minnesota Historical Society",
+      "url": "https://www.mnhs.org/splitrock/learn/shipwrecks",
+      "note": "The Amboy section reproduces the Duluth Evening Herald account of 1 December 1905.",
+      "transcript": "As soon as they struck, buoys with lines were thrown over the side.",
+      "rights": "Duluth Evening Herald, 1 December 1905, quoted under Amboy. The original newspaper text is in the US public domain."
+    },
+    {
+      "id": "list",
+      "title": "The Mataafa Blow and the Damage Done",
+      "publisher": "Lake Superior Magazine",
+      "url": "https://www.lakesuperior.com/the-lake/maritime/the-mataafa-blow-and-the-damage-done",
+      "note": "This numbered list follows 23 vessels through the storm. Compare the death toll in entry 16 with the Wisconsin record."
+    },
+    {
+      "id": "owen",
+      "title": "Ira H. Owen (1887)",
+      "publisher": "Wisconsin Shipwrecks, Wisconsin Historical Society",
+      "url": "https://www.wisconsinshipwrecks.org/Vessel/Details/294",
+      "note": "The final voyage section draws on James M. Keller for the sighting and describes the discovery of marked life rings."
+    },
+    {
+      "id": "reports",
+      "title": "Ira H. Owen lost in the Lake Superior storm",
+      "publisher": "Deadliest American Disasters and Large-Loss-of-Life Events",
+      "url": "https://www.usdeadlyevents.com/1905-nov-28-freighter-ira-h-owen-sinks-lake-superior-storm-outer-island-wi-19",
+      "note": "This compilation points to page 13 of the 1906 Steamboat Inspection Service report and lists conflicting published counts."
+    },
+    {
+      "id": "corey",
+      "title": "The history of Mississauga’s Great Lakes freighter, the Ridgetown",
+      "publisher": "Modern Mississauga",
+      "url": "https://www.modernmississauga.com/main/2020/8/12/the-history-of-mississaugas-great-lakes-freighter-the-ridgetown",
+      "note": "The vessel history gives the size of the salvage party, the date of release and the later name."
+    },
+    {
+      "id": "bay",
+      "title": "Angus Island Lighthouse, Ontario",
+      "publisher": "Lighthousefriends",
+      "url": "https://www.lighthousefriends.com/light.asp?ID=1119",
+      "note": "The account traces the release and second stranding of Monkshaven. Descriptions of the initial grounding place vary."
+    }
+  ],
+  "comparison": {
+    "title": "How many people went down with Ira H. Owen?",
+    "left": {
+      "label": "Fourteen in the storm list",
+      "text": "Lake Superior Magazine lists the freighter as the sixteenth vessel in its storm survey. The entry puts the loss at 14 crew members. It gives no roster.",
+      "refs": [
+        "list"
+      ]
+    },
+    "right": {
+      "label": "Nineteen in the inspection report",
+      "text": "A compilation quotes the US Steamboat Inspection Service’s 1906 report giving 19 deaths. Wisconsin Shipwrecks also gives 19 and records the surrender of the ship’s enrollment in Milwaukee on 23 December.",
+      "refs": [
+        "reports",
+        "owen"
+      ]
+    },
+    "conclusion": "The federal count makes 19 the better supported figure. The later accounts may share a source. Checking the final Duluth payroll against the departure list could establish who actually sailed."
+  },
+  "timeline": [
+    {
+      "when": "27 Nov · Afternoon",
+      "title": "Ore on both vessels",
+      "text": "Storm flags went up again at Duluth just days after bad weather had held a fleet in port. Richard Humble took Mataafa out with James Nasmyth in tow. Both vessels carried iron ore. By evening they had drawn level with Two Harbors.",
+      "ships": [
+        "Mataafa",
+        "James Nasmyth"
+      ],
+      "refs": [
+        "history",
+        "blow",
+        "after"
+      ]
+    },
+    {
+      "when": "28 Nov · Before dawn",
+      "title": "Lines go over the side",
+      "text": "On the North Shore, George Spencer and Amboy went ashore in the snow. The crews sent lines out on buoys. Fishermen caught them, and a makeshift life buoy let the people aboard travel along the ropes. The steward, Mrs Harry Lawe, went first.",
+      "ships": [
+        "George Spencer",
+        "Amboy"
+      ],
+      "refs": [
+        "coast",
+        "canal"
+      ]
+    },
+    {
+      "when": "28 Nov · Early morning",
+      "title": "A barge saves her towboat’s crew",
+      "text": "Lafayette and Manila came up against a cliff. The steamer broke apart. The barge she had been towing held together long enough for Manila’s crew to rescue all but one of the people aboard Lafayette. There was still a long wait to reach shore.",
+      "ships": [
+        "Lafayette",
+        "Manila"
+      ],
+      "refs": [
+        "canal",
+        "list"
+      ]
+    },
+    {
+      "when": "28 Nov · Around noon",
+      "title": "One entrance, three attempts",
+      "text": "R. W. England missed the canal and beached, drawing Duluth’s life-saving crew away. Isaac L. Ellwood hit both piers but got through. Humble left James Nasmyth at anchor and tried the entrance with Mataafa. The current forced her off course.",
+      "ships": [
+        "R. W. England",
+        "Isaac L. Ellwood",
+        "James Nasmyth",
+        "Mataafa"
+      ],
+      "refs": [
+        "canal",
+        "blow",
+        "after",
+        "list"
+      ]
+    },
+    {
+      "when": "28–29 Nov · Overnight",
+      "title": "The last of the heat",
+      "text": "A break in the deck separated the men aboard Mataafa. Three of the twelve at the stern got forward. The boilers went out, leaving the others without heat. Across the water, people on shore could see lights burning at the bow.",
+      "ships": [
+        "Mataafa"
+      ],
+      "refs": [
+        "blow",
+        "after",
+        "canal"
+      ]
+    },
+    {
+      "when": "29 Nov – 10 Dec",
+      "title": "Two trips to the bow",
+      "text": "The first rescue boat took seven men off Mataafa at half past seven. The remaining eight came off two hours later. Elsewhere on the lake the work of freeing ships took much longer. William E. Corey stayed fast until 10 December.",
+      "ships": [
+        "Mataafa",
+        "William E. Corey"
+      ],
+      "refs": [
+        "history",
+        "corey"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "Mataafa",
+      "area": "Duluth",
+      "role": "A second life carrying cars",
+      "story": "Mataafa started out as Pennsylvania. Salvagers recovered the wreck and she returned to service in 1907. In 1946 the old ore carrier became a car carrier, delivering new automobiles from Detroit.",
+      "question": "Which portions of the original hull appear on the yard’s repair plan for 1906?",
+      "refs": [
+        "after",
+        "list"
+      ],
+      "slug": "mataafa-1905-ba8c230e02cb"
+    },
+    {
+      "name": "James Nasmyth",
+      "area": "Duluth",
+      "role": "Alone at anchor",
+      "story": "The barge that Humble left outside Duluth worked for decades after the storm. In the early 1950s she finally got power of her own and a new name, Pic River.",
+      "question": "Does the barge master’s log record how much anchor cable he paid out that afternoon?",
+      "refs": [
+        "after",
+        "blow"
+      ]
+    },
+    {
+      "name": "R. W. England",
+      "area": "Duluth",
+      "role": "A turn too late",
+      "story": "Seeing that the steamer would miss the canal, her captain tried to turn back into the lake. The ship went onto sand at Park Point instead. Salvagers got her off.",
+      "question": "When did the life-saving station log the first call to England?",
+      "refs": [
+        "canal",
+        "list"
+      ],
+      "slug": "r-w-england-1905-e6eae48871e4"
+    },
+    {
+      "name": "Isaac L. Ellwood",
+      "area": "Duluth",
+      "role": "Inside the harbor, still sinking",
+      "story": "The ore carrier scraped through under Duluth’s new aerial ferry bridge. Water was coming in by the time she reached the harbor shallows. She had to wait until 1906 for salvage.",
+      "question": "Which plates did the repair survey attribute to impacts against the two piers?",
+      "refs": [
+        "canal",
+        "list"
+      ],
+      "slug": "isaac-l-ellwood-1905-bd4edcab3f2d"
+    },
+    {
+      "name": "George Herbert",
+      "area": "North Shore",
+      "role": "A jump for shore",
+      "story": "The scow held at anchor for ten hours before breaking loose. Two men managed to jump ashore. Three others died as the wooden hull broke up.",
+      "question": "Did the log of the towing tug F. W. Gillett give a time for anchoring the scow?",
+      "refs": [
+        "canal",
+        "list"
+      ],
+      "slug": "george-herbert-1905-f2062891a45b"
+    },
+    {
+      "name": "George Spencer",
+      "area": "North Shore",
+      "role": "A wooden steamer in ballast",
+      "story": "The 1884 freighter was heading up the lake to load ore with Amboy in tow. The newspaper put her value at $35,000. The crew got ashore, but the ship was a total loss.",
+      "question": "How does the insurer’s valuation compare with the estimate published in Duluth?",
+      "refs": [
+        "coast",
+        "list"
+      ],
+      "slug": "george-spencer-1905-151637416b64"
+    },
+    {
+      "name": "Amboy",
+      "area": "North Shore",
+      "role": "A schooner once called Helena",
+      "story": "The three-masted schooner had been built for Minnesota’s iron ore trade. The Duluth Evening Herald named Fred Watson as her master. His crew shared the improvised rescue with the people from George Spencer.",
+      "question": "Which crew agreement identifies the vessel that employed Mrs Lawe as steward?",
+      "refs": [
+        "coast",
+        "canal"
+      ]
+    },
+    {
+      "name": "William Edenborn",
+      "area": "North Shore",
+      "role": "A missing hatch cover",
+      "story": "The freighter’s crew lost sight of their barge even before the tow parted. After the grounding, third engineer James Johnson stepped through an open hatch and died. Three men who fell into another hold survived.",
+      "question": "Does the engineer’s casualty report identify which hatch covers the waves carried away first?",
+      "refs": [
+        "blow",
+        "list"
+      ],
+      "slug": "william-edenborn-1905-009c050e5b2e"
+    },
+    {
+      "name": "Madeira",
+      "area": "North Shore",
+      "role": "A stone on a rope",
+      "story": "After the barge broke up, Fred Benson climbed the icy cliff with a rope. He secured the line and weighted it with a stone to drop it back to the crew. Only the first mate died.",
+      "question": "How does Captain Dissette describe the use of the two anchors in his testimony?",
+      "refs": [
+        "blow",
+        "coast"
+      ]
+    },
+    {
+      "name": "Edna G.",
+      "area": "North Shore",
+      "role": "A tug on repeated calls",
+      "story": "The tug took survivors from William Edenborn to Two Harbors, along with the body of James Johnson. The crew of the missing barge Madeira also owed their ride home to Edna G.",
+      "question": "Which ships are named in the tug’s dispatch book before the Edenborn trip?",
+      "refs": [
+        "blow"
+      ]
+    },
+    {
+      "name": "Lafayette",
+      "area": "North Shore",
+      "role": "An engine outlives the ship",
+      "story": "Breakers gave the captain his first warning of land. Part of the stern survived the wreck, and the steamer’s quadruple-expansion engine found another home aboard J. S. Ashley in 1909.",
+      "question": "Does the machinery register for J. S. Ashley preserve the original engine number?",
+      "refs": [
+        "canal",
+        "list"
+      ],
+      "slug": "lafayette-1905-9972c1307c56"
+    },
+    {
+      "name": "Manila",
+      "area": "North Shore",
+      "role": "Thanksgiving a day early",
+      "story": "Captain Dillon Wright of Lafayette recalled getting back aboard Manila on the morning of the 29th. The stranded men made an early meal of the Thanksgiving turkey. The barge was eventually salvaged.",
+      "question": "Which items from Manila’s stores appear in the survivors’ accounts of the wait?",
+      "refs": [
+        "canal",
+        "list"
+      ],
+      "slug": "manila-1905-7bcdd95ec4d6"
+    },
+    {
+      "name": "Ira H. Owen",
+      "area": "Apostle Islands",
+      "role": "A last cargo of barley",
+      "story": "The freighter left Duluth carrying barley. Another captain reported hearing distress signals before a snow squall hid her from view. No one from the freighter returned.",
+      "question": "Which names appear on the last crew list filed before the Milwaukee enrollment was surrendered?",
+      "refs": [
+        "owen",
+        "reports"
+      ],
+      "slug": "ira-h-owen-1905-750f004dbe5c"
+    },
+    {
+      "name": "Harold B. Nye",
+      "area": "Apostle Islands",
+      "role": "Watching through the snow",
+      "story": "Captain Alva Keller saw Ira H. Owen in trouble. His own steamer was fighting for survival. After the snow lifted he searched with binoculars but could no longer see her. Nye made Two Harbors badly damaged.",
+      "question": "Does the log give the time between the last signal and the return of visibility?",
+      "refs": [
+        "owen",
+        "list"
+      ]
+    },
+    {
+      "name": "Sir William Siemens",
+      "area": "Apostle Islands",
+      "role": "A name on the water",
+      "story": "Two days after the loss, the captain of Sir William Siemens reported wreckage in the Apostle Islands. Among the debris were life rings marked with the name of Ira H. Owen.",
+      "question": "Did the captain list how many marked rings the crew recovered or saw?",
+      "refs": [
+        "owen"
+      ]
+    },
+    {
+      "name": "William E. Corey",
+      "area": "Apostle Islands",
+      "role": "A new ship hard aground",
+      "story": "The freighter had made her maiden voyage in August. By December the effort to free her had grown to 158 men, four steamers and two tugs. She returned to work in 1906 and later sailed as Ridgetown.",
+      "question": "Which salvage invoices identify the six vessels and their days on the job?",
+      "refs": [
+        "corey",
+        "list"
+      ],
+      "slug": "william-e-corey-1905-140b81c29071"
+    },
+    {
+      "name": "Bransford",
+      "area": "Isle Royale",
+      "role": "Repairs below the waterline",
+      "story": "The steel bulk carrier stranded on a reef in the Isle Royale region. The storm survey records substantial repairs to the bottom of the ship.",
+      "question": "Does the yard account divide the work between damaged plates and frames?",
+      "refs": [
+        "list"
+      ],
+      "slug": "bransford-1905-58cffd912636"
+    },
+    {
+      "name": "Monkshaven",
+      "area": "Thunder Bay",
+      "role": "Lost after release",
+      "story": "Algoma Central Railway had bought Monkshaven in England in 1900. Wreckers freed the steamer the year after she grounded. She broke loose and went ashore again, this time beyond recovery.",
+      "question": "Which date does the insurer use for the total loss, the first grounding or the second?",
+      "refs": [
+        "bay",
+        "list"
+      ],
+      "slug": "monkshaven-1905-58c7c6a98d8d"
+    }
+  ]
+}

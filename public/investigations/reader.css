@@ -1274,3 +1274,29 @@ textarea {
     gap: 14px;
   }
 }
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -12px 0 28px;
+}
+.themes button {
+  padding: 9px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  font-size: 15px;
+}
+.themes button:hover {
+  border-color: var(--rust);
+}
+.themes button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+@media (max-width: 600px) {
+  .themes button {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "id": "nile",
+  "title": "Two clocks for one explosion",
+  "topic": "When did Orient explode at the Battle of the Nile in 1798?",
+  "date": "1–18 August 1798",
+  "region": "Egypt",
+  "intro": "A sailor aboard Nelson’s flagship saw a French warship blow up at eleven. A British account compiled from an officer’s notes put the same explosion at ten. Both go on to describe the brief fire aboard another ship.",
+  "answer": {
+    "question": "What happened to the French flagship Orient in Aboukir Bay?",
+    "text": "Orient caught fire and exploded on the night of 1 August 1798 during the Battle of the Nile. British boats picked up survivors in the wreckage. The accounts agree on the sequence but differ by as much as an hour on the time of the blast.",
+    "refs": [
+      "narrative",
+      "grimshaw",
+      "letter",
+      "french"
+    ]
+  },
+  "sources": [
+    {
+      "id": "narrative",
+      "title": "An Authentic Narrative of the Proceedings of His Majesty’s Squadron, third edition",
+      "publisher": "T. Cadell, Jun. and W. Davies, London, 1798, via Internet Archive",
+      "url": "https://archive.org/details/bim_eighteenth-century_an-authentic-narrative-o_berry-edward-sir_1798",
+      "note": "Pages 23–31 cover the battle. The same volume prints Nelson’s return on page 46 and Captain Thompson’s letter about Leander starting on page 51.",
+      "transcript": "An awful pause and death-like silence for about three minutes ensued",
+      "rights": "Public domain. From page 27 of the third edition, London, 1798."
+    },
+    {
+      "id": "grimshaw",
+      "title": "With Nelson at the Nile",
+      "publisher": "Thomas E. Jordan, Naval History, U.S. Naval Institute, December 2003",
+      "url": "https://www.usni.org/magazines/naval-history-magazine/2003/december/nelson-nile",
+      "note": "John Grimshaw’s log aboard Vanguard, as printed here, gives the explosion time and describes the boat sent out at midnight."
+    },
+    {
+      "id": "letter",
+      "title": "An Authentic Account of the Important Battle of the Nile",
+      "publisher": "C. Randall, Stirling, 1800, transcribed on Wikisource",
+      "url": "https://en.wikisource.org/wiki/An_Authentic_Account_of_the_Important_Battle_of_the_Nile",
+      "note": "The title page attributes the letter to a young man aboard Majestic writing to his mother in Whitehaven. He gives times for both the fire and the explosion."
+    },
+    {
+      "id": "french",
+      "title": "L’explosion de l’Orient, un des vaisseaux les plus puissants du monde",
+      "publisher": "Fondation Napoléon",
+      "url": "https://www.napoleon.org/histoire-des-2-empires/articles/lexplosion-de-lorient-un-des-vaisseaux-les-plus-puissants-du-monde",
+      "note": "The French account distinguishes earlier fires aboard Orient from the one that spread through her rigging."
+    },
+    {
+      "id": "history",
+      "title": "The Battle of the Nile, 1 August 1798",
+      "publisher": "Richard Hiscocks, More Than Nelson",
+      "url": "https://morethannelson.com/the-battle-of-the-nile-1-august-1798",
+      "note": "Follow the names down the line of battle. The aftermath section tracks six captured ships prepared for sea and three destroyed in the bay."
+    },
+    {
+      "id": "picture",
+      "title": "The Destruction of L’Orient at the Battle of the Nile, 1 August 1798",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-12001",
+      "note": "The catalogue identifies ships in the painting and gives 10 pm for the explosion. A painted reconstruction cannot fix the minute."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "1 Aug · Sunset",
+      "title": "An opening in the line",
+      "text": "The French ships lay at anchor in a long line. Thomas Foley took Goliath across the bow of Guerrier and into the space between the French ships and the shore. Zealous followed. British ships could now fire from both sides of the line.",
+      "refs": [
+        "narrative",
+        "history"
+      ],
+      "ships": [
+        "HMS Goliath",
+        "Guerrier",
+        "HMS Zealous"
+      ]
+    },
+    {
+      "when": "1 Aug · After dark",
+      "title": "Lights above the guns",
+      "text": "British ships hoisted lights so they could recognize each other in the dark. Bellerophon had lost the very masts she needed to show them. As she drifted away from Orient, two British ships coming up late held their fire.",
+      "refs": [
+        "narrative",
+        "history"
+      ],
+      "ships": [
+        "HMS Bellerophon",
+        "HMS Alexander",
+        "Orient"
+      ]
+    },
+    {
+      "when": "1 Aug · Evening",
+      "title": "One boat left",
+      "text": "From Vanguard the British could see flames spreading over the stern of the French flagship. Nelson came up from below with a head wound. The crew sent the only boat they still had that would float. Other ships put boats out too.",
+      "refs": [
+        "narrative",
+        "french"
+      ],
+      "ships": [
+        "HMS Vanguard",
+        "Orient"
+      ]
+    },
+    {
+      "when": "1 Aug · Late evening",
+      "title": "The sky falls back",
+      "text": "Orient exploded. Pieces of mast and yard fell among the ships. Fire broke out high in the rigging of Alexander and the crew put it out in minutes. Aboard Majestic, a young sailor remembered how close Alexander had come to help.",
+      "refs": [
+        "narrative",
+        "letter",
+        "picture"
+      ],
+      "ships": [
+        "Orient",
+        "HMS Alexander",
+        "HMS Majestic"
+      ]
+    },
+    {
+      "when": "2 Aug · Midnight",
+      "title": "A search in the wreckage",
+      "text": "Two officers and a party of marines set out from Vanguard to identify a drifting ship. They found Bellerophon. In his log, John Grimshaw records a second discovery on the way back through the wreckage of Orient. The boat saved two men and a boy.",
+      "refs": [
+        "grimshaw"
+      ],
+      "ships": [
+        "HMS Vanguard",
+        "HMS Bellerophon",
+        "Orient"
+      ]
+    },
+    {
+      "when": "2–3 Aug",
+      "title": "A chase cut short",
+      "text": "Généreux and Guillaume Tell got away with two frigates. Nelson recalled Zealous because no ship could support her. In the bay, Timoléon burned and the British hauled Tonnant afloat. Nelson listed nine French ships of the line taken.",
+      "refs": [
+        "narrative",
+        "history"
+      ],
+      "ships": [
+        "Généreux",
+        "Guillaume Tell",
+        "HMS Zealous",
+        "Timoléon",
+        "Tonnant"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "What time did Orient blow up?",
+    "left": {
+      "label": "About ten · The printed narrative",
+      "text": "The 1798 narrative puts the first sighting of the fire at ten past nine and the explosion at about ten. The writer estimates roughly three minutes of silence before the wreckage came down. A Greenwich museum catalogue also gives ten.",
+      "refs": [
+        "narrative",
+        "picture"
+      ]
+    },
+    "right": {
+      "label": "Eleven · Two sailors",
+      "text": "In the published text of Grimshaw’s log, he saw the explosion at eleven. A sailor on Majestic also gave eleven in a letter home. He was less sure when the fire had started. A French history puts the blast at about half past ten.",
+      "refs": [
+        "grimshaw",
+        "letter",
+        "french"
+      ]
+    },
+    "conclusion": "The accounts describe one explosion. The short second fire gives us a way to compare the clocks. Grimshaw records it ten minutes after the blast, and the narrative names Alexander. Comparing the original watch entries from Alexander and Vanguard could show whether that hour’s difference runs through the whole evening."
+  },
+  "ships": [
+    {
+      "name": "Orient",
+      "area": "Aboukir Bay",
+      "role": "A fire that kept returning",
+      "story": "Admiral Brueys commanded from the 120-gun ship at the centre of the French line. The French account describes several fires that sailors managed to put out before flames climbed the rigging. The 1798 British narrative estimates that boats saved about seventy Frenchmen.",
+      "question": "Which rescue boats reported taking men directly from Orient and which found them later in the water?",
+      "refs": [
+        "narrative",
+        "french"
+      ]
+    },
+    {
+      "name": "HMS Vanguard",
+      "area": "Aboukir Bay",
+      "role": "A sword goes below",
+      "story": "Lieutenant Galwey returned from Spartiate with the French captain’s sword. Captain Berry took it below to Nelson, who had been carried off the deck with a head wound. John Grimshaw recorded the boarding party in his log.",
+      "question": "Does Grimshaw’s original entry distinguish the time of surrender from the departure of Galwey’s boat?",
+      "refs": [
+        "narrative",
+        "grimshaw"
+      ]
+    },
+    {
+      "name": "HMS Goliath",
+      "area": "Aboukir Bay",
+      "role": "An anchor too late",
+      "story": "Foley’s crew let go an anchor to stop the ship beside the head of the French line. Momentum carried her farther than intended. The guns came to bear on Conquérant, the next ship along.",
+      "question": "What interval does the master’s log give between dropping anchor and opening fire on Conquérant?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "Guerrier",
+      "area": "Aboukir Bay",
+      "role": "A light for surrender",
+      "story": "The French ship at the head of the line lost her masts early. Hiscocks describes a British lieutenant going aboard and a light rising and falling to signal surrender. Guerrier was among the captured ships destroyed in the bay.",
+      "question": "Does the log of Zealous identify the officer who went aboard Guerrier?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "Sérieuse",
+      "area": "Aboukir Bay",
+      "role": "The stern above water",
+      "story": "The French frigate fired on the much larger Orion. When Sérieuse sank, part of her stern stayed above water. The British narrative describes boats taking men off it the following morning.",
+      "question": "Which ships recorded receiving French frigate sailors on the morning of 2 August?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "HMS Culloden",
+      "area": "Aboukir Bay",
+      "role": "The ship that stood still",
+      "story": "Culloden grounded on the way into action. Her position warned ships coming up behind her. When the crew got her afloat the rudder was gone, so they built another on deck in four days while the pumps kept running.",
+      "question": "What timber did the carpenter charge against the replacement rudder?",
+      "refs": [
+        "narrative",
+        "history"
+      ]
+    },
+    {
+      "name": "Spartiate",
+      "area": "Aboukir Bay",
+      "role": "A second navy",
+      "story": "Spartiate traded fire with Nelson’s flagship before the British sent marines aboard. Her captors put her in shape for the voyage out of Egypt. She later served in the British fleet under her French name.",
+      "question": "Which surviving French officers signed the inventory handed to the British crew?",
+      "refs": [
+        "history",
+        "narrative",
+        "grimshaw"
+      ]
+    },
+    {
+      "name": "HMS Bellerophon",
+      "area": "Aboukir Bay",
+      "role": "The wrong opponent",
+      "story": "Bellerophon dragged her anchor and found herself beside the much larger Orient instead of Franklin. Captain Darby was wounded. The third lieutenant had to come up from the gun deck to take charge.",
+      "question": "Which entry in the surgeon’s journal records Darby’s injury and return to duty?",
+      "refs": [
+        "history",
+        "french"
+      ]
+    },
+    {
+      "name": "HMS Alexander",
+      "area": "Aboukir Bay",
+      "role": "A fire high overhead",
+      "story": "Captain Ball’s ship came late to the fight and took up a position between Orient and Tonnant. Hiscocks credits men from Theseus with bringing a fire engine when burning wreckage struck Alexander.",
+      "question": "Do the logs of Theseus and Alexander both mention the transfer of the fire engine?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "HMS Majestic",
+      "area": "Aboukir Bay",
+      "role": "A letter to Whitehaven",
+      "story": "Captain Westcott died early in the fighting. Nelson gave First Lieutenant Cuthbert temporary command. A young man aboard told his mother that the main and mizzen masts fell at about half past two in the morning.",
+      "question": "Does the watch record the two masts falling together or some time apart?",
+      "refs": [
+        "narrative",
+        "letter"
+      ]
+    },
+    {
+      "name": "Franklin",
+      "area": "Aboukir Bay",
+      "role": "A new name at sea",
+      "story": "As Leander fired along the length of Franklin, shot passing clear could reach Orient. Franklin lost two masts and surrendered after the explosion. The British later put her back to sea as Canopus.",
+      "question": "When did the first muster under the name Canopus replace the prize crew’s list?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "Artémise",
+      "area": "Aboukir Bay",
+      "role": "One last broadside",
+      "story": "The 1798 account says the French frigate lowered her colours after firing and that her captain then set her alight. It condemns that decision. The return of ships at the back of the same pamphlet records only that she burned.",
+      "question": "Does a French report give the order to abandon ship before or after the colours came down?",
+      "refs": [
+        "narrative",
+        "history"
+      ]
+    },
+    {
+      "name": "Timoléon",
+      "area": "Aboukir Bay",
+      "role": "A delay before the fire",
+      "story": "The French ship went aground after fighting Theseus. The British account describes a full day spent securing other captures before Timoléon burned on 3 August. Her loss falls outside the dates on many accounts of the battle.",
+      "question": "When did the lookout aboard Theseus first report smoke from Timoléon?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "Tonnant",
+      "area": "Aboukir Bay",
+      "role": "Survivors take shelter",
+      "story": "Men from other French ships crowded aboard Tonnant. Dismasted, she drifted ashore. Captain Miller of Theseus helped get her afloat again, and she became one of six French prizes prepared for the voyage west.",
+      "question": "Does the first British count aboard Tonnant separate her own crew from survivors of other ships?",
+      "refs": [
+        "history",
+        "narrative"
+      ]
+    },
+    {
+      "name": "HMS Zealous",
+      "area": "Aboukir Bay",
+      "role": "A pursuit abandoned",
+      "story": "Samuel Hood’s ship helped bring down the masts of Guerrier on the first evening. The next day she was still fit to chase the escaping ships. In a letter to his commander Nelson explained why he called Hood back.",
+      "question": "How long did Hood’s log allow between the order to pursue and the recall?",
+      "refs": [
+        "narrative",
+        "history"
+      ]
+    },
+    {
+      "name": "Guillaume Tell",
+      "area": "Aboukir Bay",
+      "role": "A flag at the rear",
+      "story": "Villeneuve flew his flag on the 80-gun ship near the rear of the line. By early morning the British could see just two French ships of the line still flying their colours. Both got away to sea with Justice and Diane.",
+      "question": "Do the frigates’ logs agree on when Guillaume Tell got under way?",
+      "refs": [
+        "narrative",
+        "history"
+      ]
+    },
+    {
+      "name": "Généreux",
+      "area": "Aboukir Bay",
+      "role": "A second encounter",
+      "story": "Généreux escaped from the end of the French line. On 18 August the same ship caught up with Leander, carrying news of the British victory. Captain Thompson identified his opponent in a letter written at Trieste.",
+      "question": "When did the French journal first identify the smaller ship as Leander?",
+      "refs": [
+        "narrative",
+        "history"
+      ]
+    },
+    {
+      "name": "HMS Leander",
+      "area": "Aboukir Bay",
+      "role": "The unlucky messenger",
+      "story": "Captain Berry left Egypt aboard Leander with dispatches for Earl St Vincent. After six and a half hours of fighting Généreux, Captain Thompson lost his ship. Nelson had also sent Captain Capel with a copy of the news.",
+      "question": "Which enclosures accompanied Capel’s copy and which went only with Berry?",
+      "refs": [
+        "narrative"
+      ]
+    }
+  ]
+}

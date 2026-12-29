@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { parseDocument, DomUtils } from 'htmlparser2'
-import { collection, labels } from '../research/investigations/collection.js'
+import { collection, labels, themes } from '../research/investigations/collection.js'
 import plates from '../research/investigations/plates.json' with { type: 'json' }
 import reviewed from '../research/newspapers/reviewed/gale.json' with { type: 'json' }
 import { database } from './local.js'
@@ -54,7 +54,11 @@ test('each reading links to named sources and each event to real profiles in its
       }
     }
   }
-  assert(collection.length >= 10 && slugs.size >= 100)
+  assert(collection.length >= 30 && slugs.size >= 100)
+  assert(collection.reduce((total, s) => total + s.ships.length, 0) >= 400)
+  const grouped = Object.values(themes).flat()
+  assert.equal(grouped.length, collection.length)
+  assert.deepEqual(new Set(grouped), new Set(collection))
   assert.equal(collection[0].id, 'gale')
   assert.deepEqual(
     new Set(collection[0].ships.map((v) => v.slug)),

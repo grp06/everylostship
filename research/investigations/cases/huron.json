@@ -1,0 +1,367 @@
+{
+  "id": "huron",
+  "title": "A fishing tug got there first",
+  "topic": "The 1940 Armistice Day storm and the rescue of Novadoc",
+  "date": "7–16 November 1940",
+  "region": "Great Lakes",
+  "intro": "Part of a tanker’s pilot house washed ashore. The tanker was still afloat. On a Canadian freighter that had broken apart, the pilot house was where 17 men waited for someone to come within jumping distance.",
+  "answer": {
+    "question": "Who rescued the survivors of Novadoc on Lake Michigan?",
+    "text": "On 13 November 1940, Clyde Cross and his crew brought the fishing tug Three Brothers alongside Novadoc and took off all 17 survivors. The freighter had broken apart in the Armistice Day storm. Two cooks died before help arrived.",
+    "refs": [
+      "tug",
+      "press",
+      "dispatch"
+    ]
+  },
+  "sources": [
+    {
+      "id": "weather",
+      "title": "Armistice Day Storm of 1940, Marine",
+      "publisher": "Jeff Boyne, National Weather Service, La Crosse",
+      "url": "https://www.weather.gov/arx/nov111940marine",
+      "note": "The lake-by-lake survey records the wind shift, water levels and the account sent to the Alpena weather office.",
+      "transcript": "Fishing boats made shelter, but losses to nets were considerable.",
+      "rights": "National Weather Service, Lake Huron section, third sentence. US federal government work in the public domain."
+    },
+    {
+      "id": "press",
+      "title": "Armistice Day Storm of 1940 took the lives of 64 sailors, sank 3 ships",
+      "publisher": "Mason County Press",
+      "url": "https://www.masoncountypress.com/2025/11/11/armistice-day-storm-of-1940-took-the-lives-of-64-sailors-sank-3-ships",
+      "note": "The account draws on local press reports. Its account of the Minch cargo differs from the inquiry summary, and it gives two first names for Cross."
+    },
+    {
+      "id": "tug",
+      "title": "The fish tug that went out",
+      "publisher": "Michigan Hunt & Fish",
+      "url": "https://michiganhuntandfish.com/stories/armistice-day-storm-1940-novadoc-pentwater",
+      "note": "This reconstruction compares two local newspapers and testimony before the Coast Guard board. The papers differ even on how the men crossed to the tug."
+    },
+    {
+      "id": "dispatch",
+      "title": "Seventeen rescued, 13 November 1940",
+      "publisher": "Oshkosh newspaper archive, National Weather Service",
+      "url": "https://www.weather.gov/media/arx/nov111940/Oshkosh11131940p1.pdf",
+      "note": "The Ludington dispatch on the front page records the rescue and describes the tanker New Haven Socony as overdue."
+    },
+    {
+      "id": "fishing",
+      "title": "Richard H. and Indian",
+      "publisher": "Michigan Shipwreck Research Association",
+      "url": "https://www.michiganshipwrecks.org/shipwrecks-2/shipwreck-categories/shipwrecks-lost/richard-h-and-indian",
+      "note": "The reconstruction follows the departures, the search and the discovery of wreckage."
+    },
+    {
+      "id": "davock",
+      "title": "William B. Davock",
+      "publisher": "Michigan Shipwreck Research Association",
+      "url": "https://www.michiganshipwrecks.org/shipwrecks-2/shipwreck-categories/shipwrecks-found/william-b-davock",
+      "note": "The 2014 survey found damage to the rudder and propeller. The crew count here differs by one from the National Weather Service tally."
+    },
+    {
+      "id": "minch",
+      "title": "Anna C. Minch",
+      "publisher": "Michigan Shipwreck Research Association",
+      "url": "https://www.michiganshipwrecks.org/shipwrecks-2/shipwreck-categories/shipwrecks-found/anna-c-minch",
+      "note": "The final voyage section describes the cargo recorded in the Canadian investigation and the evidence concerning a possible collision."
+    },
+    {
+      "id": "cargo",
+      "title": "Final voyages of Davock and Minch",
+      "publisher": "Rob Alway, Great Lakes Boat Blog",
+      "url": "https://www.greatlakesboatblog.com/p/the-armstice-day-storm-part-3-final",
+      "note": "The section on Anna C. Minch revisits the lumber claim using the association’s summary of the Canadian investigation."
+    },
+    {
+      "id": "flint",
+      "title": "Capt. Vevang saved Steamer 32 during the Armistice Day storm",
+      "publisher": "Mason County Press",
+      "url": "https://www.masoncountypress.com/2026/11/11/capt-vevang-saved-steamer-32-during-the-armistice-day-storm",
+      "note": "The account follows the relief captain’s decision to flood the grounded ferry."
+    },
+    {
+      "id": "log",
+      "title": "Old Mackinac Point Lighthouse and the Armistice Day Storm of 1940",
+      "publisher": "Mackinac State Historic Parks",
+      "url": "https://www.mackinacparks.com/blog/old-mackinac-point-lighthouse-and-the-armistice-day-storm-of-1940",
+      "note": "The keeper’s log records the loss of power, emergency fuel purchase and grounded ships."
+    }
+  ],
+  "comparison": {
+    "title": "What was Anna C. Minch carrying to Chicago?",
+    "left": {
+      "label": "A load of hardwood",
+      "text": "A 2025 history in the Mason County Press describes a cargo of hardwood lumber. It names the captain and the operator but gives no loading slip for the voyage.",
+      "refs": [
+        "press"
+      ]
+    },
+    "right": {
+      "label": "Six grain elevators",
+      "text": "The Michigan Shipwreck Research Association cites a Canadian government investigation. It describes two days of loading at six Fort William grain elevators. The cargo was refuse screenings, material separated from the grain during cleaning.",
+      "refs": [
+        "minch",
+        "cargo"
+      ]
+    },
+    "conclusion": "The dates and loading records favor screenings. The later article correcting the lumber account draws on the same investigation summary. The original elevator receipts could establish how much grain waste each supplied."
+  },
+  "timeline": [
+    {
+      "when": "7–8 Nov",
+      "title": "Six stops for a cargo",
+      "text": "At Fort William, Ontario, Anna C. Minch loaded for Chicago. A Canadian investigation would later trace the cargo to six elevators. Nobody aboard survived to describe the last part of the voyage.",
+      "ships": [
+        "Anna C. Minch"
+      ],
+      "refs": [
+        "minch",
+        "cargo"
+      ]
+    },
+    {
+      "when": "11 Nov · Morning",
+      "title": "Opening day for trout",
+      "text": "The tug Indian left South Haven at 7.35 in the morning. Richard H. followed around nine, one fisherman short. The storm warning came after the second boat had gone. The crews out setting nets had no way to hear it.",
+      "ships": [
+        "Indian",
+        "Richard H."
+      ],
+      "refs": [
+        "fishing"
+      ]
+    },
+    {
+      "when": "11 Nov · Afternoon",
+      "title": "The wind changes sides",
+      "text": "A southeast wind had made the Michigan shore look inviting to some captains. When it swung southwest, ships were driven toward the same shore. William B. Davock and Anna C. Minch both disappeared. Captain Donald Steip decided to let Novadoc run aground.",
+      "ships": [
+        "William B. Davock",
+        "Anna C. Minch",
+        "Novadoc"
+      ],
+      "refs": [
+        "weather",
+        "davock",
+        "minch",
+        "tug"
+      ]
+    },
+    {
+      "when": "11 Nov · Evening",
+      "title": "Twenty minutes between ferries",
+      "text": "Pere Marquette 21 made it into Ludington but missed her slip. About twenty minutes later, Coast Guardsmen saw the lights of the overdue City of Flint 32. The second ferry hit the breakwater and swung into shallow water.",
+      "ships": [
+        "Pere Marquette 21",
+        "City of Flint 32"
+      ],
+      "refs": [
+        "press",
+        "flint"
+      ]
+    },
+    {
+      "when": "12 Nov",
+      "title": "No answer from the searchers",
+      "text": "With the two fishing crews missing, South Haven had lost contact with the rescue boat too. Then word came that the Coast Guard crew had reached Chicago after 25 hours battling the storm. By evening a beach patrol had found part of Indian’s hull.",
+      "ships": [
+        "Indian",
+        "Richard H."
+      ],
+      "refs": [
+        "fishing"
+      ]
+    },
+    {
+      "when": "13–16 Nov",
+      "title": "Seventeen people cross the gap",
+      "text": "On Wednesday the men aboard Novadoc sent up a flare as a fishing tug approached. All 17 crossed over before a Coast Guard boat arrived. On Saturday the search for the missing fishermen brought news of John Taylor, the only one of the seven whose body was identified.",
+      "ships": [
+        "Novadoc",
+        "Three Brothers",
+        "Richard H."
+      ],
+      "refs": [
+        "tug",
+        "dispatch",
+        "fishing"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "Novadoc",
+      "area": "Lake Michigan",
+      "role": "Shelter in the pilot house",
+      "story": "The Canadian ship was bound from Chicago for Port Alfred in Quebec. As the hull settled, the surviving men crowded into the pilot house. They had waited roughly 36 hours by the time the fishing tug came alongside.",
+      "question": "What did the first mate tell the board about the changing water level inside the ship?",
+      "refs": [
+        "tug",
+        "press",
+        "dispatch"
+      ],
+      "slug": "novadoc-1940-74088fd01de7"
+    },
+    {
+      "name": "Three Brothers",
+      "area": "Lake Michigan",
+      "role": "A signal to the rescuers",
+      "story": "Clyde Cross signaled the approaching Coast Guard boat that he had the survivors. One newspaper account says the men climbed across and another says they jumped. The tug also appears in some accounts as Three Brothers II.",
+      "question": "How does the fishing boat register distinguish the two versions of the tug’s name?",
+      "refs": [
+        "tug",
+        "press"
+      ]
+    },
+    {
+      "name": "Anna C. Minch",
+      "area": "Lake Michigan",
+      "role": "A mast above the water",
+      "story": "The freighter broke in two with 24 aboard. Days later, Clyde Cross went out again and reported a mast sticking out of the lake. For a time people wondered if Minch had collided with another missing ship.",
+      "question": "How did investigators match the mast to the freighter in their first reports?",
+      "refs": [
+        "minch",
+        "press"
+      ],
+      "slug": "anna-c-minch-1940-3fb08b84b1af"
+    },
+    {
+      "name": "William B. Davock",
+      "area": "Lake Michigan",
+      "role": "A rudder against a propeller",
+      "story": "The coal carrier turned up upside down in 1972. A later survey found damage consistent with a broken rudder jamming the propeller. Investigators found no hull damage indicating a collision with Minch.",
+      "question": "Which frames of the 2014 survey film show where the rudder could have struck a blade?",
+      "refs": [
+        "davock",
+        "minch"
+      ],
+      "slug": "william-b-davock-1940-a612855cdbb2"
+    },
+    {
+      "name": "Indian",
+      "area": "Lake Michigan",
+      "role": "Four men setting nets",
+      "story": "Indian had traded steam for an oil engine in 1936. James Madsen and three others left to fish for trout and whitefish. Parts of the pilot house and the stack later came ashore.",
+      "question": "Which features of the recovered cabin roof helped the patrol identify Indian?",
+      "refs": [
+        "fishing"
+      ]
+    },
+    {
+      "name": "Richard H.",
+      "area": "Lake Michigan",
+      "role": "One man missed the boat",
+      "story": "Stanley White knew the fishing trade but had never sailed on this tug before. He joined John McKay Jr. and John Taylor. A fourth man missed the departure and survived.",
+      "question": "Who appears as the fourth hand on the owner’s payroll for the previous trip?",
+      "refs": [
+        "fishing"
+      ]
+    },
+    {
+      "name": "Pere Marquette 21",
+      "area": "Lake Michigan",
+      "role": "Emergency lines in the harbor",
+      "story": "Captain Arthur Altschwager could not bring the car ferry into her usual slip. The wind pushed her into the pilings. Emergency lines held her there with passengers and crew aboard.",
+      "question": "What time did the dockmaster record the ferry as secured?",
+      "refs": [
+        "press"
+      ]
+    },
+    {
+      "name": "City of Flint 32",
+      "area": "Lake Michigan",
+      "role": "The captain lets water in",
+      "story": "Relief captain Jens Vevang ordered the seacocks opened to settle the ferry more firmly into the sand. The vessel stayed aground for nearly three days. Everyone aboard survived.",
+      "question": "Did the engine room record the change in draft after the seacocks were opened?",
+      "refs": [
+        "flint",
+        "press"
+      ]
+    },
+    {
+      "name": "New Haven Socony",
+      "area": "Lake Michigan",
+      "role": "A pilot house washes ashore",
+      "story": "An oar and part of the tanker’s pilot house washed ashore. The radio and compass were useless and the charts had gone overboard. Captain Harley Norton and his crew still brought the ship to port.",
+      "question": "When did the Coast Guard first receive word that the overdue tanker was safe?",
+      "refs": [
+        "press",
+        "weather",
+        "dispatch"
+      ]
+    },
+    {
+      "name": "Thomas F. Cole",
+      "area": "Lake Michigan",
+      "role": "Thirty-six hours drifting sideways",
+      "story": "Captain Robert Parsons described long hours caught in the troughs before his freighter could make headway toward Milwaukee. Water smashed doors and windows high above the waterline.",
+      "question": "What repairs to the hull did the Milwaukee surveyor recommend on arrival?",
+      "refs": [
+        "press"
+      ]
+    },
+    {
+      "name": "Ann Arbor No. 6",
+      "area": "Lake Michigan",
+      "role": "A surprise on departure",
+      "story": "The railroad ferry left Manitowoc on Monday and took shelter near an island. Only when the crew tried to leave did they discover the ferry had gone aground. Another Ann Arbor boat towed her free.",
+      "question": "Which ferry claimed the towing time in the railroad’s operating records?",
+      "refs": [
+        "press"
+      ]
+    },
+    {
+      "name": "Sinaloa",
+      "area": "Lake Michigan",
+      "role": "A rescue far from home",
+      "story": "A Coast Guard crew from Munising took 42 people off this stranded gravel carrier. The Associated Press reported that eleven went to hospital. The ship had been in danger of breaking apart.",
+      "question": "Which Coast Guard station report lists the boats used to remove the crew?",
+      "refs": [
+        "weather",
+        "press"
+      ]
+    },
+    {
+      "name": "Bethlehem",
+      "area": "Lake Michigan",
+      "role": "A keeper’s list of strandings",
+      "story": "At Old Mackinac Point the light station lost power. Acting keeper Henrik Olsen had to buy 70 gallons of gasoline for emergency equipment. His record places Bethlehem among the steamers still aground days after the gale.",
+      "question": "When does Bethlehem disappear from the keeper’s daily list of stranded vessels?",
+      "refs": [
+        "log"
+      ]
+    },
+    {
+      "name": "Frank J. Peterson",
+      "area": "Lake Michigan",
+      "role": "Left for the winter",
+      "story": "Olsen’s account names a steamer called Peterson among the ships aground in the Straits of Mackinac. The National Weather Service gives the longer name and reports abandonment on 21 November.",
+      "question": "Does the hull insurer’s survey distinguish a winter layup from a permanent abandonment?",
+      "refs": [
+        "weather",
+        "log"
+      ]
+    },
+    {
+      "name": "Crescent City",
+      "area": "Lake Superior",
+      "role": "Cars swept off the deck",
+      "story": "On western Lake Superior, automobiles broke loose and plunged overboard. Captain Harold McCool had spent more than forty years on the lakes. He judged this gale worse than the one he remembered from 1913.",
+      "question": "How many cars did the cargo claim list as missing on arrival?",
+      "refs": [
+        "weather"
+      ]
+    },
+    {
+      "name": "Wyandotte",
+      "area": "Lake Huron",
+      "role": "Water down the stack",
+      "story": "The freighter was taking 2,700 tons of coal to Alpena. Water poured down the smokestack and at times the ship slowed from her usual eleven miles an hour to two or three. The master’s account reached the Alpena weather office.",
+      "question": "Does the engine room log show a loss of steam pressure when the water came down?",
+      "refs": [
+        "weather"
+      ]
+    }
+  ]
+}
