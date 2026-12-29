@@ -51,39 +51,42 @@ async function run() {
         await p.screenshot({ path: process.env.SHOTS + '/' + name + '.jpg', quality: 92 })
       }
     }
-    const p = await create(1440, 1090)
+    async function guestPreview(page, target) {
+      await page.locator('#foot a.primary').click()
+      await page.waitForURL((url) => url.pathname === '/donate' && url.searchParams.get('target') === target)
+      await page.locator('#copy').waitFor()
+      assert.match(await page.innerText('#question'), /Cocoa Beach/)
+      assert((await page.innerText('#prompt')).includes(target))
+      assert.equal(await page.locator('iframe').count(), 0)
+      await page.click('#extended')
+      await page.locator('#foot button.primary.extended').waitFor()
+      assert.equal(await page.locator('#foot a.link').getAttribute('href'), '/donate?target=' + target)
+    }
+    const p = await create(1366, 768)
     await p.goto(base)
     await p.waitForSelector('#feed a')
+    await p.evaluate(() => document.querySelector('#chart').decode())
+    assert.equal(await p.locator('#feed a[href^="/wrecks/"]').count(), 3)
+    assert.equal(await p.locator('.ask .source').getAttribute('href'), '/wrecks/heathfield-1910-e840d1e83880#history')
     await shot(p, 'Home')
     assert(!requests.some((s) => /maplibre|places.gz|coast.bin|google|\/api\/me|cyclades|keys.webp/.test(s)))
     assert.deepEqual(events, ['landing'])
-    for (const [id, region, lat] of [
-      ['next', 'Cyclades', '36.968'],
-      ['next', 'Florida Keys', '24.57'],
-      ['next', 'Tampa Bay', '27.69'],
-      ['prev', 'Florida Keys', '24.57'],
-    ]) {
-      await p.click('#' + id)
-      await p.evaluate(() => document.querySelector('#chart').decode())
-      assert((await p.innerText('#coastName')).startsWith(region))
-      assert.equal(new URL(await p.locator('#explore').evaluate((a) => a.href)).searchParams.get('lat'), lat)
-    }
+    const help = p.locator('.assist > a')
+    assert.equal(new URL(await help.getAttribute('href'), base).searchParams.get('target'),
+      'ship/heathfield-1910-e840d1e83880/lead')
+    assert(await help.evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
     for (const a of await p
-      .locator('.features a, #coastName, #explore, nav a, footer a[href^="/"]')
+      .locator('.features a, .ask a, #feed a[href^="/"], #explore, header a, footer a[href^="/"]')
       .evaluateAll((list) => list.map((a) => a.href))) {
       const res = await fetch(a)
       assert.equal(res.status, 200, a)
       await res.body.cancel()
     }
-    for (const [, , lat, lon, radiusKm] of await p.evaluate(() => window.featuredCoasts)) {
-      const r = await fetch(base + '/api/atlas?' + new URLSearchParams({ lat, lon, radiusKm }))
-      assert((await r.json()).totalRecords > 0, 'each featured area opens with reports')
-    }
     await p.click('#explore')
     await p.locator('#foot .primary').waitFor()
-    assert.equal(await p.inputValue('#km'), '25')
-    assert(p.url().includes('24.57'))
-    assert.equal(await p.innerText('#heading'), 'Florida Keys')
+    assert.equal(await p.inputValue('#km'), '40')
+    assert(p.url().includes('27.69'))
+    assert.equal(await p.innerText('#heading'), 'Tampa Bay')
     await p.click('#overview')
     await p.click('#term')
     assert(await p.evaluate(() => document.activeElement.id === 'term'))
@@ -106,12 +109,17 @@ async function run() {
     await p.locator('#foot .primary').waitFor()
     assert.equal(await p.innerText('#heading'), 'Cocoa Beach')
     assert.equal(await p.inputValue('#km'), '25')
-    console.log('PASS coast rotation, atlas launch, place, year, study and empty search')
+    assert.match(await p.innerText('.area-pattern'), /4 of 5 reports date to 1942/)
+    await p.click('#questions')
+    await p.getByRole('button', { name: /barge reported/ }).click()
+    await guestPreview(p, 'question/cb-barge')
+    console.log('PASS featured research, atlas launch, place, year, study, empty search and guest question')
     const phone = await create(390, 844)
     await phone.goto(base)
     await shot(phone, 'Mobile')
+    assert(await phone.locator('.assist > a').evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
     await phone.tap('#toggle')
-    assert.deepEqual(await phone.locator('nav a').allInnerTexts(), ['Explore', 'Investigations', 'Community'])
+    assert.deepEqual(await phone.locator('nav a').allInnerTexts(), ['Map', 'Stories', 'Findings'])
     await phone.tap('#toggle')
     await phone.fill('#term', 'Cocoa Beach')
     await phone.locator('#results a[href^="/atlas.html?"]').first().waitFor()
@@ -120,13 +128,14 @@ async function run() {
     await phone.locator('#foot .primary').waitFor()
     await phone.waitForSelector('#splash', { state: 'detached' })
     assert.equal(await phone.innerText('#heading'), 'Cocoa Beach')
-    await phone.tap('#foot .primary')
+    await phone.tap('#foot .extended')
     await phone.getByText(/You use your own agent/).waitFor()
     await shot(phone, 'Research')
     await phone.tap('#dismiss')
+    await guestPreview(phone, 'place/gn-4151441')
     await phone.close()
-    assert(!requests.some((s) => /\/api\/coast\/(explore|start)/.test(s)))
-    console.log('PASS mobile search, map, private handoff without automatic grants')
+    assert(!requests.some((s) => /\/api\/(coast\/(explore|start)|donate\/start)/.test(s)))
+    console.log('PASS mobile search, map, private and guest handoffs without automatic grants')
     await p.goto(base)
     await p.evaluate(() => localStorage.setItem('last-visit-day', '2000-01-01'))
     await p.reload({ waitUntil: 'networkidle' })

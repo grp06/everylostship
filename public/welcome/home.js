@@ -1,15 +1,4 @@
 const $ = (id) => document.getElementById(id)
-const coasts = window.featuredCoasts
-let index = 0
-function sail(direction) {
-  index = (index + direction + coasts.length) % coasts.length
-  const [name, chart, lat, lon, radiusKm] = coasts[index]
-  $('chart').src = '/welcome/' + chart + '.webp'
-  $('coastName').textContent = name
-  $('coastName').href = $('explore').href = '/atlas.html?' + new URLSearchParams({ lat, lon, radiusKm })
-}
-$('next').onclick = () => sail(1)
-$('prev').onclick = () => sail(-1)
 function menu(open) {
   $('menu').classList.toggle('open', open)
   $('toggle').setAttribute('aria-expanded', String(open))
@@ -25,7 +14,11 @@ document.addEventListener('keydown', (e) => {
   }
 })
 function openDetails() {
-  if (location.hash === '#counts' || location.hash === '#privacy') $(location.hash.slice(1)).open = true
+  if (!['#help', '#counts', '#privacy'].includes(location.hash)) return
+  $('help').open = true
+  const section = $(location.hash.slice(1))
+  section.open = true
+  section.scrollIntoView()
 }
 window.addEventListener('hashchange', openDetails)
 openDetails()
@@ -49,34 +42,6 @@ async function read(path, signal) {
   if (!r.ok) throw Error('Unavailable')
   return r.json()
 }
-let feedRequest
-async function community() {
-  feedRequest?.abort()
-  feedRequest = new AbortController()
-  const { signal } = feedRequest,
-    feed = $('feed')
-  feed.replaceChildren()
-  try {
-    const { investigations } = await read('/api/welcome/recent', signal)
-    if (signal.aborted) return
-    for (const item of investigations) {
-      const a = link(feed, '', '/discover/shared/' + item.id)
-      add(a, 'small', item.byline)
-      add(a, 'strong', item.prompt)
-      add(a, 'span', item.contributions + ' contribution' + (item.contributions === 1 ? '' : 's') + ' →')
-    }
-    if (!investigations.length) {
-      const p = add(feed, 'p', 'No public findings here yet. Pick a question and ')
-      link(p, 'start a private search.', '/atlas.html')
-    }
-  } catch {
-    if (!signal.aborted) link(feed, 'Browse the community →', '/community.html')
-  }
-}
-window.addEventListener('pageshow', community)
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) community()
-})
 const term = $('term'),
   results = $('results')
 let waiting, searchRequest

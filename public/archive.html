@@ -8,7 +8,7 @@
     <script src="/welcome/entry.js"></script>
     <meta name="theme-color" content="#f9f8f2" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css?v=5" />
+    <link rel="stylesheet" href="/style.css?v=6" />
     <link
       rel="alternate"
       type="application/atom+xml"
@@ -16,36 +16,24 @@
       href="/findings.atom"
     />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
-    <script type="module" src="/app.js?v=9"></script>
+    <script type="module" src="/app.js?v=10"></script>
   </head>
   <body class="archive">
     <header>
       <a class="brand" href="/"><img src="/mark.svg" alt="" height="37" width="37" />Every Lost Ship</a>
       <nav aria-label="Main">
-        <a href="/atlas.html">Explore</a>
-        <a href="/investigations/">Investigations</a>
-        <a href="/community.html">Community</a>
+        <a href="/atlas.html">Map</a>
+        <a href="/investigations/">Stories</a>
+        <a href="/community.html">Findings</a>
       </nav>
-      <a class="log" href="/atlas.html#logbook"
-        ><svg
-          aria-hidden="true"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-        >
-          <path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 1 0 0 4h13v-4M8 7h7M8 10h4" /></svg
-        >My logbook</a
-      >
+      <a class="log" href="/donate">Help with research</a>
     </header>
     <main>
       <section id="search" aria-labelledby="help-title">
         <div>
           <div class="eyebrow">Archive research</div>
-          <h1 id="help-title">Send your agent</h1>
-          <p>Paste the private prompt into your agent. Set a spending limit there. The timer only limits access to this site.</p>
+          <h1 id="help-title">Set up a private search</h1>
+          <p>Sign in with Google to get a prompt for your AI agent. Set a spending limit in your agent. The timer only limits access to this site.</p>
           <a class="textlink" href="#log">Manage archive searches →</a>
         </div>
         <div>
@@ -87,7 +75,7 @@
                 <path d="M15 5V3H3v12h2" />
               </svg>
             </button>
-            <div class="hint">Paste into a new chat with your agent. <a href="/#how">How it works</a></div>
+            <div class="hint">Paste the prompt into a new chat with your agent.</div>
             <div role="alert" id="error"></div>
           </form>
         </div>
@@ -99,6 +87,7 @@
     </main>
     <footer>
       <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
+      <a href="/atlas.html#logbook">My logbook</a>
       <a href="/wrecks">Ship catalog</a>
       <a href="/sources">Sources &amp; data</a>
       <a href="https://github.com/grp06/everylostship">GitHub ↗</a>

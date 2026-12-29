@@ -6,6 +6,7 @@ import { collection, labels, themes } from '../research/investigations/collectio
 import plates from '../research/investigations/plates.json' with { type: 'json' }
 import reviewed from '../research/newspapers/reviewed/gale.json' with { type: 'json' }
 import { database } from './local.js'
+import { storyTarget } from '../worker/donate/story.js'
 import { readingBySlug } from '../worker/reader.js'
 import worker from '../worker/index.js'
 
@@ -75,7 +76,7 @@ test('the reader coexists with community investigations and exposes only static 
   assert.equal(old.headers.get('location'), '/investigations/')
   assert(!sitemap.includes('/investigations</loc>'))
   const index = await (await get('/investigations/')).text()
-  assert.match(index, /Read the investigation/)
+  assert.match(index, /Read the story/)
   const guide = readFileSync('public/llms.txt', 'utf8')
   const titles = new Set()
   for (const path of ['/investigations/', ...collection.map((s) => '/investigations/' + s.id)]) {
@@ -141,13 +142,27 @@ test('the reader coexists with community investigations and exposes only static 
       }
       assert.equal(elements.filter((e) => e.name === 'details').length, s.ships.length)
       assert.equal(anchors.filter((x) => x.startsWith('step-')).length, s.timeline.length)
-      for (const v of s.ships)
+      const help = elements.filter((e) => e.attribs.href?.startsWith('/donate?target=story/'))
+      const profiles = elements.filter((e) => e.name === 'details')
+      assert.equal(help.length, s.ships.length + 1)
+      assert.equal(help[0].attribs.href, help[1].attribs.href)
+      s.ships.forEach((v, i) => {
+        const { task, extended } = storyTarget(s.id, String(i))
+        assert.equal(task.id, 'story/' + s.id + '/' + i)
+        assert.equal(help[i + 1].attribs.href, '/donate?target=' + task.id)
+        assert.equal(task.name, v.name)
+        assert.equal(task.year, s.date)
+        assert.equal(task.question, v.question)
+        assert.equal(task.profile, path + '#' + profiles[i].attribs.id)
+        assert.equal(task.source, s.sources.find((r) => r.id === v.refs[0]).url)
+        assert.equal(extended, null)
         if (v.slug) {
-          assert(html.includes('/wrecks/' + v.slug + '#research'))
+          assert(html.includes('href="/wrecks/' + v.slug + '"'))
           const [link, fragment] = readingBySlug.get(v.slug).path.split('#')
           assert.equal(link, path)
           assert(ids.has(fragment))
         }
+      })
     } else {
       assert.equal(page['@type'], 'CollectionPage')
       assert.deepEqual(
@@ -156,6 +171,13 @@ test('the reader coexists with community investigations and exposes only static 
       )
     }
   }
+})
+
+test('story assignments reject ambiguous indexes and unknown vessels', () => {
+  for (const index of ['', '01', '00', '-1', '0.0', '0 ', '0/1', '99', 0, undefined, 'length', 'constructor'])
+    assert.equal(storyTarget('gale', index), null)
+  assert.equal(storyTarget('unknown', '0'), null)
+  assert.equal(storyTarget('titanic', '0').task.name, 'Titanic')
 })
 
 test('homepage links directly to the illustrated shelf and featured stories alongside community research', () => {

@@ -28,9 +28,80 @@ function count(event) {
   }
 }
 
-prompt.textContent = prompt.textContent.replace('https://everylostship.com', location.origin)
-copy.hidden = receipts.hidden = false
+const query = new URLSearchParams(location.search)
+const profile = byId('profile')
+const extended = byId('extended')
+const handoff = byId('handoff')
+const manual = byId('manual-link')
+let shareURL
+
+// Only the public question identifier belongs in a prompt or a handoff URL.
+// Reject stale and ambiguous links rather than silently picking another ship.
+async function preview() {
+  byId('unavailable').hidden = true
+  byId('loading').hidden = false
+  let task
+  try {
+    if (query.has('target') || query.has('mission')) {
+      let target = query.get('target')
+      if (query.getAll('target').length !== 1 || target.length > 160 || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)+$/.test(target)) throw Error()
+      if (query.has('mission')) {
+        const mission = query.get('mission')
+        if (query.getAll('mission').length !== 1 || !/^ship\/[^/]+$/.test(target) || !/^[a-z]+$/.test(mission))
+          throw Error()
+        target += '/' + mission
+      }
+      const res = await fetch('/api/donate/preview?' + new URLSearchParams({ target }), {
+        credentials: 'omit',
+        redirect: 'error',
+        signal: AbortSignal.timeout(12000),
+      })
+      if (!res.ok) throw Error()
+      const data = await res.json()
+      task = data.task
+      if (task?.id !== target || !task.name || !task.question) throw Error()
+      const subject = byId('subject')
+      subject.textContent = task.name
+      if (task.year) {
+        const year = document.createElement('em')
+        year.textContent = task.year
+        subject.append(' ', year)
+      }
+      byId('question').textContent = task.question
+      if (task.profile) {
+        profile.href = task.profile
+        profile.textContent = task.id.startsWith('ship/') ? 'View ship record →'
+          : task.id.startsWith('story/') ? 'Read the story →' : 'View on map →'
+      }
+      if (data.extended) extended.href = data.extended
+    } else {
+      byId('question').textContent = 'Your agent gets one question. For example, which shipyard launched the Heathfield that sank in 1910?'
+      profile.href = '/wrecks/heathfield-1910-e840d1e83880#history'
+      profile.textContent = 'See the example →'
+      extended.href = '/atlas.html'
+      extended.textContent = 'Choose a ship or place on the map →'
+    }
+    profile.hidden = !profile.href
+    extended.hidden = !extended.href
+    const targetLine = task ? ' Use target ' + task.id + '.' : ''
+    prompt.textContent = 'Research one question for up to 15 minutes.' + targetLine +
+      ' File a private report and tell me what you find. Follow the instructions at ' + location.origin + '/donate.md'
+    shareURL = location.origin + '/donate' + (task ? '?target=' + task.id : '')
+    byId('open').href = 'codex://threads/new?prompt=' + encodeURIComponent(prompt.textContent)
+    handoff.textContent = navigator.share ? 'Send to another device' : 'Copy page link'
+    byId('ready').hidden = false
+  } catch {
+    byId('unavailable').hidden = false
+    byId('error').textContent = 'Your search hasn’t started. Try again or choose another question.'
+  } finally {
+    byId('loading').hidden = true
+  }
+}
+byId('retry').onclick = preview
+preview()
+
 copy.onclick = async () => {
+  manual.hidden = true
   try {
     await navigator.clipboard.writeText(prompt.textContent)
     status.textContent = 'Copied. Paste it into a new chat with your agent.'
@@ -44,6 +115,38 @@ copy.onclick = async () => {
     status.textContent = 'Copy the highlighted text, then paste it into a new chat with your agent.'
   }
 }
+
+byId('open').onclick = () => {
+  manual.hidden = true
+  status.textContent = 'Review the message in the desktop app. If nothing opens, use Copy prompt.'
+  count('handoff')
+}
+handoff.onclick = async () => {
+  status.textContent = ''
+  manual.hidden = true
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url: shareURL })
+      count('handoff')
+      return
+    } catch (error) {
+      if (error.name === 'AbortError') return
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(shareURL)
+    status.textContent = 'Page link copied. Open it on your computer to get the prompt.'
+    count('handoff')
+  } catch {
+    manual.value = shareURL
+    manual.hidden = false
+    manual.focus()
+    manual.select()
+    status.textContent = 'Copy this link to open the page on another device.'
+  }
+}
+
+receipts.hidden = false
 
 let request
 async function showMine() {

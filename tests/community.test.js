@@ -4,6 +4,22 @@ import { readFileSync } from 'node:fs'
 import { community, Unavailable } from '../public/community/adapter.js'
 import { fixture } from './community-demo.mjs'
 import { stories } from '../worker/stories.js'
+import { examples } from '../public/community/examples.js'
+import { investigations } from '../worker/questions.js'
+
+test('featured findings cite archive evidence and include an unsettled question', () => {
+  assert.equal(examples.length, 3)
+  assert.equal(new Set(examples.map((item) => item.href)).size, examples.length)
+  for (const item of examples) {
+    const slug = item.href.match(/^\/wrecks\/([a-z0-9-]+)#study$/)?.[1]
+    const study = investigations.get(slug)
+    assert.equal(study.name, item.name.toUpperCase())
+    assert(study.links.some(([, url]) => url === item.source))
+    assert.equal(study.outcome, item.status === 'Still open' ? 'conflict' : 'supported')
+    assert(item.evidence && item.uncertainty)
+  }
+  assert(examples.some((item) => item.status === 'Still open'))
+})
 
 const publicURL = (path) => new URL('/api/community/' + path, 'https://everylostship.com')
 const sample = () => structuredClone(fixture(publicURL('activity')))
@@ -114,7 +130,7 @@ test('all fixture ships resolve to real research pages and fixture names stay ou
     assert.equal(res.status, 308)
     assert.equal(res.headers.get('location'), r.url.replace('/discover/', '/wrecks/') + '#study')
   }
-  for (const file of ['community.html', 'community/adapter.js', 'community/pages.js']) {
+  for (const file of ['community.html', 'community/adapter.js', 'community/pages.js', 'community/examples.js']) {
     assert.doesNotMatch(
       readFileSync('public/' + file, 'utf8'),
       /Mara Vale|q7L2kfN9|community-demo|localStorage|sessionStorage|innerHTML/,

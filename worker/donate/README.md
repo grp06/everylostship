@@ -1,6 +1,6 @@
 # Guest research
 
-The donor copies the instruction on /donate into an agent with web access and an HTTP client. The site never runs a model or receives the donor's provider credentials. The fifteen-minute window bounds filing access only. See [the agent instructions](../../public/donate.md).
+Choose an open question from a ship, story or place, or visit [/donate](https://everylostship.com/donate) for a suggested task. Copy the instructions into an agent with web access and an HTTP client. Opening, copying or sharing the instructions never starts a task. The site never runs a model or receives the donor's provider credentials. The fifteen-minute window bounds filing access only. See [the agent instructions](../../public/donate.md).
 
 ## Operations
 
@@ -8,9 +8,23 @@ Apply the appended donate/schema migration through the [release process](../../o
 
 A grant authorizes a single report with identical retries until expiry. The daily cleanup removes unused grants older than 30 days. The server uses the existing per-IP limiter, plus global rolling caps of 30 grants per minute and 500 per day. The global caps are initial operating limits for a manually reviewed queue. A busy queue returns 429. An assignment is one independent reading, so a ship can recur after the deck cycles. The query prefers less studied records and counts pending, unexpired grants.
 
-The receipt shows the assigned ship and question, filing day and outcome. The source link, locator and report stay private to the review system. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
+A targeted search uses a public question selected on the site. Store the assigned public task in the existing task column so the receipt can show the original question after editorial changes. Untargeted searches still use the deck and store its stable IDs. Both paths share the same quotas and private review queue.
 
-Open /ops and load pending guest reports to retain or dismiss submissions. Treat them as untrusted. Retention flags a lead for manual follow-up in the database. It never promotes evidence or edits a record. Decisions are audited, and neither decision erases the submission. Run report.sql against the writable database for a rolling 30-day summary. Page views, copy actions and successful shares are optional aggregate counters. Grant and filing counts are operational records. They cannot identify unique visitors or measure token use.
+Use `GET /api/donate/preview?target=story/gale/0` to inspect a public question without creating a grant. A story link uses the zero-based position of a ship in the published list. Keep this order stable and append new ships at the end. An invalid target never falls back to the general deck.
+
+The anonymous receipt shows the subject, question, filing day and outcome. The source link, locator and report stay private to the review system. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
+
+Open /ops and load pending guest reports to retain or dismiss submissions. Treat them as untrusted. Retention flags a lead for manual follow-up in the database. It never promotes evidence or edits a record. Decisions are audited, and neither decision erases the submission.
+
+## Reading the activity report
+
+Run [report.sql](report.sql) against the writable database to see the last 30 UTC days with guest activity or home visits. It joins only daily totals. No visitor identifier, link, assignment text or submitted evidence appears in the report.
+
+- `home_views` counts homepage loads. `landings` counts visits to the guest instructions, including direct links. `copies` counts successful prompt copies. `handoffs` counts actions to open the instructions in a compatible app or send or copy an instruction link. A handoff cannot confirm that the app opened. `views` and `shares` count receipt views and successful receipt link copies or share actions. These browser counters honor opt-out and do not establish that a recipient opened a link.
+- `starts` counts issued grants. `filed` counts reports, including both `leads` and `unresolved` searches. The `targeted_starts` and `targeted_filed` columns are subsets of those totals. `claimed` counts receipts saved to an account. All these outcomes follow the UTC day of the grant, even if the agent filed later.
+- `pending`, `retained` and `dismissed` split filings by their current review status. A retained report warrants follow-up. The queue has no verification step, so this report cannot count confirmed discoveries.
+
+Compare filed reports per start once the 15-minute window has closed and retained reports per reviewed filing after triage. A person can copy a prompt multiple times, bypass the homepage or turn off visit counting. The numbers cannot establish individual conversion rates or token use.
 
 ## Sources and tests
 
@@ -23,6 +37,7 @@ node worker/donate/build-scans.mjs
 node --test tests/dona*.test.js
 node tests/donate-d1.mjs
 node tests/donate-ui.cjs
+node tests/first-visit-ui.cjs
 ```
 
 After an edition change, use the generator's --write flag and check the diff against earlier receipts before release. It excludes the reading room's reserved records and requires gross tonnage and a matching return year. Never add private notes or original scans to the static assets.

@@ -25,8 +25,8 @@ function icon(path) {
 const locate = icon('M12 2v4m0 12v4M2 12h4m12 0h4M12 4a8 8 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0')
 const search = icon('M10 3a7 7 0 1 0 .01 0M15 15l6 6')
 const shareIcon = icon('M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5')
-const nav = `<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="42" height="42" alt="">Every Lost Ship</a><nav><a href="/atlas.html">Explore</a><a href="/investigations/">Investigations</a><a href="/community.html">Community</a><a href="/atlas.html#logbook">My logbook</a></nav></div></header>`
-const footer = `<footer><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="30" height="30" alt="">Every Lost Ship</a><a href="/wrecks">Search ships</a><a href="/data/world/index.json">Map sources</a><a href="/atlas.html">Open atlas ↗</a></div></footer>
+const nav = `<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="42" height="42" alt="">Every Lost Ship</a><nav><a href="/atlas.html">Map</a><a href="/investigations/">Stories</a><a href="/community.html">Findings</a></nav><a class="outline" href="/donate">Help with research</a></div></header>`
+const footer = `<footer><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="30" height="30" alt="">Every Lost Ship</a><a href="/wrecks">Search ships</a><a href="/data/world/index.json">Map sources</a><a href="/atlas.html#logbook">My logbook</a></div></footer>
 <dialog aria-labelledby="nearTitle" id="near"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="nearTitle">Explore a place</h2><p>Find reports and open questions within 25 km of a town or stretch of water.</p>
 <label class="search">${search}<input id="town" type="search" placeholder="Try Cocoa Beach or Cornwall" aria-label="Place name" maxlength="80" autocomplete="off"></label><div id="matches" aria-live="polite"></div>
 <button class="solid" id="locate">${locate} Use my location</button><small>We round your location to the nearest tenth of a degree before opening the area. The center will be visible in its link.</small></dialog>
@@ -118,7 +118,7 @@ function areaPage(req, path, d) {
         ? `<h2>Ship reports</h2>${records.map((r) => `<a class="entry" href="/wrecks/${esc(r.slug)}">${esc(r.name || 'Unnamed vessel')} <span>${r.year || 'Undated'} →</span></a>`).join('')}`
         : '') +
       (d.next ? `<p><a href="${atlas(scope)}">View all ${totalRecords} reports in the atlas →</a></p>` : ''),
-    `<a class="solid" href="${atlas(scope)}">Explore in atlas →</a><button data-near>Choose another place</button>`,
+    `<a class="solid" href="${atlas(scope)}">View on map →</a><button data-near>Choose another place</button>`,
   )
 }
 function evidence(n, items) {

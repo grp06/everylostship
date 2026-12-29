@@ -1,6 +1,5 @@
-import { tasks } from './tasks.js'
+import { assigned } from './resolve.js'
 
-const byId = new Map(tasks.map((task) => [task.id, task]))
 const send = (body, status = 200) =>
   Response.json(body, {
     status,
@@ -31,7 +30,7 @@ export async function reviewDonations(req, env, actor) {
        FROM donation_runs WHERE reviewed IS NULL AND submitted IS NOT NULL
        ORDER BY submitted,id LIMIT 30`,
     ).all()
-    return send({ items: results.map((row) => ({ ...row, task: byId.get(row.task) ?? null })) })
+    return send({ items: results.map((row) => ({ ...row, task: assigned(row.task) ?? null })) })
   }
   if (req.method !== 'POST') return fail(405, 'Use GET or POST.')
   if (h.get('origin') !== url.origin) return fail(403, 'Use the operator page on this site.')

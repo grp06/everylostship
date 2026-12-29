@@ -38,9 +38,9 @@ function filter() {
       a.hidden = !query || !fold(a.textContent).includes(query)
   })
   status.hidden = !query && !region?.value && !selected.length
-  const kind = isShelf ? 'investigation' : 'ship'
+  const kind = isShelf ? (visible === 1 ? 'story' : 'stories') : visible === 1 ? 'ship' : 'ships'
   status.textContent = visible
-    ? `${visible} ${kind}${visible === 1 ? '' : 's'} found`
+    ? `${visible} ${kind} found`
     : 'No matches. Try another name or spelling.'
 }
 input.addEventListener('input', filter)
@@ -66,7 +66,7 @@ async function copy(button, text, message) {
     box.onblur = () => box.remove()
   }
 }
-function research(event) {
+function copySources(event) {
   const button = event.currentTarget
   if (button.ariaDisabled === 'true') return
   const row = button.closest('details')
@@ -78,11 +78,10 @@ function research(event) {
     [
       row.querySelector('strong').textContent + ' · ' + one('.intro .date').textContent,
       row.querySelector('h3').textContent,
-      'Check the ship’s identity and distinguish the incident, rescue and publication dates. Look for a source independent of these starting references. Cite a page and explain any conflicting accounts. Leave uncertainty explicit and omit precise sites.',
       ...urls,
       location.origin + location.pathname + '#' + row.id,
     ].join('\n\n'),
-    'Brief copied',
+    'Sources copied',
   )
 }
 
@@ -193,7 +192,7 @@ function activateReader() {
     const link = e.target.closest('a[href^="#ship-"]')
     if (link && link.hash === location.hash) reveal()
   })
-  for (const b of all('.brief')) b.onclick = research
+  for (const b of all('.brief')) b.onclick = copySources
   one('.share').onclick = () => {
     const text = one('.share span')
     const hash = one('.chapters [aria-current]')?.hash

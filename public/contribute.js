@@ -150,13 +150,13 @@ function agentForm() {
   if (target && !selected) throw Error('This clue is no longer visible.')
   return `${question()}${methods()}
     ${selected ? `<p>Following up on <a href="/finding/${html(selected.id)}">${html(fields[selected.field])} · ${html(selected.val)}</a></p>` : ''}
-    <label>Agent access<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
-    <details${target || (role && role !== 'discover') ? ' open' : ''}>
-      <summary>Research approach</summary>
+    <details id="search-settings"${target || (role && role !== 'discover') ? ' open' : ''}>
+      <summary></summary>
+      <label>Agent access<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
       <label>How should your agent investigate?<select name="mode">${options(roles, role)}</select></label>
+      ${share}
+      <p class="hint">Inconclusive searches share only the method and next step if you opt in.</p>
     </details>
-    ${share}
-    <p class="hint">Inconclusive searches share only the method and next step if you opt in.</p>
     <p class="hint">Set a spending limit in your agent. This timer only limits access to the site.</p>
     <button>Copy private prompt</button>
     <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/wrecks">Browse the catalog</a></p>`
@@ -181,7 +181,10 @@ async function setup() {
     back.textContent = '← ' + record.name + (record.year ? ' · ' + record.year : '')
   }
   const [heading, intro] = agent
-    ? ['Send your agent', 'Create a private prompt, then paste it into a new chat with your AI agent.']
+    ? [
+        'Set up a private search',
+        'Sign in with Google to get a prompt. Paste it into a new chat with your AI agent.',
+      ]
     : existing
       ? [
           'Add evidence',
@@ -211,7 +214,16 @@ async function setup() {
       : '')
   $('sheet').innerHTML = agent ? agentForm() : privateOnly ? privateForm() : evidenceForm()
   form.hidden = false
-  if (adding) {
+  if (agent) {
+    const settings = $('search-settings')
+    const update = () => {
+      const { minutes, share } = form.elements
+      settings.querySelector('summary').textContent =
+        'Settings · ' + minutes.selectedOptions[0].text + (share.checked ? ' · Sharing on' : ' · Private')
+    }
+    settings.onchange = update
+    update()
+  } else if (adding) {
     form.elements.namedItem('name').addEventListener('input', findMatches)
     form.elements.year.addEventListener('input', findMatches)
   } else if (existing && !agent) {

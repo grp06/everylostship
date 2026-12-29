@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { database } from './local.js'
 import worker from '../worker/index.js'
 import { investigations } from '../worker/questions.js'
+import { examples } from '../public/community/examples.js'
 
 const origin = 'https://everylostship.com'
 const report = readFileSync('worker/welcome-report.sql', 'utf8')
@@ -80,5 +81,27 @@ test('homepage leads to a single search and random open cases land on ships', as
     const r = await worker.fetch(new Request(origin + '/discover/random?show=open'), {})
     assert.equal(r.status, 302)
     assert(open.some((s) => '/wrecks/' + s.slug + '#study' === r.headers.get('location')))
+  }
+})
+
+test('the homepage sends readers and guest researchers to the same historical question', () => {
+  const html = readFileSync('public/index.html', 'utf8')
+  const leads = JSON.parse(readFileSync('research/histories/leads.json', 'utf8'))
+  const slug = 'heathfield-1910-e840d1e83880'
+  const featured = html.match(/<section [^>]*aria-labelledby="mystery"[^>]*>([\s\S]+?)<\/section>/)[1]
+  assert(featured.includes('href="/wrecks/' + slug + '#history"'))
+  assert(featured.includes('href="/donate?target=ship/' + slug + '/lead"'))
+  for (const year of ['1875', '1887']) {
+    assert(leads[slug].text.includes(year))
+    assert(featured.includes(year))
+  }
+})
+
+test('the homepage includes links to all three featured findings before scripts run', () => {
+  const html = readFileSync('public/index.html', 'utf8')
+  assert.equal(examples.length, 3)
+  for (const { href, title } of examples) {
+    assert(html.includes('href="' + href + '"'))
+    assert(html.includes(title))
   }
 })

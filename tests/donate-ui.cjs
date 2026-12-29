@@ -71,6 +71,7 @@ async function test() {
         })
         Object.defineProperty(navigator, 'share', {
           value: async (value) => {
+            if (window.noShare) throw new Error('Share unavailable')
             window.shared = value
           },
         })
@@ -116,13 +117,16 @@ async function test() {
     const desktop = await visit(1360, 890)
     const phone = await visit(375, 812, true)
     await desktop.goto(origin + '/')
-    await desktop.locator('a.guest-invite').click()
+    await desktop.locator('.tools a[href="/donate"]').click()
     await desktop.waitForURL(origin + '/donate')
     await desktop.locator('#copy').click()
     await desktop.waitForFunction(() => window.copied)
     const prompt = await desktop.evaluate(() => window.copied)
     assert(prompt.includes(origin + '/donate.md'))
     assert(!/Bearer|claimCode/i.test(prompt))
+    assert.equal(await desktop.locator('#prompt').innerText(), prompt)
+    // The desktop shortcut only prefills a chat. Never launch the external app in tests.
+    assert.equal(await desktop.locator('#open').getAttribute('href'), 'codex://threads/new?prompt=' + encodeURIComponent(prompt))
     await fits(desktop, 'Donation landing page')
     // Reading or copying a prompt never launches work for the donor.
     assert(!requests.includes(api + 'start'))
@@ -200,8 +204,38 @@ async function test() {
     checkPrivate(await result.text())
     assert((await phone.locator('body').innerText()).includes(retry.task.name))
     await fits(phone, 'Unresolved receipt')
+    // A failed preview should never offer unrelated work. Retry in place.
+    const story = origin + '/donate?target=story/gale/0'
+    await phone.route(api + 'preview?*', (route) => route.abort(), { times: 1 })
+    await phone.goto(story + '&ref=private-query-123#secret-fragment-456')
+    await phone.locator('#unavailable').waitFor()
+    assert(await phone.locator('#copy').isHidden())
+    await phone.locator('#retry').click()
+    await phone.locator('#copy').waitFor()
+    assert(await phone.locator('#extended').isHidden())
+    assert(await phone.locator('#open').isHidden())
+    const storyPrompt = await phone.locator('#prompt').innerText()
+    assert(storyPrompt.includes('Use target story/gale/0.'))
+    assert(!/private-query-123|secret-fragment-456/.test(storyPrompt))
+    await phone.locator('#handoff').click()
+    assert.equal((await phone.evaluate(() => window.shared)).url, story)
+    await phone.evaluate(() => {
+      window.noShare = true
+      window.noCopy = true
+    })
+    await phone.locator('#handoff').click()
+    await phone.locator('#manual-link').waitFor()
+    assert.equal(await phone.locator('#manual-link').inputValue(), story)
+    await fits(phone, 'Manual handoff')
+    await desktop.goto(story + '&ref=private-query-123#secret-fragment-456')
+    await desktop.evaluate(() => { window.noShare = true })
+    await desktop.locator('#handoff').click()
+    await desktop.waitForFunction(() => window.copied)
+    assert.equal(await desktop.evaluate(() => window.copied), story)
+    assert(!requests.includes(api + 'start'))
+    console.log('PASS failed preview retry, safe native sharing and copy fallbacks')
     for (const event of events) assert.deepEqual(Object.keys(event), ['event'])
-    for (const type of ['landing', 'copy', 'receipt', 'share'])
+    for (const type of ['landing', 'copy', 'receipt', 'share', 'handoff'])
       assert(
         events.some((e) => e.event === type),
         type,

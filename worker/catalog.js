@@ -100,7 +100,7 @@ const titleRow = (x) =>
 const areaLink = (r) => '/regions/' + r[0]
 const add = more('/contribute?ship=new', 'Add a missing ship')
 const keyFor = (s) => 'w:' + s
-const css = '/style.css?v=4'
+const css = '/style.css?v=6'
 function response(req, body, type, cache = 'private, no-store', status = 200) {
   return new Response(req.method === 'HEAD' ? null : body, {
     status,
@@ -139,14 +139,14 @@ function html(
  <title>${esc(title)} · Every Lost Ship</title><meta name="description" content="${esc(desc)}">
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}${esc(plate || '/clipper.png')}">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
- <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=3"><link rel="icon" href="/mark.svg">
+ <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=4"><link rel="icon" href="/mark.svg">
  ${plate ? '<script src="/welcome/count.js" defer></script>' : ''}
- ${history ? '<link rel="stylesheet" href="/histories/profile.css">' : ''}
- ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=4"></script>' : ''}</head><body>
+ ${history ? '<link rel="stylesheet" href="/histories/profile.css?v=2">' : ''}
+ ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=5"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
- <nav><a href="/atlas.html">Explore</a><a href="/investigations/">Investigations</a><a href="/community.html">Community</a></nav><a class="log" href="/atlas.html#logbook">My logbook</a></header>
+ <nav><a href="/atlas.html">Map</a><a href="/investigations/">Stories</a><a href="/community.html">Findings</a></nav><a class="log" href="/donate">Help with research</a></header>
  <main class="${contribute ? '' : 'catalog'}">${body}</main>
- <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/contribute">Contribute</a><a href="/sources">Sources &amp; data</a><a href="/institutions">For archives</a><a href="/wrecks">Ship catalog</a><a href="/library">Research library</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
+ <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/atlas.html#logbook">My logbook</a><a href="/contribute">Add evidence</a><a href="/sources">Sources &amp; data</a><a href="/institutions">For archives</a><a href="/wrecks">Ship catalog</a><a href="/library">Research library</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
  </body></html>`,
     'text/html',
     staticPage ? 'public, max-age=300, s-maxage=3600' : 'private, no-store',
@@ -400,18 +400,25 @@ function evidence(e) {
  <p class="quiet">Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
  <div class="routes">${more(response, 'Add evidence')}${more(response + '&verdict=challenges', 'Challenge')}</div></article>`
 }
-function contribute(ship, question, rows, status = 'open', outcome, missions = '') {
+function contribute(ship, question, status = 'open', outcome, missions = '') {
   const link = '/contribute?ship=' + encodeURIComponent(ship)
   const label = status !== 'open' ? 'Keep investigating' : outcome === 'supported' ? 'Check our reading' : 'Open question'
-  const prompt = status === 'open' ? question : status === 'disputed' ? 'Can another record settle this?' : 'Can you check this answer?'
+  const [prompt, hint] = question.split(/(?<=\?)\s+(?=[^?]+$)/)
+  const guest = ship.startsWith('w:')
+  const href = guest ? '/donate?target=ship/' + ship.slice(2) : link + '&mode=agent'
   return `<section class="open-question" id="research">
     ${missions || `<div class="eyebrow">${label}</div><h2>${esc(prompt)}</h2>
-    <div class="routes"><a class="cta" href="${link}&amp;mode=agent">Send your agent →</a></div>`}
+    <a class="cta" href="${esc(href)}">${guest ? 'Help check this with AI' : 'Send your agent'} →</a>`}
+    ${guest ? '<p class="quiet">Use your own AI agent for up to 15 minutes. No sign-in needed.</p>' : ''}
     <details><summary>Already have evidence?</summary>
+      ${hint && !missions ? '<p>' + esc(hint) + '</p>' : ''}
       <div class="routes">${more(link, 'Add evidence')}${more(link + '&verdict=challenges', 'Suggest a correction')}${more(link + '&mode=link', 'Link two records')}</div>
     </details>
-  </section>
-  ${rows.length ? '<section><h2>Community research</h2><p>Each archive contains the quoted terms. A text match alone can’t establish an identity.</p>' + rows.map(evidence).join('') + '</section>' : ''}`
+  </section>`
+}
+
+function communityEvidence(rows) {
+  return rows.length ? '<section><h2>Community research</h2><p>Each archive contains the quoted terms. A text match alone can’t establish an identity.</p>' + rows.map(evidence).join('') + '</section>' : ''
 }
 const outcomes = {
   supported: 'Supported by the evidence',
@@ -475,7 +482,7 @@ function report(study) {
     ${more('/research', 'About the archive study')}</div>
     <a class="ship-chart" href="${esc(map)}">
       <img src="/stories/${esc(slug)}.webp" width="640" height="336" alt="Illustrated chart of ${esc(region)}">
-      ${esc(region)} · View in atlas →<br>
+      ${esc(region)} · View on map →<br>
       <small>Approximate area only. The chart does not pinpoint a wreck.</small>
     </a>
   </section>`
@@ -487,7 +494,7 @@ async function atlasLink(env, slug) {
     .bind(slug).first()
   if (!cell) return ''
   const params = new URLSearchParams({ lat: cell.y / 4 + 0.125, lon: cell.x / 4 + 0.125, radiusKm: 25, ship: slug })
-  return more('/atlas.html?' + params, 'View in atlas')
+  return more('/atlas.html?' + params, 'View on map')
 }
 
 async function sharedReadings(env, slug) {
@@ -751,25 +758,27 @@ async function detailPage(req, env, slug, api) {
   const missions = history?.tasks.length
     ? missionForm(slug, history.tasks, new URL(req.url).searchParams.get('mission') || preferred, esc)
     : ''
-  const hook = studyNotes[slug]?.[1]
+  const hook = studyNotes[slug]?.[1] || history?.lead?.text
   const body = `<article class="story"><div class="crumbs"><a href="/wrecks">Shipwrecks</a>${parent ? ' / <a href="' + areaLink(parent) + '">' + esc(parent[1]) + '</a>' : ''} / ${isFeature ? 'Ship history' : study ? 'Archive study' : d.comparison ? 'Record comparison' : 'Archive entry'}</div>
  ${heading(kindLabel, name, hook || intro)}
- ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
- <p class="routes"><a href="#research">Research this ship ↓</a><a href="#records">Sources ↓</a>${map}</p>
+ <p class="routes"><a href="#records">Sources ↓</a>${map}${history ? '<a href="#history">Ship details ↓</a>' : ''}</p>
+ ${illustrated ? more(illustrated.path, 'Read the story · ' + illustrated.title) : ''}
+ ${!otherLead || research.length ? contribute(keyFor(slug), q, status, study?.outcome, missions) : ''}
+ ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
  ${study ? report(study) : ''}
- ${history ? renderHistory(history, esc) : ''}
+ ${history ? renderHistory(history, esc, hook) : ''}
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
- ${illustrated ? more(illustrated.path, 'Read the investigation · ' + illustrated.title) : ''}
  ${relatedSection}
  ${reading(status, research, q)}
  ${claimTable(research)}
  ${findings}
+ ${communityEvidence(research)}
  ${check ? '<section id="experiment"><div class="small">Blind archive study</div><h2>Can we recover the name?</h2><p>We hid the name and gave the researchers the date, flag, type and gross tonnage (' + num(check.gross) + ' tons). ' + esc(studyAnswer(check)) + '</p>' + (check.built ? '<p>Our reading of the scan gives a build year of ' + check.built + '. A register could help rule out a namesake.</p>' : '') + '<div class="routes">' + (check.url ? ext(check.url, 'Lloyd’s casualty returns · PDF p. ' + check.page) : '') + more('/experiment#test-' + check.id, 'Compare the two searches') + '</div></section>' : ''}
  ${timeline}
- ${!otherLead || research.length ? contribute(keyFor(slug), q, research, status, study?.outcome, missions) : ''}
- <section id="records"><h2>Sources</h2>${original || d.links?.map(([t, url]) => ext(url, t)).join(' · ') || ''}
+ <section id="records"><h2>Sources</h2>
+ ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
+ ${original || d.links?.map(([t, url]) => ext(url, t)).join(' · ') || ''}
  ${othersSection}${crossCheck}${notes ? '<p class="quiet">' + esc(notes) + '</p>' : ''}<div class="routes">${more('/library?q=' + encodeURIComponent(name), 'Find original documents')}${reportLinks(keyFor(slug))}</div><p class="quiet">For historical research only. Please keep exact locations private.</p></section>
- ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
  ${pastSearches(prior)}
  <section><h2>Keep looking</h2><div class="routes">${more('/wrecks?q=' + encodeURIComponent(row.search), 'Similar names')}${year ? more('/wrecks?year=' + year, 'Other entries for ' + year) : ''}</div>
  ${neighbor.length ? list(neighbor.map(titleRow)) : ''}</section></article>`
@@ -982,7 +991,8 @@ async function proposals(req, env, u) {
     label(x),
     desc,
     heading('Proposed loss · ' + x.region, label(x), desc) +
-      contribute(x.ship, 'Can an independent account confirm what happened?', await entries(env, x.ship)),
+      contribute(x.ship, 'Can an independent account confirm what happened?') +
+      communityEvidence(await entries(env, x.ship)),
     { index: false },
   )
 }

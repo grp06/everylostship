@@ -40,13 +40,14 @@ test('history index has one entry per ship, with supported, distinct, public res
   assert.equal(questions.size, 32040)
 })
 
-test('profile links a sourced discrepancy to the corresponding campaign, and tolerates missing assets', async () => {
+test('profile links a sourced discrepancy to its guest search, and tolerates missing assets', async () => {
   const slug = 'heathfield-1910-e840d1e83880'
   const h = await historyFor({localHistory: path => JSON.parse(readFileSync('public' + path))}, slug)
   const html = renderHistory(h, String) + missionForm(slug, h.tasks, null, String)
   assert.match(html, /1875/)
   assert.match(html, /1887/)
-  assert(html.includes('action="/campaign/ship/' + slug + '"'))
+  assert(html.includes('action="/donate"'))
+  assert(html.includes('name="target" value="ship/' + slug + '"'))
   assert(html.includes('name="mission" value="lead" checked'))
   assert(!html.includes('value="identity"'))
   assert.equal(await historyFor({ASSETS: {fetch: () => new Response('Missing')}}, slug), undefined)

@@ -91,7 +91,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (['/donate', '/donate/'].includes(url.pathname)) url.pathname = '/donate/index.html'
     if (['/volunteer', '/volunteer/'].includes(url.pathname)) url.pathname = '/volunteer/index.html'
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
-    if (['/histories', '/histories/'].includes(url.pathname)) url.pathname = '/histories/index.html'
     if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)

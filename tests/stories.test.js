@@ -156,6 +156,9 @@ test(
     ])
       assert.equal((await get('/area' + path, env)).status, 400)
     assert.equal((await follow(await get('/ship/not-a-ship', env))).status, 404)
-    assert.match(await (await get('/area?lat=0&lon=-160&radiusKm=1', env)).text(), /no mapped reports/)
+    const emptyArea = await (await get('/area?lat=0&lon=-160&radiusKm=1', env)).text()
+    assert.match(emptyArea, /no mapped reports/)
+    assert.match(emptyArea, /href="\/donate">Help with research</)
+    assert.match(emptyArea, /href="\/atlas.html#logbook">My logbook</)
   },
 )

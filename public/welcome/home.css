@@ -105,13 +105,12 @@ header {
   z-index: 4;
 }
 header .wrap,
-footer .wrap,
+footer .links,
 nav,
 .brand,
 .tools,
-.log,
+.help,
 #explore,
-.coast,
 .heading,
 .heading a,
 .field {
@@ -124,7 +123,7 @@ header .wrap,
   justify-content: space-between;
 }
 header .wrap {
-  height: 82px;
+  height: 74px;
 }
 .brand {
   font-size: clamp(23px, 2vw, 33px);
@@ -148,14 +147,13 @@ nav {
   gap: 18px;
   font-size: 16px;
 }
-.tools button,
-.coast button {
+.tools button {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
 }
-.log,
+.help,
 #optout {
   border-radius: 9px;
   border: 1.5px solid var(--ink);
@@ -165,7 +163,7 @@ nav {
   width: fit-content;
   line-height: 1.2;
 }
-.log {
+.help {
   min-height: 43px;
   padding: 0 16px;
 }
@@ -217,7 +215,7 @@ nav {
   z-index: 2;
 }
 .copy {
-  padding: clamp(70px, 6.25vw, 120px) 0 clamp(76px, 7vw, 128px);
+  padding: 40px 0 26px;
 }
 .kicker,
 small {
@@ -239,8 +237,8 @@ small {
   height: 2px;
 }
 h1 {
-  font-size: clamp(55px, 5.8vw, 91px);
-  margin: 22px 0;
+  font-size: min(5.1vw, 85px);
+  margin: 15px 0;
   line-height: 1.02;
   letter-spacing: -0.052em;
 }
@@ -250,8 +248,8 @@ em {
 }
 .copy > p {
   font-size: clamp(18px, 1.45vw, 23px);
-  max-width: min(25em, 42vw);
-  margin: 0 0 32px;
+  max-width: min(24em, 42vw);
+  margin: 0 0 25px;
   text-wrap: pretty;
 }
 #explore {
@@ -260,29 +258,49 @@ em {
   margin-top: 12px;
   min-height: 42px;
 }
-.coast {
-  position: absolute;
-  background: #fff6dfef;
-  border: 1px solid var(--rule);
-  box-shadow: 0 2px 6px #1238481a;
-  border-radius: 30px;
-  right: max(4%, (100% - 1380px)/2);
-  bottom: 26px;
-  gap: 4px;
-  font-size: 15px;
+.ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27px 0;
+  gap: 3em;
+  border-bottom: 1px solid var(--rule);
+}
+.ask h2 {
+  font-size: clamp(26px, 3vw, 46px);
+  margin: 9px 0;
+}
+.ask p {
+  font-size: 18px;
+  max-width: 595px;
+  margin: 0 0 12px;
+}
+.source {
   font-weight: 650;
+  color: var(--sea);
 }
-.coast a {
-  min-width: 144px;
+.assist {
+  border-left: 1px solid var(--rule);
   text-align: center;
+  padding: 5px 6% 5px 8%;
 }
-.coast button:first-child svg {
-  transform: rotate(180deg);
+.assist a {
+  display: block;
+  white-space: nowrap;
+  font-weight: 650;
+  padding: 15px 24px;
+  border-radius: 8px;
+  background: var(--sea);
+  color: #fffaed;
+}
+.assist p {
+  font-size: 14px;
+  margin: 12px auto 0;
+  line-height: 1.4;
 }
 .shelf,
 .guide,
-.updates,
-.faq {
+.updates {
   padding: clamp(40px, 4.3vw, 78px) 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -304,9 +322,6 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2vw, 36px);
-}
-#feed > a:only-child {
-  grid-column: 1/-1;
 }
 .guide ol {
   list-style: none;
@@ -337,30 +352,25 @@ h3 {
   font-size: clamp(24px, 2vw, 32px);
   margin: 0 0 10px;
 }
+#feed h3 {
+  margin-top: 6px;
+}
 #feed p {
-  grid-column: 1/-1;
   margin: 0;
+  color: var(--ink);
 }
-#feed a {
-  display: block;
-}
-#feed p a,
 .faq a,
 .guide a {
-  display: inline;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#feed strong {
-  display: block;
-  font: 600 23px/1.25 var(--type);
-  margin: 6px 0;
-}
 .faq {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7%;
-  align-items: start;
+  border-bottom: 1px solid var(--rule);
+}
+.faq > div {
+  margin: 0 auto 24px;
+  max-width: 42em;
+  font-weight: 500;
 }
 details + details {
   border-top: 1px solid var(--rule);
@@ -382,7 +392,7 @@ summary:after {
 summary::-webkit-details-marker {
   display: none;
 }
-details[open] summary:after {
+details[open] > summary:after {
   content: '−';
 }
 details p {
@@ -392,7 +402,7 @@ details p {
   font-size: 15px;
   min-height: 42px;
 }
-footer .wrap {
+footer .links {
   padding: 36px 0 46px;
   flex-wrap: wrap;
   gap: 24px;
@@ -473,8 +483,12 @@ footer .brand {
   summary:hover,
   #optout:hover,
   #explore:hover,
-  #feed a:hover strong {
+  .source:hover {
     color: var(--red);
+  }
+  .assist a:hover {
+    color: white;
+    background: var(--ink);
   }
   .field button:hover {
     color: white;
@@ -533,12 +547,11 @@ footer .brand {
   .tools {
     gap: 6px;
   }
-  h1 {
-    font-size: 5.95vw;
+  .ask {
+    gap: 24px;
   }
-  .faq {
-    gap: 5%;
-    grid-template-columns: 0.87fr 1fr;
+  .assist {
+    padding-inline: 24px 0;
   }
   #query {
     width: 48vw;
@@ -557,11 +570,11 @@ footer .brand {
     width: 90%;
   }
   header .wrap {
-    height: 64px;
+    height: 57px;
   }
   .brand {
     gap: 6px;
-    font-size: 22px;
+    font-size: 19px;
   }
   .brand img {
     width: 34px;
@@ -570,20 +583,17 @@ footer .brand {
   .tools {
     gap: 0;
   }
-  .log {
+  .help {
     padding: 0 5px;
     border: none;
     font-size: 14px;
-  }
-  .log svg {
-    display: none;
   }
   .hero {
     display: flex;
     flex-direction: column;
   }
   .copy {
-    padding: 38px 0 0;
+    padding: 23px 0 0;
     text-align: center;
   }
   .kicker {
@@ -596,49 +606,68 @@ footer .brand {
     display: none;
   }
   h1 {
-    font-size: clamp(39px, 10.9vw, 62px);
-    margin: 13px 0 14px;
+    font-size: min(10.5vw, 62px);
+    margin: 11px 0;
   }
   .copy > p {
-    max-width: 25em;
-    font-size: 17px;
-    margin: 0 auto 22px;
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 auto 15px;
   }
   #query {
     width: min(100%, 440px);
     margin: auto;
   }
   #explore {
-    margin: 10px auto 0;
+    margin: 6px auto 0;
   }
   .water {
     order: 1;
     position: relative;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.48;
-    margin-top: -5px;
+    aspect-ratio: 2.94;
+    margin-top: -12px;
   }
   .water:after {
     background: linear-gradient(#fbefd2 0, #fbefd2b3 15%, transparent 38%);
   }
   .boat {
     top: 49%;
-    width: 30%;
-    left: 46%;
+    width: 24%;
+    left: 47%;
   }
-  .coast {
-    bottom: 12px;
-    right: 14px;
-    font-size: 13px;
-    gap: 0;
+  .ask {
+    display: block;
+    padding: 16px 0 20px;
   }
-  .coast button {
-    height: 38px;
-    width: 38px;
+  .ask small {
+    font-size: 11px;
   }
-  .coast a {
-    min-width: 120px;
+  .ask h2 {
+    margin: 6px 0;
+    font-size: clamp(24px, 5vw, 32px);
+  }
+  .ask p {
+    font-size: 16px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .source {
+    font-size: 15px;
+  }
+  .assist {
+    padding: 16px 0 0;
+    border: none;
+  }
+  .assist p {
+    max-width: 299px;
+    font-size: 14px;
+    margin: 10px auto 0;
+  }
+  .assist p br {
+    display: none;
   }
   .heading a {
     font-size: 14px;
@@ -651,11 +680,7 @@ footer .brand {
   h2 {
     font-size: clamp(26px, 6.8vw, 35px);
   }
-  .faq {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  footer .wrap {
+  footer .links {
     gap: 16px;
   }
   footer .brand {
@@ -663,13 +688,10 @@ footer .brand {
   }
 }
 @media (max-width: 410px) {
-  .brand {
-    font-size: 20px;
-  }
   .tools button {
     width: 36px;
   }
-  .log {
+  .help {
     font-size: 13px;
   }
   .field svg {
@@ -704,9 +726,6 @@ footer .brand {
     height: auto;
     top: 50%;
   }
-  .copy {
-    padding-bottom: 106px;
-  }
 }
 @media (min-width: 761px) and (max-width: 920px) {
   .boat {
@@ -718,30 +737,15 @@ footer .brand {
   }
 }
 @media (max-width: 390px) {
-  h1 {
-    font-size: 10.8vw;
-  }
   .brand {
     font-size: 18px;
   }
-  .log {
+  .help {
     white-space: nowrap;
   }
   header .wrap {
     width: 94%;
     gap: 0;
-  }
-}
-.copy .terms {
-  margin-top: 6px;
-  font-size: 14px;
-  color: #56513f;
-}
-@media (max-width: 760px) {
-  .copy .terms {
-    font-size: 13px;
-    max-width: 27em;
-    margin: 12px auto 0;
   }
 }
 @media (max-width: 355px) {

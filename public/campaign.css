@@ -265,7 +265,7 @@ button:disabled {
   background: #edebd9;
   color: var(--teal);
 }
-.mast #notebook {
+.mast .outline {
   min-height: 39px;
   font-size: 14px;
   padding: 8px 14px;
@@ -1082,7 +1082,7 @@ legend,
     width: 26px;
     height: 26px;
   }
-  .mast #notebook {
+  .mast .outline {
     padding: 6px 10px;
     min-height: 34px;
     font-size: 14px;
@@ -1258,11 +1258,9 @@ legend,
   .mast a.home {
     font-size: 17px;
   }
-  .mast nav #notebook svg {
-    display: none;
-  }
-  .mast #notebook {
-    padding-inline: 9px;
+  .mast .outline {
+    padding-inline: 7px;
+    font-size: 12px;
   }
   .hero p {
     max-width: 64%;

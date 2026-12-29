@@ -12,6 +12,7 @@ const survey = (() => {
     scope,
     title,
     area,
+    extended = false,
     tab = 'ships',
     focused,
     delay,
@@ -87,9 +88,41 @@ const survey = (() => {
     if (!res.ok) throw Object.assign(Error(d.error || 'Unable to load this page.'), { status: res.status })
     return d
   }
-  function primary(label, action) {
+  function shipTarget(ship) {
+    if (!ship?.slug) return null
+    return { target: 'ship/' + ship.slug, label: 'Help research ' + (ship.name || 'this ship') }
+  }
+  function localTarget() {
+    // Only link to public names returned by the atlas. A map click can be a private location.
+    const { towns = [], waters = [] } = area.geography || {}
+    const places = [...towns, ...waters].filter(
+      (p) => /^(?:gn|ne-510)-\d{1,12}$/.test(p.id) && !/[<>@?#:\n\r]|\b(?:www|https?|duplicate of)\b/i.test(p.name),
+    )
+    const ship = shipTarget(area.records.find((r) => r.slug && r.name))
+    const place = places.find((p) => p.name === title) || places[0]
+    // A nearby ship is more useful than an ocean-wide search for an arbitrary map click.
+    if (!place || (ship && place.kind === 'ocean' && place.name !== title)) return ship
+    return { target: 'place/' + place.id, label: 'Help research ' + place.name }
+  }
+  function primary(label, action, guest = localTarget()) {
     foot.replaceChildren()
-    return button(foot, label, action, 'primary')
+    const signed = action && (!guest || extended)
+    if (signed) button(foot, extended ? 'Start extended search →' : label, action, 'primary extended')
+    if (!guest) return
+    const options = add(foot, 'div', undefined, 'research-options')
+    const a = add(
+      signed ? options : foot,
+      'a',
+      signed ? 'Try 15 min without signing in' : guest.label + ' →',
+      signed ? 'link' : 'primary',
+    )
+    a.href = '/donate?target=' + guest.target
+    a.referrerPolicy = 'no-referrer'
+    if (!signed) {
+      foot.prepend(a)
+      add(options, 'span', 'Your AI · 15 min · No sign-in')
+      if (action) button(options, 'Extended search', action, 'link extended')
+    }
   }
   function detail(back) {
     page++
@@ -284,19 +317,23 @@ const survey = (() => {
     return true
   }
   function openLanding(id) {
-    if (landing?.id !== id) return
+    if (landing?.id !== id) return overview()
     const { q } = landing
     landing = null
+    extended = q.get('extended') === '1'
     // Resolve the selected place from the atlas response. Never pass a URL label to the agent.
     if (title === 'Shared area') {
-      const match = area.geography?.towns?.find((p) => p.id === q.get('place'))
-      const name = match?.name || area.geography?.waters?.[0]?.name
+      const match = [...(area.geography?.towns || []), ...(area.geography?.waters || [])].find(
+        (p) => p.id === q.get('place'),
+      )
+      const name = match?.name || area.geography?.towns?.[0]?.name || area.geography?.waters?.[0]?.name
       if (name) {
         title = name
         spot = [title, ...spot.slice(1)]
         el('heading').textContent = el('town').textContent = title
       }
     }
+    overview()
     const s = area.studies.find((s) => s.slug === q.get('study'))
     const ship = q.get('ship')
     if (s) {
@@ -357,6 +394,7 @@ const survey = (() => {
     vessel = [lon, lat]
     scope = { lat, lon, radiusKm: radius }
     title = name
+    extended = false
     el('heading').textContent = name
     rebuild()
     changeChart()
@@ -402,10 +440,7 @@ const survey = (() => {
         area = result
         window.countVisit?.('area_view')
         clusters()
-        if (!panel.classList.contains('inner')) {
-          overview()
-          openLanding(id)
-        }
+        if (!panel.classList.contains('inner')) openLanding(id)
       } catch (e) {
         if (id !== request || panel.classList.contains('inner')) return
         content.replaceChildren()
@@ -416,6 +451,23 @@ const survey = (() => {
         })
       }
     }, wait)
+  }
+  function yearPattern() {
+    // Compare whole reports, never partial pages, repeat entries or overlapping chart counts.
+    const rows = area.records
+    if (area.next || rows.length < 3 || rows.length !== area.totalRecords) return
+    if (rows.some((r) => !r.slug || !r.source) || new Set(rows.map((r) => r.slug)).size !== rows.length) return
+    const counts = new Map()
+    for (const { year } of rows) {
+      if (Number.isInteger(year) && year > 0) counts.set(year, (counts.get(year) || 0) + 1)
+    }
+    for (const [year, count] of counts) {
+      if (count < 3 || count <= rows.length / 2) continue
+      const heading = add(content, 'h3', count + ' of ' + rows.length + ' reports date to ' + year, 'area-pattern')
+      const source = rows[0].source
+      if (sourceNames[source] && rows.every((r) => r.source === source))
+        add(heading, 'span', ' · ' + sourceNames[source], 'muted')
+    }
   }
   function overview() {
     page++
@@ -428,13 +480,12 @@ const survey = (() => {
       const b = el(t)
       b.classList.toggle('on', t === tab)
       b.setAttribute('aria-pressed', t === tab)
-      b.textContent = t === 'ships' ? 'Reports' : 'Investigations'
+      b.textContent = t === 'ships' ? 'Ships' : 'Open questions'
       if (area) {
         const count =
           t === 'ships'
             ? area.totalRecords
-            : area.studies.length +
-              [...area.questions, ...area.discovery.nearby].reduce((sum, q) => sum + q.published, 0)
+            : [...area.questions, ...area.discovery.nearby].filter((q) => !q.published).length
         if (t === 'ships' || count) add(b, 'span', num(count))
       }
     }
@@ -443,11 +494,11 @@ const survey = (() => {
       return
     }
     primary('Research this area  →', () => launch())
-    add(foot, 'small', 'Use your AI agent · Private until you share', 'cost-note')
+    if (tab === 'ships') yearPattern()
     publicLink(content, '/discover/area?' + new URLSearchParams(scope), 'Share area')
     if (tab === 'questions') return listResearch()
     if (area.totalRecords) {
-      muted(content, 'Reports from overlapping chart squares. Locations are approximate.')
+      muted(content, 'Locations are approximate. Tap a ship for sources.')
       reportList(content)
     } else {
       section(content, 'No mapped reports here')
@@ -560,7 +611,7 @@ const survey = (() => {
         }
         for (const note of d.research || []) evidence(p, note)
         link(p, location.origin + '/wrecks/' + encodeURIComponent(r.slug), 'View ship and research questions ↗')
-        primary('Research this area  →', () => launch())
+        primary('Research this area  →', () => launch(), shipTarget(r))
       }
     })
   }
@@ -586,17 +637,17 @@ const survey = (() => {
           true,
         )
     }
-    const groups = [...area.discovery.nearby, ...area.questions]
-    const shared = groups.filter((q) => q.published)
-    titleLine(content, 'Shared in this circle')
-    if (!shared.length) muted(content, 'No community findings shared here yet.')
-    shared.forEach((q) => questionRow(content, q))
-    button(content, 'Browse the worldwide archive →', archive, 'secondary')
+    const groups = [...area.questions, ...area.discovery.nearby]
     const open = groups.filter((q) => !q.published)
     if (open.length) {
       titleLine(content, 'Open questions')
       open.forEach((q) => questionRow(content, q))
     }
+    const shared = groups.filter((q) => q.published)
+    titleLine(content, 'Shared in this circle')
+    if (!shared.length) muted(content, 'No community findings shared here yet.')
+    shared.forEach((q) => questionRow(content, q))
+    button(content, 'Browse the worldwide archive →', archive, 'secondary')
   }
   const localityLabel = {
     named: 'The reader reports that the article names this place.',
@@ -689,7 +740,8 @@ const survey = (() => {
       })
     }
     add(p, 'h2', s.question)
-    if (area?.studies.includes(s)) primary('Research this area  →', () => launch(null, s))
+    const action = area?.studies.includes(s) ? () => launch(null, s) : null
+    primary('Research this area  →', action, shipTarget(s))
     section(p, s.outcome === 'conflict' ? 'Conflicting accounts' : words(s.outcome))
     para(p, s.summary)
     for (const [label, url] of s.links || []) {
@@ -835,7 +887,10 @@ const survey = (() => {
         }
         notes(d)
         for (const n of [...(d.memory?.items || []), ...d.identities]) evidence(p, n)
-        primary('Research this question  →', () => launch(q))
+        const guest = area.questions.some((item) => item.id === q.id)
+          ? { target: 'question/' + q.id, label: 'Help answer this question' }
+          : null
+        primary('Research this question  →', () => launch(q), guest)
       }
     })
   }
@@ -883,7 +938,7 @@ const survey = (() => {
   }
   function login(after, plan, expired = false) {
     sheet(
-      expired ? 'Session ended' : plan ? 'Start an expedition' : 'Your private research',
+      expired ? 'Session ended' : plan ? 'Help investigate' : 'Your private research',
       plan ? plan.title : 'My logbook',
     )
     if (plan) {
@@ -967,7 +1022,7 @@ const survey = (() => {
       pace: 'standard', range: 'local',
     }
     const prepare = (owner) => {
-      sheet(continuation ? 'Continue research' : 'Research expedition', plan.title)
+      sheet(continuation ? 'Continue research' : 'Extended search', plan.title)
       para(
         setup,
         study?.question ||

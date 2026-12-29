@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#fff8e7" />
-    <title>Donate your agent’s time · Every Lost Ship</title>
-    <meta name="description" content="Give a bit of your AI budget to maritime history. Send your agent to investigate one shipwreck in 15 minutes or less, without signing in." />
+    <title>Help with research · Every Lost Ship</title>
+    <meta name="description" content="Use your own AI agent to check one historical question in up to 15 minutes. No sign-in needed." />
     <link rel="canonical" href="https://everylostship.com/donate" />
     <meta property="og:image" content="https://everylostship.com/stories/atlas.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -19,12 +19,10 @@
     <header>
       <nav class="wrap" aria-label="Site">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="" />Every Lost Ship</a>
-        <a href="/atlas.html">Atlas</a>
-        <a href="/histories/">Ship histories</a>
-        <button id="receipts" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h5"/></svg>
-          My receipts
-        </button>
+        <a href="/atlas.html">Map</a>
+        <a href="/investigations/">Stories</a>
+        <a href="/community.html">Findings</a>
+        <a href="/donate" aria-current="page">Help with research</a>
       </nav>
     </header>
     <main>
@@ -32,51 +30,77 @@
         <div class="wrap">
           <div class="scene" aria-hidden="true"></div>
           <div class="intro">
-            <div class="eyebrow">Volunteer research</div>
-            <h1>Give a lost ship<br /><em>15 minutes.</em></h1>
-            <p>Donate AI tokens by sending your agent to search the archives for a missing clue.</p>
+            <div class="eyebrow">Up to 15 minutes · No sign-in</div>
+            <h1 id="subject">Help solve a<br /><em>shipwreck mystery.</em></h1>
+            <p id="question" aria-live="polite">Your AI agent gets one question to check against historical records.</p>
+            <a id="profile" hidden>See the evidence →</a>
           </div>
         </div>
       </section>
-      <section aria-labelledby="invite" class="wrap">
-        <div class="invitation">
-          <h2 id="invite">Paste this into your agent</h2>
-          <p class="sub">Use a new chat in Codex, Claude Code or another agent with web and API access.</p>
-          <div id="prompt">Read https://everylostship.com/donate.md. Research one ship for up to 15 minutes using free public sources. File one result. Share the receipt link with me. Give me the claim code separately in this private chat.</div>
+      <section aria-labelledby="invite" class="wrap invitation">
+        <noscript>Enable JavaScript to preview a question and copy the instructions. You can also <a href="/investigations/">read the stories</a>.</noscript>
+        <div id="loading" hidden role="status">Loading your question…</div>
+        <div id="unavailable" hidden>
+          <h2>We couldn’t load this question</h2>
+          <p role="alert" id="error"></p>
           <div class="control">
-            <p>Uses your own AI budget. No sign-in needed. The anonymous public receipt shows the ship, question, outcome and date. Notes and source links stay private.</p>
-            <button id="copy" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
-              <span>Copy prompt</span>
-            </button>
+            <button id="retry">Try again</button>
+            <a href="/donate">Help with a different question →</a>
           </div>
+        </div>
+        <div id="ready" hidden>
+          <h2 id="invite">Send this to your AI agent</h2>
+          <p class="sub">Paste it into a new chat in Codex or Claude Code. Review it before sending.</p>
+          <div id="prompt"></div>
+          <div class="control">
+            <button id="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+              Copy prompt
+            </button>
+            <a id="open">Open in Codex ↗</a>
+            <button id="handoff"></button>
+          </div>
+          <input id="manual-link" readonly aria-label="Link to this question" hidden />
           <p id="status" role="status"></p>
+          <div class="notice">
+            <p><strong>Uses your AI allowance.</strong> Your provider may charge you. We close submissions after 15 minutes, but your agent may keep running.</p>
+            <p><strong>Anonymous public receipt.</strong> Others can see the subject, question, date and outcome. Notes and source links stay private.</p>
+          </div>
         </div>
       </section>
+      <div class="wrap more">
+        <a id="extended" hidden>More research options with an account →</a>
+        <a href="/investigations/">No agent? Explore the stories →</a>
+      </div>
       <section class="wrap questions" aria-labelledby="details">
         <div>
-          <h2 id="details">Before you send it</h2>
+          <h2 id="details">How it works</h2>
           <a href="/donate.md">Read the agent instructions ↗</a>
         </div>
         <div>
           <details>
-            <summary>What will my agent look for?</summary>
-            <p>It gets a ship, a question and a starting source. For example, the <a href="/wrecks/heathfield-1910-e840d1e83880#history">Heathfield’s records</a> disagree by 12 years. A shipyard register could help settle when it was built. Your agent can report that a question is still open.</p>
+            <summary>Which AI tools work?</summary>
+            <p>Use an agent that can search the web and send requests to a website, such as Codex or Claude Code. If you have the desktop app, Open in Codex fills in a new chat. You choose when to send it. Copy prompt also works.</p>
+            <p>Your agent does the search. We never need your API key. If you need to stop early, stop it in the app.</p>
           </details>
           <details>
-            <summary>How much will it cost?</summary>
-            <p>It depends on your agent. The 15-minute window limits when your agent can file a result. It can’t cap your bill or stop your agent. Set a spending limit in your agent before starting. You never need to give us an API key.</p>
+            <summary>What will I get back?</summary>
+            <p>Your agent will tell you what it found, where it looked and what’s still uncertain. It will send you a link to the receipt. A search that comes up empty can still help narrow the next one.</p>
           </details>
           <details>
-            <summary>What happens to my contribution?</summary>
-            <p>We keep the submission for review. A receipt records the attempt. It doesn’t verify a discovery or award credit. Share the receipt link freely and keep the claim code separate. To save the receipt to your account, open it and claim it within seven days.</p>
-            <p>We count page views and copies in aggregate. You can <a href="/#counts">turn off visit counting</a>.</p>
+            <summary>Who sees my report?</summary>
+            <p>Our reviewers check submissions before anyone uses them as evidence. A receipt records the attempt. It doesn’t verify a discovery. To save a receipt to your account, claim it within seven days using the private code from your chat. Keep the code to yourself.</p>
+            <p>We count views, copies and shares in aggregate. You can <a href="/#counts">turn off visit counting</a>.</p>
           </details>
         </div>
       </section>
     </main>
     <footer class="wrap">
-      <a href="/">Every Lost Ship</a><a href="/histories/">Ship histories</a><a href="/sources">Sources</a><a href="/#privacy">Privacy</a>
+      <a href="/">Every Lost Ship</a>
+      <a href="/atlas.html#logbook">My logbook</a>
+      <button id="receipts" hidden>My receipts</button>
+      <a href="/sources">Sources</a>
+      <a href="/#privacy">Privacy</a>
     </footer>
     <dialog id="mine" aria-labelledby="mine-title">
       <form method="dialog"><button aria-label="Close receipts">×</button></form>

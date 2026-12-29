@@ -59,6 +59,7 @@ async function run() {
       }
     }
     async function filter(name, value) {
+      if (!(await p.locator('details.filter-panel[open]').count())) await p.locator('.filter-panel summary').click()
       await Promise.all([p.waitForNavigation(), p.locator('select[name=' + name + ']').selectOption(value)])
       await ready()
     }
@@ -109,6 +110,15 @@ async function run() {
     assert.equal(redirect.headers().location, '/wrecks/margaret-smith-1978-248c9ace41ac#study')
     await open()
     await capture('Community-activity')
+    await check('Findings')
+    assert.equal(await p.locator('header .help').getAttribute('href'), '/donate')
+    assert.equal(await p.locator('.highlights .story').count(), 3)
+    assert.equal(await p.locator('.highlights .evidence[rel~="noreferrer"]').count(), 3)
+    assert.equal(await p.locator('details.filter-panel[open]').count(), 0)
+    assert.equal(await p.locator('.metadata .byline').count(), 0)
+    assert(await p.locator('.links .byline').count())
+    await p.locator('a[href="#shared"]').click()
+    assert(await p.locator('#shared').evaluate((n) => n.getBoundingClientRect().top < innerHeight))
     await filter('researcher', 'q7L2kfN9')
     await filter('type', 'identification')
     assert.equal(await count(), 1)
@@ -206,11 +216,13 @@ async function run() {
     assert.equal(await count(), 0)
     await open('', 'error')
     await check('Research unavailable')
+    assert.equal(await p.locator('.highlights .story').count(), 3)
+    assert.equal(await count(), 0)
     await capture('Unavailable')
     scenario = 'normal'
     await p.getByRole('button', { name: 'Try again' }).click()
     await ready()
-    await check('Community research')
+    await check('Findings')
     await open('', 'xss')
     await check('<b>Literal text</b>')
     assert.equal(await p.locator('h3 b').count(), 0)

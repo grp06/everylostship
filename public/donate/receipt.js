@@ -55,7 +55,7 @@ if (navigator.share) {
     try {
       await navigator.share({
         title: document.title,
-        text: 'Explore this ship’s history and donate a search with your agent.',
+        text: 'See the question an AI agent investigated for Every Lost Ship.',
         url,
       })
       count('share')
