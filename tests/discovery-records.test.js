@@ -24,6 +24,21 @@ test('the launch ruling preserves the catalog discrepancy and points to the righ
   assert.match(list.text, /same journal.*2,140 gross tons.*190 nominal horsepower/i)
 })
 
+test('Thistlemor distinguishes the survivor count from the unexplained UKHO figure', () => {
+  const { mission, answer, evidence, followups } = records.find((r) => r.slug === 'thistlemor-1909-9d812442a747')
+  assert.equal(mission, 'lead')
+  assert.match(answer, /nine.*Thistlemor.*Busher said/i)
+  const [court, paper, inquest, entry] = evidence
+  assert.match(court.url, /Plimsoll\/19722\.pdf#page=3$/)
+  assert.match(court.text, /nine of them alive, and one dead/)
+  assert.match(paper.url, /Devon%20Newspapers%201909\.pdf#page=3$/)
+  assert.match(inquest.url, /Devon%20Newspapers%201909\.pdf#page=11$/)
+  assert.match(entry.text, /eight men recovered by SS Arndale.*no names/i)
+  assert.deepEqual(followups.map((f) => f.id), ['log', 'busher', 'minto'])
+  assert.match(followups[0].source, /nationalarchives\.gov\.uk\/details\/r\/C1732320$/)
+  assert.match(followups[0].method, /118857.*BT 165\/461.*1910/)
+})
+
 test('public questions have distinct targets, cited evidence and a usable starting source for every follow-up', () => {
   const targets = new Set()
   for (const { slug, mission, question, evidence, followups } of records) {

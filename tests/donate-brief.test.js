@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { resolveTarget } from '../worker/donate/resolve.js'
+import { instructions } from '../worker/donate/handoff.js'
 import { refine } from '../worker/donate/brief.js'
 import { shipTarget } from '../worker/donate/ships.js'
 import { featured } from '../worker/donate/tasks.js'
@@ -45,4 +46,17 @@ test('the general deck keeps its separate builder question, other missions stay 
   const { task } = await shipTarget(history, slug, 'incident')
   assert.equal(refine(task), task)
   for (const other of featured) if (other !== original) assert.equal(refine(other), other)
+})
+
+test('a guest brief puts follow-up suggestions inside the private summary and preserves the filing format', async () => {
+  const url = new URL('https://everylostship.com/research/one')
+  const env = { localInstructions: (path) => readFileSync('public' + path, 'utf8') }
+  const response = await instructions(new Request(url), env, url, assert.ok)
+  const examples = [...(await response.text()).matchAll(/^    (\{.*\})$/gm)].map((m) => JSON.parse(m[1]))
+  const lead = examples.find((body) => body.outcome === 'lead')
+  const unresolved = examples.find((body) => body.outcome === 'unresolved')
+  assert.deepEqual(Object.keys(lead).sort(), ['locator', 'outcome', 'summary', 'url'])
+  assert.match(lead.summary, /^Finding: .+ Evidence: .+ Uncertainty: .+ Next question: .+\?$/)
+  assert.deepEqual(Object.keys(unresolved).sort(), ['outcome', 'summary'])
+  for (const { summary } of [lead, unresolved]) assert.match(summary, /^.{20,700}$/)
 })

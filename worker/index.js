@@ -9,6 +9,7 @@ import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
 import { journal } from './journal.js'
 import { welcome } from './welcome.js'
+import { homepage } from './homepage.js'
 import { stories } from './stories.js'
 import { atlasHeaders } from './atlas-headers.js'
 import { atlas, scopeWrites, assignmentArea } from './atlas.js'
@@ -1105,6 +1106,7 @@ export default {
         h.set('X-Robots-Tag','noindex, follow')
         h.set('Cross-Origin-Opener-Policy','same-origin-allow-popups')
       }
+      if (asset.pathname === '/index.html' && res.ok) return homepage(req, env, res, h)
       return new Response(req.method==='HEAD'?null:res.body, { status: res.status, headers: h })
     } catch (e) {
       if (e instanceof Invalid) return data({ error: e.message }, e.status)

@@ -65,13 +65,15 @@ async function run() {
       assert.equal(await page.locator('#foot a.link').getAttribute('href'), '/donate?target=' + target)
     }
     const p = await create(1366, 768)
-    await p.goto(base)
+    const original = await p.goto(base)
+    assert((await original.text()).includes('Where was Malmi bound?'))
+    assert(!requests.includes(base + '/api/donate/featured'))
     await p.waitForSelector('#feed a')
     await p.evaluate(() => document.querySelector('#chart').decode())
     assert.equal(await p.locator('#feed a[href^="/wrecks/"]').count(), 3)
     const latest = p.locator('#feed > a').first()
-    assert.equal(await latest.getAttribute('href'), '/wrecks/heathfield-1910-e840d1e83880#discoveries')
-    assert.match(await latest.innerText(), /19 September 1887/)
+    assert.equal(await latest.getAttribute('href'), '/wrecks/thistlemor-1909-9d812442a747#discoveries')
+    assert.match(await latest.innerText(), /nine.*Clement Busher/)
     assert.equal(await p.innerText('#mystery'), 'Where was Malmi bound?')
     assert.match(await p.innerText('.ask'), /Gdańsk.*Koverhar.*coke.*Gdynia.*Turku.*coal/i)
     assert.equal(await p.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
@@ -193,23 +195,17 @@ async function run() {
     await small.click('#splash a[href="/investigations/"]')
     await small.waitForSelector('#collection .entry')
     const review = await create(390, 844)
-    await review.route('**/api/donate/featured', (route) =>
-      route.fulfill({
-        json: {
-          current: {
-            slug: 'malmi-1979-10ff53a41266',
-            mission: 'voyage',
-            question: 'Where was Malmi bound?',
-            detail: 'A port record needs an independent check.',
-            region: 'Baltic',
-            year: 1979,
-            state: 'review',
-          },
-        },
-      }),
-    )
     await review.goto(base)
+    await review.fill('#term', 'Malmi')
+    await review.route(base + '/', async route => {
+      const html = (await (await route.fetch()).text())
+        .replace('Open question', 'Under review')
+        .replace('/donate?target=ship/malmi-1979-10ff53a41266/voyage', '/donate')
+      return route.fulfill({ body: html, contentType: 'text/html' })
+    })
+    await review.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
     await review.locator('#stage').filter({ hasText: 'Under review' }).waitFor()
+    assert.equal(await review.inputValue('#term'), 'Malmi')
     assert.equal(await review.locator('.assist > a').getAttribute('href'), '/donate')
     assert.equal(await review.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
     await review.close()

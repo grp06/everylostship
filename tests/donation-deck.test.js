@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { assigned, deckIds } from '../worker/donate/resolve.js'
 import { featured as tasks, tasks as allTasks } from '../worker/donate/tasks.js'
 
 test('guest deck asks one distinct question for each of the 13 original archive leads', () => {
@@ -51,5 +52,13 @@ test('guest scan assignments use the pinned pages without taking reading room ta
       task.source,
       'https://archive.org/download/HECCR1890/' + entry.scan.year + '.pdf#page=' + entry.scan.page,
     )
+  }
+})
+
+test('resolved rescue and shipyard questions stay out of new random assignments', () => {
+  const ids = JSON.parse(deckIds)
+  for (const slug of ['thistlemor-1909-9d812442a747', 'heathfield-1910-e840d1e83880']) {
+    assert(!ids.includes(slug))
+    assert.equal(assigned(slug).slug, slug)
   }
 })

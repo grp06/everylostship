@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
-const { existsSync } = require('node:fs')
+const { existsSync, readFileSync } = require('node:fs')
 const { chromium } = require('playwright-core')
 
 const port = process.env.FIRST_VISIT_TEST_PORT || '49387'
@@ -160,15 +160,34 @@ async function test() {
       assert(!headers.cookie && !headers.referer)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       const text = await panel.innerText()
-      assert(text.includes(report.summary))
+      assert(text.replace(/\s+/g, ' ').includes(report.summary))
       assert(text.includes('Awaiting review'))
       if (report.outcome === 'lead') {
-        assert(text.includes(report.locator) && text.includes(report.url))
-        assert.equal(await panel.locator('a').count(), 0)
+        assert(text.includes(report.locator))
+        if (new URL(report.url).hostname === 'www.nb.no') {
+          const source = panel.locator('a')
+          assert.equal(await source.getAttribute('href'), report.url)
+          assert.equal(await source.getAttribute('referrerpolicy'), 'no-referrer')
+          assert.match(await source.getAttribute('rel'), /noopener/)
+        } else {
+          assert(text.includes(report.url))
+          assert.equal(await panel.locator('a').count(), 0)
+        }
       }
+      await panel.getByRole('button', { name: 'Copy report' }).click()
+      const copied = await page.evaluate(() => window.copied)
+      for (const value of [task.name, task.question, report.summary, report.locator, report.url].filter(Boolean))
+        assert(copied.includes(value))
+      for (const value of [id, key, claimCode, request.ticket, secret]) assert(!copied.includes(value))
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        panel.getByRole('button', { name: 'Download report' }).click(),
+      ])
+      assert.equal(readFileSync(await download.path(), 'utf8'), copied)
+      await download.delete()
       await page.locator('#copy-link').click()
       await panel.waitFor({ state: 'hidden' })
-      await page.waitForFunction(() => window.copied)
+      await page.waitForFunction(url => window.copied === url, receipt)
       assert.equal(await page.evaluate(() => window.copied), receipt)
       checkPrivate(await page.content())
 
@@ -203,12 +222,24 @@ async function test() {
     assert(!(await desktop.content()).includes('private test clipping'))
 
     // An unreviewed lead pauses the featured question. It doesn't publish an answer.
-    await desktop.goto(origin)
-    await desktop.locator('.assist > a[href="/donate?target=ship/thistlemor-1909-9d812442a747/lead"]').waitFor()
+    const fresh = await desktop.goto(origin)
+    const html = await fresh.text()
+    assert(!html.includes('Where was Malmi bound?'))
+    assert(html.includes('href="/donate?target=ship/thistlemor-1909-9d812442a747/log"'))
+    await desktop.locator('.assist > a[href="/donate?target=ship/thistlemor-1909-9d812442a747/log"]').waitFor()
     assert.match(await desktop.innerText('#mystery'), /Arndale/)
-    assert.match(await desktop.innerText('#latest'), /19 September 1887/)
+    assert.match(await desktop.innerText('#latest'), /nine.*Clement Busher/)
     assert(!(await desktop.content()).includes('private test clipping'))
     console.log('PASS featured desktop prefill, live progress, private receipt and rotation after a lead')
+
+    // A longer follow-up question still fits before scrolling on a short phone.
+    const basic = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } })
+    await basic.goto(origin)
+    await basic.evaluate(() => document.fonts.ready)
+    const direct = basic.locator('.assist > a')
+    assert.equal(await direct.getAttribute('href'), '/donate?target=ship/thistlemor-1909-9d812442a747/log')
+    assert(await direct.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
+    await basic.close()
 
     const phone = await visit(390)
     await phone.goto(origin + '/wrecks/' + slug)

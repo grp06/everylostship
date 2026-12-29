@@ -41,16 +41,23 @@ export async function privateResult(b, t, helpers) {
   return data({ ...report, update: reviewUpdate(task, reviewed) })
 }
 
-export async function saveHere(b, owner, t, helpers) {
-  const { one, check, data } = helpers
-  await verifyTab(b, helpers)
+export async function claimReceipt(b, owner, t, helpers) {
+  const { one, check, data, digest } = helpers
+  check(!Object.hasOwn(b, 'keepReport') || typeof b.keepReport === 'boolean', 'Invalid report choice.')
+  const tab = Object.hasOwn(b, 'secret')
+  if (tab) await verifyTab(b, helpers)
+  else check(valid(b.id) && valid(b.claimCode), 'Check your receipt and code.')
+  // Only the first claim sets consent. Retrying an old request cannot restore
+  // access after the owner removes it, or drop access on a duplicate click.
   const saved = await one(
-    `UPDATE donation_runs SET owner=?,claimed=coalesce(claimed,?)
-     WHERE id=? AND submitted IS NOT NULL AND claim_until>? AND (owner IS NULL OR owner=?) RETURNING id`,
-    owner, t, b.id, t, owner,
+    `UPDATE donation_runs SET owner=?,claimed=coalesce(claimed,?),
+       keep_report=CASE WHEN owner IS NULL THEN ? ELSE keep_report END
+     WHERE id=? AND submitted IS NOT NULL AND claim_until>? AND (owner IS NULL OR owner=?)
+       ${tab ? '' : 'AND claim_hash=?'} RETURNING keep_report`,
+    owner, t, b.keepReport ? 1 : 0, b.id, t, owner, ...(tab ? [] : [await digest(b.claimCode)]),
   )
-  check(saved, 'This receipt has expired or was already saved.', 403)
-  return data({ claimed: true })
+  check(saved, tab ? 'This receipt has expired or was already saved.' : 'This code is invalid, expired or already used.', 403)
+  return data({ claimed: true, ...(saved.keep_report ? { keepReport: true } : {}) })
 }
 
 export async function instructions(req, env, u, check) {
