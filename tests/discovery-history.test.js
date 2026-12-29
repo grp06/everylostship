@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { catalog } from '../worker/catalog.js'
+import { shipDiscovery } from '../worker/discovery/state.js'
 import { discoveryHistory } from '../worker/discovery/history.js'
 import { database } from './local.js'
 
@@ -67,4 +68,20 @@ test('the ship page explains the launch date while keeping other questions and o
   const legacy = await (await get('', '?mission=lead')).text()
   assert.match(legacy, /id="research".*id="discoveries"/s)
   assert.equal(legacy.match(/id="research"/g).length, 1)
+})
+
+test('the rescue answer stands while unanswered follow-ups take priority on Thistlemor', async () => {
+  const slug = 'thistlemor-1909-9d812442a747'
+  const ship = 'ship/' + slug + '/'
+  const states = new Map([[ship + 'lead', 'evidence'], [ship + 'log', 'review']])
+  const discovery = await shipDiscovery({}, slug, undefined, states)
+  assert.equal(discovery.state, 'resolved')
+  const html = discoveryHistory(discovery, String, (url, label) => label, (url, label) => url + ' ' + label)
+  assert(html.includes(discovery.answer))
+  assert(!html.includes(ship + 'lead'))
+  for (const open of ['busher', 'minto']) {
+    assert(html.includes('/donate?target=' + ship + open))
+    assert(html.indexOf(ship + open) < html.indexOf(ship + 'log'))
+  }
+  assert.match(html, /\/log .*Under review.*Check independently/)
 })

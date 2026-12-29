@@ -216,8 +216,78 @@ handoff.onclick = async () => {
 
 receipts.hidden = false
 
+// Only request the notes after an explicit click. Discard them on hide,
+// including any response still in flight when the donor closed the panel.
+function reportControls({ id, name, day, outcome }, signal) {
+  const controls = byId('saved-controls').content.firstElementChild.cloneNode(true)
+  const toggle = controls.querySelector('.view-report')
+  const body = toggle.nextElementSibling
+  const panel = controls.querySelector('.saved-report')
+  const forget = controls.querySelector('.forget')
+  const remove = forget.querySelector('button')
+  const message = forget.querySelector('[role=status]')
+  let version = 0
+
+  async function post(action) {
+    const res = await fetch('/api/donate/' + action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      redirect: 'error',
+      body: JSON.stringify({ id }),
+      signal,
+    })
+    if (!res.ok) throw Error()
+    return res.json()
+  }
+
+  toggle.onclick = async () => {
+    const current = ++version
+    body.hidden = !body.hidden
+    toggle.setAttribute('aria-expanded', String(!body.hidden))
+    toggle.textContent = body.hidden ? 'View private report' : 'Hide private report'
+    if (body.hidden) {
+      panel.replaceChildren()
+      forget.open = false
+      return
+    }
+    panel.textContent = 'Loading report…'
+    try {
+      const result = await post('saved')
+      if (signal.aborted || current !== version) return
+      if (!result.summary || result.outcome !== outcome) throw Error()
+      renderPrivateReport(panel, result, { name, question: result.question, day })
+      if (result.question) {
+        const question = document.createElement('p')
+        question.textContent = result.question
+        panel.prepend(question)
+      }
+    } catch {
+      if (!signal.aborted && current === version) panel.textContent = 'Couldn’t load this report. Reopen My receipts to try again.'
+    }
+  }
+
+  remove.onclick = async () => {
+    remove.disabled = toggle.disabled = true
+    message.textContent = 'Removing access…'
+    try {
+      const result = await post('forget')
+      if (signal.aborted) return
+      if (!result.forgotten) throw Error()
+      ++version
+      controls.textContent = 'Private report removed from your account.'
+      controls.tabIndex = -1
+      controls.focus()
+    } catch {
+      if (signal.aborted) return
+      remove.disabled = toggle.disabled = false
+      message.textContent = 'Couldn’t confirm removal. Reopen My receipts to check.'
+    }
+  }
+  return controls
+}
+
 let request
-async function showMine() {
+async function showMine(page = 0) {
   if (!mine.open) mine.showModal()
   request?.abort()
   request = new AbortController()
@@ -228,7 +298,7 @@ async function showMine() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       redirect: 'error',
-      body: '{}',
+      body: page ? JSON.stringify({ page }) : '{}',
       signal,
     })
     if (signal.aborted) return
@@ -249,10 +319,10 @@ async function showMine() {
       return
     }
     if (!res.ok) throw Error()
-    const { receipts } = await res.json()
+    const { receipts, more } = await res.json()
     if (signal.aborted) return
     entries.textContent = receipts.length
-      ? 'Recent claims'
+      ? (page ? 'Past claims' : 'Recent claims')
       : 'No claimed receipts yet. Open a receipt from your agent to claim it with your private code.'
     const list = document.createElement('ul')
     for (const item of receipts) {
@@ -261,14 +331,24 @@ async function showMine() {
       link.href = '/donate/receipt/' + item.id
       link.textContent = item.name
       li.append(link, ' · ', item.day, ' · ', item.impact || (item.outcome === 'lead' ? 'Lead submitted' : 'Still open'))
+      if (item.keepReport) li.append(reportControls(item, signal))
       list.append(li)
     }
     entries.append(list)
+    for (const [label, next] of [['Newer receipts', page - 1], ['Older receipts', more ? page + 1 : -1]]) {
+      if (next < 0) continue
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'view-report'
+      button.textContent = label
+      button.onclick = () => showMine(next)
+      entries.append(button)
+    }
   } catch {
     if (!signal.aborted) entries.textContent = 'Couldn’t load receipts. Close this window and try again.'
   }
 }
-receipts.onclick = showMine
+receipts.onclick = () => showMine()
 mine.onclose = () => {
   request?.abort()
   entries.replaceChildren()

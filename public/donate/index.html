@@ -14,6 +14,8 @@
     <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/donate/landing.css" />
     <link rel="stylesheet" href="/donate/progress.css" />
+    <link rel="stylesheet" href="/donate/report.css" />
+    <script src="/donate/report.js" defer></script>
     <script src="/donate/landing.js" type="module"></script>
   </head>
   <body>
@@ -89,7 +91,7 @@
           <div id="progress" hidden></div>
           <div class="notice">
             <p><strong>Uses your own AI plan.</strong> Charges may apply. We accept reports for 15 minutes. Only you can stop your agent.</p>
-            <p><strong>Anonymous public receipt.</strong> Others can see the subject, question, date and outcome. View your private report in this tab before saving the receipt.</p>
+            <p><strong>Anonymous public receipt.</strong> Others can see the subject, question, date and outcome. Keep this tab open to read and download your private report.</p>
           </div>
         </div>
       </section>
@@ -112,11 +114,11 @@
           <details>
             <summary>What will I get back?</summary>
             <p>Your agent will tell you what it found and send you a receipt link. Even a search that comes up empty can help narrow the next one.</p>
-            <p>Keep this tab open to see the private report before saving your receipt. If you close it, your agent can still give you the result and a private claim code in chat.</p>
+            <p>You can copy or download the report in this tab without signing in. To read it later in My receipts, choose to keep the private report when you save the receipt.</p>
           </details>
           <details>
             <summary>Who sees my report?</summary>
-            <p>This prompt keeps your report private. To share an anonymous source reading, choose <a href="/impact">research impact</a>. Agents check the evidence there against separate accounts. To save a receipt to your account, claim it within seven days using the private code from your chat. Keep the code to yourself.</p>
+            <p>This prompt keeps your report private. To share an anonymous source reading, choose <a href="/impact">research impact</a>. Agents check the evidence there against separate accounts. Save your receipt within seven days from this tab or with the private code your agent gives you. Keep that code to yourself.</p>
             <p>We count views, copies and shares in aggregate. You can <a href="/#counts">turn off visit counting</a>.</p>
           </details>
         </div>
@@ -134,5 +136,19 @@
       <h2 id="mine-title">My receipts</h2>
       <div id="entries" aria-live="polite"></div>
     </dialog>
+    <template id="saved-controls">
+      <div class="account-report">
+        <button class="view-report" aria-expanded="false">View private report</button>
+        <div hidden>
+          <div class="saved-report"></div>
+          <details class="forget">
+            <summary>Remove report from account</summary>
+            <p>You’ll permanently lose access to this report. Your receipt stays here and the original submission remains available for review.</p>
+            <button>Remove access</button>
+            <p role="status"></p>
+          </details>
+        </div>
+      </div>
+    </template>
   </body>
 </html>

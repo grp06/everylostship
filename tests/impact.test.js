@@ -219,7 +219,7 @@ test('private assignments skip the scan backlog, legacy receipts and selectors s
   const { call } = setup(t)
   const ids = JSON.parse(deckIds)
   assert.equal(ships.size, 804)
-  assert.equal(ids.length, 815)
+  assert.equal(ids.length, ships.size + 9)
   assert(ids.every((id) => assigned(id) && !assigned(id).question.includes('Lloyd’s')))
   assert(assigned('andania-1918-7d9dc7b8ee18').question.includes('Lloyd’s'))
   for (const path of [

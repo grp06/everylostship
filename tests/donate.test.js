@@ -481,7 +481,8 @@ test('an open question rotates on a lead, returns after dismissal and stays unde
     assert.equal(current.slug, slug)
     assert.equal(current.mission, mission)
     assert.equal(current.state, featuredState)
-    assert.equal(latest.slug, 'heathfield-1910-e840d1e83880')
+    assert.equal(latest.slug, next)
+    assert.equal(latest.state, 'resolved')
     assert.equal(discovery.state, state)
     assert(!discovery.answer)
     const visible = JSON.stringify({ current, latest, discovery })
@@ -505,16 +506,48 @@ test('an open question rotates on a lead, returns after dismissal and stays unde
   await submit(unresolved)
   await checkState('open', malmi, 'voyage')
   const first = await submit(lead)
-  await checkState('evidence', next, 'lead')
+  await checkState('evidence', next, 'log')
   await review(first, 'dismiss')
   await checkState('open', malmi, 'voyage')
   const second = await submit(lead)
   await review(second, 'retain')
-  await checkState('review', next, 'lead')
-  await submit(lead, 'ship/' + next + '/lead')
+  await checkState('review', next, 'log')
+  await submit(lead, 'ship/' + next + '/log')
   await checkState('review', 'heathfield-1910-e840d1e83880', 'length')
   await submit(lead, 'ship/heathfield-1910-e840d1e83880/length')
+  for (const id of ['busher', 'minto']) {
+    await checkState('review', next, id)
+    await submit(lead, 'ship/' + next + '/' + id)
+  }
   await checkState('review', malmi, 'voyage', 'review')
+})
+
+test('Thistlemor rescue receipts still show their original question alongside the reviewed count', async (t) => {
+  const { db, get, post, finish } = setup(t)
+  const slug = 'thistlemor-1909-9d812442a747'
+  const target = 'ship/' + slug + '/lead'
+  assert.equal((await post('start', { target })).status, 410)
+  assert.equal((await get(origin + '/research/' + target)).status, 410)
+  const { discovery } = await (await get(origin + '/api/donate/preview?target=' + target)).json()
+  assert.equal(discovery.state, 'resolved')
+  assert.deepEqual(discovery.followups.map(f => f.id), ['log', 'busher', 'minto'])
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+
+  const archived = { id: target, slug, name: 'Thistlemor', year: 1909, profile: '/wrecks/' + slug,
+    question: 'How many people did Arndale rescue?' }
+  for (const [task, question] of [
+    [slug, 'How many people did Arndale take aboard alive from Thistlemor?'],
+    [JSON.stringify(archived), archived.question],
+  ]) {
+    const { id } = await finish()
+    db.prepare('UPDATE donation_runs SET task=? WHERE id=?').run(task, id)
+    const html = await (await get(origin + '/donate/receipt/' + id)).text()
+    assert(html.includes(question))
+    assert(html.includes(discovery.answer))
+    assert(html.includes('/wrecks/' + slug + '#discoveries'))
+    assert(html.includes('/donate?target=ship/' + slug + '/log'))
+    assert(!html.includes(lead.summary))
+  }
 })
 
 test('a resolved launch question can be read but only a chosen follow-up can start', async (t) => {
@@ -637,4 +670,63 @@ test('only the original tab and the saved receipt owner see private review decis
     assert.equal(await (await get(receipt)).text(), publicPage)
     assert(!publicPage.includes(update))
   }
+})
+
+test('only the first claim can opt in to report access and removal survives retries', async (t) => {
+  const { post, start, finish, file, account, db, get } = setup(t)
+  const owner = await account(1)
+  const other = await account(2)
+  const ordinary = await finish()
+  await rejected(post('claim', { ...ordinary, keepReport: 'yes' }, owner))
+  assert((await post('claim', ordinary, owner)).ok)
+  assert((await post('claim', { ...ordinary, keepReport: true }, owner)).ok)
+  await rejected(post('saved', { id: ordinary.id }, owner))
+  const { secret, ticket } = browserTicket()
+  const { key } = await start({ ticket })
+  const { receipt, claimCode } = await (await file(key)).json()
+  const tab = { id: receipt.split('/').at(-1), secret }
+  for (const claim of [tab, await finish()]) {
+    const { id } = claim
+    const opt = { ...claim, keepReport: true }
+    assert.equal((await (await post('claim', opt, owner)).json()).keepReport, true)
+    assert((await post('claim', claim, owner)).ok)
+    await rejected(post('saved', { id }, other))
+    await rejected(post('saved', { id }, { origin }))
+    await rejected(post('saved', { id }, { ...owner, origin: 'https://example.org' }))
+    await rejected(post('forget', { id }, other))
+    const list = await (await post('mine', {}, owner)).json()
+    assert.equal(list.receipts.find(r => r.id === id).keepReport, true)
+    assert(!JSON.stringify(list).includes(lead.summary))
+    const res = await post('saved', { id }, owner)
+    assert.match(res.headers.get('cache-control'), /no-store/)
+    const report = await res.json()
+    assert(report.question && report.summary === lead.summary && report.url === lead.url)
+    for (const value of [secret, ticket, claimCode, key]) assert(!JSON.stringify(report).includes(value))
+    assert(!(await (await get(origin + '/donate/receipt/' + id)).text()).includes(lead.summary))
+    assert((await post('forget', { id }, owner)).ok)
+    assert((await post('claim', opt, owner)).ok)
+    await rejected(post('saved', { id }, owner))
+    assert.equal(db.prepare('SELECT summary FROM donation_runs WHERE id=?').get(id).summary, lead.summary)
+  }
+  await rejected(post('result', tab, { origin }))
+})
+
+test('owners can reach and remove a private report beyond the first 50 receipts', async (t) => {
+  const { finish, account, post, db } = setup(t)
+  const owner = await account(1)
+  const claim = await finish()
+  assert((await post('claim', { ...claim, keepReport: true }, owner)).ok)
+  db.exec(`WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i < 50)
+    INSERT INTO donation_runs(id,proof,task,started,expires,submitted,outcome,owner)
+    SELECT lower(hex(randomblob(16))),hex(randomblob(32)),task,started,expires,submitted+i,outcome,owner
+    FROM donation_runs CROSS JOIN seq`)
+  const first = await (await post('mine', {}, owner)).json()
+  assert.equal(first.receipts.length, 50)
+  assert(first.more)
+  const second = await (await post('mine', { page: 1 }, owner)).json()
+  assert(!second.more)
+  assert.deepEqual(second.receipts.map(r => [r.id, r.keepReport]), [[claim.id, true]])
+  await rejected(post('mine', { page: -1 }, owner))
+  assert((await post('forget', { id: claim.id }, owner)).ok)
+  await rejected(post('saved', { id: claim.id }, owner))
 })

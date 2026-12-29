@@ -119,48 +119,19 @@ async function search() {
   link(results, 'Search all ship records →', '/wrecks' + query)
 }
 
-// The server chooses the next question. If it can't be reached, the static
-// homepage still links to a known ship and the last published discovery.
-async function featured() {
-  const { current, latest } = await read('/api/donate/featured')
-  const discovery = $('latest')
-  const validId = (value) => typeof value === 'string' && /^[a-z0-9-]+$/.test(value)
-  if (latest?.answer && latest.question && latest.name && validId(latest.slug)) {
-    discovery.href = '/wrecks/' + latest.slug + '#discoveries'
-    discovery.querySelector('small').textContent = latest.name + ' · Resolved'
-    discovery.querySelector('h3').textContent = latest.question
-    discovery.querySelector('p').textContent = latest.answer
-  }
-
-  const source = document.querySelector('.ask .source')
-  const help = document.querySelector('.assist a')
-  const labels = { open: 'Open question', evidence: 'Evidence found', review: 'Under review' }
-  if (current === null) {
-    $('stage').textContent = 'Help with research'
-    $('mystery').textContent = 'What can you find in the archives?'
-    $('clues').textContent = 'Choose a ship on the map or let us suggest a question for your agent.'
-    source.href = '/atlas.html'
-    source.textContent = 'Explore the map →'
-  } else {
-    if (!current?.question || !current.detail || !Object.hasOwn(labels, current.state)) return
-    if (!validId(current.slug) || !validId(current.mission)) return
-    const place = [current.region, current.year].filter(Boolean).join(' · ')
-    $('stage').textContent = [labels[current.state], place].filter(Boolean).join('\u00a0 / \u00a0')
-    $('mystery').textContent = current.question
-    $('clues').textContent = current.detail
-    const anchor = current.slug === 'malmi-1979-10ff53a41266' ? '#study' : current.mission === 'length' ? '#discoveries' : '#research'
-    source.href = '/wrecks/' + current.slug + anchor
-    source.textContent = 'Compare the records →'
-    if (current.state === 'open') {
-      help.href = '/donate?target=ship/' + current.slug + '/' + current.mission
-      help.textContent = 'Help check this with AI →'
-      return
+// Only a back/forward cache restore skips the server’s choice of question.
+// Refresh just these cards so a returning guest keeps their search and scroll.
+window.addEventListener('pageshow', async (event) => {
+  if (!event.persisted) return
+  try {
+    const response = await fetch(location.pathname, { cache: 'no-store', credentials: 'omit' })
+    if (!response.ok) return
+    const fresh = new DOMParser().parseFromString(await response.text(), 'text/html')
+    for (const selector of ['.ask', '#latest']) {
+      const card = fresh.querySelector(selector)
+      if (card) document.querySelector(selector).replaceWith(card)
     }
+  } catch {
+    // Keep the cached cards during a temporary outage.
   }
-  help.href = '/donate'
-  help.textContent = 'Try another question →'
-}
-featured().catch(() => {})
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) featured().catch(() => {})
 })

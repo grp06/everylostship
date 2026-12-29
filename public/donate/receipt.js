@@ -1,9 +1,10 @@
 const get = (id) => document.getElementById(id)
-const { id, outcome } = document.querySelector('article').dataset
+const { id, outcome, name } = document.querySelector('article').dataset
 const url = location.origin + '/donate/receipt/' + id
 const claim = get('claim')
 const form = get('claim-form')
 const code = get('claim-code')
+const keepReport = get('keep-report')
 const status = get('claim-status')
 const login = get('login')
 const retry = get('retry')
@@ -25,6 +26,7 @@ function tabSecret() {
 }
 
 function manualClaim() {
+  keepReport.checked = false
   get('manual-code').hidden = code.disabled = false
   useCode.hidden = true
   summary.textContent = 'Save this receipt'
@@ -36,13 +38,13 @@ if (tabSecret()) {
   get('thanks').textContent = 'You helped investigate'
   get('thanks').hidden = false
   summary.textContent = 'Save without a code'
-  if (!document.querySelector('[data-impact]')) {
+  if (!document.querySelector('[data-impact], [data-answered]')) {
     const lead = outcome === 'lead'
     document.querySelector('.result h2').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
     document.querySelector('.result p').remove()
   }
   document.querySelector('.controls a').textContent = 'Help another ship →'
-  help.textContent = 'Sign in within seven days to save this anonymous receipt. Read the private report first. Saving ends access to the report in this tab.'
+  help.textContent = 'Sign in within seven days to save this receipt. You can also keep the private report. The public link stays anonymous.'
   get('manual-code').hidden = code.disabled = true
   useCode.hidden = false
   removeReport = offerReport()
@@ -132,7 +134,10 @@ function offerReport() {
   const panel = document.createElement('div')
   panel.id = 'private-report'
   panel.setAttribute('role', 'status')
-  document.querySelector('.result').append(toggle, panel)
+  document.querySelector('.receipt-date').append(toggle)
+  const section = document.querySelector('.result')
+  section.prepend(panel)
+  if (!section.hasAttribute('data-impact')) section.append(document.querySelector('.stub > .profile'))
   let version = 0
 
   function close() {
@@ -141,12 +146,6 @@ function offerReport() {
     panel.replaceChildren()
     toggle.setAttribute('aria-expanded', 'false')
     toggle.textContent = 'View private report'
-  }
-
-  function line(tag, value) {
-    const row = document.createElement(tag)
-    row.textContent = value
-    panel.append(row)
   }
 
   async function show() {
@@ -161,20 +160,11 @@ function offerReport() {
       const result = await post('result', { id, secret }, 'omit')
       if (current !== version || panel.hidden) return
       if (tabSecret() !== secret || result.outcome !== outcome || !result.summary) throw Error()
-      panel.replaceChildren()
-      line('small', 'Private · Unverified agent notes')
-      line('p', result.summary)
-      if (result.update) {
-        line('strong', 'Review update')
-        line('p', result.update)
-      }
-      if (result.locator) {
-        line('strong', 'Where to look')
-        line('p', result.locator)
-      }
-      // Submitted URLs are untrusted. Let the donor inspect and copy the
-      // original citation without turning it into an endorsed link.
-      if (result.url) line('code', result.url)
+      renderPrivateReport(panel, result, {
+        name,
+        question: document.querySelector('.question').textContent,
+        day: document.querySelector('.receipt-date time').dateTime,
+      })
     } catch (error) {
       if (current !== version) return
       panel.textContent = error.status === 429
@@ -201,7 +191,7 @@ function offerReport() {
   }
 }
 
-function showSaved() {
+function showSaved(receipt) {
   removeReport?.()
   try {
     sessionStorage.removeItem(storageKey)
@@ -213,7 +203,7 @@ function showSaved() {
   form.hidden = true
   code.value = ''
   saved.hidden = false
-  status.textContent = 'Saved to your account.'
+  status.textContent = receipt.keepReport ? 'Receipt and private report saved to your account.' : 'Receipt saved to your account.'
 }
 
 function failed(error) {
@@ -252,7 +242,8 @@ async function checkAccount() {
   try {
     const { receipts } = await post('mine', {})
     if (revision !== current) return
-    if (receipts.some((r) => r.id === id)) return showSaved()
+    const receipt = receipts.find((r) => r.id === id)
+    if (receipt) return showSaved(receipt)
     status.textContent = ''
     form.hidden = false
   } catch (error) {
@@ -273,6 +264,7 @@ window.addEventListener('message', (e) => {
 })
 function reset() {
   ++revision
+  keepReport.checked = false
   code.value = ''
   login.replaceChildren()
   form.hidden = saved.hidden = retry.hidden = true
@@ -290,7 +282,7 @@ form.onsubmit = async (e) => {
   const submit = get('save-here')
   if (submit.disabled || form.hidden) return
   const current = revision
-  submit.disabled = true
+  submit.disabled = keepReport.disabled = true
   status.textContent = 'Saving…'
   try {
     const secret = code.disabled && tabSecret()
@@ -299,14 +291,16 @@ form.onsubmit = async (e) => {
       status.textContent = 'This tab lost its connection to the search. Enter the private code from your agent.'
       return
     }
-    const result = await post('claim', secret ? { id, secret } : { id, claimCode: code.value.trim() })
+    const body = secret ? { id, secret } : { id, claimCode: code.value.trim() }
+    if (keepReport.checked) body.keepReport = true
+    const result = await post('claim', body)
     if (!result.claimed) throw Error()
     // The donor may have closed the save form while the claim was in flight.
-    // A successful save still ends private access.
-    showSaved()
+    // A successful save always ends guest access in this tab.
+    showSaved(result)
   } catch (error) {
     if (current === revision) failed(error)
   } finally {
-    submit.disabled = false
+    submit.disabled = keepReport.disabled = false
   }
 }

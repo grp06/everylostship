@@ -51,6 +51,8 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
   <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/campaign.css">
   <link rel="stylesheet" href="/donate/receipt.css">
+  <link rel="stylesheet" href="/donate/report.css">
+  <script defer src="/donate/report.js"></script>
   <script type="module" src="/donate/receipt.js"></script>
   ${impact?.active ? '<script type="module" src="/impact-withdraw.js"></script>' : ''}
 </head>
@@ -67,18 +69,18 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
     </nav>
   </header>
   <main>
-    <article data-id="${escape(id)}" data-outcome="${lead ? 'lead' : 'unresolved'}">
+    <article data-id="${escape(id)}" data-outcome="${lead ? 'lead' : 'unresolved'}" data-name="${name}">
       <div class="chart" aria-hidden="true">
         <div class="sail"><img src="/atlas/boat.webp" width="320" height="320" alt=""><div class="wake"><i></i><i></i><i></i><i></i></div></div>
         <div class="gulls"><i></i><i></i><i></i></div>
       </div>
       <div class="stub">
-        <div class="receipt-date">Research receipt <time datetime="${escape(day)}">${date}</time></div>
+        <div class="receipt-date"><span>Research receipt</span> <time datetime="${escape(day)}">${date}</time></div>
         <h1><small id="thanks" hidden></small>${name}${year ? ' <span>' + year + '</span>' : ''}</h1>
         <p class="question">${question}</p>
         <a class="profile" href="${escape(profile)}">${link} →</a>
       </div>
-      <div class="stub result"${task.reading ? ' data-impact' : ''}>
+      <div class="stub result"${task.reading ? ' data-impact' : ''}${answer ? ' data-answered' : ''}>
         <h2>${status}</h2>
         <p>${escape(description)}</p>
         ${task.reading ? '<a class="profile" href="/impact?ship=' + escape(task.slug) + '">Follow the evidence →</a>' : ''}
@@ -117,6 +119,11 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
           <label for="claim-code">Private claim code</label>
           <input id="claim-code" type="password" required maxlength="32" autocomplete="off" spellcheck="false">
         </div>
+        <label class="keep" for="keep-report">
+          <input id="keep-report" type="checkbox" autocomplete="off" aria-describedby="keep-help">
+          <span>Keep the private report in My receipts</span>
+        </label>
+        <p id="keep-help">Saving ends guest access in this tab. Check this box to reopen the report later. You can remove it from your account anytime. The archive keeps the original for review.</p>
         <button id="save-here" type="submit" class="solid">Save to my receipts</button>
         <button id="use-code" type="button" hidden>Use a private code instead</button>
       </form>

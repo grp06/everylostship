@@ -9,6 +9,7 @@ import { database } from './local.js'
 
 const history = { localHistory: (path) => JSON.parse(readFileSync('public' + path)) }
 const heathfield = 'heathfield-1910-e840d1e83880'
+const thistlemor = 'thistlemor-1909-9d812442a747'
 const malmi = 'malmi-1979-10ff53a41266'
 
 test('an explicit ship mission preserves the exact question, source and extended search', async () => {
@@ -31,7 +32,9 @@ test('an explicit ship mission preserves the exact question, source and extended
 })
 
 test('featured titles and clues carry over from the homepage into each new assignment', async () => {
-  for (const [slug, id] of [[malmi, 'voyage'], ['thistlemor-1909-9d812442a747', 'lead'], [heathfield, 'length']]) {
+  for (const [slug, id] of [
+    [malmi, 'voyage'], [thistlemor, 'log'], [heathfield, 'length'], [thistlemor, 'busher'], [thistlemor, 'minto'],
+  ]) {
     const { question, detail } = featuredMission(slug, id)
     const { task } = await shipTarget(history, slug, id)
     assert.equal(task.question, question)

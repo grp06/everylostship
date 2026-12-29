@@ -84,23 +84,87 @@ test('homepage leads to a single search and random open cases land on ships', as
   }
 })
 
-test('the homepage offers the Malmi voyage question while the featured request loads', () => {
-  const html = readFileSync('public/index.html', 'utf8')
+const home = readFileSync('public/index.html', 'utf8')
+async function render(DB, path = '/', method = 'GET', LIMIT) {
+  const ASSETS = {
+    fetch: () => new Response(home, {
+      headers: { 'Content-Type': 'text/html', ETag: 'static', 'Content-Length': String(Buffer.byteLength(home)) },
+    }),
+  }
+  const response = await worker.fetch(new Request(origin + path, { method }), { DB, ASSETS, LIMIT })
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('etag'), null)
+  assert.equal(response.headers.get('content-length'), null)
+  assert.match(response.headers.get('cache-control'), /no-cache/)
+  return response.text()
+}
+
+test('the first HTML already links to an open question, never a stale guest assignment', async (t) => {
+  const DB = database()
+  t.after(() => DB.db.close())
   const slug = 'malmi-1979-10ff53a41266'
-  const featured = html.match(/<section [^>]*aria-labelledby="mystery"[^>]*>([\s\S]+?)<\/section>/)[1]
-  assert(featured.includes('href="/wrecks/' + slug + '#study"'))
-  assert(featured.includes('href="/donate?target=ship/' + slug + '/voyage"'))
-  assert(!featured.includes('heathfield'))
-  for (const port of ['Gdańsk', 'Koverhar', 'Gdynia', 'Turku']) assert(featured.includes(port))
+  const initial = await render(DB)
+  assert(initial.includes('href="/wrecks/' + slug + '#study"'))
+  assert(initial.includes('href="/donate?target=ship/' + slug + '/voyage"'))
+  for (const port of ['Gdańsk', 'Koverhar', 'Gdynia', 'Turku']) assert(initial.includes(port))
+  const submitted = DB.db.prepare(
+    `INSERT INTO donation_runs(id, proof, task, started, expires, submitted, outcome, summary, reviewed)
+      VALUES (?, ?, ?, 0, 2, 1, 'lead', 'Private note', 'retain')`,
+  )
+  const pause = (id) => submitted.run(id, id, JSON.stringify({ id }))
+  pause('ship/' + slug + '/voyage')
+  for (const path of ['/', '/index.html']) {
+    const html = await render(DB, path)
+    assert(!html.includes(slug))
+    assert(!html.includes('Private note'))
+    assert(html.includes('href="/donate?target=ship/thistlemor-1909-9d812442a747/log"'))
+    assert(html.includes('href="/wrecks/thistlemor-1909-9d812442a747#discoveries"'))
+  }
+  // Simulate all remaining questions awaiting review.
+  for (let i = 0; i < 10; i++) {
+    const html = await render(DB)
+    const next = html.match(/href="\/donate\?target=(ship\/[^"]+)"/)
+    if (!next) break
+    pause(next[1])
+  }
+  const review = await render(DB)
+  assert.match(review, /Under review/)
+  assert(!review.includes('/donate?target='))
+  assert(review.includes('href="/donate">Try another question'))
 })
 
-test('the homepage leads with the resolved launch and two archive findings before scripts run', () => {
-  const html = readFileSync('public/index.html', 'utf8')
-  const feed = html.split('<div id="feed">')[1].split('</div>')[0]
+test('without a guest queue the map, guest link and checked finding remain available', async () => {
+  const DB = {
+    prepare() {
+      throw Error('Queue offline')
+    },
+  }
+  assert.equal(await render(DB, '/', 'HEAD'), '')
+  for (const html of [home, await render(DB)]) {
+    assert(!html.includes('/donate?target='))
+    assert(html.includes('href="/donate">Try a question with AI'))
+    assert(html.includes('href="/atlas.html">Explore the map'))
+    assert.match(html, /Thistlemor · Resolved/)
+  }
+})
+
+test('a read limit preserves the homepage without touching the guest queue', async (t) => {
+  const DB = database()
+  t.after(() => DB.db.close())
+  const query = t.mock.method(DB, 'prepare')
+  const html = await render(DB, '/', 'GET', { limit: async () => ({ success: false }) })
+  assert.equal(query.mock.callCount(), 0)
+  assert(!html.includes('/donate?target='))
+  assert(html.includes('href="/donate">Try a question with AI'))
+  assert.match(html, /Thistlemor · Resolved/)
+})
+
+test('the homepage leads with the resolved rescue count and two archive findings before scripts run', async () => {
+  const feed = (await render()).split('<div id="feed">')[1].split('</div>')[0]
   assert.equal(feed.match(/<a /g).length, 3)
-  assert.match(feed.trim(), /^<a id="latest" href="\/wrecks\/heathfield-1910-e840d1e83880#discoveries">/)
-  assert.match(feed, /Heathfield · Resolved/)
-  assert.match(feed, /19 September 1887/)
+  assert.match(feed.trim(), /^<a id="latest" href="\/wrecks\/thistlemor-1909-9d812442a747#discoveries">/)
+  assert.match(feed, /Thistlemor · Resolved/)
+  assert.match(feed, /nine.*Clement Busher/)
   const archive = examples.filter((item) => ['Revi', 'Yellowstone'].includes(item.name))
   assert.equal(archive.length, 2)
   for (const { href, title } of archive) {

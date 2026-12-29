@@ -1,5 +1,14 @@
 import { records } from './records.js'
 
+const thistlemor = 'thistlemor-1909-9d812442a747'
+
+// Use the same question on the homepage, the ship record and the assignment.
+function featureFollowup(slug, mission, region, detail) {
+  const { name, year, followups } = records.find(r => r.slug === slug)
+  const { question } = followups.find(f => f.id === mission)
+  return { slug, name, year, region, mission, question, detail }
+}
+
 // Queue order is editorial. A submitted lead can pause a question, never
 // supply public text or settle a question. Only checked records do that.
 const queue = [
@@ -8,21 +17,20 @@ const queue = [
     mission: 'voyage', question: 'Where was Malmi bound?',
     detail: 'Lloyd’s lists Gdańsk to Koverhar with coke. Sweden’s marine agency lists Gdynia to Turku with coal. Can a port record settle it?',
   },
-  {
-    slug: 'thistlemor-1909-9d812442a747', name: 'Thistlemor', year: 1909, region: 'Bristol Channel',
-    mission: 'lead', question: 'How many people did Arndale rescue?',
-    detail: 'The inquiry records nine survivors from Thistlemor. Another record lists eight. Can a ship’s log explain the difference?',
-  },
-  {
-    slug: 'heathfield-1910-e840d1e83880', name: 'Heathfield', year: 1910, region: 'North Sea',
-    mission: 'length', question: 'How long was Heathfield?',
-    detail: 'The launch notice says 290 feet. The inquiry gives 283.3 feet. Can a survey explain how each length was measured?',
-  },
+  featureFollowup(thistlemor, 'log', 'Bristol Channel',
+    'The inquiry names nine survivors from Thistlemor. The UK Hydrographic Office lists eight. Can the captain’s account explain why?'),
+  featureFollowup('heathfield-1910-e840d1e83880', 'length', 'North Sea',
+    'The launch notice says 290 feet. The inquiry gives 283.3 feet. Can a survey explain how each length was measured?'),
+  featureFollowup(thistlemor, 'busher', 'Bristol Channel',
+    'A jury praised Busher for swimming with a line during the Thistlemor rescue. Did a lifesaving society honour him too?'),
+  featureFollowup(thistlemor, 'minto', 'Bristol Channel',
+    'Andrew Minto survived the sinking of Thistlemor. Can a later crew list tell us what happened to him?'),
 ]
 export const featuredMission = (slug, mission) => queue.find(q => q.slug === slug && q.mission === mission)
 const target = ({ slug, mission }) => 'ship/' + slug + '/' + mission
 const published = new Map(records.map(r => [target(r), { ...r, state: 'resolved' }]))
-export const resolution = id => published.get(id)
+// The original deck asked the very same rescue question under the bare ship ID.
+export const resolution = id => published.get(id === thistlemor ? 'ship/' + id + '/lead' : id)
 
 export function followup(slug, mission) {
   for (const record of records) {

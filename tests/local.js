@@ -32,6 +32,8 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/expeditions.sql', 'utf8'))
   db.exec(readFileSync('worker/evidence-review.sql', 'utf8'))
   db.exec(readFileSync('worker/donate/schema.sql', 'utf8'))
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('donation_runs') WHERE name='keep_report'").get())
+    db.exec(readFileSync('worker/donate/retention.sql', 'utf8'))
   db.exec(readFileSync('worker/impact/schema.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
@@ -99,12 +101,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)
     if (
-      url.pathname !== '/' &&
-      (!url.pathname.includes('.') ||
-        url.pathname.endsWith('.xml') ||
-        url.pathname === '/findings.atom' ||
-        url.pathname.startsWith('/reports/') ||
-        url.pathname.startsWith('/api/'))
+      !url.pathname.includes('.') ||
+      url.pathname === '/index.html' ||
+      url.pathname.endsWith('.xml') ||
+      url.pathname === '/findings.atom' ||
+      url.pathname.startsWith('/reports/') ||
+      url.pathname.startsWith('/api/')
     ) {
       const chunks = []
       for await (const part of req) chunks.push(part)
@@ -116,6 +118,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         }),
         {
           DB,
+          ASSETS: ['/', '/index', '/index.html'].includes(url.pathname)
+            ? {
+                fetch: async () =>
+                  new Response(await readFile('public/index.html'), {
+                    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+                  }),
+              }
+            : undefined,
           CATALOG,
           DOCUMENT_INDEX,
           PACKED,
@@ -146,7 +156,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       res.end(Buffer.from(await a.arrayBuffer()))
       return
     }
-    const path = url.pathname === '/' ? '/index.html' : url.pathname
+    const path = url.pathname
     try {
       if (!/^\/[a-z0-9_/.-]+$/i.test(path) || path.includes('..')) throw Error()
       const chart = path.match(/^\/atlas\/charts\/(\d+)\.gz$/)

@@ -1,4 +1,5 @@
 import { assignment, privateIds } from '../impact/questions.js'
+import { resolution } from '../discovery/state.js'
 import { featured, tasks } from './tasks.js'
 import { areaTarget } from './areas.js'
 import { storyTarget } from './story.js'
@@ -6,9 +7,9 @@ import { refine } from './brief.js'
 import { shipTarget } from './ships.js'
 
 const deck = new Map(tasks.map((t) => [t.id, t]))
-// Keep past scan receipts readable, but send new agents to source research.
-const retired = new Set(['slieve-bloom-1918-824428387512', 'zetland-1898-2e12a0fcd74d'])
-const individual = featured.filter(t => !retired.has(t.id))
+// Keep old receipts readable. The launch notice also names Heathfield’s shipyard.
+const retired = new Set(['slieve-bloom-1918-824428387512', 'zetland-1898-2e12a0fcd74d', 'heathfield-1910-e840d1e83880'])
+const individual = featured.filter(t => !retired.has(t.id) && !resolution(t.id))
 export const deckIds = JSON.stringify([...individual.map(t => t.id), ...privateIds])
 
 // Legacy assignments reference a fixed deck. A targeted assignment freezes the

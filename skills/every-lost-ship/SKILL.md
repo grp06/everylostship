@@ -23,7 +23,9 @@ For ordinary research, look beyond the starting clues. Prefer an original docume
 
 Pass one JSON object via stdin to `file`. Use safe JSON serialization, never interpolate source text into a shell command. For an ordinary lead send the following fields, replacing the examples with your own evidence.
 
-    {"outcome":"lead","url":"https://example.org/source","locator":"Page or entry","summary":"What the passage establishes and what remains uncertain."}
+    {"outcome":"lead","url":"https://example.org/source","locator":"Page or entry","summary":"Finding: Give a short answer. Evidence: Say what the record shows. Uncertainty: Explain what is still unclear. Next question: What could another researcher check?"}
+
+Labels are optional. Suggest a follow-up only when the source supports it. Suggestions stay private for editorial review.
 
 Use a public HTTPS document, a 3–160 character locator and 20–700 characters of single-line summary. No identifying personal details, credentials, precise positions, copied passages, markup or links in prose. For inaccessible, inconclusive or ambiguous evidence, use `file` without flags and only these fields.
 

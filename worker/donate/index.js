@@ -7,7 +7,7 @@ import { account } from '../accounts.js'
 import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
 import { featured, resolution, shipDiscovery, shipStates } from '../discovery/state.js'
-import { receiptId, progress, saveHere, privateResult } from './handoff.js'
+import { receiptId, progress, claimReceipt, privateResult } from './handoff.js'
 import { refine } from './brief.js'
 
 const minute = 60_000
@@ -21,9 +21,7 @@ const publicPath = (id) => '/donate/receipt/' + id
 const issue = `INSERT INTO donation_runs(id,proof,task,started,expires)
   SELECT ?,?,d.value,?,? FROM json_each(?) d
   LEFT JOIN donation_runs r ON r.task=d.value AND (r.submitted IS NOT NULL OR r.expires>?)
-  -- The separate legacy shipyard question is also answered by the launch notice.
-  WHERE d.value != 'heathfield-1910-e840d1e83880'
-    AND (SELECT count(*) FROM donation_runs WHERE started>=?) < 500
+  WHERE (SELECT count(*) FROM donation_runs WHERE started>=?) < 500
     AND (SELECT count(*) FROM donation_runs WHERE started>=?) < 30
   GROUP BY d.value ORDER BY count(r.id), random() LIMIT 1 ON CONFLICT(id) DO NOTHING RETURNING task`
 
@@ -79,7 +77,7 @@ export async function donate(req, env, u, helpers) {
     }
     return data(result)
   }
-  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event|progress|result)$/)?.[1]
+  const action = path.match(/^\/api\/donate\/(start|file|claim|mine|saved|forget|event|progress|result)$/)?.[1]
   check(action, 'Unknown donation endpoint.', 404)
   check(req.method === 'POST', 'Use POST.', 405)
   check(!u.search, 'Send parameters in the JSON body.')
@@ -223,18 +221,25 @@ export async function donate(req, env, u, helpers) {
   }
   const person = await account({ ...helpers, req, env, path, b, t })
   if (action === 'mine') {
-    fields()
+    fields('page')
+    const page = b.page ?? 0
+    check(Number.isSafeInteger(page) && page >= 0 && page <= 1000000, 'Invalid page.')
     const rows = await all(
-      'SELECT id,task,submitted,outcome,reviewed FROM donation_runs WHERE owner=? ORDER BY submitted DESC LIMIT 50',
-      person.id,
+      `SELECT id,task,submitted,outcome,reviewed,keep_report FROM donation_runs
+       WHERE owner=? ORDER BY submitted DESC,id DESC LIMIT 51 OFFSET ?`,
+      person.id, page * 50,
     )
+    const more = rows.length > 50
+    if (more) rows.pop()
     const updates = await savedImpact(env.DB, rows)
     return data({
+      ...(more ? { more } : {}),
       receipts: rows.map((r) => {
         const task = assigned(r.task)
         return {
           impact: updates.get(r.id) || (resolution(task?.id) ? 'Question answered' : reviewUpdate(r.task, r.reviewed)),
           id: r.id,
+          ...(r.keep_report ? { keepReport: true } : {}),
           name: task?.name || 'Ship research',
           day: date(r.submitted),
           outcome: r.outcome,
@@ -243,25 +248,22 @@ export async function donate(req, env, u, helpers) {
       }),
     })
   }
-  if (Object.hasOwn(b, 'secret')) {
-    fields('id', 'secret')
-    return saveHere(b, person.id, t, helpers)
+  if (action === 'saved' || action === 'forget') {
+    fields('id')
+    check(typeof b.id === 'string' && /^[a-f0-9]{32}$/.test(b.id), 'Invalid receipt.')
+    if (action === 'forget') {
+      const row = await one('UPDATE donation_runs SET keep_report=0 WHERE id=? AND owner=? RETURNING id', b.id, person.id)
+      check(row, 'This receipt is unavailable.', 403)
+      return data({ forgotten: true })
+    }
+    const row = await one(
+      `SELECT outcome,summary,url,locator,task,reviewed FROM donation_runs
+       WHERE id=? AND owner=? AND keep_report=1`, b.id, person.id,
+    )
+    check(row, 'This report is unavailable.', 403)
+    const { task, reviewed, ...report } = row
+    return data({ ...report, question: assigned(task)?.question, update: reviewUpdate(task, reviewed) })
   }
-  fields('id', 'claimCode')
-  check(
-    [b.id, b.claimCode].every((v) => typeof v === 'string' && /^[a-f0-9]{32}$/.test(v)),
-    'Check your receipt and code.',
-  )
-  const result = await one(
-    `UPDATE donation_runs SET owner=?,claimed=coalesce(claimed,?)
-    WHERE id=? AND claim_hash=? AND claim_until>? AND (owner IS NULL OR owner=?) RETURNING id`,
-    person.id,
-    t,
-    b.id,
-    await digest(b.claimCode),
-    t,
-    person.id,
-  )
-  check(result, 'This code is invalid, expired or already used.', 403)
-  return data({ claimed: true })
+  fields('id', Object.hasOwn(b, 'secret') ? 'secret' : 'claimCode', 'keepReport')
+  return claimReceipt(b, person.id, t, helpers)
 }

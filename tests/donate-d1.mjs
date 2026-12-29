@@ -45,7 +45,7 @@ const mf = new Miniflare(
 )
 try {
   const db = await mf.getD1Database('DB')
-  for (const name of ['schema', 'coast', 'donate/schema', 'impact/schema']) await apply(db, 'worker/' + name + '.sql')
+  for (const name of ['schema', 'coast', 'donate/schema', 'impact/schema', 'donate/retention']) await apply(db, 'worker/' + name + '.sql')
   const catalog = await mf.getD1Database('CATALOG')
   await apply(catalog, 'catalog/world.sql')
   await catalog
