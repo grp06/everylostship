@@ -31,6 +31,7 @@ article {
   transform: scale(.65);
 }
 .stub {
+  overflow-wrap: anywhere;
   padding: clamp(20px, 4vw, 30px) clamp(20px, 6vw, 40px);
 }
 .receipt-date {
@@ -52,7 +53,6 @@ h1 {
 }
 h1 span {
   font-size: .58em;
-  white-space: nowrap;
   letter-spacing: -.04em;
   color: var(--quiet);
 }
@@ -138,6 +138,9 @@ details p, #claim-form, #retry {
   width: 100%;
   margin-top: 8px;
 }
+footer a {
+  width: auto;
+}
 @media (max-width: 460px) {
   .controls .solid {
     flex: 1 0 100%;
@@ -147,5 +150,8 @@ details p, #claim-form, #retry {
   }
   .receipt-date {
     font-size: 11px;
+  }
+  .mast nav > a:last-child {
+    font-size: 13px;
   }
 }

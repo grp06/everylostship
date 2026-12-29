@@ -30,7 +30,7 @@ async function main() {
     })
     await page.goto('http://localhost:' + port + '/atlas.html', { waitUntil: 'domcontentloaded' })
     await page.waitForFunction(
-      () => !document.getElementById('splash') && document.querySelector('#foot button'),
+      () => !document.getElementById('splash') && document.querySelector('#foot .primary'),
     )
     const report = (op, result) => console.log(JSON.stringify({ op, ...result }))
     report(

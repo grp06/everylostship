@@ -169,8 +169,8 @@
   color: var(--ink);
 }
 .open-question {
-  margin: 38px 0;
-  padding: 30px;
+  margin: 24px 0 38px;
+  padding: 24px;
   border-block: 1px solid var(--rule);
   background: var(--white);
 }
@@ -178,6 +178,22 @@
   font-size: clamp(26px, 3vw, 34px);
   margin: 18px 0;
   line-height: 1.2;
+}
+.catalog .open-question .cta {
+  width: fit-content;
+  margin: 14px 0 0;
+  background: #126062;
+}
+.catalog .open-question .cta:hover {
+  background: #124847;
+}
+.catalog .open-question .quiet {
+  margin: 10px 0 14px;
+  font-size: 15px;
+}
+.open-question summary {
+  font-size: 15px;
+  font-weight: 550;
 }
 .open-question .routes:last-child {
   margin-bottom: 0;
@@ -228,7 +244,13 @@
     font-size: 16px;
   }
   .open-question {
-    padding: 21px 16px;
+    padding: 18px 15px;
+  }
+  .catalog .open-question .cta {
+    width: 100%;
+  }
+  .catalog .open-question h2 {
+    font-size: 23px;
   }
   .timeline > div,
   .citation {

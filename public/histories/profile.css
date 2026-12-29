@@ -73,30 +73,49 @@
   font-weight: 600;
   padding: 0 0 12px;
 }
-.ship-missions label {
+.ship-topics {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 14px 0;
-  border-block-start: 1px solid var(--rule);
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1.5;
+  flex-wrap: wrap;
+  gap: 7px;
 }
-.ship-missions input {
-  flex: none;
-  accent-color: var(--ink);
-  height: 16px;
-  width: 16px;
-}
-.ship-missions input:checked + span {
-  font-weight: 600;
-}
-.open-question summary {
+.ship-topics label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 8px 12px;
   cursor: pointer;
   font-size: 15px;
+  font-weight: 550;
+}
+.ship-topics input {
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ink);
+  height: 15px;
+  width: 15px;
+}
+.ship-topics label:has(:checked) {
+  border-color: var(--ink);
+  background: #edf3f1;
+}
+.ship-topics label:not(:has(:checked)) + p,
+.ship-topics label:only-of-type {
+  display: none;
+}
+.catalog .ship-topics p {
+  order: 1;
+  width: 100%;
+  font: 400 clamp(23px, 2.75vw, 30px)/1.2 News, Georgia, serif;
+  letter-spacing: -.02em;
+  margin: 10px 0 0;
 }
 @media (max-width: 540px) {
+  .ship-topics label {
+    font-size: 14px;
+    padding: 8px;
+  }
   .ship-history dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;

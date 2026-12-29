@@ -1,5 +1,5 @@
 // The catalogue supplies the escaping function and the full source credit below.
-export function renderHistory(history, esc) {
+export function renderHistory(history, esc, intro) {
   const { facts, date, lead, scan } = history
   const clues = [
     ['Record date', date],
@@ -17,21 +17,26 @@ export function renderHistory(history, esc) {
     <h2 id="history-title">Clues from the record</h2>
     <p>These details come from the <a href="#records">UK Hydrographic Office record</a>. They still need checking.${facts.events?.length > 1 ? ' The order of events is uncertain.' : ''}</p>
     <dl>${clues.map(([key, value]) => '<div><dt class="small">' + key + '</dt><dd>' + esc(value) + '</dd></div>').join('')}</dl>
-    ${lead && /^https?:\/\//.test(lead.url) ? '<p class="history-lead">' + esc(lead.text) + ' ' + link(lead.url, lead.label) + '</p>' : ''}
+    ${lead && /^https?:\/\//.test(lead.url) ? '<p class="history-lead">' + (lead.text === intro ? 'Source for the opening account · ' : esc(lead.text) + ' ') + link(lead.url, lead.label) + '</p>' : ''}
     ${scan && scanUrl !== lead?.url ? '<p>Possible match in ' + link(scanUrl, 'Lloyd’s casualty returns, ' + scan.year + ' (PDF p. ' + scan.page + ')') + (scan.checkDate ? '. The dates may differ. Check both records against the scan.' : '. Check the scan before citing it.') + '</p>' : ''}
   </section>`
 }
 
+const topics = { lead: 'Archive clue', incident: 'Incident', identity: 'Identity', voyage: 'Voyage' }
+
 export function missionForm(slug, tasks, selected, esc) {
   const choice = tasks.find((t) => t.id === selected) || tasks[0]
-  return `<form action="/campaign/ship/${esc(slug)}" class="ship-missions">
-    <fieldset><legend>Choose what to check</legend>
-      ${tasks.map((task) => `<label>
-        <input type="radio" name="mission" value="${esc(task.id)}"${task === choice ? ' checked' : ''}>
-        <span>${esc(task.question)}</span>
-      </label>`).join('')}
+  return `<form action="/donate" class="ship-missions">
+    <input type="hidden" name="target" value="ship/${esc(slug)}">
+    <fieldset><legend class="eyebrow">${tasks.length > 1 ? 'Choose a question' : 'Open question'}</legend>
+      <div class="ship-topics">
+        ${tasks.map((task) => `<label>
+          <input type="radio" name="mission" value="${esc(task.id)}"${task === choice ? ' checked' : ''} aria-describedby="ask-${esc(task.id)}">
+          ${esc(topics[task.id])}
+        </label>
+        <p id="ask-${esc(task.id)}">${esc(task.question)}</p>`).join('')}
+      </div>
     </fieldset>
-    <div class="routes"><button class="cta">Send your agent →</button></div>
-    <p class="quiet">Preview the assignment first. Research starts when you run the prompt with your own agent.</p>
+    <button class="cta">Help check this with AI →</button>
   </form>`
 }

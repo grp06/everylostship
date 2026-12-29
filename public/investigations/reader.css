@@ -435,6 +435,24 @@ select {
 .intro .eyebrow {
   margin-bottom: 28px;
 }
+.help {
+  margin-top: 18px;
+}
+.help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  color: var(--rust);
+  font-weight: 650;
+  text-decoration: none;
+}
+.help a:hover {
+  text-decoration: underline;
+}
+.help small {
+  margin-top: 0;
+}
 .lead img {
   width: 100%;
   aspect-ratio: 1.6;
@@ -1029,6 +1047,9 @@ textarea {
   .intro p {
     margin: 16px 0;
   }
+  .help {
+    margin-top: 8px;
+  }
   .date {
     font-size: 12px;
   }
@@ -1218,6 +1239,7 @@ textarea {
 }
 @media print {
   .js,
+  .help,
   .chapters,
   .continue,
   header nav,

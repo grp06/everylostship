@@ -690,16 +690,18 @@ function shipRecord(r) {
   if (!mission && search.has('mission'))
     say(article, 'This task is unavailable. Showing the general research question.', 'warning')
   const tools = el('div', article, 'actions')
-  act(tools, 'Send your agent', () => setup(r), 'solid', 'arrow')
+  act(tools, 'Set up a private search', () => setup(r), 'solid', 'arrow')
   act(tools, 'Copy link', async (button) => {
     await navigator.clipboard.writeText(questionLink(r))
     button.textContent = 'Link copied'
     setTimeout(() => (button.textContent = 'Copy link'), 2200)
   }, 'text', 'chain').setAttribute('aria-live', 'polite')
-  say(article, 'One question · 30 minutes of access · Private by default', 'minor terms')
+  say(article, '30 minutes of access · Google sign-in required · Private unless you share', 'minor terms')
   if (mission) {
-    say(article, mission.method)
-    say(article, 'Your agent may be asked to check an earlier finding independently.', 'minor')
+    const method = el('details', article, 'guide')
+    el('summary', method, '', 'How your agent will search')
+    say(method, mission.method)
+    say(method, 'Your agent may be asked to check an earlier finding independently.', 'minor')
   }
   if (!r.disputed && b.focus === 'location') {
     for (const joint of r.joint || []) {
@@ -754,14 +756,15 @@ function shipRecord(r) {
     )
   const counts = el('div', article, 'totals')
   const n = r.documentCount ?? r.sourceCount
-  const left = el('span', counts)
-  el('strong', left, '', String(n))
-  left.append(n === 1 ? ' shared source' : ' shared sources')
-  const right = el('span', counts)
-  el('strong', right, '', String(r.checked))
-  right.append(r.checked === 1 ? ' eligible reading' : ' eligible readings')
-  if (n) a(counts, 'View evidence', '#findings', 'text')
-  else a(counts, 'View documents', '#originals', 'text')
+  if (n) {
+    const left = el('span', counts)
+    el('strong', left, '', String(n))
+    left.append(n === 1 ? ' shared source' : ' shared sources')
+    const right = el('span', counts)
+    el('strong', right, '', String(r.checked))
+    right.append(r.checked === 1 ? ' checked reading' : ' checked readings')
+    a(counts, 'View evidence', '#findings', 'text')
+  } else a(counts, 'View documents', '#originals', 'text')
   reading(article, r)
   ledger(article, r)
   sources(article, b, r.citations)
@@ -878,7 +881,7 @@ function setup(r) {
       const setup = el('div', p, 'column')
       const blurb = say(
         setup,
-        'Paste your prompt into a new chat with Codex or Claude Code. Your agent uses your own credits. Set a spending limit there before starting.',
+        'Paste the prompt into a new chat with your AI agent. It uses your own credits, so set a spending limit there first.',
         'muted',
       )
       const options = el('details', setup)
@@ -968,7 +971,7 @@ function setup(r) {
         'minor',
       )
     },
-    'Send your agent',
+    'Set up a private search',
     'Sign in to save work under your own name. You can read every public source without an account.',
   )
 }

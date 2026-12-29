@@ -19,8 +19,10 @@ test('stories keep their original citations, dates, questions and distinction fr
       text = await res.text()
     assert.equal(res.status, 200)
     assert(text.includes('href="' + base + url + '"'))
-    assert.equal(text.match(/Send your agent/g)?.length, 1)
-    assert(text.includes('/contribute?ship=w%3A' + f.slug + '&amp;mode=agent'))
+    assert.equal(text.match(/Help check this with AI/g)?.length, 1)
+    assert(text.includes('href="/donate?target=ship/' + f.slug + '"'))
+    assert(text.includes('href="/contribute?ship=w%3A' + f.slug + '"'))
+    assert(text.indexOf('id="research"') < text.indexOf('id="records"'))
     assert(text.includes('Sources'))
     assert(text.includes('application/ld+json'))
     assert(!text.includes('noindex'))
@@ -29,6 +31,10 @@ test('stories keep their original citations, dates, questions and distinction fr
     const d = await (await fetch('/api' + url)).json()
     assert.equal(d.name, f.name)
     assert.equal(d.question, f.question)
+    if (f.slug === 'rms-titanic-1912') {
+      assert(text.includes('pull alongside Carpathia?</h2>'))
+      assert(text.includes('Look for a passenger’s diary'))
+    }
     assert.deepEqual(
       new Set(d.sources.map((x) => JSON.stringify([x.id, x.name, x.date || '']))),
       new Set(f.match.map((x) => JSON.stringify(x))),

@@ -1,3 +1,4 @@
+import { shipAnchor as key, storyId } from './donate/story.js'
 import { collection, labels, themes } from '../research/investigations/collection.js'
 import plates from '../research/investigations/plates.json' with { type: 'json' }
 import register from '../research/investigations/document.json' with { type: 'json' }
@@ -11,14 +12,7 @@ const count = collection.reduce((n, s) => n + s.ships.length, 0)
 const num = (n) => String(n).padStart(2, '0')
 const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-const key = (ship) =>
-  'ship-' +
-  ship.name
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/-$/, '')
+const help = (s, i) => '/donate?target=' + storyId(s, i)
 // Only editorial matches get a return link. A name alone is not a vessel identifier.
 export const readingBySlug = new Map()
 for (const story of collection) {
@@ -43,20 +37,20 @@ function shelf() {
   return `<section class="cover">
     <img src="/investigations/storm.webp" alt="" fetchpriority="high">
     <div class="wrap">
-      <div class="eyebrow">Featured investigation &nbsp; / &nbsp; November 1890</div>
+      <div class="eyebrow">Featured story &nbsp; / &nbsp; November 1890</div>
       <h1>One storm,<br><em>fourteen ships</em></h1>
       <p>Through the sleet, someone spotted a burning tar barrel. Five men came ashore alive. Was their ship called <i>Flora Ross</i> or <i>Flower of Ross</i>?</p>
-      <a class="button" href="${pathFor(first)}">Read the investigation ${arrow}</a>
+      <a class="button" href="${pathFor(first)}">Read the story ${arrow}</a>
     </div>
     <span class="credit">Modern illustration</span>
   </section>
   <section class="wrap" id="collection">
     <div class="toolbar">
-      <div><div class="eyebrow">${collection.length} investigations &nbsp; / &nbsp; ${count} ships</div><h2>Illustrated investigations</h2></div>
+      <div><div class="eyebrow">${collection.length} stories &nbsp; / &nbsp; ${count} ships</div><h2>Stories from the archives</h2></div>
       <div class="filters js">${field('Search a ship, place or year')}</div>
     </div>
-    <p class="scope">The ${count} ships include rescuers and ships that survived. Each investigation compares accounts and links to the records behind them.</p>
-    <div class="themes js" role="group" aria-label="Filter investigations by theme">
+    <p class="scope">The ${count} ships include rescuers and ships that survived. Compare accounts, read the sources or help check an open question with your AI agent.</p>
+    <div class="themes js" role="group" aria-label="Filter stories by theme">
       <button type="button" aria-pressed="true" data-theme="">All ${collection.length}</button>
       ${Object.entries(themes)
         .map(
@@ -208,8 +202,9 @@ function ships(s) {
       <div class="bio"><p>${esc(v.story)} ${cite(s, v)}</p>
         <h3>${esc(v.question)}</h3>
         <div class="actions">
-          ${v.slug ? `<a class="button" href="/wrecks/${v.slug}#research">Research with your agent ${arrow}</a>` : ''}
-          <button class="brief js${v.slug ? '' : ' button'}" type="button" aria-live="polite">${v.slug ? 'Copy brief' : 'Copy brief for your agent'}</button>
+          <a class="button" href="${help(s, i)}">Help check this with AI ${arrow}</a>
+          ${v.slug ? `<a href="/wrecks/${v.slug}">Ship record</a>` : ''}
+          <button class="brief js" type="button" aria-live="polite">Copy sources</button>
           <a href="/library?q=${encodeURIComponent(v.name)}">Search documents ↗</a>
           <a href="#${key(v)}" aria-label="Permalink to ${esc(v.name)}">Permalink</a>
         </div>
@@ -250,16 +245,20 @@ function story(s) {
   return `<article>
     <div class="lead wrap">
       <div class="intro">
-        <div class="eyebrow"><a href="${base}">Investigations</a> &nbsp; / &nbsp; ${num(i + 1)} of ${collection.length}</div>
+        <div class="eyebrow"><a href="${base}">Stories</a> &nbsp; / &nbsp; ${num(i + 1)} of ${collection.length}</div>
         <h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p>
         <div class="date">${esc(s.date)} · ${esc(s.region)}</div>
+        <div class="help">
+          <a href="${help(s, 0)}">Help research ${esc(s.ships[0].name)} ${arrow}</a>
+          <small>Use your AI agent for up to 15 minutes. No sign-in.</small>
+        </div>
       </div>
       <figure>
         <a href="${art(s)}" aria-label="Enlarge illustration"><img src="${art(s)}" class="${s.id}" alt="${esc(plate.alt)}" fetchpriority="high"></a>
         <figcaption>${esc(plate.caption)} <a href="#plate">Credit</a></figcaption>
       </figure>
     </div>
-    <nav class="chapters" aria-label="In this investigation">
+    <nav class="chapters" aria-label="In this story">
       <div class="wrap"><a href="#timeline">Timeline</a><a href="#evidence">Evidence</a><a href="#ships">Ships <span>${s.ships.length}</span></a><a href="#sources">Sources <span>${s.sources.length}</span></a>${share}</div>
     </nav>
     <section class="wrap answer" id="answer">
@@ -270,7 +269,7 @@ function story(s) {
   </article>
   <dialog aria-labelledby="reference-heading"><form method="dialog"><h2 id="reference-heading">Source</h2><button aria-label="Close" autofocus>×</button></form><div class="reading"></div><a class="all-notes" href="#sources">All sources ↓</a></dialog>
   <a class="continue" href="${pathFor(next)}"><div class="wrap">
-    <img loading="lazy" src="${preview(next)}" alt=""><div><div class="eyebrow">Next investigation</div><h2>${esc(next.title)} ${arrow}</h2></div>
+    <img loading="lazy" src="${preview(next)}" alt=""><div><div class="eyebrow">Next story</div><h2>${esc(next.title)} ${arrow}</h2></div>
   </div></a>`
 }
 
@@ -278,7 +277,7 @@ function metadata(s, url, title, description, image) {
   const publisher = { '@type': 'Organization', name: 'Every Lost Ship', url: origin + '/' }
   const trail = [
     ['Every Lost Ship', '/'],
-    ['Investigations', base],
+    ['Stories', base],
   ]
   if (s) trail.push([s.title, pathFor(s)])
   const page = { name: title, description, url, image, publisher, inLanguage: 'en' }
@@ -342,10 +341,10 @@ export function reader(path) {
 <script type="module" src="/investigations/reader.js"></script>
 </head><body id="top">
 <header><div class="wrap">${brand}<nav aria-label="Main">
-<a href="/atlas.html">Explore</a><a href="${base}" aria-current="${s ? 'location' : 'page'}">Investigations</a>
-<a href="/community.html">Community</a><a href="/atlas.html#logbook">My logbook</a>
+<a href="/atlas.html">Map</a><a href="${base}" aria-current="${s ? 'location' : 'page'}">Stories</a>
+<a href="/community.html">Findings</a><a href="/donate">Help with research</a>
 </nav></div></header>
 <main>${s ? story(s) : shelf()}</main>
-<footer class="wrap">${brand}<a href="/wrecks">Ship catalog</a><a href="/library">Library</a><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap">${brand}<a href="/atlas.html#logbook">My logbook</a><a href="/wrecks">Ship catalog</a><a href="/library">Library</a><a href="#top">Back to top ↑</a></footer>
 </body></html>`
 }

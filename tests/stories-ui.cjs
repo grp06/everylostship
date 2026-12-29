@@ -178,7 +178,7 @@ async function main() {
     await click('.buttons .solid')
     await page.getByText('No mapped reports here').waitFor()
     assert.equal(await page.inputValue('#km'), '1')
-    await click('#foot .primary')
+    await click('#foot .extended')
     await loc('#launch').waitFor()
     await visit('/atlas.html?lat=100&lon=10&radiusKm=3')
     await page.getByText('Cocoa Beach', { exact: true }).first().waitFor()

@@ -1,9 +1,7 @@
 import { account } from '../accounts.js'
-import { tasks } from './tasks.js'
+import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
 
-const byId = new Map(tasks.map((t) => [t.id, t]))
-const ids = JSON.stringify([...byId.keys()])
 const minute = 60_000
 const day = 1440 * minute
 const date = (time) => new Date(time).toISOString().slice(0, 10)
@@ -29,7 +27,7 @@ export async function donate(req, env, u, helpers) {
       'SELECT task,submitted,outcome FROM donation_runs WHERE id=? AND submitted IS NOT NULL',
       receipt[1],
     )
-    const task = row && byId.get(row.task)
+    const task = row && assigned(row.task)
     check(task, 'Receipt not found.', 404)
     const html = renderReceipt(
       { id: receipt[1], task, day: date(row.submitted), outcome: row.outcome },
@@ -47,6 +45,13 @@ export async function donate(req, env, u, helpers) {
         'X-Robots-Tag': 'noindex, follow',
       },
     })
+  }
+  if (path === '/api/donate/preview') {
+    check(req.method === 'GET', 'Use GET.', 405)
+    check([...u.searchParams.keys()].join() === 'target', 'Choose one public question.')
+    const result = await resolveTarget(env, u.searchParams.get('target'))
+    check(result, 'This research question is unavailable.', 404)
+    return data(result)
   }
   const action = path.match(/^\/api\/donate\/(start|file|claim|mine|event)$/)?.[1]
   check(action, 'Unknown donation endpoint.', 404)
@@ -69,7 +74,7 @@ export async function donate(req, env, u, helpers) {
     )
   if (action === 'event') {
     fields('event')
-    check(['landing', 'copy', 'receipt', 'share'].includes(b.event), 'Unknown event.')
+    check(['landing', 'copy', 'receipt', 'share', 'handoff'].includes(b.event), 'Unknown event.')
     if (req.headers.get('DNT') !== '1' && req.headers.get('Sec-GPC') !== '1')
       await run(
         'INSERT INTO donation_events(day,event) VALUES(?,?) ON CONFLICT(day,event) DO UPDATE SET total=total+1',
@@ -79,12 +84,23 @@ export async function donate(req, env, u, helpers) {
     return data({ ok: true })
   }
   if (action === 'start') {
-    fields()
+    fields('target')
+    let ids = deckIds
+    if (Object.hasOwn(b, 'target')) {
+      const result = await resolveTarget(env, b.target)
+      check(result, 'This research question is unavailable.', 404)
+      // json_each binds the single approved snapshot as text. Use the same
+      // atomic global caps as a random assignment.
+      ids = JSON.stringify([JSON.stringify(result.task)])
+    }
     const key = 'els_d_' + uuid() + uuid()
     const expires = t + 15 * minute
     const row = await one(issue, uuid(), await digest(key), t, expires, ids, t, t - day, t - minute)
     check(row, 'The guest queue is full. Please try later.', 429)
-    return data({ key, expires, task: byId.get(row.task) }, 201)
+    const task = assigned(row.task)
+    // A map link is for the visitor. The agent only needs the broad place.
+    if (task.id.startsWith('place/') || task.id.startsWith('question/')) delete task.profile
+    return data({ key, expires, task }, 201)
   }
   if (action === 'file') {
     const key = req.headers.get('authorization')?.match(/^Bearer (els_d_[a-f0-9]{64})$/)?.[1]
@@ -147,7 +163,7 @@ export async function donate(req, env, u, helpers) {
     return data({
       receipts: rows.map((r) => ({
         id: r.id,
-        name: byId.get(r.task)?.name || 'Ship research',
+        name: assigned(r.task)?.name || 'Ship research',
         day: date(r.submitted),
         outcome: r.outcome,
         receipt: u.origin + publicPath(r.id),

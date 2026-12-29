@@ -197,7 +197,7 @@ function privacy() {
     'Every Lost Ship',
     `<h2 id="heading">Privacy &amp; sources</h2>
     <p>Leave wrecks undisturbed. Keep locations, site IDs, directions, private messages, contact details and keys out of your reports. Don’t contact people on our behalf.</p>
-    <p>Atlas research stays private until you share it. Sign in with Google to access your atlas logbook on another device. We count research activity and offer an <a href="/#counts">opt-out for visit counting</a>.</p>
+    <p>Your research stays private until you share it. Sign in with Google to use your logbook on another device. We count research activity and offer an <a href="/#counts">opt-out for visit counting</a>.</p>
     <details><summary>What’s public?</summary>
       <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and public research credit. The rest of the passage and your notes stay private.</p>
       <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">Archive searches</a>.</p>
@@ -232,7 +232,7 @@ async function route() {
       `<h2 id="heading">@${html(rows[0].github)}</h2>
       <p>${rows.length === 200 ? 'Latest 200 clues · ' : ''}${html(tally(rows))} · <button class="mini" data-action="share">Copy profile link</button></p>
       ${rows.map(entry).join('')}
-      <p class="quiet"><a href="/community.html">Community research</a></p>`,
+      <p class="quiet"><a href="/community.html">Findings</a></p>`,
     )
   } else {
     if ($('panel').open) dismiss()

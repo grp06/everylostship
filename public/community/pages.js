@@ -1,3 +1,4 @@
+import { examples } from './examples.js'
 import { actions, community, statuses, token, types, Unavailable } from './adapter.js'
 
 const api = community()
@@ -156,8 +157,7 @@ function record(r, notification) {
     )
     if (notification.unread) reply.prepend(el('span', 'new', 'New'))
     body.append(reply)
-  } else if (r.byline) eyebrow.prepend(el('span', 'byline', r.byline))
-  else if (view === 'activity') eyebrow.prepend(byline(r.contributor))
+  }
   body.append(eyebrow, el('h3', '', link(r.research.url, r.title)), el('p', '', r.summary))
   const links = el(
     'div',
@@ -166,6 +166,8 @@ function record(r, notification) {
     ...r.evidence.map(sourceLink),
   )
   if (r.area) links.prepend(el('span', 'location', r.area))
+  if (!notification && (r.byline || view === 'activity'))
+    links.append(r.byline ? el('span', 'byline', r.byline) : byline(r.contributor))
   body.append(links)
   if (notification) {
     const o = notification.original
@@ -322,11 +324,13 @@ function filters(data, q) {
     )
   if (q.area || q.type || q.researcher)
     row.append(link(handle ? base + '?profile=' + handle : base, 'Clear', 'clear'))
-  return row
+  const panel = el('details', 'filter-panel', el('summary', '', 'Filter contributions'), row)
+  panel.open = !!(q.area || q.type || q.researcher)
+  return panel
 }
 function communityViews() {
   const nav = el('nav', 'personal')
-  nav.setAttribute('aria-label', 'Community research')
+  nav.setAttribute('aria-label', 'Public contributions')
   for (const [key, title] of [
     ['activity', 'Recent'],
     ['expeditions', 'Expeditions'],
@@ -337,6 +341,25 @@ function communityViews() {
     nav.append(tab)
   }
   return nav
+}
+function highlights() {
+  return el(
+    'section',
+    'wrap highlights',
+    el('h2', 'sr', 'Examples from the archive study'),
+    ...examples.map((item) => {
+      const source = sourceLink({ url: item.source, label: item.publisher })
+      return el(
+        'div',
+        'story',
+        el('div', 'kicker', item.name + ' · ' + item.status),
+        el('h3', '', link(item.href, item.title)),
+        el('p', '', item.evidence),
+        el('p', '', item.uncertainty),
+        el('div', 'links', link(item.href, 'Ship record →'), source),
+      )
+    }),
+  )
 }
 function archiveLinks() {
   return el(
@@ -404,7 +427,7 @@ function timeline(data, read, q, signal, resume) {
           } catch (e) {
             if (signal.aborted) return
             if ([401, 403, 404, 410].includes(e.status)) {
-              document.title = 'Community · Every Lost Ship'
+              document.title = 'Findings · Every Lost Ship'
               main.replaceChildren(el('div', 'wrap message', problem(e)))
               return
             }
@@ -462,9 +485,10 @@ async function load(resume) {
   active?.abort()
   active = new AbortController()
   const { signal } = active
-  document.title = 'Community · Every Lost Ship'
+  document.title = 'Findings · Every Lost Ship'
   main.replaceChildren(el('p', 'wrap message', 'Opening the research record…'))
   main.setAttribute('aria-busy', 'true')
+  let featured
   try {
     const q = {}
     const cursor = resume?.cursor
@@ -504,6 +528,21 @@ async function load(resume) {
       q.type = Object.hasOwn(types, params.get('type')) ? params.get('type') : ''
       q.area = params.get('area')?.slice(0, 120) || ''
       if (!handle) q.researcher = token(params.get('researcher'))
+      if (view === 'activity' && !q.area && !q.type && !q.researcher) {
+        // The archive examples can be read while the live feed loads, or if it is offline.
+        featured = el(
+          'div',
+          '',
+          banner(
+            'From our archive study',
+            'Findings',
+            'A rescue, a collision and a disputed route. See which questions the original accounts can answer.',
+            link('#shared', 'Jump to recent contributions ↓', 'text-link'),
+          ),
+          highlights(),
+        )
+        main.prepend(featured)
+      }
       read = handle ? (opts) => api.history(handle, opts) : api.activity
       const [info, feed] = await Promise.all([
         handle ? api.profile(handle, { signal }) : null,
@@ -523,11 +562,10 @@ async function load(resume) {
       }
     }
     if (!owner && !handle) {
-      head = banner(
-        'Field notes',
+      head = featured || banner(
         'Community research',
-        'See what researchers have found, follow the sources and check a claim for yourself.',
-        link(base + '?view=me', 'My contributions →', 'text-link'),
+        'Findings',
+        'Explore the sources and questions that researchers have shared.',
       )
       const label = {
         activity: 'Recent contributions',
@@ -537,10 +575,12 @@ async function load(resume) {
       heading = el(
         'div',
         '',
-        el('h2', 'sr', label[view]),
+        el('h2', '', label[view]),
+        el('p', 'feed-note', 'Researchers share leads here. Check the sources before drawing a conclusion.'),
         communityViews(),
         view === 'activity' ? filters(data, q) : null,
       )
+      heading.id = 'shared'
     }
     if (signal.aborted) return
     if (side?.childElementCount && (handle || owner)) {
@@ -572,6 +612,7 @@ async function load(resume) {
         side,
       ),
     )
+    if (featured && !resume && location.hash === '#shared') heading.scrollIntoView()
     if (resume) {
       const row = Array.from(main.querySelectorAll('.record')).find(
         (node) => positions.get(node)?.id === resume.id,
@@ -579,7 +620,10 @@ async function load(resume) {
       if (row) window.scrollBy(0, row.getBoundingClientRect().top - resume.top)
     }
   } catch (e) {
-    if (!signal.aborted) main.replaceChildren(el('div', 'wrap message', problem(e)))
+    if (signal.aborted) return
+    const message = el('div', 'wrap message', problem(e))
+    if (featured) message.id = 'shared'
+    main.replaceChildren(...(featured ? [featured] : []), message)
   } finally {
     if (!signal.aborted) main.removeAttribute('aria-busy')
   }
@@ -587,7 +631,7 @@ async function load(resume) {
 function clear() {
   remember()
   active?.abort()
-  document.title = 'Community · Every Lost Ship'
+  document.title = 'Findings · Every Lost Ship'
   main.replaceChildren()
 }
 function refresh() {

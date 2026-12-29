@@ -512,11 +512,28 @@ time {
     font-size: 33px;
   }
   .choices {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(130px, 1fr);
     gap: 9px;
   }
   .line {
     font-size: 14px;
+  }
+}
+@media (max-width: 410px) {
+  header {
+    gap: 8px;
+  }
+  header .brand {
+    font-size: clamp(17px, 5.3vw, 21px);
+    gap: 4px;
+  }
+  header .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .log {
+    font-size: 12px;
+    padding-inline: 7px;
   }
 }
 @media (max-width: 380px) {

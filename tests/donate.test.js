@@ -233,3 +233,47 @@ test('concurrent starts spread work across the deck and obey the global rolling 
   db.exec('UPDATE donation_runs SET started=started-65000, expires=expires-65000')
   assert.equal((await post('start')).status, 201)
 })
+
+test('ambiguous, stale and user-supplied targets never start a different assignment', async (t) => {
+  const { get, post, db } = setup(t)
+  const path = origin + '/api/donate/preview'
+  const target = 'story/gale/0'
+  for (const suffix of ['', '?target=', '?target=' + target + '&target=' + target, '?target=' + target + '&lat=0'])
+    await rejected(get(path + suffix))
+  for (const value of [null, false, {}, [target], '', 'story/gale/00', 'story/gale/97', 'story/unknown/0',
+    'question/cb-barge/0', 'place/28.3,-80.6', 'ship/../0', 'ship/' + 's'.repeat(170), 'https://example.org']) {
+    await rejected(post('start', { target: value }))
+    if (typeof value === 'string') await rejected(get(path + '?target=' + encodeURIComponent(value)))
+  }
+  await rejected(post('start', { target, question: 'An arbitrary question' }))
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+})
+
+test('a story preview issues nothing and its filed question can be claimed privately', async (t) => {
+  const { get, post, db, file, account } = setup(t)
+  const target = 'story/gale/0'
+  const preview = await get(origin + '/api/donate/preview?target=' + target)
+  assert.equal(preview.status, 200)
+  const { task } = await preview.json()
+  assert.equal(task.id, target)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+  const run = await (await post('start', { target })).json()
+  assert.deepEqual(run.task, task)
+  assert.deepEqual(JSON.parse(db.prepare('SELECT task FROM donation_runs').get().task), task)
+  const { receipt, claimCode } = await (await file(run.key)).json()
+  const id = new URL(receipt).pathname.split('/').at(-1)
+  const owner = await account(1)
+  assert.equal((await post('claim', { id, claimCode }, owner)).status, 200)
+  const list = await (await post('mine', {}, owner)).json()
+  assert.deepEqual(list.receipts.map((r) => [r.name, r.receipt]), [[task.name, receipt]])
+  const html = await (await get(receipt)).text()
+  for (const secret of [lead.url, lead.summary, run.key, claimCode, 'Test reader']) assert(!html.includes(secret))
+})
+
+test('targeted and general assignments share a single issuance quota', async (t) => {
+  const { post } = setup(t)
+  for (let i = 0; i < 30; i++)
+    assert.equal((await post('start', i % 2 ? { target: 'story/gale/0' } : {})).status, 201)
+  assert.equal((await post('start', { target: 'story/gale/0' })).status, 429)
+  assert.equal((await post('start')).status, 429)
+})

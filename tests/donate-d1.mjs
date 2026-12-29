@@ -2,6 +2,9 @@
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { reviewDonations } from '../worker/donate/review.js'
+import { request } from './staging-fixture.js'
 import { apply } from './google-d1.js'
 const load = createRequire(import.meta.url)
 const modules = process.env.ELS_RUNTIME_MODULES
@@ -23,7 +26,15 @@ const mf = new Miniflare(
         modules: true,
         script: bundle.outputFiles[0].text,
         compatibilityDate: '2026-05-01',
-        d1Databases: ['DB'],
+        d1Databases: ['DB', 'CATALOG'],
+        bindings: { WORLD_INDEX: '1' },
+        serviceBindings: {
+          ASSETS(req) {
+            const path = new URL(req.url).pathname
+            assert.match(path, /^\/histories\/data\/[0-9a-f]{2}\.json$/)
+            return new Response(readFileSync('public' + path), { headers: { 'content-type': 'application/json' } })
+          },
+        },
         outboundService() {
           throw Error('Unexpected external request')
         },
@@ -33,7 +44,12 @@ const mf = new Miniflare(
 )
 try {
   const db = await mf.getD1Database('DB')
-  for (const name of ['schema', 'donate/schema']) await apply(db, 'worker/' + name + '.sql')
+  for (const name of ['schema', 'coast', 'donate/schema']) await apply(db, 'worker/' + name + '.sql')
+  const catalog = await mf.getD1Database('CATALOG')
+  await apply(catalog, 'catalog/world.sql')
+  await catalog
+    .prepare("INSERT INTO gazetteer VALUES ('gn-4151441','Cocoa Beach','US','FL','city',28.32,-80.61,11595)")
+    .run()
   const origin = 'https://everylostship.com'
   const post = (action, body = {}, key) =>
     mf.dispatchFetch(origin + '/api/donate/' + action, {
@@ -41,6 +57,64 @@ try {
       headers: { 'content-type': 'application/json', ...(key && { authorization: 'Bearer ' + key }) },
       body: JSON.stringify(body),
     })
+  const target = 'ship/heathfield-1910-e840d1e83880/lead'
+  const preview = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + target)
+  assert.equal(preview.status, 200)
+  const { task } = await preview.json()
+  assert.equal(task.id, target)
+  assert.match(task.question, /Heathfield/i)
+  assert.equal((await post('start', { target: target + '/unknown' })).status, 404)
+  assert.equal(await db.prepare('SELECT count(*) n FROM donation_runs').first('n'), 0)
+
+  const start = await post('start', { target })
+  assert.equal(start.status, 201)
+  const issued = await start.json()
+  assert.deepEqual(issued.task, task)
+  const privateNote = {
+    outcome: 'lead',
+    url: 'https://archive.org/details/guest-test-fixture',
+    locator: 'Private page reference',
+    summary: 'The test record mentions a shipyard. A second source is needed.',
+  }
+  const filed = await post('file', privateNote, issued.key)
+  assert.equal(filed.status, 201)
+  const { receipt, claimCode } = await filed.json()
+  const shared = await (await mf.dispatchFetch(receipt)).text()
+  assert(shared.includes(task.name))
+  for (const privateValue of [issued.key, claimCode, privateNote.url, privateNote.locator, privateNote.summary])
+    assert(!shared.includes(privateValue), 'Private guest data appeared on a receipt')
+
+  // The operator sees the selected question alongside the private report.
+  const path = '/api/ops/donations'
+  const queue = request(path)
+  assert.equal((await reviewDonations(queue, { DB: db }, null)).status, 403)
+  const { items } = await (await reviewDonations(queue, { DB: db }, 'operator')).json()
+  assert.equal(items.length, 1)
+  assert.equal(items[0].id, new URL(receipt).pathname.split('/').at(-1))
+  assert.deepEqual(items[0].task, task)
+  assert.equal(items[0].summary, privateNote.summary)
+  const audit = readFileSync('worker/ops.sql', 'utf8').match(/CREATE TABLE IF NOT EXISTS ops_audit [^;]+;/)[0]
+  await db.prepare(audit).run()
+  const retain = request(path, {}, { id: items[0].id, decision: 'retain' })
+  assert.equal((await reviewDonations(retain, { DB: db }, 'operator')).status, 200)
+  assert.equal(await (await mf.dispatchFetch(receipt)).text(), shared)
+  console.log('PASS targeted preview, guest filing and private review on local D1')
+
+  for (const id of ['story/gale/0', 'place/gn-4151441', 'question/cb-barge']) {
+    const response = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + id)
+    assert.equal(response.status, 200, id)
+    const { task: expected } = await response.json()
+    assert.equal(expected.id, id)
+    if (!id.startsWith('story/')) {
+      assert.match(expected.profile, /^\/atlas\.html\?/)
+      delete expected.profile
+    }
+    const grant = await post('start', { target: id })
+    assert.equal(grant.status, 201, id)
+    assert.deepEqual((await grant.json()).task, expected)
+  }
+  console.log('PASS investigation and atlas assignments, excluding map links from agent instructions')
+
   const grants = await Promise.all(
     Array.from({ length: 5 }, async () => {
       const res = await post('start')

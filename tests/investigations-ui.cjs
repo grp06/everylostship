@@ -53,7 +53,7 @@ async function run() {
       await page.locator('html.live').waitFor()
       assert.deepEqual(
         await get('header nav a:visible').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
-        ['/atlas.html', '/investigations/', '/community.html', '/atlas.html#logbook'],
+        ['/atlas.html', '/investigations/', '/community.html', '/donate'],
       )
       const paths = await get('.entry').evaluateAll((links) => links.map((a) => a.pathname))
       assert(paths.length >= 30)
@@ -73,6 +73,9 @@ async function run() {
       await get('#ship-la-juliana[open]').waitFor()
       for (const path of paths) {
         await visit(path)
+        const help = get('.help a')
+        assert((await help.boundingBox()).y < page.viewportSize().height, path + ' early research link')
+        assert.equal(await help.getAttribute('href'), '/donate?target=story/' + path.split('/').at(-1) + '/0')
         await get('#answer .refs a').first().click()
         await get('dialog[open] .source').waitFor()
         await page.keyboard.press('Escape')
@@ -134,7 +137,8 @@ async function run() {
       await visit('/investigations/gale#ship-flora-ross')
       const research = get('#ship-flora-ross .actions .button')
       assert(await research.isVisible())
-      assert.equal(await research.getAttribute('href'), '/wrecks/flora-ross-1890-af74da533bea#research')
+      assert.equal(await research.getAttribute('href'), '/donate?target=story/gale/0')
+      assert(await get('#ship-flora-ross .actions a[href="/wrecks/flora-ross-1890-af74da533bea"]').isVisible())
       console.log(width, paths.length, 'investigations checked')
       await page.close()
     }

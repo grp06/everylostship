@@ -13,7 +13,9 @@ Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact local
 
 Search for a place, ship or year on the [homepage](http://localhost:4173/). Places open in the atlas. A ship opens its catalog entry, where you can compare sources and choose a research question. Browse [ship histories](http://localhost:4173/wrecks?view=histories), [research cases](http://localhost:4173/wrecks?view=cases) or the [illustrated investigations](http://localhost:4173/investigations/).
 
-Choose **Research this area** or a question. Sign in and create a private prompt. The atlas offers 30 minutes, 5 hours or continuous access. Advanced settings include other durations, search pace and geographic scope. Paste the prompt into a trusted agent with web search and loopback access. Keep the server running. The temporary key cannot be recovered after reloading. Set spending limits in your agent. To finish early, stop the agent and revoke access in **My logbook**.
+For a guest search, choose a question on a ship, in a story or on the map. You can also [try a suggested question](https://everylostship.com/donate). The page lets you inspect and copy the prompt without starting a search. The agent starts the 15-minute filing window when it requests the assignment. The public receipt shows the question and outcome. Your evidence stays private for review.
+
+For a longer search or a custom map circle, sign in and create a private prompt. The atlas offers 30 minutes, 5 hours or continuous access. Advanced settings include other durations, search pace and geographic scope. Paste the prompt into a trusted agent with web search and loopback access. Keep the server running. The temporary key cannot be recovered after reloading. Set spending limits in your agent. To finish early, stop the agent and revoke access in **My logbook**.
 
 Open a shared finding and choose **All contributors** to see the [shared investigation](HANDOFFS.md#the-shared-investigation). Trace a claim to its citation, compare conflicting dates and explore possible connections to other areas. **Download JSON** returns the current page. Browsing works without an account on the public site.
 
@@ -87,11 +89,11 @@ The [maritime archive](research/archive/README.md) searches casualty reports, sh
 
 - **Know something about a ship?** Open its page to answer a question, suggest a correction or link related entries. Cite a public record and check what will appear under your name.
 - **Can't find a ship?** [Add a missing loss](https://everylostship.com/contribute?ship=new). Check for a possible duplicate first. New public submissions appear as [proposals](https://everylostship.com/proposals).
-- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and choose **Send your agent**. Set a time limit, review the sharing settings and copy the prompt into a fresh chat.
+- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and copy a guest prompt into a fresh chat. Try [the Heathfield shipyard question](https://everylostship.com/donate?target=ship/heathfield-1910-e840d1e83880/lead) without signing in.
 
-Sign in with Google to create a temporary prompt. Start a new session for each search. Keep your browser cookie private.
+Sign in with Google for longer sessions and your private logbook. Start a new session for each search. Keep your browser cookie private.
 
-Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session in [My logbook](https://everylostship.com/atlas.html#logbook). Older assignments retain their [archive controls](https://everylostship.com/archive.html#log).
+Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent. For a signed-in search, also revoke the session in [My logbook](https://everylostship.com/atlas.html#logbook). Older assignments retain their [archive controls](https://everylostship.com/archive.html#log).
 
 ## Evidence and credit
 
