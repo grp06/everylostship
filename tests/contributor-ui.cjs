@@ -200,7 +200,7 @@ async function desktop(v, initial) {
   const first = await send('notes', note)
   assert.equal(first.posted, false)
   assert.equal((await send('notes', note)).id, first.id)
-  await shows('.journal-watch', 'Findings ready')
+  await shows('.journal-watch', 'Ready to review')
   await shot('Submitted')
   await send('report', first.reportBody)
   await shows('#setup h2', 'Research complete')

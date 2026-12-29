@@ -154,20 +154,36 @@ async function run() {
     assert.deepEqual(scope, { lat: 28.32, lon: -80.56, radiusKm: 25 })
     await state('Assignment accepted')
     await shot('Assigned')
+    assert(prompt.includes('external archive') && prompt.includes('Request /api/next again'))
+    assert(!prompt.includes('on access failure'))
+    assert(!(await at('.j-progress').innerText()).includes('five minutes'))
+    d.db.prepare('UPDATE coast_tasks SET started=started-310000 WHERE id=?').run(assignment)
+    await btn('Check progress')
+    await checkText('.j-progress', 'five minutes')
+    await at('.j-resume summary').click()
+    const message = await at('.j-resume textarea').inputValue()
+    assert(message.includes('/api/next') && message.includes('Every Lost Ship 401 or 403'))
+    assert(!message.includes(key) && !message.includes('els_a_'))
+    await shot('Resume')
     const saved = await d.send('notes', auth, {
       assignment,
       kind: 'attempt',
-      outcome: 'covered',
+      outcome: 'inaccessible',
+      url: recovery.url,
       retry: 'research-1',
       gap: 'independent',
-      reasoning: 'Checked the available independent reports.',
+      reasoning: 'The paper was blocked. Try the port register next.',
     })
     assert.equal(saved.posted, false)
-    await state('Findings saved')
+    await state('Search notes saved')
+    await checkText('.j-progress', '1 blocked source')
+    await checkText('.j-card', 'Source could not be opened')
+    assert(!(await at('.j-progress').innerText()).includes('five minutes'))
     await at('.j-timeline summary').click()
-    await d.send('report', auth, { assignment, outcome: 'covered', gap: 'independent' })
+    await d.send('report', auth, saved.reportBody)
     await state('Completed')
-    await checkText('.j-timeline li', 'Report received')
+    await checkText('.j-timeline li', 'Report received · inaccessible')
+    assert.equal(await page.locator('.j-resume').count(), 0)
     await btn('Stop access')
     await page.locator('.j-foot .stop').waitFor({ state: 'detached' })
     await d.send('next', auth, {}, 401)

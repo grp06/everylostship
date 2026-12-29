@@ -60,7 +60,7 @@ window.atlasJournal = (() => {
     stopped: 'Stopped',
   }
   const active = (t) => t.access === 'open' && t.status !== 'complete'
-  const describe = (t) => (t.saved ? count(t.saved, 'finding') + ' saved' : status[t.status])
+  const describe = (t) => (t.saved ? count(t.saved, 'entry', 'entries') + ' saved' : status[t.status])
   const granularity = (t) =>
     t.scope ? t.scope.radiusKm + ' km radius' : t.question ? 'Area research' : 'Catalog expedition'
   const coordinate = (t) =>
@@ -411,11 +411,12 @@ window.atlasJournal = (() => {
       }
       const seq = version
       try {
-        const { trip } = await read({ view: 'pulse', run: tripId })
+        const { trip, now } = await read({ view: 'pulse', run: tripId })
         if (seq !== version || !dlg.open) return
         failures = 0
         alert.replaceChildren()
         if (JSON.stringify(trip) !== JSON.stringify(data.trip)) await loadTrip(false, false)
+        else updateSilence(now)
       } catch (e) {
         if (seq === version) {
           failures++
@@ -448,6 +449,7 @@ window.atlasJournal = (() => {
         const changed = JSON.stringify({ ...result, now: 0 }) !== JSON.stringify({ ...data, now: 0 })
         failures = 0
         alert.replaceChildren()
+        if (!changed && !reset) updateSilence(result.now)
         if (changed || reset) {
           data = result
           updateRow(data.trip)
@@ -583,9 +585,11 @@ window.atlasJournal = (() => {
           v.anchor ||
           (item.outcome === 'covered'
             ? 'Search completed without a new record'
-            : item.state === 'unread source'
+            : item.outcome === 'inaccessible'
               ? 'Source could not be opened'
-              : 'A lead to check')
+              : item.outcome === 'poor_ocr'
+                ? 'Text too unclear to verify'
+                : 'A lead to check')
         )
       if (item.source === 'item')
         return [sentence(item.kind), words(item.event), item.name].filter(Boolean).join(' · ')
@@ -625,6 +629,8 @@ window.atlasJournal = (() => {
       if (item.kind === 'link')
         return 'A comparison between records. The relationship is still open to review.'
       if (item.kind === 'identity') return 'A researcher’s assessment. The original records remain separate.'
+      if (item.state === 'unread source')
+        return 'The source link stays private. Try another collection for an independent account.'
       if (item.kind === 'attempt')
         return 'This records what your agent checked. It can save the next researcher a repeat search. A missing record doesn’t rule out a wreck.'
       if (item.source === 'item')
@@ -899,6 +905,41 @@ window.atlasJournal = (() => {
       for (const item of selected) finding(parent, item)
       if (data.next) button(parent, 'Load older findings', () => loadTrip(false, true), 'j-more')
     }
+    // Poll server time, not the browser clock. Reading an archive is invisible here.
+    function quiet(now) {
+      const { trip, timeline, entries } = data
+      const last = timeline.at(-1)
+      return active(trip) && trip.question && last &&
+        now - Math.max(last.finished || last.started, entries[0]?.created || 0) >= 5 * 60000
+    }
+    function updateSilence(now) {
+      const changed = quiet(now) !== quiet(data.now)
+      data.now = now
+      if (changed) render(false)
+    }
+    function continuation(box, t) {
+      if (quiet(data.now)) {
+        box.classList.add('quiet')
+        add(box, 'p', 'No new logbook activity for at least five minutes. Your agent may still be reading. Check its chat before resuming.')
+      }
+      const details = add(box, 'details', null, 'j-resume')
+      add(details, 'summary', 'Resume in the same chat')
+      add(details, 'p', 'If your agent paused, send this in the original chat. If it lost the key, stop access here and choose Continue research for a fresh prompt.')
+      const input = add(details, 'textarea')
+      input.readOnly = true
+      input.rows = 5
+      input.setAttribute('aria-label', 'Continuation message')
+      input.value = `Resume only the original Every Lost Ship area session expiring ${new Date(t.expires).toISOString()} under its original limits and sharing settings. If the original key is unavailable, the owner stopped access or time or budget ran out, stop. Never print, save or forward the key. Reread /coast.txt on the exact original project origin. POST {} to /api/next with the same authorization to resume. Stop on a project redirect or Every Lost Ship 401 or 403. Respect blocked external websites and try an independent source. Save an attempt and remaining gap if unresolved. Close each assignment once, then request /api/next until done or a limit applies.`
+      const copy = button(details, 'Copy message', async () => {
+        try {
+          await navigator.clipboard.writeText(input.value)
+          copy.textContent = 'Copied'
+        } catch {
+          input.select()
+          copy.textContent = 'Select and copy manually'
+        }
+      }, 'outline')
+    }
     function progress(parent, t) {
       const box = add(parent, 'div', null, 'j-progress')
       const top = add(box, 'div', null, 'j-line')
@@ -907,7 +948,10 @@ window.atlasJournal = (() => {
         t.saved &&
         data.entries.length === t.saved &&
         data.entries.every((n) => n.kind === 'attempt' && n.outcome === 'covered')
-      const statusText = active(t) && t.saved ? 'Findings saved' : status[t.status]
+      const searchesOnly = t.saved && data.entries.length === t.saved && data.entries.every((n) => n.kind === 'attempt')
+      const statusText = active(t) && t.saved
+        ? searchesOnly ? 'Search notes saved' : 'Findings saved'
+        : status[t.status]
       const state = add(top, 'strong', statusText, 'j-status ' + t.status)
       state.prepend(icon(t.status === 'complete' ? 'check' : t.claimed && active(t) ? 'compass' : 'clock'))
       if (t.saved) add(top, 'span', count(t.saved, 'entry', 'entries'), 'j-total')
@@ -938,6 +982,15 @@ window.atlasJournal = (() => {
       if (active(t)) message += ' Access ends at ' + clock(t.expires) + '.'
       if (t.status === 'complete' && t.access !== 'open') message += ' Access ' + t.access + '.'
       add(box, 'p', message)
+      const outcomes = data.entries.filter((n) => n.kind === 'attempt')
+      const blocked = outcomes.filter((n) => n.outcome === 'inaccessible').length
+      const open = outcomes.filter((n) => ['partial', 'poor_ocr'].includes(n.outcome)).length
+      const summary = [
+        blocked && count(blocked, 'blocked source'),
+        open && count(open, 'unresolved lead'),
+      ].filter(Boolean)
+      if (summary.length) add(box, 'p', (data.next ? 'Shown here · ' : '') + summary.join(' · '))
+      if (active(t) && t.question && t.claimed) continuation(box, t)
       if (active(t) && !t.saved) {
         const help = add(box, 'details', null, 'j-help')
         add(help, 'summary', t.claimed ? 'No updates?' : 'Trouble connecting?')

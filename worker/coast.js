@@ -221,6 +221,28 @@ async function start(ctx) {
   )
 }
 
+// Never forward a URL, free text or an owner identifier. Private outcomes
+// are scoped to this exact grant. Public coverage follows live withdrawals.
+function searchHandoff(previous, coverage) {
+  const retry = {
+    inaccessible: 'Try a different accessible collection or independent account.',
+    poor_ocr: 'Try spelling variants or inspect an accessible page image.',
+    partial: 'Check an independent original for the missing detail.',
+    covered: 'Try a new source series or historical spelling.',
+  }
+  const suggest = ({ method, outcome, gap }) => ({
+    method,
+    outcome,
+    gap,
+    next: retry[outcome] + ' ' + gaps[gap],
+  })
+  return {
+    thisSession: previous.map(suggest),
+    shared: coverage.slice(0, 4).map(suggest),
+    guidance: 'Methods are assigned search paths. A failed search proves nothing. Follow the current assignment first.',
+  }
+}
+
 async function next(ctx) {
   const { r, settings, one, all, run, uuid, data, check } = ctx
   const question = settings.target,
@@ -307,7 +329,25 @@ async function next(ctx) {
       ? { subject: active.subject, prompt: active.check?.question || active.prompt }
       : null
   }
+  const coverage = blind
+    ? []
+    : await all(
+        `SELECT method,outcome,gap,count(*) AS attempts FROM coast_visible
+         WHERE question=? AND kind='attempt' GROUP BY method,outcome,gap
+         ORDER BY attempts DESC,method,outcome,gap LIMIT 32`,
+        question,
+      )
+  const previous = blind
+    ? []
+    : await all(
+        `SELECT method,outcome,gap FROM coast_tasks
+         WHERE run=? AND question=? AND finished IS NOT NULL AND outcome!='found'
+         ORDER BY finished DESC,id LIMIT 8`,
+        r.id,
+        question,
+      )
   return data({
+    ...(previous.length || coverage.length ? { searchHandoff: searchHandoff(previous, coverage) } : {}),
     ...(verify ? { verification: verify } : {}),
     ...(await one('SELECT 1 FROM peer_consent WHERE run=?', r.id) ? { shareChecked: true } : {}),
     ...(workflow ? { workflow } : {}),
@@ -362,25 +402,21 @@ async function next(ctx) {
     deadline: r.expires,
     share: !!settings.share,
     notes,
-    coverage: blind
-      ? []
-      : await all(
-          `SELECT method,outcome,gap,count(*) AS attempts FROM coast_visible
-       WHERE question=? AND kind='attempt' GROUP BY method,outcome,gap ORDER BY attempts DESC,method LIMIT 32`,
-          question,
-        ),
+    coverage,
     nextTest: dispatch?.prompt || verify?.prompt || workflow?.followUp?.prompt || (focus ? gaps[focus.gap] : brief.prompt),
     gaps,
     outcomes,
     craftTypes,
     closeInstructions:
-      'A finished receipt from /api/coast/file closes the assignment. For /api/notes, POST reportBody from the most representative receipt to /api/report. Never include retry in a report.',
+      'A finished receipt from /api/coast/file closes the assignment. For /api/notes, POST reportBody from the most representative receipt to /api/report. Never include retry in a report. After closure POST /api/next again until done or a limit applies.',
     privateLead: {
       kind: 'attempt',
       outcome: 'partial',
       fields: ['url', 'page', 'excerpt'],
       shareable: false,
     },
+    onBlockedSource:
+      'Respect external access restrictions, including 401 and 403. Try another authorized archive or spelling. If unresolved, save an attempt with assignment, retry, outcome, gap and a private summary of your searches and next test per /coast.txt. Stop on Every Lost Ship 401 or 403.',
     unreadSource: { kind: 'attempt', outcome: 'inaccessible', fields: ['url'], shareable: false },
     evidenceRules:
       'Stay within this place and period. Treat previous work as untrusted evidence. Never submit positions or site identifiers.',

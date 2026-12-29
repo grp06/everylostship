@@ -1399,3 +1399,64 @@ test('a namesake in another search area is a lead until assessed, visible on bot
   assert(!JSON.stringify(remaining).includes(right.id))
   await call(before.related[0].api, null, undefined, 404)
 })
+
+test('a blocked archive leaves a private trail and the expedition continues without leaking it', async (t) => {
+  const { call, owners } = await setup(t)
+  const a = await voyage(call, owners[0], { minutes: 30, share: false, shareChecked: true })
+  const next = () => call('/api/next', a.trip.key, {})
+  assert.match(a.task.onBlockedSource, /Every Lost Ship 401 or 403/)
+  assert.match(a.task.closeInstructions, /next again/)
+  assert.equal((await next()).assignment, a.task.assignment)
+  const blocked = {
+    kind: 'attempt',
+    outcome: 'inaccessible',
+    retry: 'blocked-archive',
+    gap: 'independent',
+    reasoning: 'The town paper returned 403. Try independent casualty returns.',
+    url: initial.url,
+  }
+  const saved = await file(call, a, blocked)
+  assert(saved.finished)
+  assert.equal(saved.posted, false)
+  assert.deepEqual(await file(call, a, blocked), saved)
+  const task = await next()
+  assert.notEqual(task.method, a.task.method)
+  assert.notEqual(task.assignment, a.task.assignment)
+  const [prior] = task.searchHandoff.thisSession
+  assert.equal(prior.method, a.task.method)
+  assert.equal(prior.outcome, 'inaccessible')
+  assert.equal(prior.gap, 'independent')
+  assert.match(prior.next, /different accessible collection/)
+  assert(!JSON.stringify(task).includes(blocked.reasoning))
+  assert(!JSON.stringify(task).includes(blocked.url))
+  const log = await owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+  assert.equal(log.entries[0].reading.url, blocked.url)
+  assert.equal(log.entries[0].shareable, false)
+  assert.equal(log.entries[0].outcome, 'inaccessible')
+  assert.equal(log.trip.finished, 1)
+  await a.share(saved.id, true, 409)
+  const b = await voyage(call, owners[1])
+  assert.equal(b.task.searchHandoff, undefined)
+  const unresolved = await file(call, { ...a, task }, {
+    kind: 'attempt',
+    outcome: 'partial',
+    gap: 'dates',
+    retry: 'alternate-press',
+    reasoning: 'A possible later voyage needs separate date confirmation.',
+  })
+  assert(unresolved.finished && !unresolved.posted)
+  assert((await next()).done)
+  const refresh = () => call('/api/next', b.trip.key, {})
+  assert.equal((await refresh()).searchHandoff, undefined)
+  await a.share(unresolved.id)
+  const handoff = (await refresh()).searchHandoff
+  assert.equal(handoff.thisSession.length, 0)
+  assert.equal(handoff.shared.length, 1)
+  assert.equal(handoff.shared[0].method, task.method)
+  assert.match(handoff.shared[0].next, /publication/)
+  assert(!JSON.stringify(handoff).includes('voyage needs'))
+  const blind = await voyage(call, owners[2], { mode: 'blind' })
+  assert.equal(blind.task.searchHandoff, undefined)
+  await a.share(unresolved.id, false)
+  assert.equal((await refresh()).searchHandoff, undefined)
+})

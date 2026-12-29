@@ -684,6 +684,19 @@
   border-color: #a26c37;
   color: #70421d;
 }
+.j-resume textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #b7b8a3;
+  border-radius: 5px;
+  background: #fffdf6;
+  color: #24494a;
+  font: 14px/1.45 Sans;
+  resize: vertical;
+}
 .j-progress .j-help p {
   max-width: 49ch;
 }
