@@ -1212,7 +1212,7 @@ ${context}${focus}Temporary key: ${key}`
       if (!box.isConnected || !modal.open) return
       cancel()
       if (ticket === current) ticket = null
-      sheet(ticket.shareChecked ? 'Research expedition' : 'Private expedition', title)
+      sheet(current.shareChecked ? 'Research expedition' : 'Private expedition', title)
       para(setup, message)
       button(
         setup,
@@ -1246,7 +1246,7 @@ ${context}${focus}Temporary key: ${key}`
                   trip.saved +
                   ' saved ' +
                   (trip.saved === 1 ? 'entry' : 'entries') +
-                  '. Review the sources before sharing.'
+                  (current.shareChecked ? '. Check which entries were shared.' : '. Review the sources before sharing.')
               : 'No findings were saved. You can start a new search from your logbook.',
           )
           return
