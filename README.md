@@ -179,7 +179,7 @@ The campaign suite uses the complete document index if `index.sqlite` exists. Ot
 
 ## Hosting
 
-Cloudflare serves both production domains. The Worker, public frontend, private operator interface and encrypted citation index ship as one version. The writable research database, packed catalog and document index have independent D1 bindings in [wrangler.toml](wrangler.toml). Vercel mirrors only the public files. Deploying that mirror does not update the live Worker.
+Every Lost Ship runs exclusively on Cloudflare. The `everylostship` Worker serves `everylostship.com` and `www.everylostship.com`. The API, public site, private operator interface and encrypted citation index ship together as one Worker version. The writable research database, packed catalog and document index have independent D1 bindings in [wrangler.toml](wrangler.toml). Pushing to GitHub runs tests. A production release requires a separate Wrangler deployment.
 
 Follow the [production checklist](ops/PRODUCTION.md) for releases and rollback. The [private rehearsal](ops/README.md) has separate access rules, credentials and databases. See [automatic evidence checks and credit](RECOGNITION.md), the [local notebook pilot](COAST.md) and the [catalog refresh instructions](catalog/README.md) for the underlying workflows.
 

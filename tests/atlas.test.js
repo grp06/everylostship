@@ -218,11 +218,12 @@ test('world counts, radius, filters, paging, query validation and named question
 
 test('Google resources are confined to the sign-in route and cookies never reach the frontend', async (t) => {
   const { env } = setup(t)
-  env.FRONTEND = 'https://static.example'
-  t.mock.method(globalThis, 'fetch', async (url, init) => {
-    assert.equal(new Headers(init.headers).get('cookie'), null)
-    return new Response('fixture')
-  })
+  env.ASSETS = {
+    fetch(url, init) {
+      assert.equal(new Headers(init.headers).get('cookie'), null)
+      return new Response('fixture')
+    },
+  }
   for (const path of ['/', '/signin']) {
     const res = await worker.fetch(new Request(origin + path, { headers: { cookie: 'private=sample' } }), env)
     assert.equal(res.status, 200)
