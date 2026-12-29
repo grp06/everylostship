@@ -149,20 +149,29 @@ are needed.
 
 ```sh
 export COASTAL_BASE="$(mktemp -d)"
-git archive 53dba75 -- worker public tests research ops catalog package.json | tar -xf - -C "$COASTAL_BASE"
+git archive 18fbdf2 -- worker public tests research ops catalog package.json | tar -xf - -C "$COASTAL_BASE"
+git archive 53dba75 -- research/coastal/ 'worker/coastal*' worker/atlas.js 'tests/coastal*' | tar -xf - -C "$COASTAL_BASE"
 node research/coastal/holdout.mjs --empty | diff -u research/coastal/empty.json -
 node research/coastal/long-tail.mjs "$COASTAL_BASE/results.json"
 node research/coastal/timing.mjs "$COASTAL_BASE" --tail
 ```
 
 The gap draw uses only the baseline responses. The replay verifies all 600
-areas. Timing with `--tail` alternates the earlier and current versions on
+areas. The two archives above keep the API from the prior discovery release
+on the same base as the integrated build. This avoids unrelated differences,
+including a new water identifier on the target branch. The original
+pre-integration pair and this replay produced identical coastal benchmark
+rows. The old branch is not needed if the commits are available locally.
+
+Timing with `--tail` alternates the earlier and current versions on
 the three new draws, after warm-up. These measurements include local SQL
 and Worker logic. They exclude chart rendering, remote database time and
 network transfers. The enriched search does not add a database round trip
-to the previous discovery build. In a local run the median paired change was
-+0.04 ms and p95 was +0.17 ms. Among the 588 calls with no mapped reports,
-the corresponding changes were +0.08 ms and +0.20 ms. Timing varies by host.
+to the previous discovery build. In a local run the median paired change
+was +0.04 ms (p95 +0.17 ms). In a second replay on the integrated build,
+the median was +0.04 ms (p95 +0.14 ms), including +0.07 ms (p95 +0.16 ms)
+for 588 calls without reports. The median response grew by 509 bytes.
+Timing varies by host.
 
 To rebuild the dated town and water references, use the original geography
 cache described in `research/geography/README.md`. The town supplement also
