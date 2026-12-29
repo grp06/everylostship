@@ -7,6 +7,16 @@
   width: 30em;
   text-wrap: pretty;
 }
+.automatic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 36px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.automatic div { flex: 1 1 28em }
+.automatic p { max-width: 46em; margin-top: 6px }
 #queue {
   margin-block: clamp(24px, 4vw, 48px) 56px;
   scroll-margin-top: 18px;

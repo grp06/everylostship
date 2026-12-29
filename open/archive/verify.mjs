@@ -4,8 +4,9 @@ import { join } from 'node:path'
 import { check, exact, json, read, sha256 } from './files.mjs'
 import { ids, scan } from './catalog.mjs'
 import { evidence } from './evidence.mjs'
+import { dateFamily } from './date-source.mjs'
+import { catalogYear, validateDates } from './dates.mjs'
 
-const collections = ['claims', 'sources', 'notes', 'discoveries']
 const paths = ['index.json', 'README.txt', ...ids.map(id => id + '.csv.gz')]
 
 function directory(path, names) {
@@ -21,6 +22,8 @@ function lines(bytes, label) {
 }
 
 export async function inspect(root, { building = false, visit } = {}) {
+  const collections = ['claims', 'sources', 'notes', 'discoveries']
+  if (readdirSync(root).includes('dates.jsonl')) collections.push('dates')
   const names = ['catalog', ...collections.map(name => name + '.jsonl')]
   if (!building) names.push('manifest.json')
   directory(root, names)
@@ -38,6 +41,9 @@ export async function inspect(root, { building = false, visit } = {}) {
     entry.rows = data[name].length
   }
   evidence(data)
+  const dates = data.dates ?? []
+  validateDates(dates, dateFamily)
+  const missingDates = new Set(dates.map(d => d.slug + '/' + d.value.slice(0, 4)))
   const missing = new Set(data.claims.map(c => c.slug))
   const index = json(load('catalog/index.json').bytes, 'catalog index')
   check(exact(index, ['version', 'edition', 'files']) && index.version === 1 &&
@@ -57,10 +63,12 @@ export async function inspect(root, { building = false, visit } = {}) {
     check(entry.sha256 === item.sha256 && entry.bytes === item.bytes, 'Catalog checksum mismatch for ' + file)
     entry.rows = await scan(bytes, item, (id, number, row) => {
       missing.delete(row[0])
+      if (missingDates.size) missingDates.delete(row[0] + '/' + catalogYear(row[2], row[3]))
       visit?.(id, number, row)
     })
   }
   check(!missing.size, 'Claim outside the catalog')
+  check(!missingDates.size, 'Date outside the catalog or wrong year')
   files.sort((a, b) => a.path < b.path ? -1 : 1)
   const manifest = { schema: 1, edition: index.edition, files }
   if (!building) {

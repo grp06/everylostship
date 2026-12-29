@@ -26,7 +26,10 @@ def export(folder):
         stage = Path(tmp) / "parquet"
         stage.mkdir()
         db.row_factory = sqlite3.Row
-        for name in TABLES:
+        tables = TABLES
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='dates'").fetchone():
+            tables += ("dates", "date_sources")
+        for name in tables:
             columns = db.execute(f"PRAGMA table_info({name})")
             schema = pa.schema([(c["name"], types[c["type"]]) for c in columns])
             cursor = db.execute(f"SELECT * FROM {name}")

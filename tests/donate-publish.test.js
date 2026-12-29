@@ -192,6 +192,11 @@ test('reject unsafe and noncanonical saved URLs before retrieval, including lega
     article.replace('www.', 'name@www.'), article.replace('www.', 'WWW.'),
     'https://www.nps.gov/articles/password-reset', 'https://www.nps.gov/forum/posts',
     'https://www.nps.gov/shipwrecks/12345', 'https://www.nps.gov/articles/els_d_' + 'a'.repeat(64),
+    'https://www.nps.gov/articles/ship-5f9ab210-dead-beef-cafe-123abcd456ef.htm',
+    'https://www.history.com/this-day-in-history/june-1/account-reset',
+    danfs.replace('edmund-', 'preview-'), legacy.replace('edmund-', 'ship_session-'),
+    danfs.replace('edmund-', 'guest-'), danfs.replace('edmund-', 'wreck-id-832-'),
+    danfs.replace('edmund-', 'secret.'), danfs.replace('edmund-', 'bearer-'),
     'https://www.nps.gov/articles/54.33890', 'https://www.nps.gov/redirect/example',
   ]) {
     db.prepare('UPDATE donation_runs SET url=? WHERE id=?').run(url, id)
@@ -264,6 +269,7 @@ test('different stages stay separate and unsafe stored links cannot support a pu
     ['grounding', 'reported'], ['sinking', 'corroborated'], ['sinking', 'corroborated'],
   ])
   for (const invalid of ['javascript:alert(1)', article + '?code=private', 'https://www.nps.gov/articles/secret.htm',
+    'https://www.noaa.gov/history/lake-superior', 'https://www.noaa.gov/?', 'https://www.history.navy.mil/',
     'https://www.noaa.gov/"><script>alert(1)</script>', 'https://unsupported.invalid/']) {
     db.prepare('UPDATE donation_publications SET source=? WHERE receipt=?').run(invalid, two)
     assert.deepEqual((await evidence()).map(r => r.status), ['reported', 'reported'])
@@ -303,4 +309,168 @@ test('a historical present date enters the blind queue, withdrawal removes it an
   for (const secret of [id, calendar, '1975-11-10', summary]) assert(!JSON.stringify(job).includes(secret))
   assert.equal((await publish(owner, id, 'withdraw')).status, 200)
   assert.deepEqual(await queue(), [])
+})
+
+const danfs = 'https://www.history.navy.mil/research/histories/ship-histories/danfs/e/edmund-fitzgerald.html'
+const legacy = danfs.replace('/research/', '/content/history/nhhc/research/')
+const noaa = 'https://sanctuaries.noaa.gov/whalingfleet/edmund_fitzgerald_shipwreck.html'
+const historyPage = (text, title = 'Edmund Fitzgerald', metadata = '') =>
+  '<html><head><title>' + title + '</title>' + metadata + '</head><body><main><p>' +
+  text + '</p></main></body></html>'
+
+test('named ship histories without canonical links still require independent prose and publisher families', async t => {
+  const { pages, account, save, publish, calls, evidence, db } = setup(t)
+  const a = await account(1), b = await account(2)
+  const passive = 'On the 10th of November 1975, S.S. Edmund Fitzgerald is sunk in a storm.'
+  pages.set(danfs, historyPage(passive, 'Edmund Fitzgerald | Naval History'))
+  pages.set(legacy, historyPage(conflict))
+  pages.set(noaa, historyPage(second))
+  const one = await save(a, danfs)
+  const two = await save(b, legacy)
+  const three = await save(b, noaa)
+  assert.equal((await publish(a, one)).status, 200)
+  assert.equal((await publish(b, two)).status, 409)
+  const result = await publish(b, three)
+  assert.equal(result.status, 200)
+  assert.deepEqual((await evidence()).map(r => [r.source, r.day, r.status]), [
+    ['https://sanctuaries.noaa.gov/', '1975-11-10', 'corroborated'],
+    [danfs, '1975-11-10', 'corroborated'],
+  ])
+  assert.deepEqual(calls, [danfs, legacy, noaa])
+  assert.equal(db.prepare('SELECT family FROM donation_publications WHERE receipt=?').get(one).family, 'history.navy.mil')
+  await publish(a, one, 'withdraw')
+  await publish(b, three, 'withdraw')
+  assert.equal((await (await publish(b, two)).json()).source, 'https://www.history.navy.mil/')
+})
+
+test('missing metadata exception cannot override conflicting addresses, page identity, or editorial checks', async t => {
+  const { pages, account, save, publish, evidence } = setup(t)
+  const owner = await account(1)
+  const id = await save(owner)
+  const valid = historyPage(first, 'The loss of the Edmund Fitzgerald')
+  for (const html of [
+    valid.replace('</head>', '<link rel="canonical" href="' + other + '"></head>'),
+    valid.replace('</head>', '<link rel="alternate CANONICAL" href="' + other + '"></head>'),
+    valid.replace('</head>', '<link rel="canonical"></head>'),
+    valid.replace('</head>', '<meta property="og:url" content="' + other + '"></head>'),
+    valid.replace('</head>', ('<link rel="canonical" href="' + article + '">').repeat(2) + '</head>'),
+    valid.replace('</head>', '<title>Second page</title></head>'),
+    valid.replace('</body></html>', ''), historyPage(first, 'Edmund Fitzgeraldson'),
+    valid.replace('</head>', '<meta http-equiv="refresh" content="0"></head>'),
+    valid.replace('<body>', '').replace('</body>', '<body></body>'),
+    historyPage(first, 'Page not found | Edmund Fitzgerald'), historyPage(first, 'Ship History'),
+    historyPage('She sank on 10 November 1975.'), historyPage('Edmund Fitzgerald. She sank on 10 November 1975.'),
+    historyPage('Edmund Fitzgerald sank.', first), valid.replace('<main>', '<main hidden>'),
+    valid.replace('<main>', '<main class="reader-comments">'),
+    valid.replace('<main>', '<main><p>Based on the account in a local paper.</p>'),
+    valid.replace('<main>', '<main><blockquote>'),
+  ]) {
+    pages.set(article, html)
+    assert.equal((await publish(owner, id)).status, 422, html)
+  }
+  for (const url of [other, third, article.replace('/articles/', '/unlisted/'), danfs.replace('edmund-', 'another-')]) {
+    pages.set(url, valid)
+    assert.equal((await publish(owner, await save(owner, url))).status, 422, url)
+  }
+  assert.deepEqual(await evidence(), [])
+  pages.set(article, valid)
+  assert.equal((await publish(owner, id)).status, 200)
+})
+
+test('passive and historical present normalize only an explicit subject and a single full date', async t => {
+  const { page, publish, account, save } = setup(t)
+  const owner = await account(1)
+  for (const [predicate, text] of [
+    ['sinking', 'On 10 November 1975, the Edmund Fitzgerald sinks.'],
+    ['sinking', 'Edmund Fitzgerald was sent to the bottom on 10 November 1975.'],
+    ['sinking', 'Edmund Fitzgerald founders in Lake Superior on November 10, 1975.'],
+    ['sinking', 'The Edmund Fitzgerald was sunk on the 10th of November 1975.'],
+    ['grounding', 'Edmund Fitzgerald runs aground on 10 November 1975.'],
+    ['grounding', 'Edmund Fitzgerald goes aground on 10 November 1975.'],
+    ['grounding', 'Edmund Fitzgerald was driven aground on 10 November 1975.'],
+    ['abandonment', 'Edmund Fitzgerald is abandoned on 10 November 1975.'],
+    ['collision', 'Edmund Fitzgerald is rammed on 10 November 1975.'],
+    ['fire', 'On November 10, 1975, Edmund Fitzgerald catches fire in Lake Superior.'],
+  ]) {
+    page(article, text)
+    const id = await save(owner)
+    const result = await publish(owner, id)
+    assert.equal(result.status, 200, text + ' ' + await result.clone().text())
+    const item = await result.json()
+    assert.equal(item.predicate, predicate, text)
+    assert.equal(item.day, '1975-11-10', text)
+    await publish(owner, id, 'withdraw')
+  }
+})
+
+test('unresolved subjects, competing days, denials, attribution and aliases veto even a favorable sentence', async t => {
+  const { page, publish, account, save, evidence } = setup(t)
+  const owner = await account(1), id = await save(owner)
+  for (const text of [
+    'On 10 November 1975, Edmund Fitzgerald sinks two vessels.',
+    'On 10 November 1975, Edmund Fitzgerald goes down in history.',
+    'Edmund Fitzgerald is sunk in an exercise on 10 November 1975.',
+    'On 10 November 1975, Edmund Fitzgerald sinks the steamer.',
+    'On 10 November 1975, Edmund Fitzgerald watches as she sinks.',
+    'On 10 November 1975, Edmund Fitzgerald II is sunk.',
+    'On 10 November 1975, Edmund Fitzgerald and her escort are sunk.',
+    'Edmund Fitzgerald is not sunk on the 10th of November 1975.',
+    'Edmund Fitzgerald is sunk on 10-11 November 1975.',
+    'Edmund Fitzgerald is sunk on the 31st of November 1975.',
+    'Edmund Fitzgerald may have been sunk on the 10th of November 1975.',
+    'Edmund Fitzgerald is sunk by HMS Example on 10 November 1975, or so they say.',
+    '“Edmund Fitzgerald is sunk on 10 November 1975.”',
+    'The log says Edmund Fitzgerald is sunk on 10 November 1975.',
+    first + '</p><p>Edmund Fitzgerald did not sink that day.',
+    first + '</p><p>She sank on 11 November 1975.',
+    first + '</p><p>The sinking took place on 11 November 1975.',
+    first + '</p><p>The correct date was 11 November 1975.',
+    'Edmund Fitzgerald is sunk by 10 November 1975.',
+    'Edmund Fitzgerald was sunk around November 10, 1975.',
+    'Edmund Fitzgerald was sunk on approximately 10 November 1975.',
+    first + '</p><p>The ship was actually sunk the next day.',
+    first + '</p><p>Edmund Fitzgerald reportedly sank on 11 November 1975.',
+    first + '</p><aside>' + conflict + '</aside>',
+    first + '</p><p>Edmund Fitzgerald was sunk on 10 November 1975 or 11 November 1975.',
+  ]) {
+    page(article, text)
+    assert.equal((await publish(owner, id)).status, 422, text)
+  }
+  assert.deepEqual(await evidence(), [])
+})
+
+test('a historical present rewrite cannot count as an independent copy', async t => {
+  const { account, save, publish, page } = setup(t)
+  const a = await account(1), b = await account(2)
+  page(other, first.replace('sank', 'sinks').replace('10 November', 'the 10th of November'))
+  assert.equal((await publish(a, await save(a))).status, 200)
+  assert.equal((await publish(b, await save(b, other))).status, 409)
+})
+
+test('conflicting naval prefixes and catalog aliases cannot establish identity', async t => {
+  const { env, page, account, save, publish, calls } = setup(t)
+  const owner = await account(1)
+  const id = await save(owner, article, true, 'ship/hms-audacious-1914')
+  page(article, 'USS Audacious is sunk on 27 October 1914.')
+  assert.equal((await publish(owner, id)).status, 422)
+  page(article, 'H.M.S. Audacious is sunk on 27 October 1914.')
+  assert.equal((await publish(owner, id)).status, 200)
+  env.CATALOG.db.exec(`INSERT INTO wrecks VALUES (
+    'different-ship', 'Different Ship', 1975, 'Great Lakes', 'Freighter', 'different ship',
+    '{"aliases":["SS Edmund Fitzgerald"],"sources":[]}')`)
+  assert.equal((await publish(owner, await save(owner))).status, 422)
+  assert.deepEqual(calls, [article, article])
+})
+
+test('only DANFS accepts the dotted archive filename and retains an approved public path', async t => {
+  const { pages, account, save, publish, calls } = setup(t)
+  const owner = await account(1)
+  const url = danfs.replace('edmund-fitzgerald', 'edmund.fitzgerald')
+  const unrelated = url.replace('www.history.navy.mil', 'www.nps.gov')
+  for (const u of [url, unrelated]) pages.set(u, historyPage(first))
+  assert.equal((await publish(owner, await save(owner, unrelated))).status, 422)
+  const result = await publish(owner, await save(owner, url))
+  assert.equal(result.status, 200)
+  assert.equal((await result.json()).source, url)
+  assert.deepEqual(calls, [url])
 })

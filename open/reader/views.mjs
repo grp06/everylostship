@@ -49,7 +49,7 @@ function catalog(data, result) {
     <div class="register">
       <div class="row label" aria-hidden="true"><span>Vessel</span><span>Year</span><span>Region</span><span>Records</span><span></span></div>
       ${map(result.items, (r) => `<a class="row" href="/ships/${r.slug}">
-        <strong>${h(r.name)}${r.discovery || r.claims ? '<small> · Evidence</small>' : ''}</strong>
+        <strong>${h(r.name)}${r.discovery || r.claims || r.dates ? '<small> · Evidence</small>' : ''}</strong>
         <span>${h(r.year || 'Undated')}</span><span>${h(r.region || 'Unspecified')}</span>
         <span>${r.records}<span class="mobile"> ${r.records === 1 ? 'record' : 'records'}</span></span><span aria-hidden="true">→</span></a>`)}
     </div>
@@ -69,11 +69,14 @@ function source(file) {
 function ship(value) {
   const { records, discovery, evidence, slug } = value
   const name = records[0].name
+  const causes = evidence.filter(e => e.claim.field === 'cause')
+  const dates = evidence.filter(e => e.claim.field !== 'cause')
   return `${label('Catalog  /  ' + (records[0].year || 'Undated'))}<h1>${h(name)}</h1>
     <a href="/ships${query({ q: name })}">Find similar names</a>
     ${discovery ? `<aside>${label('Research question')}<h2><a href="/questions/${slug}">${h(discovery.question)}</a></h2>
       <p>${h(discovery.answer)}</p></aside>` : ''}
-    ${evidence.length ? `<h2>Cause of loss</h2>${map(evidence, (e) => claimRow(e.claim, name))}` : ''}
+    ${causes.length ? `<h2>Cause of loss</h2>${map(causes, (e) => claimRow(e.claim, name))}` : ''}
+    ${dates.length ? `<h2>Event dates</h2>${map(dates, (e) => claimRow(e.claim, name))}` : ''}
     <h2>Source records (${records.length})</h2>
     <p>A shared entry can group different reports. Check dates and names before identifying a vessel. Status describes the source record.</p>
     ${map(records, (r) => `<article><h3>${h(r.name)}</h3>
@@ -84,18 +87,23 @@ function ship(value) {
       ${source(r.collection)}</article>`)}`
 }
 
+function subject(field) {
+  return field === 'cause' ? 'Cause of loss' : field[0].toUpperCase() + field.slice(1, -5) + ' date'
+}
+
 function claimRow(c, name) {
   return `<a class="choice" href="/evidence/${c.id}">${label(c.status)}
-    <strong>${h(name)} · ${h(c.value)}</strong><span>→</span></a>`
+    <strong>${h(name)} · ${h(c.value)}<small>${h(subject(c.field))}</small></strong><span>→</span></a>`
 }
 
 function evidence(data, result) {
-  const { status } = result.filters
+  const { status, kind } = result.filters
   return `${label('Research')}<h1>Evidence</h1>
     <p>Compare published findings with the documents behind them. External scans and websites need a connection.</p>
     ${discoveries(result.discoveries)}
-    <h2>Cause of loss (${result.total})</h2>
-    ${data.claims.length ? `<form class="inline">
+    <h2>Open claims (${result.total})</h2>
+    ${data.byId.size ? `<form class="inline">
+      ${select('kind', 'Type', 'All types', [['cause', 'Cause of loss'], ['date', 'Event dates']], kind)}
       ${select('status', 'Status', 'All statuses', statuses.map((s) => [s, s]), status)}
       <button>Filter</button></form>
       ${map(result.items, (c) => claimRow(c, data.bySlug.get(c.slug)[0].name))}
@@ -103,18 +111,25 @@ function evidence(data, result) {
         'Open claims are available only when you load a snapshot that includes them.'}</p>`}`
 }
 
+function claimCitation(s) {
+  if (s.key) return `<li>${link(s.url, s.key === 'list' ? 'British loss list' : 'Comparison account')}
+    <small>${h(s.locator || 'No locator supplied')} · Source family ${h(s.family)}</small></li>`
+  const site = new URL(s.url)
+  const title = site.pathname === '/' ? 'Publisher homepage' : 'Source article'
+  return `<li>${link(s.url, title + ' · ' + site.hostname)}<small>Source family ${h(s.family)}</small></li>`
+}
+
 function claim(data, { claim: c, citations }) {
   const name = data.bySlug.get(c.slug)[0].name
   const explanation = {
     checked: 'A reading has been checked against a source. Independent confirmation is still needed.',
     corroborated: 'The archived readings report agreement across source families.',
-    disputed: 'The evidence leaves a conflict unresolved. Treat this cause as a proposal.',
+    disputed: 'The evidence leaves a conflict unresolved. Treat this reading as a proposal.',
   }
-  return `${label('Cause of loss  /  ' + c.status)}<h1>${h(name)}</h1>
+  return `${label(subject(c.field) + '  /  ' + c.status)}<h1>${h(name)}</h1>
     <p>${shipLink(c.slug, 'View catalog records')}</p>
     <aside><h2>${h(c.value)}</h2><p>${explanation[c.status]}</p></aside>
-    <h2>Sources</h2><ol>${map(citations, (s) => `<li>${link(s.url, s.key === 'list' ? 'British loss list' : 'Comparison account')}
-      <small>${h(s.locator || 'No locator supplied')} · Source family ${h(s.family)}</small></li>`)}</ol>
+    <h2>Sources</h2><ol>${map(citations, claimCitation)}</ol>
     <small>Claim ID <code>${c.id}</code></small>`
 }
 

@@ -2,7 +2,7 @@
 
 A donor can save a filed lead with **Keep the private report in My receipts**, then open **My receipts → View private report** and choose **Check and publish if matched**. This separate choice allows a source check and site display only. It grants no open redistribution rights. Saving, filing, signing in and viewing a report never initiate a source check.
 
-The worker reads the saved URL directly. It never uses the summary or locator to establish a fact. The source receives no account cookies, report text or receipt details. A match leaves the original report available for operator review. It does not resolve an editorial question, edit the catalog, award points, or enter impact or export data.
+The worker reads the publisher page or checks the report against a reviewed document. A summary or locator can suggest a specific reading. Neither can establish a fact alone. The source receives no account cookies, report text or receipt details. A match leaves the original report available for operator review. It does not resolve an editorial question, edit the catalog, award points, or enter impact or export data.
 
 ## Implementation
 
@@ -47,16 +47,37 @@ Invalid input returns 400, missing account authentication 401, a wrong origin or
 }
 ```
 
-An empty list means no current public observations. `day` is the printed event date. `published` is the UTC day of the owner's successful check. Only an exact article link approved by the archive policy or a canonical HISTORY calendar article can retain a path. Other sources link to the publisher homepage. No private report fields, contributor or receipt identifiers, comparison hashes or source passages appear. This endpoint supports site display and gives no redistribution permission.
+An empty list means no current public observations. `day` is the printed event date. `published` is the UTC day of the owner's successful check. Only approved article links, canonical HISTORY calendar articles and fixed reviewed document citations can retain paths. Other sources link to the publisher homepage. No private report fields, contributor or receipt identifiers, comparison hashes or source passages appear. This endpoint supports site display and gives no redistribution permission.
 
 ## Eligibility and status
 
-- Only ordinary ship and ship mission leads, including fixed-deck ships, qualify. The frozen name and year must match a unique catalog result. Possible matches, undated subjects, impact and private study assignments, places and stories stay out.
-- A supported HTTPS publisher must return a complete HTML page with one canonical link matching the saved URL. Queries, fragments, encoded or sensitive paths and unsupported hosts fail before retrieval. The worker uses the peer reader and the existing editorial context and event checks. It requires a single unambiguous, dated statement about the ship in the catalog year. Supported events are sinking, grounding, collision, fire and abandonment.
+- Ordinary ship, ship mission, fixed-deck ship and verification leads qualify. For direct HTML checks, the following restrictions apply. The frozen name and year must match a unique catalog result. Possible matches, undated subjects, impact and private study assignments, places and stories stay out.
+- The worker uses the direct peer reader. Queries, fragments, encoded or sensitive paths and unsupported hosts fail before retrieval. The normal check requires one canonical link matching the saved HTTPS URL. The limited exception below applies only when that link is absent.
+- One visible editorial sentence must name the vessel, event and full day in the catalog year. Supported events are sinking, grounding, collision, fire and abandonment. The two existing event readers must agree. A pronoun, title, URL, relative day or nearby year cannot fill a gap. A conflicting date, denial, attribution, or ambiguous subject can veto a match.
 - For each ship and event, an atomic insert rejects repeat contributors, publisher families, identical sentences and overlapping descriptive wording. Only comparison fingerprints and structured fields are retained with the internal receipt reference.
 - One active reading is `reported`. Independent readings agreeing on the date are `corroborated`. Competing dates for the same event are `disputed`. Different stages are compared separately. These labels describe agreement among checked sources.
 - Withdrawal, removing account access and operator dismissal immediately exclude an observation from both display and comparisons. A retained lead still needs explicit owner consent and a source match.
 
+## Publisher checks
+
+`worker/donate/publishers.js` handles URL screening, page identity and the public link. A page without a canonical link needs a complete HTML document with one title. Both that title and the filename must contain the catalog name as whole words. This applies only to the following collections.
+
+- US Navy DANFS ship histories in the regular and `/content/history/nhhc/` layouts.
+- Archive routes already recognized by `allowed()` at the National Park Service, National Archives and Canada.ca.
+- NOAA's whaling fleet and Monitor shipwreck pages, and single articles under `www.noaa.gov/history/`, `/articles/` or `/stories/`.
+
+Conflicting or duplicate canonical links fail. A successful check still uses `publisherSeries` for independence. For example, the two DANFS layouts share a vote. The legacy Navy layout and NOAA pages link to the publisher homepage. The public reader rechecks the link and family before counting it.
+
+`publish.js` normalizes a few explicit forms such as “is sunk”, “was driven aground”, “runs aground” and “the 10th of November 1975” before checking the sentence and comparing copies. It keeps the surrounding editorial context. The existing owner routes, public exports and SQL need no changes for these HTML checks.
+
+## Reviewed documents
+
+[Register and scan checks](../../research/impact/date-validation.md) use exact edition and ship keys. They do not search by name alone or follow an arbitrary document link. A reported day may differ from the catalog. The UI shows the citation and labels the limitations of the British list. This path never edits catalog facts or promotes a general lead. The archive has a separate, narrower [release policy](../../open/DATES.md).
+
 ## Local checks
 
-Run `node --test tests/donate-publish.test.js` on Node 24 or newer. The test applies the SQL to disposable SQLite databases and mocks all publisher requests. Run `node --test tests/donate*.test.js tests/impact.test.js` for the surrounding flows.
+Run `node --test tests/donate-publish.test.js` on Node 24 or newer. The tests apply the SQL to disposable SQLite databases and mock all publisher requests. To exercise the surrounding flows and shared readers offline, run
+
+```sh
+node --test tests/donate*.test.js tests/impact.test.js tests/campaign-prose.test.js tests/campaign-context.test.js tests/archives.test.js
+```

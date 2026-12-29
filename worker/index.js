@@ -1009,7 +1009,7 @@ export default {
       if (['/api/impact','/api/impact/withdraw','/impact','/impact/'].includes(u.pathname))
         return await impact(req, env, u, { data, check, read, digest, ...store(env.DB) })
       if (['/verify', '/verify/', '/api/verify'].includes(u.pathname)) return await verificationPage(req, env)
-      if (u.pathname === '/api/open' || u.pathname === '/api/open/choice')
+      if (['/api/open', '/api/open/choice', '/api/open/dates', '/api/open/dates/choice'].includes(u.pathname))
         return await openData(req, env, u, { check, data, digest, read, ...store(env.DB) })
       if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
         return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })

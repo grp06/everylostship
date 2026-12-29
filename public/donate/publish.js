@@ -1,3 +1,5 @@
+import { dateChoice } from './date-choice.js'
+
 // Only mounted inside a saved private report. Opening the report never
 // contacts a publisher or gives permission to display a reading.
 export function publicationControls(report, { id, slug, ...initial }) {
@@ -17,13 +19,18 @@ export function publicationControls(report, { id, slug, ...initial }) {
   section.append(title, note, actions, message)
   report.append(section)
 
+  let archive
   function render({ status, predicate, day }) {
     const active = ['reported', 'corroborated', 'disputed'].includes(status)
     if (active) note.after(record)
     else record.remove()
     button.hidden = !active && status !== 'private'
     title.textContent = status === 'private' ? 'Share a date on the ship record' : 'Public evidence'
+    archive?.remove()
     if (active) {
+      archive = document.createElement('section')
+      section.after(archive)
+      dateChoice(archive, id)
       note.textContent = 'Your ' + predicate + ' date (' + day + ') is public · ' + status +
         '. Withdrawing it or removing this report from your account takes it off the site.'
       button.textContent = 'Withdraw date'

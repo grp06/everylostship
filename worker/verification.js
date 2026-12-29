@@ -1,3 +1,4 @@
+import { conflicts } from './donate/independent.js'
 import { evidence } from './donate/publish.js'
 import { featuredMission, resolution, shipStates } from './discovery/state.js'
 import { impactPool, ships } from './impact/questions.js'
@@ -100,16 +101,6 @@ async function impact({ DB }) {
   return items.sort(compare).slice(0, 12)
 }
 
-// These conflicts are already documented in the published mission briefs.
-// Never infer disagreement from a private filing, a submission count or a keyword.
-const conflicts = new Map([
-  ['ship/malmi-1979-10ff53a41266/voyage',
-    'The loss list and the marine agency give different routes. Check a departure notice or cargo manifest.'],
-  ['ship/thistlemor-1909-9d812442a747/log',
-    'The inquiry and the hydrographic record give different survivor counts. Look for the rescue ship’s log.'],
-  ['ship/heathfield-1910-e840d1e83880/length',
-    'The launch notice and the inquiry give different lengths. Check which endpoints each surveyor used.'],
-])
 const preview = (id) => link('Preview assignment (JSON)', '/api/donate/preview?target=' + id)
 
 async function guest(env) {
@@ -144,14 +135,17 @@ async function guest(env) {
     if (!ship) continue
     for (const [event, readings] of Map.groupBy(rows, (r) => r.predicate)) {
       const status = readings[0].status
+      const target = 'verify/' + slug + '/' + event
+      const open = status !== 'corroborated'
       items.push({
         source: 'guest', status: status === 'reported' ? 'checked' : status,
         title: ship.name, context: ship.year + ' · ' + event + ' date',
         detail: status === 'disputed'
           ? 'The sources give different dates. Check the sequence of events in another account.'
-          : 'Check the date independently. Save your report to see whether a public source check is available.',
-        action: link('Check with an agent', '/donate?target=ship/' + slug),
-        preview: preview('ship/' + slug),
+          : open ? 'Find an original account from a different publisher. Check the event and full date together.'
+            : 'The dates agree. You can still check whether the accounts used the same source.',
+        action: open ? link('Check with an agent', '/donate?target=' + target) : library(ship.name),
+        preview: open ? preview(target) : undefined,
         evidence: link('Compare dated evidence', '/wrecks/' + slug + '#guest-evidence'),
       })
     }
@@ -264,6 +258,12 @@ function page(items, filter, count) {
       <div class="wrap"><p class="kicker">Verification queue</p><h1>A second look</h1>
       <p class="subtitle">Find another account of a ship’s loss or read a line from the archives. Start with your own reading, then compare notes.</p></div>
     </div>
+    <section class="wrap automatic" aria-labelledby="automatic-title">
+      <div><h2 id="automatic-title">Check one source independently</h2>
+        <p>Preview a question, then send the prompt to your agent. We assign an open check when it starts.
+        Earlier answers stay hidden. Only you can choose to share a checked date. The report itself stays confidential.</p></div>
+      <a class="primary" href="/donate?target=verify/next">Give me a check →</a>
+    </section>
     <section class="wrap" id="queue" aria-labelledby="heading">
       <div class="heading"><h2 id="heading">Checks to make</h2>
         <details><summary>What the labels mean</summary>

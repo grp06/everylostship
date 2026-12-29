@@ -38,8 +38,10 @@ function search(data, params) {
       (!source || r.source === source) && (!q || terms.every((term) => term && r.search.includes(term)))) : group[0]
     if (!match || total++ < offset || items.length >= size) continue
     const { slug, name, year: dateYear, date, region: area, type, source: collection } = match
+    const evidence = data.byShip.get(slug) || []
+    const dates = evidence.filter(e => e.claim.field !== 'cause').length
     items.push({ slug, name, year: dateYear, date, region: area, type, source: collection,
-      records: group.length, claims: data.byShip.get(slug)?.length || 0, discovery: data.answers.has(slug) })
+      records: group.length, claims: evidence.length - dates, dates, discovery: data.answers.has(slug) })
   }
   return { filters: { q, year, region, source }, page, pageSize: size, total, items }
 }
@@ -48,7 +50,7 @@ function lookup(data, path, params) {
   const [, route, id, ...rest] = path.split('/')
   if (rest.length) return
   if (!route && !id) return { edition: data.edition, snapshot: data.snapshot, records: data.rows,
-    ships: data.groups.length, claims: data.claims.length, notes: data.notes.length,
+    ships: data.groups.length, claims: data.claims.length, dates: data.dates.length, notes: data.notes.length,
     discoveries: data.discoveries.length, regions: data.regions, sources: [...data.collections.keys()],
     endpoints: ['/api/ships', '/api/evidence', '/api/notes', '/api/questions', '/api/sources'] }
   if (route === 'ships') {
@@ -60,10 +62,12 @@ function lookup(data, path, params) {
   }
   if (route === 'evidence') {
     if (id) return data.byId.get(id)
-    const page = pageNumber(params), status = params.get('status') || ''
+    const page = pageNumber(params), status = params.get('status') || '', kind = params.get('kind') || ''
     validate(!status || statuses.includes(status), 'Choose a claim status.')
-    const claims = status ? data.claims.filter((c) => c.status === status) : data.claims
-    return { filters: { status }, page, pageSize: size, total: claims.length,
+    validate(!kind || kind === 'cause' || kind === 'date', 'Choose an evidence type.')
+    const rows = kind === 'date' ? data.dates : kind === 'cause' ? data.claims : data.claims.concat(data.dates)
+    const claims = status ? rows.filter((c) => c.status === status) : rows
+    return { filters: { status, kind }, page, pageSize: size, total: claims.length,
       items: claims.slice((page - 1) * size, page * size), discoveries: data.discoveries }
   }
   if (route === 'notes') {

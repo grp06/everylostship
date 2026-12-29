@@ -4,6 +4,7 @@ import { featured, tasks } from './tasks.js'
 import { areaTarget } from './areas.js'
 import { storyTarget } from './story.js'
 import { refine } from './brief.js'
+import { previewCheck } from './independent.js'
 import { shipTarget } from './ships.js'
 
 const deck = new Map(tasks.map((t) => [t.id, t]))
@@ -23,6 +24,7 @@ export async function resolveTarget(env, id) {
   if (typeof id !== 'string' || id.length > 160 ||
       !/^[a-z]+\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(id)) return null
   const [kind, slug, choice] = id.split('/')
+  if (kind === 'verify') return previewCheck(env, id)
   let result
   if (kind === 'ship') result = await shipTarget(env, slug, choice)
   else if (kind === 'story') result = storyTarget(slug, choice)

@@ -86,9 +86,21 @@ export async function instructions(req, env, u, check) {
   const begin = source.indexOf('POST /api/donate/start exactly once.')
   const end = source.indexOf('If the request fails,')
   check(begin > 0 && end > begin, 'Instructions unavailable.', 503)
+  let rest = source.slice(end)
+  if (target.startsWith('verify/')) {
+    // The automatic selector resolves to a concrete subject only at start.
+    if (target === 'verify/next') rest = rest.replace(
+      'For a targeted search, confirm task.id matches the requested identifier before doing any work.',
+      'verify/next selects one concrete task. Expect a verify/ ship event or a ship/ editorial question. Use the returned task only.',
+    )
+    rest = 'Work blind. Skip Every Lost Ship profiles and prior answers. Find an independent original record. ' +
+      'Avoid the listed publisher families and copies of their reporting. File only a private lead or unresolved report.\n\n' +
+      rest.replace('Open task.source, or find another accessible contemporary or institutional account if unavailable.',
+        'If a document is assigned, check it directly. Otherwise find an accessible contemporary or institutional account.')
+  }
   const text = source.slice(0, begin) +
     'POST ' + u.origin + '/api/donate/start exactly once with this exact JSON body. Preserve every field.\n\n    ' +
-    JSON.stringify(body) + '\n\n' + source.slice(end)
+    JSON.stringify(body) + '\n\n' + rest
   return new Response(req.method === 'HEAD' ? null : text, {
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',

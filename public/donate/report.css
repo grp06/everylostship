@@ -38,6 +38,7 @@
   padding: 8px 0;
 }
 .research-report code {
+  overflow-wrap: anywhere;
   display: block;
   font: 13px/1.5 var(--stamp, monospace);
   -webkit-user-select: all;

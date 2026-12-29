@@ -72,6 +72,12 @@ export function convert(root, dest) {
       db.exec('PRAGMA temp_store = MEMORY; BEGIN;' + schema)
       const data = await table(db, stage, 'catalog', append =>
         inspect(root, { visit: (id, number, row) => append([id, number, ...row]) }))
+      if (data.dates) db.exec(`
+        CREATE TABLE dates(id TEXT PRIMARY KEY, slug TEXT, field TEXT, value TEXT, status TEXT, sources TEXT);
+        CREATE INDEX dates_slug ON dates(slug);
+        CREATE TABLE date_sources(id TEXT REFERENCES dates(id), url TEXT, family TEXT,
+          PRIMARY KEY(id, url), UNIQUE(id, family));
+      `)
       const tables = {
         metadata: [
           { key: 'edition', value: data.index.edition },
@@ -85,6 +91,10 @@ export function convert(root, dest) {
         sources: data.sources,
         claims: data.claims,
         claim_sources: data.claims.flatMap(({ id, slug, sources }) => sources.map(key => ({ id, slug, key }))),
+      }
+      if (data.dates) {
+        tables.dates = data.dates
+        tables.date_sources = data.dates.flatMap(({ id, sources }) => sources.map(s => ({ id, ...s })))
       }
       for (const [name, rows] of Object.entries(tables)) {
         await table(db, stage, name, (append, names) => {

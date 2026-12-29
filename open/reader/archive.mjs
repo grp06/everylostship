@@ -3,6 +3,8 @@ import { lstatSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createGunzip } from 'node:zlib'
+import { dateFamily } from './date-source.mjs'
+import { catalogYear, validateDates } from './dates.mjs'
 
 const ids = ['fr', 'ie', 'ns', 'sa', 'ukho', 'wa', 'wiki']
 const header = 'slug,name,year,date,region,type,flag,cause,status,source,source_url,list_url,attribution,license,license_url'
@@ -23,6 +25,22 @@ function check(ok, label) {
 function verify(bytes, entry) {
   check(bytes.length === entry.bytes && createHash('sha256').update(bytes).digest('hex') === entry.sha256,
     'size or SHA-256 for ' + (entry.path || entry.id))
+}
+
+// JSON.parse silently keeps only the last occurrence of a duplicate key.
+function json(text) {
+  let members = 0, value
+  try {
+    value = JSON.parse(text, (_, item) => {
+      if (item && typeof item === 'object' && !Array.isArray(item)) members += Object.keys(item).length
+      return item
+    })
+  } catch {
+    throw new Error('Invalid snapshot JSON')
+  }
+  for (const token of text.matchAll(/"(?:[^"\\]|\\.)*"|:/g)) if (token[0] === ':') members--
+  check(!members, 'duplicate JSON key')
+  return value
 }
 
 // Walk real files only. Manifest strings are never used to open arbitrary paths.
@@ -46,32 +64,37 @@ function snapshot(root) {
   check(lstatSync(root).isDirectory(), 'snapshot directory')
   walk('')
   check(files.delete('manifest.json'), 'snapshot: missing manifest.json')
-  const manifest = JSON.parse(utf8(readFileSync(join(root, 'manifest.json'))))
-  check(manifest.schema === 1 && Array.isArray(manifest.files) && manifest.files.length === files.size,
+  const manifest = json(utf8(readFileSync(join(root, 'manifest.json'))))
+  check(fields(manifest, ['schema', 'files'], ['edition']) && manifest.schema === 1 &&
+    Array.isArray(manifest.files) && manifest.files.length === files.size,
     'schema or file count')
   const entries = new Map()
   let previous = ''
   for (const entry of manifest.files) {
     const { path, bytes, sha256, rows } = entry
-    check(typeof path === 'string' && path > previous && files.has(path) && files.get(path) === bytes &&
+    check(fields(entry, ['path', 'bytes', 'sha256'], ['rows']) &&
+      typeof path === 'string' && path > previous && files.has(path) && files.get(path) === bytes &&
       digest.test(sha256) && (rows === undefined || count(rows)), 'manifest entry')
     previous = path
     const data = readFileSync(join(root, path))
     verify(data, entry)
     entries.set(path, { data, rows })
   }
-  return (path) => {
-    check(entries.has(path), 'snapshot: missing ' + path)
+  return (path, optional = false) => {
+    check(optional || entries.has(path), 'snapshot: missing ' + path)
     return entries.get(path)
   }
 }
 
 function jsonLines(get, name) {
-  const { data, rows } = get(name + '.jsonl')
+  const entry = get(name + '.jsonl', name === 'dates')
+  if (!entry) return []
+  const { data, rows } = entry
+  if (name === 'dates') check(count(rows) && (!data.length || data.at(-1) === 10), 'dates file')
   const lines = utf8(data).split(/\r?\n/)
   if (lines.at(-1) === '') lines.pop()
   check(rows === undefined || rows === lines.length, name + ' row count')
-  return lines.map((line) => JSON.parse(line))
+  return lines.map(json)
 }
 
 function url(s) {
@@ -112,8 +135,14 @@ function editorial(notes, discoveries, bySlug) {
   return { noteIndex, answers }
 }
 
-function evidence(claims, sources, bySlug) {
+function evidence(claims, sources, dates, bySlug) {
   const references = new Map(), byId = new Map(), byShip = new Map(), used = new Set()
+  function add(claim, citations) {
+    const entry = { claim, citations }
+    byId.set(claim.id, entry)
+    if (!byShip.has(claim.slug)) byShip.set(claim.slug, [])
+    byShip.get(claim.slug).push(entry)
+  }
   for (const s of sources) {
     check(fields(s, ['slug', 'key', 'url', 'locator', 'family']) && bySlug.has(s.slug) &&
       sourceKeys.includes(s.key) && url(s.url) && nonempty(s.family) &&
@@ -139,12 +168,15 @@ function evidence(claims, sources, bySlug) {
     check(c.status === 'disputed' || c.status === (independent ? 'corroborated' : 'checked'), 'claim status')
     if (byShip.has(c.slug)) check(c.status === 'disputed' &&
       byShip.get(c.slug).every(entry => entry.claim.status === 'disputed'), 'conflicting claim status')
-    const entry = { claim: c, citations }
-    byId.set(c.id, entry)
-    if (!byShip.has(c.slug)) byShip.set(c.slug, [])
-    byShip.get(c.slug).push(entry)
+    add(c, citations)
   }
   check(used.size === references.size, 'unused claim source')
+  validateDates(dates, dateFamily)
+  for (const d of dates) {
+    check(bySlug.get(d.slug)?.some(r => catalogYear(r.year, r.date) === d.value.slice(0, 4)),
+      'date outside the catalog or wrong year')
+    add(d, d.sources)
+  }
   return { byId, byShip }
 }
 
@@ -203,7 +235,7 @@ export function fold(text) {
 }
 
 async function catalog(get) {
-  const index = JSON.parse(utf8(get('catalog/index.json').data))
+  const index = json(utf8(get('catalog/index.json').data))
   const readme = utf8(get('catalog/README.txt').data)
   check(nonempty(readme) && index.version === 1 && nonempty(index.edition) && Array.isArray(index.files) &&
     index.files.map((f) => f.id).sort().join(',') === ids.join(','), 'catalog index')
@@ -256,6 +288,7 @@ export async function loadArchive(root) {
   const discoveries = root ? jsonLines(get, 'discoveries') : (await import('../../worker/discovery/records.js')).records
   const claims = root ? jsonLines(get, 'claims') : []
   const sources = root ? jsonLines(get, 'sources') : []
-  return { ...data, snapshot: !!root, notes, discoveries, claims, ...editorial(notes, discoveries, data.bySlug),
-    ...evidence(claims, sources, data.bySlug) }
+  const dates = root ? jsonLines(get, 'dates') : []
+  return { ...data, snapshot: !!root, notes, discoveries, claims, dates, ...editorial(notes, discoveries, data.bySlug),
+    ...evidence(claims, sources, dates, data.bySlug) }
 }

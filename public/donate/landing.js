@@ -51,9 +51,11 @@ async function preview() {
   byId('unavailable').hidden = true
   byId('loading').hidden = false
   let task
+  let target = query.get('target')
+  const automatic = target === 'verify/next'
+  const verifying = target?.startsWith('verify/')
   try {
     if (query.has('target') || query.has('mission')) {
-      let target = query.get('target')
       if (query.getAll('target').length !== 1 || target.length > 160 || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)+$/.test(target)) throw Error()
       if (query.has('mission')) {
         const mission = query.get('mission')
@@ -69,7 +71,19 @@ async function preview() {
       if (!res.ok) throw Error()
       const data = await res.json()
       task = data.task
-      if (task?.id !== target || !task.name || !task.question) throw Error()
+      if (!task?.name || !task.question || (automatic ? data.target !== target : task.id !== target)) throw Error()
+      if (verifying) {
+        const context = byId('context')
+        context.textContent = [task.kind, task.excludePublishers?.length
+          ? 'Find another publisher. Skip ' + task.excludePublishers.join(', ') + ' and their reprints.' : '']
+          .filter(Boolean).join(' · ')
+        context.hidden = !context.textContent
+        const prior = byId('prior')
+        prior.textContent = automatic
+          ? 'This is a preview. Your agent gets the next available check when it starts.'
+          : 'Send the prompt to check this date. Save the receipt and keep the report to request a source check later.'
+        prior.hidden = false
+      }
       const subject = byId('subject')
       subject.textContent = task.name
       if (task.year) {
@@ -120,7 +134,7 @@ async function preview() {
         link.textContent = label + ' ↗'
         sources.append(link)
       }
-      if (task.id.startsWith('ship/')) {
+      if (!automatic && task.id.startsWith('ship/')) {
         const add = byId('add-clue')
         add.href = '/contribute?ship=' + encodeURIComponent('w:' + task.slug)
         add.hidden = false
@@ -135,20 +149,28 @@ async function preview() {
     }
     profile.hidden = !profile.href
     extended.hidden = !extended.href
-    const { url, watch } = await prepare(task?.id)
+    const { url, watch } = await prepare(target)
     watchProgress = watch
     prompt.textContent = [
-      invitation(task),
+      automatic ? 'Help me check one open question independently. Use only the assignment returned at start.'
+        : invitation(task),
       'Spend up to 15 minutes searching public archives. Submit a private report to Every Lost Ship and tell me what you find. Use the instructions below.',
       url,
     ].join('\n\n')
-    shareURL = location.origin + '/donate' + (task ? '?target=' + task.id : '')
+    shareURL = location.origin + '/donate' + (target ? '?target=' + target : '')
     byId('open').href = 'codex://threads/new?prompt=' + encodeURIComponent(prompt.textContent)
     handoff.textContent = navigator.share ? 'Send to another device' : 'Copy page link'
     byId('ready').hidden = false
   } catch {
     byId('unavailable').hidden = false
-    byId('error').textContent = 'Your search hasn’t started. Try again or choose another question.'
+    byId('error').textContent = verifying
+      ? 'This check may be taken or closed. Try again later or choose another check on the verification page.'
+      : 'Your search hasn’t started. Try again or choose another question.'
+    if (verifying) {
+      const back = byId('unavailable').querySelector('a')
+      back.href = '/verify'
+      back.textContent = 'Choose another check →'
+    }
   } finally {
     byId('loading').hidden = true
   }

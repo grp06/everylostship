@@ -37,8 +37,10 @@ Use a public HTTPS document URL without credentials, tracking or private data. L
 
     {"outcome":"unresolved","summary":"What you actually checked, what is missing and where to try next."}
 
+For a ship event check, follow task.method. Give one exact day in YYYY-MM-DD form and identify what happened on that day. Preserve the assigned document URL and use a precise page or section locator. If the day is unclear or you can only read an index, file unresolved. An attack, departure or rescue date alone cannot establish a sinking.
+
 Write 20 to 700 characters in the summary. Use single-line plain text for both fields. No links in text, private or identifying personal details, precise wreck locations, survey identifiers or copied passages. Correct validation errors before expiry. After an uncertain network response retry only the identical report, never request another grant.
 
 ## Return to the donor
 
-A successful response includes receipt (a public URL), outcome, claimCode and claimUntil. Give the donor the finding or open question, source and locator if available, and the shareable receipt link. In a private conversation only, give the claim code separately, marked private. Within seven days the donor can save the receipt to their account and choose whether to keep access to the private report. Never append the code to a URL or put it in shared content. Remove temporary credentials. Stop after this one assignment.
+A successful response includes receipt (a public URL), outcome, claimCode and claimUntil. Give the donor the finding or open question, source and locator if available, and the shareable receipt link. In a private conversation only, give the claim code separately, marked private. Within seven days the donor can save the receipt to their account and choose whether to keep access to the private report. For a ship date, the donor can open their kept report in My receipts to request a source check. Only the donor can choose site publication and, separately, permanent open reuse. Never append the code to a URL or put it in shared content. Remove temporary credentials. Stop after this one assignment.

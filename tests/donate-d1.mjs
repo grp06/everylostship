@@ -48,7 +48,7 @@ const mf = new Miniflare(
 )
 try {
   const db = await mf.getD1Database('DB')
-  for (const name of ['schema', 'coast', 'research', 'accounts', 'donate/schema', 'impact/schema', 'donate/retention', 'open', 'donate/publication']) await apply(db, 'worker/' + name + '.sql')
+  for (const name of ['schema', 'coast', 'research', 'accounts', 'donate/schema', 'impact/schema', 'donate/retention', 'open', 'donate/publication', 'open-dates']) await apply(db, 'worker/' + name + '.sql')
   const feed = await mf.dispatchFetch('https://everylostship.com/api/open')
   assert.deepEqual(await feed.json(), { schema: 1, claims: [] })
   const published = await mf.dispatchFetch('https://everylostship.com/api/donate/evidence?slug=edmund-fitzgerald-1975')
@@ -228,7 +228,22 @@ try {
   const response = await change('publish')
   assert.equal(response.status,200,await response.clone().text())
   assert.deepEqual((await live()).map(r=>r.day),['1975-11-10'])
+  const verify = 'verify/' + vessel + '/sinking'
+  const checks = await Promise.all([post('start', {target:verify}),post('start', {target:verify})])
+  assert.deepEqual(checks.map(r => r.status).sort(), [201,429])
+  const { task: verification } = await checks.find(r => r.status === 201).json()
+  assert.deepEqual(verification.excludePublishers, ['www.nps.gov'])
+  assert.doesNotMatch(JSON.stringify(verification), /1975-11-10|https:/)
+  const releasedDates = async () => (await (await mf.dispatchFetch(origin+'/api/open/dates')).json()).dates
+  assert.deepEqual(await releasedDates(), [])
+  const decision = 'open/dates/choice'
+  const { version, license, fact } = await (await owner(decision, {id:item})).json()
+  const dedicate = () => owner(decision, {id:item,version,license,fact,release:true})
+  assert.deepEqual((await Promise.all([dedicate(),dedicate()])).map(r => r.status).sort(), [200,409])
+  assert.deepEqual((await releasedDates()).map(r => r.value), ['1975-11-10'])
   assert.equal((await change('withdraw')).status,200)
+  assert.deepEqual(await releasedDates(), [])
+  assert.equal((await post('start', {target:verify})).status,404)
   assert.deepEqual(await live(),[])
   console.log('PASS D1 opt-in race, removal, checked guest date and withdrawal')
   console.log('PASS exclusive impact grant, concurrent filing, independent support and correction on local D1')

@@ -4,6 +4,20 @@ The queue is a read-only selection of public research that could use another rea
 
 [Browse the queue](https://everylostship.com/verify) or [read the JSON](https://everylostship.com/api/verify). Both routes accept GET and HEAD and bypass caching. Opening the queue never reserves a task.
 
+## Give me a check
+
+[Give me a check](https://everylostship.com/donate?target=verify/next) previews one available question. The prompt uses `/research/verify/next` so a second visitor can get a different ship if the first agent has already started. Neither the preview nor the instructions create a grant. The tab ticket works like any other guest handoff.
+
+1. Read `GET /api/donate/preview?target=verify/next`. The response includes the requested `target` and a concrete sample `task`. To check just one event, use a target such as `verify/edmund-fitzgerald-1975/sinking` throughout. That example requires active public evidence for the sinking.
+2. Send the instructions from `/research/<target>` to the agent. It posts `{"target":"verify/next"}` once to `/api/donate/start`, preserving the optional ticket. Only the returned task is assigned. A specific event never switches to another subject.
+3. Find an independent original source. File a normal private lead with the article URL, locator and summary, or file unresolved. Omit the reading object and sharing flag. To request publication later, save the receipt, keep the private report and choose the [separate source check](worker/donate/PUBLISH.md).
+
+The allocator prioritizes disagreements and then single-source dates. It samples up to 12 active, unleased event keys and checks all public readings for each ship. Corroborated dates, redirects, missing records and year mismatches drop out. For a cold start, it rotates three paired register and diary questions, three reviewed scan assignments, three published editorial disagreements and up to four further list entries per hour. Recently filed tasks wait behind equally urgent tasks with fewer filings. The separate editorial questions keep their existing ship mission IDs and disappear once resolved.
+
+A date task contains `id = verify/<slug>/<predicate>`, `slug`, `name`, `year`, `predicate`, `excludePublishers`, `question`, `method` and sometimes `kind` or a starting `source` from a reviewed edition. Exclusions name publisher families. The task excludes prior answers, private material and links to the ship record. The owner may request publication of a matched event only after claiming and keeping the report. Existing owners and publisher families cannot vote twice on the same event. Leases coordinate work. They cannot prove that two owners are different people or that two sources share no underlying report.
+
+One SQLite insert rechecks the public dates and sources, skips live leases by snapshot ID and applies the shared limits of 30 starts per minute and 500 per day. A changed public set fails closed. A filed or expired lease releases its subject. Reusing a ticket returns 409 even after expiry. An unavailable targeted subject returns 404. A busy queue or a quota limit returns 429 at start. No new table, index or scheduled cleanup is required.
+
 ## Filters and response
 
 Try `/api/verify?source=coast&status=disputed&q=finch`. Both routes accept the same optional parameters once each.
@@ -27,4 +41,4 @@ JSON returns `total` before filtering, `count` after filtering and the matching 
 
 ## Local checks
 
-Run `node --test tests/verification.test.js` with Node 24. Fixtures use disposable in-memory databases. The optional browser check uses an existing local Playwright Core installation and Chrome. Run `VERIFICATION_UI=1 TEST_BROWSER="/path/to/chrome" node --test tests/verification.test.js`. Browser requests are intercepted locally.
+Run `node --test tests/verification.test.js tests/donate-independent.test.js tests/donate-publish.test.js` with Node 24. Fixtures use disposable in-memory databases. The optional browser check uses an existing local Playwright Core installation and Chrome. Run `VERIFICATION_UI=1 TEST_BROWSER="/path/to/chrome" node --test tests/verification.test.js`. Browser requests are intercepted locally.

@@ -11,6 +11,13 @@ globalThis.fetch = async (input) => {
   const url = input.url || String(input)
   if (url === 'https://www.googleapis.com/oauth2/v3/certs')
     return Response.json({ keys: [JSON.parse(process.env.TEST_PUBLIC)] })
+  const dateExamples = {
+    'https://www.nps.gov/articles/monitor.htm': 'Monitor sank on 31 December 1862 in a winter storm.',
+    'https://www.nps.gov/articles/edmund-fitzgerald.htm': 'Edmund Fitzgerald sank on 10 November 1975 in Lake Superior.',
+  }
+  if (Object.hasOwn(dateExamples, url)) return new Response(
+    '<html><head><link rel="canonical" href="' + url + '"></head><body><main><p>' +
+    dateExamples[url] + '</p></main></body></html>', { headers: { 'Content-Type': 'text/html' } })
   if (documents.has(url)) return new Response(documents.get(url))
   throw Error('Unexpected upstream request')
 }

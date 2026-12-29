@@ -23,6 +23,7 @@ export async function diff(previous, current) {
     files: changes(a.manifest.files, b.manifest.files, row => row.path),
     collections: changes(a.index.files, b.index.files, row => row.id),
     claims: changes(a.claims, b.claims, row => row.id),
+    ...(a.dates || b.dates ? { dates: changes(a.dates ?? [], b.dates ?? [], row => row.id) } : {}),
     sources: changes(a.sources, b.sources, row => row.slug + '/' + row.key),
     notes: changes(a.notes, b.notes, row => row.slug),
     discoveries: changes(a.discoveries, b.discoveries, row => row.slug + '/' + row.mission),

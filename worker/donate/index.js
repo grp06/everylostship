@@ -8,6 +8,7 @@ import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
 import { featured, resolution, shipDiscovery, shipStates } from '../discovery/state.js'
 import { receiptId, progress, claimReceipt, privateResult } from './handoff.js'
+import { checks, checkIssue } from './independent.js'
 import { refine } from './brief.js'
 import { publicEvidence, publish, savedPublication } from './publish.js'
 
@@ -38,6 +39,8 @@ export async function donate(req, env, u, helpers) {
     )
     const task = row && assigned(row.task)
     check(task, 'Receipt not found.', 404)
+    // Blind briefs omit record links until the search has been filed.
+    if (!task.profile && task.slug) task.profile = '/wrecks/' + task.slug
     const answer = resolution(task.id)
     const record = answer || records.find(r => r.slug === task.slug || task.id?.startsWith('ship/' + r.slug + '/'))
     const states = record ? await shipStates(env, record.slug) : null
@@ -72,7 +75,7 @@ export async function donate(req, env, u, helpers) {
     const result = await resolveTarget(env, u.searchParams.get('target'))
     check(result, 'This research question is unavailable.', 404)
     const [kind, slug, mission] = result.task.id.split('/')
-    if (kind === 'ship' && mission) {
+    if (kind === 'ship' && mission && result.target !== 'verify/next') {
       const discovery = await shipDiscovery(env, slug, mission)
       if (discovery) result.discovery = discovery
     }
@@ -126,8 +129,12 @@ export async function donate(req, env, u, helpers) {
     const impact = typeof b.target === 'string' && /^impact(?:\/|$)/.test(b.target)
     fields('target', 'ticket', ...(impact ? ['share'] : []))
     const runId = Object.hasOwn(b, 'ticket') ? await receiptId(b.ticket, digest, check) : uuid()
+    const verify = typeof b.target === 'string' && b.target.startsWith('verify/')
     let ids = deckIds
-    if (impact) {
+    if (verify) {
+      const pool = await checks(env, b.target)
+      ids = pool.length ? JSON.stringify(pool) : null
+    } else if (impact) {
       check(b.share === true, 'Only use impact with explicit permission to share a checked reading.')
       ids = impactPool(b.target)
       check(ids, 'Unknown impact assignment.', 404)
@@ -142,12 +149,15 @@ export async function donate(req, env, u, helpers) {
     const key = 'els_d_' + uuid() + uuid()
     const expires = t + 15 * minute
     const proof = await digest(key)
-    const row = impact
-      ? await one(impactIssue, ids, runId, proof, t, expires, t, t - day, t - minute)
-      : await one(issue, runId, proof, t, expires, ids, t, t - day, t - minute)
+    let row
+    if (verify) {
+      if (ids) row = await one(checkIssue, t - day, ids, t, runId, proof, expires, t - minute)
+    } else if (impact) row = await one(impactIssue, ids, runId, proof, t, expires, t, t - day, t - minute)
+    else row = await one(issue, runId, proof, t, expires, ids, t, t - day, t - minute)
     if (!row && b.ticket && (await one('SELECT id FROM donation_runs WHERE id=?', runId)))
       check(false, 'This research link was already used. Open the original tab to check progress.', 409)
-    check(row, impact ? 'No matching check is available right now. Stop here.' : 'The guest queue is full. Please try later.', 429)
+    if (verify) check(ids, 'This check is no longer available. Choose another at /verify.', 404)
+    check(row, impact || verify ? 'No matching check is available right now. Stop here.' : 'The guest queue is full. Please try later.', 429)
     const task = refine(assigned(row.task))
     // A map link is for the visitor. The agent only needs the broad place.
     if (task.id.startsWith('place/') || task.id.startsWith('question/')) delete task.profile

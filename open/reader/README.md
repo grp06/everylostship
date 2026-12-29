@@ -49,8 +49,8 @@ node -e "fetch('http://127.0.0.1:8787/api/ships?q=titanic&year=1912').then(r => 
 | `/api` | Catalog edition, snapshot mode, counts, region names, collection IDs and endpoints |
 | `/api/ships` | Paginated entries grouped by slug. Filter with `q`, `year`, `region`, `source` and `page` |
 | `/api/ships/rms-titanic-1912` | All source readings with collection metadata, linked evidence and any editorial discovery |
-| `/api/evidence` | Paginated claims with optional `status` and `page`, plus editorial discoveries |
-| `/api/evidence/{id}` | The claim and its citations, including locator and source family |
+| `/api/evidence` | Paginated cause claims followed by event dates, plus editorial discoveries. Filter by `kind=cause` or `kind=date`, `status` and `page` |
+| `/api/evidence/{id}` | The claim and its citations. Date citations contain the exact URL and family. Cause citations also include a key and locator |
 | `/api/notes` and `/api/notes/{slug}` | Field notes, searchable with `q`, or one note with its sources and open question |
 | `/api/questions` and `/api/questions/{slug}` | Published discoveries, evidence, credits and follow-up questions |
 | `/api/sources` | Catalog metadata, collection credits, edition details and the original data guide |
@@ -59,7 +59,11 @@ Paginated lists return `filters`, `page`, `pageSize` (20), `total` and `items`. 
 
 ## Evidence, rights and limits
 
-The reader checks schema 1, sorted paths, regular files, byte sizes and SHA-256 against the manifest before serving. It also checks catalog metadata, CSV structure, row counts, editorial shapes and claim-to-source links. The four JSON Lines files are `notes.jsonl`, `discoveries.jsonl`, `claims.jsonl` and `sources.jsonl`. Empty claim and source files are valid. Other listed files are integrity checked and left out of the API. The reader limits input to 128 MiB, 160 MiB expanded per CSV and 500,000 catalog rows.
+The reader checks schema 1, sorted paths, regular files, byte sizes and SHA-256 against the manifest before serving. It also checks catalog metadata, CSV structure, row counts, editorial shapes and claim-to-source links. The required JSON Lines files are `notes.jsonl`, `discoveries.jsonl`, `claims.jsonl` and `sources.jsonl`. Empty claim and source files are valid. The optional `dates.jsonl` can also be empty. Other listed files are integrity checked and left out of the API. The reader limits input to 128 MiB, 160 MiB expanded per CSV and 500,000 catalog rows.
+
+Open **Evidence** and choose **Event dates** to see complete dates for sinkings, groundings, collisions, fires and abandonments. The `claims` and `dates` counts in `/api` and ship search results are separate. Ship details link both kinds of evidence without changing the catalog readings. A publisher homepage identifies the publisher and may give no way to locate the original passage.
+
+Keep the entire reader directory from the matching release. It checks date IDs, ordering, calendar days and catalog years, and uses its own copy of the approved URL and family registry. Each publisher family counts once per ship and event. Conflicting days must all be marked disputed. These checks cannot verify the text of a cited page or prove that publishers relied on independent accounts.
 
 Hashes detect corruption. A replacement manifest can describe replacement data. Verify the publisher and revision separately. Only the archive publisher can check consent and the authoritative source mapping. The reader displays archived status and never infers new support from the catalog. **Checked** records a source check, **corroborated** reports agreement across source families and **disputed** leaves a conflict unresolved. Look at the cited documents before drawing conclusions.
 

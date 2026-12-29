@@ -369,6 +369,46 @@ async function test() {
     assert.deepEqual(await feed(), [])
     console.log('PASS separate permanent-release decision and stopping future exports after reload')
 
+    const packed = existsSync('edition.sqlite')
+    const vessel = packed ? 'monitor-1862-e368a0c3b10a' : 'edmund-fitzgerald-1975'
+    const assignment = await post('start', { target: 'ship/' + vessel })
+    const dated = await post('file', {
+      outcome: 'lead', locator: 'Page one', summary,
+      url: 'https://www.nps.gov/articles/' + (packed ? 'monitor' : 'edmund-fitzgerald') + '.htm',
+    }, assignment.key)
+    const dates = async () => (await (await fetch(origin + '/api/open/dates')).json()).dates
+    await desktop.goto(dated.receipt)
+    await desktop.locator('#claim > summary').click()
+    await desktop.locator('#claim-code').fill(dated.claimCode)
+    await desktop.locator('#keep-report').check()
+    await desktop.locator('#claim-form button[type=submit]').click()
+    await desktop.locator('#saved a[href="/donate#mine"]').click()
+    const datedEntry = desktop.locator('#mine li').filter({
+      has: desktop.locator('a[href$="' + new URL(dated.receipt).pathname + '"]'),
+    })
+    await datedEntry.locator('.view-report').click()
+    await datedEntry.getByText('Check and publish if matched').click()
+    const dedicate = datedEntry.getByText('Release date to the open archive')
+    await dedicate.waitFor()
+    await desktop.setViewportSize({ width: 375, height: 812 })
+    await fits(desktop, 'Date consent')
+    await dedicate.click()
+    assert.deepEqual(await dates(), [])
+    await datedEntry.locator('.saved-report input[type=checkbox]').check()
+    await dedicate.click()
+    await datedEntry.getByText('Release saved.').waitFor()
+    assert.deepEqual((await dates()).map(row => row.slug), [vessel])
+    await phone.goto(origin + '/donate?target=verify/next')
+    await phone.locator('#copy').click()
+    instructionLink(await phone.evaluate(() => window.copied), 'verify/next')
+    await fits(phone, 'Independent check')
+    await datedEntry.getByText('Stop future exports').click()
+    await datedEntry.getByText('Future exports stopped.').waitFor()
+    assert.deepEqual(await dates(), [])
+    await datedEntry.getByText('Withdraw date', { exact: true }).click()
+    await datedEntry.getByText('Date withdrawn.').waitFor()
+    console.log('PASS blind mobile handoff and distinct site display, release, opt-out and withdrawal')
+
     // Browsers that block tab storage still get the selected question, without tracking.
     await phone.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
       get() { throw new DOMException('Storage disabled', 'SecurityError') },
