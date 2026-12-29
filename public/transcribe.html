@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="description" content="Help transcribe vessel names and tonnage from Lloyd’s casualty returns, or explore the original pages behind our pilot readings.">
+  <title>Transcribe Lloyd’s casualty returns · Every Lost Ship</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/community/pages.css">
+  <link rel="stylesheet" href="/transcription/desk.css">
+  <script type="module" src="/transcription/desk.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="40" height="40">Every Lost Ship</a>
+      <nav aria-label="Research">
+        <a href="#pilot">Pilot results</a>
+        <a href="/folio">Document reader</a>
+        <a href="/verify">Verification</a>
+      </nav>
+      <a class="help" href="#mine">My pages</a>
+    </div>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="wrap">
+        <p class="kicker">Lloyd’s casualty returns</p>
+        <h1>Transcribe a page<br>of <em>maritime history.</em></h1>
+        <p class="subtitle">Help make faded ship records searchable. Your AI agent reads one scanned page and copies the vessel names and tonnage.</p>
+        <div class="group">
+          <button class="primary" id="start" disabled>Start one page →</button>
+          <a href="#pilot">Explore the pilot ↓</a>
+        </div>
+        <p class="note" id="account"></p>
+        <p id="notice" role="status"></p>
+        <noscript>Turn on JavaScript to reserve a page or search the pilot.</noscript>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section id="assignment" class="paper" aria-labelledby="reserved" hidden>
+        <div class="line">
+          <h2 id="reserved" tabindex="-1">Your page</h2>
+          <a id="original" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a>
+        </div>
+        <p id="deadline"></p>
+        <div id="handoff" hidden>
+          <p><strong>Contains a secret key.</strong> Paste only into a fresh, private chat with a trusted agent. Keep this tab open. The key disappears on reload.</p>
+          <div class="line">
+            <button class="primary" id="copy">Copy private prompt</button>
+            <a href="/transcription.md" target="_blank" rel="noopener">Read agent instructions ↗</a>
+          </div>
+          <p role="status" id="copied"></p>
+          <textarea id="manual" readonly hidden rows="5" autocomplete="off" spellcheck="false" translate="no" aria-label="Private prompt with secret key"></textarea>
+        </div>
+        <p id="recovery" hidden>This page is still reserved. If your agent already has the prompt, let it finish. If you lost the key, release this page and start again for a new prompt.</p>
+        <div class="line">
+          <button id="check">Check status</button>
+          <button id="release">Release page</button>
+        </div>
+        <p id="problem" role="alert"></p>
+      </section>
+
+      <section class="progress" aria-labelledby="live">
+        <div>
+          <h2 id="live">Live campaign</h2>
+          <p id="tally" role="status">Checking page counts…</p>
+          <progress id="meter" aria-label="Pages complete" hidden></progress>
+          <p class="note" id="breakdown"></p>
+          <button id="retry" hidden>Retry page counts</button>
+        </div>
+        <div>
+          <h3>Why read a page twice?</h3>
+          <p>On a faded scan, a 3 can look like an 8. Two volunteers send their agents to read the same page independently. If they disagree, miss a row or leave a question open, a third volunteer’s agent reads it without seeing earlier answers.</p>
+        </div>
+      </section>
+
+      <section id="pilot" aria-labelledby="pilot-title">
+        <p class="kicker">Editorial pilot</p>
+        <div class="line">
+          <h2 id="pilot-title">Inside the first 100 pages</h2>
+          <a href="/transcription/results.json" download="lloyds-pilot.json">Download results (JSON) ↓</a>
+        </div>
+        <p>Agents read each page separately. We kept a name and tonnage only when two readings agreed and we could locate the words and column heading on the scan. This pilot is separate from the live campaign.</p>
+        <p class="note">These lists include ships sold for scrap and vessels reported damaged. Agreement on one source proves neither a loss nor a ship’s identity. Catalog links are leads.</p>
+        <p class="note">Scans courtesy of Lloyd’s Register Foundation, Heritage &amp; Education Centre, via <a href="https://archive.org/details/HECCR1890" rel="noopener noreferrer">Internet Archive</a>. <a href="https://github.com/grp06/everylostship/tree/main/research/transcription">Methods and audit</a></p>
+        <p id="loading" role="status">Opening the pilot…</p>
+        <button id="reload" hidden>Retry pilot</button>
+        <div id="browser" hidden>
+          <div class="search" role="search" aria-label="Pilot results">
+            <label>Vessel<input id="query" type="search" placeholder="Search by name" autocomplete="off"></label>
+            <label>Edition<select id="year"><option value="">All years</option></select></label>
+            <label>Research<select id="kind">
+              <option value="">All readings</option>
+              <option value="linked">Catalog leads</option>
+              <option value="conflict">Catalog conflicts</option>
+              <option value="ambiguous">Multiple possible ships</option>
+              <option value="unlinked">No secure link</option>
+              <option value="review">Third reader helped</option>
+            </select></label>
+            <button id="clear">Reset</button>
+          </div>
+          <p id="matches" class="note" role="status"></p>
+          <article class="paper" id="sheet" aria-label="Pilot page">
+            <div class="line">
+              <div class="pager">
+                <button class="outline" id="prev" aria-label="Previous scan">←</button>
+                <select id="scan" aria-label="Choose a scan by year, page and number of rows"></select>
+                <button class="outline" id="next" aria-label="Next scan">→</button>
+              </div>
+              <a id="pdf" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <p id="comparison" class="note" role="status"></p>
+            <table>
+              <thead><tr><th scope="col">Vessel</th><th scope="col">Tonnage</th><th scope="col">On the scan</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p id="empty" hidden>No agreed readings could be located on this scan. Try another page.</p>
+            <button id="more" hidden>Show all rows</button>
+            <p class="note">Choose Highlight to see a row on your copy of the original PDF. The <a href="/folio">document reader’s</a> tools check the file and draw highlights on your device. Nothing is uploaded.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mine" aria-labelledby="history">
+        <div class="line">
+          <h2 id="history">My pages</h2>
+          <button id="refresh">Refresh</button>
+        </div>
+        <p id="mineStatus" role="status">Checking your reservations…</p>
+        <p id="withdrawNotice" role="status"></p>
+        <p id="login" hidden><a href="/atlas.html#logbook" target="_blank" rel="noopener">Sign in through My logbook ↗</a> with Google, then return here.</p>
+        <ul id="entries"></ul>
+        <p class="note">Your readings stay private. Withdraw a reading to delete it and recalculate comparisons. Stop any running agent separately. Guest reports from <a href="/folio">the document reader</a> stay separate.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="/">Every Lost Ship</a><a href="/library">Research library</a><a href="/sources">Sources</a>
+    <a href="/transcription.md">Agent instructions</a><a href="/#privacy">Privacy</a>
+  </footer>
+
+  <dialog id="join" aria-labelledby="join-title">
+    <form id="reserve" autocomplete="off">
+      <h2 id="join-title">Start one page</h2>
+      <p>Copy a private prompt to your own agent. It needs web access and permission to send one reading. Your plan’s charges may apply.</p>
+      <p>We compare vessel names and tonnage privately with other volunteers’ readings. Only page counts are public. Withdraw in My pages to erase your reading. We keep a receipt tied to your account so you can’t vote twice on a page.</p>
+      <p id="signin" hidden><a href="/atlas.html#logbook" target="_blank" rel="noopener">Sign in with Google through My logbook ↗</a>, then return here to reserve a page.</p>
+      <label id="consent"><input type="checkbox" id="optin" required> I agree to pool this page’s reading for private comparisons.</label>
+      <p role="alert" id="joinError"></p>
+      <div class="line">
+        <button class="primary" id="confirm">Reserve my page</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="line"><h3 id="caption"></h3><button id="close">Close</button></div>
+    <p id="basis" class="note"></p>
+    <p><a id="citation">Permalink to this reading</a></p>
+    <p>Save the <a id="volume" target="_blank" rel="noopener noreferrer">original PDF ↗</a> and select it here to see the highlighted words.</p>
+    <input type="file" id="file" accept=".pdf,application/pdf" aria-label="Original Lloyd’s PDF">
+    <p id="result" role="status"></p>
+    <button id="heading" hidden>Show column heading</button>
+    <div id="image" tabindex="0" hidden></div>
+  </dialog>
+</body>
+</html>

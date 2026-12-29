@@ -47,7 +47,7 @@ async function scan(canvas, status) {
   } finally { await worker.terminate() }
 }
 
-async function render(bytes, number, status) {
+export async function render(bytes, number, status, imageOnly = false) {
   const pdf = await import('./tools/pdf.js')
   pdf.GlobalWorkerOptions.workerSrc = root+'pdf.worker.js'
   const loading = pdf.getDocument({data:bytes,isEvalSupported:false,disableFontFace:true,
@@ -60,6 +60,7 @@ async function render(bytes, number, status) {
     const viewport = page.getViewport({scale:Math.min(1900/size.width,2700/size.height)})
     const canvas = sheet(viewport.width,viewport.height)
     await page.render({canvas,viewport}).promise
+    if (imageOnly) return {canvas}
     const words = []
     for (const item of (await page.getTextContent()).items) {
       if (!item.str?.trim()) continue

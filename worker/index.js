@@ -1,3 +1,4 @@
+import { transcription } from './transcription.js'
 import { donate } from './donate/index.js'
 import { impact } from './impact/index.js'
 import { volunteer } from './volunteer/review.js'
@@ -115,7 +116,7 @@ function store(db) {
   }
 }
 const forbidden =
-  /[°º′″]|\bels_[ap]_[a-f\d]{32}\b|\b(?:UKHO|survey|wreck|chart|site)[ _-]*(?:id|no|number|#)?[\s.:_-]*\d{3,}\b|\b(?:bearer|access[_-]token|refresh[_-]token|signature|auth[_-]token|client[_-]secret|x-amz-signature|x-goog-signature)\b|\b(?:lat(?:itude)?|lon(?:gitude)?|chart id|survey id|wreck id|ukho id|site id|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}\.\d+\s*[NSEW]\b|\b\d{1,3}\.\d+\s*[,/ ]\s*-?\d{1,3}\.\d+|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+  /[°º′″]|\bels_(?:[ap]_[a-f\d]{32}|t_[a-f\d]{64})\b|\b(?:UKHO|survey|wreck|chart|site)[ _-]*(?:id|no|number|#)?[\s.:_-]*\d{3,}\b|\b(?:bearer|access[_-]token|refresh[_-]token|signature|auth[_-]token|client[_-]secret|x-amz-signature|x-goog-signature)\b|\b(?:lat(?:itude)?|lon(?:gitude)?|chart id|survey id|wreck id|ukho id|site id|waypoint|bearings?|gps|coordinates?|northing|easting|UTM|password|token|secret|api[_-]?key)\b|[-+]?\d{1,3}\.\d{4,}|\b\d{1,3}\.\d+\s*[NSEW]\b|\b\d{1,3}\.\d+\s*[,/ ]\s*-?\d{1,3}\.\d+|\b\d{1,3}[ -]\d{1,2}[. -]\d{1,4}\s*[NSEW]\b|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 // The exact citations below contain a DOI and the Polish word for years (lat).
 const isReviewedURL = (s) =>
   s === 'https://link.springer.com/article/10.1007/s11457-020-09268-8' ||
@@ -1011,6 +1012,8 @@ export default {
       if (['/verify', '/verify/', '/api/verify'].includes(u.pathname)) return await verificationPage(req, env)
       if (['/api/open', '/api/open/choice', '/api/open/dates', '/api/open/dates/choice'].includes(u.pathname))
         return await openData(req, env, u, { check, data, digest, read, ...store(env.DB) })
+      if (u.pathname === '/api/transcription' || u.pathname.startsWith('/api/transcription/'))
+        return await transcription(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
       if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
         return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
       if (u.pathname.startsWith('/research/')) {
@@ -1081,6 +1084,7 @@ export default {
       if (readingRoom) asset.pathname = '/volunteer/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
       else if (donationPage) asset.pathname = '/donate/index.html'
+      else if (u.pathname === '/transcribe/') asset.pathname = '/transcribe.html'
       else if (u.pathname === '/folio/') asset.pathname = '/folio.html'
       else if (u.pathname === '/open/') asset.pathname = '/open.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
@@ -1092,7 +1096,7 @@ export default {
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
-      if ((u.pathname.startsWith('/folio/') && u.pathname.endsWith('.md')) || u.pathname === '/donate.md' || u.pathname === '/impact.md') {
+      if ((u.pathname.startsWith('/folio/') && u.pathname.endsWith('.md')) || u.pathname === '/transcription.md' || u.pathname === '/donate.md' || u.pathname === '/impact.md') {
         h.set('Content-Type', 'text/markdown; charset=utf-8')
         h.set('Cache-Control', 'no-cache, no-transform')
       }

@@ -39,6 +39,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/open.sql', 'utf8'))
   db.exec(readFileSync('worker/donate/publication.sql', 'utf8'))
   db.exec(readFileSync('worker/open-dates.sql', 'utf8'))
+  db.exec(readFileSync('worker/transcription.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
     db,
@@ -102,6 +103,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
     if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/agents') url.pathname = '/agents.html'
+    if (['/transcribe', '/transcribe/'].includes(url.pathname)) url.pathname = '/transcribe.html'
     if (['/folio', '/folio/'].includes(url.pathname)) url.pathname = '/folio.html'
     if (['/open', '/open/'].includes(url.pathname)) url.pathname = '/open.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'

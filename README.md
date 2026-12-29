@@ -33,6 +33,8 @@ To explore a local example, run `node tests/record-demo.mjs example.sqlite` and 
 
 ## Research library
 
+[Transcribe a page](https://everylostship.com/transcribe) with your own agent or explore the [100-page pilot](research/transcription/README.md). Search by vessel and edition, check a measurement against your copy of the original PDF and download the [evidence](public/transcription/results.json). Live readings stay private and can be withdrawn.
+
 Open [the research library](http://localhost:4173/library) or download [its bibliography](public/data/library.json). Browse by year and use the page links to open individual scans on Internet Archive. The publisher’s PDF, scan and OCR can all represent one source. Publication terms vary by item. The library works without JavaScript, an account or an agent session. Private preview deployments still require access.
 
 With the [shared document index](research/documents/README.md) in `index.sqlite` at the project root, the library also connects historical pages to catalog records and research questions. Follow the 1906 example from the library, or open the [source directory](http://localhost:4173/api/documents/manifest). These are research leads. Filing and credit still use the original evidence.

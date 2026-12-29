@@ -1,0 +1,41 @@
+{
+  "sha256": "c6f57da412d84a65c95e35aed682bf3dd25c6b6d769ef085d7416cd8eb8bd8c0",
+  "pages": 100,
+  "editions": 98,
+  "readings": 226,
+  "finalReadings": 220,
+  "agentMs": 6573102,
+  "reportedTokens": 3609047,
+  "tokenReports": 226,
+  "pairMatches": 3470,
+  "pairDifferences": 18,
+  "pairMissing": 28,
+  "emptyPairs": 3,
+  "rescued": 26,
+  "rescuedLocated": 4,
+  "excludedNamesakes": 5,
+  "repeatedPages": 2,
+  "cappedPages": 0,
+  "discarded": 10,
+  "byMethod": {
+    "embedded": 824,
+    "vision": 1929,
+    "tesseract": 121
+  },
+  "overlap": 564,
+  "misaligned": 0,
+  "matching": 3496,
+  "different": 6,
+  "missing": 22,
+  "anchored": 2274,
+  "locatedPages": 91,
+  "heldPages": 15,
+  "pageNames": 2016,
+  "catalogShips": 265,
+  "links": {
+    "linked": 339,
+    "ambiguous": 141,
+    "conflict": 6,
+    "unlinked": 1788
+  }
+}

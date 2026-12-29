@@ -1,0 +1,137 @@
+/* Extend the verification queue's chart typography and navigation. */
+[hidden], p:empty { display: none !important }
+:target, #reserved { scroll-margin-top: 30px }
+main a, dialog a, button:not(.primary, .outline) {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+main a:hover, dialog a:hover, button:not(.primary, .outline):hover { color: var(--rust) }
+button { border: 0; background: none; padding: 0; min-height: 44px }
+button:disabled { opacity: .5; cursor: default }
+button, a { touch-action: manipulation }
+button.primary { padding: 13px 24px; font-size: 17px }
+p { text-wrap: pretty }
+h2 + p, h3 + p, p + p, .line + p, p + .line { margin-top: 10px }
+.note, small { font-size: 15px; color: var(--faint) }
+[role=alert] { color: var(--rust) }
+[role=status], [role=alert] { margin-top: 10px }
+.banner { background: #fceac6 }
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 32%;
+  z-index: -1;
+  background: url(/welcome/ships.webp) 50% top / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 7%, #000 46%);
+}
+.banner .wrap { padding-block: clamp(34px, 4.4vw, 72px) }
+.banner h1 { line-height: 1.01; letter-spacing: -.052em; font-size: clamp(43px, 5vw, 74px) }
+.banner em { color: var(--rust); font-style: normal }
+.banner .subtitle { width: 25em; margin-top: 17px; font-size: clamp(17px, 1.5vw, 20px) }
+.banner .group { gap: 12px 24px; margin-top: 23px }
+.banner .note, #notice { margin-top: 10px; color: var(--ink); font-size: 14px }
+#notice { max-width: 28em; font-weight: 650 }
+.line, #entries li, .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap }
+main section { padding-block: clamp(28px, 3.3vw, 50px) }
+.progress, #pilot { border-bottom: 1px solid var(--rule) }
+.progress { display: grid; grid-template-columns: 1fr 1.1fr; gap: 9%; align-items: center }
+.progress h2 { font-size: clamp(23px, 2vw, 29px) }
+#tally { font-weight: 650; margin: 6px 0 10px }
+progress {
+  appearance: none;
+  display: block;
+  border: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e5ddc6;
+  color: var(--sea);
+}
+progress::-webkit-progress-bar { background: #e5ddc6 }
+progress::-webkit-progress-value { background: var(--sea) }
+progress::-moz-progress-bar { background: var(--sea) }
+.paper, dialog {
+  padding: clamp(18px, 2.6vw, 33px);
+  border: 1px solid #203f4652;
+  background: #fffdf5;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #1336440d;
+  color: var(--ink);
+}
+#assignment { margin-top: 24px; border-top: 4px solid var(--sea) }
+#assignment p { max-width: 68ch }
+#assignment .line:not(:first-child) { justify-content: flex-start }
+#handoff, #recovery { margin-block: 14px; border-block: 1px solid var(--rule); padding-block: 15px }
+#handoff strong, #release, #entries button { color: var(--rust) }
+textarea { width: 100%; margin-top: 12px; font: inherit; color: inherit }
+#pilot > p { max-width: 79ch }
+.search { display: grid; gap: 18px; grid-template-columns: minmax(0, 2fr) minmax(8em, 1fr) minmax(12em, 1.5fr) auto; align-items: end; margin-top: 25px }
+.search label { font-size: 14px; font-weight: 650 }
+.search input, .search select { display: block; width: 100%; font-size: 16px; font-weight: 500; margin-top: 5px }
+input, select { background-color: #fffdf5; min-width: 0; min-height: 44px }
+input[type=search] { background: #fffdf5 url(/lens.svg) no-repeat 13px center; padding-left: 40px }
+#matches { margin: 12px 0 }
+.pager { flex-wrap: nowrap; min-width: 0; gap: 8px; max-width: 100% }
+.pager button { padding: 7px 12px; font-size: 18px }
+#scan { color: var(--ink); font-weight: 650 }
+table { margin: 18px 0 8px; width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums }
+th { border-block: 3px double var(--ink); padding-block: 9px; font-size: 14px }
+td { border-bottom: 1px solid var(--rule); padding: 4px 0 }
+td:first-child { width: 50%; font-size: 18px; font-weight: 600 }
+td:last-child, th:last-child { text-align: right }
+td + td, th + th { padding-left: 10px }
+tbody tr:hover { background: #fcf2d7 }
+#sheet .note:last-child { margin-top: 18px }
+#entries { margin: 14px 0; padding: 0; list-style: none }
+#entries li { border-top: 1px solid var(--rule); padding-block: 15px }
+#entries p { margin-top: 4px }
+dialog { width: min(92vw, 500px); max-height: 90dvh; box-shadow: 0 18px 70px #14374644 }
+dialog::backdrop { background: #10333f99 }
+#consent { display: flex; align-items: flex-start; gap: 11px; font-weight: 650; cursor: pointer }
+#consent, #signin { margin-block: 20px }
+#optin { width: 20px; height: 20px; min-height: 0; flex: none; margin: 2px 0; accent-color: var(--sea) }
+#viewer { width: min(95vw, 1080px) }
+#viewer .line { flex-wrap: nowrap; align-items: flex-start }
+#close { flex: none; white-space: nowrap }
+#file { margin-top: 14px }
+#image { max-height: 52vh; overflow: auto; border: 1px solid var(--rule); margin-top: 14px }
+canvas { display: block; width: max(100%, 920px) }
+
+@media (min-width: 741px) and (max-width: 1120px) {
+  .banner::before { inset-inline-start: 18%; mask-image: linear-gradient(90deg, transparent 30%, #000 64%) }
+}
+@media (max-width: 740px) {
+  .banner::before {
+    inset: auto 0 0;
+    height: min(39vw, 215px);
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+  .banner .wrap { padding: 26px 0 min(40vw, 220px); text-align: center }
+  .banner .wrap > * { max-width: 100%; margin-inline: auto }
+  .banner h1 { font-size: clamp(34px, 9.2vw, 50px) }
+  .banner .subtitle { margin-top: 13px; font-size: 16px }
+  .banner .group, .kicker { justify-content: center }
+  .banner .group { gap: 10px 16px; margin-top: 16px; font-size: 15px }
+  .kicker::after { display: none }
+  button.primary { padding: 12px 16px; font-size: 16px }
+  .progress { display: block }
+  .progress > div + div { margin-top: 24px }
+  .progress h3 { font-size: 21px }
+  .search { gap: 9px; grid-template-columns: 1fr auto }
+  .search label:first-child, .search label:nth-child(2) { grid-column: 1 / -1 }
+  #sheet { margin-inline: -2vw; padding: 15px 12px }
+  .pager { width: 100%; gap: 6px }
+  #scan { flex: 1; padding-inline: 5px }
+  .note, small, td, th { font-size: 14px }
+  td:first-child { width: 40%; font-size: 16px }
+  td + td, th + th { padding-left: 6px }
+  .line { gap: 8px 14px }
+}
+@media (max-width: 370px) {
+  header nav { font-size: 13px }
+  .banner .group { flex-direction: column; gap: 12px }
+  .pager button { padding-inline: 8px }
+}

@@ -14,7 +14,12 @@ func recognize() throws -> Data {
     request.usesLanguageCorrection = false
     request.recognitionLanguages = ["en-US"]
     request.minimumTextHeight = 0.003
-    request.preferBackgroundProcessing = true
+    if ProcessInfo.processInfo.environment["ELS_OCR_REVISION"] == "2" {
+        // Historical tables can use the older detector on a stalled request.
+        request.revision = 2
+    } else {
+        request.preferBackgroundProcessing = true
+    }
     try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
 
     var words = [[String: Any]]()
