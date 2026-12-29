@@ -1,3 +1,6 @@
+import { impactIssue, impactPool } from '../impact/questions.js'
+import { observation, saveReading } from '../impact/filing.js'
+import { receiptImpact, savedImpact } from '../impact/ledger.js'
 import { account } from '../accounts.js'
 import { assigned, deckIds, resolveTarget } from './resolve.js'
 import { renderReceipt } from './receipt.js'
@@ -35,7 +38,7 @@ export async function donate(req, env, u, helpers) {
     const task = row && assigned(row.task)
     check(task, 'Receipt not found.', 404)
     const html = renderReceipt(
-      { id: receipt[1], task, day: date(row.submitted), outcome: row.outcome },
+      { id: receipt[1], task, day: date(row.submitted), outcome: row.outcome, impact: await receiptImpact(env.DB, receipt[1], task) },
       u.origin,
     )
     return new Response(req.method === 'HEAD' ? null : html, {
@@ -108,10 +111,15 @@ export async function donate(req, env, u, helpers) {
     return data({ ok: true })
   }
   if (action === 'start') {
-    fields('target', 'ticket')
+    const impact = typeof b.target === 'string' && /^impact(?:\/|$)/.test(b.target)
+    fields('target', 'ticket', ...(impact ? ['share'] : []))
     const runId = Object.hasOwn(b, 'ticket') ? await receiptId(b.ticket, digest, check) : uuid()
     let ids = deckIds
-    if (Object.hasOwn(b, 'target')) {
+    if (impact) {
+      check(b.share === true, 'Only use impact with explicit permission to share a checked reading.')
+      ids = impactPool(b.target)
+      check(ids, 'Unknown impact assignment.', 404)
+    } else if (Object.hasOwn(b, 'target')) {
       const result = await resolveTarget(env, b.target)
       check(result, 'This research question is unavailable.', 404)
       check(!resolution(result.task.id), 'This question has been resolved. Choose another question.', 410)
@@ -121,10 +129,13 @@ export async function donate(req, env, u, helpers) {
     }
     const key = 'els_d_' + uuid() + uuid()
     const expires = t + 15 * minute
-    const row = await one(issue, runId, await digest(key), t, expires, ids, t, t - day, t - minute)
+    const proof = await digest(key)
+    const row = impact
+      ? await one(impactIssue, ids, runId, proof, t, expires, t, t - day, t - minute)
+      : await one(issue, runId, proof, t, expires, ids, t, t - day, t - minute)
     if (!row && b.ticket && (await one('SELECT id FROM donation_runs WHERE id=?', runId)))
       check(false, 'This research link was already used. Open the original tab to check progress.', 409)
-    check(row, 'The guest queue is full. Please try later.', 429)
+    check(row, impact ? 'No matching check is available right now. Stop here.' : 'The guest queue is full. Please try later.', 429)
     const task = refine(assigned(row.task))
     // A map link is for the visitor. The agent only needs the broad place.
     if (task.id.startsWith('place/') || task.id.startsWith('question/')) delete task.profile
@@ -136,7 +147,8 @@ export async function donate(req, env, u, helpers) {
     const proof = await digest(key)
     const lead = b.outcome === 'lead'
     check(lead || b.outcome === 'unresolved', 'Choose lead or unresolved.')
-    fields('outcome', 'summary', ...(lead ? ['url', 'locator'] : []))
+    const structured = lead && Object.hasOwn(b, 'reading')
+    fields('outcome', 'summary', ...(lead ? ['url', 'locator'] : []), ...(structured ? ['reading','share','tokens'] : []))
     const summary = clean(b, 'summary', 20, 700)
     const locator = lead ? clean(b, 'locator', 3, 160) : null
     const url = lead ? clean(b, 'url', 12, 900) : null
@@ -153,7 +165,13 @@ export async function donate(req, env, u, helpers) {
     // Recreate the same private code after a lost response. Neither token
     // is stored in cleartext. The bearer never grants read or account access.
     const claimCode = (await digest('claim:' + key)).slice(0, 32)
-    const saved = await one(
+    let value
+    if (structured) {
+      const grant = await one('SELECT task FROM donation_runs WHERE proof=?', proof)
+      check(grant, 'Unknown donation key.', 401)
+      value = await observation(assigned(grant.task), b, helpers)
+    }
+    const update = helpers.q(
       `UPDATE donation_runs SET submitted=?,outcome=?,summary=?,url=?,locator=?,claim_hash=?,claim_until=?
       WHERE proof=? AND submitted IS NULL AND expires>? RETURNING id,claim_until`,
       t,
@@ -166,18 +184,26 @@ export async function donate(req, env, u, helpers) {
       proof,
       t,
     )
+    // Both writes see the unspent grant or neither does. A competing plain
+    // filing cannot attach a reading to an earlier private report.
+    const saved = value
+      ? (await env.DB.batch([saveReading(helpers.q, proof, t, value), update]))[1].results[0]
+      : await update.first()
     const row = saved || (await one('SELECT * FROM donation_runs WHERE proof=?', proof))
     check(row, 'Unknown donation key.', 401)
     if (!saved) {
       check(row.expires > t, 'This assignment expired.', 410)
+      const previous = assigned(row.task)?.reading && await one('SELECT * FROM impact_readings WHERE receipt=?', row.id)
       check(
+        (!previous ? !value : value && Object.keys(value).every(k => previous[k] === value[k])) &&
         row.outcome === b.outcome && row.summary === summary && row.url === url && row.locator === locator,
         'Already filed. Only an identical retry is allowed.',
         409,
       )
     }
+    const reading = value && { matched: !!value.matched, sharedAtFiling: !!(value.matched && value.shared) }
     return data(
-      { receipt: u.origin + publicPath(row.id), claimCode, claimUntil: row.claim_until, outcome: b.outcome },
+      { receipt: u.origin + publicPath(row.id), claimCode, claimUntil: row.claim_until, outcome: b.outcome, reading },
       saved ? 201 : 200,
     )
   }
@@ -188,8 +214,10 @@ export async function donate(req, env, u, helpers) {
       'SELECT id,task,submitted,outcome FROM donation_runs WHERE owner=? ORDER BY submitted DESC LIMIT 50',
       person.id,
     )
+    const updates = await savedImpact(env.DB, rows)
     return data({
       receipts: rows.map((r) => ({
+        impact: updates.get(r.id),
         id: r.id,
         name: assigned(r.task)?.name || 'Ship research',
         day: date(r.submitted),

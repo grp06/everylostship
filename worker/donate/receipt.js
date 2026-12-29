@@ -6,9 +6,9 @@ const escape = (value) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
 
-// Only the assigned question and a fixed outcome label are public. Never
+// Only the question, outcome and optional public impact status appear. Never
 // serialize a submission, claim status, source, contributor or request URL.
-export function renderReceipt({ id, task, outcome, day }, origin) {
+export function renderReceipt({ id, task, outcome, day, impact }, origin) {
   const name = escape(task.name)
   const year = task.year ? escape(task.year) : ''
   const profile = task.profile
@@ -19,9 +19,11 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
   const next = record?.followups.find(f => !task.id?.endsWith('/' + f.id))
   const question = escape(task.question)
   const lead = outcome === 'lead'
-  const status = lead ? 'An agent submitted a lead' : 'The question is still open'
-  const description = lead
-    ? 'The agent found a possible source. Someone still needs to check whether it answers the question.'
+  const status = impact ? (impact.active ? 'Your agent added a source reading' : 'Reading removed') : lead ? 'An agent submitted a lead' : 'The question is still open'
+  const description = impact ? impact.text : task.reading && lead
+    ? 'This lead is private. Only matching, explicitly shared readings appear on a ship’s record.'
+    : lead
+    ? 'The agent found a possible source. The evidence is still unconfirmed.'
     : 'An agent looked into this question without finding a conclusive source. Another archive may hold a clue.'
   const title = name + (year ? ' (' + year + ')' : '') + ' · ' + status
   const url = escape(origin + '/donate/receipt/' + id)
@@ -51,6 +53,7 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
   <link rel="stylesheet" href="/campaign.css">
   <link rel="stylesheet" href="/donate/receipt.css">
   <script type="module" src="/donate/receipt.js"></script>
+  ${impact?.active ? '<script type="module" src="/impact-withdraw.js"></script>' : ''}
 </head>
 <body>
   <header class="mast">
@@ -76,9 +79,10 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
         <p class="question">${question}</p>
         <a class="profile" href="${escape(profile)}">${link} →</a>
       </div>
-      <div class="stub result">
+      <div class="stub result"${task.reading ? ' data-impact' : ''}>
         <h2>${status}</h2>
-        <p>${description}</p>
+        <p>${escape(description)}</p>
+        ${task.reading ? '<a class="profile" href="/impact?ship=' + escape(task.slug) + '">Follow the evidence →</a>' : ''}
       </div>
       ${task.reading ? '' : `<div class="next">
         <h3>What happens next?</h3>
@@ -95,11 +99,11 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
       <a href="/wrecks/${escape(task.slug)}#research">Explore other questions about ${name} →</a>
     </section>` : ''}
     <div class="controls">
-      <a class="solid" href="/donate">Donate again →</a>
+      <a class="solid" href="${task.id?.startsWith('impact/') ? '/impact#contribute' : '/donate'}">Donate again →</a>
       <button type="button" id="copy-link" class="outline" hidden>Copy link</button>
       <button type="button" id="share" class="outline" hidden>Share</button>
     </div>
-    <p id="share-status" role="status">Anyone with this link can see the question and outcome. The donor’s name, sources and notes stay private.</p>
+    <p id="share-status" role="status">Anyone with this link can see the question and outcome. ${impact ? 'The donor stays anonymous and notes stay private. Shared readings cite the public archive.' : 'The donor’s name, sources and notes stay private.'}</p>
     <input id="manual-link" readonly aria-label="Public receipt link" hidden>
     <details id="claim" hidden>
       <summary>Save this receipt</summary>
@@ -117,6 +121,18 @@ export function renderReceipt({ id, task, outcome, day }, origin) {
       <button type="button" class="outline" id="retry" hidden>Try again</button>
       <p id="saved" hidden><a href="/donate#mine">View my receipts →</a></p>
     </details>
+    ${impact?.active ? `<details>
+      <summary>Withdraw this reading</summary>
+      <p>This removes your reading from the public record. The anonymous receipt and a dated change remain. Use the private code from your agent, even after the seven-day sign-in window.</p>
+      <form id="withdraw">
+        <label for="withdraw-code">Private code</label>
+        <div class="entry">
+          <input id="withdraw-code" type="password" autocomplete="off" required maxlength="32" spellcheck="false">
+          <button type="submit" class="outline">Withdraw reading</button>
+        </div>
+        <p id="withdraw-status" role="status"></p>
+      </form>
+    </details>` : ''}
     <noscript>Copy the public link from your address bar. Turn on JavaScript to save this receipt to your account.</noscript>
   </main>
   <footer class="wrap">

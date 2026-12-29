@@ -20,15 +20,15 @@ To resolve a question, check the underlying documents, verify the vessel and rec
 
 ## Operations
 
-Apply the appended donate/schema migration through the [release process](../../ops/PRODUCTION.md) before switching the Worker. Existing people, Google accounts, ops and session tables are required. No catalog or document database changes are needed.
+Apply the appended donate/schema and impact/schema migrations through the [release process](../../ops/PRODUCTION.md) before switching the Worker. Existing people, Google accounts, ops and session tables are required. No catalog or document database changes are needed.
 
-A grant authorizes a single report with identical retries until expiry. The daily cleanup removes unused grants older than 30 days. The server uses the existing per-IP limiter, plus global rolling caps of 30 grants per minute and 500 per day. The global caps are initial operating limits for a manually reviewed queue. A busy queue returns 429. An assignment is one independent reading, so a ship can recur after the deck cycles. The query prefers less studied records and counts pending, unexpired grants.
+A grant authorizes a single report with identical retries until expiry. The daily cleanup removes unused grants older than 30 days. The server uses the existing per-IP limiter, plus global rolling caps of 30 grants per minute and 500 per day. All guest paths share those limits. A busy queue returns 429. An assignment is one independent reading, so a ship can recur after the deck cycles. The query prefers less studied records and counts pending, unexpired grants.
 
-A targeted search uses a public question selected on the site. Store the assigned public task in the existing task column so the receipt can show the original question after editorial changes. Untargeted searches still use the deck and store its stable IDs. Both paths share the same quotas and private review queue.
+A targeted search uses a public question selected on the site. Store the assigned public task in the existing task column so the receipt can show the original question after editorial changes. Untargeted searches still use the deck and store its stable IDs. The [agent impact study](../../research/impact/README.md) uses a separate opt-in prompt. Its readings and the private loss-list tasks skip manual triage.
 
 Use `GET /api/donate/preview?target=story/gale/0` to inspect a public question without creating a grant. A story link uses the zero-based position of a ship in the published list. Keep this order stable and append new ships at the end. An invalid target never falls back to the general deck.
 
-The anonymous receipt shows the subject, question, filing day and outcome. The source link, locator and report stay private to the review system. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
+The anonymous receipt shows the subject, question, filing day and outcome. The submitted URL, locator and report stay private. A matched public reading can link to a citation from the study edition and show the current evidence status. The optional seven-day claim binds the receipt to one signed-in user, who can access their 50 most recent claims. Both secrets are stored as digests. A claim does not change the receipt or give points.
 
 Open /ops and load pending guest reports to retain or dismiss submissions. Treat them as untrusted. Retention flags a lead for manual follow-up in the database. It never promotes evidence or edits a record. Decisions are audited, and neither decision erases the submission.
 
@@ -38,19 +38,20 @@ Run [report.sql](report.sql) against the writable database to see the last 30 UT
 
 - `home_views` counts homepage loads. `landings` counts visits to the guest instructions, including direct links. `copies` counts successful prompt copies. `handoffs` counts actions to open the instructions in a compatible app or send or copy an instruction link. A handoff cannot confirm that the app opened. `views` and `shares` count receipt views and successful receipt link copies or share actions. These browser counters honor opt-out and do not establish that a recipient opened a link.
 - `starts` counts issued grants. `filed` counts reports, including both `leads` and `unresolved` searches. The `targeted_starts` and `targeted_filed` columns are subsets of those totals. `claimed` counts receipts saved to an account. All these outcomes follow the UTC day of the grant, even if the agent filed later.
-- `pending`, `retained` and `dismissed` split filings by their current review status. A retained report warrants follow-up. The queue has no verification step, so this report cannot count confirmed discoveries.
+- `pending` counts only filings queued for manual review. `retained` and `dismissed` count explicit decisions. See the impact dashboard for independently supported results.
 
 Compare filed reports per start once the 15-minute window has closed and retained reports per reviewed filing after triage. A person can copy a prompt multiple times, bypass the homepage or turn off visit counting. The numbers cannot establish individual conversion rates or token use.
 
 ## Sources and tests
 
-The deck includes 13 individual questions based on the [historical leads](../../research/histories/leads.md) and 1,832 targeted date checks drawn from [Lloyd's page candidates](../../research/histories/returns.md). These are starting points. Some scans may be inaccessible, ambiguous or missing the ship. Preserve historical IDs and questions when extending the deck so old receipts remain readable.
+The private deck includes 11 individual questions based on the [historical leads](../../research/histories/leads.md) and 804 structured questions about merchant losses. The guest queue skips the resolved Heathfield question, leaving 814 assignable tasks. The old 1,832 [Lloyd's page candidates](../../research/histories/returns.md) and two individual register questions remain addressable for earlier receipts.
 
 Run from the repository root with Node 24. The D1 test uses the same ELS_RUNTIME_MODULES setup as the other local Worker tests. The browser test uses Chrome, a disposable database and a synthetic login.
 
 ```sh
 node worker/donate/build-scans.mjs
-node --test tests/dona*.test.js
+node --test tests/dona*.test.js tests/impact.test.js
+node tests/impact-ui.cjs
 node tests/donate-d1.mjs
 node tests/donate-ui.cjs
 node tests/first-visit-ui.cjs

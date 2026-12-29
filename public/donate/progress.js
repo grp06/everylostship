@@ -98,7 +98,9 @@ export async function prepare(target) {
       link.textContent = 'View receipt'
       box.append(link)
       show('filed', 'Your report is in', data.outcome === 'lead'
-        ? 'Your agent found a possible source. We’ll review the evidence.'
+        ? target?.startsWith('impact')
+          ? 'Open the receipt to see whether the reading changed the ship record.'
+          : 'Your agent found a possible source. We’ll review the evidence.'
         : 'Your agent reported what it checked. That helps narrow the next search.')
     } else {
       show('expired', 'The 15-minute window closed', 'No report arrived. Stop your agent before trying again.')

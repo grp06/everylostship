@@ -36,11 +36,13 @@ if (tabSecret()) {
   get('thanks').textContent = 'You helped investigate'
   get('thanks').hidden = false
   summary.textContent = 'Save without a code'
-  const lead = outcome === 'lead'
-  document.querySelector('.result h2').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
-  document.querySelector('.result p').textContent = lead
-    ? 'Your agent sent a source that could help answer this question. See your chat for the details.'
-    : 'Your agent recorded what it checked. The question is still open.'
+  if (!document.querySelector('[data-impact]')) {
+    const lead = outcome === 'lead'
+    document.querySelector('.result h2').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
+    document.querySelector('.result p').textContent = lead
+      ? 'Your agent sent a source that could help answer this question. See your chat for the details.'
+      : 'Your agent recorded what it checked. The question is still open.'
+  }
   document.querySelector('.controls a').textContent = 'Help another ship →'
   help.textContent = 'Sign in within seven days to save this anonymous receipt. Read the private report first. Saving ends access to the report in this tab.'
   get('manual-code').hidden = code.disabled = true

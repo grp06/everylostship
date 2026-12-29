@@ -20,7 +20,8 @@ WITH visits AS (
          sum(substr(task,1,1)='{' AND submitted IS NOT NULL) AS targeted_filed,
          sum(outcome IS 'lead') AS leads,
          sum(outcome IS 'unresolved') AS unresolved,
-         count(submitted)-count(reviewed) AS pending,
+         sum(submitted IS NOT NULL AND reviewed IS NULL
+             AND task NOT GLOB 'impact/*' AND task NOT GLOB 'private/*') AS pending,
          sum(reviewed IS 'retain') AS retained,
          sum(reviewed IS 'dismiss') AS dismissed,
          count(owner) AS claimed

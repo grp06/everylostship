@@ -31,6 +31,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/campaign-lookup.sql', 'utf8'))
   db.exec(readFileSync('worker/expeditions.sql', 'utf8'))
   db.exec(readFileSync('worker/donate/schema.sql', 'utf8'))
+  db.exec(readFileSync('worker/impact/schema.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
     db,
@@ -64,6 +65,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Optional file-backed research DB. Never point this at the catalog.
   const DB = database(process.env.RESEARCH_FILE),
     CATALOG = database()
+  const impactPreview = !!DB.db.prepare("SELECT 1 FROM sqlite_master WHERE name='impact_preview'").get()
   const file = process.env.CATALOG_FILE || (existsSync('edition.sqlite') && 'edition.sqlite')
   const documents = process.env.DOCUMENT_INDEX_FILE || (existsSync('index.sqlite') && 'index.sqlite')
   const DOCUMENT_INDEX = documents ? openIndex(documents).binding : undefined
@@ -116,7 +118,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           DOCUMENT_INDEX,
           PACKED,
           WORLD_INDEX: !!world,
-          localInstructions: () => readFile('public/donate.md', 'utf8'),
+          impactPreview,
+          localInstructions: path => readFile('public' + path, 'utf8'),
           localHistory: async (file) => {
             if (!/^\/histories\/data\/[a-f0-9]{2}\.json$/.test(file)) throw Error('Invalid history file')
             return JSON.parse(await readFile('public' + file, 'utf8'))

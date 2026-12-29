@@ -1,0 +1,224 @@
+{
+  "checks": [
+    {
+      "slug": "apapa-1917-9380eecf4005",
+      "outcome": "lead",
+      "summary": "The first torpedo flooded Apapa’s engine room. The second engineer reported another torpedo hit about seven minutes later. Apapa then heeled sharply to starboard and sank.",
+      "url": "https://www.peoplescollection.wales/items/1010811",
+      "locator": "North Wales Chronicle, 7 December 1917, p. 2, Thrilling Story of Gallantry, second engineer’s account",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    },
+    {
+      "slug": "laconia-1917-12ea1c12c20f",
+      "outcome": "lead",
+      "summary": "Laconia stayed afloat after a torpedo struck the starboard stern. About twenty minutes later, a second torpedo hit the engine room. The lights went out and the liner sank stern first.",
+      "url": "https://www.ggarchives.com/MIL/WW1/Articles/SinkingOfTheCunardLaconia-1918.html",
+      "locator": "The Voyage Begins, Torpedoed by a German U-Boat and Lifeboats Away, account of the second hit",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    },
+    {
+      "slug": "marquette-1915-29c4c6a64d41",
+      "outcome": "lead",
+      "summary": "On 23 October a submarine torpedo struck Marquette well forward on the starboard side. The ship listed to port, righted herself and sank bow first within seven to fifteen minutes.",
+      "url": "https://paperspast.natlib.govt.nz/periodicals/KT19160101.2.17",
+      "locator": "Kai Tiaki, 1 January 1916, p. 9, The Loss of the Marquette, opening paragraph of the official account",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    },
+    {
+      "slug": "saint-mirren-1917-c21655170585",
+      "outcome": "lead",
+      "summary": "U-87 opened fire on Saint Mirren at 08.10 and recorded her sinking at 08.40. The sinking list assigns 39 shells to the 1,956-ton ship. The earlier torpedo missed Lucipara, a separate vessel.",
+      "url": "https://www.uboatarchive.net/SMU-87/KTBSM87-1.htm",
+      "locator": "U-87, first patrol, 26 May 1917, 06.52 and 08.10 to 08.40, sinking list item 8",
+      "reading": {
+        "method": "gunfire"
+      },
+      "share": true
+    },
+    {
+      "slug": "marina-1916-3f464bea3062",
+      "outcome": "lead",
+      "summary": "The German Foreign Office identified the British steamer Marina as the vessel a German submarine torpedoed without warning on 28 October 1916. Its account of the sinking gives no tonnage.",
+      "url": "https://history.state.gov/historicaldocuments/frus1916Supp/d415",
+      "locator": "FRUS 1916 Supplement, document 415, German note of 25 November 1916, pp. 312–313",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    },
+    {
+      "slug": "robert-morris-1917-866e7e0a5cbf",
+      "outcome": "lead",
+      "summary": "U-90 fired 24 rounds during the encounter with the schooner Robert Morris. The 11.15 entry identifies the 146 GRT vessel by name and says a demolition charge sank her.",
+      "url": "https://www.uboatarchive.net/SMU-90/KTBSM90-2.htm",
+      "locator": "U-90, second patrol, 20 November 1917, page 3, 10.12 and 11.15 AM",
+      "reading": {
+        "method": "scuttled"
+      },
+      "share": true
+    },
+    {
+      "slug": "rowanmore-1916-eb0b4232d44f",
+      "outcome": "lead",
+      "summary": "The patrol table lists Rowanmore at 10,320 tons, though the diary gives conflicting figures. Gunfire stopped the steamer. U-57 then hit the engine room with a torpedo at 11.48 AM and observed the ship sink at 4.10 PM.",
+      "url": "https://www.uboatarchive.net/SMU-57/KTBSM57-2.htm",
+      "locator": "U-57, second patrol, Ships Hit table and 26 October 1916 diary, pages 10–11, 11.20 AM to 4.10 PM",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    },
+    {
+      "slug": "armenian-1915-80925c8701b9",
+      "outcome": "lead",
+      "summary": "Captain Trickey said one shell hit the engine room and another carried away the Marconi house. After he surrendered and the crew abandoned ship, two torpedoes from the German submarine sank the Armenian.",
+      "locator": "Page 2, “Captain Admits Ship Fled,” Captain Trickey’s account, OCR lines 338 to 353",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn83025138/1915-07-02/ed-1/seq-2/",
+      "reading": {
+        "method": "torpedo"
+      },
+      "share": true
+    }
+  ],
+  "searches": [
+    {
+      "slug": "afric-1917-61e039cedced",
+      "outcome": "unresolved",
+      "summary": "The Morning Oregonian of 14 February 1917 identifies the 11,999-ton White Star liner. Its dispatch reports a submarine attack but gives no witness account of the weapon that sank her."
+    },
+    {
+      "slug": "alaunia-1916-ed32d7314fdb",
+      "outcome": "unresolved",
+      "summary": "The Morning Oregonian of 20 October 1916 reports a mine on the authority of a cable to Cunard, while a later company history describes a torpedo. I found no firsthand account resolving the discrepancy."
+    },
+    {
+      "slug": "andania-1918-7d9dc7b8ee18",
+      "outcome": "unresolved",
+      "summary": "The 29 January 1918 Morning Oregonian distinguishes the initial torpedo hit from the later sinking during salvage efforts. The dispatch names no eyewitness, and the naval report I found identifies only submarine activity."
+    },
+    {
+      "slug": "anglian-1917-3a2ce2e69859",
+      "outcome": "unresolved",
+      "summary": "The Victoria Daily Times of 13 June 1917 cites a cable to the Leyland agents about Anglian, formerly Megantic. The report gives no crew testimony or identified observer of the attack."
+    },
+    {
+      "slug": "armenian-1915-80925c8701b9",
+      "outcome": "lead",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn83025138/1915-07-02/ed-1/seq-2/",
+      "locator": "Morning Oregonian, 2 July 1915, page 2, Captain Admits Ship Fled, closing paragraphs of the interview",
+      "summary": "Armenian’s captain said shellfire disabled the steering gear and set the ship on fire in three places before he surrendered. The submarine commander ordered him to clear the ship. He reported that two torpedoes sank Armenian at seven minutes past eight.",
+      "reading": {
+        "method": "torpedo"
+      }
+    },
+    {
+      "slug": "avon-1916-f434dd7417e8",
+      "outcome": "unresolved",
+      "summary": "The Oregon Daily Journal of 10 April 1916 reports a loss without a cause. The tonnage differs from the assignment, and the steward diary I found concerns a different ship renamed Avoca."
+    },
+    {
+      "slug": "centurion-1915-65772a2b1fae",
+      "outcome": "unresolved",
+      "summary": "The submarine commander recalls sinking two steamers on 6 May 1915 without naming them or identifying how each sank. I could not verify the separate attacks on Centurion and Candidate in firsthand testimony."
+    },
+    {
+      "slug": "folia-1917-9665eb00096c",
+      "outcome": "lead",
+      "url": "https://www.waterfordmuseum.ie/the-ardmore-journal/13",
+      "locator": "The Ardmore Journal, page 13, Letter From Ardmore, 12 March 1917, opening and ship’s doctor paragraphs",
+      "summary": "The writer hosted five survivors and reports that the Cunarder Folia was torpedoed on 11 March. The ship’s doctor described a crash and flying glass, and two crewmen saw the periscope. The writer was ashore and gave a tonnage different from the stated gross tonnage.",
+      "reading": {
+        "method": "torpedo"
+      }
+    },
+    {
+      "slug": "galway-castle-1918-f8d7ca4242c0",
+      "outcome": "lead",
+      "url": "https://www.history.navy.mil/research/publications/documentary-histories/wwi/september-1918/vice-admiral-william-42.html",
+      "locator": "Sims to the Secretary of the Navy, 27 September 1918, General Report, section 1, September 8 to 14",
+      "summary": "The naval commander’s dispatch names Galway Castle as one of three large British steamers torpedoed by submarines that week. It identifies her as outward bound with passengers and wounded aboard. The commander reported the attack without claiming to have seen it himself.",
+      "reading": {
+        "method": "torpedo"
+      }
+    },
+    {
+      "slug": "hurunui-1918-59d6e830233e",
+      "outcome": "unresolved",
+      "summary": "The archival guide to U-94 records identifies the 10,644-ton Hurunui on 18 May 1918. I could not verify the actual war diary entry or find a contemporary crew account. Several results concern a later namesake."
+    },
+    {
+      "slug": "medina-1917-7899b85ca72c",
+      "outcome": "lead",
+      "url": "https://www.benjidog.co.uk/MClass/Medina1911.php",
+      "locator": "Medina, Loss, 28 April 1917, Midshipman Poole’s account in the McCart extract",
+      "summary": "The midshipman on HMS Spitfire recalled Medina swinging off course and slowing before her signal reported a torpedo hit. He watched her bow rise and pause before she sank. The extract paraphrases his account of the signal and quotes his description of the sinking.",
+      "reading": {
+        "method": "torpedo"
+      }
+    },
+    {
+      "slug": "minnehaha-1917-04bdf9e2e667",
+      "outcome": "unresolved",
+      "summary": "The September 1917 naval cable does not name Minnehaha. An editorial footnote suggests the identification from a loss list. A contemporary magazine describes the captain rescuing men but does not identify the weapon in the available passage."
+    },
+    {
+      "slug": "minnetonka-1918-e5615392b9e1",
+      "outcome": "unresolved",
+      "summary": "The merchant officer’s diary on page 20 reports a submarine sinking and captured officers but does not identify the weapon. Later accounts disagree over the final torpedo and shelling, and I could not trace the sequence to a signed combat report."
+    },
+    {
+      "slug": "minnewaska-1916-0f326100c7b2",
+      "outcome": "unresolved",
+      "summary": "The 29 November 1916 Pelorus log records boarding 42 military officers from Minnewaska. The Theseus log mentions salvage in February 1917. Only a later editorial note identifies a mine, so neither original entry establishes the cause."
+    },
+    {
+      "slug": "pomeranian-1918-741040e48687",
+      "outcome": "unresolved",
+      "summary": "The accounts I found retell the second engineer’s escape from Pomeranian on 15 April 1918. I could not verify an original statement from the sole survivor or the attacking submarine’s diary."
+    },
+    {
+      "slug": "rotorua-1917-928c0a3d97e2",
+      "outcome": "lead",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/FS19170928.2.38",
+      "locator": "Feilding Star, 28 September 1917, page 4, Treachery, Loss of the Port Kembla, able seaman questioned by counsel about Rotorua",
+      "summary": "At the Port Kembla inquiry, an able seaman who had been aboard Rotorua when she was torpedoed said the blast on Rotorua felt much more violent. His comments about an internal explosion concerned Port Kembla. The shipping company cable in the Press of 27 March 1917, page 8, confirms the torpedo sank the 11,140-ton Rotorua after the passengers had landed.",
+      "reading": {
+        "method": "torpedo"
+      }
+    },
+    {
+      "slug": "bessy-1918-9a0fd9b6e9ac",
+      "outcome": "unresolved",
+      "summary": "Manx National Heritage preserves witness statements about Girl Emily and Wave. Neither describes the loss of Bessy on 2 March 1918. I found the gunfire attribution only in compilations."
+    },
+    {
+      "slug": "counsellor-1916-ce52a8336daf",
+      "outcome": "unresolved",
+      "summary": "The Auckland Star of 16 September 1916, page 6, reports that the 4,958-ton Counsellor sank and her crew survived. The cable gives no cause, and I found no witness statement describing a mine."
+    },
+    {
+      "slug": "dulwich-1917-05e277115263",
+      "outcome": "unresolved",
+      "summary": "The 1,460-ton Dulwich lost in June 1917 was a different ship from the larger Dulwich lost in 1915. Searches for a crew account of the later loss produced memorial entries and lists without testimony."
+    },
+    {
+      "slug": "lady-salisbury-1915-83d0d6f47a43",
+      "outcome": "unresolved",
+      "summary": "The New York Times dispatch published on 10 June 1915 reported a torpedo without identifying an observer. Later accounts attribute the loss to a mine. I found no witness statement resolving the discrepancy."
+    },
+    {
+      "slug": "pegu-1917-d07183a21220",
+      "outcome": "unresolved",
+      "summary": "Accounts of the 6,348-ton Pegu lost in July 1917 disagree over a mine or torpedo. I could not trace either claim to an original crew statement or investigation."
+    }
+  ]
+}

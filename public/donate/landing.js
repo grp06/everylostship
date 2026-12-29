@@ -227,7 +227,7 @@ async function showMine() {
       const link = document.createElement('a')
       link.href = '/donate/receipt/' + item.id
       link.textContent = item.name
-      li.append(link, ' · ', item.day, ' · ', item.outcome === 'lead' ? 'Lead submitted' : 'Still open')
+      li.append(link, ' · ', item.day, ' · ', item.impact || (item.outcome === 'lead' ? 'Lead submitted' : 'Still open'))
       list.append(li)
     }
     entries.append(list)

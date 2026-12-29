@@ -1,3 +1,4 @@
+import { impactPool } from '../impact/questions.js'
 import { resolveTarget } from './resolve.js'
 import { resolution } from '../discovery/state.js'
 
@@ -56,7 +57,12 @@ export async function instructions(req, env, u, check) {
   const target = path === 'heathfield' ? 'ship/heathfield-1910-e840d1e83880/lead' : path
   check(!resolution(target), 'Already resolved. See the ship record for the evidence and choose a new question.', 410)
   const body = {}
-  if (target !== 'one') {
+  const impact = /^impact(?:\/|$)/.test(target)
+  if (impact) {
+    check(impactPool(target), 'This ship is outside the research study.', 404)
+    body.target = target
+    body.share = true
+  } else if (target !== 'one') {
     check(await resolveTarget(env, target), 'This research question is unavailable.', 404)
     body.target = target
   }
@@ -64,9 +70,10 @@ export async function instructions(req, env, u, check) {
     check([...u.searchParams.keys()].join() === 't' && valid(u.searchParams.get('t')), 'Invalid research link.')
     body.ticket = u.searchParams.get('t')
   }
+  const pathToGuide = impact ? '/impact.md' : '/donate.md'
   const source = env.localInstructions
-    ? await env.localInstructions()
-    : await (await env.ASSETS.fetch('https://everylostship.com/donate.md')).text()
+    ? await env.localInstructions(pathToGuide)
+    : await (await env.ASSETS.fetch('https://everylostship.com' + pathToGuide)).text()
   const begin = source.indexOf('POST /api/donate/start exactly once.')
   const end = source.indexOf('If the request fails,')
   check(begin > 0 && end > begin, 'Instructions unavailable.', 503)

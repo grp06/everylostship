@@ -1,4 +1,5 @@
 import { donate } from './donate/index.js'
+import { impact } from './impact/index.js'
 import { volunteer } from './volunteer/review.js'
 import { readingSources } from './volunteer/agent.js'
 import { instructions } from './donate/handoff.js'
@@ -992,7 +993,7 @@ export default {
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
         ['GET', 'HEAD'].includes(req.method) &&
-        /^\/(api|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
+        /^\/(api|impact|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
       )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
@@ -1001,6 +1002,8 @@ export default {
           429,
         )
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
+      if (['/api/impact','/api/impact/withdraw','/impact','/impact/'].includes(u.pathname))
+        return await impact(req, env, u, { data, check, read, digest, ...store(env.DB) })
       if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
         return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
       if (u.pathname.startsWith('/research/')) {
@@ -1079,7 +1082,7 @@ export default {
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
-      if (u.pathname === '/donate.md') {
+      if (u.pathname === '/donate.md' || u.pathname === '/impact.md') {
         h.set('Content-Type', 'text/markdown; charset=utf-8')
         h.set('Cache-Control', 'no-cache, no-transform')
       }

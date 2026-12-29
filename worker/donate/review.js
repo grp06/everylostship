@@ -28,6 +28,7 @@ export async function reviewDonations(req, env, actor) {
     const { results } = await q(
       `SELECT id,task,date(submitted / 1000,'unixepoch') day,outcome,url,locator,summary
        FROM donation_runs WHERE reviewed IS NULL AND submitted IS NOT NULL
+         AND task NOT GLOB 'impact/*' AND task NOT GLOB 'private/*'
        ORDER BY submitted,id LIMIT 30`,
     ).all()
     return send({ items: results.map((row) => ({ ...row, task: assigned(row.task) ?? null })) })
@@ -47,6 +48,7 @@ export async function reviewDonations(req, env, actor) {
   )
     return fail(400, 'Choose a receipt and a decision.')
 
+  // An operator can still remove a reported reading by its exact receipt ID.
   // The two statements run in one transaction. Only the first decision on
   // a filed report can pass these identical predicates and write an audit row.
   const pending = 'WHERE id=? AND submitted IS NOT NULL AND reviewed IS NULL'

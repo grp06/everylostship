@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "laconia-1917-12ea1c12c20f",
+    "method": "torpedo",
+    "locator": "Floyd Gibbons, The Voyage Begins through Lifeboats Away",
+    "lineage": "gibbons-laconia-passenger",
+    "url": "https://www.ggarchives.com/MIL/WW1/Articles/SinkingOfTheCunardLaconia-1918.html",
+    "note": "A passenger aboard the Cunard liner dates the hit to Sunday 25 February 1917 and describes the first torpedo and the second impact from a lifeboat. The heading says 1918. The first-person narrative dates the voyage to February 1917 and identifies the ship by name. The steward rounds her tonnage.",
+    "ask": "Which compartment did the second hit strike?",
+    "anchor": "engine room"
+  },
+  {
+    "slug": "marina-1916-3f464bea3062",
+    "method": "torpedo",
+    "locator": "FRUS 1916 Supplement, document 415, German note of 25 November 1916, pp. 312–313",
+    "lineage": "german-foreign-office-marina-inquiry",
+    "url": "https://history.state.gov/historicaldocuments/frus1916Supp/d415",
+    "note": "The German investigation names the British steamer Marina, dates the encounter to 28 October and describes the commander torpedoing her. The note in the American diplomatic record presents the attacking side’s account. It disputes her status as a transport and gives no tonnage.",
+    "ask": "What does the note say about warning the ship?",
+    "anchor": "without warning"
+  },
+  {
+    "slug": "apapa-1917-9380eecf4005",
+    "method": "torpedo",
+    "locator": "North Wales Chronicle, 7 December 1917, p. 2, Thrilling Story of Gallantry",
+    "lineage": "apapa-second-engineer",
+    "url": "https://www.peoplescollection.wales/items/1010811",
+    "note": "The engineer on watch describes a torpedo strike in the engine room and a second torpedo during evacuation. The article names the Elder-Dempster liner and gives 7,832 gross tons. Direct testimony confirms method only. The report places the loss the previous week without printing the exact day.",
+    "ask": "Which compartment did the engineer describe flooding?",
+    "anchor": "engine room"
+  },
+  {
+    "slug": "marquette-1915-29c4c6a64d41",
+    "method": "torpedo",
+    "locator": "Kai Tiaki, 1 January 1916, p. 9, The Loss of the Marquette, opening statement by Major Wylie",
+    "lineage": "nzmc-wylie-marquette",
+    "url": "https://paperspast.natlib.govt.nz/periodicals/KT19160101.2.17",
+    "note": "A medical officer aboard the transport Marquette records the torpedo hit on Saturday 23 October, then describes the ship listing and sinking bow first. The eyewitness statement appeared in January 1916. The day and weekday fit 1915. It does not give tonnage. The archive supplies an automated transcript.",
+    "ask": "Which side of the ship was hit, according to the medical officer?",
+    "anchor": "starboard"
+  },
+  {
+    "slug": "armenian-1915-80925c8701b9",
+    "method": "torpedo",
+    "locator": "The Morning Oregonian, 2 July 1915, page 2, Captain Admits Ship Fled, paragraph beginning “The submarine commander then”",
+    "lineage": "armenian-captain-interview",
+    "url": "https://oregonnews.uoregon.edu/lccn/sn83025138/1915-07-02/ed-1/seq-2/",
+    "note": "The captain of Armenian says shelling disabled the steering gear and started fires. After surrender and the order to clear the ship, he reports that Armenian went down from two torpedoes.",
+    "ask": "Which named structure does the captain say was carried away after the engine room was hit?",
+    "anchor": "marconi house"
+  }
+]

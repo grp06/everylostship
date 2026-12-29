@@ -45,7 +45,7 @@ const mf = new Miniflare(
 )
 try {
   const db = await mf.getD1Database('DB')
-  for (const name of ['schema', 'coast', 'donate/schema']) await apply(db, 'worker/' + name + '.sql')
+  for (const name of ['schema', 'coast', 'donate/schema', 'impact/schema']) await apply(db, 'worker/' + name + '.sql')
   const catalog = await mf.getD1Database('CATALOG')
   await apply(catalog, 'catalog/world.sql')
   await catalog
@@ -164,6 +164,35 @@ try {
     html.includes(grants[0].task.name) && !html.includes(first.claimCode) && !html.includes(report.summary),
   )
   console.log('PASS guest issuance, concurrent replay, conflict, anonymous receipt on local D1')
+
+  const slug = 'saint-mirren-1917-c21655170585'
+  const grant = () => post('start', { target:'impact/' + slug, share:true })
+  const race = await Promise.all([grant(),grant()])
+  assert.deepEqual(race.map(r=>r.status).sort(), [201,429])
+  const author = await race.find(r=>r.ok).json()
+  assert.equal(author.task.id, 'impact/' + slug)
+  const read = (session,reading) => post('file',{
+    outcome:'lead', url:session.task.source, locator:'Private locator',
+    summary:'Private test report about 39 shells on the named vessel.',
+    reading, share:true,
+  },session.key)
+  const upload = () => read(author,{method:'gunfire',day:'1917-05-26'})
+  const filings = await Promise.all([upload(),upload()])
+  assert.deepEqual(filings.map(r=>r.status).sort(), [200,201])
+  assert.deepEqual(await filings[0].json(),await filings[1].json())
+  const checkGrant = await (await post('start',{target:'impact',share:true})).json()
+  assert.equal(checkGrant.task.id,author.task.id+'/check')
+  const answer = await (await read(checkGrant,{method:'gunfire'})).json()
+  assert.equal(answer.reading.sharedAtFiling,true)
+  const totals = async () => (await (await mf.dispatchFetch(origin+'/api/impact')).json()).totals
+  assert.equal((await totals()).added,1)
+  const id = answer.receipt.split('/').at(-1)
+  const remove = request(path,{}, {id,decision:'dismiss'})
+  assert.equal((await reviewDonations(remove,{DB:db},'operator')).status,200)
+  assert.equal((await totals()).added,0)
+  assert.equal((await totals()).single,1)
+  assert.equal(await db.prepare('SELECT count(*) n FROM impact_readings').first('n'),2)
+  console.log('PASS exclusive impact grant, concurrent filing, independent support and correction on local D1')
 } finally {
   await mf.dispose()
 }
