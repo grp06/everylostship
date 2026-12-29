@@ -65,7 +65,7 @@ export function directoryBody({
         ? '<div class="routes"><a href="./data/library.json">Source list (JSON)</a><a href="./data/README.txt">Credits and reuse</a></div><p>Expand a collection and use Find to locate a name or year. Data files are included in the download. Publisher links need internet access.</p>'
         : `<form class="lookup" action="/library" role="search"><input aria-label="Name or year" name="q" maxlength="70" placeholder="Ship name or year" required value="${esc(q)}"><button>Search</button></form>
     <p class="quiet">${q ? 'A name match can refer to another ship. Compare the date, tonnage and destination.' : indexed ? 'Search indexed ship names, reports, studies or an edition year. Try the name without SS or HMS.' : example ? 'Try an exact ship name such as Sebago, or search by year. This edition includes selected historical page matches.' : 'Search study references, report titles and edition years. The full vessel index is offline.'}</p>
-    <div class="routes">${q ? link('/library', 'All collections') : [link('/data/library.json', 'Download the source list (JSON)'), link('/sources', 'Catalog downloads'), link('/community.html', 'Community research'), link('/volunteer/#review', 'Review a disputed reading')].join(' ')}</div>`
+    <div class="routes">${link('/folio', 'Document reader')} ${q ? link('/library', 'All collections') : [link('/data/library.json', 'Download the source list (JSON)'), link('/sources', 'Catalog downloads'), link('/community.html', 'Community research'), link('/volunteer/#review', 'Review a disputed reading')].join(' ')}</div>`
     }
     ${example ? '<p>Try ' + link(example.library, 'page 14 of Lloyd’s 1906 casualty return') + ' to explore ' + example.linkedShips + ' linked records and compare dates.</p>' : ''}
     ${error ? '<p role="alert">The vessel index did not respond. You can still browse the collections below.</p>' : ''}
@@ -158,6 +158,8 @@ async function pageReader(req, env, id, html, json) {
   if (!result) return json(req, { error: 'Page not indexed.' }, 404)
   const { title, page, rows, more } = result
   const label = (page.system === 'pdf' ? 'PDF page ' : 'Register leaf ') + page.number
+  const volume = page.url.match(/^https:\/\/archive\.org\/download\/HECCR1890\/(\d{4})\.pdf#page=\d+$/)
+  const read = volume ? link('/donate?target=folio/' + volume[1] + '/' + page.number, 'Read this page with an agent') : ''
   const questions = rows.filter((r) => r.question)
   const record = (r) => link('/wrecks/' + encodeURIComponent(r.slug), r.name + (r.year ? ' · ' + r.year : ''))
   const others = rows.filter((r) => !r.question)
@@ -167,7 +169,7 @@ async function pageReader(req, env, id, html, json) {
     'Read the source and compare linked catalog records.',
     `<div class="eyebrow">${link('/library', 'Research library')} · ${esc(label)}</div>
     <h1>${esc(title)}</h1>
-    <div class="routes">${links(page.url, page.system === 'pdf' ? 'Original PDF' : 'Register')}</div>
+    <div class="routes">${links(page.url, page.system === 'pdf' ? 'Original PDF' : 'Register')} ${read}</div>
     <p>Check each name against the original. A match can refer to a different vessel. These questions come from a catalog snapshot and may already have answers.</p>
     ${
       questions.length

@@ -1081,6 +1081,7 @@ export default {
       if (readingRoom) asset.pathname = '/volunteer/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
       else if (donationPage) asset.pathname = '/donate/index.html'
+      else if (u.pathname === '/folio/') asset.pathname = '/folio.html'
       else if (u.pathname === '/open/') asset.pathname = '/open.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
@@ -1091,7 +1092,7 @@ export default {
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
-      if (u.pathname === '/donate.md' || u.pathname === '/impact.md') {
+      if ((u.pathname.startsWith('/folio/') && u.pathname.endsWith('.md')) || u.pathname === '/donate.md' || u.pathname === '/impact.md') {
         h.set('Content-Type', 'text/markdown; charset=utf-8')
         h.set('Cache-Control', 'no-cache, no-transform')
       }
@@ -1100,6 +1101,7 @@ export default {
       h.set(
         'Content-Security-Policy',
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" +
+          (asset.pathname === '/folio/tools/worker.js' ? "; script-src 'self' 'wasm-unsafe-eval'" : '') +
           (readingRoom ? "; img-src 'self' https://archive.org https://*.archive.org" : '') +
           (u.pathname === '/signin'
             ? "; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/"

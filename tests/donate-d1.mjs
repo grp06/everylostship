@@ -247,6 +247,19 @@ try {
   assert.deepEqual(await live(),[])
   console.log('PASS D1 opt-in race, removal, checked guest date and withdrawal')
   console.log('PASS exclusive impact grant, concurrent filing, independent support and correction on local D1')
+  {
+    const pageGrant = await post('start', {target:'folio/1906/14'})
+    assert.equal(pageGrant.status,201)
+    const grant = await pageGrant.json()
+    const reading = {outcome:'lead',url:grant.task.source,locator:'PDF page 14',
+      summary:'I read the printed net tonnage for one ship.',
+      folio:{sha256:grant.task.sha256,rows:[['Sebago','tonnage.net','255']]}}
+    const submitted = await post('file',reading,grant.key)
+    assert.equal(submitted.status,201)
+    assert.deepEqual((await submitted.json()).pageCheck,{matching:1,different:0,unchecked:0})
+    assert.equal((await post('file',reading,grant.key)).status,200)
+    console.log('PASS private page submission with a matching reference on local D1')
+  }
 } finally {
   await mf.dispose()
 }

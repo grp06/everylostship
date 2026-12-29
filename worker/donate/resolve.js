@@ -1,3 +1,4 @@
+import { folioTarget } from './folio.js'
 import { assignment, privateIds } from '../impact/questions.js'
 import { resolution } from '../discovery/state.js'
 import { featured, tasks } from './tasks.js'
@@ -24,6 +25,7 @@ export async function resolveTarget(env, id) {
   if (typeof id !== 'string' || id.length > 160 ||
       !/^[a-z]+\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(id)) return null
   const [kind, slug, choice] = id.split('/')
+  if (kind === 'folio') return folioTarget(slug, choice)
   if (kind === 'verify') return previewCheck(env, id)
   let result
   if (kind === 'ship') result = await shipTarget(env, slug, choice)

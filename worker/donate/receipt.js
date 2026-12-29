@@ -10,7 +10,7 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
   const name = escape(task.name)
   const year = task.year ? escape(task.year) : ''
   const profile = task.profile
-  const link = profile.startsWith('/atlas.html') ? 'Explore the map'
+  const link = profile === '/folio' ? 'Open the document reader' : profile.startsWith('/atlas.html') ? 'Explore the map'
     : profile.startsWith('/investigations/') ? 'Read the story' : 'View the ship record'
   const isShipMission = task.id?.startsWith('ship/') && task.id.split('/').length === 3
   const skip = isShipMission ? '?skip=' + encodeURIComponent(task.id.split('/')[2]) : ''

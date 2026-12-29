@@ -43,6 +43,17 @@ function renderPrivateReport(panel, result, { name, question, day }) {
     }
   }
 
+  if (result.folio) {
+    line('strong', 'Page readings · Unverified')
+    if (result.pageCheck) {
+      const { matching, different, unchecked } = result.pageCheck
+      line('p', 'Compared with the public page sample · ' + matching + ' match · ' + different + ' differ · ' + unchecked + ' unchecked')
+    }
+    const list = line('ul', '')
+    for (const [vessel, field, value] of result.folio.rows)
+      line('li', vessel + ' · ' + field.split('.').reverse().join(' ') + ' · ' + value, list)
+    line('small', 'Two readings of one page can agree and still be wrong. Compare a different original source.')
+  }
   if (locator) {
     line('strong', 'Where to look')
     line('p', locator)
@@ -74,6 +85,7 @@ function renderPrivateReport(panel, result, { name, question, day }) {
     question,
     outcome === 'lead' ? 'Lead' : 'Unresolved',
     summary,
+    ...(result.folio ? [result.folio.rows.map(row => row.join(' · ')).join('\n'), 'SHA-256 ' + result.folio.sha256] : []),
     [locator, url].filter(Boolean).join('\n'),
     update,
   ].filter(Boolean).join('\n\n')

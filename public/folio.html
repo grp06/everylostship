@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="description" content="Trace shipwreck records to their original pages or review a document packet privately in your browser.">
+  <title>Document reader · Every Lost Ship</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" href="/atlas/f4.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/folio/reader.css">
+  <script type="module" src="/folio/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
+    <nav aria-label="Main"><a href="/wrecks">Ship catalog</a><a href="/atlas.html">Map</a><a href="/folio/guide.md" target="_blank" rel="noopener">Reader guide ↗</a></nav>
+  </header>
+  <main>
+    <div class="mast">
+      <div>
+        <h1>Document reader</h1>
+        <p>Trace a ship’s story back to the original page.</p>
+      </div>
+      <div class="illustration" aria-hidden="true"></div>
+    </div>
+    <div class="modes">
+      <button id="browse" aria-pressed="true" aria-controls="collection">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Public collection
+      </button>
+      <button id="private" aria-pressed="false" aria-controls="local">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+        My files
+      </button>
+      <span class="hint">PDF, image, text or JSON</span>
+      <button id="open" class="primary">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19h16l3-8H6Z"/></svg>
+        Open file
+      </button>
+      <input type="file" id="packet" accept=".pdf,.jpg,.jpeg,.png,.txt,.json" hidden>
+    </div>
+    <input type="file" id="original" accept=".pdf" hidden>
+    <dialog id="choose">
+      <form method="dialog">
+        <h2>Read a PDF page</h2>
+        <p>Choose the page number in the PDF viewer. Printed numbers can differ. Scans use English text recognition on this device.</p>
+        <label>PDF page <input id="number" type="number" min="1" max="100000" value="1" required></label>
+        <div class="actions"><button class="primary" value="read">Read page</button><button value="close" formnovalidate>Cancel</button></div>
+      </form>
+    </dialog>
+    <noscript>Turn on JavaScript to use the reader.</noscript>
+    <p role="alert" id="error"></p>
+    <p role="status" id="message"></p>
+    <section id="collection" aria-label="Public collection">
+      <details id="returns">
+        <summary>Read another page with an agent</summary>
+        <p>Choose a page from Lloyd’s casualty returns. Your agent will read the original scan and send you a private report. You can review the question before starting.</p>
+        <form id="assignment">
+          <label>Edition <select id="edition" required></select></label>
+          <label>PDF page <input id="leaf" required type="number" min="1" value="14"></label>
+          <span id="limit"></span>
+          <button class="secondary" disabled>Preview assignment →</button>
+        </form>
+      </details>
+      <p id="loading" role="status">Opening the collection…</p>
+      <div id="filters" hidden>
+        <input type="search" id="vessel" placeholder="Search by vessel" aria-label="Search by vessel">
+        <select id="field" aria-label="Filter by field"><option value="">All fields</option></select>
+        <button id="clear">Reset</button>
+        <span id="count" role="status"></span>
+      </div>
+      <p id="empty" hidden>No readings match. Try another vessel or reset the filters.</p>
+      <div class="spread" id="spread" hidden>
+        <aside aria-label="Collection pages">
+          <h2 class="caption">Source pages</h2>
+          <div id="pages"></div>
+          <select id="jump" aria-label="Source page"></select>
+        </aside>
+        <article id="source" aria-label="Readings on this page"></article>
+      </div>
+    </section>
+    <section id="local" aria-label="My files" spellcheck="false" translate="no" hidden>
+      <div id="intro">
+        <h2>Read a document privately</h2>
+        <p>Drop a PDF, JPEG, PNG, text file or prepared packet anywhere on this page or choose <strong>Open file</strong>. Review the words behind each reading and save your selections. Your files stay in this tab.</p>
+        <a href="/folio/guide.md" target="_blank" rel="noopener">How to read longer documents ↗</a>
+      </div>
+      <div id="workspace" hidden>
+        <div class="line">
+          <div><h2 id="title"></h2><details id="identity"></details></div>
+          <div class="actions">
+            <button id="another" class="secondary" hidden>Read another page</button>
+            <button id="download" class="secondary">Save packet</button>
+            <button id="import" class="secondary">Import agent readings</button>
+            <input type="file" id="agent" accept=".json,application/json" hidden>
+            <button class="primary" id="save" disabled>Export selected</button>
+          </div>
+        </div>
+        <div class="desk">
+          <section aria-label="Page viewer">
+            <div class="controls">
+              <button id="prev" aria-label="Previous page">←</button>
+              <select id="page" aria-label="Packet page"></select>
+              <button id="next" aria-label="Next page">→</button>
+              <button id="view" class="secondary" hidden>Show image</button>
+            </div>
+            <div class="controls">
+              <input type="search" id="find" placeholder="Find in document" aria-label="Find in document" autocomplete="off">
+              <span id="matches" role="status"></span>
+              <button id="back" aria-label="Previous match" disabled>↑</button>
+              <button id="forward" aria-label="Next match" disabled>↓</button>
+            </div>
+            <div id="viewer" tabindex="0">
+              <div id="words"></div>
+              <div id="scan" hidden><canvas aria-label="Page image"></canvas><div id="overlay"></div></div>
+            </div>
+            <div class="line"><span id="info"></span><button id="zoom" hidden>Enlarge image</button></div>
+            <details id="manual">
+              <summary>Add a reading from the text</summary>
+              <p class="note">Select the words above, including the vessel and enough context to support the value. Leave uncertain details out.</p>
+              <form id="add" autocomplete="off">
+                <blockquote id="excerpt">Select a passage to begin.</blockquote>
+                <label>Vessel<input id="name" required></label>
+                <label>Field<select id="property" required><option value="">Choose a field</option></select></label>
+                <label>Value<input id="value" required></label>
+                <button id="check" class="secondary" disabled>Check reading</button>
+                <p id="feedback" role="status"></p>
+              </form>
+            </details>
+          </section>
+          <section aria-label="Review readings">
+            <div id="reference" hidden></div>
+            <h3 id="total"></h3>
+            <p class="note">Anchored means a reading matches words on the page. Check the context before selecting it for export. Nothing is uploaded or published.</p>
+            <div id="readings"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Every Lost Ship · For historical research only</span><a href="/sources">Sources &amp; data →</a></footer>
+  <div id="drop" hidden>Drop a PDF, image, text file or packet here</div>
+</body>
+</html>

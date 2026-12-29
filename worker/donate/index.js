@@ -1,3 +1,4 @@
+import { packFolio, unpackFolio, pageCheck } from './folio.js'
 import { records } from '../discovery/records.js'
 import { reviewUpdate } from './review.js'
 import { impactIssue, impactPool } from '../impact/questions.js'
@@ -170,8 +171,10 @@ export async function donate(req, env, u, helpers) {
     const lead = b.outcome === 'lead'
     check(lead || b.outcome === 'unresolved', 'Choose lead or unresolved.')
     const structured = lead && Object.hasOwn(b, 'reading')
-    fields('outcome', 'summary', ...(lead ? ['url', 'locator'] : []), ...(structured ? ['reading','share','tokens'] : []))
-    const summary = clean(b, 'summary', 20, 700)
+    const page = lead && Object.hasOwn(b, 'folio')
+    check(!page || !structured, 'Use one reading format.')
+    fields('outcome', ...(page ? ['folio'] : []), 'summary', ...(lead ? ['url', 'locator'] : []), ...(structured ? ['reading','share','tokens'] : []))
+    let summary = clean(b, 'summary', 20, 700)
     const locator = lead ? clean(b, 'locator', 3, 160) : null
     const url = lead ? clean(b, 'url', 12, 900) : null
     if (url) {
@@ -192,11 +195,15 @@ export async function donate(req, env, u, helpers) {
     // Recreate the same private code after a lost response. Neither token
     // is stored in cleartext. The bearer never grants read or account access.
     const claimCode = (await digest('claim:' + key)).slice(0, 32)
-    let value
-    if (structured) {
+    let value, comparison
+    if (structured || page) {
       const grant = await one('SELECT task FROM donation_runs WHERE proof=?', proof)
       check(grant, 'Unknown donation key.', 401)
-      value = await observation(assigned(grant.task), b, helpers)
+      const task = assigned(grant.task)
+      if (page) {
+        summary = packFolio(task, b, summary, helpers)
+        comparison = pageCheck(task, b.folio.rows)
+      } else value = await observation(task, b, helpers)
     }
     const update = helpers.q(
       `UPDATE donation_runs SET submitted=?,outcome=?,summary=?,url=?,locator=?,claim_hash=?,claim_until=?
@@ -230,7 +237,7 @@ export async function donate(req, env, u, helpers) {
     }
     const reading = value && { matched: !!value.matched, sharedAtFiling: !!(value.matched && value.shared) }
     return data(
-      { receipt: u.origin + publicPath(row.id), claimCode, claimUntil: row.claim_until, outcome: b.outcome, reading },
+      { receipt: u.origin + publicPath(row.id), claimCode, claimUntil: row.claim_until, outcome: b.outcome, reading, pageCheck: comparison },
       saved ? 201 : 200,
     )
   }
@@ -286,7 +293,7 @@ export async function donate(req, env, u, helpers) {
     check(row, 'This report is unavailable.', 403)
     const { task, reviewed, ...report } = row
     const publication = await savedPublication(env, b.id, row, helpers)
-    return data({ ...report, question: assigned(task)?.question, update: reviewUpdate(task, reviewed), publication })
+    return data({ ...unpackFolio(assigned(task), report), question: assigned(task)?.question, update: reviewUpdate(task, reviewed), publication })
   }
   fields('id', Object.hasOwn(b, 'secret') ? 'secret' : 'claimCode', 'keepReport')
   return claimReceipt(b, person.id, t, helpers)

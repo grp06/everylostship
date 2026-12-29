@@ -288,7 +288,7 @@ function page(items, filter, count) {
       <p class="scope">A selection from current public research. Reading room counts refer to records. For a blind search, open the evidence only after you finish.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="/community.html">Community findings</a><a href="/impact">Research impact</a><a href="/library">Research library</a><a href="/wrecks">Ship catalog</a><a href="/open">Open archive</a><a href="/api/verify">Queue JSON</a></footer>
+  <footer class="wrap"><a href="/community.html">Community findings</a><a href="/impact">Research impact</a><a href="/library">Research library</a><a href="/folio">Document reader</a><a href="/wrecks">Ship catalog</a><a href="/open">Open archive</a><a href="/api/verify">Queue JSON</a></footer>
 </body></html>`
 }
 

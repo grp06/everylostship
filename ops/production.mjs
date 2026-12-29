@@ -1,3 +1,4 @@
+import { folioAssets } from './folio-assets.mjs'
 // Build only. Publishing requires an explicit Wrangler deployment.
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -30,6 +31,15 @@ for (const path of [...paths, 'ops/assets/ops.html', 'ops/assets/ops.js', 'ops/a
       bytes.toString().replace('Private staging', 'Production').replace('Off for staging.', 'Off.'),
     )
   fs.mkdirSync(dest + name.split('/').slice(0, -1).join('/'), { recursive: true })
+  fs.writeFileSync(dest + name, bytes)
+  hash.update(name).update(bytes)
+}
+for (const [file, source] of Object.entries(folioAssets)) {
+  const name = 'folio/tools/' + file
+  assert(!used.has(name))
+  used.add(name)
+  const bytes = fs.readFileSync('node_modules/' + source)
+  fs.mkdirSync(dest + 'folio/tools', { recursive: true })
   fs.writeFileSync(dest + name, bytes)
   hash.update(name).update(bytes)
 }

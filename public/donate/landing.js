@@ -119,7 +119,7 @@ async function preview() {
       }
       if (task.profile) {
         profile.href = task.profile
-        profile.textContent = task.id.startsWith('ship/') ? 'View ship record →'
+        profile.textContent = task.profile === '/folio' ? 'Open the reader →' : task.id.startsWith('ship/') ? 'View ship record →'
           : task.id.startsWith('story/') ? 'Read the story →' : 'View on map →'
       }
       byId('method').textContent = task.method

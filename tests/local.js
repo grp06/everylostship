@@ -1,3 +1,4 @@
+import { folioAssets } from '../ops/folio-assets.mjs'
 import { gunzipSync } from 'node:zlib'
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync, existsSync } from 'node:fs'
@@ -101,6 +102,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
     if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/agents') url.pathname = '/agents.html'
+    if (['/folio', '/folio/'].includes(url.pathname)) url.pathname = '/folio.html'
     if (['/open', '/open/'].includes(url.pathname)) url.pathname = '/open.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)
@@ -181,7 +183,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           return
         }
       }
-      const file = await readFile('public' + path)
+      const tool = path.startsWith('/folio/tools/') && path.slice(13)
+      const file = await readFile(tool && Object.hasOwn(folioAssets, tool)
+        ? 'node_modules/' + folioAssets[tool] : 'public' + path)
+      if (path.startsWith('/folio')) res.setHeader('Content-Security-Policy',
+        "default-src 'self'; object-src 'none'; base-uri 'none'" +
+        (path === '/folio/tools/worker.js' ? "; script-src 'self' 'wasm-unsafe-eval'" : ''))
       const mime = {
         html: 'text/html',
         css: 'text/css',

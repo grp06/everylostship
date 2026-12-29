@@ -1,0 +1,9 @@
+vision
+__pycache__/
+*.packet
+*.ordered
+*.answer
+*.pdf
+*.png
+*.jpg
+*.json

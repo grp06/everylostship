@@ -1,6 +1,7 @@
+import { unpackFolio } from './folio.js'
 import { reviewUpdate } from './review.js'
 import { impactPool } from '../impact/questions.js'
-import { resolveTarget } from './resolve.js'
+import { assigned, resolveTarget } from './resolve.js'
 import { resolution } from '../discovery/state.js'
 
 const valid = (value) => typeof value === 'string' && /^[a-f0-9]{32}$/.test(value)
@@ -38,7 +39,7 @@ export async function privateResult(b, t, helpers) {
   )
   check(row, 'This report is unavailable. Check your agent chat.', 403)
   const { task, reviewed, ...report } = row
-  return data({ ...report, update: reviewUpdate(task, reviewed) })
+  return data({ ...unpackFolio(assigned(task), report), update: reviewUpdate(task, reviewed) })
 }
 
 export async function claimReceipt(b, owner, t, helpers) {
@@ -79,7 +80,7 @@ export async function instructions(req, env, u, check) {
     check([...u.searchParams.keys()].join() === 't' && valid(u.searchParams.get('t')), 'Invalid research link.')
     body.ticket = u.searchParams.get('t')
   }
-  const pathToGuide = impact ? '/impact.md' : '/donate.md'
+  const pathToGuide = target.startsWith('folio/') ? '/folio/assignment.md' : impact ? '/impact.md' : '/donate.md'
   const source = env.localInstructions
     ? await env.localInstructions(pathToGuide)
     : await (await env.ASSETS.fetch('https://everylostship.com' + pathToGuide)).text()
