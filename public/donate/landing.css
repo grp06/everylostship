@@ -1,0 +1,205 @@
+@font-face {
+  font-family: Chart;
+  src: url(/atlas/f4.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Sans;
+  src: url(/fonts/InstrumentSans0.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --ink: #133644;
+  --sea: #115c5b;
+  --paper: #fff8e7;
+  --rule: #193b4b40;
+  --sand: #fceac6;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  font: 500 17px/1.48 Sans, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+h1, h2, p { margin: 0 }
+h1, h2, .brand {
+  font: 600 1em/1.06 Chart, Georgia, serif;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(26px, 3vw, 34px) }
+button, a { font: inherit; color: inherit; touch-action: manipulation }
+button, summary { cursor: pointer }
+button {
+  background: none;
+  padding: 0;
+  border: none;
+}
+svg {
+  width: 1.18em;
+  height: 1.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+a { text-underline-offset: 4px; color: var(--sea) }
+a:hover, summary:hover, #receipts:hover { color: #a03620 }
+:focus-visible { outline: 3px solid #037987; outline-offset: 4px }
+.wrap { width: min(88%, 1090px); margin: auto }
+nav, footer, .brand, button:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav, footer { gap: clamp(18px, 3vw, 42px); font-size: 16px; font-weight: 650 }
+nav { min-height: 76px }
+nav a, footer a { text-decoration: none; color: inherit }
+nav a:hover, footer a:hover { text-decoration: underline }
+.brand { margin-right: auto; font-size: 26px }
+#receipts { border-left: 1px solid var(--rule); padding-left: 3vw }
+.hero {
+  border-block: 1px solid var(--rule);
+  background: var(--sand);
+  overflow: hidden;
+}
+.hero .wrap { position: relative }
+.scene {
+  position: absolute;
+  inset: 0 auto 0 38%;
+  width: max(69%, 745px);
+  background: url('/welcome/ships.webp') right top / 100% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 2%, black 32%, black 83%, transparent 100%);
+}
+.intro {
+  position: relative;
+  max-width: 49%;
+  padding: 36px 0 67px;
+  min-height: 366px;
+}
+.eyebrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .14em;
+  font-weight: 700;
+  color: var(--sea);
+}
+.eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor }
+h1 { font-size: clamp(48px, 5.8vw, 73px); margin: 13px 0 16px; line-height: 1 }
+em { color: #a83820; font-style: normal }
+.intro p { max-width: 420px; font-size: 19px; text-wrap: pretty }
+.invitation {
+  position: relative;
+  margin-top: -36px;
+  padding: clamp(22px, 2.5vw, 32px);
+  background: #fffdf5;
+  border: 1px solid #1d403c5c;
+  box-shadow: 0 4px 0 #15394817;
+  border-radius: 14px;
+}
+.sub { margin-top: 6px }
+#prompt {
+  background: #f3eedf;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  margin: 17px 0;
+  padding: 15px 18px;
+  font: 500 16px/1.52 ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.control { display: flex; gap: 32px; justify-content: space-between; align-items: center }
+.control p { font-size: 15px; color: #375760; max-width: 685px; text-wrap: pretty }
+#copy {
+  justify-content: center;
+  color: #fffef2;
+  background: var(--sea);
+  flex-shrink: 0;
+  border-radius: 7px;
+  padding: 15px 32px;
+  font-weight: 670;
+  font-size: 19px;
+}
+#copy:hover { background: var(--ink) }
+#status:not(:empty) { text-align: right; margin-top: 12px; color: var(--sea); font-weight: 650 }
+.questions {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 24px;
+  padding: 55px 0;
+}
+.questions h2 { margin: 12px 0 10px }
+details { border-top: 1px solid var(--rule) }
+details:last-child { border-bottom: 1px solid var(--rule) }
+summary { padding: 15px 0; font-weight: 680 }
+details p { margin-bottom: 18px }
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+footer a:first-child { margin-right: auto }
+dialog {
+  color: inherit;
+  width: min(480px, 94vw);
+  max-height: 80vh;
+  padding: 28px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+}
+dialog::backdrop { background: #142d3d99 }
+dialog form { float: right }
+dialog button { font-size: 30px; line-height: 1; padding-inline: 5px }
+#entries { margin-top: 18px }
+#entries ul { padding: 0; list-style: none }
+#entries li { padding: 12px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere }
+#entries a { font-weight: 650 }
+iframe { display: block; border: 0; width: 100%; height: 68px; margin: 20px auto 0 }
+@media (max-width: 900px) {
+  .wrap { width: 92% }
+  .scene { width: 650px; left: 32% }
+  .intro { max-width: 48%; min-height: 318px }
+  .intro p { font-size: 17px }
+  .control { gap: 20px }
+  #copy { padding-inline: 24px }
+}
+@media (max-width: 740px) {
+  nav { min-height: 60px; font-size: 14px; gap: 8px }
+  nav a:not(.brand) { display: none }
+  .brand { font-size: 21px; gap: 5px }
+  .brand img { width: 32px; height: 32px }
+  #receipts { padding-left: 0; border: 0; gap: 4px }
+  .hero { background: linear-gradient(#fceac6 40%, #fbdb96) }
+  .scene {
+    width: 110%;
+    left: -5%;
+    bottom: 0;
+    top: auto;
+    height: min(41vw, 230px);
+    background-size: 100% auto;
+    mask-image: linear-gradient(transparent, black 30%);
+  }
+  .intro { min-height: 0; max-width: none; padding: 24px 0 min(36vw, 205px); text-align: center }
+  .intro p { margin: auto; font-size: 16px }
+  .eyebrow { justify-content: center; font-size: 11px }
+  .eyebrow::before { display: none }
+  h1 { font-size: clamp(38px, 11.4vw, 55px); margin: 10px 0 12px }
+  .invitation { margin-top: -13px; padding: 19px }
+  .sub { font-size: 15px }
+  #prompt { font: 500 15px/1.38 Sans, system-ui, sans-serif; padding: 11px; margin: 12px 0 }
+  .control { display: grid; gap: 14px }
+  #copy { font-size: 17px; padding: 13px 22px }
+  .control p { font-size: 14px }
+  #status:not(:empty) { text-align: center; font-size: 15px }
+  .questions { display: block; padding: 28px 0 }
+  .questions > div:first-child { margin-bottom: 20px }
+  footer { font-size: 14px }
+}

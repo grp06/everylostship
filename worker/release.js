@@ -1,3 +1,4 @@
+import { reviewDonations } from './donate/review.js'
 // This entry point is deliberately restricted to the private rehearsal host.
 import app, { digest } from './index.js'
 import { readCookie } from './accounts.js'
@@ -89,7 +90,7 @@ async function route(req, env, u, s) {
     return error(401)
   }
   if (
-    ['/api/ops', '/api/ops/review', '/api/ops/volunteer'].includes(path) &&
+    ['/api/ops', '/api/ops/review', '/api/ops/volunteer', '/api/ops/donations'].includes(path) &&
     post &&
     env.LIMIT &&
     !(await env.LIMIT.limit({ key: 'operations:' + user.person })).success
@@ -102,6 +103,7 @@ async function route(req, env, u, s) {
       return error(429)
     env.READ_LIMIT_CHECKED = true
   }
+  if (path === '/api/ops/donations') return user?.role === 'operator' ? reviewDonations(req, env, user.person) : error(403)
   if (path === '/api/ops/volunteer') return user?.role === 'operator' ? inspect(req, env, user.person) : error(403)
   if (path === '/api/ops/review') return user?.role === 'operator' ? review(req, env, user.person) : error(403)
   if (path === '/api/ops' || path === '/ops' || path.startsWith('/ops.')) {

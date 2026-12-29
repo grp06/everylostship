@@ -1,3 +1,4 @@
+import { donate } from './donate/index.js'
 import { volunteer } from './volunteer/review.js'
 import { readingSources } from './volunteer/agent.js'
 import { campaign } from './campaign.js'
@@ -999,6 +1000,8 @@ export default {
           429,
         )
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
+      if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
+        return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
       if (u.pathname.startsWith('/api/volunteer/')) return await volunteer(req, env, u)
       if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
@@ -1057,8 +1060,10 @@ export default {
       if (!env.ASSETS) return data({ error: 'Service temporarily unavailable.' }, 503)
       const asset = new URL(u.origin)
       const readingRoom = ['/volunteer', '/volunteer/', '/volunteer/index.html'].includes(u.pathname)
+      const donationPage = ['/donate', '/donate/', '/donate/index.html'].includes(u.pathname)
       if (readingRoom) asset.pathname = '/volunteer/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
+      else if (donationPage) asset.pathname = '/donate/index.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
       const res = await env.ASSETS.fetch(asset.href, {
@@ -1081,6 +1086,7 @@ export default {
       h.set('Referrer-Policy', 'no-referrer')
       for (const [k, v] of Object.entries(atlasHeaders(u.pathname))) h.set(k, v)
       h.set('X-Content-Type-Options', 'nosniff')
+      if (donationPage) h.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
       if(researchPage) {
         h.set('Cache-Control','private, no-store, no-transform')
         h.set('X-Robots-Tag','noindex, follow')

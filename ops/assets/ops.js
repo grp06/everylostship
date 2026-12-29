@@ -396,3 +396,51 @@ async function queue(history, before = '', message = '') {
 }
 el('pending').onclick = () => queue(false)
 el('decided').onclick = () => queue(true)
+
+// Private, user-supplied text. Leave URLs inert and never load them automatically.
+const donationsURL = '/api/ops/donations'
+async function loadDonations() {
+  const status = el('donation-status')
+  status.textContent = 'Loading guest reports…'
+  const list = el('donation-list')
+  list.replaceChildren()
+  try {
+    const res = await fetch(donationsURL, { cache:'no-store', redirect:'error' })
+    if (!res.ok) throw Error()
+    const { items } = await res.json()
+    status.textContent = items.length ? 'Showing the oldest pending reports, up to 30.' : 'No reports awaiting review.'
+    for (const item of items) {
+      const box = make('section')
+      box.append(make('h3', (item.task?.name || 'Archived question') + ' · ' + item.day + ' · ' + item.outcome))
+      if (item.task) box.append(make('p', item.task.question))
+      box.append(make('p', item.summary))
+      if (item.url) box.append(make('p', item.locator), make('code', item.url))
+      const actions = make('div', undefined, 'row')
+      const result = make('p', '', 'muted')
+      for (const decision of ['retain', 'dismiss']) {
+        const button = make('button', decision === 'retain' ? 'Keep for follow-up' : 'Dismiss')
+        button.onclick = async () => {
+          if (!confirm(button.textContent + '? This private review is final.')) return
+          for (const control of actions.children) control.disabled = true
+          try {
+            const saved = await fetch(donationsURL, {
+              method:'POST', headers:{'Content-Type':'application/json'}, redirect:'error',
+              body: JSON.stringify({ id:item.id, decision }),
+            })
+            if (!saved.ok) throw Error()
+            box.remove()
+            if (!list.children.length) await loadDonations()
+          } catch {
+            result.textContent = 'Reload the queue to check whether the decision was saved.'
+          }
+        }
+        actions.append(button)
+      }
+      box.append(actions, result)
+      list.append(box)
+    }
+  } catch {
+    status.textContent = 'Could not load guest reports. Check operator access and try again.'
+  }
+}
+el('load-donations').onclick = loadDonations
