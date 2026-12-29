@@ -265,3 +265,23 @@ if (process.env.VERIFICATION_UI === '1') test('mobile and desktop filtering with
   assert.equal(await page.locator('li:visible').count(), 4)
   assert.deepEqual(errors, [])
 })
+
+test('a published contradiction stands on its own, with a read-only assignment preview', async (t) => {
+  const { env, db, get, queue } = setup(t)
+  const slug = 'malmi-1979-10ff53a41266'
+  const id = 'ship/' + slug + '/voyage'
+  env.CATALOG.db.prepare("INSERT INTO wrecks VALUES (?,'Malmi',1979,'Baltic Sea','Ship','malmi','{}')").run(slug)
+  const [question] = (await queue('?status=disputed&source=guest')).items
+  assert.equal(question.title, 'Where was Malmi bound?')
+  assert.equal(question.preview.href, '/api/donate/preview?target=' + id)
+  assert.match(question.detail, /different routes/)
+  assert.doesNotMatch(JSON.stringify(question), /Koverhar|Turku|awaits review/i)
+  assert.match(await (await get('/verify')).text(), /Preview assignment/)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+  donation(db, 'one', JSON.stringify({ id }))
+  const current = async () => (await queue('?q=malmi')).items
+  assert.equal((await current()).length, 1)
+  assert.match((await current())[0].detail, /lead awaits review/)
+  db.exec("UPDATE donation_runs SET reviewed='dismiss'")
+  assert.deepEqual(await current(), [question])
+})

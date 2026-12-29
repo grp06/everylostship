@@ -100,18 +100,35 @@ async function impact({ DB }) {
   return items.sort(compare).slice(0, 12)
 }
 
+// These conflicts are already documented in the published mission briefs.
+// Never infer disagreement from a private filing, a submission count or a keyword.
+const conflicts = new Map([
+  ['ship/malmi-1979-10ff53a41266/voyage',
+    'The loss list and the marine agency give different routes. Check a departure notice or cargo manifest.'],
+  ['ship/thistlemor-1909-9d812442a747/log',
+    'The inquiry and the hydrographic record give different survivor counts. Look for the rescue ship’s log.'],
+  ['ship/heathfield-1910-e840d1e83880/length',
+    'The launch notice and the inquiry give different lengths. Check which endpoints each surveyor used.'],
+])
+const preview = (id) => link('Preview assignment (JSON)', '/api/donate/preview?target=' + id)
+
 async function guest(env) {
   const items = []
-  for (const [id, state] of await shipStates(env)) {
+  const states = await shipStates(env)
+  for (const id of new Set([...conflicts.keys(), ...states.keys()])) {
+    const state = states.get(id)
     const [, slug, mission] = id.split('/')
     const task = featuredMission(slug, mission)
     if (!task || id !== 'ship/' + slug + '/' + mission || resolution(id)) continue
+    if (!state && (!env.CATALOG || !(await record(env, slug)))) continue
+    const conflict = conflicts.get(id)
     items.push({
-      source: 'guest', status: 'reported', title: task.question,
+      source: 'guest', status: conflict ? 'disputed' : 'reported', title: task.question,
       context: [task.name, task.year, task.region].join(' · '),
-      detail: (state === 'review' ? 'Under review.' : 'Awaiting review.') +
-        ' Look for an independent source and cite the page. A lead alone leaves the question open.',
+      detail: (conflict || 'Look for an independent source and cite the page.') +
+        (state === 'review' ? ' A lead is under review.' : state ? ' A lead awaits review.' : ''),
       action: link('Check with an agent', '/donate?target=' + id),
+      preview: preview(id),
       evidence: link('Ship history', '/wrecks/' + slug + (resolution('ship/' + slug + '/lead') ? '#discoveries' : '#study')),
     })
   }
@@ -134,6 +151,7 @@ async function guest(env) {
           ? 'The sources give different dates. Check the sequence of events in another account.'
           : 'Check the date independently. Save your report to see whether a public source check is available.',
         action: link('Check with an agent', '/donate?target=ship/' + slug),
+        preview: preview('ship/' + slug),
         evidence: link('Compare dated evidence', '/wrecks/' + slug + '#guest-evidence'),
       })
     }
@@ -222,7 +240,8 @@ function entry(item, filter) {
     <div class="origin"><strong>${states[status]}</strong><span>${sources[source]}</span></div>
     <div><h3>${esc(title)}</h3><p class="context">${esc(context)}</p><p>${esc(detail)}</p></div>
     <div class="actions"><a href="${esc(action.href)}">${esc(action.label)} →</a>
-      ${evidence ? `<a class="reference" href="${esc(evidence.href)}">${esc(evidence.label)}</a>` : ''}</div>
+      ${[evidence, item.preview].filter(Boolean).map(ref =>
+        `<a class="reference" href="${esc(ref.href)}">${esc(ref.label)}</a>`).join('')}</div>
   </li>`
 }
 
