@@ -1,0 +1,76 @@
+.ship-history {
+  margin-block: 34px;
+  border-block: 1px solid var(--ink);
+  padding-block: 26px;
+}
+.catalog .ship-history h2 {
+  margin: 0;
+}
+.ship-history p {
+  margin: 8px 0 16px;
+  font-size: 16px;
+  color: var(--soft);
+}
+.ship-history dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 16px 24px;
+  margin-block: 22px;
+}
+.ship-history dt {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.ship-history dd {
+  margin: 4px 0 0;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.ship-history dd::first-letter {
+  text-transform: uppercase;
+}
+.ship-history .history-lead {
+  border-left: 2px solid var(--rust);
+  padding-left: 16px;
+  color: var(--ink);
+}
+.catalog .ship-history h3 {
+  margin: 30px 0 0;
+  line-height: 1.15;
+}
+.ship-history ol {
+  padding: 0;
+  margin-block: 16px;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+.ship-history li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--rule);
+  padding: 16px 18px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 550;
+  text-wrap: pretty;
+  text-decoration: none;
+}
+.ship-history li a:hover {
+  text-decoration: underline;
+}
+.ship-history li span {
+  color: var(--rust);
+  font-size: 22px;
+}
+@media (max-width: 540px) {
+  .ship-history dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    font-size: 15px;
+  }
+  .ship-history li a {
+    padding: 14px 12px;
+  }
+}

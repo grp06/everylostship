@@ -236,6 +236,7 @@ async function deck() {
     hi,
     'Help piece together a ship’s history. Follow a lead yourself or send your agent to check the archives.',
   )
+  a(hi, 'Browse ship histories and agent tasks →', '/histories/', 'outline')
   filterBar(hi)
   const wrap = el('div', main, 'wrap index')
   const tabs = el('nav', wrap, 'sections')
@@ -342,7 +343,7 @@ function titleFor(r) {
     controls,
     'Copy link',
     async (x) => {
-      await navigator.clipboard.writeText(location.origin + r.record)
+      await navigator.clipboard.writeText(questionLink(r))
       x.replaceChildren('Link copied', icon('tick'))
       setTimeout(() => x.replaceChildren('Copy link', icon('chain')), 2200)
     },
@@ -848,6 +849,13 @@ function sources(parent, b, sources) {
     icon('arrow'),
   )
 }
+function questionLink(r) {
+  const mission = selectedMission(r)
+  return location.origin + (mission ? '/campaign/ship/' + r.brief.slug + '?mission=' + mission.id : r.record)
+}
+function selectedMission(r) {
+  return r.missions?.find(m => m.id === search.get('mission'))
+}
 function shipRecord(r) {
   const b = r.brief
   titleFor(r)
@@ -857,7 +865,15 @@ function shipRecord(r) {
   const issue = label(header, focusName(b.focus))
   issue.prepend(icon('quill', 18))
   act(header, 'Refresh', () => render(true), 'plain', 'repeat')
-  el('h2', article, 'question', readerQuestion(b))
+  const mission = selectedMission(r)
+  el('h2', article, 'question', mission?.question || readerQuestion(b))
+  if (mission) {
+    say(article, mission.method)
+    const box = el('div', article, 'actions')
+    act(box, 'Send my agent', () => setup(r), 'solid', 'arrow')
+    a(box, 'Ship history', '/wrecks/' + b.slug + '#history', 'text')
+    say(article, 'One 30-minute assignment using your agent plan. A blind verification may replace this lead if earlier research needs checking.', 'minor')
+  } else if (search.has('mission')) say(article, 'This task is unavailable. Showing the general research question.', 'warning')
   if (!r.disputed && b.focus === 'location') {
     for (const joint of r.joint || []) {
       if (joint.state !== 'corroborated') continue
@@ -899,7 +915,7 @@ function shipRecord(r) {
       )
     }
   }
-  say(article, r.next, 'next')
+  if (!mission || r.followUp) say(article, r.next, 'next')
   if (r.followUp)
     external(article, 'Check article at ' + new URL(r.followUp.url).hostname, r.followUp.url, 'text')
   for (const w of r.precautions)
@@ -945,7 +961,7 @@ function shipRecord(r) {
     'Copy question',
     async (btn) => {
       await navigator.clipboard.writeText(
-        [b.vessel, b.year, readerQuestion(b), r.next, location.origin + r.record].join('\n'),
+        [b.vessel, b.year, mission?.question || readerQuestion(b), mission?.method || r.next, questionLink(r)].join('\n'),
       )
       btn.textContent = 'Copied'
     },
@@ -1038,7 +1054,8 @@ function setup(r) {
       const b = r.brief
       label(p, 'One question · 30 minutes')
       el('h3', p, '', b.vessel + ' · ' + b.year)
-      say(p, readerQuestion(b))
+      const mission = selectedMission(r)
+      say(p, mission?.question || readerQuestion(b))
       if (m.sessions.some((v) => v.subject === r.id && !v.completed)) {
         say(
           p,
@@ -1088,6 +1105,7 @@ function setup(r) {
           const byHand = radiosList[1].checked
           const opts = {
             key: r.id,
+            ...(mission ? {mission: mission.id} : {}),
             share: share.checked,
             checkSources: !!third?.checked,
             limit: 1,

@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { historyFor } from '../worker/histories/store.js'
+import { renderHistory } from '../worker/histories/profile.js'
+
+test('history index has one entry per ship, with supported, distinct, public research questions', async () => {
+  const index = JSON.parse(readFileSync('public/histories/index.json'))
+  const cache = new Map()
+  const env = { localHistory(path) {
+    if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync('public' + path)))
+    return cache.get(path)
+  } }
+  const ships = new Set(), questions = new Set()
+  for (const [slug, name, date, region, ids, lead] of index) {
+    assert(!ships.has(slug))
+    ships.add(slug)
+    const h = await historyFor(env, slug)
+    assert.deepEqual([h.name, h.date, h.region, h.lead?.question ?? null], [name, date, region, lead])
+    assert.deepEqual(h.tasks.map(t => t.id), ids)
+    assert.equal(ids.length, new Set(ids).size)
+    assert.equal(!!date, ids.length > 0)
+    assert(Object.keys(h).every(k => ['name','date','region','kind','facts','scan','lead','tasks'].includes(k)))
+    const f = h.facts
+    assert(Object.keys(f).length > 0)
+    assert(Object.keys(f).every(k => ['events','weather','built','yard','route','tonnage','cargo'].includes(k)))
+    if (f.built && date) assert(f.built <= +date.slice(0,4))
+    if (f.route) assert(date && date < '1970' && f.route.length === 2)
+    if (h.scan) assert(h.scan.page > 0 && !('day' in h.scan))
+    if (ids.includes('identity')) assert(f.tonnage || f.built || f.yard)
+    if (ids.includes('voyage')) assert(f.route || f.cargo)
+    for (const {question, method} of h.tasks) {
+      assert(question.includes('?') && method && !questions.has(question), slug)
+      questions.add(question)
+    }
+  }
+  assert.equal([...cache.values()].reduce((n, shard) => n + Object.keys(shard).length, 0), ships.size)
+  assert.equal(ships.size, 15072)
+  assert.equal(questions.size, 32040)
+})
+
+test('profile links a sourced discrepancy to the corresponding campaign, and tolerates missing assets', async () => {
+  const slug = 'heathfield-1910-e840d1e83880'
+  const h = await historyFor({localHistory: path => JSON.parse(readFileSync('public' + path))}, slug)
+  const html = renderHistory(slug, h, String)
+  assert.match(html, /1875/)
+  assert.match(html, /1887/)
+  assert(html.includes('/campaign/ship/' + slug + '?mission=lead'))
+  assert(!html.includes('mission=identity'))
+  assert.equal(await historyFor({ASSETS: {fetch: () => new Response('Missing')}}, slug), undefined)
+})

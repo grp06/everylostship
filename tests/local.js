@@ -89,6 +89,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     if (['/volunteer', '/volunteer/'].includes(url.pathname)) url.pathname = '/volunteer/index.html'
     if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
+    if (['/histories', '/histories/'].includes(url.pathname)) url.pathname = '/histories/index.html'
+    if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)
     if (
@@ -113,6 +115,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           DOCUMENT_INDEX,
           PACKED,
           WORLD_INDEX: !!world,
+          localHistory: async (file) => {
+            if (!/^\/histories\/data\/[a-f0-9]{2}\.json$/.test(file)) throw Error('Invalid history file')
+            return JSON.parse(await readFile('public' + file, 'utf8'))
+          },
           localGuide: process.env.GUIDE_DIR
             ? async (name) => {
                 if (!/^(sources|[a-f0-9]{2})$/.test(name)) throw Error('Invalid guide file')

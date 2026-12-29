@@ -1058,6 +1058,7 @@ export default {
       const asset = new URL(u.origin)
       const readingRoom = ['/volunteer', '/volunteer/', '/volunteer/index.html'].includes(u.pathname)
       if (readingRoom) asset.pathname = '/volunteer/index.html'
+      else if (['/histories', '/histories/'].includes(u.pathname)) asset.pathname = '/histories/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'

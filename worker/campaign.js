@@ -1,3 +1,4 @@
+import { historyFor } from './histories/store.js'
 import { recheck, revisitDue } from './campaign-check.js'
 import { sanctuaryReceipt } from './campaign-lakes.js'
 import { library, questionID, keyBySlug, fromLibrary, priorityDeck, link } from './campaign-index.js'
@@ -31,7 +32,7 @@ const conditions =
   'Broad incident areas from the words of a historical account only. No precise wreck sites. Keep disagreements visible and separate.'
 export async function start(ctx) {
   const { one, b, person, env, digest, uuid, q, data, check } = ctx
-  allowed(ctx, ['key', 'slug', 'area', 'share', 'blind', 'checkSources', 'minutes', 'limit'])
+  allowed(ctx, ['key', 'slug', 'mission', 'area', 'share', 'blind', 'checkSources', 'minutes', 'limit'])
   const { share = false, blind = false, checkSources = false, minutes = 30, limit = 2 } = b
   check(
     typeof share === 'boolean' &&
@@ -52,8 +53,15 @@ export async function start(ctx) {
     specificity,
   )
   const key = b.slug !== undefined ? await keyBySlug(ctx, b.slug) : b.key
-  if (key !== undefined) await fromLibrary(ctx, key)
-  else await priorityDeck(ctx, b.area)
+  const ship = key !== undefined ? await fromLibrary(ctx, key) : null
+  if (!ship) await priorityDeck(ctx, b.area)
+  let intended = key ? 'specific' : b.area ? 'region' : 'priority'
+  if (b.mission !== undefined) {
+    check(ship && !blind && typeof b.mission === 'string', 'Choose one named ship and an informed search.')
+    const history = await historyFor(env, ship.slug)
+    check(history?.tasks.some(t => t.id === b.mission), 'This ship does not have that research task.')
+    intended = 'history/' + b.mission
+  }
   const id = uuid(),
     token = 'els_a_' + uuid(),
     now = Date.now(),
@@ -83,7 +91,7 @@ export async function start(ctx) {
       `INSERT INTO campaign_scopes SELECT id,?,?,?,?,? FROM runs WHERE id=?`,
       key ?? null,
       b.area || null,
-      key ? 'specific' : b.area ? 'region' : 'priority',
+      intended,
       +blind,
       +checkSources,
       id,
@@ -342,7 +350,7 @@ async function next(ctx) {
   check(scope, 'Campaign expired.', 409)
   const now = Date.now()
   const existing = await one(active, r.id)
-  if (existing?.expires > now) return briefForTask(ctx, existing)
+  if (existing?.expires > now) return briefForTask(ctx, existing, scope.intended)
   if (existing)
     await ctx.run(
       "UPDATE coast_tasks SET finished=?,outcome='expired' WHERE id=? AND finished IS NULL",
@@ -378,11 +386,11 @@ async function next(ctx) {
         } catch {
           // Retry on a later assignment without blocking the reader.
         }
-        return briefForTask(ctx, task)
+        return briefForTask(ctx, task, scope.intended)
       }
     }
     const repeat = await one(active, r.id)
-    if (repeat) return briefForTask(ctx, repeat)
+    if (repeat) return briefForTask(ctx, repeat, scope.intended)
     if (scope.subject || remaining.length <= take) break
   }
   return data({
@@ -402,7 +410,10 @@ export async function campaign(ctx) {
       check([...query].length === 1, 'Choose a single question or ship.')
       const key = query.has('slug') ? await keyBySlug(ctx, query.get('slug')) : query.get('key')
       const brief = await loadBrief(ctx, key)
-      return data(await overview(ctx, brief))
+      const record = await overview(ctx, brief)
+      const history = await historyFor(ctx.env, brief.slug)
+      if (history?.tasks.length) record.missions = history.tasks
+      return data(record)
     }
     if (path === '/api/campaign/citations') return citationPage(ctx)
     if (path === '/api/campaign/recent') return recent(ctx)
