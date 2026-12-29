@@ -1052,16 +1052,12 @@ export default {
       const researchPage = /^\/campaign(?:\/(?:ship\/)?[a-z0-9][a-z0-9-]{0,124})?\/?$/.test(u.pathname)
       if (u.pathname.startsWith('/campaign/')&&!researchPage)
         return new Response('Unknown question.',{status:404})
-      const origin = new URL(env.ASSETS ? u.origin : env.FRONTEND)
-      origin.pathname = researchPage ? (env.ASSETS ? '/campaign.html':'/campaign') :
-        env.ASSETS && !u.pathname.includes('.')
-          ? u.pathname === '/'
-            ? '/index.html'
-            : u.pathname + '.html'
-          : u.pathname
-      if(researchPage) origin.search=''
-      const serve = env.ASSETS ? env.ASSETS.fetch.bind(env.ASSETS) : fetch
-      const res = await serve(env.ASSETS ? origin.href : origin, {
+      if (!env.ASSETS) return data({ error: 'Service temporarily unavailable.' }, 503)
+      const asset = new URL(u.origin)
+      if (researchPage) asset.pathname = '/campaign.html'
+      else if (u.pathname === '/') asset.pathname = '/index.html'
+      else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
+      const res = await env.ASSETS.fetch(asset.href, {
         method: req.method,
         redirect: 'manual',
         headers: { Accept: req.headers.get('Accept') || '*/*' },

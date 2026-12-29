@@ -55,7 +55,7 @@ async function geography(id, signal) {
       coast = data.subarray(split + 1)
     } catch (error) {
       if (signal.aborted) throw error
-      // Older static hosts can still serve the original worldwide files.
+      // Use the worldwide files if a regional chart is unavailable.
       return geography(null, signal)
     }
   } else {

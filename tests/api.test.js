@@ -390,14 +390,17 @@ test('when GitHub limits API requests, a verified proof still requires a matchin
   assert.equal((await call('github', p.key, { gist })).github, login)
 })
 
-test('both public hosts serve the site and API without redirects', async (t) => {
-  const env = { DB: database(), FRONTEND: 'https://everylostship.vercel.app' }
-  t.mock.method(globalThis, 'fetch', async (url) => new Response(url.href))
+test('both public hosts serve the site and API without redirects', async () => {
+  const env = { DB: database(), ASSETS: { fetch: (url) => new Response(url) } }
   for (const origin of ['https://everylostship.com', 'https://www.everylostship.com']) {
-    for (const resource of ['/', '/join.txt']) {
+    for (const [resource, asset] of [
+      ['/', '/index.html'],
+      ['/atlas?lat=20', '/atlas.html'],
+      ['/join.txt', '/join.txt'],
+    ]) {
       const page = await worker.fetch(new Request(origin + resource), env)
       assert.equal(page.status, 200)
-      assert.equal(await page.text(), env.FRONTEND + resource)
+      assert.equal(await page.text(), origin + asset)
     }
     const board = await worker.fetch(new Request(origin + '/api/board'), env)
     assert.equal(board.status, 200)

@@ -1,4 +1,4 @@
-import { api, owner, copyText, domain, date, html, agentPrompt, impact } from './account.js?v=4'
+import { api, owner, copyText, date, html, agentPrompt, impact } from './account.js?v=4'
 import { cases, missions, fields, studies } from './cases.js?v=7'
 import { regions } from './contribution-data.js?v=2'
 
@@ -11,7 +11,6 @@ let board,
   opening = 0,
   running = false
 const active = (r) => !r.stopped && r.expires > Date.now()
-if (location.hostname.endsWith('.vercel.app')) location.replace(domain + '/' + location.hash)
 function show(label, body) {
   $('kind').textContent = label
   $('body').innerHTML = body
