@@ -66,3 +66,12 @@ export async function reviewDonations(req, env, actor) {
   if (!result.meta.changes) return fail(409, 'This receipt is no longer awaiting review.')
   return send({ id, decision })
 }
+
+// Only for an authenticated owner or the originating tab. A review decision
+// describes this report. Publication is a separate decision about the question.
+export function reviewUpdate(task, reviewed) {
+  if (task.startsWith('impact/') || task.startsWith('private/')) return
+  if (reviewed === 'retain') return 'Kept for further research'
+  if (reviewed === 'dismiss') return 'Reviewed and set aside'
+  return 'Awaiting review'
+}

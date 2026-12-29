@@ -13,9 +13,11 @@ export function discoveryHistory(discovery, esc, ext, more) {
   const steps = discovery.evidence.map(({ title, text, url, locator }) =>
     `<li><h3>${esc(title)}</h3><p>${esc(text)}</p>${ext(url, locator)}</li>`,
   )
-  const next = discovery.followups.map(({ id, question }) =>
-    more('/donate?target=ship/' + slug + '/' + id, question),
-  )
+  const next = discovery.followups.map(({ id, question, state }) => {
+    const status = state === 'review' ? 'Under review' : 'Awaiting review'
+    const text = state ? question + ' · ' + status + '. Check independently' : question
+    return more('/donate?target=ship/' + slug + '/' + id, text)
+  })
   return `<section class="discovery" id="discoveries" aria-labelledby="discovery-title">
     <div class="eyebrow">Resolved · ${esc(question)}</div>
     <h2 id="discovery-title">${esc(discovery.answer)}</h2>

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { missions } from '../worker/histories/tasks.js'
+import { featuredMission } from '../worker/discovery/state.js'
 import { shipTarget } from '../worker/donate/ships.js'
 import { catalog } from '../worker/catalog.js'
 import { database } from './local.js'
@@ -18,10 +20,36 @@ test('an explicit ship mission preserves the exact question, source and extended
   assert.match(task.context, /19 September 1887/)
   assert.equal(extended, null)
   const voyage = await shipTarget(history, malmi, 'voyage')
-  assert.match(voyage.task.question, /Which ports did MALMI .* cargo of coke/)
+  assert.equal(voyage.task.question, 'Where was Malmi bound?')
+  assert.match(voyage.task.context, /motor vessel.*1979-12-06.*Gdańsk to Koverhar with coke.*Gdynia to Turku with coal/)
   assert.match(voyage.task.method, /outward clearances/)
   assert.equal(voyage.task.source, 'https://archive.org/download/HECCR1890/1979.pdf#page=53')
+  assert.equal(voyage.sources[0][1], voyage.task.source)
+  assert.match(voyage.sources[1][1], /^https:\/\/www\.havochvatten\.se\/.+malmi\.html$/)
+  assert.equal(voyage.task.sources, undefined)
   assert.equal(voyage.extended, '/campaign/ship/' + malmi + '?mission=voyage')
+})
+
+test('featured titles and clues carry over from the homepage into each new assignment', async () => {
+  for (const [slug, id] of [[malmi, 'voyage'], ['thistlemor-1909-9d812442a747', 'lead'], [heathfield, 'length']]) {
+    const { question, detail } = featuredMission(slug, id)
+    const { task } = await shipTarget(history, slug, id)
+    assert.equal(task.question, question)
+    assert(task.context.includes(detail))
+  }
+})
+
+test('voyage questions treat reported routes and cargo as clues and preserve date precision', () => {
+  for (const [date, when, facts, clue] of [
+    ['1910', 'in 1910', { cargo: 'ballast' }, /ballast/],
+    ['1910-07', 'in July 1910', { route: ['Cork', 'Cardiff'] }, /Cork to Cardiff/],
+    ['1910-07-15', 'around 15 July 1910', { route: ['Cork', 'Cardiff'], cargo: 'coal' }, /Cork to Cardiff.*coal/],
+  ]) {
+    const task = missions({ name: 'Example', date, facts }).find(t => t.id === 'voyage')
+    assert.equal(task.question, 'Where was Example bound ' + when + '?')
+    assert.match(task.method, clue)
+    assert.match(task.method, /verify/)
+  }
 })
 
 test('a catalog guest receives the published question, including evidence from possible matches', async (t) => {

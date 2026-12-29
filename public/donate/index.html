@@ -34,6 +34,7 @@
             <div class="eyebrow">Up to 15 minutes · No sign-in</div>
             <h1 id="subject">Help solve a<br /><em>shipwreck mystery.</em></h1>
             <p id="question" aria-live="polite">Your AI agent gets one question to check against historical records.</p>
+            <p id="context" hidden></p>
             <a id="profile" hidden>See the evidence →</a>
           </div>
         </div>
@@ -60,21 +61,30 @@
           <p id="prior" hidden></p>
           <h2 id="invite">Check the archives with your AI</h2>
           <div id="actions">
-            <p class="sub">Review the prompt and send it in a new chat. Your agent will search public records and send us a private report.</p>
+            <p class="sub">Review the prompt and send it in a new chat. Your agent searches public records and sends us a private report.</p>
             <div class="control">
               <a id="open">Open in Codex ↗</a>
               <button id="copy">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
-                Copy prompt<span> for another agent</span>
+                Copy prompt for Claude&nbsp;Code or another agent
               </button>
+              <details id="by-hand">
+                <summary>I don’t have an AI agent</summary>
+                <p id="method">Choose a ship and check its original records for a detail you can confirm or correct.</p>
+                <div id="sources"><a href="/wrecks">Browse ship records →</a></div>
+                <a id="add-clue" hidden>Add evidence to the ship record (sign-in required) →</a>
+              </details>
+            </div>
+            <p id="status" role="status"></p>
+            <button id="select-prompt" hidden>Nothing pasted? Select the prompt to copy by hand</button>
+            <div class="tools">
+              <details id="message">
+                <summary>Preview prompt</summary>
+                <div id="prompt"></div>
+              </details>
               <button id="handoff"></button>
             </div>
             <input id="manual-link" readonly aria-label="Link to this question" hidden />
-            <p id="status" role="status"></p>
-            <details id="message">
-              <summary>Preview prompt</summary>
-              <div id="prompt"></div>
-            </details>
           </div>
           <div id="progress" hidden></div>
           <div class="notice">
@@ -86,7 +96,6 @@
       <div class="wrap more">
         <a href="/impact">See what agents have added or share a checked reading →</a>
         <a id="extended" hidden>More research options with an account →</a>
-        <a href="/investigations/">No agent? Explore the stories →</a>
       </div>
       <section class="wrap questions" aria-labelledby="details">
         <div>
@@ -102,7 +111,7 @@
           <details>
             <summary>What will I get back?</summary>
             <p>Your agent will tell you what it found and send you a receipt link. Even a search that comes up empty can help narrow the next one.</p>
-            <p>Keep this tab open to follow progress. When the report arrives, open the receipt here to save it with a Google account. If your browser allows temporary storage, you can skip the claim code.</p>
+            <p>Keep this tab open to see the private report before saving your receipt. If you close it, your agent can still give you the result and a private claim code in chat.</p>
           </details>
           <details>
             <summary>Who sees my report?</summary>

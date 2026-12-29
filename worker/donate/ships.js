@@ -43,12 +43,13 @@ export async function shipTarget(env, slug, mission) {
         year: Number(date.slice(0, 4)),
         question: task.question,
         method: task.method,
-        context: [kind, region, 'Catalog date: ' + date, lead?.text || study?.summary]
+        context: [kind, region, 'Catalog date: ' + date, task.context, lead?.text || (!task.context && study?.summary)]
           .filter(Boolean)
           .join(' · '),
         source,
         profile,
       },
+      ...(task.context && study?.links && { sources: study.links }),
       extended: '/campaign/ship/' + slug + '?mission=' + task.id,
     }
   }

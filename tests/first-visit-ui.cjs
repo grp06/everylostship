@@ -34,15 +34,17 @@ async function test() {
     browser = await chromium.launch({
       executablePath: process.env.TEST_BROWSER || (existsSync(chrome) ? chrome : undefined),
     })
+    const slug = 'malmi-1979-10ff53a41266'
+    const featured = 'ship/' + slug + '/voyage'
     const errors = []
-    let reportViews = 0
+    const reportRequests = []
     async function visit(width) {
       const page = await browser.newPage({ viewport: { width, height: 844 } })
       page.setDefaultTimeout(8000)
       page.on('pageerror', (error) => errors.push(error.message))
       await page.route('**/*', (route) => {
         const url = new URL(route.request().url())
-        if (url.href === api + 'result') reportViews++
+        if (url.href === api + 'result') reportRequests.push(route.request())
         if (url.origin === origin && !/^\/api\/donate\/(start|file)$/.test(url.pathname)) return route.continue()
         errors.push('Unexpected request ' + url.pathname)
         return route.abort()
@@ -64,6 +66,19 @@ async function test() {
       const { task, extended } = await preview.json()
       assert.equal(task.id, target)
       const action = page.locator(launch ? '#open' : '#copy')
+      if (target === featured) {
+        assert.equal(task.question, 'Where was Malmi bound?')
+        const manual = page.getByText('I don’t have an AI agent', { exact: true })
+        await manual.click()
+        assert.match(await page.innerText('#context'), /Gdańsk.*Koverhar.*coke.*Gdynia.*Turku.*coal/i)
+        const sources = page.locator('#sources a')
+        assert.equal(await sources.first().getAttribute('href'), task.source)
+        assert.equal(new URL(await sources.nth(1).getAttribute('href')).hostname, 'www.havochvatten.se')
+        const link = new URL(await page.locator('#add-clue').getAttribute('href'), origin)
+        assert.equal(link.pathname, '/contribute')
+        assert.equal(link.searchParams.get('ship'), 'w:' + slug)
+        await manual.click()
+      }
       if (launch) {
         // Exercise the real click handler, never invoke an external application.
         await action.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }))
@@ -111,45 +126,42 @@ async function test() {
       await page.reload()
       await page.locator('#progress[data-state="active"]').waitFor()
       await timer.waitFor()
+      const before = reportRequests.length
       const { receipt, claimCode } = await agent('file', report, key)
       const url = new URL(receipt)
       assert.equal(url.origin, origin)
       assert.equal(url.search + url.hash, '')
       assert.match(url.pathname, /^\/donate\/receipt\/[a-f0-9]{32}$/)
       const id = url.pathname.split('/').at(-1)
-      const link = page.locator('#progress[data-state="filed"] a[href*="/donate/receipt/"]')
-      await link.waitFor({ timeout: 16000 })
-      assert(await timer.isHidden())
-      assert.equal(await link.evaluate((a) => a.href), receipt)
+      // No "View receipt" or "View private report" click in the original tab.
+      await page.waitForURL(receipt, { timeout: 16000 })
       const secret = await page.evaluate((id) => sessionStorage.getItem('els-save:' + id), id)
       assert(/^[0-9a-f]{64}$/.test(secret), 'This tab should be able to save the receipt')
       const privateValues = [
-        key, claimCode, request.ticket, secret, report.summary, report.url, report.locator,
+        key, claimCode, request.ticket, secret, report.summary, report.url, report.locator, 'Awaiting review',
       ].filter(Boolean)
       function checkPrivate(text) {
         for (const value of privateValues) assert(!text.includes(value), 'Guest data leaked')
       }
-      checkPrivate(await page.locator('#progress').innerText())
-      const before = reportViews
-      await link.click()
-      await page.waitForURL(receipt)
       assert.equal(await page.locator('.question').innerText(), task.question)
       await page.locator('#thanks').waitFor()
       assert(await page.locator('#claim-code').isDisabled())
       // The receipt must remain safe to share, even after the private report was viewed.
       const reveal = page.locator('#show-report')
-      await reveal.waitFor()
-      assert.equal(reportViews, before)
-      checkPrivate(await page.content())
-      const [result] = await Promise.all([page.waitForResponse(api + 'result'), reveal.click()])
-      assert.equal(result.status(), 200)
-      const body = result.request().postDataJSON()
-      assert(body.id === id && body.secret === secret)
-      assert(!result.request().headers().cookie && !result.request().headers().referer)
       const panel = page.locator('#private-report')
       await panel.getByText(/Unverified agent notes/).waitFor()
+      assert.equal(await reveal.getAttribute('aria-expanded'), 'true')
+      assert.equal(reportRequests.length, before + 1)
+      const requestForReport = reportRequests[before]
+      assert.equal((await requestForReport.response()).status(), 200)
+      const body = requestForReport.postDataJSON()
+      assert(body.id === id && body.secret === secret)
+      const headers = await requestForReport.allHeaders()
+      assert(!headers.cookie && !headers.referer)
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       const text = await panel.innerText()
       assert(text.includes(report.summary))
+      assert(text.includes('Awaiting review'))
       if (report.outcome === 'lead') {
         assert(text.includes(report.locator) && text.includes(report.url))
         assert.equal(await panel.locator('a').count(), 0)
@@ -169,25 +181,27 @@ async function test() {
       assert(await other.locator('#thanks').isHidden())
       assert(await other.locator('#claim-code').isEnabled())
       assert(await other.locator('#show-report').isHidden())
-      assert.equal(reportViews, before + 1)
+      assert.equal(reportRequests.length, before + 1)
       checkPrivate(await other.content())
       await other.close()
     }
 
     const desktop = await visit(1366)
     await desktop.goto(origin)
-    const slug = 'malmi-1979-10ff53a41266'
-    const featured = 'ship/' + slug + '/voyage'
     const lead = await handoff(
       desktop, 'a[href="/donate?target=' + featured + '"]', featured, '/research/' + featured, true,
     )
-    assert.match(lead.task.question, /Malmi/i)
     await complete(desktop, lead, {
       outcome: 'lead',
       summary: 'A private test clipping records a departure. The destination still needs checking.',
-      url: 'https://archive.org/details/guest-test-fixture',
+      url: 'https://www.nb.no/items/f2d4e496ea7a3c7fa87f1037d7eb5fc8?page=1',
       locator: 'Private test page 5',
     })
+    await desktop.locator('.continue-ship a[href*="' + slug + '"]').click()
+    assert(await desktop.locator('.ship-missions input[value="incident"]').isChecked())
+    assert.match(await desktop.innerText('.ship-missions .mission-status'), /awaiting review/i)
+    assert(!(await desktop.content()).includes('private test clipping'))
+
     // An unreviewed lead pauses the featured question. It doesn't publish an answer.
     await desktop.goto(origin)
     await desktop.locator('.assist > a[href="/donate?target=ship/thistlemor-1909-9d812442a747/lead"]').waitFor()
@@ -199,13 +213,15 @@ async function test() {
     const phone = await visit(390)
     await phone.goto(origin + '/wrecks/' + slug)
     const choice = phone.locator('.ship-missions input[name="mission"][value="voyage"]')
+    assert(!(await choice.isChecked()))
     await choice.check()
     const selected = phone.locator('#' + (await choice.getAttribute('aria-describedby')))
     await selected.waitFor({ state: 'visible' })
-    const question = await selected.innerText()
+    assert.match(await selected.innerText(), /Evidence submitted/i)
+    assert((await selected.innerText()).includes(lead.task.question))
+    assert.match(await phone.innerText('.ship-missions button'), /independently/i)
     const voyage = await handoff(phone, '.ship-missions button', featured, '/research/' + featured)
     assert.match(await phone.innerText('#prior'), /independent source/i)
-    assert.equal(voyage.task.question, question.trim())
     assert.equal(voyage.task.question, lead.task.question)
     await complete(phone, voyage, {
       outcome: 'unresolved',

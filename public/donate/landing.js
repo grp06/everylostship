@@ -4,6 +4,7 @@ const byId = (id) => document.getElementById(id)
 const prompt = byId('prompt')
 const copy = byId('copy')
 const status = byId('status')
+const selectPrompt = byId('select-prompt')
 const mine = byId('mine')
 const entries = byId('entries')
 const receipts = byId('receipts')
@@ -36,6 +37,8 @@ const extended = byId('extended')
 const handoff = byId('handoff')
 const manual = byId('manual-link')
 let shareURL, watchProgress
+
+const reviewLabel = state => state === 'review' ? 'Under review' : 'Awaiting review'
 
 function invitation(task) {
   if (!task) return 'Help me investigate one open question about a shipwreck.'
@@ -84,20 +87,43 @@ async function preview() {
         for (const item of discovery.followups) {
           const link = document.createElement('a')
           link.href = '/donate?target=ship/' + discovery.slug + '/' + item.id
-          link.textContent = item.question + ' →'
+          link.textContent = item.question + (item.state === 'evidence' || item.state === 'review'
+            ? ' · ' + reviewLabel(item.state) + ' · Check independently →'
+            : ' →')
           panel.append(link)
         }
         panel.hidden = false
         return
       }
+      if (discovery?.detail) {
+        byId('context').textContent = discovery.detail
+        byId('context').hidden = false
+      }
       if (discovery?.state === 'evidence' || discovery?.state === 'review') {
-        byId('prior').textContent = 'A lead is awaiting verification. Look for an independent source.'
+        byId('prior').textContent = reviewLabel(discovery.state) + ' · Someone sent a lead. Look for an independent source.'
         byId('prior').hidden = false
       }
       if (task.profile) {
         profile.href = task.profile
         profile.textContent = task.id.startsWith('ship/') ? 'View ship record →'
           : task.id.startsWith('story/') ? 'Read the story →' : 'View on map →'
+      }
+      byId('method').textContent = task.method
+      const sources = byId('sources')
+      sources.replaceChildren()
+      for (const [label, url] of data.sources || [['Open the starting source', task.source]]) {
+        if (!url?.startsWith('https://')) continue
+        const link = document.createElement('a')
+        link.href = url
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        link.textContent = label + ' ↗'
+        sources.append(link)
+      }
+      if (task.id.startsWith('ship/')) {
+        const add = byId('add-clue')
+        add.href = '/contribute?ship=' + encodeURIComponent('w:' + task.slug)
+        add.hidden = false
       }
       if (data.extended) extended.href = data.extended
     } else {
@@ -130,21 +156,26 @@ async function preview() {
 byId('retry').onclick = preview
 preview()
 
+// Some browsers report success even when the next paste is empty. Offer the
+// same fallback without asking for permission to read the donor’s clipboard.
+function highlightPrompt() {
+  byId('message').open = true
+  prompt.scrollIntoView({ block: 'nearest' })
+  window.getSelection()?.selectAllChildren(prompt)
+  status.textContent = 'Copy the highlighted text, then paste it into a new chat with your agent.'
+  selectPrompt.hidden = true
+}
+
+selectPrompt.onclick = highlightPrompt
 copy.onclick = async () => {
   manual.hidden = true
   try {
     await navigator.clipboard.writeText(prompt.textContent)
     status.textContent = 'Copied. Paste into a new chat with your agent, review the prompt and send it.'
+    selectPrompt.hidden = false
     count('copy')
   } catch {
-    byId('message').open = true
-    prompt.scrollIntoView({ block: 'nearest' })
-    const range = document.createRange()
-    range.selectNodeContents(prompt)
-    const selection = window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    status.textContent = 'Copy the highlighted text, then paste it into a new chat with your agent.'
+    highlightPrompt()
   }
   watchProgress()
 }
@@ -152,11 +183,13 @@ prompt.oncopy = () => watchProgress()
 
 byId('open').onclick = () => {
   manual.hidden = true
+  selectPrompt.hidden = true
   status.textContent = 'Review and send the prompt in the desktop app. If nothing opens, use Copy prompt.'
   count('handoff')
   watchProgress()
 }
 handoff.onclick = async () => {
+  selectPrompt.hidden = true
   status.textContent = ''
   manual.hidden = true
   if (navigator.share) {

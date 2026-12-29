@@ -164,6 +164,37 @@ test('invalid URLs, malformed evidence and out-of-scope fields leave the grant a
   assert.equal((await r.json()).outcome, 'unresolved')
 })
 
+test('Norwegian newspaper item IDs are allowed only in public library permalinks', async (t) => {
+  const { file, start, db } = setup(t)
+  const id = 'f2d4e496ea7a3c7fa87f1037d7eb5fc8'
+  const item = 'https://www.nb.no/items/' + id
+  const { key } = await start()
+  for (const url of [
+    'https://www.nb.no.other.org/items/' + id,
+    'https://www.nb.no/profile/' + id,
+    'https://www.nb.no/items/' + key,
+    item + id,
+    item + '/private',
+    item + '#' + id,
+    item + '?page=1&ticket=' + id,
+    item + '?page=' + id,
+    item + '?page=1%26ticket%3D' + id,
+    item + '?access_token=private',
+    'https://www.nb.no/items/document?ticket=' + id,
+  ]) await rejected(file(key, { ...lead, url }))
+  await rejected(file(key, { ...lead, locator: id }))
+  const urls = [
+    item + '?page=1',
+    'https://www.nb.no/items/8fa6b444cf0e7b9ad23c7b7ad80453a9?page=10',
+    'https://www.nb.no/items/URN:NBN:no-nb_digavis_arbeiderbladetoslo_null_null_19791208_null_285_1?page=1',
+  ]
+  for (const [i, url] of urls.entries()) {
+    const response = await file(i ? (await start()).key : key, { ...lead, url })
+    assert.equal(response.status, 201, url)
+    assert.equal(db.prepare('SELECT count(*) AS n FROM donation_runs WHERE url=?').get(url).n, 1)
+  }
+})
+
 test('absent, invalid and expired credentials never save an outcome', async (t) => {
   const { db, post, start, file } = setup(t)
   const { key } = await start()
@@ -345,7 +376,7 @@ test('a filed report is visible only to the originating tab, without saving it o
     assert.equal(response.status, 200)
     assert.match(response.headers.get('cache-control'), /private, no-store/)
     assert.equal(response.headers.get('referrer-policy'), 'no-referrer')
-    assert.deepEqual(await response.json(), { url: null, locator: null, ...report })
+    assert.deepEqual(await response.json(), { url: null, locator: null, ...report, update: 'Awaiting review' })
     assert.deepEqual(await progress(ticket), { state: 'filed', receipt, outcome: report.outcome })
     assert.equal(await (await get(receipt)).text(), publicPage)
     assert(!publicPage.includes(report.summary))
@@ -526,6 +557,15 @@ test('an older receipt preserves the actual assignment when the question is late
   assert.equal(receipt.status, 200)
   const html = await receipt.text()
   assert(html.includes(archived.question))
+  assert.match(html, /Question answered/)
+  assert.match(html, /19 September 1887/)
+  assert(html.includes('/wrecks/' + slug + '#discoveries'))
+  assert(html.includes('ship/' + slug + '/length'))
+  const length = await finish()
+  db.prepare('UPDATE donation_runs SET task=? WHERE id=?').run(JSON.stringify({ ...archived, id: 'ship/' + slug + '/length' }), length.id)
+  const updated = await (await get(origin + '/donate/receipt/' + id)).text()
+  assert(!updated.includes('ship/' + slug + '/length'))
+  assert(updated.includes('ship/' + slug + '/registry'))
   for (const value of [lead.url, lead.summary, lead.locator]) assert(!html.includes(value))
 })
 
@@ -574,4 +614,27 @@ test('research links reject invalid targets, ambiguous tickets and incomplete in
   env.LIMIT = { limit: async () => ({ success: false }) }
   assert.equal((await get(path + 'one')).status, 429)
   assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+})
+
+test('only the original tab and the saved receipt owner see private review decisions', async (t) => {
+  const { env, get, post, start, file, account } = setup(t)
+  const owner = await account(19)
+  for (const [decision, update] of [['retain', 'Kept for further research'], ['dismiss', 'Reviewed and set aside']]) {
+    const { ticket, secret } = browserTicket()
+    const { key } = await start({ ticket, target: 'story/gale/0' })
+    const { receipt } = await (await file(key)).json()
+    const id = new URL(receipt).pathname.split('/').at(-1)
+    const publicPage = await (await get(receipt)).text()
+    const req = request('/api/ops/donations', {}, { id, decision })
+    assert.equal((await reviewDonations(req, env, 'operator')).status, 200)
+    const read = () => post('result', { id, secret }, { origin })
+    assert.deepEqual(await (await read()).json(), { ...lead, update })
+    assert.equal((await post('claim', { id, secret }, owner)).status, 200)
+    assert.equal((await read()).status, 403)
+    const { receipts } = await (await post('mine', {}, owner)).json()
+    assert.equal(receipts.find(item => item.id === id).impact, update)
+    assert(!JSON.stringify(receipts).includes(lead.summary))
+    assert.equal(await (await get(receipt)).text(), publicPage)
+    assert(!publicPage.includes(update))
+  }
 })

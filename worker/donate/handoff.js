@@ -1,3 +1,4 @@
+import { reviewUpdate } from './review.js'
 import { impactPool } from '../impact/questions.js'
 import { resolveTarget } from './resolve.js'
 import { resolution } from '../discovery/state.js'
@@ -32,11 +33,12 @@ export async function privateResult(b, t, helpers) {
   const { one, check, data } = helpers
   await verifyTab(b, helpers)
   const row = await one(
-    'SELECT outcome,summary,url,locator FROM donation_runs WHERE id=? AND submitted IS NOT NULL AND owner IS NULL AND claim_until>?',
+    'SELECT outcome,summary,url,locator,task,reviewed FROM donation_runs WHERE id=? AND submitted IS NOT NULL AND owner IS NULL AND claim_until>?',
     b.id, t,
   )
   check(row, 'This report is unavailable. Check your agent chat.', 403)
-  return data(row)
+  const { task, reviewed, ...report } = row
+  return data({ ...report, update: reviewUpdate(task, reviewed) })
 }
 
 export async function saveHere(b, owner, t, helpers) {

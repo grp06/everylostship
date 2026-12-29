@@ -135,6 +135,9 @@ async function test() {
     const ticket = link.searchParams.get('t')
     assert(!/Bearer|claimCode/i.test(prompt))
     assert.equal(await desktop.locator('#prompt').textContent(), prompt)
+    // An agent may see an empty clipboard even after writeText appeared to succeed.
+    await desktop.locator('#select-prompt').click()
+    assert.equal(await desktop.evaluate(() => getSelection().toString()), prompt)
     assert(await desktop.locator('#open').isVisible())
     // The desktop shortcut only prefills a chat. Never launch the external app in tests.
     assert.equal(
@@ -151,6 +154,9 @@ async function test() {
     assert(instructions.includes(ticket))
     assert(instructions.includes('/api/donate/start') && instructions.includes('/api/donate/file'))
     const { key, task } = await post('start', { ticket })
+    // A completion must not interrupt a donor currently looking through their receipts.
+    await desktop.locator('#receipts').click()
+    await desktop.locator('#mine[open]').waitFor()
     const lead = { outcome: 'lead', url: 'https://archive.org/details/test', locator: 'Page 12', summary }
     const { receipt, claimCode } = await post('file', lead, key)
     assert.equal(new URL(receipt).origin, origin)
@@ -158,8 +164,14 @@ async function test() {
     assert(claimCode && claimCode !== key)
     const id = new URL(receipt).pathname.split('/').pop()
     const saveKey = 'els-save:' + id
-    const receiptLink = desktop.locator('#progress a[href*="/donate/receipt/"]')
-    await receiptLink.waitFor({ timeout: 16000 })
+    const linkToResult = desktop.locator('#progress[data-state="filed"] a')
+    await linkToResult.waitFor({ timeout: 16000 })
+    assert(await desktop.locator('#mine').isVisible())
+    assert(!requests.includes(api + 'result'))
+    await desktop.getByRole('button', { name: 'Close receipts' }).click()
+    await linkToResult.click()
+    await desktop.waitForURL(receipt)
+    await desktop.locator('#private-report').getByText(summary).waitFor()
     const secret = await desktop.evaluate((name) => sessionStorage.getItem(name), saveKey)
     assert.match(secret, /^[a-f0-9]{64}$/)
     assert(!prompt.includes(secret))
@@ -167,12 +179,19 @@ async function test() {
     const checkPrivate = (value) => {
       for (const secret of secrets) assert(!value.includes(secret), 'Private submission leaked')
     }
+    // Returning to the same receipt still allows a manual reveal, never a second automatic one.
+    const reportViews = () => requests.filter(url => url === api + 'result').length
+    assert.equal(reportViews(), 1)
     const view = await desktop.goto(receipt + '?ref=email#test')
     assert.equal(view.status(), 200)
     checkPrivate(await view.text())
     assert((await desktop.locator('body').innerText()).includes(task.name))
     await desktop.locator('#thanks').waitFor()
     assert.match(await desktop.locator('#thanks').innerText(), /You helped investigate/i)
+    const reveal = desktop.locator('#show-report')
+    await reveal.waitFor()
+    assert.equal(await reveal.getAttribute('aria-expanded'), 'false')
+    assert.equal(reportViews(), 1)
     checkPrivate(await desktop.locator('body').innerText())
     await fits(desktop, 'Receipt')
     await desktop.locator('#copy-link').click()
@@ -187,11 +206,15 @@ async function test() {
     assert(await desktop.locator('#claim-code').isHidden())
     assert(await desktop.locator('#use-code').isVisible())
     assert(!requests.includes(api + 'claim'), 'Sign-in alone must not save a receipt')
+    await reveal.click()
+    await desktop.locator('#private-report').getByText(summary).waitFor()
     const [response] = await Promise.all([desktop.waitForResponse(api + 'claim'), save.click()])
     assert.equal(response.status(), 200)
     assert.deepEqual(response.request().postDataJSON(), { id, secret })
     assert((await response.json()).claimed)
     await desktop.locator('#saved').waitFor()
+    assert(await reveal.isHidden())
+    checkPrivate(await desktop.content())
     assert.equal(await desktop.evaluate((name) => sessionStorage.getItem(name), saveKey), null)
     await desktop.locator('#saved a[href="/donate#mine"]').click()
     await desktop.locator('#mine li a[href$="' + new URL(receipt).pathname + '"]').waitFor()

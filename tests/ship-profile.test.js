@@ -74,3 +74,57 @@ test('the ship page shows only currently shared readings, with attribution and t
   assert(!after.includes(note.id))
   assert(!after.includes(paper))
 })
+
+test('a guest lead pauses just that mission while an explicit check stays available', async (t) => {
+  const env = { DB: database(), CATALOG: database() }
+  t.after(() => { env.DB.db.close(); env.CATALOG.db.close() })
+  const slug = 'malmi-1979-10ff53a41266'
+  const page = fixture(env, slug)
+  const db = env.DB.db
+  const add = (mission, outcome, reviewed = null) => {
+    const task = JSON.stringify({ id: 'ship/' + slug + '/' + mission, question: 'Earlier wording' })
+    db.prepare(`INSERT INTO donation_runs(id, proof, task, started, expires, submitted, outcome, reviewed, summary)
+                VALUES(?, ?, ?, 0, 9, 1, ?, ?, 'Confidential note')`)
+      .run(mission + outcome, mission + outcome, task, outcome, reviewed)
+  }
+  add('voyage', 'unresolved')
+  assert.match(await page(), /value="voyage" checked/)
+  assert.match(await page('?skip=voyage'), /value="incident" checked/)
+
+  add('voyage', 'lead')
+  add('incident', 'lead', 'retain')
+  const html = await page()
+  assert.match(html, /value="identity" checked/)
+  assert.match(html, /Voyage<span class="mission-status">Awaiting review/)
+  assert.match(html, /Incident<span class="mission-status">Under review/)
+  assert.doesNotMatch(html, /Earlier wording|Confidential note/)
+  assert.match(await page('?mission=voyage'), /value="voyage" checked/)
+  const response = await catalog(new Request('https://everylostship.com/api/wrecks/' + slug), env)
+  const data = await response.json()
+  assert.doesNotMatch(JSON.stringify(data), /Earlier wording|Confidential note/)
+  assert.equal(data.history.tasks.find(q => q.id === 'incident').state, 'review')
+  assert.equal(data.discovery.state, 'evidence')
+
+  db.exec("UPDATE donation_runs SET reviewed='dismiss' WHERE id='voyagelead'")
+  assert.match(await page(), /value="voyage" checked/)
+})
+
+test('a follow-up with evidence moves behind open questions without changing the published answer', async (t) => {
+  const env = { DB: database(), CATALOG: database() }
+  t.after(() => { env.DB.db.close(); env.CATALOG.db.close() })
+  const slug = 'heathfield-1910-e840d1e83880'
+  const page = fixture(env, slug)
+  const path = 'https://everylostship.com/api/wrecks/' + slug
+  const get = async () => (await (await catalog(new Request(path), env)).json()).discovery
+  const original = await get()
+  const id = 'ship/' + slug + '/' + original.followups[0].id
+  env.DB.db.prepare(`INSERT INTO donation_runs(id, proof, task, started, expires, submitted, outcome)
+                     VALUES('one', 'proof', ?, 0, 9, 1, 'lead')`).run(JSON.stringify({ id }))
+  const current = await get()
+  assert.equal(current.answer, original.answer)
+  assert.equal(current.followups.at(-1).id, original.followups[0].id)
+  assert.equal(current.followups.at(-1).state, 'evidence')
+  assert.match(await page(), /Awaiting review\. Check independently/)
+  env.DB.db.exec("UPDATE donation_runs SET reviewed='dismiss'")
+  assert.deepEqual(await get(), original)
+})

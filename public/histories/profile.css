@@ -101,8 +101,23 @@
   background: #edf3f1;
 }
 .ship-topics label:not(:has(:checked)) + p,
-.ship-topics label:only-of-type {
+.ship-topics label:only-of-type:not(:has(.mission-status)),
+.ship-missions:has(input:checked ~ .mission-status) button span:first-child,
+.ship-missions:not(:has(input:checked ~ .mission-status)) button span:last-child {
   display: none;
+}
+.mission-status {
+  color: #126062;
+  font-size: 13px;
+  padding-left: 7px;
+  border-left: 1px solid var(--rule);
+}
+.mission-note {
+  display: block;
+  margin-top: 10px;
+  font: 400 16px/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  color: var(--soft);
 }
 .catalog .ship-topics p {
   order: 1;

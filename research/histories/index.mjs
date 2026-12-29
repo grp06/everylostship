@@ -10,7 +10,7 @@ for (let i = 0; i < 256; i++) {
   for (const [slug, profile] of Object.entries(shard)) {
     assert(slug.endsWith(suffix))
     const { name, date, region, lead } = profile
-    const tasks = missions(profile)
+    const tasks = missions(profile, slug)
     for (const { id, question } of tasks) {
       assert(!questions.has(question), question)
       questions.add(question)

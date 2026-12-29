@@ -1,5 +1,3 @@
-import { records } from '../discovery/records.js'
-
 const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -8,19 +6,20 @@ const escape = (value) =>
 
 // Only the question, outcome and optional public impact status appear. Never
 // serialize a submission, claim status, source, contributor or request URL.
-export function renderReceipt({ id, task, outcome, day, impact }, origin) {
+export function renderReceipt({ id, task, outcome, day, impact, answer, record, next }, origin) {
   const name = escape(task.name)
   const year = task.year ? escape(task.year) : ''
   const profile = task.profile
   const link = profile.startsWith('/atlas.html') ? 'Explore the map'
     : profile.startsWith('/investigations/') ? 'Read the story' : 'View the ship record'
-  const record = records.find(r => r.slug === task.slug || task.id?.startsWith('ship/' + r.slug + '/'))
   const isShipMission = task.id?.startsWith('ship/') && task.id.split('/').length === 3
-  const next = record?.followups.find(f => !task.id?.endsWith('/' + f.id))
+  const skip = isShipMission ? '?skip=' + encodeURIComponent(task.id.split('/')[2]) : ''
   const question = escape(task.question)
   const lead = outcome === 'lead'
-  const status = impact ? (impact.active ? 'Your agent added a source reading' : 'Reading removed') : lead ? 'An agent submitted a lead' : 'The question is still open'
-  const description = impact ? impact.text : task.reading && lead
+  const status = answer ? 'Question answered'
+    : impact ? (impact.active ? 'Your agent added a source reading' : 'Reading removed')
+    : lead ? 'An agent submitted a lead' : 'The question is still open'
+  const description = answer ? 'The archive now has a reviewed answer to this question.' : impact ? impact.text : task.reading && lead
     ? 'This lead is private. Only matching, explicitly shared readings appear on a ship’s record.'
     : lead
     ? 'The agent found a possible source. The evidence is still unconfirmed.'
@@ -84,19 +83,23 @@ export function renderReceipt({ id, task, outcome, day, impact }, origin) {
         <p>${escape(description)}</p>
         ${task.reading ? '<a class="profile" href="/impact?ship=' + escape(task.slug) + '">Follow the evidence →</a>' : ''}
       </div>
-      ${task.reading ? '' : `<div class="next">
+      ${answer ? `<div class="next">
+        <h3>What the records show</h3>
+        <p>${escape(answer.answer)}</p>
+        <a class="profile" href="/wrecks/${escape(answer.slug)}#discoveries">Read the reviewed evidence →</a>
+      </div>` : task.reading ? '' : `<div class="next">
         <h3>What happens next?</h3>
         <p>${lead
-          ? 'Reviewers check the source against the historical record before using it to update the archive.'
+          ? 'Reviewers check the source against the historical record. Revisit this receipt for a published answer or save it to follow review in My receipts.'
           : 'Reviewers can use the search notes to see which sources were checked and where to look next.'}</p>
       </div>`}
     </article>
-    ${record ? `<section class="continue-ship">
+    ${next ? `<section class="continue-ship">
       <h2>Continue investigating ${escape(record.name)}</h2>
-      <a href="/wrecks/${escape(record.slug)}#discoveries">Read the evidence →</a>
-      ${next ? `<a href="/donate?target=ship/${escape(record.slug)}/${escape(next.id)}">${escape(next.question)} →</a>` : ''}
+      ${answer ? '' : `<a href="/wrecks/${escape(record.slug)}#discoveries">Read the evidence →</a>`}
+      <a href="/donate?target=ship/${escape(record.slug)}/${escape(next.id)}">${escape(next.question)} →</a>
     </section>` : isShipMission ? `<section class="continue-ship">
-      <a href="/wrecks/${escape(task.slug)}#research">Explore other questions about ${name} →</a>
+      <a href="/wrecks/${escape(task.slug)}${skip}#research">Explore other questions about ${name} →</a>
     </section>` : ''}
     <div class="controls">
       <a class="solid" href="${task.id?.startsWith('impact/') ? '/impact#contribute' : '/donate'}">Donate again →</a>

@@ -1,6 +1,6 @@
 import { historyFor } from './histories/store.js'
 import { discoveryHistory } from './discovery/history.js'
-import { shipDiscovery } from './discovery/state.js'
+import { shipDiscovery, shipStates } from './discovery/state.js'
 import { evidenceFor } from './campaign-brief.js'
 import { notes as studyNotes } from './story-notes.js'
 import studyAreas from './story-areas.json' with { type: 'json' }
@@ -145,7 +145,7 @@ function html(
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
  <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=5"><link rel="icon" href="/mark.svg">
  ${plate ? '<script src="/welcome/count.js" defer></script>' : ''}
- ${history ? '<link rel="stylesheet" href="/histories/profile.css?v=2">' : ''}
+ ${history ? '<link rel="stylesheet" href="/histories/profile.css?v=3">' : ''}
  ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=5"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
  <nav><a href="/atlas.html">Map</a><a href="/investigations/">Stories</a><a href="/community.html">Findings</a></nav><a class="log" href="/donate">Help with research</a></header>
@@ -583,7 +583,13 @@ async function detailPage(req, env, slug, api) {
   const src = d.sources || []
   const matches = await Promise.all((d.possible || []).map((id) => record(env, id)))
   const others = matches.filter(Boolean).map((x) => ({ ...x, source: JSON.parse(x.detail).sources[0] }))
-  const [research, discovery] = await Promise.all([entries(env, keyFor(slug)), shipDiscovery(env, slug)])
+  const ukho = src.some((x) => x.id === 'ukho')
+  const [research, history, states] = await Promise.all([
+    entries(env, keyFor(slug)),
+    ukho ? historyFor(env, slug) : null,
+    ukho ? shipStates(env, slug) : null,
+  ])
+  const discovery = await shipDiscovery(env, slug, undefined, states)
   const resolved = discovery?.state === 'resolved' ? discovery : null
   const prior = await attempts(
     async (sql, ...args) =>
@@ -611,10 +617,15 @@ async function detailPage(req, env, slug, api) {
     : 'open'
   const check = reviewed.get(slug)
   const study = investigations.get(slug)
-  const history = src.some((x) => x.id === 'ukho') ? await historyFor(env, slug) : null
   const impact = await shipImpact(env.DB, slug)
   const { question: q, topic } = brief(row, d, others)
-  if (resolved && history) history.tasks = history.tasks.filter((task) => task.id !== resolved.mission)
+  if (history) {
+    if (resolved) history.tasks = history.tasks.filter((task) => task.id !== resolved.mission)
+    for (const task of history.tasks) {
+      const state = states.get('ship/' + slug + '/' + task.id)
+      if (state) task.state = state
+    }
+  }
   if (api)
     return json(req, {
       slug,
@@ -764,9 +775,10 @@ async function detailPage(req, env, slug, api) {
     .slice(0, 3)
   const [map, findings] = await Promise.all([study ? '' : atlasLink(env, slug), sharedReadings(env, slug)])
   const preferred = study && (topic === 'registry' ? 'identity' : topic)
-  const selected = new URL(req.url).searchParams.get('mission')
+  const params = new URL(req.url).searchParams
+  const selected = params.get('mission')
   const missions = history?.tasks.length
-    ? missionForm(slug, history.tasks, selected || preferred, esc)
+    ? missionForm(slug, history.tasks, selected, esc, { preferred, skip: params.get('skip') })
     : ''
   // Old history links with ?mission=lead#research should show the answer.
   const legacy = resolved && selected === resolved.mission

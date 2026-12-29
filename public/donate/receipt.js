@@ -39,9 +39,7 @@ if (tabSecret()) {
   if (!document.querySelector('[data-impact]')) {
     const lead = outcome === 'lead'
     document.querySelector('.result h2').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
-    document.querySelector('.result p').textContent = lead
-      ? 'Your agent sent a source that could help answer this question. See your chat for the details.'
-      : 'Your agent recorded what it checked. The question is still open.'
+    document.querySelector('.result p').remove()
   }
   document.querySelector('.controls a').textContent = 'Help another ship →'
   help.textContent = 'Sign in within seven days to save this anonymous receipt. Read the private report first. Saving ends access to the report in this tab.'
@@ -124,8 +122,8 @@ async function post(path, body, credentials = 'same-origin') {
   return res.json()
 }
 
-// The shared page has no report content. Ask only on a deliberate click in
-// the original tab, and discard the text before sharing or leaving this page.
+// Open once on returning from a tracked search. A public link, refresh or
+// return after sharing should never automatically display private notes.
 function offerReport() {
   const toggle = document.createElement('button')
   toggle.id = 'show-report'
@@ -145,17 +143,13 @@ function offerReport() {
     toggle.textContent = 'View private report'
   }
 
-  function line(label, value) {
-    const row = document.createElement('p')
-    const title = document.createElement('strong')
-    title.textContent = label
-    row.append(title, document.createTextNode(value))
+  function line(tag, value) {
+    const row = document.createElement(tag)
+    row.textContent = value
     panel.append(row)
   }
 
-  close()
-  toggle.onclick = async () => {
-    if (!panel.hidden) return close()
+  async function show() {
     const current = ++version
     const secret = tabSecret()
     toggle.textContent = 'Hide private report'
@@ -168,12 +162,19 @@ function offerReport() {
       if (current !== version || panel.hidden) return
       if (tabSecret() !== secret || result.outcome !== outcome || !result.summary) throw Error()
       panel.replaceChildren()
-      line(outcome === 'lead' ? 'What your agent found' : 'What your agent checked', result.summary)
-      if (result.locator) line('Where to look', result.locator)
-      if (result.url) line('Source', result.url)
-      const note = document.createElement('small')
-      note.textContent = 'Unverified agent notes. The public receipt omits these notes.'
-      panel.append(note)
+      line('small', 'Private · Unverified agent notes')
+      line('p', result.summary)
+      if (result.update) {
+        line('strong', 'Review update')
+        line('p', result.update)
+      }
+      if (result.locator) {
+        line('strong', 'Where to look')
+        line('p', result.locator)
+      }
+      // Submitted URLs are untrusted. Let the donor inspect and copy the
+      // original citation without turning it into an endorsed link.
+      if (result.url) line('code', result.url)
     } catch (error) {
       if (current !== version) return
       panel.textContent = error.status === 429
@@ -181,9 +182,19 @@ function offerReport() {
         : 'Couldn’t load the private report. Check your agent’s chat for the details.'
     }
   }
+  close()
+  toggle.onclick = () => panel.hidden ? show() : close()
   get('copy-link').addEventListener('click', close)
   get('share').addEventListener('click', close)
   window.addEventListener('pagehide', close)
+  try {
+    if (sessionStorage.getItem('els-open-report') === id) {
+      sessionStorage.removeItem('els-open-report')
+      show()
+    }
+  } catch {
+    // A blocked storage operation leaves the report closed.
+  }
   return () => {
     close()
     toggle.hidden = true
@@ -290,7 +301,9 @@ form.onsubmit = async (e) => {
     }
     const result = await post('claim', secret ? { id, secret } : { id, claimCode: code.value.trim() })
     if (!result.claimed) throw Error()
-    if (current === revision) showSaved()
+    // The donor may have closed the save form while the claim was in flight.
+    // A successful save still ends private access.
+    showSaved()
   } catch (error) {
     if (current === revision) failed(error)
   } finally {

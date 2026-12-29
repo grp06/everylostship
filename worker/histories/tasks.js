@@ -1,13 +1,29 @@
+import { featuredMission } from '../discovery/state.js'
+
+const fullDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const monthYear = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+function voyageDate(date) {
+  if (date.length === 4) return 'in ' + date
+  if (date.length === 7) return 'in ' + monthYear.format(new Date(date))
+  return 'around ' + fullDate.format(new Date(date))
+}
+
 // One question per distinct line of evidence, only for campaign-eligible ships.
-export function missions({ name, date, kind, region, facts: f, scan, lead }) {
+export function missions({ name, date, kind, region, facts: f, scan, lead }, slug) {
   if (!date) return []
   const tasks = []
   const ship = name + ' (' + [kind, date].filter(Boolean).join(', ') + ')'
-  if (lead) tasks.push({
-    id: 'lead',
-    question: lead.question,
-    method: 'Start with ' + lead.label + '. ' + lead.text + ' Trace the claim to an original document and compare it with an independently written casualty account.',
-  })
+  if (lead) {
+    const featured = featuredMission(slug, 'lead')
+    tasks.push({
+      id: 'lead',
+      question: featured?.question || lead.question,
+      ...(featured && { context: featured.detail }),
+      method: 'Start with ' + lead.label + '. ' + (featured ? lead.question : lead.text) +
+        ' Trace the claim to an original document and compare it with an independently written casualty account.',
+    })
+  }
   const details = [...(f.events || []), f.weather].filter(Boolean).join(', ')
   tasks.push({
     id: 'incident',
@@ -31,13 +47,14 @@ export function missions({ name, date, kind, region, facts: f, scan, lead }) {
     })
   }
   if (f.cargo || f.route) {
-    const passage = f.route ? ' from ' + f.route.join(' to ') : ''
+    const featured = featuredMission(slug, 'voyage')
+    const clues = [f.route?.join(' to '), f.cargo].filter(Boolean).join(', ')
     tasks.push({
       id: 'voyage',
-      question: f.route
-        ? 'Did ' + ship + ' sail' + passage + (f.cargo === 'ballast' ? ' in ballast' : f.cargo ? ' carrying ' + f.cargo : '') + '?'
-        : 'Which ports did ' + ship + ' sail between' + (f.cargo === 'ballast' ? ' on the reported ballast voyage' : ' with the reported cargo of ' + f.cargo) + '?',
-      method: 'Search ' + (f.route ? f.route[0] + ' outward clearances' : 'outward clearances') + ' and shipping news around the incident. Match the departure to a dated casualty account. Distinguish the intended destination from the last port of call.',
+      question: featured?.question || 'Where was ' + name + ' bound ' + voyageDate(date) + '?',
+      ...(featured && { context: featured.detail }),
+      method: (featured ? 'Check both departure ports and cargo descriptions. ' : 'Treat the catalog entry (' + clues + ') as a clue to verify. ') +
+        'Search outward clearances and shipping news around the incident. Match the departure to a dated casualty account. Distinguish the intended destination from the last port of call.',
     })
   }
   // A tailored archive question can subsume one or more standard checks.

@@ -24,19 +24,25 @@ export function renderHistory(history, esc, intro) {
 
 const topics = { lead: 'Archive clue', incident: 'Incident', identity: 'Identity', voyage: 'Voyage' }
 
-export function missionForm(slug, tasks, selected, esc) {
-  const choice = tasks.find((t) => t.id === selected) || tasks[0]
+export function missionForm(slug, tasks, selected, esc, { preferred, skip } = {}) {
+  // A direct link is deliberate. Otherwise prefer a fresh question, even
+  // when the featured question would usually be first on this ship.
+  const other = tasks.filter(t => t.id !== skip)
+  const open = other.filter(t => !t.state)
+  const choice = tasks.find(t => t.id === selected) ||
+    open.find(t => t.id === preferred) || open[0] || other[0] || tasks[0]
+  const recheck = tasks.some(t => t.state)
   return `<form action="/donate" class="ship-missions">
     <input type="hidden" name="target" value="ship/${esc(slug)}">
-    <fieldset><legend class="eyebrow">${tasks.length > 1 ? 'Choose a question' : 'Open question'}</legend>
+    <fieldset><legend class="eyebrow">${tasks.length > 1 ? 'Choose a question' : recheck ? 'Independent check' : 'Open question'}</legend>
       <div class="ship-topics">
         ${tasks.map((task) => `<label>
           <input type="radio" name="mission" value="${esc(task.id)}"${task === choice ? ' checked' : ''} aria-describedby="ask-${esc(task.id)}">
-          ${esc(topics[task.id])}
+          ${esc(topics[task.id])}${task.state ? `<span class="mission-status">${task.state === 'review' ? 'Under review' : 'Awaiting review'}</span>` : ''}
         </label>
-        <p id="ask-${esc(task.id)}">${esc(task.question)}</p>`).join('')}
+        <p id="ask-${esc(task.id)}">${esc(task.question)}${task.state ? '<span class="mission-note">Evidence submitted. Check an independent source to help verify it.</span>' : ''}</p>`).join('')}
       </div>
     </fieldset>
-    <button class="cta">Help check this with AI →</button>
+    <button class="cta">${recheck ? '<span>Help check this with AI →</span><span>Check independently with AI →</span>' : 'Help check this with AI →'}</button>
   </form>`
 }

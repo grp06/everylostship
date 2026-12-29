@@ -8,7 +8,7 @@ export async function historyFor(env, slug) {
     const shard = env.localHistory
       ? await env.localHistory(file)
       : await (await env.ASSETS.fetch('https://everylostship.com' + file)).json()
-    if (Object.hasOwn(shard,slug)) return { ...shard[slug], tasks: missions(shard[slug]) }
+    if (Object.hasOwn(shard,slug)) return { ...shard[slug], tasks: missions(shard[slug], slug) }
   } catch {
     // An unavailable supplement must not take down the underlying catalog.
   }
