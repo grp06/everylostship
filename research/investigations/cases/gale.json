@@ -1,6 +1,16 @@
 {
   "id": "gale",
   "title": "The gale that crossed midnight",
+  "topic": "The November 1890 gale and the Holy Island rescue",
+  "answer": {
+    "question": "Why do records of the Holy Island wreck give two dates?",
+    "text": "Lloyd’s records Flora Ross ashore on 6 November 1890. The lifeboat journal dates the rescue of five men from Flower of Ross to 1 am on 7 November. The cargo and route match, but the ship’s identity is still uncertain.",
+    "refs": [
+      "return",
+      "feb",
+      "may"
+    ]
+  },
   "date": "6–8 November 1890",
   "region": "British Isles",
   "intro": "Fourteen ships share one date in the catalog, 7 November 1890. By the time that day began, a ship was already ashore. When it ended, two men were still clinging to a single spike on a piece of deck.",

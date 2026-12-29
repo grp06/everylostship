@@ -1,6 +1,15 @@
 {
   "id": "cyclone",
   "title": "When Calcutta broke its moorings",
+  "topic": "The 1864 Calcutta cyclone and the ships on the Hooghly",
+  "answer": {
+    "question": "How many ships escaped damage in the Calcutta cyclone?",
+    "text": "Only 23 of 195 vessels in Calcutta’s port escaped damage in October 1864, according to the survey published in 1866. The surge broke moorings about an hour after the wind peaked, sending ships into one another.",
+    "refs": [
+      "losses",
+      "wave"
+    ]
+  },
   "date": "4–8 October 1864",
   "region": "Bengal, India",
   "intro": "The wind was easing when the river rose. Ships that had held through the worst of the cyclone broke loose together. By morning, only 23 of the 195 vessels in Calcutta’s port had escaped damage.",

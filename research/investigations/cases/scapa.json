@@ -1,6 +1,16 @@
 {
   "id": "scapa",
   "title": "The boy who watched a fleet sink",
+  "topic": "The German fleet at Scapa Flow in 1919",
+  "answer": {
+    "question": "How many German ships sank at Scapa Flow on 21 June 1919?",
+    "text": "Of the 74 German ships interned at Scapa Flow, 52 sank after Rear Admiral Ludwig von Reuter signalled his crews to scuttle the fleet. Hindenburg was the last to go down.",
+    "refs": [
+      "island",
+      "signal",
+      "survey"
+    ]
+  },
   "date": "21 June 1919",
   "region": "Scapa Flow, Scotland",
   "intro": "As a boy in Orkney, John Tulloch could hear the German sailors singing across the water at Scapa Flow. One June afternoon he watched their ships turn over. Years later he would climb inside one of them.",

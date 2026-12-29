@@ -1,6 +1,17 @@
 {
   "id": "convoy",
   "title": "Two shipwrecks in one summer",
+  "topic": "Arctic convoy PQ 17 and the loss of Silver Sword in 1942",
+  "answer": {
+    "question": "What happened to Silver Sword after convoy PQ 17 scattered?",
+    "text": "In July 1942, Silver Sword followed the trawler Ayrshire into the pack ice and escaped. Torpedoes sank her on 20 September in convoy QP 14. Rathlin and Zamalek rescued everyone aboard, though one man later died of his wounds.",
+    "refs": [
+      "roskill",
+      "silver",
+      "chronology",
+      "colbeth"
+    ]
+  },
   "date": "27 June–20 September 1942",
   "region": "Arctic convoys",
   "intro": "Silver Sword’s crew hid their ship in the ice when Arctic convoy PQ 17 scattered. In September they took survivors of two sunken freighters aboard for the voyage home. Then a torpedo struck Silver Sword.",

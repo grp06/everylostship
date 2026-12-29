@@ -32,7 +32,7 @@ test('each reading links to named sources and each event to real profiles in its
       if (r.image) assert(r.alt && r.transcript)
     }
     const cited = new Set()
-    for (const part of [s.comparison.left, s.comparison.right, ...s.ships, ...s.timeline]) {
+    for (const part of [s.answer, s.comparison.left, s.comparison.right, ...s.ships, ...s.timeline]) {
       assert(part.refs.length > 0)
       for (const id of part.refs) cited.add(id)
     }
@@ -71,6 +71,8 @@ test('the reader coexists with community investigations and exposes only static 
   assert.match(old, /href="\/investigations\/"/)
   const index = await (await get('/investigations/')).text()
   assert.match(index, /Read the investigation/)
+  const guide = readFileSync('public/llms.txt', 'utf8')
+  const titles = new Set()
   for (const path of ['/investigations/', ...collection.map((s) => '/investigations/' + s.id)]) {
     assert(sitemap.includes(path + '</loc>'))
     if (path !== '/investigations/') assert(index.includes('href="' + path + '"'), path)
@@ -82,6 +84,22 @@ test('the reader coexists with community investigations and exposes only static 
     assert(!/private-test-string|undefined|NaN/.test(html))
     assert(html.includes('rel="canonical" href="https://everylostship.com' + path + '"'))
     const elements = DomUtils.findAll(() => true, parseDocument(html).children)
+    const canonical = 'https://everylostship.com' + path
+    assert(guide.includes('(' + canonical + ')'))
+    const content = (name) =>
+      elements.find((e) => (e.attribs.name || e.attribs.property) === name)?.attribs.content
+    const title = DomUtils.textContent(elements.find((e) => e.name === 'title'))
+    assert(!titles.has(title))
+    titles.add(title)
+    assert.equal(content('og:url'), canonical)
+    assert.doesNotMatch(content('robots'), /noindex|nosnippet/)
+    const json = elements.find((e) => e.name === 'script' && e.attribs.type === 'application/ld+json')
+    const [page, trail] = JSON.parse(DomUtils.textContent(json))['@graph']
+    assert.equal(page.url, canonical)
+    assert.equal(page.description, content('description'))
+    assert.equal(page.image, content('og:image'))
+    assert.equal(trail['@type'], 'BreadcrumbList')
+    assert.equal(trail.itemListElement.at(-1).item, canonical)
     const anchors = elements.map((e) => e.attribs.id).filter(Boolean)
     const ids = new Set(anchors)
     assert.equal(anchors.length, ids.size, path)
@@ -94,6 +112,28 @@ test('the reader coexists with community investigations and exposes only static 
     }
     const s = collection.find((x) => path.endsWith('/' + x.id))
     if (s) {
+      assert.equal(page['@type'], 'Article')
+      assert(title.includes(s.topic) && /\d{4}/.test(title))
+      assert.equal(page.headline, DomUtils.textContent(elements.find((e) => e.name === 'h1')))
+      assert.deepEqual(
+        page.citation.map((r) => r.url),
+        s.sources.map((r) => r.url),
+      )
+      for (const [id, prompt, answer] of [
+        ['answer', s.answer.question, s.answer.text],
+        ['evidence', s.comparison.title, s.comparison.conclusion],
+      ]) {
+        const section = elements.find((e) => e.attribs.id === id)
+        assert(DomUtils.textContent(section).includes(prompt), prompt)
+        assert(DomUtils.textContent(section).includes(answer), prompt)
+        const links = DomUtils.findAll((e) => e.attribs.href?.startsWith('#source-'), section.children)
+        assert(links.length > 0, prompt)
+        for (const link of links) {
+          const note = elements.find((e) => '#' + e.attribs.id === link.attribs.href)
+          const source = DomUtils.findOne((e) => e.attribs.class === 'source', note.children)
+          assert(page.citation.some((r) => r.url === source.attribs.href))
+        }
+      }
       assert.equal(elements.filter((e) => e.name === 'details').length, s.ships.length)
       assert.equal(anchors.filter((x) => x.startsWith('step-')).length, s.timeline.length)
       for (const v of s.ships)
@@ -103,6 +143,23 @@ test('the reader coexists with community investigations and exposes only static 
           assert.equal(link, path)
           assert(ids.has(fragment))
         }
+    } else {
+      assert.equal(page['@type'], 'CollectionPage')
+      assert.deepEqual(
+        page.mainEntity.itemListElement.map((r) => r.url),
+        collection.map((s) => canonical + s.id),
+      )
     }
   }
+})
+
+test('homepage links directly to the illustrated shelf and featured stories alongside open cases', () => {
+  const home = readFileSync('public/index.html', 'utf8')
+  assert.match(home, /<nav id="menu">[^]*?href="\/investigations\/"/)
+  assert(home.includes('Read ' + collection.length + ' illustrated investigations'))
+  for (const s of collection.slice(0, 3)) {
+    assert(home.includes('href="/investigations/' + s.id + '"'))
+    assert(readFileSync('public/welcome/' + s.id + '.webp').length > 0)
+  }
+  assert(home.includes('href="/discover"'))
 })

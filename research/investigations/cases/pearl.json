@@ -1,6 +1,17 @@
 {
   "id": "pearl",
   "title": "Pearl Harbor, hull by hull",
+  "topic": "Pearl Harbor salvage after the 1941 attack",
+  "answer": {
+    "question": "How did USS Cassin and USS Downes return to service?",
+    "text": "After the Pearl Harbor attack, the Navy scrapped both destroyers’ hulls. Workers in California installed salvaged machinery in new hulls. USS Downes returned to service in November 1943 and USS Cassin in February 1944.",
+    "refs": [
+      "wallin",
+      "fleet",
+      "downes",
+      "cassin"
+    ]
+  },
   "date": "7 December 1941 – 25 October 1944",
   "region": "Oʻahu",
   "intro": "First came the tapping from inside the overturned ships. Then came decisions about the ships themselves. After Japan’s attack on Pearl Harbor, two destroyers returned to duty even though workers had cut up both hulls for scrap.",

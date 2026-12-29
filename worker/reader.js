@@ -4,6 +4,7 @@ import register from '../research/investigations/document.json' with { type: 'js
 
 const base = '/investigations/'
 const origin = 'https://everylostship.com'
+const shelfTitle = 'Illustrated shipwreck investigations'
 const pathFor = (story) => base + story.id
 export const readerPaths = [base, ...collection.map(pathFor)]
 const count = collection.reduce((n, s) => n + s.ships.length, 0)
@@ -50,16 +51,17 @@ function shelf() {
   </section>
   <section class="wrap" id="collection">
     <div class="toolbar">
-      <div><div class="eyebrow">${collection.length} investigations &nbsp; / &nbsp; ${count} ships</div><h2>From the archives</h2></div>
+      <div><div class="eyebrow">${collection.length} investigations &nbsp; / &nbsp; ${count} ships</div><h2>Illustrated investigations</h2></div>
       <div class="filters js">${field('Search a ship, place or year')}</div>
     </div>
+    <p class="scope">The ${count} ships include rescuers and ships that survived. Each investigation compares accounts and links to the records behind them.</p>
     <p role="status" class="results" hidden></p>
     <div class="grid">${collection
       .map(
         (
           s,
           i,
-        ) => `<article class="card" data-names="${esc([s.comparison.title, ...s.ships.map((v) => v.name + ' ' + v.area)].join('|'))}">
+        ) => `<article class="card" data-names="${esc([s.topic, s.comparison.title, ...s.ships.map((v) => v.name + ' ' + v.area)].join('|'))}">
       <a class="entry" href="${pathFor(s)}">
         <div class="frame"><img src="${art(s)}" alt="${esc(plates[s.id].alt)}" class="${s.id}" loading="lazy"><span>${num(i + 1)}</span></div>
         <div class="meta">${esc(s.region)} · ${s.ships.length} ships</div>
@@ -238,7 +240,7 @@ function story(s) {
   return `<article>
     <div class="lead wrap">
       <div class="intro">
-        <div class="eyebrow"><a href="${base}#collection">Investigations</a> &nbsp; / &nbsp; ${num(i + 1)} of ${collection.length}</div>
+        <div class="eyebrow"><a href="${base}">Investigations</a> &nbsp; / &nbsp; ${num(i + 1)} of ${collection.length}</div>
         <h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p>
         <div class="date">${esc(s.date)} · ${esc(s.region)}</div>
       </div>
@@ -250,6 +252,10 @@ function story(s) {
     <nav class="chapters" aria-label="In this investigation">
       <div class="wrap"><a href="#timeline">Timeline</a><a href="#evidence">Evidence</a><a href="#ships">Ships <span>${s.ships.length}</span></a><a href="#sources">Sources <span>${s.sources.length}</span></a>${share}</div>
     </nav>
+    <section class="wrap answer" id="answer">
+      <h2>${esc(s.answer.question)}</h2>
+      <p>${esc(s.answer.text)} ${cite(s, s.answer)}</p>
+    </section>
     ${timeline(s)}${evidence(s)}${ships(s)}${sources(s)}
   </article>
   <dialog aria-labelledby="reference-heading"><form method="dialog"><h2 id="reference-heading">Source</h2><button aria-label="Close" autofocus>×</button></form><div class="reading"></div><a class="all-notes" href="#sources">All sources ↓</a></dialog>
@@ -258,21 +264,70 @@ function story(s) {
   </div></a>`
 }
 
+function metadata(s, url, title, description, image) {
+  const publisher = { '@type': 'Organization', name: 'Every Lost Ship', url: origin + '/' }
+  const trail = [
+    ['Every Lost Ship', '/'],
+    ['Investigations', base],
+  ]
+  if (s) trail.push([s.title, pathFor(s)])
+  const page = { name: title, description, url, image, publisher, inLanguage: 'en' }
+  const content = s
+    ? {
+        '@type': 'Article',
+        headline: s.title,
+        mainEntityOfPage: url,
+        isPartOf: { '@type': 'CollectionPage', name: shelfTitle, url: origin + base },
+        citation: s.sources.map((r) => ({ '@type': 'CreativeWork', name: r.title, url: r.url })),
+      }
+    : {
+        '@type': 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: collection.length,
+          itemListElement: collection.map((entry, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: entry.title,
+            url: origin + pathFor(entry),
+          })),
+        },
+      }
+  const breadcrumbs = {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: origin + path,
+    })),
+  }
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [{ ...page, ...content }, breadcrumbs],
+  }).replaceAll('<', '\\u003c')
+}
+
 export function reader(path) {
   const s = collection.find((x) => pathFor(x) === path)
-  const title = esc(s ? s.title : 'Maritime investigations')
-  const desc = esc(
-    s
-      ? s.intro
-      : `Explore ${count} ships through ${collection.length} illustrated investigations, from the Spanish Armada to the Arctic convoys.`,
-  )
+  const url = origin + path
+  const image = origin + (s ? art(s) : base + 'storm.webp')
+  const title = s ? s.topic : shelfTitle
+  const description = s
+    ? s.answer.text
+    : `Trace ${count} ships, including rescue vessels, through ${collection.length} illustrated investigations. Compare original records from the Spanish Armada to the Arctic convoys.`
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Every Lost Ship</title>
-<meta name="description" content="${desc}"><link rel="canonical" href="${origin + path}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<meta property="og:image" content="${origin + (s ? art(s) : base + 'storm.webp')}"><meta property="og:url" content="${origin + path}">
+<title>${esc(title)} · Every Lost Ship</title>
+<meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="${s ? 'article' : 'website'}"><meta property="og:site_name" content="Every Lost Ship">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${image}"><meta property="og:url" content="${url}">
+<meta property="og:image:alt" content="${s ? esc(plates[s.id].alt) : 'Modern illustration of a ship in a storm'}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${metadata(s, url, title, description, image)}</script>
 <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/investigations/reader.css">
 <script type="module" src="/investigations/reader.js"></script>
 </head><body id="top">

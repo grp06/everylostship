@@ -1,6 +1,16 @@
 {
   "id": "samoa",
   "title": "A lifeline from Apia",
+  "topic": "The 1889 Samoa hurricane in Apia Harbour",
+  "answer": {
+    "question": "Which warship escaped Apia Harbour during the hurricane?",
+    "text": "HMS Calliope was the only one of seven foreign warships to steam out of Apia Harbour during the March 1889 hurricane. The British cruiser passed so close to USS Trenton that sailors feared the ships would collide.",
+    "refs": [
+      "reports",
+      "hawley",
+      "gray"
+    ]
+  },
   "date": "15–17 March 1889",
   "region": "Samoa",
   "intro": "Seven foreign warships crowded Apia Harbour. Only one fought its way out of the hurricane. On shore, Samoans waded in up to their necks to catch a rope. One American officer wrote that nobody would swim a line out to Vandalia. Another gave the swimmer’s name.",

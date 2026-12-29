@@ -1,6 +1,15 @@
 {
   "id": "lakes",
   "title": "The ship without a name",
+  "topic": "The mystery ship of the 1913 Great Lakes storm",
+  "answer": {
+    "question": "Which ship floated upside down on Lake Huron in 1913?",
+    "text": "Diver William Baker identified the overturned freighter as Charles S. Price after the November 1913 storm. He saw no second ship beside her. The life jackets found ashore left a different mystery about the crew of Regina.",
+    "refs": [
+      "bee",
+      "price"
+    ]
+  },
   "date": "7–16 November 1913",
   "region": "Great Lakes",
   "intro": "After the White Hurricane, a freighter floated upside down on Lake Huron. A diver could settle which of two ships it was. But why did sailors wash ashore wearing life jackets marked with another ship’s name?",

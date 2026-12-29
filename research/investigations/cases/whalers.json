@@ -1,6 +1,16 @@
 {
   "id": "whalers",
   "title": "Seven ships for 1,219 people",
+  "topic": "The 1871 Arctic whaling fleet disaster off Alaska",
+  "answer": {
+    "question": "How did the people trapped in the ice escape?",
+    "text": "In 1871, whaling families and crews crossed the ice off Alaska in small boats. NOAA counts 1,219 people evacuated to seven ships in open water. The records disagree about how many passengers sailed on the Hawaiian bark Arctic.",
+    "refs": [
+      "fleet",
+      "advertiser",
+      "tripp"
+    ]
+  },
   "date": "August 1871 – October 1872",
   "region": "Arctic Alaska",
   "intro": "The boats that chased whales now had to carry whole families through the ice. Seven ships waited in open water. One of them, the Hawaiian bark Arctic, left three different totals for the people it rescued.",

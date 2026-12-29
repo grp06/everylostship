@@ -1,6 +1,16 @@
 {
   "id": "dunkirk",
   "title": "Rescued twice at Dunkirk",
+  "topic": "The Dunkirk evacuation of 1940 and HMS Wakeful",
+  "answer": {
+    "question": "Who rescued Commander Fisher after HMS Wakeful sank?",
+    "text": "During the Dunkirk evacuation in May 1940, the drifter Comfort picked up Commander Fisher from HMS Wakeful. A second torpedo hit HMS Grafton and swept him back into the sea. A boat from the Norwegian ship Hird found him.",
+    "refs": [
+      "dispatch",
+      "middle",
+      "hird"
+    ]
+  },
   "date": "26 May – 4 June 1940",
   "region": "Dunkirk and the Belgian coast",
   "intro": "Commander Fisher survived the sinking of his destroyer. Within hours he was in the water again, trying to climb back aboard a rescue boat as another British ship cut it in half. Who came for the rescuers during Operation Dynamo?",

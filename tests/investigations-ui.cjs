@@ -43,7 +43,13 @@ async function run() {
         )
       }
       const get = (s) => page.locator(s)
-      await visit('/investigations/')
+      await page.goto(base + '/')
+      const entrance = get(width > 900 ? '#menu a[href="/investigations/"]' : '.read-link')
+      assert(await entrance.isVisible())
+      assert((await entrance.boundingBox()).y < page.viewportSize().height)
+      await entrance.click()
+      await page.waitForURL(base + '/investigations/')
+      await page.locator('html.live').waitFor()
       const paths = await get('.entry').evaluateAll((links) => links.map((a) => a.pathname))
       await get('input').fill('comet')
       assert.equal(await get('.matches a:visible').count(), 2)
@@ -52,6 +58,9 @@ async function run() {
       await get('#ship-la-juliana[open]').waitFor()
       for (const path of paths) {
         await visit(path)
+        await get('#answer .refs a').first().click()
+        await get('dialog[open] .source').waitFor()
+        await page.keyboard.press('Escape')
         await get('.chapters a[href="#timeline"]').click()
         assert.equal(await get('.moment:visible').count(), 1)
         await get('.next').click()
@@ -112,6 +121,8 @@ async function run() {
     }
     const plain = await browser.newPage({ javaScriptEnabled: false })
     await plain.goto(base + '/investigations/gale')
+    await plain.locator('#answer .refs a').first().click()
+    assert(await plain.locator('.sources li:target a.source').isVisible())
     assert.equal(await plain.locator('.moment:visible').count(), 6)
     assert.equal(await plain.locator('.js:visible').count(), 0)
     assert.deepEqual(errors, [])

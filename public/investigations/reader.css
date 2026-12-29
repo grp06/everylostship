@@ -1247,3 +1247,30 @@ textarea {
     break-inside: avoid;
   }
 }
+
+.scope {
+  max-width: 65ch;
+  margin: 0 0 36px;
+  color: var(--quiet);
+}
+.answer {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  align-items: start;
+  padding-block: clamp(28px, 3vw, 48px);
+  border-bottom: 1px solid var(--rule);
+}
+.answer h2 {
+  font-size: clamp(28px, 2.45vw, 40px);
+}
+.answer p {
+  font-size: clamp(17px, 1.35vw, 20px);
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .answer {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

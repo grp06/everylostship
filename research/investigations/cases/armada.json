@@ -1,6 +1,16 @@
 {
   "id": "armada",
   "title": "Shipwrecked twice off Ireland",
+  "topic": "Spanish Armada shipwrecks off Ireland in 1588",
+  "answer": {
+    "question": "How did Armada sailors survive more than one wreck?",
+    "text": "In 1588, Alonso de Leyva and his men escaped La Rata Encoronada off Mayo, then ran aground again aboard Duquesa Santa Ana in Donegal. Survivors boarded Girona for Scotland. She broke up off Antrim.",
+    "refs": [
+      "letter",
+      "fleet",
+      "miles"
+    ]
+  },
   "date": "September–October 1588",
   "region": "Ireland",
   "intro": "A leaking supply ship took 264 people off a sinking transport. Then the rescuers lost their ship too. As the Spanish Armada tried to get home, the same men could appear in the stories of two or even three wrecks.",
