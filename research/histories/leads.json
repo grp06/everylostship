@@ -1,0 +1,93 @@
+{
+  "heathfield-1910-e840d1e83880": {
+    "text": "The Loss of the Heathfield dates the steamer’s launch to 19 September 1887. UKHO gives 1875 as the build year, though the builder and gross tonnage agree.",
+    "label": "The Loss of the Heathfield, p. 4 (PDF)",
+    "url": "https://static1.squarespace.com/static/5e416a0539b7795755663f49/t/6683d46b133ef107e30f5d5b/1719915655909/HEATHFIELD+-+June+2024.pdf#page=4",
+    "question": "Which launch date does the shipyard register give for the 2,140-gross-ton Heathfield built at West Hartlepool?",
+    "replaces": [
+      "identity"
+    ]
+  },
+  "thistlemor-1909-9d812442a747": {
+    "text": "The inquiry places Thistlemor’s sinking between 7.30 and 8 in the morning on 3 December 1909, after a night of gales. UKHO dates the loss to 2 December.",
+    "label": "Wreck inquiry 7357 (PDF)",
+    "url": "https://plimsoll.southampton.gov.uk/SOTON_Documents/Plimsoll/19722.pdf",
+    "question": "Can Arndale’s log explain why the inquiry records nine people rescued alive while UKHO mentions eight?"
+  },
+  "slieve-bloom-1918-824428387512": {
+    "text": "The North Wales Daily Post places Slieve Bloom’s collision with USS Stockton just before midnight on 30 March 1918.",
+    "label": "North Wales Daily Post",
+    "url": "https://www.dailypost.co.uk/news/nostalgia/world-war-i-holyhead-railway-6694959",
+    "question": "Does Stockton’s deck log put the collision and the sinking on opposite sides of midnight?",
+    "replaces": [
+      "incident"
+    ]
+  },
+  "zetland-1898-2e12a0fcd74d": {
+    "text": "Lloyd’s lists a Norwegian Zetland carrying timber from Christiania to Garston on 20 April 1898. UKHO gives the same loss date but a voyage from Barrow to New York.",
+    "label": "Lloyd’s casualty returns, p. 21 (PDF)",
+    "url": "https://collections.lrfoundation.org.uk/asset/raw/casualty/1898.pdf#page=21",
+    "question": "Does the Norwegian register give Zetland’s gross tonnage as 715, as in Lloyd’s, or 751, as in UKHO, and which route do port clearances support?",
+    "replaces": [
+      "identity",
+      "voyage"
+    ]
+  },
+  "mohegan-1898-fc4d8e33fdd6": {
+    "text": "Royal Museums Greenwich lists 97 crew, 17 cattlemen and 53 passengers aboard Mohegan when she left London on 13 October 1898.",
+    "label": "Royal Museums Greenwich",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-1115352",
+    "question": "Were the 17 cattlemen entered on the crew agreement, on a passenger list or on a separate roll?"
+  },
+  "royal-adelaide-1872-43e49cb76ddb": {
+    "text": "Royal Adelaide left London for Sydney on 14 November 1872 with 37 passengers and 2,900 tons of general cargo. The ship was towed as far as Dover.",
+    "label": "Maritime Archaeology Trust",
+    "url": "https://maritimearchaeologytrust.org/7126-gfehzs",
+    "question": "How much of the mixed cargo can the outward manifest or contemporary auction notices identify as spirits?"
+  },
+  "empress-of-ireland-1914-a177899215a6": {
+    "text": "Québec’s heritage register places the collision with the Norwegian collier Storstad at about 1.55 in the morning. It says Empress of Ireland sank just 14 minutes later.",
+    "label": "Québec heritage register (French)",
+    "url": "https://www.patrimoine-culturel.gouv.qc.ca/detail.do?id=25850&methode=consulter&type=pge",
+    "question": "What times do wireless records and Eureka’s log give for the distress call, arrival and first rescue?"
+  },
+  "birkenhead-1852-689cd41f0b38": {
+    "text": "The National Army Museum reports that one boat swamped and faulty winches prevented another from launching, leaving three available.",
+    "label": "National Army Museum",
+    "url": "https://www.nam.ac.uk/explore/birkenhead-sinking",
+    "question": "Which boats actually cleared Birkenhead according to survivor testimony, and when did the swamped boat fill with water?"
+  },
+  "empress-queen-1916-a45afc398166": {
+    "text": "Empress Queen was carrying 1,300 troops back from France when she ran aground on 1 February 1916. Lifeboats were called the next day for the remaining crew.",
+    "label": "Maritime Archaeology Trust, p. 9 (PDF)",
+    "url": "https://maritimearchaeologytrust.org/wp-content/uploads/2021/01/FW_Site_Report_Empress_Queen_V1_FINAL.pdf#page=9",
+    "question": "When do lifeboat service reports place the decision to evacuate the remaining crew after efforts to refloat Empress Queen?"
+  },
+  "medina-1917-7899b85ca72c": {
+    "text": "Medina sailed for India on a royal visit in November 1911 and returned to Portsmouth on 5 February 1912, five years before her loss.",
+    "label": "Maritime Archaeology Trust",
+    "url": "https://maritimearchaeologytrust.org/fascinating-history-hms-medina",
+    "question": "Which fittings for the royal voyage did the yard remove before Medina entered passenger service?"
+  },
+  "afric-1917-61e039cedced": {
+    "text": "The Australian Imperial Force transport list records Afric as HMAT A19, a ship of 11,999 tons with a speed of 13 knots.",
+    "label": "Australian Imperial Force transport list",
+    "url": "https://aif.adfa.edu.au/OrderOfBattle/Transports.html",
+    "question": "Do charter records show whether Afric was still under Australian troop transport charter on 12 February 1917?"
+  },
+  "britannic-1916-6f89bf4e8ce9": {
+    "text": "Britannic left Southampton on 12 November 1916 on her sixth hospital voyage. She sailed from Naples on 19 November, two days before her loss.",
+    "label": "Britannic hospital ship chronology",
+    "url": "https://markchirnside.co.uk/britannic-hospital-ship-voyages-1915-16/",
+    "question": "Did the sailing orders for Britannic’s sixth voyage specify Mudros as the next port after Naples, as on the fifth voyage?"
+  },
+  "pomeranian-1918-741040e48687": {
+    "text": "The Maritime Archaeology Trust traces Pomeranian back to the 1882 launch of Grecian Monarch. The change of name followed a transfer five years later.",
+    "label": "Maritime Archaeology Trust, Dorset panel (PDF)",
+    "url": "https://maritimearchaeologytrust.org/wp-content/uploads/2021/01/Panel-5-Dorset-FINAL.pdf",
+    "question": "Which register first lists Pomeranian under the new name, and do its builder and engine particulars match Grecian Monarch’s?",
+    "replaces": [
+      "identity"
+    ]
+  }
+}

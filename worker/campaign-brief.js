@@ -1,3 +1,4 @@
+import { historyFor } from './histories/store.js'
 import { checkable } from './campaign-check.js'
 import { yearbookPointer, yearbookInstructions } from './campaign-yearbook.js'
 import { inventoryPointer, inventoryInstructions } from './campaign-inventory.js'
@@ -567,7 +568,7 @@ async function avoidPublishers(ctx, task) {
   return rows.map((x) => x.publisher).filter((s) => typeof s === 'string' && /^[a-z0-9.-]{3,112}$/.test(s))
 }
 
-export async function briefForTask(ctx, task) {
+export async function briefForTask(ctx, task, intended = '') {
   const { one, data, r } = ctx
   const known = JSON.parse(task.snapshot)
   const checks = !!(dailyLimit(ctx.env) && (await one('SELECT 1 FROM source_consent WHERE run=?', r.id)))
@@ -596,6 +597,11 @@ export async function briefForTask(ctx, task) {
       : refreshed && task.purpose !== 'follow'
         ? direction(known, record)
         : task.purpose
+  // Keep the selected lead out of the immutable case and every blind check.
+  const missionId = !task.blind && intended.startsWith('history/') && intended.slice(8)
+  const history = missionId && await historyFor(ctx.env, known.slug)
+  const mission = history && history.tasks.find(t => t.id === missionId)
+  if (missionId) ctx.check(mission, 'The history task has changed. Choose a current task.', 409)
   const goal = meaning[purpose]
   const deck = known.existing.filter((c) => c.basis !== 'catalog' || !/github\.com\//.test(c.url || ''))
   const inventory =
@@ -697,12 +703,19 @@ export async function briefForTask(ctx, task) {
     focus: known.focus,
     anchor,
     route: task.lane,
-    method: route,
-    question: task.blind ? phrases[known.focus] || phrases.interpretation : known.question,
+    method: mission?.method || route,
+    question: task.blind ? phrases[known.focus] || phrases.interpretation : mission ? mission.question : known.question,
+    ...(mission ? { mission: {
+      ...mission, profile: '/wrecks/' + known.slug, reportedByUKHO: history.facts,
+      ...(history.scan && {candidatePage: 'https://archive.org/download/HECCR1890/' + history.scan.year + '.pdf#page=' + history.scan.page}),
+      ...(history.lead && {reference: history.lead.url}),
+    }} : {}),
     goal,
     ...(avoid.length ? { excludePublishers: avoid } : {}),
-    aim: phrases[known.focus] || phrases.interpretation,
-    how: directions,
+    aim: mission?.question || phrases[known.focus] || phrases.interpretation,
+    how: mission ? [mission.method,
+      'Search for independent evidence about this incident. The UK Hydrographic Office may draw on Lloyd’s. Treat every profile field as a lead. File a supported incident passage or reference using the existing rules. Report extra details to the donor separately, never force them into unrelated fields.',
+      ...directions] : directions,
     ...(task.blind
       ? {}
       : {

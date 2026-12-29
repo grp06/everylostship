@@ -1,3 +1,5 @@
+import { historyFor } from './histories/store.js'
+import { renderHistory } from './histories/profile.js'
 import { reader, readerPaths, readingBySlug } from './reader.js'
 import { libraryPage as renderLibrary } from './directory.js'
 import experiment from '../research/prospective/results.json' with { type: 'json' }
@@ -114,7 +116,7 @@ function html(
   title,
   desc,
   body,
-  { index = true, canonical, staticPage = false, parent, contribute = false } = {},
+  { index = true, canonical, staticPage = false, parent, contribute = false, history = false } = {},
 ) {
   const path = canonical || new URL(req.url).pathname
   const crumbs = [['/', 'Every Lost Ship'], ...(parent ? [parent] : []), [path, title]]
@@ -135,6 +137,7 @@ function html(
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/clipper.png">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
  <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=3"><link rel="icon" href="/mark.svg">
+ ${history ? '<link rel="stylesheet" href="/histories/profile.css">' : ''}
  ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=4"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
  <nav><a href="/wrecks">Shipwrecks</a><a href="/regions">Regions</a><a href="/investigations">Investigations</a><a href="/discoveries">Discoveries</a></nav><a class="log" href="/#log">My log</a></header>
@@ -508,6 +511,7 @@ async function detailPage(req, env, slug, api) {
     : 'open'
   const check = reviewed.get(slug)
   const study = investigations.get(slug)
+  const history = src.some(x => x.id === 'ukho') && await historyFor(env, slug)
   const { question: q } = brief(row, d, others)
   if (api)
     return json(req, {
@@ -517,6 +521,7 @@ async function detailPage(req, env, slug, api) {
       region,
       kind,
       ...d,
+      ...(history && { history }),
       question: q,
       study,
       experiment: check,
@@ -657,6 +662,7 @@ async function detailPage(req, env, slug, api) {
  ${heading(kindLabel, name, study?.summary || intro)}
  ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
  <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a>${env.DOCUMENT_INDEX && year ? '<a href="/campaign/ship/'+esc(slug)+'">Research log ↗</a>':''}</p>
+ ${history ? renderHistory(slug, history, esc) : ''}
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
  ${illustrated ? more(illustrated.path, 'Read the investigation · ' + illustrated.title) : ''}
  ${relatedSection}
@@ -676,6 +682,7 @@ async function detailPage(req, env, slug, api) {
  ${neighbor.length ? list(neighbor.map(titleRow)) : ''}</section></article>`
   return html(req, title, study?.summary || intro, body, {
     parent: primary,
+    history: !!history,
     index:
       isFeature || !!check?.url || !!d.comparison || !!study || !!counterpart || status === 'corroborated',
   })
@@ -827,6 +834,7 @@ async function community(req, env, u) {
         more('/leads', 'Investigate conflicting records') +
         more('/institutions', 'For archives') +
         more('/#search', 'Get a research prompt') +
+        more('/histories/', 'Send an agent to research a ship') +
         more('/campaign', 'Browse open questions') +
         more('/research', 'Explore the archive study') +
         '</div>' +
