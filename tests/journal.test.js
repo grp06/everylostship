@@ -310,3 +310,24 @@ test('Replacement grant preserves active work and expiry, blocks prior key and c
   await call('/api/stop', a.key, { id: run })
   await replace(a.key, 409)
 })
+
+test('Citing a document from a field note suggests reading without changing publication eligibility', async (t) => {
+  const { call, log, join } = setup(t)
+  const a = await owner(call, { pace: 'maximum' })
+  const id = (await a.save({
+    kind: 'attempt',
+    outcome: 'partial',
+    url: 'https://www.nps.gov/places/uss-patapsco-monument.htm',
+    page: 'A different passage',
+    excerpt: initial.excerpt,
+    gap: 'independent',
+    reasoning: 'Only a shared citation, no assumption of agreement.',
+    retry: 'related-01',
+  })).id
+  const review = (key) => log(key, { view: 'review' })
+  const item = (await review(a.key)).entries.find((e) => e.id === id)
+  assert.deepEqual(item.relatedNotes, [{ slug: 'patapsco-1865', name: 'USS Patapsco' }])
+  assert.equal(item.shareable, false)
+  await a.share(id, true, 409)
+  assert.deepEqual((await review(await join())).entries, [])
+})

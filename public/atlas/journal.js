@@ -289,6 +289,13 @@ window.atlasJournal = (() => {
             )
           for (const item of result.entries) {
             const card = finding(cards, item)
+            for (const note of item.relatedNotes || []) {
+              const line = add(card, 'p', 'Field notes citing this source · ', 'j-meta')
+              const a = add(line, 'a', note.name + ' ↗')
+              a.href = '/field-notes#' + note.slug
+              a.target = '_blank'
+              a.rel = 'noreferrer'
+            }
             if (item.recheckStatus) {
               const state = {
                 active: 'Recheck in progress',
@@ -306,7 +313,7 @@ window.atlasJournal = (() => {
               add(
                 check,
                 'p',
-                'Compare the first assignment with your original passage. A second reading can repeat the same account.',
+                'Match the vessel and date with your original passage. Check whether the second source repeats the first or describes a later salvage.',
               )
               for (const row of item.readings) {
                 const line = add(check, 'p', null, 'j-meta')

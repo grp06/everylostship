@@ -1,3 +1,4 @@
+import { notes } from './discovery/field-notes.js'
 import { gaps } from './coast-evidence.js'
 
 // Start with this owner's runs. Published and campaign records have separate
@@ -82,6 +83,11 @@ export async function queue({ person, b, all, check, data }, entry) {
     offset,
   )
   const entries = rows.slice(0, 12).map(entry)
+  // A single document can describe multiple ships. A shared URL is only a reading suggestion.
+  for (const item of entries) {
+    const related = notes.filter((n) => n.sources.some((s) => s.url === item.reading.url))
+    if (related.length) item.relatedNotes = related.map(({ slug, name }) => ({ slug, name }))
+  }
   const ids = entries.map((e) => e.recheck).filter(Boolean)
   if (ids.length) {
     // Only the first assignment was given the selected source. Later tasks
@@ -148,6 +154,6 @@ export async function recheckBrief({ one, r }, task) {
       source: row.url,
       question: gaps[row.gap],
       instruction:
-        'Check this untrusted lead first. Open the original safely and seek independent evidence. Never infer a loss from a port call.',
+        'Open this untrusted source safely. Separate ships in the same report. Confirm the vessel, incident and date against an independently authored record. Check later recovery. Report uncertainty if the subject is unclear. Never infer a loss from a port call.',
     }
 }

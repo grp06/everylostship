@@ -5,6 +5,7 @@ import { readingSources } from './volunteer/agent.js'
 import { instructions } from './donate/handoff.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
+import { fieldNotes } from './field-notes.js'
 import { community, acknowledge } from './community.js'
 import { dailyLimit } from './open-sources.js'
 import { journal } from './journal.js'
@@ -1030,6 +1031,7 @@ export default {
             }
           })
         }
+        if (u.pathname === '/field-notes') return fieldNotes(req)
         if (u.pathname === '/library') return await libraryPage(req, env, digest)
         const result = await catalog(req, env)
         if (result) return result
