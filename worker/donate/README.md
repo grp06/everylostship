@@ -2,6 +2,14 @@
 
 Choose an open question from a ship, story or place, or visit [/donate](https://everylostship.com/donate) for a suggested task. Copy the instructions into an agent with web access and an HTTP client. Opening, copying or sharing the instructions never starts a task. The site never runs a model or receives the donor's provider credentials. The fifteen-minute window bounds filing access only. See [the agent instructions](../../public/donate.md).
 
+## Guest progress
+
+A copied prompt links to a UTF-8 brief such as [/research/heathfield](https://everylostship.com/research/heathfield). The brief provides one exact JSON request. Reading it never issues an assignment. Preserve the start and failure markers in the base instructions when editing the Markdown.
+
+With browser storage available, the tab creates a random secret and sends only its derived ticket in the brief URL. Agents pass the ticket at start. Each ticket maps to one receipt ID, enforced by the existing primary key. A repeated start fails without revealing the key. The original tab checks progress while visible and receives only the state, deadline or public receipt and outcome. A ticket cannot save a receipt or read the report.
+
+Opening the completed receipt from that tab allows an explicit save after sign-in. The tab secret stays out of prompts, URLs and shared receipts. Other browsers can use the private code from the agent within seven days. If storage is blocked, the prompt still works without progress or tab-based saving. Share the public question link rather than the single-use prompt.
+
 ## Operations
 
 Apply the appended donate/schema migration through the [release process](../../ops/PRODUCTION.md) before switching the Worker. Existing people, Google accounts, ops and session tables are required. No catalog or document database changes are needed.

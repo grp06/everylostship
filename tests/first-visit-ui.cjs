@@ -53,7 +53,7 @@ async function test() {
       return page
     }
 
-    async function copy(page, selector, target) {
+    async function handoff(page, selector, target, path, launch = false) {
       const [preview] = await Promise.all([
         page.waitForResponse((r) => r.url().startsWith(api + 'preview?')),
         page.locator(selector).click(),
@@ -61,23 +61,103 @@ async function test() {
       assert.equal(preview.status(), 200)
       const { task, extended } = await preview.json()
       assert.equal(task.id, target)
-      await page.locator('#copy').click()
-      await page.waitForFunction(() => window.copied)
-      const prompt = await page.evaluate(() => window.copied)
-      assert(prompt.endsWith(origin + '/donate.md'))
-      assert.doesNotMatch(prompt, /Bearer|els_d_|claimCode/)
-      assert.equal(prompt.match(/Use target ([\w/-]+)\./)?.[1], target)
+      const action = page.locator(launch ? '#open' : '#copy')
+      if (launch) {
+        // Exercise the real click handler, never invoke an external application.
+        await action.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }))
+      }
+      const [waiting] = await Promise.all([page.waitForResponse(api + 'progress'), action.click()])
+      await page.locator('#progress[data-state="waiting"]').waitFor()
+      assert.equal((await waiting.json()).state, 'waiting')
+      const prompt = launch
+        ? new URL(await action.getAttribute('href')).searchParams.get('prompt')
+        : await page.evaluate(() => window.copied)
+      assert.equal(prompt, await page.locator('#prompt').textContent())
+      assert.doesNotMatch(prompt, /Bearer|els_d_|claimCode|[a-f0-9]{64}/)
+      const url = new URL(prompt.split('\n').at(-1))
+      assert.equal(url.origin, origin)
+      assert.equal(url.pathname, path)
+      assert.match(url.search, /^\?t=[0-9a-f]{32}$/)
+      assert.equal(url.hash, '')
+      const ticket = url.searchParams.get('t')
+      assert.deepEqual(waiting.request().postDataJSON(), { ticket })
       assert.equal(await page.locator('#question').innerText(), task.question)
       assert.equal(await page.locator('#extended').getAttribute('href'), extended)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-      return task
+
+      // The agent receives only this prompt and has no browser credentials.
+      const instructions = await fetch(url, { redirect: 'error' })
+      assert.equal(instructions.status, 200)
+      assert.match(instructions.headers.get('content-type'), /charset=utf-8/i)
+      const markdown = await instructions.text()
+      const body = markdown.match(/\{[^{}]*"ticket"[^{}]*\}/)?.[0]
+      assert(body, 'The agent needs an unambiguous assignment request')
+      const request = JSON.parse(body)
+      assert.deepEqual(request, { target, ticket })
+      return { task, request }
+    }
+
+    async function complete(page, { task, request }, report) {
+      const { task: issued, key } = await agent('start', request)
+      assert.deepEqual(issued, task)
+      await page.locator('#progress[data-state="active"]').waitFor({ timeout: 16000 })
+      // Reload while the agent is away. The same assignment must still be tracked.
+      await page.reload()
+      await page.locator('#progress[data-state="active"]').waitFor()
+      const { receipt, claimCode } = await agent('file', report, key)
+      const url = new URL(receipt)
+      assert.equal(url.origin, origin)
+      assert.equal(url.search + url.hash, '')
+      assert.match(url.pathname, /^\/donate\/receipt\/[a-f0-9]{32}$/)
+      const id = url.pathname.split('/').at(-1)
+      const link = page.locator('#progress[data-state="filed"] a[href*="/donate/receipt/"]')
+      await link.waitFor({ timeout: 16000 })
+      assert.equal(await link.evaluate((a) => a.href), receipt)
+      const secret = await page.evaluate((id) => sessionStorage.getItem('els-save:' + id), id)
+      assert(/^[0-9a-f]{64}$/.test(secret), 'This tab should be able to save the receipt')
+      const privateValues = [
+        key, claimCode, request.ticket, secret, report.summary, report.url, report.locator,
+      ].filter(Boolean)
+      function checkPrivate(text) {
+        for (const value of privateValues) assert(!text.includes(value), 'Guest data leaked')
+      }
+      checkPrivate(await page.locator('#progress').innerText())
+      await link.click()
+      await page.waitForURL(receipt)
+      assert.equal(await page.locator('.question').innerText(), task.question)
+      await page.locator('#thanks').waitFor()
+      assert(await page.locator('#claim-code').isDisabled())
+      await page.locator('#copy-link').click()
+      await page.waitForFunction(() => window.copied)
+      assert.equal(await page.evaluate(() => window.copied), receipt)
+      checkPrivate(await page.content())
+
+      const other = await visit(390)
+      const shared = await other.goto(receipt)
+      assert.equal(shared.status(), 200)
+      checkPrivate(await shared.text())
+      assert.equal(await other.locator('.question').innerText(), task.question)
+      await other.locator('#claim > summary').waitFor()
+      assert(await other.locator('#thanks').isHidden())
+      assert(await other.locator('#claim-code').isEnabled())
+      await other.close()
     }
 
     const desktop = await visit(1366)
     await desktop.goto(origin)
     const featured = 'ship/heathfield-1910-e840d1e83880/lead'
-    const lead = await copy(desktop, 'a[href="/donate?target=' + featured + '"]', featured)
-    assert.match(lead.question, /Heathfield/i)
+    const lead = await handoff(
+      desktop, 'a[href="/donate?target=' + featured + '"]', featured, '/research/heathfield', true,
+    )
+    assert.match(lead.task.question, /Heathfield/i)
+    await complete(desktop, lead, {
+      outcome: 'lead',
+      summary: 'A private test clipping records a launch. The shipyard still needs checking.',
+      url: 'https://archive.org/details/guest-test-fixture',
+      locator: 'Private test page 5',
+    })
+    console.log('PASS featured desktop prefill, live progress, reload and private receipt controls')
+
     const phone = await visit(390)
     const slug = 'malmi-1979-10ff53a41266'
     await phone.goto(origin + '/wrecks/' + slug)
@@ -86,21 +166,15 @@ async function test() {
     const selected = phone.locator('#' + (await choice.getAttribute('aria-describedby')))
     await selected.waitFor({ state: 'visible' })
     const question = await selected.innerText()
-    const task = await copy(phone, '.ship-missions button', 'ship/' + slug + '/voyage')
-    assert.equal(task.question, question.trim())
-
-    const { task: issued, key } = await agent('start', { target: task.id })
-    assert.deepEqual(issued, task)
-    const summary = 'This is a private fixture with no conclusive match.'
-    const { receipt, claimCode } = await agent('file', { outcome: 'unresolved', summary }, key)
-    assert.equal(new URL(receipt).origin, origin)
-    const page = await desktop.goto(receipt)
-    assert.equal(page.status(), 200)
-    const html = await page.text()
-    for (const value of [key, claimCode, summary]) assert(!html.includes(value), 'Guest data leaked')
-    assert.equal(await desktop.locator('.question').innerText(), task.question)
+    const target = 'ship/' + slug + '/voyage'
+    const voyage = await handoff(phone, '.ship-missions button', target, '/research/' + target)
+    assert.equal(voyage.task.question, question.trim())
+    await complete(phone, voyage, {
+      outcome: 'unresolved',
+      summary: 'This is a private fixture with no conclusive match.',
+    })
     assert.deepEqual(errors, [])
-    console.log('PASS homepage question, mobile voyage, isolated guest assignment and anonymous receipt')
+    console.log('PASS mobile voyage selection, guest handoff and anonymous unresolved receipt')
   } finally {
     await browser?.close()
     server.kill()

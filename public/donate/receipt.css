@@ -1,6 +1,6 @@
 main {
   width: min(620px, 92%);
-  margin: clamp(24px, 5vh, 68px) auto 48px;
+  margin: clamp(15px, 3vh, 48px) auto 40px;
 }
 article {
   background: var(--paper);
@@ -10,13 +10,13 @@ article {
   overflow: hidden;
 }
 .chart {
-  height: clamp(95px, 16vh, 160px);
+  height: clamp(84px, 13vh, 150px);
   position: relative;
   background: var(--sea) url('/welcome/gulf.webp') center 43% / cover;
   border-bottom: 1px solid #12354742;
 }
 .chart .sail {
-  width: clamp(84px, 14vh, 143px);
+  width: clamp(74px, 12vh, 134px);
   height: auto;
   aspect-ratio: 1;
   left: 19%;
@@ -32,7 +32,7 @@ article {
 }
 .stub {
   overflow-wrap: anywhere;
-  padding: clamp(20px, 4vw, 30px) clamp(20px, 6vw, 40px);
+  padding: clamp(16px, 3vh, 24px) clamp(18px, 6vw, 36px);
 }
 .receipt-date {
   display: flex;
@@ -50,6 +50,13 @@ article {
 h1 {
   font-size: clamp(36px, 6vw, 54px);
   margin: 18px 0 12px;
+}
+h1 small {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 17px/1.2 Text, system-ui, sans-serif;
+  color: var(--teal);
+  letter-spacing: 0;
 }
 h1 span {
   font-size: .58em;
@@ -89,12 +96,19 @@ h2 {
   color: var(--teal);
   margin: 0 0 6px;
 }
-.result p, #share-status, details p {
+.next {
+  padding: 0 clamp(18px, 6vw, 36px) 20px;
+}
+.next h3 {
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+.result p, .next p, #share-status, details p {
   font-size: 15px;
   color: var(--quiet);
   margin: 0;
 }
-.controls, .entry {
+.controls, .entry, #claim-form {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -127,7 +141,23 @@ details p, #claim-form, #retry {
 .entry {
   margin-top: 5px;
 }
-.entry input, #manual-link {
+#claim-form {
+  align-items: end;
+}
+#use-code {
+  align-self: center;
+  text-decoration: underline;
+  color: var(--teal);
+  text-underline-offset: 4px;
+}
+#manual-code {
+  flex: 1 1 230px;
+}
+#claim-code {
+  display: block;
+  width: 100%;
+}
+.entry input, #manual-link, #claim-code {
   padding: 10px 12px;
   border: 1px solid var(--quiet);
   border-radius: 7px;
@@ -145,7 +175,7 @@ footer a {
   .controls .solid {
     flex: 1 0 100%;
   }
-  .controls .outline, .entry button {
+  .controls .outline, .entry button, #claim-form button {
     flex-grow: 1;
   }
   .receipt-date {

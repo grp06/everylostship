@@ -1,6 +1,7 @@
 import { tasks } from './tasks.js'
 import { areaTarget } from './areas.js'
 import { storyTarget } from './story.js'
+import { refine } from './brief.js'
 import { shipTarget } from './ships.js'
 
 const deck = new Map(tasks.map((t) => [t.id, t]))
@@ -22,5 +23,5 @@ export async function resolveTarget(env, id) {
   else if (kind === 'story') result = storyTarget(slug, choice)
   else if (!choice && (kind === 'place' || kind === 'question'))
     result = await areaTarget(env, kind, slug)
-  return result?.task.id === id ? result : null
+  return result?.task.id === id ? { ...result, task: refine(result.task) } : null
 }

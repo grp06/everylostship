@@ -1,6 +1,7 @@
 import { donate } from './donate/index.js'
 import { volunteer } from './volunteer/review.js'
 import { readingSources } from './volunteer/agent.js'
+import { instructions } from './donate/handoff.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
@@ -1002,6 +1003,11 @@ export default {
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
       if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
         return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
+      if (u.pathname.startsWith('/research/')) {
+        if (env.LIMIT)
+          check((await env.LIMIT.limit({ key: 'brief:' + (req.headers.get('CF-Connecting-IP') || 'shared') })).success, 'Try again later.', 429)
+        return await instructions(req, env, u, check)
+      }
       if (u.pathname.startsWith('/api/volunteer/')) return await volunteer(req, env, u)
       if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
@@ -1073,6 +1079,10 @@ export default {
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
+      if (u.pathname === '/donate.md') {
+        h.set('Content-Type', 'text/markdown; charset=utf-8')
+        h.set('Cache-Control', 'no-cache, no-transform')
+      }
       if (/\.(js|css|txt)$/.test(u.pathname) || u.pathname === '/')
         h.set('Cache-Control', 'no-cache, no-transform')
       h.set(

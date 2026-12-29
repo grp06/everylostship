@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { createHash, randomBytes } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import worker from '../worker/index.js'
 import { tasks } from '../worker/donate/tasks.js'
@@ -16,6 +18,8 @@ const unresolved = { outcome: 'unresolved', summary: 'No matching entry was foun
 // No remote request, browser credential or live grant is involved.
 function setup(t) {
   const env = fixture()
+  env.localInstructions = () => readFile('public/donate.md', 'utf8')
+  env.localHistory = async (path) => JSON.parse(await readFile('public' + path, 'utf8'))
   const db = env.DB.db
   t.after(() => {
     db.close()
@@ -37,8 +41,14 @@ function setup(t) {
       env,
     )
   }
-  const start = async () => {
-    const r = await post('start')
+  const progress = async (ticket) => {
+    const r = await post('progress', { ticket }, { origin })
+    assert.equal(r.status, 200)
+    assert.match(r.headers.get('cache-control'), /no-store/)
+    return r.json()
+  }
+  const start = async (body) => {
+    const r = await post('start', body)
     assert.equal(r.status, 201, await r.clone().text())
     assert.match(r.headers.get('cache-control'), /no-store/)
     return r.json()
@@ -52,7 +62,12 @@ function setup(t) {
     return { id: new URL(receipt).pathname.split('/').at(-1), claimCode }
   }
   const account = async (n) => ({ ...(await seed(env, n)), origin })
-  return { env, db, get, post, start, file, finish, account }
+  return { env, db, get, post, progress, start, file, finish, account }
+}
+
+function browserTicket() {
+  const secret = randomBytes(32).toString('hex')
+  return { secret, ticket: createHash('sha256').update(secret).digest('hex').slice(0, 32) }
 }
 
 async function rejected(request) {
@@ -276,4 +291,143 @@ test('targeted and general assignments share a single issuance quota', async (t)
     assert.equal((await post('start', i % 2 ? { target: 'story/gale/0' } : {})).status, 201)
   assert.equal((await post('start', { target: 'story/gale/0' })).status, 429)
   assert.equal((await post('start')).status, 429)
+})
+
+test('progress exposes only the assignment state and public receipt for its ticket', async (t) => {
+  const { db, get, start, file, progress } = setup(t)
+  const { ticket, secret } = browserTicket()
+  assert.deepEqual(await progress(ticket), { state: 'waiting' })
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+  const { key, expires, task } = await start({ ticket, target: 'story/gale/0' })
+  assert.equal(task.id, 'story/gale/0')
+  assert.deepEqual(await progress(ticket), { state: 'active', expires })
+  const { receipt, claimCode } = await (await file(key)).json()
+  assert.deepEqual(await progress(ticket), { state: 'filed', receipt, outcome: 'lead' })
+  assert.deepEqual(await progress(browserTicket().ticket), { state: 'waiting' })
+  const response = await get(receipt)
+  assert.equal(response.status, 200)
+  const page = await response.text()
+  for (const value of [ticket, secret, key, claimCode, lead.summary, lead.url, lead.locator])
+    assert(!page.includes(value), 'Receipt leaked tracking or private data')
+})
+
+test('only a same-origin, cookie-free POST can check a valid ticket', async (t) => {
+  const { db, env, post, get, account } = setup(t)
+  const { ticket, secret } = browserTicket()
+  for (const value of [null, false, [ticket], {}, '', ticket.slice(1), secret, 'A'.repeat(32), 'z'.repeat(32)]) {
+    await rejected(post('start', { ticket: value }))
+    await rejected(post('progress', { ticket: value }, { origin }))
+  }
+  await rejected(post('start', { ticket, secret }))
+  await rejected(post('progress', {}, { origin }))
+  await rejected(post('progress', { ticket, secret }, { origin }))
+  await rejected(get(origin + '/api/donate/progress?ticket=' + ticket))
+  await rejected(post('progress?ticket=' + ticket, { ticket }, { origin }))
+  for (const headers of [{}, { origin: 'https://example.org' }, await account(1), { origin, authorization: 'Bearer X' }])
+    await rejected(post('progress', { ticket }, headers))
+  env.LIMIT = { limit: async () => ({ success: false }) }
+  assert.equal((await post('progress', { ticket }, { origin })).status, 429)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+})
+
+test('one ticket starts at most one assignment even across different targets and after expiry', async (t) => {
+  const { post, db, progress, file } = setup(t)
+  const { ticket } = browserTicket()
+  const results = await Promise.all([post('start', { ticket }), post('start', { ticket, target: 'story/gale/0' })])
+  assert.deepEqual(results.map((r) => r.status).sort(), [201, 409])
+  const { key } = await results.find((r) => r.ok).json()
+  const duplicate = await results.find((r) => !r.ok).json()
+  assert(!duplicate.key && !duplicate.receipt)
+  db.exec('UPDATE donation_runs SET started=started-1000000, expires=expires-1000000')
+  assert.deepEqual(await progress(ticket), { state: 'expired' })
+  await rejected(file(key))
+  await rejected(post('start', { ticket }))
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 1)
+})
+
+test('only the originating browser secret or manual code can save a filed receipt to one account', async (t) => {
+  const { post, account, start, file, progress, finish } = setup(t)
+  const { ticket, secret } = browserTicket()
+  const { key } = await start({ ticket })
+  const { receipt, claimCode } = await (await file(key, unresolved)).json()
+  const id = new URL(receipt).pathname.split('/').at(-1)
+  const claim = { id, secret }
+  const owner = await account(1)
+  const other = await account(2)
+  await rejected(post('start', { ticket }))
+  await rejected(post('claim', claim, { origin }))
+  await rejected(post('claim', claim, { ...owner, origin: 'https://example.org' }))
+  await rejected(post('claim', { id: (await finish()).id, secret }, owner))
+  await rejected(post('claim', { id, claimCode: ticket }, owner))
+  await rejected(post('claim', { ...claim, claimCode }, owner))
+  for (const value of [null, [secret], ticket, 'A'.repeat(64), browserTicket().secret])
+    await rejected(post('claim', { id, secret: value }, owner))
+  assert.equal((await post('claim', claim, owner)).status, 200)
+  assert.equal((await post('claim', { id, claimCode }, owner)).status, 200)
+  await rejected(post('claim', claim, other))
+  await rejected(post('claim', { id, claimCode }, other))
+  assert.deepEqual(await progress(ticket), { state: 'filed', receipt, outcome: 'unresolved' })
+  const { receipts } = await (await post('mine', {}, owner)).json()
+  assert.deepEqual(receipts.map((r) => r.id), [id])
+  for (const value of [ticket, secret, key, claimCode]) assert(!JSON.stringify(receipts).includes(value))
+})
+
+test('the browser secret expires with the manual code', async (t) => {
+  const { post, db, start, account, file } = setup(t)
+  const { ticket, secret } = browserTicket()
+  const { key } = await start({ ticket })
+  const { receipt, claimCode } = await (await file(key)).json()
+  const id = new URL(receipt).pathname.split('/').at(-1)
+  db.exec('UPDATE donation_runs SET claim_until=claim_until-700000000')
+  const owner = await account(1)
+  await rejected(post('claim', { id, secret }, owner))
+  await rejected(post('claim', { id, claimCode }, owner))
+  assert.equal(db.prepare('SELECT owner FROM donation_runs').get().owner, null)
+})
+
+test('research links give the agent one exact start request without issuing a grant', async (t) => {
+  const { db, get, env } = setup(t)
+  const { ticket } = browserTicket()
+  const target = 'ship/heathfield-1910-e840d1e83880/lead'
+  for (const [path, body] of [
+    ['one', {}],
+    ['one?t=' + ticket, { ticket }],
+    ['heathfield?t=' + ticket, { target, ticket }],
+    ['story/gale/0', { target: 'story/gale/0' }],
+  ]) {
+    const r = await get(origin + '/research/' + path)
+    assert.equal(r.status, 200)
+    assert.match(r.headers.get('content-type'), /text\/markdown; charset=utf-8/i)
+    assert.match(r.headers.get('cache-control'), /no-store/)
+    assert.match(r.headers.get('x-robots-tag'), /noindex/)
+    assert.equal(r.headers.get('referrer-policy'), 'no-referrer')
+    const text = await r.text()
+    assert.equal(text.split('/api/donate/start').length, 2)
+    assert(text.includes('POST ' + origin + '/api/donate/start'))
+    assert.deepEqual(JSON.parse(text.match(/^    (\{.*\})$/m)[1]), body)
+    assert(text.includes('/api/donate/file'))
+    assert(!text.includes('els_d_'))
+  }
+  const head = await worker.fetch(new Request(origin + '/research/one', { method: 'HEAD' }), env)
+  assert.equal(head.status, 200)
+  assert.equal(await head.text(), '')
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+  assert.match((await get(origin + '/donate.md')).headers.get('content-type'), /text\/markdown; charset=utf-8/i)
+})
+
+test('research links reject invalid targets, ambiguous tickets and incomplete instructions', async (t) => {
+  const { env, get, db } = setup(t)
+  const path = origin + '/research/'
+  const { ticket, secret } = browserTicket()
+  for (const suffix of [
+    '', 'unknown', 'story/gale/99', 'heathfield/extra', 'one?t=', 'one?t=' + secret,
+    'one?t=' + ticket + '&t=' + ticket, 'one?t=' + ticket + '&share=true', 'one?target=story/gale/0',
+  ]) await rejected(get(path + suffix))
+  const post = await worker.fetch(new Request(path + 'one', { method: 'POST' }), env)
+  assert.equal(post.status, 405)
+  env.localInstructions = async () => 'Unavailable'
+  assert.equal((await get(path + 'one')).status, 503)
+  env.LIMIT = { limit: async () => ({ success: false }) }
+  assert.equal((await get(path + 'one')).status, 429)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
 })

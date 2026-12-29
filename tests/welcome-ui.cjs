@@ -56,7 +56,7 @@ async function run() {
       await page.waitForURL((url) => url.pathname === '/donate' && url.searchParams.get('target') === target)
       await page.locator('#copy').waitFor()
       assert.match(await page.innerText('#question'), /Cocoa Beach/)
-      assert((await page.innerText('#prompt')).includes(target))
+      assert((await page.textContent('#prompt')).includes(target))
       assert.equal(await page.locator('iframe').count(), 0)
       await page.click('#extended')
       await page.locator('#foot button.primary.extended').waitFor()
