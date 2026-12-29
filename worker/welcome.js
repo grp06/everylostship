@@ -1,7 +1,5 @@
 const actions = new Set([
   'landing',
-  'walkthrough_start',
-  'walkthrough_complete',
   'investigation_open',
   'area_view',
   'research_start',
@@ -16,9 +14,12 @@ export async function welcome(req, env, u) {
   if (u.pathname === '/api/welcome/recent') {
     if (req.method !== 'GET') return empty(405)
     const { results } = await env.DB.prepare(
-      `SELECT s.id,s.byline,s.prompt,s.contributions
-    FROM shared_investigations s JOIN investigation_handles h ON h.handle=s.id
-    JOIN runs r ON r.id=h.run ORDER BY r.started DESC,s.id LIMIT 3`,
+      `SELECT id,byline,prompt,contributions FROM (
+        SELECT s.id,s.byline,s.prompt,s.contributions,r.started,
+          row_number() OVER (PARTITION BY s.prompt ORDER BY r.started DESC,s.id) AS position
+        FROM shared_investigations s JOIN investigation_handles h ON h.handle=s.id
+        JOIN runs r ON r.id=h.run
+      ) WHERE position=1 ORDER BY started DESC,id LIMIT 3`,
     )
       .bind()
       .all()

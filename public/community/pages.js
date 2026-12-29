@@ -1,4 +1,4 @@
-import { actions, boards, community, statuses, token, types, Unavailable } from './adapter.js'
+import { actions, community, statuses, token, types, Unavailable } from './adapter.js'
 
 const api = community()
 const main = document.querySelector('main')
@@ -7,12 +7,10 @@ const params = new URLSearchParams(location.search)
 const handle = token(params.get('profile'))
 const view = params.has('profile')
   ? 'profile'
-  : ['board', 'me', 'updates'].includes(params.get('view'))
-    ? params.get('view')
-    : 'activity'
+  : ['expeditions', 'findings', 'me', 'updates'].includes(params.get('view'))
+  ? params.get('view')
+  : 'activity'
 const owner = view === 'me' || view === 'updates'
-const tab = document.getElementById(owner ? 'me' : view)
-tab?.setAttribute('aria-current', 'page')
 const profileUrl = (who) => base + '?profile=' + who.handle
 const amount = (n) => n.toLocaleString('en-US')
 const fmt = new Intl.DateTimeFormat('en-GB', {
@@ -129,9 +127,12 @@ function byline(who) {
 }
 function record(r, notification) {
   const article = el('article', 'record ' + r.type)
-  const time = el('time', '', fmt.format(new Date(r.timestamp)))
-  time.dateTime = r.timestamp
-  const eyebrow = el('div', 'metadata', notification ? null : el('strong', '', types[r.type]), time)
+  const eyebrow = el('div', 'metadata', notification ? null : el('strong', '', r.label || types[r.type]))
+  if (r.timestamp) {
+    const time = el('time', '', fmt.format(new Date(r.timestamp)))
+    time.dateTime = r.timestamp
+    eyebrow.append(time)
+  }
   if (r.status !== 'published') eyebrow.append(el('span', 'status ' + r.status, statuses[r.status]))
   else if (r.confidence)
     eyebrow.append(
@@ -141,8 +142,8 @@ function record(r, notification) {
         r.confidence === 'well_supported'
           ? 'Well supported'
           : r.confidence === 'corroborated'
-            ? 'Corroborated'
-            : 'Reported',
+          ? 'Corroborated'
+          : 'Reported',
       ),
     )
   const body = el('div', 'record-body')
@@ -155,7 +156,8 @@ function record(r, notification) {
     )
     if (notification.unread) reply.prepend(el('span', 'new', 'New'))
     body.append(reply)
-  } else if (view === 'activity') eyebrow.prepend(byline(r.contributor))
+  } else if (r.byline) eyebrow.prepend(el('span', 'byline', r.byline))
+  else if (view === 'activity') eyebrow.prepend(byline(r.contributor))
   body.append(eyebrow, el('h3', '', link(r.research.url, r.title)), el('p', '', r.summary))
   const links = el(
     'div',
@@ -183,11 +185,6 @@ function record(r, notification) {
       ),
     )
   }
-  if (r.points !== null && !notification) {
-    const credit =
-      (r.points > 0 ? '+' : '') + amount(r.points) + (Math.abs(r.points) === 1 ? ' point' : ' points')
-    body.append(el('details', 'credit', el('summary', '', credit + ' · Why?'), el('p', '', r.explanation)))
-  }
   article.append(el('div', 'stamp', icon(r.type)), body)
   return article
 }
@@ -197,7 +194,6 @@ function statistics(profile) {
     ['contributions', 'Contributions'],
     ['ships', 'Ships'],
     ['sources', 'Sources'],
-    ['points', 'Points'],
   ]) {
     stats.append(el('div', '', el('dt', '', label), el('dd', '', amount(profile.totals[name]))))
   }
@@ -205,20 +201,6 @@ function statistics(profile) {
 }
 function sidebar(profile) {
   const side = el('aside', '', el('h2', '', 'Research record'), statistics(profile))
-  if (profile.milestones.length) {
-    const medals = el('section', '', el('h3', '', 'Milestones'))
-    for (const r of profile.milestones) {
-      medals.append(
-        el(
-          'div',
-          'award ' + r.type,
-          el('div', 'seal', icon(r.type)),
-          el('div', '', link(profileUrl(profile) + '&type=' + r.type, r.label), el('p', '', r.description)),
-        ),
-      )
-    }
-    side.append(medals)
-  }
   if (profile.vessels.length)
     side.append(
       el('section', 'vessels', el('h3', '', 'Ships researched'), ...profile.vessels.map(researchLink)),
@@ -253,8 +235,8 @@ function noResults(filtered) {
   if (view === 'me')
     return notice(
       'Begin with one question',
-      'Choose a ship or coastline. Your first published finding can earn recognition on its own.',
-      link('/discover', 'Explore open questions', 'primary'),
+      'Send your agent to check a ship or coastline, then share the sources you found.',
+      link('/atlas.html', 'Explore the map', 'primary'),
     )
   if (view === 'profile')
     return notice(
@@ -262,16 +244,29 @@ function noResults(filtered) {
       'Only work this contributor has chosen to publish appears here.',
       link(base, 'See recent activity'),
     )
-  if (view === 'board')
+  if (view === 'findings')
     return notice(
-      'No entries in this category yet',
-      'Try a different category or explore the latest research.',
-      link(base, 'See recent activity'),
+      'No archive clues yet',
+      'Researchers can share passages here for others to check. In the meantime, explore four cases from the archive.',
+      el(
+        'div',
+        'links',
+        link('/case/loss-19831121', 'Dai Lung · A possible match'),
+        link('/case/loss-19760712', 'Sleipner · Conflicting dates'),
+        link('/wrecks/ss-justicia-1918', 'SS Justicia · Two dates'),
+        link('/wrecks/hms-curacoa-1942', 'HMS Curacoa · One collision'),
+      ),
+    )
+  if (view === 'expeditions')
+    return notice(
+      'No shared expeditions yet',
+      'Choose a place to start researching with your agent.',
+      link('/atlas.html', 'Explore the map'),
     )
   return notice(
     'No public contributions yet',
     'Start with a question that interests you.',
-    link('/discover', 'Browse investigations', 'primary'),
+    link('/investigations/', 'Browse investigations', 'primary'),
   )
 }
 function problem(e) {
@@ -298,7 +293,7 @@ function choose(name, label, options, value) {
   const select = el('select')
   select.setAttribute('aria-label', label)
   select.name = name
-  if (name !== 'category') select.append(new Option(label, ''))
+  select.append(new Option(label, ''))
   for (const [key, title] of Object.entries(options)) select.append(new Option(title, key))
   select.value = value || ''
   select.onchange = () => {
@@ -329,19 +324,29 @@ function filters(data, q) {
     row.append(link(handle ? base + '?profile=' + handle : base, 'Clear', 'clear'))
   return row
 }
-function leader(r) {
-  const who = byline(r.contributor)
+function communityViews() {
+  const nav = el('nav', 'personal')
+  nav.setAttribute('aria-label', 'Community research')
+  for (const [key, title] of [
+    ['activity', 'Recent'],
+    ['expeditions', 'Expeditions'],
+    ['findings', 'Archive clues'],
+  ]) {
+    const tab = link(key === 'activity' ? base : base + '?view=' + key, title)
+    if (view === key) tab.setAttribute('aria-current', 'page')
+    nav.append(tab)
+  }
+  return nav
+}
+function archiveLinks() {
   return el(
-    'li',
-    'leader',
-    el('span', 'rank', String(r.rank)),
-    el(
-      'div',
-      '',
-      who,
-      r.featured ? link(r.featured.research.url, 'Featured · ' + r.featured.title, 'sample') : null,
-    ),
-    el('div', 'value', amount(r.value), el('small', '', r.unit === 'points' ? 'total points' : r.unit)),
+    'div',
+    'links archive-links',
+    link('/proposals', 'Proposed losses'),
+    link('/comparisons', 'Compare archives'),
+    link('/research', 'Archive investigations'),
+    link('/experiment', 'Blind study'),
+    link('/findings.atom', 'Subscribe to findings'),
   )
 }
 // Returning from an archive tab must re-check visibility. Keep a reading position
@@ -349,10 +354,10 @@ function leader(r) {
 const positions = new WeakMap()
 let bookmark
 function remember() {
-  const focused = document.activeElement?.closest('.record,.leader')
+  const focused = document.activeElement?.closest('.record')
   const current =
     focused ||
-    Array.from(main.querySelectorAll('.record,.leader')).find((node) => {
+    Array.from(main.querySelectorAll('.record')).find((node) => {
       const rect = node.getBoundingClientRect()
       return rect.bottom > 0 && rect.top < innerHeight
     })
@@ -362,7 +367,7 @@ function remember() {
   bookmark = { ...positions.get(current), top, expanded: !!current.querySelector('details[open]') }
 }
 function timeline(data, read, q, signal, resume) {
-  const list = el(view === 'board' ? 'ol' : 'div', 'timeline')
+  const list = el('div', 'timeline')
   const controls = el('div', 'more')
   const announcement = el('div', 'sr')
   announcement.setAttribute('role', 'status')
@@ -371,11 +376,10 @@ function timeline(data, read, q, signal, resume) {
   function append(page, focus = false, from) {
     let first
     for (const item of page.items) {
-      const id = view === 'board' ? item.contributor.handle : item.id
+      const id = item.id
       if (seen.has(id)) continue
       seen.add(id)
-      const node =
-        view === 'board' ? leader(item) : view === 'updates' ? record(item.response, item) : record(item)
+      const node = view === 'updates' ? record(item.response, item) : record(item)
       positions.set(node, { id, cursor: from })
       if (resume?.id === id && !focus) {
         const detail = node.querySelector('details')
@@ -473,8 +477,8 @@ async function load(resume) {
       jumpLabel = me.outcomes.length
         ? 'Review submissions ↓'
         : me.next.length
-          ? 'Investigate next ↓'
-          : 'Research record ↓'
+        ? 'Investigate next ↓'
+        : 'Research record ↓'
       heading = el(
         'div',
         '',
@@ -492,28 +496,9 @@ async function load(resume) {
           : 'Your expeditions start in the atlas.',
         me.profile ? link(profileUrl(me.profile), 'View public profile →', 'text-link') : null,
       )
-    } else if (view === 'board') {
-      q.category = Object.hasOwn(boards, params.get('category')) ? params.get('category') : 'all'
-      read = api.board
-      data = await read({ ...q, signal, cursor })
-      head = banner('Community', 'Recognition', 'Meet the researchers behind the evidence.')
-      heading = el(
-        'div',
-        'board-heading',
-        el('h2', '', 'Leaderboard'),
-        choose('category', 'Category', boards, q.category),
-      )
-      side = el(
-        'aside',
-        'guide',
-        el('h2', '', 'Ways to contribute'),
-        el(
-          'p',
-          '',
-          'Trace a name to an original document. Resolve two conflicting dates. Identify a ship in a report. Each is worth doing on its own.',
-        ),
-        link('/discover', 'Find an investigation →'),
-      )
+    } else if (view === 'expeditions' || view === 'findings') {
+      read = view === 'expeditions' ? api.expeditions : api.findings
+      data = await read({ signal, cursor: cursor || params.get('after') })
     } else {
       if (view === 'profile' && !handle) throw new Unavailable(404)
       q.type = Object.hasOwn(types, params.get('type')) ? params.get('type') : ''
@@ -534,17 +519,27 @@ async function load(resume) {
         )
         side = sidebar(info)
         totals = info.totals
-      } else
-        head = banner(
-          'Field notes',
-          'Community activity',
-          'Follow new evidence, corrections and open questions across the atlas.',
-        )
+        heading = el('div', '', el('h2', '', 'Research history'), filters(data, q))
+      }
+    }
+    if (!owner && !handle) {
+      head = banner(
+        'Field notes',
+        'Community research',
+        'See what researchers have found, follow the sources and check a claim for yourself.',
+        link(base + '?view=me', 'My contributions →', 'text-link'),
+      )
+      const label = {
+        activity: 'Recent contributions',
+        expeditions: 'Shared expeditions',
+        findings: 'Archive clues',
+      }
       heading = el(
         'div',
         '',
-        el('h2', '', handle ? 'Research history' : 'Recent contributions'),
-        filters(data, q),
+        el('h2', 'sr', label[view]),
+        communityViews(),
+        view === 'activity' ? filters(data, q) : null,
       )
     }
     if (signal.aborted) return
@@ -567,12 +562,18 @@ async function load(resume) {
       el(
         'div',
         'wrap layout' + (side ? '' : ' single'),
-        el('section', 'entries', heading, timeline(data, read, q, signal, resume)),
+        el(
+          'section',
+          'entries',
+          heading,
+          timeline(data, read, q, signal, resume),
+          view === 'findings' ? archiveLinks() : null,
+        ),
         side,
       ),
     )
     if (resume) {
-      const row = Array.from(main.querySelectorAll('.record,.leader')).find(
+      const row = Array.from(main.querySelectorAll('.record')).find(
         (node) => positions.get(node)?.id === resume.id,
       )
       if (row) window.scrollBy(0, row.getBoundingClientRect().top - resume.top)

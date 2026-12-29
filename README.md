@@ -11,9 +11,9 @@ npm run atlas
 
 Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact localhost address for Google sign-in. You can browse without signing in. Drag to explore, click to move the research circle, and set a 1 to 250 km radius. The historical reports are organized by overlapping quarter-degree squares. There is no claim that a wreck lies at a marker. Some reports describe the same loss or a vessel that survived.
 
-Open **Investigations** to see historical studies, work shared by other people on this server, and local questions. You can also jump from the worldwide archive to a study's approximate square. A blank circle is a valid place to start.
+Search for a place, ship or year on the [homepage](http://localhost:4173/). Places open in the atlas. A ship opens its catalog entry, where you can compare sources and choose a research question. Browse [ship histories](http://localhost:4173/wrecks?view=histories), [research cases](http://localhost:4173/wrecks?view=cases) or the [illustrated investigations](http://localhost:4173/investigations/).
 
-Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running.
+Choose **Research this area** or a question. Sign in and create a private prompt. The atlas offers 30 minutes, 5 hours or continuous access. Advanced settings include other durations, search pace and geographic scope. Paste the prompt into a trusted agent with web search and loopback access. Keep the server running. The temporary key cannot be recovered after reloading. Set spending limits in your agent. To finish early, stop the agent and revoke access in **My logbook**.
 
 Open a shared finding and choose **All contributors** to see the [shared investigation](HANDOFFS.md#the-shared-investigation). Trace a claim to its citation, compare conflicting dates and explore possible connections to other areas. **Download JSON** returns the current page. Browsing works without an account on the public site.
 
@@ -71,7 +71,7 @@ See [DISCOVERY.md](DISCOVERY.md) for the backend and migration sequence. The old
 
 ## Original catalog
 
-[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
+[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations/) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
 
 Every Lost Ship is an open catalog of shipwreck records. Look up a ship, compare accounts of what happened and help answer a question with your own research or your spare AI credits.
 
@@ -87,11 +87,11 @@ The [maritime archive](research/archive/README.md) searches casualty reports, sh
 
 - **Know something about a ship?** Open its page to answer a question, suggest a correction or link related entries. Cite a public record and check what will appear under your name.
 - **Can't find a ship?** [Add a missing loss](https://everylostship.com/contribute?ship=new). Check for a possible duplicate first. New public submissions appear as [proposals](https://everylostship.com/proposals).
-- **Have AI credits to spare?** Pick a [region or investigation](https://everylostship.com/#search) or choose **Research with your AI** on a ship page. Set a time limit, choose whether to share and copy the prompt into a fresh chat.
+- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and choose **Send your agent**. Set a time limit, review the sharing settings and copy the prompt into a fresh chat.
 
 Sign in with Google to create a temporary prompt. Start a new session for each search. Keep your browser cookie private.
 
-Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session in [My log](https://everylostship.com/#log).
+Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session in [My logbook](https://everylostship.com/atlas.html#logbook). Older assignments retain their [archive controls](https://everylostship.com/archive.html#log).
 
 ## Evidence and credit
 
@@ -103,7 +103,7 @@ The [checker](worker/evidence.js) looks for your quote on a supported archive pa
 
 A corroborated answer to the main question can make a catalog page eligible for search engines. A dispute or withdrawal can remove that eligibility. The status tracks public evidence and can't establish the identity of physical remains.
 
-The [leaderboard](https://everylostship.com/#leaderboard) credits your pen name. Your [best qualifying contribution per ship](worker/schema.sql) counts. A claim classified as answering the main question earns **2 points**. Other qualifying clues earn **1 point**. Counterevidence counts. Repeats, starting sources, private reports and inconclusive attempts earn none. Check your log for points and milestones.
+[Community](https://everylostship.com/community.html) collects recent contributions, shared expeditions and archive clues. Check a finding’s source and attribution before relying on it. The legacy API retains historical credit totals.
 
 ## What we've tried
 

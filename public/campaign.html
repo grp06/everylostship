@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,follow" />
     <meta name="referrer" content="no-referrer" />
-    <title>Research log · Every Lost Ship</title>
+    <title>Ship research · Every Lost Ship</title>
     <link rel="icon" href="/mark.svg" />
     <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/campaign.css" />
@@ -16,9 +16,12 @@
     <header class="mast">
       <nav class="wrap" aria-label="Site">
         <a class="home" href="/"><img src="/mark.svg" width="34" height="34" alt="" />Every Lost Ship</a>
-        <a href="/atlas.html">Atlas</a><a href="/campaign" class="current" aria-current="page">Research</a
-        ><a href="/library" class="lib">Library</a>
-        <button id="notebook" class="outline">
+        <div class="destinations">
+          <a href="/atlas.html">Explore</a>
+          <a href="/investigations/">Investigations</a>
+          <a href="/community.html">Community</a>
+        </div>
+        <a id="notebook" class="outline" href="/atlas.html#logbook">
           <svg
             width="17"
             height="17"
@@ -30,14 +33,14 @@
             aria-hidden="true"
           >
             <path d="M5 18a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h11v16zM16 14H5a2 2 0 0 0-2 2M7 2v12M10 6h4" /></svg
-          >My log
-        </button>
+          >My logbook
+        </a>
       </nav>
     </header>
     <main id="log" tabindex="-1">
-      <div class="waiting" role="status">Opening the research log…</div>
+      <div class="waiting" role="status">Opening ship research…</div>
       <noscript
-        >Use <a href="/library">the document library</a> or turn on JavaScript to follow active
+        >Browse <a href="/wrecks">the ship catalog</a> or turn on JavaScript to follow active
         research.</noscript
       >
     </main>

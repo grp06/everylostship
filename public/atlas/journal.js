@@ -62,7 +62,8 @@ window.atlasJournal = (() => {
   const active = (t) => t.access === 'open' && t.status !== 'complete'
   const describe = (t) => (t.saved ? count(t.saved, 'entry', 'entries') + ' saved' : status[t.status])
   const granularity = (t) =>
-    t.scope ? t.scope.radiusKm + ' km radius' : t.question ? 'Area research' : 'Catalog expedition'
+    t.mode === 'campaign' ? 'Ship research' :
+      t.scope ? t.scope.radiusKm + ' km radius' : t.question ? 'Area research' : 'Catalog expedition'
   const coordinate = (t) =>
     t.scope && t.grid
       ? Math.abs(t.scope.lat).toFixed(2) +
@@ -98,10 +99,15 @@ window.atlasJournal = (() => {
     heading.id = 'journal-heading'
     heading.tabIndex = -1
     heading.autofocus = true
+    const hub = add(bar, 'div', null, 'j-hub')
+    hub.setAttribute('role', 'navigation')
+    hub.setAttribute('aria-label', 'Manage contributions')
+    for (const [title, path] of [
+      ['Contributions', '/community.html?view=me'],
+      ['Archive log', '/archive.html#log'],
+    ]) add(hub, 'a', title).href = path
     const controls = add(bar, 'div', null, 'j-tools')
     add(controls, 'span', owner.alias, 'j-alias')
-    const myResearch = add(controls, 'a', 'My research')
-    myResearch.href = '/community.html?view=me'
     button(controls, 'Sign out', () =>
       mutate(async () => {
         await api('/api/auth/logout', {})
@@ -338,7 +344,7 @@ window.atlasJournal = (() => {
           else {
             showEmpty(
               'Your findings',
-              'Choose an area on the map and create your first private prompt. Each expedition will have its own page here.',
+              'Choose a ship or an area, then send the private prompt to your agent. Its sources and search notes will appear here.',
             )
             if (!input.value) showTrip()
           }
@@ -579,6 +585,7 @@ window.atlasJournal = (() => {
         return [v.vessel || 'Dated reading', words(v.predicate), displayDate(v.value)].join(' · ')
       if (item.kind === 'link') return comparison(item.relation)
       if (item.kind === 'identity') return sentence(item.relation) + ' ' + words(item.event)
+      if (data.trip.mode === 'campaign' && item.state === 'private lead') return 'Unverified lead'
       if (item.kind === 'attempt')
         return (
           v.vessel ||
@@ -651,6 +658,10 @@ window.atlasJournal = (() => {
         : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     }
     function audience(n) {
+      if (data.trip.mode === 'campaign')
+        return n.kind === 'attempt'
+          ? 'The search outcome can appear in a public summary. Your notes stay private.'
+          : 'Your contributor name, citation and matched fields can become public. The passage and your notes stay private.'
       if (n.reading.kind === 'event')
         return 'Anyone can see the event, date, citation, caution and linked evidence under ' +
           owner.alias + '. This reading stays unverified. Your private notes stay private.'
@@ -769,9 +780,13 @@ window.atlasJournal = (() => {
           add(
             card,
             'p',
-            n.kind === 'attempt'
-              ? 'Shared anonymously to help others avoid repeating the search.'
-              : 'Shared as ' + owner.alias + '. Others can now build on this record.',
+            data.trip.mode === 'campaign'
+              ? n.kind === 'attempt'
+                ? 'Included in the search summary.'
+                : 'Citation shared. Your excerpt stays private.'
+              : n.kind === 'attempt'
+                ? 'Shared anonymously to help others avoid repeating the search.'
+                : 'Shared as ' + owner.alias + '. Others can now build on this record.',
             'j-shared',
           )
         } else if (!n.shared) {
@@ -822,7 +837,7 @@ window.atlasJournal = (() => {
           () => {
             const message = n.shared
               ? 'Withdraw this finding? Dependent public comparisons can also disappear. You keep your private copy.'
-              : n.kind === 'attempt'
+              : n.kind === 'attempt' && data.trip.mode !== 'campaign'
                 ? v.handoff === 'stop'
                   ? 'Share this anonymous coverage check and pause the assigned question? Your notes stay private.'
                   : 'Share this search method and result? Your private notes stay private.'
@@ -836,7 +851,8 @@ window.atlasJournal = (() => {
             )
               return
             mutate(async () => {
-              await api('/api/coast/share', { id: n.id, share: !n.shared })
+              const path = data.trip.mode === 'campaign' ? '/api/campaign/share' : '/api/coast/share'
+              await api(path, { id: n.id, share: !n.shared })
               filter = 'all'
               refreshBackground()
             })
@@ -1001,7 +1017,15 @@ window.atlasJournal = (() => {
           elapsed >= 60000 && (s.completed * 3600000 / elapsed).toFixed(1) + ' reports/hour through last report',
         ].filter(Boolean).join(' · '),'j-totals')
         if(t.latest !== t.id) add(box, 'p', 'This round ended. Open the latest round to review progress or stop access.')
-      } else if (summary.length) add(box, 'p', (data.next ? 'Shown here · ' : '') + summary.join(' · '))
+      } else {
+        if (t.saved) {
+          const sources = new Set(data.entries.map((e) => e.citation || e.reading.url).filter(Boolean))
+          const shared = data.entries.filter((e) => e.posted).length
+          if (sources.size) summary.unshift(count(sources.size, 'source link'))
+          if (shared) summary.push(shared + ' shared')
+        }
+        if (summary.length) add(box, 'p', (data.next ? 'Shown here · ' : '') + summary.join(' · '))
+      }
       if (active(t) && t.question && t.claimed) continuation(box, t)
       if (active(t) && !t.saved) {
         const help = add(box, 'details', null, 'j-help')
@@ -1095,6 +1119,8 @@ window.atlasJournal = (() => {
           )
         readingList(scroll)
       }
+      if (t.mode === 'campaign')
+        add(scroll, 'a', 'Detailed ship session history', 'j-public').href = '/campaign#logbook'
       if (handle) {
         const a = add(scroll, 'a', 'View public investigation ↗', 'j-public')
         a.href = '/discover/shared/' + handle
@@ -1143,7 +1169,7 @@ window.atlasJournal = (() => {
         )
       else if (t.ship?.startsWith('w:')) {
         const a = add(bottom, 'a', 'Open catalog report ↗', 'action')
-        a.href = '/discover/ship/' + encodeURIComponent(t.ship.slice(2))
+        a.href = '/wrecks/' + encodeURIComponent(t.ship.slice(2))
       }
       if (t.access === 'open' && !active(t))
         add(bottom, 'span', 'Access until ' + clock(t.expires), 'j-until')

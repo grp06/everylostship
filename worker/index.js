@@ -1,4 +1,5 @@
 import { volunteer } from './volunteer/review.js'
+import { readingSources } from './volunteer/agent.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
@@ -496,6 +497,7 @@ async function api(req, env, path) {
                   m.ship,
                 ),
                 related: linksFor(m.ship),
+                readingSources: m.ship.startsWith('w:') ? readingSources(m.ship.slice(2)) : undefined,
                 claims: await all(
                   'SELECT * FROM claim_progress WHERE ship=? ORDER BY is_main DESC,readings DESC LIMIT 20',
                   m.ship,
@@ -1005,9 +1007,7 @@ export default {
           return await stories(req, env, async (path) => {
             const request = new Request(new URL(path, u))
             try {
-              const r = path.startsWith('/api/wrecks/')
-                ? await catalog(request, env)
-                : await api(request, env, new URL(request.url).pathname)
+              const r = await api(request, env, new URL(request.url).pathname)
               if (!r || (r.status >= 300 && r.status < 500)) return null
               if (!r.ok) throw Error('Public projection unavailable')
               return await r.json()
@@ -1058,7 +1058,6 @@ export default {
       const asset = new URL(u.origin)
       const readingRoom = ['/volunteer', '/volunteer/', '/volunteer/index.html'].includes(u.pathname)
       if (readingRoom) asset.pathname = '/volunteer/index.html'
-      else if (['/histories', '/histories/'].includes(u.pathname)) asset.pathname = '/histories/index.html'
       else if (researchPage) asset.pathname = '/campaign.html'
       else if (u.pathname === '/') asset.pathname = '/index.html'
       else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'

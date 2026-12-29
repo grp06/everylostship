@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { catalog } from '../worker/catalog.js'
 import { historyFor } from '../worker/histories/store.js'
-import { renderHistory } from '../worker/histories/profile.js'
+import { renderHistory, missionForm } from '../worker/histories/profile.js'
 
 test('history index has one entry per ship, with supported, distinct, public research questions', async () => {
   const index = JSON.parse(readFileSync('public/histories/index.json'))
@@ -42,10 +43,23 @@ test('history index has one entry per ship, with supported, distinct, public res
 test('profile links a sourced discrepancy to the corresponding campaign, and tolerates missing assets', async () => {
   const slug = 'heathfield-1910-e840d1e83880'
   const h = await historyFor({localHistory: path => JSON.parse(readFileSync('public' + path))}, slug)
-  const html = renderHistory(slug, h, String)
+  const html = renderHistory(h, String) + missionForm(slug, h.tasks, null, String)
   assert.match(html, /1875/)
   assert.match(html, /1887/)
-  assert(html.includes('/campaign/ship/' + slug + '?mission=lead'))
-  assert(!html.includes('mission=identity'))
+  assert(html.includes('action="/campaign/ship/' + slug + '"'))
+  assert(html.includes('name="mission" value="lead" checked'))
+  assert(!html.includes('value="identity"'))
   assert.equal(await historyFor({ASSETS: {fetch: () => new Response('Missing')}}, slug), undefined)
+})
+
+test('catalog offers ship histories without loading the history index for ordinary searches', async () => {
+  const browse = async path => (await catalog(new Request('https://everylostship.com' + path), {})).text()
+  const main = await browse('/wrecks')
+  assert.match(main, /href="\/wrecks\?view=histories"/)
+  assert.match(main, /href="\/wrecks\?view=cases"/)
+  assert(!main.includes('/histories/browse.js'))
+  const filtered = await browse('/wrecks?view=histories&task=lead&q=Heathfield')
+  assert.match(filtered, /<script [^>]*src="\/histories\/browse.js/)
+  assert.match(filtered, /id="random"/)
+  assert.match(filtered, /noindex,follow/)
 })

@@ -713,14 +713,44 @@ nav button {
   margin: 9px 0 13px;
   line-height: 1.46;
 }
+#setup .access {
+  min-width: 0;
+  margin: 16px 0 0;
+  border: 0;
+  padding: 0;
+}
+#setup .access legend {
+  padding: 0;
+  margin-bottom: 7px;
+}
+#setup .access-presets {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.1fr;
+  gap: 5px;
+}
+#launch #setup .access-preset {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #b8a685;
+  background: #fffdf5;
+}
+#launch #setup .access-preset:hover {
+  border-color: #195b56;
+}
+#launch #setup .access-preset[aria-pressed="true"] {
+  background: #195b56;
+  border-color: #195b56;
+  color: #fffdf5;
+}
 #setup .duration {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  padding-top: 14px;
+  padding: 6px 0;
   border-top: 1px solid var(--line);
-  margin: 16px 0 0;
 }
 #setup .duration select {
   max-width: 62%;
@@ -738,6 +768,7 @@ nav button {
   margin: 17px 0 0;
 }
 #setup label input {
+  flex: none;
   margin: 0;
   width: 18px;
   height: 18px;
@@ -848,10 +879,6 @@ nav button {
   }
   #setup .duration select {
     padding: 6px 8px;
-  }
-  #setup .duration {
-    padding-top: 10px;
-    margin-top: 12px;
   }
   #setup label:has(input) {
     margin-top: 12px;

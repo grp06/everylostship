@@ -113,6 +113,17 @@
   gap: 5px;
   margin-left: auto;
 }
+.j-hub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  margin-left: auto;
+  gap: 0 14px;
+  font-size: 14px;
+}
+.j-hub a {
+  padding: 9px 0;
+}
 .j-alias {
   font-size: 14px;
   color: var(--faint);
@@ -535,9 +546,21 @@
   font-weight: 600;
   color: #185d5c;
 }
-@media (max-height: 695px) and (min-width: 731px) {
+@media (max-height: 695px) {
   .j-rail:before {
     display: none;
+  }
+}
+@media (max-width: 1040px) {
+  .j-bar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .j-bar .j-hub {
+    order: 1;
+    flex-basis: 100%;
+    font-size: 13px;
+    gap: 0 9px;
   }
 }
 @media (max-width: 910px) {
@@ -563,7 +586,8 @@
   }
   .j-bar {
     padding: 8px 12px;
-    gap: 6px;
+    gap: 0 6px;
+    padding-bottom: 0;
   }
   .j-bar img {
     width: 36px;

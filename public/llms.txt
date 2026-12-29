@@ -44,4 +44,4 @@ The illustrated investigations cover 487 vessels, including rescuers and vessels
 - [Ship catalog](https://everylostship.com/wrecks): Vessel records and source links.
 - [Research library](https://everylostship.com/library): Search historical documents.
 - [Sources and data](https://everylostship.com/sources): Catalog coverage and data provenance.
-- [Archive cases](https://everylostship.com/discover): Individual cases and open questions.
+- [Research cases](https://everylostship.com/wrecks?view=cases): Individual cases and open questions.

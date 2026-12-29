@@ -70,9 +70,10 @@ test('the reader coexists with community investigations and exposes only static 
   const DB = database()
   t.after(() => DB.db.close())
   const sitemap = await (await get('/sitemaps/pages.xml', { DB })).text()
-  const old = await (await get('/investigations')).text()
-  assert.match(old, /Open investigations/)
-  assert.match(old, /href="\/investigations\/"/)
+  const old = await get('/investigations')
+  assert.equal(old.status, 308)
+  assert.equal(old.headers.get('location'), '/investigations/')
+  assert(!sitemap.includes('/investigations</loc>'))
   const index = await (await get('/investigations/')).text()
   assert.match(index, /Read the investigation/)
   const guide = readFileSync('public/llms.txt', 'utf8')
@@ -157,7 +158,7 @@ test('the reader coexists with community investigations and exposes only static 
   }
 })
 
-test('homepage links directly to the illustrated shelf and featured stories alongside open cases', () => {
+test('homepage links directly to the illustrated shelf and featured stories alongside community research', () => {
   const home = readFileSync('public/index.html', 'utf8')
   assert.match(home, /<nav id="menu">[^]*?href="\/investigations\/"/)
   assert(home.includes('Read ' + collection.length + ' illustrated investigations'))
@@ -165,5 +166,5 @@ test('homepage links directly to the illustrated shelf and featured stories alon
     assert(home.includes('href="/investigations/' + s.id + '"'))
     assert(readFileSync('public/welcome/' + s.id + '.webp').length > 0)
   }
-  assert(home.includes('href="/discover"'))
+  assert(home.includes('href="/community.html"'))
 })

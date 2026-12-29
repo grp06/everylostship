@@ -1,3 +1,4 @@
+import { readingSources } from './volunteer/agent.js'
 import { historyFor } from './histories/store.js'
 import { checkable } from './campaign-check.js'
 import { yearbookPointer, yearbookInstructions } from './campaign-yearbook.js'
@@ -614,6 +615,14 @@ export async function briefForTask(ctx, task, intended = '') {
     !record.citations.some((x) => x.url === yearbook.url) &&
     !avoid.some((x) => x === 'alaskashipwreck.com' || x === 'www.alaskashipwreck.com') &&
     yearbook
+  // Only offer new source lookups to informed agents. These questions
+  // neither modify a frozen assignment nor count as evidence.
+  const readings = !task.blind && !known.ambiguous && !known.uncertain &&
+    readingSources(known.slug)?.filter(({ url }) =>
+      url !== known.archiveHint?.pdf &&
+      !avoid.includes(new URL(url).hostname) &&
+      !record.citations.some((x) => x.url === url),
+    )
   const route = researchMethods[task.lane]
   const anchor = {
     vessel: known.vessel,
@@ -623,6 +632,7 @@ export async function briefForTask(ctx, task, intended = '') {
       ? {}
       : {
           cause: known.cause,
+          ...(readings?.length ? { readingSources: readings } : {}),
           ...(known.archiveHint ? { archiveHint: known.archiveHint } : {}),
           ...(known.registerHint ? { registerHint: known.registerHint } : {}),
           ...(known.issueHint ? { issueHint: known.issueHint } : {}),
@@ -646,6 +656,9 @@ export async function briefForTask(ctx, task, intended = '') {
       ? [
           'Two public accounts refer to the same site. Compare their bibliographies and search for a separately created contemporary record. A shared reference does not establish a common origin. Never file a summary that depends on an earlier account as original.',
         ]
+      : []),
+    ...(readings?.length
+      ? ['Use readingSources only as search leads. Verify the vessel and look for an independent account. Do not submit answers to the reading room.']
       : []),
     ...(!task.blind && known.archiveHint ? [lookupInstructions(known.archiveHint)] : []),
     ...(!task.blind && known.registerHint ? [registerInstructions(known.registerHint)] : []),

@@ -70,18 +70,15 @@ test('cross-site, opt-out, rate limited and non-allowlisted requests never incre
   assert.equal((await worker.fetch(new Request(origin + '/api/welcome/count'), {})).status, 405)
   assert.deepEqual(db.prepare(report).all(), [])
 })
-test('homepage highlights, walkthrough citations and random mysteries match the open collection', async () => {
+test('homepage leads to a single search and random open cases land on ships', async () => {
   const html = readFileSync('public/index.html', 'utf8')
-  const lesson = readFileSync('public/welcome/home.js', 'utf8')
   const open = [...investigations.values()].filter((s) => s.outcome !== 'supported')
-  assert(html.includes('See all ' + open.length))
-  const picks = [...html.matchAll(/class="case" href="\/discover\/([^"]+)"/g)]
-  assert.equal(picks.length, 3)
-  for (const [, slug] of picks) assert(open.some((s) => s.slug === slug))
-  for (const [, url] of investigations.get('malmi-1979-10ff53a41266').links) assert(lesson.includes(url))
+  assert.match(html, /<form id="query" action="\/wrecks"/)
+  assert(!html.includes('data-tour'))
+  assert(!html.includes('href="/discover/'))
   for (let i = 0; i < 10; i++) {
     const r = await worker.fetch(new Request(origin + '/discover/random?show=open'), {})
     assert.equal(r.status, 302)
-    assert(open.some((s) => '/discover/' + s.slug === r.headers.get('location')))
+    assert(open.some((s) => '/wrecks/' + s.slug + '#study' === r.headers.get('location')))
   }
 })

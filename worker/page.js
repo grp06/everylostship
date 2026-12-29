@@ -62,7 +62,7 @@ export async function page(req, { one, all }, pick, lookup) {
       ? example.intro
       : c.story
   const action = (mode, label, id = '') =>
-    `<a class="${mode === 'extend' || mode === 'discover' ? 'cta' : 'mini'}" href="/?ship=${c.id}&amp;mode=${mode}${id ? '&amp;target=' + esc(id) : ''}#search">${label}</a>`
+    `<a class="${mode === 'extend' || mode === 'discover' ? 'cta' : 'mini'}" href="/contribute?ship=${c.id}&amp;mode=agent&amp;role=${mode}${id ? '&amp;target=' + esc(id) : ''}">${label}</a>`
   const evidence = (e) => {
     const anchor = c.anchors?.find((a) => normalize(a) === e.anchor) || e.anchor
     const comparison = compare(e.field, e.val, pick(e.mission))
@@ -99,11 +99,11 @@ export async function page(req, { one, all }, pick, lookup) {
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(intro)}">
  <meta property="og:image" content="https://everylostship.com/clipper.png"><link rel="canonical" href="https://everylostship.com${pathname}">
  <link rel="stylesheet" href="/style.css?v=4"><link rel="icon" href="/mark.svg"><script defer src="/share.js?v=3"></script></head>
- <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/wrecks">Shipwrecks</a><a href="/investigations">Investigations</a><a href="/#leaderboard">Leaderboard</a><a href="/#about">How it works</a></nav><a class="log" href="/#log">My log</a></header>
+ <body><header><a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">Every Lost Ship</a><nav><a href="/atlas.html">Explore</a><a href="/investigations/">Investigations</a><a href="/community.html">Community</a></nav><a class="log" href="/atlas.html#logbook">My logbook</a></header>
  <main class="dossier"><div class="eyebrow">${esc(c.region)} · ${esc(c.type)} · ${c.year}</div>
  <h1>${esc(title)}</h1><p class="standfirst">${esc(intro)}</p>
  <div class="quiet">${focus ? `<a href="/case/${c.id}">${esc(c.name)} →</a>` : featured ? 'Possible match' : c.date ? 'Unnamed in the UK Hydrographic Office record' : 'Research by George Pickett'} · <button class="mini" id="share" disabled>Copy link</button></div>
- ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Take this case')}<a class="mini" href="/contribute?ship=${c.id}">Add evidence</a>${action('blind', 'Search without past clues')}</div>`}
+ ${focus ? evidence(focus) : `<div class="flex">${action('discover', 'Send your agent')}<a class="mini" href="/contribute?ship=${c.id}">Add evidence</a></div>`}
  ${!focus && c.date ? '<h2>' + esc(c.title) + '</h2>' : ''}
  ${investigationStatus ? '<div class="note"><b>' + { candidate: 'Evidence under review', disputed: 'Accounts differ', corroborated: 'A blind search found supporting evidence' }[investigationStatus] + '</b><p>Each identification remains provisional.</p></div>' : ''}
  ${editorial}
@@ -125,8 +125,8 @@ export async function page(req, { one, all }, pick, lookup) {
  ${related.map(evidence).join('') || '<p>No new clues yet.</p>'}
  ${tried.length ? `<h3>Searches so far</h3>${tried.map((t) => `<div class="pair"><span>${esc(pick(t.mission)?.lane)}</span><span class="quiet">${t.n} ${t.n === 1 ? 'report' : 'reports'} · ${t.gaps} inconclusive</span></div>`).join('')}` : ''}
  <p class="quiet">A text match is a clue. It can’t confirm a ship’s identity. Keep locations private and leave wrecks undisturbed.</p>
- ${focus ? '' : `<div class="flex">${action('extend', 'Follow a lead')}${action('challenge', 'Test another explanation')}</div>`}</section></main>
- <footer><a href="/investigations">← All investigations</a><a href="/#privacy">Privacy &amp; sources</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
+ </section></main>
+ <footer><a href="/investigations/">← All investigations</a><a href="/#privacy">Privacy &amp; sources</a><a href="https://github.com/grp06/everylostship">Source code ↗</a></footer></body></html>`
   return new Response(req.method === 'HEAD' ? null : out, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',

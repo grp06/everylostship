@@ -9,7 +9,7 @@ const labels = { lead: 'Featured lead', identity: 'Identity', voyage: 'Voyage', 
 const perPage = 20
 const number = n => n.toLocaleString('en-US')
 const normalize = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim()
-const mission = (slug, id) => '/campaign/ship/' + slug + '?mission=' + encodeURIComponent(id)
+const mission = (slug, id) => '/wrecks/' + slug + '?mission=' + encodeURIComponent(id) + '#research'
 let ships, matches, taskCount, page
 
 function add(parent, tag, text, href) {
@@ -21,23 +21,13 @@ function add(parent, tag, text, href) {
 }
 
 function showShip({ slug, name, date, region, ids, lead }) {
-  const row = add(results, 'li')
-  const detail = add(row, 'div')
-  const profile = '/wrecks/' + slug + '#history'
-  add(add(detail, 'h2'), 'a', name, profile)
-  add(detail, 'small', [date || 'Undated', region].filter(Boolean).join(' · '))
-  if (lead && ids.includes('lead') && (!task.value || task.value === 'lead')) {
-    add(add(detail, 'p'), 'a', lead, mission(slug, 'lead'))
-  }
-  const actions = add(row, 'div')
-  actions.className = 'research-links'
-  if (!ids.length) add(actions, 'a', 'Read history →', profile).className = 'outline'
-  for (const id of ids) {
-    if (task.value && task.value !== id) continue
-    const link = add(actions, 'a', labels[id] || id, mission(slug, id))
-    link.className = 'outline ' + id
-    link.setAttribute('aria-label', 'Preview task for ' + name + ' · ' + link.textContent)
-  }
+  const id = task.value || (lead && ids.includes('lead') ? 'lead' : '')
+  const row = add(results, 'a', '', id ? mission(slug, id) : '/wrecks/' + slug + '#history')
+  row.className = 'cat-item'
+  add(row, 'strong', name)
+  add(row, 'span', id === 'lead' && lead ? lead : [region, labels[id]].filter(Boolean).join(' · '))
+  add(row, 'small', date || 'Undated')
+  add(row, 'b', '→').setAttribute('aria-hidden', 'true')
 }
 
 function draw(next = 1) {
@@ -84,9 +74,7 @@ async function openIndex() {
   }))
   const compare = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
   ships.sort((a, b) => Number(!!b.lead) - Number(!!a.lead) || compare.compare(a.name, b.name) || compare.compare(a.date, b.date))
-  const total = ships.reduce((n, ship) => n + ship.ids.length, 0)
-  byId('totals').textContent = `${number(ships.length)} ships · ${number(total)} tasks`
-  search.value = params.get('q') || ''
+  search.value = (params.get('q') || '').slice(0, search.maxLength)
   if (Object.hasOwn(labels, params.get('task'))) task.value = params.get('task')
   filter(Number.parseInt(params.get('page'), 10) || 1)
   byId('filters').hidden = false

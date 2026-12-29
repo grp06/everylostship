@@ -16,6 +16,7 @@ const trips = `SELECT r.id,r.started,r.expires,r.stopped,r.allowance,r.area,r.sh
  (SELECT started FROM runs WHERE id=e.root) began,
  (SELECT run FROM expedition_legs WHERE root=e.root ORDER BY leg DESC LIMIT 1) latest,
  p.mode,q.id AS question,q.prompt,cp.name AS town,d.anchors,s.lat,s.lon,s.radiusKm,
+ c.vessel,c.year,c.slug,cs.area AS region,
  (SELECT count(*) FROM coast_tasks WHERE run=r.id)+(SELECT count(*) FROM work WHERE run=r.id) claimed,
  (SELECT count(*) FROM coast_tasks WHERE run=r.id AND finished IS NOT NULL)+
  (SELECT count(*) FROM work WHERE run=r.id AND finished IS NOT NULL) finished,
@@ -27,15 +28,23 @@ const trips = `SELECT r.id,r.started,r.expires,r.stopped,r.allowance,r.area,r.sh
  LEFT JOIN coast_questions q ON q.id=p.target AND p.mode LIKE 'coast-%'
  LEFT JOIN coast_places cp ON cp.id=q.place
  LEFT JOIN discovery_context d ON d.run=r.id LEFT JOIN expedition_scope s ON s.run=r.id
+ LEFT JOIN campaign_scopes cs ON cs.run=r.id
+ LEFT JOIN campaign_cases c ON c.brief=cs.subject AND EXISTS (
+   SELECT 1 FROM coast_tasks ct WHERE ct.run=r.id AND ct.question=c.question)
  WHERE r.person=? AND r.allowance>0`
 
 function describe(row, now) {
-  const { town, anchors, lat, lon, radiusKm, ...trip } = row
-  const grid = trip.area.startsWith('grid-')
+  const { town, anchors, lat, lon, radiusKm, vessel, year, slug, region, ...trip } = row
+  // A ship session uses the library's internal area code, not a search circle.
+  const campaign = trip.mode === 'campaign'
+  const grid = !campaign && trip.area.startsWith('grid-')
   const places = JSON.parse(anchors || '[]')
   const nearby = places.find((p) => p.role === 'town') || places.find((p) => p.role === 'waters')
   const scope = radiusKm ? { lat, lon, radiusKm } : null
-  const name = grid ? nearby?.name || 'Open water' : town || trip.area || trip.ship || 'Catalog search'
+  const name = campaign
+    ? vessel ? vessel + ' · ' + year : region || 'Ship research'
+    : grid ? nearby?.name || 'Open water' : town || trip.area || trip.ship || 'Catalog search'
+  if (campaign && slug) trip.ship = 'w:' + slug
   const access = trip.stopped ? 'stopped' : trip.expires <= now ? 'expired' : 'open'
   const status =
     trip.finished >= trip.allowance && (!trip.root || trip.latest !== trip.id)
@@ -196,7 +205,7 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
       await all(
         trips +
           (term
-            ? ` AND (instr(lower(coalesce(cp.name,'')||' '||coalesce(q.prompt,'')||' '||r.area||' '||r.ship||' '||coalesce(d.anchors,'')),?)>0 OR EXISTS (
+            ? ` AND (instr(lower(coalesce(c.vessel,'')||' '||coalesce(c.year,'')||' '||coalesce(cs.area,'')||' '||coalesce(cp.name,'')||' '||coalesce(q.prompt,'')||' '||r.area||' '||r.ship||' '||coalesce(d.anchors,'')),?)>0 OR EXISTS (
  SELECT 1 FROM coast_tasks t JOIN coast_notes n ON n.task=t.id WHERE t.run=r.id AND instr(lower(coalesce(n.name,'')||' '||coalesce(n.event,'')),?)>0))`
             : '') +
           ' ORDER BY r.started DESC,r.id DESC LIMIT ? OFFSET ?',
