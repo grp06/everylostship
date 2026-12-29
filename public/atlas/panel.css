@@ -723,6 +723,7 @@ nav button {
   margin: 16px 0 0;
 }
 #setup .duration select {
+  max-width: 62%;
   width: auto;
   margin: 0;
   min-height: 44px;

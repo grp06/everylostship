@@ -203,7 +203,7 @@ async function desktop(v, initial) {
   await shows('.journal-watch', 'Ready to review')
   await shot('Submitted')
   await send('report', first.reportBody)
-  await shows('#setup h2', 'Research complete')
+  await shows('.journal-watch', 'Awaiting next assignment')
   await button('Open my logbook')
   await shows('.j-card', 'Winter Finch')
   assert.equal(await page.locator('.j-card').count(), 1)
@@ -281,6 +281,7 @@ async function mobile(v, first, { initial, recovery, link }) {
   await shot('Mobile-stopped')
   await button('Continue research')
   await shows('#setup h2', '30 km')
+  assert.equal(await pick('#setup select').inputValue(), '30')
   await click('#dismiss')
   assert.equal(v.writes(), 1)
   await click('#questions')
@@ -296,7 +297,7 @@ async function mobile(v, first, { initial, recovery, link }) {
   const found = await send('notes', { assignment, ...recovery })
   const comparison = await send('notes', { assignment, ...link(first, found.id) })
   await send('report', found.reportBody)
-  await shows('.j-status', 'Completed')
+  await shows('.j-progress', 'Your agent can request another.')
   const card = (id) => page.locator('[data-note="' + id + '"]')
   await card(found.id).evaluate((e) => e.scrollIntoView({ block: 'center' }))
   await shot('Mobile-source')
@@ -322,6 +323,8 @@ async function recovery(v) {
   await shows('.j-card', 'recovery')
   await shot('Follow-ups')
   await button('Your findings')
+  await button('Stop access')
+  await shows('.j-status', 'Stopped')
   await button('Follow this lead')
   await shows('#setup', 'Next step')
   // A committed grant with a lost HTTP response must never be retried as a read.
@@ -433,7 +436,7 @@ async function openWater(v) {
     retry: 'pacific-search',
   })
   await button('Open my logbook')
-  await shows('.j-status', 'Completed')
+  await shows('.j-progress', 'Your agent can request another.')
   await shows('.j-card', 'A missing record doesn’t rule out a wreck.')
   assert.equal(v.writes(), 1)
   await page.setViewportSize({ width: 768, height: 1024 })
@@ -446,7 +449,7 @@ async function openWater(v) {
   await button('Withdraw')
   await shows('.j-state', 'Private')
   await button('Stop access')
-  await shows('.j-progress', 'Access stopped')
+  await shows('.j-status', 'Stopped')
   console.log(
     'PASS keyboard entry, small screen, tablet, blank circle, disconnected status, anonymous no-result search and withdrawal',
   )

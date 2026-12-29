@@ -770,7 +770,9 @@ async function api(req, env, path) {
   }
   if (path === '/api/stop') {
     check(typeof b.id === 'string', 'Missing run.')
-    await run('UPDATE runs SET stopped=1 WHERE id=? AND person=?', b.id, person.id)
+    await run(`UPDATE runs SET stopped=1 WHERE person=? AND (id=? OR id IN
+      (SELECT run FROM expedition_legs WHERE root=(SELECT root FROM expedition_legs WHERE run=?)))`,
+      person.id, b.id, b.id)
     return data({ stopped: true })
   }
   throw new Invalid('Unknown endpoint.', 404)

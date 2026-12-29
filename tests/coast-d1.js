@@ -59,6 +59,7 @@ try {
   await apply('worker/campaign-checks.sql')
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
+  await apply('worker/expeditions.sql')
   assert.equal((await call('/api/me', old, {})).alias, alias)
   const verify = async (key, id) => {
     const user = (await call('/api/me', key, {})).challenge.split('/').at(-1)
@@ -119,6 +120,7 @@ try {
   await apply('worker/campaign-checks.sql')
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
+  await apply('worker/expeditions.sql')
   assert.deepEqual(await call(book), before)
   const a = await owner(call, { share: true })
   const receipts = await Promise.all(Array.from({ length: 4 }, () => a.save(initial)))
@@ -144,6 +146,24 @@ try {
   await apply('worker/campaign-checks.sql')
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
+  await apply('worker/expeditions.sql')
+  const expedition = await owner(call, { question: 'cb-history', pace: 'maximum', minutes: 'continuous' })
+  const token = expedition.session.key
+  for (let number = 1; number <= 9; number++) {
+    const task = await call('/api/next', token, {})
+    assert.equal(task.opportunity.number, number)
+    const response = await call('/api/coast/file', token, {
+      assignment: task.assignment, retry: 'attempt-1', kind: 'attempt', gap: 'identity',
+      outcome: 'covered', reasoning: 'Checked another collection without a named incident.',
+    })
+    assert(response.finished && !response.posted)
+  }
+  const log = await call('/api/logbook', expedition.key, {view:'trip', run:expedition.session.id})
+  assert.equal(log.stats.completed, 9)
+  assert.notEqual(log.trip.latest, log.trip.id)
+  await call('/api/stop', expedition.key, {id:expedition.session.id})
+  await call('/api/coast/pulse', token, {}, 401)
+  console.log('PASS workerd + D1 continuous rotation, private checkpoints and group revocation')
   const result = await call('/api/coast/search?place=cocoa-beach&q=manifest&kind=claim')
   assert.equal(result.items.length, 2)
   assert.deepEqual((await db.prepare('PRAGMA foreign_key_check').all()).results, [])
