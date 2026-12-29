@@ -1,0 +1,319 @@
+{
+  "id": "whalers",
+  "title": "Seven ships for 1,219 people",
+  "date": "August 1871 – October 1872",
+  "region": "Arctic Alaska",
+  "intro": "The boats that chased whales now had to carry whole families through the ice. Seven ships waited in open water. One of them, the Hawaiian bark Arctic, left three different totals for the people it rescued.",
+  "sources": [
+    {
+      "id": "appeal",
+      "title": "The captains’ appeal from Champion",
+      "publisher": "U.S. Senate · Report 577",
+      "url": "https://www.govinfo.gov/content/pkg/SERIALSET-02913_00_00-125-0577-0000/pdf/SERIALSET-02913_00_00-125-0577-0000.pdf#page=8",
+      "note": "Exhibit D reproduces Henry Pease Jr.’s letter of 12 September 1871 on behalf of 32 masters.",
+      "transcript": "We shall commence sending the sick and some provisions to-morrow.",
+      "rights": "Public domain in the US. Letter published in the 1892 Senate report, page 8, Exhibit D."
+    },
+    {
+      "id": "bill",
+      "image": "whalers.webp",
+      "alt": "The Senate report lists six groups under Recapitulation and prints 173 above a certificate for 176.",
+      "transcript": "Thirty-seven men from Eugenia, 39 from Reindeer, 30 from Elizabeth Swift, 34 from J. D. Thompson, 32 from Gay Head, 4 from Roman",
+      "rights": "Public domain in the US. Senate report 577, page 9, 1892. Crew counts from the recapitulation, with line breaks joined. The next words on the page are “173 in all”. Scan from the US Government Publishing Office.",
+      "title": "The crew lists and the consul’s certificate",
+      "publisher": "U.S. Senate · Report 577",
+      "url": "https://www.govinfo.gov/content/pkg/SERIALSET-02913_00_00-125-0577-0000/pdf/SERIALSET-02913_00_00-125-0577-0000.pdf#page=9",
+      "note": "Exhibit E spans pages 8–9. The six subtotals, printed sum, dollar claim and certificate appear together on page 9."
+    },
+    {
+      "id": "tripp",
+      "title": "Captain A. N. Tripp’s sworn account",
+      "publisher": "U.S. Senate · Report 577",
+      "url": "https://www.govinfo.gov/content/pkg/SERIALSET-02913_00_00-125-0577-0000/pdf/SERIALSET-02913_00_00-125-0577-0000.pdf#page=10",
+      "note": "Exhibit G in the same compensation case records Tripp’s recollection in March 1892, two decades after the rescue."
+    },
+    {
+      "id": "advertiser",
+      "title": "From the Arctic",
+      "publisher": "Pacific Commercial Advertiser · Honolulu",
+      "url": "https://whalesite.org/howland/1871_10_28_p5_Pacific_Commercial_Advertiser.htm",
+      "note": "The 28 October 1871 supplement, page 5, combines accounts from several captains in a modern transcription with a link to the scan."
+    },
+    {
+      "id": "reamer",
+      "title": "The whaling disaster of 1871",
+      "publisher": "David Reamer · Anchorage Daily News",
+      "url": "https://www.adn.com/alaska-life/2023/02/05/the-story-of-a-19th-century-disaster-in-the-waters-off-alaska-that-signaled-the-decline-of-the-whaling-industry/",
+      "note": "The Alaska historian recounts the Iñupiat warnings and draws on Willie Williams’s memories of Monticello."
+    },
+    {
+      "id": "roll",
+      "title": "Nineteenth century commercial shipping losses",
+      "publisher": "John R. Bockstoce · The Northern Mariner",
+      "url": "https://cnrs-scrn.org/northern_mariner/vol16/tnm_16_2_53-68.pdf#page=9",
+      "note": "The 1871 entries on printed pages 61–62 list home ports, masters and the dates of individual casualties."
+    },
+    {
+      "id": "fleet",
+      "title": "The disaster of 1871",
+      "publisher": "NOAA · Office of National Marine Sanctuaries",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/disaster1871.html",
+      "note": "NOAA gives 1,219 evacuees and seven rescue ships. Sources vary on how many vessels to count as lost."
+    },
+    {
+      "id": "roman",
+      "title": "Roman and the moving floe",
+      "publisher": "NOAA · Lost Whaling Fleet",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/roman_shipwreck.html",
+      "note": "The account of the crew lowering the boats comes from Bockstoce’s Whales, Ice, and Men, pages 154–155."
+    },
+    {
+      "id": "comet",
+      "title": "Comet and the rescue boats",
+      "publisher": "NOAA · Lost Whaling Fleet",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/comet_shipwreck.html",
+      "note": "The same book describes Packard’s response and Knowles’s purchase alongside a newspaper account of the loss."
+    },
+    {
+      "id": "gayhead",
+      "title": "Gay Head and the drifting George",
+      "publisher": "NOAA · Lost Whaling Fleet",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/gayhead_shipwreck.html",
+      "note": "Bockstoce reconstructs the contact between the ships. Captain Kelley reports on the burned hulls the following year."
+    },
+    {
+      "id": "salvage",
+      "title": "Minerva and the return of the salvors",
+      "publisher": "NOAA · Lost Whaling Fleet",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/minerva_shipwreck.html",
+      "note": "Two 1872 press reports and Bockstoce’s account on pages 163–165 trace the survivors of the winter."
+    },
+    {
+      "id": "seneca",
+      "title": "The second loss of Seneca",
+      "publisher": "NOAA · Lost Whaling Fleet",
+      "url": "https://sanctuaries.noaa.gov/whalingfleet/seneca_shipwreck.html",
+      "note": "Kelley’s letter, printed on 31 October 1872, changes tack halfway through. The salvage account explains the failed tow."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "August 1871",
+      "title": "A wind worth waiting for",
+      "text": "Iñupiat traders warned the whalers to turn back, Alaska historian David Reamer writes. The captains counted on a wind that usually pushed the pack offshore. Late in August, the ice moved in again. Monticello and Elizabeth Swift ran aground.",
+      "refs": ["reamer", "advertiser"],
+      "ships": ["Monticello", "Elizabeth Swift"]
+    },
+    {
+      "when": "1–8 September",
+      "title": "Three crews lose their ships",
+      "text": "Ice lifted Roman and broke her open. Comet’s timbers snapped, leaving the stern hanging in the ice. On 8 September a floe crushed Awashonks. The crews found berths on whalers that were themselves running out of room to move.",
+      "refs": ["roman", "comet", "advertiser", "roll"],
+      "ships": ["Roman", "Comet", "Awashonks"]
+    },
+    {
+      "when": "9–12 September",
+      "title": "A letter leaves Champion",
+      "text": "Even after unloading two brigs, the captains could find no water deep enough to float them out. On 12 September Henry Pease Jr. sent an appeal from Champion to seven ships still free. The fleet had at most three months of food and fuel and no clothes for an Arctic winter.",
+      "refs": ["appeal", "advertiser"],
+      "ships": ["Champion", "Kohola", "Victoria"]
+    },
+    {
+      "when": "14–16 September",
+      "title": "The last boats come alongside",
+      "text": "Crews had sheathed their boats’ bows in copper to keep the ice from cutting through. Now the boats rode so low that crossing rough water to the waiting ships was a struggle. Once everyone was aboard, the decks were too crowded to save the boats. The crews cut them loose.",
+      "refs": ["advertiser", "tripp", "fleet"],
+      "ships": ["Arctic", "Paiea", "Reindeer"]
+    },
+    {
+      "when": "23 October 1871",
+      "title": "Counting heads in Honolulu",
+      "text": "Arctic brought the news to Honolulu. The American consul certified the arrival of 176 rescued seamen from American vessels. In the bill for their passage, the names of four men from Roman take up just two lines. The arithmetic below them goes wrong.",
+      "refs": ["bill", "advertiser"],
+      "ships": ["Arctic", "Roman", "Gay Head", "Eugenia", "J. D. Thompson"]
+    },
+    {
+      "when": "July–October 1872",
+      "title": "One ship sails again",
+      "text": "The next summer a salvage crew chopped solid ice out of Minerva’s hold and got her afloat. They tried to save Seneca too, until a gale forced them to cut the tow. In October Minerva reached San Francisco, carrying part of the fleet’s recovered cargo.",
+      "refs": ["salvage", "seneca", "roll"],
+      "ships": ["Minerva", "Seneca"]
+    }
+  ],
+  "comparison": {
+    "title": "How many people did Arctic rescue?",
+    "left": {
+      "label": "The bill · 173 or 176",
+      "text": "On page 9 the printer gives a total of 173. Add the six crews in the same sentence. They number 37, 39, 30, 34, 32 and 4. That makes 176, exactly what the consul certified and what the $6,160 claim covers at $35 a head.",
+      "refs": ["bill"]
+    },
+    "right": {
+      "label": "The captain · 222",
+      "text": "On page 10 Captain Tripp recalls taking aboard 222 people. His account includes the Hawaiian crew of Paiea, absent from the American bill. He also gives 185 for the first group of ships, omitting Roman from his list.",
+      "refs": ["tripp"]
+    },
+    "conclusion": "The bill supports 176 passengers from American ships. That still leaves a gap between the consul’s figure and Tripp’s first subtotal. A Honolulu arrival roll naming everyone aboard could test both counts."
+  },
+  "ships": [
+    {
+      "name": "Monticello",
+      "slug": "monticello-1871-de730495fe5f",
+      "area": "Chukchi Sea",
+      "role": "A child remembers the ice",
+      "story": "Willie Williams sailed on this New London bark with his father, Captain Thomas Williams. Years later he remembered the sound and force of the ice and how hard it had been to leave his floating home. Bockstoce puts the ship’s abandonment on 13 September, a day before the fleet’s general departure.",
+      "question": "Does the Williams family journal date the move into the boats separately from the decision to leave?",
+      "refs": ["reamer", "roll", "advertiser"]
+    },
+    {
+      "name": "Elizabeth Swift",
+      "slug": "elizabeth-swift-1871-7a37356dd2dc",
+      "area": "Chukchi Sea",
+      "role": "Two men named Daniela",
+      "story": "George Bliven’s New Bedford bark grounded in August and the crew left her in September. Arctic’s bill lists 30 people from Elizabeth Swift. A clerk distinguished two of them by writing Daniela and Daniela 2d.",
+      "question": "Do the original shipping papers give different ages or birthplaces for the two Danielas?",
+      "refs": ["reamer", "roll", "bill"]
+    },
+    {
+      "name": "Roman",
+      "slug": "roman-1871-c5faf3297f00",
+      "area": "Chukchi Sea",
+      "role": "Three boats on the ice",
+      "story": "The crew dragged three boats clear as the spars came down. Bockstoce puts the crushing on 1 September, while the Honolulu newspaper transcription reads 7 September. Only four men from Roman appear on Arctic’s bill.",
+      "question": "Which day did a neighboring ship’s log record taking in Roman’s crew?",
+      "refs": ["roman", "roll", "advertiser", "bill"]
+    },
+    {
+      "name": "Comet",
+      "slug": "comet-1871-0392d2fbe0ba",
+      "area": "Chukchi Sea",
+      "role": "A flag at half mast",
+      "story": "On 2 September the Honolulu brig’s flag brought help from Henry Taber. The crew were already leaving as the boats arrived. Two accounts by Bockstoce name different captains for Comet, Warren in the later list and da Silva in the earlier narrative.",
+      "question": "Whose name appears as master on Comet’s last clearance from Honolulu?",
+      "refs": ["roll", "comet"]
+    },
+    {
+      "name": "Henry Taber",
+      "slug": "henry-taber-1871-c647c6db8238",
+      "area": "Chukchi Sea",
+      "role": "A rescuer needs rescuing",
+      "story": "Captain Timothy Packard took boats to help Comet while his own bark still had some room in the pack. Less than two weeks later he had to leave Henry Taber and find passage for his own people.",
+      "question": "Which of the seven rescue ships recorded Packard’s arrival in its log?",
+      "refs": ["comet", "roll", "fleet"]
+    },
+    {
+      "name": "George Howland",
+      "slug": "george-howland-1871-0ec6c1710c91",
+      "area": "Chukchi Sea",
+      "role": "A ship for thirteen dollars",
+      "story": "Captain James Knowles bought the wreck of Comet and her cargo for $13, according to Bockstoce. His own bark, George Howland, had taken a reported 500 barrels of oil by the time he too had to leave.",
+      "question": "Does the voyage account charge the $13 purchase to Knowles or to George Howland’s owners?",
+      "refs": ["comet", "roll", "advertiser"]
+    },
+    {
+      "name": "Awashonks",
+      "slug": "awashonks-1871-405e8d9bd25f",
+      "area": "Chukchi Sea",
+      "role": "An empty oil account",
+      "story": "On 8 September the pack drove Captain Ariel Norton’s bark against ice already resting on the bottom. In a Honolulu list full of barrel counts, the entry beside Awashonks is a single word, “clean.” Other whalers took in the crew.",
+      "question": "Did Norton’s log record an unsuccessful hunt or any oil transferred before the loss?",
+      "refs": ["advertiser", "roll"]
+    },
+    {
+      "name": "Kohola",
+      "area": "Chukchi Sea",
+      "role": "Too deep even when empty",
+      "story": "Crews unloaded oil and stores from this Honolulu brig to see how little water she needed to float. She still drew nine feet, the captains told the Honolulu paper. The letter from Champion says the attempt left her stranded.",
+      "question": "Does Captain Almy’s protest list the vessel that took Kohola’s stores and the number of casks moved?",
+      "refs": ["advertiser", "appeal", "roll"]
+    },
+    {
+      "name": "Victoria",
+      "slug": "victoria-1871-9ec6c570cafd",
+      "area": "Chukchi Sea",
+      "role": "A second failed escape",
+      "story": "At 149 tons, Captain Redfield’s San Francisco brig was far smaller than Kohola. Lightening Victoria failed too. The captains called her stranded by 12 September, while Bockstoce gives 14 September for abandonment.",
+      "question": "Does Redfield’s log distinguish the day Victoria went aground from the day the crew left her?",
+      "refs": ["advertiser", "appeal", "roll"]
+    },
+    {
+      "name": "Champion",
+      "slug": "champion-1871-c85c4d91de1a",
+      "area": "Chukchi Sea",
+      "role": "The letter that got through",
+      "story": "Henry Pease Jr. wrote from this Edgartown ship on behalf of 32 masters. The sick would go first, he promised. The captains knew what they were asking of the seven ships in open water and expected the government to cover their losses.",
+      "question": "Does the surviving correspondence identify the boat crew that carried Pease’s letter?",
+      "refs": ["appeal", "roll", "tripp"]
+    },
+    {
+      "name": "Gay Head",
+      "slug": "gay-head-1871-07ddaa9108dc",
+      "area": "Chukchi Sea",
+      "role": "A captain returns the next year",
+      "story": "The drifting bark George struck Gay Head as the fleet broke up. William Kelley escaped aboard Arctic with men from his ship. Back in the Arctic in 1872, he wrote that Gay Head and Concordia had burned.",
+      "question": "Does Kelley’s full letter distinguish the damage he saw himself from what others reported to him?",
+      "refs": ["gayhead", "bill", "tripp"]
+    },
+    {
+      "name": "Eugenia",
+      "slug": "eugenia-1871-eb016f536aa7",
+      "area": "Chukchi Sea",
+      "role": "A name changes in testimony",
+      "story": "The list of 37 people from Eugenia begins with Captain Nye and ends with two men recorded simply as Joe and David. In Tripp’s later testimony, Nye’s ship appears as Eugenie. The next year, returning whalers found the bark burned.",
+      "question": "Can the New Bedford crew agreement supply full names for Joe and David?",
+      "refs": ["bill", "tripp", "roll"]
+    },
+    {
+      "name": "J. D. Thompson",
+      "slug": "j-d-thompson-1871-eb46ab078290",
+      "area": "Chukchi Sea",
+      "role": "The New London contingent",
+      "story": "Only one of the six ships on Arctic’s American bill hailed from New London. Charles Allen and 33 others from J. D. Thompson appear together. The Honolulu paper lists 100 barrels of sperm oil among the bark’s catch.",
+      "question": "Do Allen’s voyage accounts separate oil actually landed from the catch reported in Honolulu?",
+      "refs": ["bill", "roll", "advertiser"]
+    },
+    {
+      "name": "Reindeer",
+      "slug": "reindeer-1871-01596e39327f",
+      "area": "Chukchi Sea",
+      "role": "Oil outlasts its ship",
+      "story": "Captain Loveland heads the largest group on Arctic’s bill, 39 from Reindeer. The Honolulu paper credited his ship with 800 barrels. The next year salvors collected casks that had washed ashore from Reindeer and Champion.",
+      "question": "Do the salvage accounts separate Reindeer’s recovered barrels from Champion’s?",
+      "refs": ["bill", "advertiser", "salvage"]
+    },
+    {
+      "name": "Paiea",
+      "slug": "paiea-1871-616a26ff6701",
+      "area": "Chukchi Sea",
+      "role": "Missing from the American bill",
+      "story": "The Honolulu bark’s people disappear from view if you read only the claim for American crews. Captain Tripp named Paiea separately in his sworn account and the Honolulu newspaper credited her captain as a source.",
+      "question": "How many people from Paiea did the Hawaiian harbor master enter under Arctic on 23 October?",
+      "refs": ["tripp", "bill", "advertiser", "roll"]
+    },
+    {
+      "name": "Arctic",
+      "area": "Chukchi Sea",
+      "role": "The ship that brought word",
+      "story": "Captain Tripp saw Progress flying her colors at half mast and rowed over to learn why. By the morning of 14 September the two barks had anchored together to wait for the evacuees. Arctic reached Honolulu on 23 October.",
+      "question": "Does Arctic’s own log give a running count of arrivals each day from 14 to 16 September?",
+      "refs": ["tripp", "advertiser"]
+    },
+    {
+      "name": "Seneca",
+      "slug": "seneca-1871-e32db50ff375",
+      "area": "Chukchi Sea",
+      "role": "Two verdicts in one letter",
+      "story": "William Kelley first thought his brother Edmund’s vessel might be saved. Then he saw her on her side and added a much bleaker assessment to his letter. Florence had tried to tow the damaged bark and cut her loose in bad weather.",
+      "question": "On what day did Florence’s log record cutting Seneca adrift?",
+      "refs": ["seneca", "roll"]
+    },
+    {
+      "name": "Minerva",
+      "slug": "minerva-1871-7c0c6e1dad56",
+      "area": "Chukchi Sea",
+      "role": "The bark that came back",
+      "story": "Minerva’s cabin lay in disarray but her hull was still sound. Ned Herendeen’s crew freed her, fitted replacement sails and bought baleen from local people. The bark reached San Francisco and changed hands.",
+      "question": "Who bought Minerva in San Francisco, and what price did the bill of sale record?",
+      "refs": ["salvage", "roll"]
+    }
+  ]
+}

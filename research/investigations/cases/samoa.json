@@ -1,0 +1,231 @@
+{
+  "id": "samoa",
+  "title": "A lifeline from Apia",
+  "date": "15–17 March 1889",
+  "region": "Samoa",
+  "intro": "Seven foreign warships crowded Apia Harbour. Only one fought its way out of the hurricane. On shore, Samoans waded in up to their necks to catch a rope. One American officer wrote that nobody would swim a line out to Vandalia. Another gave the swimmer’s name.",
+  "sources": [
+    {
+      "id": "reports",
+      "title": "The storm at Apia, Samoa, 15–16 March 1889",
+      "publisher": "US Naval History and Heritage Command",
+      "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/t/typhoons-and-hurricanes-the-storm-at-apia-samoa-15-16-march-1889.html",
+      "note": "Kimberly’s dispatch and special report name rescuers. The introduction says all three German ships sank, though the dispatch describes Olga on the beach.",
+      "transcript": "Teoteo, a Samoan of Apia, made a desperate attempt to swim off to the Vandalia with a line while the gale was at its height.",
+      "rights": "Public domain US Navy report, 1889. L. A. Kimberly, Conduct of Officers and Men, paragraph beginning “Teoteo”."
+    },
+    {
+      "id": "hawley",
+      "title": "The Samoan Hurricane of 1889",
+      "publisher": "John M. Hawley, US Naval Institute Proceedings",
+      "url": "https://www.usni.org/magazines/proceedings/1939/december/samoan-hurricane-1889",
+      "note": "Hawley’s journal, published in 1939, describes his own escape from Nipsic and what he understood about efforts to reach Vandalia."
+    },
+    {
+      "id": "hamburg",
+      "title": "Die Katastrophe bei Samoa",
+      "publisher": "Hamburgischer Correspondent",
+      "url": "https://resolver.sub.uni-hamburg.de/kitodo/PPN689065124_18890401/page/1",
+      "note": "1 April 1889, midday edition, page 1, right column. The scan reads Agur and 16 March. The automated text misreads both."
+    },
+    {
+      "id": "sydney",
+      "title": "The Merchantmen",
+      "publisher": "Evening News, Sydney",
+      "url": "https://nla.gov.au/nla.news-article108899989",
+      "note": "1 April 1889, page 3. The paper describes two wrecks but treats Santiago’s loss as a guess."
+    },
+    {
+      "id": "weather",
+      "title": "The Samoan Hurricane of March, 1889",
+      "publisher": "Everett Hayden, US Naval Institute Proceedings",
+      "url": "https://www.usni.org/magazines/proceedings/1891/april/samoan-hurricane-march-1889",
+      "note": "Kimberly’s letter of 29 April 1889, printed in Hayden’s study, describes the two falls in air pressure.",
+      "transcript": "At midnight, however, the barometer commenced falling again, the wind had increased, and the sea was rising high.",
+      "rights": "Public domain US Navy correspondence published in 1891. L. A. Kimberly to J. G. Walker, paragraph beginning “At midnight”."
+    },
+    {
+      "id": "letter",
+      "title": "Seumanutafa and Fa’atulia",
+      "publisher": "William Churchill, US Naval Institute Proceedings",
+      "url": "https://www.usni.org/magazines/proceedings/1908/june/seumanutafa-and-faatulia",
+      "note": "Churchill’s letter of 8 April 1908 remembers the work of both rescuers and asks the Naval Academy to display their portraits."
+    },
+    {
+      "id": "gray",
+      "title": "The Apia Hurricane of 1889",
+      "publisher": "J. A. C. Gray, US Naval Institute Proceedings",
+      "url": "https://www.usni.org/magazines/proceedings/1960/june/apia-hurricane-1889",
+      "note": "Gray reconstructs the crews’ decisions and distinguishes the ships that sailed for repairs from the four that could never sail again."
+    },
+    {
+      "id": "hague",
+      "title": "The other ships at Apia in March, 1889",
+      "publisher": "Graham Hague",
+      "url": "https://www.grahamhague.com/theotherships.shtml",
+      "note": "The merchant list gives alternate spellings and identifies Lily as the vessel struck by Nipsic. Hawley leaves that boat unnamed."
+    },
+    {
+      "id": "kimberly",
+      "title": "Samoan Hurricane",
+      "publisher": "L. A. Kimberly, Naval Historical Foundation",
+      "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/s/samoan-hurricane-kimberly.html",
+      "note": "Kimberly’s illustrated manuscript follows the flag of Trenton onto Olga and records the German ship’s departure for repairs."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "15 Mar · Afternoon",
+      "title": "A misleading rise",
+      "text": "Three American and three German warships faced each other in Apia as their governments vied for influence in Samoa. The British cruiser Calliope lay among them. On Trenton, the barometer began to rise about three o’clock. Admiral Kimberly thought the worst might be over. At midnight the needle fell again.",
+      "refs": ["reports", "weather"],
+      "ships": ["USS Trenton", "HMS Calliope"]
+    },
+    {
+      "when": "16 Mar · Daybreak",
+      "title": "The ships break loose",
+      "text": "At daylight John Hawley looked out from Nipsic. The German gunboat Eber had disappeared. A wave had lifted Adler onto the reef and left her on her side. A telegram later reported that all hands on two trading ships, Peter Godeffroy and Agur, had survived their strandings.",
+      "refs": ["hawley", "hamburg"],
+      "ships": ["SMS Eber", "SMS Adler", "Peter Godeffroy", "Agur"]
+    },
+    {
+      "when": "16 Mar · Morning",
+      "title": "A rope to the trees",
+      "text": "Nipsic ran onto the beach. A boat sent to take a line ashore capsized. This time the sailors weighted the end of a light rope and threw it. Samoans waded in to catch it and hauled a heavier rope to the coconut trees. Two men carried Hawley ashore on their shoulders.",
+      "refs": ["hawley"],
+      "ships": ["USS Nipsic"]
+    },
+    {
+      "when": "16 Mar · Late morning",
+      "title": "One ship steams out",
+      "text": "Calliope edged past Trenton so closely that the men watching feared a collision. They cheered as she passed. In the harbour, Vandalia settled underwater. Her crew climbed into the rigging. At some point in the gale Teoteo of Apia tried to swim a line out to them, with Toga tending it.",
+      "refs": ["reports", "hawley", "gray"],
+      "ships": ["HMS Calliope", "USS Trenton", "USS Vandalia"]
+    },
+    {
+      "when": "16 Mar · Evening",
+      "title": "Rockets carry the lines",
+      "text": "Trenton was drifting straight at Vandalia. Before the hulls struck, sailors fired rockets trailing lines to the men overhead. Kimberly reported that the men on two masts got across just before the collision brought both masts down.",
+      "refs": ["reports"],
+      "ships": ["USS Trenton", "USS Vandalia"]
+    },
+    {
+      "when": "17 Mar · Before dawn",
+      "title": "Seumanutafa takes the helm",
+      "text": "Seumanutafa, chief of Apia, and Selu Leauanae organised boat crews. In the dark, Seumanutafa steered the first boat to take lines to Trenton. William Churchill later recalled the work at the chief’s house, where Fa’atulia directed care for the men brought in from the water.",
+      "refs": ["reports", "letter"],
+      "ships": ["USS Trenton"]
+    }
+  ],
+  "comparison": {
+    "title": "Who tried to reach Vandalia?",
+    "left": {
+      "label": "Hawley’s journal",
+      "text": "Samoans had carried Hawley out of the water. Yet he wrote that even an offer of $1,000 in gold failed to find anyone willing to take a line to Vandalia.",
+      "refs": ["hawley"]
+    },
+    "right": {
+      "label": "Kimberly’s commendation",
+      "text": "In a special report, the admiral named Teoteo as the swimmer who nearly died in the attempt and Toga as the man who helped him handle the line. He asked the Navy to honour Teoteo.",
+      "refs": ["reports"]
+    },
+    "conclusion": "An unsuccessful swim could have gone unseen by Hawley. Kimberly gives us two names to follow. Neither account establishes whether Teoteo knew about the reward or when he entered the water relative to the offer."
+  },
+  "ships": [
+    {
+      "name": "USS Vandalia",
+      "slug": "vandalia-1889-c078be71d5cb",
+      "area": "Apia Harbour",
+      "role": "Hours in the rigging",
+      "story": "The American sloop sank in water shallow enough for her masts to stand clear. After the first men escaped by rocket line, others still clung to the foremast. Trenton came to rest alongside and the last group could cross.",
+      "question": "Did the Navy’s reply to Kimberly name both Teoteo and Toga for their attempted rescue?",
+      "refs": ["reports", "gray"]
+    },
+    {
+      "name": "USS Nipsic",
+      "slug": "nipsic-1889-e19cb070ffe7",
+      "area": "Apia Harbour",
+      "role": "Rebuilt from two wrecks",
+      "story": "Charles Fruen Sr. of Apia saved the ship’s surgeon, E. Z. Derr. The gunboat survived too. After the crew got her afloat, mechanics fitted a spar from Trenton and a smokestack from Vandalia to replace fittings torn away in the gale.",
+      "question": "Which of the borrowed parts were still on board when Nipsic reached Honolulu for repairs?",
+      "refs": ["reports", "hawley", "gray"]
+    },
+    {
+      "name": "USS Trenton",
+      "slug": "trenton-1889-6f587d49186d",
+      "area": "Apia Harbour",
+      "role": "The flag that changed ships",
+      "story": "After the flagship lost her steering, Kimberly asked the captain to fly the ensign in case they went down. A collision snapped the lines and blew the flag aboard Olga. The German captain returned it after the storm. By then the Americans had a ship they could no longer pump dry.",
+      "question": "Does Olga’s log record who recovered the American flag and when it went back?",
+      "refs": ["kimberly", "reports"]
+    },
+    {
+      "name": "HMS Calliope",
+      "area": "Apia Harbour",
+      "role": "Four hours standing still",
+      "story": "Captain Kane got the British cruiser into open water. Even there, Kimberly reported, she spent four hours at full power making no headway. On her return Kane lent the Americans diving gear to recover their stores.",
+      "question": "Which four hours in the engine room log match the interval Kimberly describes?",
+      "refs": ["reports", "gray"]
+    },
+    {
+      "name": "SMS Adler",
+      "slug": "adler-1889-cc5c0f963c24",
+      "area": "Apia Harbour",
+      "role": "A night on her side",
+      "story": "Captain Fritze timed the release of his anchor cables to a rising wave. It carried the ship onto the reef. Samoan swimmers struggled to get lines out, and those still aboard spent the night on the wreck before help reached them on Sunday.",
+      "question": "Do the German survivors’ statements identify the crew that finally brought them ashore?",
+      "refs": ["gray", "kimberly", "hawley"]
+    },
+    {
+      "name": "SMS Eber",
+      "slug": "eber-1889-f00b5c37696c",
+      "area": "Apia Harbour",
+      "role": "Names lost in transmission",
+      "story": "Hawley remembered seeing little of the German gunboat beyond an ornament from her bow. In Hamburg, families faced another obstacle. The telegram listing Eber’s survivors and Adler’s missing men was so garbled that officials had to check names in two naval ports.",
+      "question": "How many of Eber’s survivors did the corrected Admiralty list place aboard at the start of the storm?",
+      "refs": ["hawley", "hamburg"]
+    },
+    {
+      "name": "SMS Olga",
+      "area": "Apia Harbour",
+      "role": "A pilot pulled aboard",
+      "story": "Olga’s crew hauled an exhausted harbour pilot out of the sea. Once revived, he helped the Germans choose where to beach their ship. A Hamburg report credits men sent by Mataʻafa with helping to refloat her. Olga later sailed to Sydney for repairs.",
+      "question": "Does the German captain’s report name the pilot or any of Mataʻafa’s salvage party?",
+      "refs": ["hawley", "hamburg", "kimberly"]
+    },
+    {
+      "name": "Lily",
+      "area": "Apia Harbour",
+      "role": "The pilot’s lost schooner",
+      "story": "Sydney’s Evening News lists Lily as a 45-ton New Zealand-built schooner lost in the hurricane. Graham Hague identifies her as the craft Nipsic struck. Hawley recalled throwing a line that fell short of three men. Only the pilot survived. Hawley never names the boat in that account.",
+      "question": "Can the harbour pilot’s own report confirm that the boat Nipsic struck was Lily?",
+      "refs": ["sydney", "hague", "hawley"]
+    },
+    {
+      "name": "Peter Godeffroy",
+      "slug": "peter-goddefroy-1889-d835c9454b4a",
+      "area": "Apia Harbour",
+      "role": "A cargo of dried coconut",
+      "story": "After unloading goods from Hamburg in Sydney, Captain Moller brought the iron barque to Apia to load copra for Europe. The Sydney paper guessed she was nearly full. Hamburg reported all hands safe. The catalogue spells her name Peter Goddefroy.",
+      "question": "How much copra had the plantation company actually delivered by 16 March, according to its loading accounts?",
+      "refs": ["sydney", "hamburg"]
+    },
+    {
+      "name": "Agur",
+      "slug": "agur-1889-a120a41f7143",
+      "area": "Apia Harbour",
+      "role": "Four letters in newsprint",
+      "story": "The Hamburg telegram pairs Agur with Peter Godeffroy and reports both crews safe. The archive’s automated transcript turns the ship’s name into Agnr. The printed page reads Agur. The paper calls both vessels German, while the catalogue gives Agur a Danish flag.",
+      "question": "Which flag and home port appear in Agur’s last entry in the Apia customs book?",
+      "refs": ["hamburg", "hague"]
+    },
+    {
+      "name": "Santiago",
+      "area": "Apia Harbour",
+      "role": "A loss still in doubt",
+      "story": "The Evening News put this German barque in Samoa loading copra for Europe. The paper could give her owner, tonnage and year of construction, yet it could only guess whether she had gone down. A later compilation lists her among the reported losses at Apia.",
+      "question": "Does a clearance or arrival notice after 16 March name the 460-ton Santiago owned by E. F. C. Tobias of Brake?",
+      "refs": ["sydney", "hague"]
+    }
+  ]
+}

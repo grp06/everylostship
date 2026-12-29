@@ -1,0 +1,305 @@
+{
+  "id": "cyclone",
+  "title": "When Calcutta broke its moorings",
+  "date": "4–8 October 1864",
+  "region": "Bengal, India",
+  "intro": "The wind was easing when the river rose. Ships that had held through the worst of the cyclone broke loose together. By morning, only 23 of the 195 vessels in Calcutta’s port had escaped damage.",
+  "sources": [
+    {
+      "id": "log",
+      "title": "Comet’s log, 4–11 October",
+      "publisher": "Report on the Calcutta Cyclone, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n183/mode/1up",
+      "note": "Appendix, pp. xiv–xv, records the loss of both anchors and a visit from a boat carrying news of survivors.",
+      "transcript": "lowered down the Station Lantern, shewed no more lights",
+      "rights": "Public domain in the US. Printed in 1866, appendix p. xiv, entry for 4 October."
+    },
+    {
+      "id": "tugs",
+      "title": "Alexandra in the eye of the storm",
+      "publisher": "J. E. Gastrell and H. F. Blanford, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n46/mode/1up",
+      "note": "Pages 28–29 reproduce an account from The Englishman and record the loss of two other tugs and the lightship Hope."
+    },
+    {
+      "id": "hospital",
+      "title": "Captain Lewis and the hospital ship",
+      "publisher": "J. E. Gastrell and H. F. Blanford, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n53/mode/1up",
+      "note": "Pages 35–36 combine Lewis’s account with two others and flag a disputed wave height."
+    },
+    {
+      "id": "pilot",
+      "title": "G. Noaks reports the loss of both masts",
+      "publisher": "Kedgeree, letter of 10 October 1864",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n189/mode/1up",
+      "note": "Appendix, pp. xx–xxi, preserves the pilot’s first impression and the crew’s discovery the next morning.",
+      "transcript": "Vessel lying with her hatches in the water.",
+      "rights": "Public domain in the US. Printed in the 1866 cyclone report, appendix p. xx, 11.30 a.m. entry."
+    },
+    {
+      "id": "wave",
+      "title": "The surge reaches the city",
+      "publisher": "J. E. Gastrell and H. F. Blanford, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n140/mode/1up",
+      "note": "Page 122 compares the arrival of the surge with the predicted tide and the peak of the wind."
+    },
+    {
+      "id": "river",
+      "title": "The passengers and crews",
+      "publisher": "J. E. Gastrell and H. F. Blanford, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n157/mode/1up",
+      "note": "Page 139 separates the survivors of Ally into two groups but gives a death toll that is hard to reconcile with the paragraph above it."
+    },
+    {
+      "id": "losses",
+      "title": "The port tally and the list below it",
+      "publisher": "J. E. Gastrell and H. F. Blanford, 1866",
+      "url": "https://archive.org/details/reportoncalcutt00blangoog/page/n162/mode/1up",
+      "note": "Read pp. 143–144 together. The authors point out a discrepancy between Mr Eden’s figures and R. Stewart’s list."
+    },
+    {
+      "id": "telegram",
+      "title": "The hurricane at Calcutta",
+      "publisher": "The Bombay Gazette, 12 October 1864",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/The_Bombay_Gazette,_12_October_1864_(IA_dli.granth.23477).pdf#page=2",
+      "note": "The telegram dated 8 October on the second page reports losses, suspended trade and an interrupted mail voyage.",
+      "transcript": "No produce offering for shipment at all.",
+      "rights": "Public domain in the US. Printed 12 October 1864, PDF p. 2, Calcutta telegram of 8 October."
+    },
+    {
+      "id": "rescue",
+      "image": "cyclone.webp",
+      "alt": "A column of the Bombay Gazette describes Cleary swimming a rope to Govindpore and saving seven men.",
+      "title": "Calcutta dispatches and a tribute to Edward Cleary",
+      "publisher": "The Bombay Gazette, 17 October 1864",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/The_Bombay_Gazette,_17_October_1864_(IA_dli.granth.23481).pdf#page=2",
+      "note": "On PDF p. 2 compare the tribute low in column three with the dispatches in column five. They disagree about the rescue count.",
+      "transcript": "he reached his destination and saved seven men",
+      "rights": "Public domain in the US. The Bombay Gazette, 17 October 1864, page 2, column three. Detail from the digitized issue on Wikimedia Commons."
+    },
+    {
+      "id": "press",
+      "title": "India. The cyclone at Calcutta",
+      "publisher": "The New York Times, 24 November 1864",
+      "url": "https://www.nytimes.com/1864/11/24/archives/general-news-india-the-cyclone-at-calcutta.html",
+      "note": "Archive excerpts describe a rescue from Govindpore and distinguish a floating church from a tug. Full access may require a subscription."
+    },
+    {
+      "id": "voyages",
+      "title": "Overview and destruction at sea",
+      "publisher": "The Voyages of the Clarence",
+      "url": "https://scalar.usc.edu/works/the-voyages-of-the-clarence/overview-and-impact-on-ships",
+      "note": "This later account draws on the same 1866 report and shows how investigators used the logs of surviving ships."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "4 Oct · Morning to night",
+      "title": "A floating light goes dark",
+      "text": "Ally sailed from Calcutta for Mauritius with 335 emigrants aboard, including children. Downriver, Comet’s crew burned blue lights at half-hour intervals after sunset. At about 11.30 pm the lightship lost one anchor, then the next. The crew lowered the lantern as the ship drifted away.",
+      "refs": ["river", "voyages", "log"],
+      "ships": ["Ally", "Comet"]
+    },
+    {
+      "when": "5 Oct · Morning",
+      "title": "Birds fall onto the deck",
+      "text": "For about 45 minutes the wind dropped around the tug Alexandra. In the sudden calm the crew saw land birds falling onto the deck, some dead. Only then did they discover their cable had parted. The engines were running flat out.",
+      "refs": ["tugs"],
+      "ships": ["Alexandra"]
+    },
+    {
+      "when": "5 Oct · 11 am to noon",
+      "title": "An hour on the river",
+      "text": "A wave lifted the hospital ship Bentinck with two anchors still attached and snapped the chain of a third. Aboard the pilot brig Kedgeree, water was pouring in. The crew cut away the mainmast. Only after the foremast went too did the brig come upright.",
+      "refs": ["hospital", "pilot"],
+      "ships": ["Bentinck", "Kedgeree"]
+    },
+    {
+      "when": "5 Oct · 3.45 pm",
+      "title": "The river lifts the fleet",
+      "text": "The surge reached Calcutta about an hour after the wind peaked. As the water rose, the extra strain broke moorings. Drifting ships swept up others that had held fast in midstream. A collision split Govindpore down to the waterline. The crew climbed into the rigging.",
+      "refs": ["wave", "losses", "rescue"],
+      "ships": ["Bengal", "Govindpore", "Thunder", "Calcutta"]
+    },
+    {
+      "when": "5 Oct · During the gale",
+      "title": "A line reaches the crew",
+      "text": "The small boats had vanished or washed up on the road. A magistrate needed a swimmer to get a rope to Govindpore. A sailor named Edward Cleary volunteered. The newspapers agree he reached the ship but give three different counts of the lives he saved.",
+      "refs": ["rescue", "press"],
+      "ships": ["Govindpore"]
+    },
+    {
+      "when": "8 Oct · Morning",
+      "title": "Two men on wreckage",
+      "text": "A boat from Golden Horn came alongside Comet. An officer said his ship had picked up two sailors from a vessel he called Persia or Omer Persia. The cyclone report later identified Persia and described the piece of wreckage that kept them afloat.",
+      "refs": ["log", "river"],
+      "ships": ["Persia", "Comet"]
+    }
+  ],
+  "comparison": {
+    "title": "Why are five ships missing from the count?",
+    "left": {
+      "label": "Mr Eden’s 36 losses",
+      "text": "The 1866 report counts 195 ships in port. By the next morning 23 had escaped damage, 39 had suffered slight damage and 97 severe damage. That leaves 36 sunk, destroyed or damaged enough to write off.",
+      "refs": ["losses"]
+    },
+    "right": {
+      "label": "R. Stewart’s 31 names",
+      "text": "A merchant supplied the list at the foot of page 144. It names just 31 vessels. Two entries read Hindustan, one a 1,200-ton P&O hulk and the other a vessel of 454 tons. Merging the names would widen the gap.",
+      "refs": ["losses", "press"]
+    },
+    "conclusion": "The authors spotted the difference and printed both counts. Five is the gap between the totals. To identify any missing ships, we would need Eden’s individual returns and the dates when each surveyor decided a hull was beyond repair."
+  },
+  "ships": [
+    {
+      "name": "Ally",
+      "area": "Lower Hooghly",
+      "role": "Figures that won’t balance",
+      "story": "Ally sank on the outward voyage to Mauritius. The report counts 335 emigrants and says 22 survived, along with seven sailors. That leaves 313 emigrants unaccounted for, yet the table on the same page gives 306 deaths for the ship.",
+      "question": "Do the embarkation register and a list of survivors count the seven sailors separately from the passengers?",
+      "refs": ["river", "telegram"]
+    },
+    {
+      "name": "Comet",
+      "area": "Bay of Bengal",
+      "role": "The lightship that went dark",
+      "story": "Waves carried off a boat and washed the hen coops overboard. Once Comet’s crew had pumped most of the water out, they rigged a spare anchor. It took a tow from Orissa and a further check of the buoy before they could safely show the station light again.",
+      "question": "Did Orissa’s log record when Comet’s crew asked for a tow and when the line was cast off?",
+      "refs": ["log"]
+    },
+    {
+      "name": "Alexandra",
+      "slug": "alexandra-1864-e198b67290dd",
+      "area": "Bay of Bengal",
+      "role": "A compass swept away",
+      "story": "When the wind returned, it flung a small boat aboard the steam tug and knocked out the compass. Alexandra grounded at about three in the afternoon. By nine that night the tide had risen enough for the tug to reverse off the sand.",
+      "question": "Does the tug’s engine log record the hours spent under full power before the grounding?",
+      "refs": ["tugs"]
+    },
+    {
+      "name": "Phoenix",
+      "slug": "phoenix-1864-e97e0dc39abc",
+      "area": "Lower Hooghly",
+      "role": "Three survivors from a tug",
+      "story": "The steam tugs Phoenix and Dwarkanauth were both at anchor when the cyclone struck. Both sank. The three survivors the report counts between them all came from Phoenix.",
+      "question": "Can a harbour master’s return name the three Phoenix crew members who survived?",
+      "refs": ["tugs", "river", "voyages"]
+    },
+    {
+      "name": "Hope",
+      "slug": "hope-1864-d7f7afb12510",
+      "area": "Bay of Bengal",
+      "role": "A gap in the lights",
+      "story": "Comet’s men kept writing in their log as the ship drifted. A single line on page 29 records the fate of the other lightship, Hope. The ship went down with the entire crew.",
+      "question": "Does the pilot service’s last pay list before the cyclone identify everyone stationed aboard Hope?",
+      "refs": ["tugs", "log", "voyages"]
+    },
+    {
+      "name": "Bentinck",
+      "slug": "bentinck-1864-d8ef733048bd",
+      "area": "Lower Hooghly",
+      "role": "A hospital over the embankment",
+      "story": "Bentinck needed 20 feet of water to float. Captain Lewis saw the bows plunge as the surge picked the ship up. The hospital ship came to rest on land. A dispatch to Bombay reported the crew and passengers safe.",
+      "question": "Can the hospital’s transfer register show when the patients were taken off the stranded ship?",
+      "refs": ["hospital", "losses", "rescue"]
+    },
+    {
+      "name": "Kedgeree",
+      "slug": "kedgeree-1864-ba46ad337431",
+      "area": "Lower Hooghly",
+      "role": "Two masts for a hull",
+      "story": "Pilot G. Noaks thought his brig had lost both anchors. After the crew cut the masts away and saved the vessel, they hauled in the chains. The next morning the starboard anchor came up with a bent stock.",
+      "question": "What did the pilot service’s repair account charge for replacing the two masts and repairing the anchor?",
+      "refs": ["pilot"]
+    },
+    {
+      "name": "Govindpore",
+      "slug": "govindpore-1864-c7dcb85556e1",
+      "area": "Calcutta",
+      "role": "One line, three counts",
+      "story": "One page of The Bombay Gazette credits Cleary with saving seven men in one column and the captain and nine crew in another. The New York Times gives eight. A further account says a boy died in the rigging.",
+      "question": "Can the crew agreement and a coroner’s return establish how many people were on board and who survived?",
+      "refs": ["rescue", "press"]
+    },
+    {
+      "name": "Lady Franklin",
+      "slug": "lady-franklin-1864-cf5a7e627a65",
+      "area": "Calcutta",
+      "role": "Two departures for Bombay",
+      "story": "The 8 October telegram put Lady Franklin and Southampton together. Both had been due to sail for Bombay, and the sender counted both as total losses. A further dispatch corrected the rumour that Lady Franklin’s crew had gone down with the ship. They had been rescued.",
+      "question": "Which boats took Lady Franklin’s crew off, according to the harbour rescue returns?",
+      "refs": ["telegram", "rescue", "losses"]
+    },
+    {
+      "name": "Vespasian",
+      "slug": "vespasian-1864-c6ad1438cb6c",
+      "area": "Calcutta",
+      "role": "Two tonnages for one ship",
+      "story": "Vespasian was loading for London when the cyclone hit. A telegram reported ten deaths and gave the vessel’s tonnage as 1,640. The published account of the sinking lists 919 tons. Neither figure comes with a measurement rule.",
+      "question": "Does Vespasian’s register give separate tonnages that explain the two figures?",
+      "refs": ["telegram", "losses"]
+    },
+    {
+      "name": "Great Tasmania",
+      "slug": "great-tasmania-1864-8331dbf96925",
+      "area": "Calcutta",
+      "role": "The largest name on the list",
+      "story": "Three days after the cyclone, the sender of the Calcutta telegram still qualified Great Tasmania’s loss as probable. At 2,163 tons the ship later headed Stewart’s list. His table groups destroyed ships and financial write-offs together.",
+      "question": "Did an underwriter’s survey recommend dismantling Great Tasmania or selling the hull afloat?",
+      "refs": ["telegram", "losses"]
+    },
+    {
+      "name": "Hindostan",
+      "area": "Calcutta",
+      "role": "The floating church",
+      "story": "A newspaper described a hulk used as a floating church that broke loose and struck Nemesis. The cyclone report calls the P&O hulk Hindustan and dates its sinking to the following morning. A second Hindustan appears lower down the list.",
+      "question": "Can P&O’s inventory match the church to the 1,200-ton hulk and establish the spelling used by its owner?",
+      "refs": ["press", "losses"]
+    },
+    {
+      "name": "Thunder",
+      "slug": "thunder-1864-4b436a6e7309",
+      "area": "Calcutta",
+      "role": "One wreck on another",
+      "story": "An early telegram dismissed Thunder in a few words as stranded and broken. A correspondent looking at the China steamer from the city saw a hull tipped towards the river, almost level with the road. Another wreck lay underneath.",
+      "question": "Did the salvage survey for Thunder name the vessel trapped under the steamer?",
+      "refs": ["telegram", "rescue"]
+    },
+    {
+      "name": "Calcutta",
+      "area": "Calcutta",
+      "role": "The missing railway connection",
+      "story": "Calcutta carried railway passengers across the river. The ferry’s destruction left the railway company unable to get people across, and a correspondent reported that the company had closed its Calcutta station.",
+      "question": "Which railway notice first advertised a replacement ferry or the reopening of the station?",
+      "refs": ["rescue"]
+    },
+    {
+      "name": "Alphée",
+      "slug": "alphee-1864-9b9eff617b91",
+      "area": "Lower Hooghly",
+      "role": "A mail voyage interrupted",
+      "story": "The French mail steamer had set out for Galle. A telegram dated 8 October said Alphée had put back badly damaged the previous day. The cargo of silk and opium needed another ship, and a correspondent reported no vessel available to take the mail.",
+      "question": "Which steamer cleared Calcutta with Alphée’s cargo, according to the outward manifests?",
+      "refs": ["telegram", "rescue"]
+    },
+    {
+      "name": "Persia",
+      "slug": "persia-1864-1edbdfcd5be8",
+      "area": "Bay of Bengal",
+      "role": "Who picked up the survivors?",
+      "story": "The report credits Golden Horn with rescuing two sailors from the Rangoon steamer. The visit to Comet gave the lightship’s crew a chance to hear the story from a Golden Horn officer. Later the same day another steamer, Orissa, towed Comet.",
+      "question": "What names and rescue dates appear in Golden Horn’s log and Orissa’s passenger return?",
+      "refs": ["log", "river"]
+    },
+    {
+      "name": "Bengal",
+      "slug": "bengal-1864-cc613aecf338",
+      "area": "Calcutta",
+      "role": "They dug a dock around it",
+      "story": "The surge left the 2,185-ton P&O steamer high and dry. For more than two months Bengal stood on land in full view. Workers finally dug a dock around the hull and towed the ship back into deep water.",
+      "question": "When does P&O’s repair ledger record the successful tow, and what did the excavation cost?",
+      "refs": ["losses", "press"]
+    }
+  ]
+}

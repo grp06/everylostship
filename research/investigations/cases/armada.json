@@ -1,0 +1,233 @@
+{
+  "id": "armada",
+  "title": "Shipwrecked twice off Ireland",
+  "date": "September–October 1588",
+  "region": "Ireland",
+  "intro": "A leaking supply ship took 264 people off a sinking transport. Then the rescuers lost their ship too. As the Spanish Armada tried to get home, the same men could appear in the stories of two or even three wrecks.",
+  "sources": [
+    {
+      "id": "letter",
+      "title": "Captain Cuellar’s Adventures in Connacht and Ulster",
+      "publisher": "Hugh Allingham and Robert Crawford, 1897",
+      "url": "https://www.gutenberg.org/files/52472/52472-h/52472-h.htm",
+      "note": "Pages 48–50 contain Cuéllar’s account of the storm, while pages 26–29 give Allingham’s reconstruction of Leyva’s journey.",
+      "transcript": "for within the space of an hour all three ships were broken in pieces",
+      "rights": "Public domain in the United States. Robert Crawford’s 1897 translation, p. 48."
+    },
+    {
+      "id": "fleet",
+      "title": "Armada, appendices on ships, soldiers and sources",
+      "publisher": "Colin Martin and Geoffrey Parker, Yale University Press",
+      "url": "https://dhjhkxawhe8q4.cloudfront.net/yup-london/wp-content/uploads/2023/02/14052452/Armada-9780300259865-appendices.pdf",
+      "note": "Compare the fleet tables on pp. 2–22 and 28–35 with the archive references on pp. 90 and 136–138."
+    },
+    {
+      "id": "museum",
+      "title": "La Trinidad Valencera",
+      "publisher": "Inishowen Maritime Museum",
+      "url": "https://inishowenmaritime.com/museum-themes/la-trinidad-valencera",
+      "note": "The museum names the ship whose people the transport took aboard and dates the arrival in Donegal."
+    },
+    {
+      "id": "miles",
+      "title": "Spanish Armada wrecks on the Irish coast",
+      "publisher": "John Miles, History Ireland",
+      "url": "https://historyireland.com/spanish-armada-wrecks-on-the-irish-coast",
+      "note": "Miles follows the people who left the ships, including those taken prisoner in Clare and those who sailed again from Donegal. We consulted the indexed excerpt. Direct access may be restricted."
+    },
+    {
+      "id": "ireland",
+      "title": "The letter from Captain Cuéllar",
+      "publisher": "Ireland’s Department of Housing, Local Government and Heritage",
+      "url": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/press-releases/new-irishspanish-joint-publication-reveals-the-fascinating-story-of-captain-cu%C3%A9llar-1588-spanish-armada-shipwreck-survivor",
+      "note": "The notes to the 2025 publication announcement identify the three Sligo ships and two survivors. We consulted the indexed excerpt. Direct access may be restricted."
+    },
+    {
+      "id": "celt",
+      "title": "Captain Cuellar’s Adventures, electronic edition",
+      "publisher": "University College Cork, CELT",
+      "url": "https://celt.ucc.ie/published/T108200.html",
+      "note": "The introductory note gives a different September date. This edition also uses Crawford’s translation of the same letter."
+    },
+    {
+      "id": "career",
+      "title": "The career of Captain Francisco de Cuéllar, 1578–1606",
+      "publisher": "Francis Kelly, Spanish Armada Ireland",
+      "url": "https://spanisharmadaireland.com/the-career-of-captain-francisco-de-cuellar-1578-1606",
+      "note": "A career history explains why a captain was travelling under guard on another vessel."
+    },
+    {
+      "id": "shannon",
+      "title": "The visit of the Spanish Armada",
+      "publisher": "Ask About Ireland",
+      "url": "https://www.askaboutireland.ie/reading-room/environment-geography/island-life/scattery-island2/the-visit-of-the-spanish-",
+      "note": "A local history of the Shannon recounts an attempt to barter a whole ship for supplies. We consulted the indexed excerpt. Direct access may be restricted."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "Early September",
+      "title": "A leaking ship takes passengers",
+      "text": "Gunfire in the Channel and gales off Scotland had left La Trinidad Valencera taking on water. When heavy seas overwhelmed Barca de Amburgo, the crew of the damaged Venetian ship found room for another 264 people.",
+      "refs": ["museum", "fleet"],
+      "ships": ["Barca de Amburgo", "La Trinidad Valencera"]
+    },
+    {
+      "when": "14 September",
+      "title": "Two days in one small boat",
+      "text": "La Trinidad Valencera reached Donegal listing badly. People aboard paid for the use of a local boat. John Miles describes more than 560 people ferried ashore over two days. After a march inland, many of them surrendered and were killed.",
+      "refs": ["museum", "miles"],
+      "ships": ["La Trinidad Valencera"]
+    },
+    {
+      "when": "19–22 September",
+      "title": "The bargain on the Shannon",
+      "text": "One group of ships sheltered long enough to make repairs. Local history tells of an offer to trade Anunciada for food and materials. Elsewhere on the Clare coast, the sheriff took survivors of San Esteban and San Marcos prisoner and had them executed.",
+      "refs": ["shannon", "fleet", "miles"],
+      "ships": ["Anunciada", "San Esteban", "San Marcos"]
+    },
+    {
+      "when": "21 September",
+      "title": "Three ships in an hour",
+      "text": "After four days at anchor off Sligo, three ships broke up within an hour by Captain Cuéllar’s reckoning. Unable to swim, he clung to a hatch cover that carried him ashore. The Irish government and the fleet tables date the loss to the 21st. The Cork edition’s introduction gives the 25th.",
+      "refs": ["letter", "ireland", "fleet", "celt"],
+      "ships": ["La Lavia", "La Juliana", "Santa María de Visón"]
+    },
+    {
+      "when": "Late September",
+      "title": "A second walk ashore",
+      "text": "Mayo saw two losses within days of each other, San Nicolás Prodaneli and La Rata Encoronada. Alonso de Leyva and his men escaped La Rata and found passage on Duquesa Santa Ana, only to run aground again in Donegal. After nine days in camp they heard about another ship under repair.",
+      "refs": ["letter", "fleet", "miles"],
+      "ships": ["San Nicolás Prodaneli", "La Rata Encoronada", "Duquesa Santa Ana"]
+    },
+    {
+      "when": "Late October",
+      "title": "One last passage to Scotland",
+      "text": "Leyva was too badly hurt to walk, so his men carried him to Girona, where survivors from several ships had gathered. On the way to Scotland the rudder failed again. The ship broke up off Antrim. Even the number who survived is hard to pin down.",
+      "refs": ["letter", "fleet", "miles"],
+      "ships": ["Duquesa Santa Ana", "Girona"]
+    }
+  ],
+  "comparison": {
+    "title": "How many people survived Girona?",
+    "left": {
+      "label": "Five sailors",
+      "text": "In his 1897 history Hugh Allingham counts five sailors from Girona. He also mentions eleven men rescued from a different ship who came under the protection of the same Irish leader.",
+      "refs": ["letter"]
+    },
+    "right": {
+      "label": "Nine survivors",
+      "text": "John Miles gives nine survivors out of an estimated 1,300 aboard. In his account Sorley Boy MacDonnell sent the nine on to Scotland.",
+      "refs": ["miles"]
+    },
+    "conclusion": "Both accounts describe a small group sent to Scotland. Neither gives a full list of names. The next check is to compare the individual survivor files in Spain’s Simancas archive with reports from Scotland. Martin and Parker identify both sets of papers on page 136."
+  },
+  "ships": [
+    {
+      "name": "Barca de Amburgo",
+      "area": "Donegal",
+      "role": "A count that changed at sea",
+      "story": "The fleet tables credit this German-built transport 30 sailors and 257 soldiers at Corunna in July. By September heavy seas had swamped her. The Inishowen museum counts 264 people rescued. The two tallies are weeks apart, so subtracting them would give a misleading death toll.",
+      "question": "Do the October statements from La Trinidad Valencera distinguish the soldiers rescued from Barca de Amburgo from her sailors?",
+      "refs": ["fleet", "museum"]
+    },
+    {
+      "name": "La Trinidad Valencera",
+      "slug": "la-trinidad-valencera-1588-64bf19a40ac2",
+      "area": "Donegal",
+      "role": "The rescuers need a boat",
+      "story": "The Armada had requisitioned this 1,100-ton Venetian merchantman to carry supplies. She came to grief as her crew tried to haul her towards shore. Her pilot and steersman both gave accounts on 10 January 1589, months after the landing.",
+      "question": "Do pilot Antonio Martínez and steersman Juan de Lázaro agree on when the ship became impossible to save?",
+      "refs": ["museum", "fleet"]
+    },
+    {
+      "name": "Anunciada",
+      "slug": "anunciada-1588-755d15eb3528",
+      "area": "Clare",
+      "role": "A ship offered in trade",
+      "story": "Nicholas Cahane turned down a ship complete with guns and gear, according to the Shannon account. The fleet tables record the crew abandoning and burning Anunciada. Some of her guns reached Santander aboard a smaller vessel called Caridad.",
+      "question": "Does a Santander inventory for Caridad on 4 October list the guns taken off Anunciada?",
+      "refs": ["shannon", "fleet"]
+    },
+    {
+      "name": "San Esteban",
+      "slug": "san-esteban-1588-7b61e66aceca",
+      "area": "Clare",
+      "role": "Two ships with one name",
+      "story": "A San Esteban made it back to Corunna in October. The ship lost in Clare was her much larger namesake, a 736-ton vessel of the Guipúzcoa squadron. Survivors who reached land fell into the sheriff’s hands.",
+      "question": "Which squadron or captain appears next to San Esteban in the October return at Corunna?",
+      "refs": ["fleet", "miles"]
+    },
+    {
+      "name": "San Marcos",
+      "slug": "san-marcos-1588-0ba8668e7c07",
+      "area": "Clare",
+      "role": "A change of command",
+      "story": "The Marquis of Peñafiel took over this Portuguese squadron galleon at Corunna. More than a hundred sailors were on the books there. The galleon sank off Clare, where accounts of the executions combine her survivors with those from San Esteban.",
+      "question": "Do the sheriff’s reports distinguish prisoners taken from San Marcos from those taken from San Esteban?",
+      "refs": ["fleet", "miles"]
+    },
+    {
+      "name": "La Lavia",
+      "slug": "la-lavia-1588-72bf90d5a069",
+      "area": "Sligo",
+      "role": "A prisoner and his judge",
+      "story": "Francisco de Cuéllar came aboard this Venetian ship under arrest. Martín de Aranda, the judge advocate, had intervened to save him from execution. When the ship broke apart Cuéllar pulled Aranda onto his hatch cover. A wave swept Aranda away.",
+      "question": "Do both surviving manuscript copies of Cuéllar’s letter tell the same story about Aranda’s intervention?",
+      "refs": ["career", "letter", "fleet"]
+    },
+    {
+      "name": "La Juliana",
+      "slug": "la-juliana-1588-b5bd7b3fbc61",
+      "area": "Sligo",
+      "role": "A survivor changes employers",
+      "story": "The Catalan ship’s Lisbon muster listed 325 soldiers and 70 sailors. In July the figures had changed to 347 and 65. Pedro Blanco survived the wreck and went on to serve Hugh O’Neill, Earl of Tyrone.",
+      "question": "Can a July pay roll place Pedro Blanco in a particular company aboard La Juliana?",
+      "refs": ["fleet", "ireland"]
+    },
+    {
+      "name": "Santa María de Visón",
+      "slug": "santa-maria-de-vison-1588-5017876da1f2",
+      "area": "Sligo",
+      "role": "A claim for unpaid hire",
+      "story": "The Armada drew five ships from Ragusa, now Dubrovnik, according to Martin and Parker. Santa María de Visón was one of them. Her captain and La Lavia’s captain appear together in a later paper trail. In August 1589 they petitioned for money for the hire of their ships and for their ransoms.",
+      "question": "Does the 22 August petition give a last day of hire that helps date the Sligo losses?",
+      "refs": ["fleet", "ireland"]
+    },
+    {
+      "name": "La Rata Encoronada",
+      "slug": "la-rata-encoronada-1588-196479fa8112",
+      "area": "Mayo",
+      "role": "What the men could carry",
+      "story": "The ship broke free of her anchors in a storm. In testimony quoted by Allingham, a sailor recalled the choices made when Leyva’s company changed ships. They took armour, clothing and money. Food and guns had to stay behind.",
+      "question": "Does the sailor’s original examination name the first vessel that received Leyva’s men and their belongings?",
+      "refs": ["letter", "fleet"]
+    },
+    {
+      "name": "San Nicolás Prodaneli",
+      "slug": "san-nicholas-prodanelli-1588-12a80dbf1d08",
+      "area": "Mayo",
+      "role": "Thirteen fewer sailors in July",
+      "story": "This ship from Ragusa had already served in the Azores in 1582 and 1583. Martin and Parker count 81 sailors at Lisbon and 68 at Corunna. They put the ship’s loss off Mayo around 22 September and leave the precise day open.",
+      "question": "Can the two musters show which of the missing names turn up on other vessels in the Levant squadron?",
+      "refs": ["fleet"]
+    },
+    {
+      "name": "Duquesa Santa Ana",
+      "slug": "duquesa-santa-ana-1588-23e148944de2",
+      "area": "Donegal",
+      "role": "A rescue ends in camp",
+      "story": "This 900-ton ship from Flanders took on hundreds of stranded men. Already damaged by weather, she headed for Scotland and grounded in Donegal. Local help gave her passengers time to find another passage.",
+      "question": "Which of the men in Girona’s surviving service files describe coming aboard from Duquesa Santa Ana?",
+      "refs": ["fleet", "miles"]
+    },
+    {
+      "name": "Girona",
+      "area": "Antrim",
+      "role": "Fifty oars, one broken rudder",
+      "story": "This Neapolitan galleass could move under sail or with 25 oars a side. MacSweeney Bannagh helped the men repair her in Donegal. She sailed crowded with people who had already survived other losses. A gale ended that voyage off Antrim.",
+      "question": "How many distinct Girona survivors can be named in the Simancas papers and William Asheby’s reports from Edinburgh?",
+      "refs": ["fleet", "miles", "letter"]
+    }
+  ]
+}

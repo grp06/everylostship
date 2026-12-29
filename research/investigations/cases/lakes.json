@@ -1,0 +1,290 @@
+{
+  "id": "lakes",
+  "title": "The ship without a name",
+  "date": "7–16 November 1913",
+  "region": "Great Lakes",
+  "intro": "After the White Hurricane, a freighter floated upside down on Lake Huron. A diver could settle which of two ships it was. But why did sailors wash ashore wearing life jackets marked with another ship’s name?",
+  "sources": [
+    {
+      "id": "weather",
+      "title": "Great Lakes Hurricane of 1913",
+      "publisher": "National Weather Service, Gaylord, Michigan",
+      "url": "https://www.weather.gov/media/apx/spotter/1913Storm.pdf#page=19",
+      "note": "Pages 8–9 trace the wind, page 19 records a Lake Huron observation and page 21 reproduces the warnings.",
+      "transcript": "About 1:30pm, it shifted to the north and increased steadily until it attained an extreme velocity of 62 miles per hour at 9:02pm.",
+      "rights": "Public domain in the US. US Weather Bureau, Lake Huron report for 9 November 1913, reproduced on PDF page 19."
+    },
+    {
+      "id": "fleet",
+      "title": "The Great Storm of 1913 · The storm hits!",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/story/the-storm-hits/",
+      "note": "The exhibition lists twelve vessels that sank, separately from six more that owners wrote off."
+    },
+    {
+      "id": "willis",
+      "title": "The Storm of 1913",
+      "publisher": "Glen Willis, Pointe aux Barques",
+      "url": "https://pabmm.org/the-storm-of-1913",
+      "note": "Willis reconstructs the traffic in both directions on Lake Huron and retells the Northern Queen captain’s account."
+    },
+    {
+      "id": "bee",
+      "title": "Omaha Sunday Bee · 16 November 1913",
+      "publisher": "Library of Congress, Chronicling America",
+      "url": "https://www.loc.gov/resource/sn99021999/1913-11-16/ed-1?sp=1",
+      "note": "The front page names the diver and reports one life belt. The digitized text contains errors in names. We consulted the indexed excerpt. Direct access may be restricted."
+    },
+    {
+      "id": "belts",
+      "title": "The Great Storm of 1913 · The collision myth",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/story/the-collision-myth/",
+      "note": "The exhibition describes the jackets and the hull examinations, then suggests a possible rescue."
+    },
+    {
+      "id": "price",
+      "title": "The Charles S. Price",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/gallery/the-charles-s-price/",
+      "note": "A Huron County Museum photograph accompanies an account of the upturned ship and her sister."
+    },
+    {
+      "id": "regina",
+      "title": "The Regina",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/gallery/the-regina/",
+      "note": "The gallery identifies the Scottish builder, dimensions and loss of the crew."
+    },
+    {
+      "id": "types",
+      "title": "Ships taken by the storm",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/story/ships-taken-by-the-storm/",
+      "note": "The exhibition compares ships of very different sizes and recounts the loss of Plymouth’s towline."
+    },
+    {
+      "id": "scott",
+      "title": "Isaac M. Scott",
+      "publisher": "NOAA, Thunder Bay National Marine Sanctuary",
+      "url": "https://thunderbay.noaa.gov/shipwrecks/isaac_m_scott.html",
+      "note": "The sanctuary distinguishes the ship’s entry into Lake Huron on 9 November from the loss date it lists."
+    },
+    {
+      "id": "town",
+      "title": "Marine Heritage · James Carruthers and Wexford",
+      "publisher": "Town of Goderich",
+      "url": "https://www.goderich.ca/recreation-culture/heritage/marine-heritage",
+      "note": "The vessel entries give construction, former names and cargoes. Some dates differ from the catalog."
+    },
+    {
+      "id": "smith",
+      "title": "Henry B. Smith",
+      "publisher": "USGenNet, Great Lakes Maritime History",
+      "url": "https://us-data.org/mi/glm/shipwrecks/henry-b-smith/index.html",
+      "note": "A compilation of accounts from Marquette follows loading delays, the departure and the first named wreckage."
+    },
+    {
+      "id": "leafield",
+      "title": "The Leafield",
+      "publisher": "Digital Museums Canada",
+      "url": "https://www.communitystories.ca/v2/the-great-storm-of-1913/gallery/the-leafield/",
+      "note": "The gallery gives the steamer’s English origins and counts 28 crew."
+    },
+    {
+      "id": "webb",
+      "title": "Frozen Fury · The 1913 White Hurricane",
+      "publisher": "Wendy Webb, Lake Superior Magazine",
+      "url": "https://www.lakesuperior.com/the-lake/great-lakes/frozen-fury-the-1913-white-hurricane/",
+      "note": "The account published in 2004 gives a different figure for Leafield and recounts what another captain saw."
+    },
+    {
+      "id": "plymouth",
+      "title": "For ‘citizen scientists,’ searching for shipwrecks is the treasure",
+      "publisher": "Wisconsin Public Radio",
+      "url": "https://www.wpr.org/culture/wisconsin-citizen-scientists-searching-shipwrecks-plymouth",
+      "note": "An interview with Ric Mixter describes the unusual reason Christopher Keenan was aboard Plymouth."
+    },
+    {
+      "id": "light",
+      "title": "The final hours of Light Vessel 82",
+      "publisher": "Daniel C. Banke, US Coast Guard",
+      "url": "https://www.history.uscg.mil/Research/THE-LONG-BLUE-LINE/Article/2925577/the-long-blue-line-buffalos-white-hurricane-and-the-final-hours-of-light-vessel/",
+      "note": "Banke recounts the search, the objects that drifted ashore and what newspapers inferred from an oar."
+    },
+    {
+      "id": "bulletin",
+      "title": "Lighthouse Service Bulletin · Storm on Great Lakes",
+      "publisher": "US Bureau of Lighthouses",
+      "url": "https://uslhs.org/sites/default/files/bulletins/LighthouseServiceBulletin_1913_0.pdf#page=45",
+      "note": "The December bulletin lists the six men aboard and reports what the search crews had yet to find.",
+      "transcript": "The ship's station has been dragged by the lighthouse tender Crocus and its launches, but all efforts to locate the vessel have been unsuccessful, and even the moorings have not been found.",
+      "rights": "Public domain in the US. US Department of Commerce, December 1913, No. 24, PDF page 45. Scan courtesy of the US Lighthouse Society."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "7–8 Nov",
+      "title": "The warning flags change",
+      "text": "On Friday morning the Weather Bureau warned of southwest winds. On Saturday the flags switched to northwest. Two vessels sheltering on Lake Michigan had to make the next decision together. James H. Martin had the barge Plymouth in tow.",
+      "refs": ["weather", "types"],
+      "ships": ["Plymouth"]
+    },
+    {
+      "when": "9 Nov · Morning",
+      "title": "Traffic in both directions",
+      "text": "On Lake Huron, the Charles S. Price steamed north with coal. Behind her came Regina with iron pipe on deck. Coming the other way were the new James Carruthers with grain and Hydrus with iron ore. Sleet began to coat the pilothouse windows.",
+      "refs": ["willis", "types"],
+      "ships": ["Charles S. Price", "Regina", "James Carruthers", "Hydrus"]
+    },
+    {
+      "when": "9 Nov · Afternoon and evening",
+      "title": "The wind turns north",
+      "text": "Around half past one, an observer on Lake Huron recorded a change in the wind. It now blew down the length of the lake, reaching 62 miles an hour at that station by evening. Eight ships on Huron would be lost. One captain reported seeing Argus break apart through a gap in the snow.",
+      "refs": ["weather", "fleet", "willis"],
+      "ships": ["Argus", "Isaac M. Scott", "John A. McGean", "Wexford"]
+    },
+    {
+      "when": "10–11 Nov",
+      "title": "The names come ashore",
+      "text": "On Monday, people on the Canadian shore read the names Regina, Wexford and Charles S. Price on life jackets. On Tuesday a passing ship reported an overturned hull on Lake Huron. Across on Lake Erie, pieces of the missing lightship turned up in Buffalo.",
+      "refs": ["willis", "light"],
+      "ships": ["Regina", "Wexford", "Charles S. Price", "Lightship No. 82"]
+    },
+    {
+      "when": "13 Nov",
+      "title": "A name on a pike pole",
+      "text": "For days the ore carrier Henry B. Smith had been overdue after leaving Marquette. Then four oars and a pike pole washed ashore on Lake Superior. The pole bore the ship’s name. Down on Lake Huron, the overturned freighter still had two likely names.",
+      "refs": ["smith", "bee"],
+      "ships": ["Henry B. Smith", "Charles S. Price", "Regina"]
+    },
+    {
+      "when": "16 Nov · Sunday edition",
+      "title": "A diver settles one question",
+      "text": "The Omaha Sunday Bee named William Baker as the diver who identified the floating hull. It was the Charles S. Price. The same report said he had seen no second ship beside her, yet a life belt appeared to connect the crew to Regina.",
+      "refs": ["bee", "price"],
+      "ships": ["Charles S. Price", "Regina"]
+    }
+  ],
+  "comparison": {
+    "title": "Who wore whose life jacket?",
+    "left": {
+      "label": "The Sunday paper",
+      "text": "The Omaha report describes a sailor from the Price wearing a Regina life belt. The writer takes this as a sign that the two steamers went down near one another.",
+      "refs": ["bee"]
+    },
+    "right": {
+      "label": "The museum account",
+      "text": "The Canadian exhibition describes the exchange in the other direction. Sailors identified as Regina crew wore Price jackets. The curators suggest that the Price may have taken survivors aboard.",
+      "refs": ["belts"]
+    },
+    "conclusion": "These could be different sailors. Neither account pairs a named person with a particular jacket. Examinations of the hulls found no sign of a collision. A coroner’s inventory matching clothing to crew names could help test the rescue story."
+  },
+  "ships": [
+    {
+      "name": "Charles S. Price",
+      "slug": "charles-s-price-1913-b2698de9e54d",
+      "area": "Lake Huron",
+      "role": "The hull that stayed afloat",
+      "story": "The Mahoning Steamship Company owned the Price, a freighter built in 1910. She was hauling coal when she capsized. For days the hull floated upside down, long enough for a diver to identify her. No one aboard survived.",
+      "question": "Does William Baker’s original dive report say which markings he could read?",
+      "refs": ["price", "willis", "bee"]
+    },
+    {
+      "name": "Regina",
+      "area": "Lake Huron",
+      "role": "A deck stacked with pipe",
+      "story": "Built in Dumbarton, Scotland, in 1907, Regina was less than half the length of the Price. She carried hay and canned goods below decks and iron pipe above. All 25 aboard died, leaving no one from the ship to explain the life jackets.",
+      "question": "Do the inquest records name a Regina sailor found wearing a jacket marked for the Price?",
+      "refs": ["regina", "price", "willis", "belts"]
+    },
+    {
+      "name": "Isaac M. Scott",
+      "slug": "isaac-m-scott-1913-6f94f5e9d6ab",
+      "area": "Lake Huron",
+      "role": "The Price’s sister ship",
+      "story": "The Scott left Port Huron on the morning of 9 November carrying coal for Milwaukee. Like her sister, she rolled over. The sanctuary records her loss on 10 November, a day after she entered the lake. All 28 aboard died.",
+      "question": "Which surviving ship’s log gives the latest timed sighting of the Scott?",
+      "refs": ["scott", "price"]
+    },
+    {
+      "name": "Argus",
+      "slug": "argus-1913-7ca90b6fdac1",
+      "area": "Lake Huron",
+      "role": "A glimpse through the snow",
+      "story": "Argus was taking coal to Lake Superior. The master of Northern Queen later described a moment when the snow thinned enough for him to see a ship break in two. In Glen Willis’s account, he identified her as Argus.",
+      "question": "What distinguishing features did the Northern Queen captain record in his earliest statement?",
+      "refs": ["willis", "fleet"]
+    },
+    {
+      "name": "John A. McGean",
+      "slug": "john-a-mcgean-1913-9984cf763dc2",
+      "area": "Lake Huron",
+      "role": "Among the northbound colliers",
+      "story": "The McGean had a reputation for being unsinkable. Willis puts her in the Sunday morning traffic alongside two other coal carriers, Matoa and Howard M. Hanna, Jr. The Matoa ran aground, bringing her crew within reach of a lifeboat. The McGean sank.",
+      "question": "Which passage records place the McGean ahead of the Price on the run north?",
+      "refs": ["types", "willis", "fleet"]
+    },
+    {
+      "name": "James Carruthers",
+      "slug": "james-carruthers-1913-a59ba8bf22d2",
+      "area": "Lake Huron",
+      "role": "A first season cut short",
+      "story": "When the Carruthers entered service in May, she was the largest Canadian vessel on the Great Lakes. Less than six months later she disappeared with a cargo of wheat. The town of Goderich lists her under two versions of the name, one with a middle initial.",
+      "question": "Does the original Canadian registration certificate include the middle initial C?",
+      "refs": ["types", "town", "willis", "fleet"]
+    },
+    {
+      "name": "Hydrus",
+      "area": "Lake Huron",
+      "role": "Following the grain ship",
+      "story": "The holds of Hydrus carried iron ore. Glen Willis places her behind the grain-laden Carruthers on the run down Lake Huron. After the storm, shipowners telegraphed port after port and asked captains who had made it in whether anyone had seen her.",
+      "question": "Can the lock records establish how much time separated Hydrus and the Carruthers before they entered the lake?",
+      "refs": ["willis", "fleet"]
+    },
+    {
+      "name": "Wexford",
+      "slug": "wexford-1913-d9599a2d508c",
+      "area": "Lake Huron",
+      "role": "An ocean ship inland",
+      "story": "Doxford and Sons built Wexford in Sunderland in 1883. She spent four years as Elise before taking back her first name. Adapted for the Great Lakes, the former ocean steamer was carrying steel rails when she went down.",
+      "question": "Which survey lists the alterations made when Wexford entered Great Lakes service?",
+      "refs": ["town", "types", "willis"]
+    },
+    {
+      "name": "Henry B. Smith",
+      "slug": "henry-b-smith-1913-9a1cfc1b2d9a",
+      "area": "Lake Superior",
+      "role": "Frozen ore at the dock",
+      "story": "Workers in Marquette had to pry frozen ore loose with long poles to load the Smith. Witnesses on two other vessels recalled seeing the crew still securing hatch covers as the freighter left on 9 November. How many were secured before the seas rose remains unclear.",
+      "question": "Which hatch covers, if any, did witnesses aboard Choctaw and Denmark specifically describe as open?",
+      "refs": ["smith", "webb"]
+    },
+    {
+      "name": "Leafield",
+      "slug": "leafield-1913-50713213bf86",
+      "area": "Lake Superior",
+      "role": "Two different crew counts",
+      "story": "Leafield was a steamer built in Sunderland in 1892. Two accounts agree that she disappeared with everyone aboard. Lake Superior Magazine counts 18 crew, while the Canadian exhibition gives 28.",
+      "question": "How many people signed the crew agreement for Leafield’s final voyage?",
+      "refs": ["leafield", "webb"]
+    },
+    {
+      "name": "Plymouth",
+      "slug": "plymouth-1913-d7523c346585",
+      "area": "Lake Michigan",
+      "role": "When the tow parted",
+      "story": "After losing her tow, the lumber barge Plymouth rode at anchor before she sank. One of the seven men aboard had a legal reason to be there. According to historian Ric Mixter, US marshal Christopher Keenan had joined the vessel because of lawsuits against her.",
+      "question": "Which court order placed Christopher Keenan aboard the barge?",
+      "refs": ["types", "plymouth"]
+    },
+    {
+      "name": "Lightship No. 82",
+      "area": "Lake Erie",
+      "role": "An oar still in place",
+      "story": "The lightship served as a floating beacon for other vessels. All six men died when she sank. Newspapers reported an oar still sitting in an oarlock of the battered lifeboat that drifted into Buffalo. It raised the possibility that someone had tried to launch it.",
+      "question": "Does the recovery inventory record the oar in the position described by the papers?",
+      "refs": ["light", "bulletin"]
+    }
+  ]
+}

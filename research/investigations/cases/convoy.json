@@ -1,0 +1,297 @@
+{
+  "id": "convoy",
+  "title": "Two shipwrecks in one summer",
+  "date": "27 June–20 September 1942",
+  "region": "Arctic convoys",
+  "intro": "Silver Sword’s crew hid their ship in the ice when Arctic convoy PQ 17 scattered. In September they took survivors of two sunken freighters aboard for the voyage home. Then a torpedo struck Silver Sword.",
+  "sources": [
+    {
+      "id": "gazette",
+      "title": "Convoys to North Russia, 1942",
+      "publisher": "Admiralty, The London Gazette",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/39041.pdf#page=8",
+      "note": "Admiral Tovey explains how the officers read the orders on pp. 5146–47, paragraphs 18–22."
+    },
+    {
+      "id": "roskill",
+      "title": "The War at Sea, volume II, chapter V",
+      "publisher": "S. W. Roskill, British official history",
+      "url": "https://ibiblio.org/hyperwar/UN/UK/UK-RN-II/UK-RN-II-5.html#page137",
+      "note": "Pages 137–43 trace the small groups that formed after the scatter order and the ships that found shelter in the ice."
+    },
+    {
+      "id": "chronology",
+      "title": "The Official Chronology of the U.S. Navy in World War II",
+      "publisher": "Robert J. Cressman, Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-Chron/USN-Chron-1942.html",
+      "note": "See the Arctic entries for 4–24 July and the loss of Silver Sword on 20 September in chapter IV.",
+      "transcript": "British armed trawler HMS Lord Austin rescues the 19 John Witherspoon men and takes them to Archangel (see 9 July).",
+      "rights": "U.S. government work in the public domain, chapter IV, 8 July 1942, Arctic entry, final sentence."
+    },
+    {
+      "id": "hague",
+      "title": "Convoy PQ.17",
+      "publisher": "Arnold Hague Convoy Database, Convoyweb",
+      "url": "https://www.convoyweb.org.uk/russian/convoy1.php?convoy=PQ.17",
+      "note": "The sailing list gives years of construction and distinguishes merchant vessels from their escorts."
+    },
+    {
+      "id": "museum",
+      "title": "Convoy Stories, PQ 17",
+      "publisher": "Russian Arctic Convoy Museum",
+      "url": "https://arcticconvoymuseum.org/wp-content/uploads/2021/02/Convoy-Stories-PQ-17.pdf",
+      "note": "Pages 1 and 4–6 distinguish the two Washingtons and reproduce the sequence of Admiralty signals."
+    },
+    {
+      "id": "colbeth",
+      "title": "Captain Colbeth and Arctic Convoy PQ 17",
+      "publisher": "Archangel Committee",
+      "url": "https://www.archangelportland.org/post/captain-colbeth-and-artic-convoy-pq-17",
+      "note": "This Maine account follows Silver Sword’s master on both crossings and gives the return cargo."
+    },
+    {
+      "id": "elcapitan",
+      "title": "El Capitan, a Panamanian merchant ship",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/merchants/ships/1916.html",
+      "note": "The event notes separate the rescue, bomb damage and reported final torpedo."
+    },
+    {
+      "id": "hoosier",
+      "title": "Hoosier and the abandoned tow",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/merchants/ship/1915.html",
+      "note": "The event notes describe the engineers’ return to the ship and the loss on 10 July."
+    },
+    {
+      "id": "olopana",
+      "title": "Olopana and the flight to safety",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/merchants/ships/1908.html",
+      "note": "This account follows the survivors onto Empire Tide and dates the attack a day later than Cressman."
+    },
+    {
+      "id": "honomu",
+      "title": "Honomu and the separated rafts",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/merchants/ship/1892.html",
+      "note": "The event notes and Cressman disagree on the date and number of people rescued from the lifeboat."
+    },
+    {
+      "id": "silver",
+      "title": "Silver Sword on the return convoy QP 14",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/merchants/ship/2191.html",
+      "note": "The last paragraph divides the passengers by the ships they had lost in July."
+    },
+    {
+      "id": "archive",
+      "title": "Convoy QP 14, ADM 199/2189/8",
+      "publisher": "The National Archives, UK",
+      "url": "https://discovery.nationalarchives.gov.uk/details/r/C10242768",
+      "note": "The catalogue names Silver Sword and Winston Salem in the returning convoy. The file itself has not been digitised."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "27 Jun 1942",
+      "title": "A ship built in New York",
+      "text": "Captain Clyde Colbeth left Iceland aboard Silver Sword, a steamship built in 1919. The merchant ships of PQ 17 were carrying supplies to the Soviet port of Archangel. Commodore Dowding directed the convoy from the British freighter River Afton.",
+      "refs": ["colbeth", "hague", "roskill"],
+      "ships": ["Silver Sword", "River Afton"]
+    },
+    {
+      "when": "4 Jul · Evening",
+      "title": "The order changes twice",
+      "text": "At 9.11 pm the Admiralty ordered the cruisers to withdraw. Within 25 minutes the merchant ships had orders to disperse, then to scatter. Officers expected the German battleship Tirpitz at any moment. Dowding asked to hear the order again.",
+      "refs": ["gazette", "museum", "roskill"],
+      "ships": ["River Afton"]
+    },
+    {
+      "when": "4–6 Jul",
+      "title": "White paint on the ice",
+      "text": "The trawler Ayrshire gathered Silver Sword, Ironclad and Troubadour and led them into the pack ice. The crews painted the upper parts of their ships white. Elsewhere, Peter Kerr caught fire after three bomb hits and a submarine sank Honomu. Survivors of both would sail with Colbeth.",
+      "refs": ["roskill", "chronology", "silver"],
+      "ships": ["Silver Sword", "Ironclad", "Troubadour", "Peter Kerr", "Honomu"]
+    },
+    {
+      "when": "6–10 Jul",
+      "title": "Nineteen men change ships twice",
+      "text": "After John Witherspoon sank, 19 men from the freighter found safety aboard El Capitan. Then bombs wrecked the rescuing ship’s engine room. The British trawler Lord Austin took everyone off, including the same 19 men.",
+      "refs": ["chronology", "elcapitan"],
+      "ships": ["John Witherspoon", "El Capitan"]
+    },
+    {
+      "when": "16–28 Jul",
+      "title": "Dowding goes back for them",
+      "text": "Dowding had lost his own ship. On 16 July he left Archangel in a corvette to collect the scattered ships. He found the three that had hidden in the ice, formed another convoy and led it home from a Soviet icebreaker. The stranded Winston Salem followed after refloating.",
+      "refs": ["roskill", "colbeth"],
+      "ships": ["River Afton", "Silver Sword", "Winston Salem"]
+    },
+    {
+      "when": "20 Sep",
+      "title": "Over the side again",
+      "text": "Silver Sword was carrying chrome ore, wood pulp and men from Honomu and Peter Kerr on the return convoy QP 14. Torpedoes struck in the Greenland Sea. The rescue ships Rathlin and Zamalek picked up everyone aboard. One man later died of his wounds.",
+      "refs": ["silver", "chronology", "colbeth", "archive"],
+      "ships": ["Silver Sword", "Honomu", "Peter Kerr"]
+    }
+  ],
+  "comparison": {
+    "title": "How many men survived both sinkings?",
+    "left": {
+      "label": "18 passengers",
+      "text": "The U.S. Navy chronology lists 18 passengers on Silver Sword on 20 September. It identifies them as men from Peter Kerr and Honomu and counts them separately from the crew and naval gunners.",
+      "refs": ["chronology"]
+    },
+    "right": {
+      "label": "16 passengers",
+      "text": "The ship history at uboat.net counts 15 from Honomu and one from Peter Kerr. Its figures for crew and gunners also differ, so moving two names between columns would still leave the totals apart.",
+      "refs": ["silver"]
+    },
+    "conclusion": "Both accounts place men from the same two ships aboard Silver Sword. An embarkation list checked against the survivor rolls from Rathlin and Zamalek could settle the count. The British convoy catalogue confirms Silver Sword sailed with QP 14, but it lists vessels alone."
+  },
+  "ships": [
+    {
+      "name": "Silver Sword",
+      "slug": "silver-sword-1942-69e94a76b2f2",
+      "area": "Novaya Zemlya",
+      "role": "A passage home for survivors",
+      "story": "Clyde Colbeth came from Chebeague Island in Maine. His ship reached shelter off Novaya Zemlya in July and sailed west again in September with passengers who had already lost their ships. Colbeth survived the second crossing and returned to Maine. The catalogue records the September loss.",
+      "question": "Which passengers appear on Silver Sword’s September sailing list and on the July crew lists of Honomu or Peter Kerr?",
+      "refs": ["colbeth", "roskill", "silver", "archive"]
+    },
+    {
+      "name": "River Afton",
+      "slug": "river-afton-1942-31f43836c31c",
+      "area": "Barents Sea",
+      "role": "The commodore on a raft",
+      "story": "A submarine sank the ship from which Commodore Dowding had directed PQ 17. He and the master spent more than three hours on rafts. Within a fortnight Dowding was back at sea looking for the remaining freighters.",
+      "question": "Which escort’s log records the time Dowding and River Afton’s master came aboard?",
+      "refs": ["roskill", "hague"]
+    },
+    {
+      "name": "Honomu",
+      "slug": "honomu-1942-7dfef237fb51",
+      "area": "Barents Sea",
+      "role": "One lifeboat and four rafts",
+      "story": "A German submarine took Honomu’s master prisoner after the sinking on 5 July. According to uboat.net, the lifeboat towed four rafts until 16 July. British vessels collected men from the rafts and a German submarine picked up the last survivors in the boat.",
+      "question": "Does the submarine’s patrol diary record the pickup on 22 July, as the Navy chronology suggests, or on 28 July, as uboat.net reports?",
+      "refs": ["honomu", "chronology"]
+    },
+    {
+      "name": "Peter Kerr",
+      "slug": "peter-kerr-1942-e5a3f24b924c",
+      "area": "Barents Sea",
+      "role": "A week between ships",
+      "story": "Thirty-five merchant seamen and eleven naval gunners left the burning freighter on 5 July. A Soviet motor torpedo boat took survivors to Murmansk a week later. One September account puts just one Peter Kerr survivor aboard Silver Sword.",
+      "question": "Can a repatriation roll from Murmansk identify the Peter Kerr passenger named only by ship in the September account?",
+      "refs": ["chronology", "silver"]
+    },
+    {
+      "name": "Ironclad",
+      "area": "Novaya Zemlya",
+      "role": "Two days under cover",
+      "story": "The American freighter Ironclad was already more than twenty years old when she joined the Arctic run. After nearly two days among the ice with Ayrshire’s little group, she reached the strait at Novaya Zemlya and waited at anchor for a fresh escort.",
+      "question": "When did Ironclad’s deck log first record the return of the corvettes from Archangel?",
+      "refs": ["hague", "roskill"]
+    },
+    {
+      "name": "Troubadour",
+      "area": "Novaya Zemlya",
+      "role": "Two spellings under one flag",
+      "story": "The Panamanian member of Ayrshire’s group appears as Troubadour in Roskill’s account and Troubador in the Hague sailing list. The British record for the return convoy uses the longer spelling. Her July passage gives us a way to follow the ship across the two lists.",
+      "question": "Which spelling and official number appear on the Panamanian register for the 1920 vessel in the Hague list?",
+      "refs": ["roskill", "hague", "archive"]
+    },
+    {
+      "name": "Washington",
+      "slug": "washington-1942-bec2e7bb2284",
+      "area": "Barents Sea",
+      "role": "They turned down a rescue",
+      "story": "Two ships called Washington sailed on the operation. The battleship provided distant cover. The freighter’s crew left in lifeboats after bomb damage, then chose to stay in the boats when Olopana offered help. A Soviet whaler picked them up.",
+      "question": "How did the armed guard’s report describe the decision to stay in the lifeboats?",
+      "refs": ["museum", "chronology"]
+    },
+    {
+      "name": "Olopana",
+      "slug": "olopana-1942-3ac2ca48fdf0",
+      "area": "Novaya Zemlya",
+      "role": "A rescue offer reversed",
+      "story": "Days after answering Washington’s call, Olopana lost seven men in a submarine attack. The survivors made land on rafts. A Soviet flying boat carried them on the next leg of their journey, and the British freighter Empire Tide brought them to Archangel.",
+      "question": "Can the time standard in the submarine log explain why Cressman gives 7 July and the ship history gives 8 July?",
+      "refs": ["chronology", "olopana"]
+    },
+    {
+      "name": "Fairfield City",
+      "slug": "fairfield-city-1942-ce2a2ac8d481",
+      "area": "Novaya Zemlya",
+      "role": "A trawler returns for survivors",
+      "story": "A bomb struck the bridge on 5 July, killing eight men. Survivors reached Novaya Zemlya four days later. The trawler that had led Silver Sword into the ice, Ayrshire, picked up men from Fairfield City on 12 July.",
+      "question": "How many Fairfield City survivors did Ayrshire’s log record taking aboard on 12 July?",
+      "refs": ["chronology", "roskill"]
+    },
+    {
+      "name": "John Witherspoon",
+      "slug": "john-witherspoon-1942-24ed664f18d1",
+      "area": "Novaya Zemlya",
+      "role": "One crew split between rescuers",
+      "story": "The new American freighter survived the air attacks until a submarine torpedoed her on 6 July. Forty-nine men gathered in three boats and a raft. El Capitan picked up 19 and the corvette La Malouine rescued the other 30.",
+      "question": "Which three naval gunners did El Capitan list among the 19 men it took aboard?",
+      "refs": ["chronology", "hague", "elcapitan"]
+    },
+    {
+      "name": "El Capitan",
+      "slug": "el-capitan-1942-e1f70f7f6947",
+      "area": "White Sea approaches",
+      "role": "Three dates for a loss",
+      "story": "The U.S. chronology places El Capitan’s loss under 8 July, the day she picked up the men from John Witherspoon. The ship history at uboat.net dates the air attack to 9 July and the final torpedo to 10 July. Roskill describes a night of bombing across those last two dates.",
+      "question": "When did Lord Austin’s log record the transfer of El Capitan’s people and the attempt to sink the abandoned ship?",
+      "refs": ["chronology", "elcapitan", "roskill"]
+    },
+    {
+      "name": "Hoosier",
+      "slug": "hoosier-1942-70969b36e01a",
+      "area": "White Sea approaches",
+      "role": "Engineers went back aboard",
+      "story": "Bombs disabled Hoosier’s engines and the corvette Poppy took off the crew. Engineers returned with a salvage party when La Malouine tried to tow the freighter. The sighting of a submarine ended the attempt, and Hoosier sank the next morning.",
+      "question": "Which corvette’s gunnery log records firing on Hoosier after the tow ended, Poppy’s or La Malouine’s?",
+      "refs": ["hoosier", "chronology"]
+    },
+    {
+      "name": "Winston Salem",
+      "slug": "winston-salem-1942-8d6ecf15cd34",
+      "area": "Novaya Zemlya",
+      "role": "A stranded ship feeds strangers",
+      "story": "Men from Washington found food aboard the stranded Winston Salem. Roskill records the American ship afloat again on 28 July, the date on the catalogue entry. Her name appears among the ships of the September return convoy.",
+      "question": "Which dates does the salvage report give for the original grounding and for the return to deep water?",
+      "refs": ["chronology", "roskill", "archive"]
+    },
+    {
+      "name": "Carlton",
+      "slug": "carlton-1942-874588420882",
+      "area": "Barents Sea",
+      "role": "Nineteen days to land",
+      "story": "After Carlton sank on 5 July, a British aircraft dropped rations for survivors. A German submarine later supplied more food and blankets. On 24 July the men reached Norway, where they became prisoners of war.",
+      "question": "Which names on Carlton’s crew agreement also appear in the Norwegian landing report or prisoner register?",
+      "refs": ["chronology", "hague"]
+    },
+    {
+      "name": "Pan Atlantic",
+      "slug": "pan-atlantic-1942-0b7eddb2d43a",
+      "area": "Barents Sea",
+      "role": "Camouflage among the ice floes",
+      "story": "Pan Atlantic’s crew also painted their freighter white to blend into the ice. Aircraft sank her on 6 July. Eighteen merchant seamen and seven naval gunners died, and the corvette Lotus carried the survivors to Archangel.",
+      "question": "When does the armed guard report say the crew began painting the ship, relative to the first air attack?",
+      "refs": ["chronology", "museum"]
+    },
+    {
+      "name": "Alcoa Ranger",
+      "slug": "alcoa-ranger-1942-c8f4405082e9",
+      "area": "Novaya Zemlya",
+      "role": "Three boats and two landfalls",
+      "story": "Forty men abandoned Alcoa Ranger after a torpedo hit on 7 July. Two boats reached Novaya Zemlya that day. A third reached the Russian mainland a week later, and Soviet patrol craft brought the survivors to Archangel.",
+      "question": "Does the Soviet patrol report name the men from the third lifeboat separately from the earlier arrivals?",
+      "refs": ["chronology", "hague"]
+    }
+  ]
+}

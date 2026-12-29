@@ -1,0 +1,289 @@
+{
+  "id": "dunkirk",
+  "title": "Rescued twice at Dunkirk",
+  "date": "26 May – 4 June 1940",
+  "region": "Dunkirk and the Belgian coast",
+  "intro": "Commander Fisher survived the sinking of his destroyer. Within hours he was in the water again, trying to climb back aboard a rescue boat as another British ship cut it in half. Who came for the rescuers during Operation Dynamo?",
+  "sources": [
+    {
+      "id": "dispatch",
+      "title": "Vice-Admiral Ramsay’s report on Operation Dynamo",
+      "publisher": "The London Gazette, 17 July 1947",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38017.pdf",
+      "note": "Paragraph 27 describes three British losses on 29 May and paragraph 90 gives the last sailing times."
+    },
+    {
+      "id": "appendix",
+      "image": "dunkirk.webp",
+      "alt": "Appendix IV of the British dispatch lists the losses of French destroyers near the bottom of the page.",
+      "title": "Appendix IV, Co-operation of the French Navy",
+      "publisher": "The London Gazette, 17 July 1947",
+      "url": "https://www.thegazette.co.uk/London/issue/38017/supplement/3317/data.pdf",
+      "note": "The loss list in Ramsay’s report groups two French ships under a single cause.",
+      "transcript": "BOURRASQUE and FOUDROYANT sunk by bomb, and SIROCCO by torpedo.",
+      "rights": "Page 3317, Appendix IV (b). UK Crown copyright expired 50 years after publication in 1947."
+    },
+    {
+      "id": "first",
+      "title": "Naval Staff History No. 41, the first crossings",
+      "publisher": "Admiralty, 1949 · Operation Dynamo Archive",
+      "url": "https://www.operationdynamo.navy/dunkirk-little-ships/collections/documents/ADM%20234%20360",
+      "note": "ADM 234/360, scan pages 42 and 47, follows a garbled signal and the rescue by Dorrien Rose."
+    },
+    {
+      "id": "middle",
+      "title": "Naval Staff History No. 41, the May losses",
+      "publisher": "Admiralty, 1949 · Operation Dynamo Archive",
+      "url": "https://www.operationdynamo.navy/dunkirk-little-ships/collections/documents/ADM%20234%20360?page=2",
+      "note": "Scan pages 54–55 follow Fisher, while 86–87 compare French accounts of Bourrasque."
+    },
+    {
+      "id": "last",
+      "title": "Naval Staff History No. 41, the June sailings",
+      "publisher": "Admiralty, 1949 · Operation Dynamo Archive",
+      "url": "https://www.operationdynamo.navy/dunkirk-little-ships/collections/documents/ADM%20234%20360?page=3",
+      "note": "See scan pages 115–116 for Foudroyant and 144 for Shikari’s departure and the men left behind."
+    },
+    {
+      "id": "queen",
+      "title": "The Queen of the Channel at Boulogne",
+      "publisher": "Dunkirk 1940",
+      "url": "https://dunkirk1940.org/index.php?&p=1_334",
+      "note": "The museum traces the excursion ship’s two military voyages and gives a higher passenger count than the Admiralty history."
+    },
+    {
+      "id": "hird",
+      "title": "M/S Hird, Norwegian Merchant Fleet 1939–1945",
+      "publisher": "Warsailors",
+      "url": "https://warsailors.com/singleships/hird.html",
+      "note": "The account follows the ship to Cherbourg and describes the crew of the one usable lifeboat."
+    },
+    {
+      "id": "malta",
+      "title": "The Maltese sailor who died on HMS Grafton",
+      "publisher": "Times of Malta",
+      "url": "https://timesofmalta.com/article/The-Maltese-sailor-who-died-on-HMS-Grafton.616837",
+      "note": "The D’Agostino family recalls what happened aboard Grafton through the testimony of a surviving brother."
+    },
+    {
+      "id": "photo",
+      "title": "Naufrage du torpilleur français la Bourrasque",
+      "publisher": "ECPAD, French defence archives",
+      "url": "https://archives.ecpad.fr/archives/consulter-les-archives-en-ligne?detail=417341",
+      "note": "The caption dates the image to 30 May and identifies Branlebas as the photographer’s likely vantage point."
+    },
+    {
+      "id": "bourrasque",
+      "title": "Bourrasque, from the shipyard to Operation Dynamo",
+      "publisher": "Mémorial national des marins morts pour la France",
+      "url": "https://memorial-national-des-marins.fr/recherche-des-batiments/3367-bourrasque",
+      "note": "The account records the planned passenger load and explains why the final count is uncertain."
+    },
+    {
+      "id": "lifeboats",
+      "title": "The Life-boats of Ramsgate and Margate at Dunkirk",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://lifeboatmagazinearchive.rnli.org/volume/war-years/1940/the-life-boats-of-ramsgate-and-margate-at-dunkirk",
+      "note": "The 1940 service record describes each crew’s work in the surf and the transfers to larger vessels."
+    },
+    {
+      "id": "foudroyant",
+      "title": "Foudroyant, the last crossing from Dover",
+      "publisher": "Mémorial national des marins morts pour la France",
+      "url": "https://memorial-national-des-marins.fr/recherche-des-batiments/3303-foudroyant",
+      "note": "The French account describes the order to abandon ship and names the trawler that received the survivors."
+    },
+    {
+      "id": "naiad",
+      "title": "Naiad Errant, Samuel Palmer’s crossing",
+      "publisher": "Association of Dunkirk Little Ships",
+      "url": "https://www.adls.org.uk/naiaderrant1939",
+      "note": "The association draws on Palmer’s account of the rescue, grounding and improvised repairs."
+    },
+    {
+      "id": "green",
+      "title": "Elizabeth Green, two trips to Dunkirk",
+      "publisher": "Association of Dunkirk Little Ships",
+      "url": "https://www.adls.org.uk/elizabeth-green",
+      "note": "The yacht’s history draws on Sub-Lieutenant E. T. Garside’s account of his first nine days on active service."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "28 May · Before dawn",
+      "title": "A second ship for Dover",
+      "text": "More than 900 soldiers had already boarded Queen of the Channel for England when bombs broke the ship’s back. A coaster heading the other way, Dorrien Rose, took the men aboard. The naval history gives the damaged ship about half an hour more afloat.",
+      "refs": ["first", "queen"],
+      "ships": ["Queen of the Channel", "Dorrien Rose"]
+    },
+    {
+      "when": "29 May · Before dawn",
+      "title": "Back in the water",
+      "text": "A torpedo split HMS Wakeful in two. The drifter Comfort picked up Commander Fisher, but a second torpedo hit HMS Grafton nearby and the blast swept him overboard. British sailors mistook Comfort for an enemy boat and sank her. A boat from the Norwegian ship Hird eventually found Fisher.",
+      "refs": ["dispatch", "middle", "hird"],
+      "ships": ["HMS Wakeful", "Comfort", "HMS Grafton", "Hird"]
+    },
+    {
+      "when": "30 May · Afternoon",
+      "title": "The view from another deck",
+      "text": "French troops, including Moroccan soldiers, left Dunkirk aboard Bourrasque. An explosion threw up so much smoke and water that the crew of Branlebas briefly lost sight of her. They already had some 300 troops aboard their own ship when they began pulling survivors from the sea.",
+      "refs": ["middle", "photo"],
+      "ships": ["Bourrasque", "Branlebas"]
+    },
+    {
+      "when": "30–31 May · Overnight",
+      "title": "A rifle and a banjo",
+      "text": "In the surf a soldier held a rifle and a banjo above his head. When the Margate lifeboat’s coxswain told him to drop both, he let go of the rifle. Soon he was playing on deck. Farther along the coast, men in the Ramsgate crew’s small boats used their steel helmets to bail.",
+      "refs": ["lifeboats"],
+      "ships": ["The Lord Southborough", "Prudential"]
+    },
+    {
+      "when": "1 June",
+      "title": "Singing in the water",
+      "text": "Samuel Palmer looked up from his motor yacht and saw the French destroyer Foudroyant. When he looked again she was gone. Some survivors were singing La Marseillaise in the water. Palmer’s crew picked men up and passed them to a French tug.",
+      "refs": ["naiad", "foudroyant", "last"],
+      "ships": ["Foudroyant", "Naiad Errant"]
+    },
+    {
+      "when": "3–4 June · Last night",
+      "title": "Thirty rungs to the deck",
+      "text": "The crew of Elizabeth Green brought a ladder from England. About twenty French soldiers climbed down it to the yacht. At 3.40 in the morning HMS Shikari left Dunkirk. A French general aboard estimated that 12,000 troops still remained in the town.",
+      "refs": ["green", "last", "dispatch"],
+      "ships": ["Elizabeth Green", "HMS Shikari"]
+    }
+  ],
+  "comparison": {
+    "title": "What sank Bourrasque?",
+    "left": {
+      "label": "The British loss list",
+      "text": "Vice-Admiral Ramsay submitted his report on 18 June 1940. His appendix lists Bourrasque and Foudroyant together as bombing losses. The ships sank two days apart.",
+      "refs": ["dispatch", "appendix", "middle", "last"]
+    },
+    "right": {
+      "label": "The French photograph",
+      "text": "The French archive caption attributes the sinking to a mine. The photograph shows the ship heeling over. It cannot show what struck her. The later British naval history says the French Admiralty favoured a mine while the captain blamed shellfire.",
+      "refs": ["photo", "middle"]
+    },
+    "conclusion": "Branlebas took survivors aboard, but what hit Bourrasque remains uncertain. A useful next check would be the original damage report from Bourrasque alongside the first signals sent by Branlebas."
+  },
+  "ships": [
+    {
+      "name": "Queen of the Channel",
+      "slug": "queen-of-the-channel-1940-ea340c3121f1",
+      "area": "English Channel",
+      "role": "From excursions to evacuation",
+      "story": "The Thames excursion ship carried Irish Guards to Boulogne on 22 May. Six days later she was carrying troops away from France when an air attack crippled her steering and broke her hull. The Admiralty history puts 904 troops aboard, while the Dunkirk museum gives 950.",
+      "question": "How many soldiers does the Dover landing return record as transfers from Queen of the Channel?",
+      "refs": ["queen", "first"]
+    },
+    {
+      "name": "Dorrien Rose",
+      "area": "English Channel",
+      "role": "A warning and a turn",
+      "story": "A garbled warning that Dunkirk was unsafe sent Dorrien Rose briefly off course. The coaster turned back towards France in time to rescue the troops from Queen of the Channel and carry them to Dover.",
+      "question": "When did the master’s log record the warning and the decision to resume the crossing?",
+      "refs": ["first", "queen"]
+    },
+    {
+      "name": "HMS Wakeful",
+      "slug": "wakeful-1940-bd48ea65a7bd",
+      "area": "Belgian coast",
+      "role": "The men below decks",
+      "story": "The troops aboard Wakeful were asleep below when a torpedo hit. Sailors on deck had a chance to swim clear. Ramsay reported that all the soldiers went down with the destroyer, but the later staff history records one exception.",
+      "question": "Does a survivor roll name the soldier who escaped and identify the boat that picked him up?",
+      "refs": ["dispatch", "middle", "malta"]
+    },
+    {
+      "name": "Comfort",
+      "area": "Belgian coast",
+      "role": "Mistaken for the enemy",
+      "story": "Comfort was carrying survivors from Wakeful when the blast from Grafton threw Fisher into the sea. As the drifter circled in the dark, Grafton and the minesweeper Lydd opened fire. Fisher had reached Comfort’s bow again when Lydd rammed her.",
+      "question": "What recognition signals, if any, did Lydd’s watch record before the collision?",
+      "refs": ["dispatch", "middle"]
+    },
+    {
+      "name": "HMS Grafton",
+      "slug": "grafton-h89-1940-e7cdf507b890",
+      "area": "Belgian coast",
+      "role": "Two brothers from Valletta",
+      "story": "Carmelo and Domenico D’Agostino served together on the destroyer that stopped to help Wakeful. According to their family, Carmelo tried to free his brother from the wreckage after Grafton was hit. Domenico died. The transport Malines took troops off before the destroyer was scuttled.",
+      "question": "Which members of Grafton’s crew appear on the transfer lists for Malines and HMS Ivanhoe?",
+      "refs": ["malta", "middle"]
+    },
+    {
+      "name": "Hird",
+      "slug": "hird-1940-3a0dc5f27308",
+      "area": "English Channel",
+      "role": "One lifeboat still worked",
+      "story": "Bombs had riddled the Norwegian freighter’s boats. Her third mate, steward, carpenter and an able seaman spent the night rescuing people in the one undamaged lifeboat. Hird reached Cherbourg on 30 May. Her catalog entry records a separate loss to a torpedo in September.",
+      "question": "Does Hird’s arrival report at Cherbourg separate people rescued at sea from those who boarded in Dunkirk?",
+      "refs": ["hird", "middle"]
+    },
+    {
+      "name": "Bourrasque",
+      "slug": "bourrasque-1940-8a62c1db78e9",
+      "area": "Belgian coast",
+      "role": "Back to her birthplace",
+      "story": "Bourrasque returned to the town where she had been launched in 1925. The French destroyer expected to take 600 passengers. The crowded gangways defeated attempts at a count, leaving families and historians without a reliable total after she capsized.",
+      "question": "Which units recorded their own embarkation numbers aboard Bourrasque before she sailed?",
+      "refs": ["bourrasque", "middle"]
+    },
+    {
+      "name": "Branlebas",
+      "area": "Belgian coast",
+      "role": "A camera among the rescuers",
+      "story": "The French archive suggests the photographer who captured Bourrasque sinking was aboard Branlebas. The British staff history credits this French torpedo boat with picking up 100 survivors and names two smaller drifters that took on hundreds more.",
+      "question": "Can a photographer’s log or the uncropped negatives confirm whether the camera was aboard Branlebas?",
+      "refs": ["photo", "middle"]
+    },
+    {
+      "name": "Prudential",
+      "area": "Dunkirk beaches",
+      "role": "Eight boats in tow",
+      "story": "Howard Knight’s Ramsgate lifeboat towed eight small craft across the Channel. When oil fouled the oars and the surf became too strong to row through, the crew let boats drift ashore on ropes and hauled them back full of soldiers.",
+      "question": "Do the naval crews’ reports account for the three boats that failed to return to Knight on the first night?",
+      "refs": ["lifeboats"]
+    },
+    {
+      "name": "The Lord Southborough",
+      "area": "Belgian coast",
+      "role": "Two extra pairs of hands",
+      "story": "Coxswain Edward Parker brought two more men than usual from Margate. They helped haul 80 French soldiers out of deep water. On a later run, the weight of men from the Border Regiment pressed the lifeboat onto the sand until the tide lifted her free.",
+      "question": "Does the destroyer Icarus record how many loads Parker delivered after daylight?",
+      "refs": ["lifeboats"]
+    },
+    {
+      "name": "Foudroyant",
+      "slug": "foudroyant-1940-f120a6e102f3",
+      "area": "English Channel",
+      "role": "No time for a raft",
+      "story": "Foudroyant was on her way back to Dunkirk from Dover when aircraft struck. The French account says the crew had no time to launch a raft. Several boats gathered survivors, who eventually came together aboard the armed trawler Bernadette de Lourdes.",
+      "question": "Does the trawler’s report distinguish men it rescued directly from men handed over by other boats?",
+      "refs": ["foudroyant", "last"]
+    },
+    {
+      "name": "Naiad Errant",
+      "area": "Dunkirk beaches",
+      "role": "Soldiers save the yacht",
+      "story": "After the rescue of French sailors, a tow rope fouled the yacht’s propeller and she ran aground. Soldiers aboard, including Cyril Chell, freed the propeller and restarted the engine. Later, with the engines silent again, men broke up the cabin doors for paddles.",
+      "question": "Does Palmer’s original account identify who got the starboard engine running for the crossing home?",
+      "refs": ["naiad"]
+    },
+    {
+      "name": "Elizabeth Green",
+      "area": "Dunkirk harbour",
+      "role": "A yacht trades places",
+      "story": "On her first crossing the yacht towed a small boat and later rescued the crew of the abandoned Hanora. On her last trip the tug Rania towed her out. Sub-Lieutenant Garside brought the French soldiers to England despite two engine failures.",
+      "question": "Did Garside’s hour-by-hour account record the unit of the Frenchmen who came down the ladder?",
+      "refs": ["green"]
+    },
+    {
+      "name": "HMS Shikari",
+      "area": "Dunkirk harbour",
+      "role": "The last departure",
+      "story": "Before leaving Dunkirk, Shikari received nine survivors from the sinking blockship Gourko. The staff history gives 383 aboard at departure. Ramsay’s despatch instead groups Shikari and Express together and estimates about a thousand troops between them.",
+      "question": "Did the final landing count for Shikari include the men rescued from Gourko?",
+      "refs": ["last", "dispatch"]
+    }
+  ]
+}

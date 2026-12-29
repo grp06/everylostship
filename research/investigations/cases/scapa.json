@@ -1,0 +1,266 @@
+{
+  "id": "scapa",
+  "title": "The boy who watched a fleet sink",
+  "date": "21 June 1919",
+  "region": "Scapa Flow, Scotland",
+  "intro": "As a boy in Orkney, John Tulloch could hear the German sailors singing across the water at Scapa Flow. One June afternoon he watched their ships turn over. Years later he would climb inside one of them.",
+  "sources": [
+    {
+      "id": "island",
+      "title": "German fleet surrender and scuttle",
+      "publisher": "Orkney Museums",
+      "url": "https://orkneymuseums.co.uk/world-war-i-german-fleet-surrender/",
+      "note": "John Tulloch remembers the ships from shore and Lieutenant E. J. Goudy describes boarding Baden."
+    },
+    {
+      "id": "signal",
+      "title": "The scuttling, exhibition panel 3",
+      "publisher": "Orkney Museums",
+      "url": "https://orkneymuseums.co.uk/scuttling-the-german-fleet-the-scuttling/",
+      "note": "The museum gives a time range for the signal and describes how ships passed it along."
+    },
+    {
+      "id": "camera",
+      "image": "scapa.jpg",
+      "alt": "Bayern lists in the water with her stern almost submerged.",
+      "title": "Scapa and a Camera, 1921",
+      "publisher": "C. W. Burrows · Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/45583/45583-h/45583-h.htm#BAYERN",
+      "note": "Compare the two plates on pages 112–113 with the boat trip on pages 105–109 and the saved cruisers on page 129.",
+      "transcript": "German Battleship \"Bayern\" Sinking by the Stern, 2 p.m., 21st June, 1919.",
+      "rights": "Page 112, photograph caption. Published in 1921 and in the US public domain."
+    },
+    {
+      "id": "salvage",
+      "title": "The scuttling of the German fleet, salvage",
+      "publisher": "Orkney Museums",
+      "url": "https://orkneymuseums.co.uk/the-scuttling-of-the-german-fleet-salvage/",
+      "note": "Archive photographs distinguish beaching from later salvage and show what happened to Bremse."
+    },
+    {
+      "id": "air",
+      "title": "Salvage and diving",
+      "publisher": "Orkney Museums",
+      "url": "https://orkneymuseums.co.uk/world-war-i-salvage-and-diving/",
+      "note": "Tulloch recalls the darkness inside Moltke and how the workers got back to the airlock."
+    },
+    {
+      "id": "lifts",
+      "title": "Raising the scuttled ships",
+      "publisher": "North Queensferry Heritage Trust",
+      "url": "https://www.nqht.org/raising-the-scuttled-ships/",
+      "note": "The ship histories explain why some lifts failed and how salvors prepared the hulls for towing."
+    },
+    {
+      "id": "survey",
+      "title": "High Seas Fleet Salvage Sites Report, 2017",
+      "publisher": "ORCA Marine and SULA Diving",
+      "url": "https://i.rcahms.gov.uk/canmore-pdf/WP00004816.pdf#page=64",
+      "note": "Appendix 3 lists outcomes by ship. Printed pages 9–13 cover the destroyers and Hindenburg."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "November 1918",
+      "title": "The fleet comes to stay",
+      "text": "After the Armistice, German warships began arriving at Scapa Flow. Eventually the British held 74 here while the Allies debated their fate. On fine Sundays, John Tulloch heard the brass band aboard Friedrich der Grosse playing military tunes.",
+      "refs": ["island"],
+      "ships": ["Friedrich der Grosse", "Seydlitz", "Von der Tann"]
+    },
+    {
+      "when": "21 Jun 1919 · Morning",
+      "title": "Flags rise on Emden",
+      "text": "The British guard squadron sailed out for exercises. Rear Admiral Ludwig von Reuter feared it would return to seize his ships. From Emden he signalled his officers to sink them. Some crews had to wait for another ship to repeat the flags.",
+      "refs": ["signal", "island"],
+      "ships": ["Emden", "Frankfurt"]
+    },
+    {
+      "when": "21 Jun · Noon",
+      "title": "A bell across the water",
+      "text": "Tulloch heard the bell but could barely tell which ship it came from. The museum identifies it as the order to abandon Friedrich der Grosse. The battleship rolled over at 12.16 pm. Schoolchildren on a trip aboard the tug Flying Kestrel saw the ships going down.",
+      "refs": ["island", "signal", "camera"],
+      "ships": ["Friedrich der Grosse", "Baden", "Bayern"]
+    },
+    {
+      "when": "21 Jun · Afternoon",
+      "title": "A camera among the boats",
+      "text": "Dockyard cashier C. W. Burrows went out in a naval picket boat. He heard von Reuter call for help for men in the water from Bayern. Two boats got orders to pick them up. Burrows later published a pair of photographs of the battleship going down.",
+      "refs": ["camera", "island"],
+      "ships": ["Bayern", "König Albert", "Derfflinger"]
+    },
+    {
+      "when": "21 Jun · By 5 pm",
+      "title": "Hindenburg settles upright",
+      "text": "Hindenburg was the last to sink. Of the 74 ships, 52 went down. British crews managed to beach three light cruisers, the battleship Baden and a number of destroyers. Nine German sailors died in the scuttling and its aftermath.",
+      "refs": ["island", "signal", "survey"],
+      "ships": ["Hindenburg", "Baden", "Emden", "Frankfurt", "Nürnberg"]
+    },
+    {
+      "when": "1924–1939",
+      "title": "Inside an upside-down ship",
+      "text": "Ernest Cox started with a destroyer. For larger hulls, workers used compressed air to drive out the water. Tulloch, now a young man, patched holes inside Moltke. When the lights failed one day, he felt his way through a gale of escaping air.",
+      "refs": ["air", "survey", "lifts"],
+      "ships": ["V70", "Moltke", "S36", "Bremse", "Kaiser", "Derfflinger"]
+    }
+  ],
+  "comparison": {
+    "title": "Which end of Bayern went under first?",
+    "left": {
+      "label": "A boy on shore",
+      "text": "Tulloch remembered the battleship tipping on her side and hanging there for a moment. Then, he recalled, the bow went under and the stern rose high in the air.",
+      "refs": ["island"]
+    },
+    "right": {
+      "label": "A photograph from the water",
+      "text": "Burrows labelled his first photograph as Bayern sinking stern first at 2 pm. The next page shows the final plunge. Orkney Museums also describes the stern going down.",
+      "refs": ["camera", "signal"]
+    },
+    "conclusion": "The accounts may describe different moments as the ship rolled. A caption identifies one moment, and Tulloch was recalling a whole sequence. A timed series showing both ends through the roll could settle whether the ship changed angle."
+  },
+  "ships": [
+    {
+      "name": "Bayern",
+      "slug": "bayern-1919-d8c2202b2b9f",
+      "area": "Orkney",
+      "role": "Two views of the plunge",
+      "story": "Bayern was one of two battleships of her class at Scapa Flow. Her sister Baden reached shore. Bayern capsized, and in September 1934 a salvage crew used seven separate compartments to control her balance as they brought her back up.",
+      "question": "Do the Metal Industries logbooks record a lift on 1 September or 5 September, the two dates given in the salvage accounts?",
+      "refs": ["camera", "survey", "lifts", "salvage"]
+    },
+    {
+      "name": "Moltke",
+      "slug": "moltke-1919-5518d601effe",
+      "area": "Orkney",
+      "role": "From witness to salvage worker",
+      "story": "Tulloch remembered hearing Moltke’s masts crunch as the battlecruiser overturned. Inside the hull years later, he had to pick his way past oil-covered machinery. When he and his workmates reached the airlock after the blackout, a head count showed everyone had made it.",
+      "question": "Can a shift report from the 1927 lift date the loss of light and air that Tulloch described?",
+      "refs": ["island", "air", "survey"]
+    },
+    {
+      "name": "Friedrich der Grosse",
+      "slug": "friedrich-der-grosse-1919-933c56dfa293",
+      "area": "Orkney",
+      "role": "The admiral moves out",
+      "story": "Unrest among the crew drove von Reuter to move his flag from this battleship to a light cruiser. When workers prepared the old flagship for salvage, they found valve stems sawn through so no one could close the valves. They raised her in April 1937.",
+      "question": "Which ship’s log first links the midday bell to the order to leave Friedrich der Grosse?",
+      "refs": ["island", "signal", "lifts", "survey"]
+    },
+    {
+      "name": "Emden",
+      "slug": "emden-1919-c88da758be32",
+      "area": "Orkney",
+      "role": "The flagship survives its order",
+      "story": "A British patrol boat lay alongside Emden, delaying the start of flooding aboard the ship that gave the order. The British beached the cruiser. Burrows photographed her engine controls and recorded her allocation to France.",
+      "question": "Which patrol boat’s log places it alongside Emden when the flags went up?",
+      "refs": ["signal", "salvage", "camera"]
+    },
+    {
+      "name": "Frankfurt",
+      "slug": "frankfurt-1919-ee605ac95510",
+      "area": "Orkney",
+      "role": "A cruiser caught sinking",
+      "story": "A British naval trawler noticed flags and sailors leaving in small boats. Closer inspection revealed that Frankfurt was sinking. British crews got her ashore, and Burrows recorded the United States as the cruiser’s next owner.",
+      "question": "Does the trawler’s first report name Frankfurt or simply describe a sinking cruiser?",
+      "refs": ["signal", "camera", "survey"]
+    },
+    {
+      "name": "Nürnberg",
+      "slug": "nurnberg-1919-0aa3094579f6",
+      "area": "Orkney",
+      "role": "A swimmer crosses between ships",
+      "story": "One day Tulloch saw a sailor dive off Nürnberg and swim to Moltke, where hands pulled him aboard. The two ships had very different afternoons on 21 June. The British beached Nürnberg, and a photograph in Burrows’s book shows her afloat again beside Emden.",
+      "question": "When did the dockyard first record Nürnberg afloat after the beaching?",
+      "refs": ["island", "camera", "survey"]
+    },
+    {
+      "name": "Baden",
+      "slug": "baden-1919-47fd83bc118b",
+      "area": "Orkney",
+      "role": "A standoff below decks",
+      "story": "Many of Baden’s men were away collecting stores when the signal came. Lieutenant Goudy recalled pointing a revolver at a German officer who refused to start a diesel engine. Goudy put aside the order to shoot. The British saved the battleship and later used her as a target.",
+      "question": "Can a German crew list or testimony identify the officer in Goudy’s memoir?",
+      "refs": ["island", "salvage", "survey"]
+    },
+    {
+      "name": "Seydlitz",
+      "slug": "seydlitz-1919-f01fe6805ce0",
+      "area": "Orkney",
+      "role": "Coal for the salvage boats",
+      "story": "Burrows boarded Seydlitz around one o’clock and tried to free her so she might drift ashore. The battlecruiser came to rest on her side. During the 1926 General Strike, Cox cut into the exposed hull for fuel to keep his salvage boats going.",
+      "question": "Do the salvage company’s fuel accounts show how much coal came out of Seydlitz in 1926?",
+      "refs": ["camera", "air", "salvage"]
+    },
+    {
+      "name": "Hindenburg",
+      "slug": "hindenburg-1919-7f661ff070c0",
+      "area": "Orkney",
+      "role": "The trouble with sitting upright",
+      "story": "Hindenburg looked like an easy job because she sat upright. Each time the bow came up, the battlecruiser threatened to roll. The salvage team made a support from a destroyer’s engine room filled with concrete. In July 1930 a man on the bridge called out the angle of tilt as she finally rose.",
+      "question": "Which destroyer supplied the engine room, and does its name appear in Cox’s working drawings?",
+      "refs": ["signal", "air", "survey"]
+    },
+    {
+      "name": "V70",
+      "slug": "v70-1919-9012d497ddcf",
+      "area": "Orkney",
+      "role": "A destroyer becomes a workshop",
+      "story": "Chains snapped when Cox tried to lift his first destroyer. Steel cables and the rising tide eventually brought V70 up in 1924. Divers had already stripped out much of the valuable metal, so Cox turned the hull into a floating workshop called Salvage Unit No. 3.",
+      "question": "Can the dock log separate the first successful lift from the day V70 was finally beached?",
+      "refs": ["air", "lifts", "survey"]
+    },
+    {
+      "name": "S36",
+      "slug": "s36-1919-f4975149fe05",
+      "area": "Orkney",
+      "role": "A spark above the oil",
+      "story": "As the salvage crew brought S36 upright in April 1925, oil spread across the water. A spark from a boiler set one of the floating docks on fire. The 2017 survey reports that the crew lost only a day’s work.",
+      "question": "Does The Orcadian of 23 April 1925 describe the damage to the dock or name the men who put out the fire?",
+      "refs": ["survey"]
+    },
+    {
+      "name": "Bremse",
+      "slug": "bremse-1919-442891ee3df1",
+      "area": "Orkney",
+      "role": "A tow cut short",
+      "story": "The British tried to beach this minelaying cruiser, but she capsized on the way. Ten years later, after the lift, a fire during tank cleaning left the hull too fragile for the tow south. Workers broke her up in Orkney.",
+      "question": "Did a surveyor’s report after the tank fire recommend dismantling Bremse locally?",
+      "refs": ["camera", "salvage", "lifts", "survey"]
+    },
+    {
+      "name": "Kaiser",
+      "slug": "kaiser-1919-5eb38db39d91",
+      "area": "Orkney",
+      "role": "The price of a lift",
+      "story": "Once the compressors started on 20 March 1929, Kaiser came up easily. Getting the battleship ready had cost a life. The North Queensferry history records that a diver fell while closing a watertight door and suffocated under the weight of his equipment.",
+      "question": "Can a death register or inquiry identify the diver and date the accident?",
+      "refs": ["lifts", "survey", "air"]
+    },
+    {
+      "name": "Von der Tann",
+      "slug": "von-der-tann-1919-b919b835df06",
+      "area": "Orkney",
+      "role": "Three behind a jammed door",
+      "story": "Tulloch saw Von der Tann disappear in foam. During salvage, an explosion trapped three men inside the overturned battlecruiser. Their colleagues cut through a door to get them out. The hull came up in December 1930.",
+      "question": "Did the accident report identify what ignited in the compartment where the men were trapped?",
+      "refs": ["island", "lifts", "survey"]
+    },
+    {
+      "name": "König Albert",
+      "slug": "konig-albert-1919-18130dc623af",
+      "area": "Orkney",
+      "role": "Months between lift and tow",
+      "story": "Burrows was passing König Albert when he heard von Reuter calling for help for Bayern’s crew. König Albert herself spent sixteen years underwater. Metal Industries raised her in July 1935, but gales delayed the long tow south the following year.",
+      "question": "Which tug log records the first departure cancelled by weather in 1936?",
+      "refs": ["camera", "survey", "lifts"]
+    },
+    {
+      "name": "Derfflinger",
+      "slug": "derfflinger-1919-2638c69f40cf",
+      "area": "Orkney",
+      "role": "Another war intervenes",
+      "story": "Derfflinger sank minutes after Burrows’s party photographed her. In 1939 the battlecruiser became the last of the fleet to come back up. The Admiralty needed the dry dock for wartime work, so the hull waited in Orkney until April 1946, when tugs took her to Faslane for scrap.",
+      "question": "Do the wartime maintenance logs say how often the crew had to top up air pressure inside the hull?",
+      "refs": ["camera", "air", "lifts", "survey"]
+    }
+  ]
+}

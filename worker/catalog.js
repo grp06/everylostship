@@ -1,3 +1,4 @@
+import { reader, readerPaths, readingBySlug } from './reader.js'
 import { libraryPage as renderLibrary } from './directory.js'
 import experiment from '../research/prospective/results.json' with { type: 'json' }
 import { institutions, reportLinks } from './institutions.js'
@@ -529,6 +530,7 @@ async function detailPage(req, env, slug, api) {
       url: origin + '/wrecks/' + slug,
     })
   const parent = area(region)
+  const illustrated = readingBySlug.get(slug)
   const isFeature = features.has(slug)
   const title = isFeature
     ? name + ' shipwreck (' + year + ')'
@@ -656,6 +658,7 @@ async function detailPage(req, env, slug, api) {
  ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
  <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a>${env.DOCUMENT_INDEX && year ? '<a href="/campaign/ship/'+esc(slug)+'">Research log ↗</a>':''}</p>
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
+ ${illustrated ? more(illustrated.path, 'Read the investigation · ' + illustrated.title) : ''}
  ${relatedSection}
  ${reading(status, research, q)}
  ${claimTable(research)}
@@ -733,6 +736,7 @@ async function sitemaps(req, env, path) {
       '/wrecks',
       '/regions',
       '/investigations',
+      ...readerPaths,
       '/sources',
       '/discoveries',
       '/research',
@@ -819,6 +823,7 @@ async function community(req, env, u) {
       desc,
       heading('Research together', title, desc) +
         '<div class="routes">' +
+        more('/investigations/', 'Read the illustrated investigations') +
         more('/leads', 'Investigate conflicting records') +
         more('/institutions', 'For archives') +
         more('/#search', 'Get a research prompt') +
@@ -936,6 +941,8 @@ export async function catalog(req, env) {
   if (path === '/experiment') return experimentPage(req)
   if (path === '/api/experiment') return json(req, experiment)
   if (path === '/sources') return sources(req)
+  if (readerPaths.includes(path))
+    return response(req, reader(path), 'text/html', 'public, max-age=300, s-maxage=3600')
   if (path === '/research') return researchPage(req)
   if (path === '/regions') return directory(req)
   if (path === '/sitemap.xml' || path.startsWith('/sitemaps/')) return sitemaps(req, env, path)
