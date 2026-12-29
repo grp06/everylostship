@@ -1042,7 +1042,7 @@ const survey = (() => {
         }
       }
       option('Search pace', 'pace', paceOptions)
-      if (!q && !study) option('Where to look', 'range', ranges)
+      if (!q && !study && !continuation?.recheck) option('Where to look', 'range', ranges)
       const description = muted(setup, '')
       description.setAttribute('aria-live', 'polite')
       function explainPlan() {
@@ -1054,7 +1054,7 @@ const survey = (() => {
       }
       explainPlan()
       let consent
-      if (owner.sourceChecks && !q?.id) {
+      if (owner.sourceChecks && !q?.id && !continuation?.recheck) {
         const choice = add(advanced, 'label')
         consent = add(choice, 'input')
         consent.type = 'checkbox'
@@ -1067,6 +1067,11 @@ const survey = (() => {
       const checkedLabel = add(setup, 'label')
       const checked = add(checkedLabel, 'input')
       checked.type = 'checkbox'
+      if (continuation?.recheck) {
+        checkedLabel.remove()
+        checked.disabled = true
+        para(setup,'The agent gets the selected source link and question for its first assignment. Your private notes and excerpts stay here. Automatic sharing is off.')
+      }
       checkedLabel.append(' Automatically share sources and checked dates')
       const info = add(setup, 'p', 'Findings stay private until you share them.', 'private-note')
       info.insertAdjacentHTML(
@@ -1085,6 +1090,7 @@ const survey = (() => {
             share: false,
             mode: q ? 'extend' : 'explore',
           }
+          if (continuation?.recheck) body.recheck = continuation.recheck
           if (consent?.checked) body.checkSources = true
           if (checked.checked) body.shareChecked = true
           checked.disabled = true
@@ -1433,6 +1439,7 @@ ${context}${focus}Temporary key: ${key}`
           api,
           owner,
           revoke,
+          forgetKey(id) { if (ticket?.id === id) ticket = null },
           link,
           refreshBackground,
           focus: typeof focus === 'string' ? focus : null,
@@ -1454,14 +1461,14 @@ ${context}${focus}Temporary key: ${key}`
             setRadius(radius)
             select([saved.lon, saved.lat], 'Saved area', true)
           },
-          resume(trip, questionVisible, next, lead) {
+          resume(trip, questionVisible, next, lead, recheck) {
             const q = trip.grid
               ? questionVisible
                 ? { question: trip.question, prompt: trip.prompt }
                 : null
               : { id: trip.question, place: trip.area, prompt: trip.prompt }
             const minutes = trip.renewable ? 'continuous' : Math.round((trip.expires - (trip.began || trip.started)) / 60000)
-            launch(q, null, { scope: trip.scope, name: trip.name, next, lead, minutes })
+            launch(q, null, { scope: trip.scope, name: trip.name, next, lead, minutes: recheck ? 15 : minutes, recheck })
           },
         })
       },

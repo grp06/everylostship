@@ -60,6 +60,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-roots.sql')
     await apply(db, 'worker/campaign-lookup.sql')
     await apply(db, 'worker/expeditions.sql')
+    await apply(db, 'worker/evidence-review.sql')
     const counter = await mf.dispatchFetch(origin + '/api/welcome/count', {
       method: 'POST',
       headers: { origin, 'content-type': 'text/plain' },
@@ -78,6 +79,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-roots.sql')
     await apply(db, 'worker/campaign-lookup.sql')
     await apply(db, 'worker/expeditions.sql')
+    await apply(db, 'worker/evidence-review.sql')
     const report = async () =>
       Object.fromEntries(
         (await db.prepare(readFileSync('worker/welcome-report.sql', 'utf8')).all()).results.map((r) => [
@@ -214,6 +216,13 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
       (await mine('/ledger')).items.map((e) => e.delta),
       [-2, 2, -2, 2],
     )
+    const inbox=await logbook({view:'review'})
+    assert.equal(inbox.entries[0].id,saved.id)
+    assert.equal(inbox.entries[0].category,'ready')
+    const decision=await action('/api/coast/decide',{note:saved.id,decision:'saved',previous:'inbox'},cookie)
+    assert.equal(decision.status,200)
+    assert.equal((await logbook({view:'review',group:'saved'})).entries[0].id,saved.id)
+    console.log('PASS D1 owner review after withdrawal, saved decision')
     console.log('PASS community in D1: score, history, privacy after withdrawal and signed-in ledger')
     assert.equal((await mf.dispatchFetch(publicPath)).status, 404)
     assert.deepEqual((await call('/api/welcome/recent')).investigations, [])

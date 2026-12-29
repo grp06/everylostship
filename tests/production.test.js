@@ -112,14 +112,25 @@ test('Public Google sign-in, private grant, sharing, withdrawal and verified ope
   await call('/api/ops', { ...admin, origin: 'https://wrong.invalid' }, undefined, 403)
   const content = async () => (await (await call('/api/ops', admin)).json()).content
   assert.match((await call('/ops', admin)).headers.get('cache-control'), /no-store/)
-  const { key } = await (await call('/api/coast/start', reader, area, 201)).json()
+  const grant = await (await call('/api/coast/start', reader, { ...area, pace: 'standard' }, 201)).json()
+  const replace = { run: grant.id }
+  await call('/api/coast/reconnect', admin, replace, 409)
+  const { key } = await (await call('/api/coast/reconnect', reader, replace)).json()
+  await call('/api/next', { authorization: 'Bearer ' + grant.key }, {}, 401)
   const agent = { authorization: 'Bearer ' + key }
   const { assignment } = await (await call('/api/next', agent, {})).json()
   const { id } = await (await call('/api/notes', agent, { ...initial, assignment })).json()
-  await call('/api/report', agent, { assignment, outcome: 'found', gap: 'independent' })
+  const check = await (await call('/api/coast/pulse', agent, { recovery: true })).json()
+  assert.equal(check.reportBody.assignment, assignment)
+  await call('/api/report', agent, check.reportBody)
+  const inbox = async (who) => (await (await call('/api/logbook', who, { view: 'review' })).json()).entries
+  await call('/api/logbook', agent, { view: 'review' }, 403)
+  assert.deepEqual(await inbox(admin), [])
+  assert.equal((await inbox(reader))[0].id, id)
   assert.equal((await content()).length, 0)
   await call('/api/coast/share', reader, { id, share: true })
   assert.equal((await content())[0].id, id)
+  assert.deepEqual(await inbox(reader), [])
   await call('/api/coast/share', reader, { id, share: false })
   assert.equal((await content()).length, 0)
   await call('/api/auth/logout', admin, {})

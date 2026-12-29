@@ -1,3 +1,5 @@
+import { reconnect, pulse } from './recovery.js'
+import { decide, checkRecheck, recheckBrief } from './evidence-review.js'
 import { durations, lease, opportunity, paces, rotate } from './expeditions.js'
 import { verification } from './peer.js'
 import { record, eventInstructions } from './record.js'
@@ -157,6 +159,7 @@ async function start(ctx) {
   const { person, b, data, check, uuid, one, digest, env, q } = ctx
   const explore = ctx.path === '/api/coast/explore'
   fields(ctx, [
+    'recheck',
     'minutes',
     'pace',
     'range',
@@ -193,6 +196,7 @@ async function start(ctx) {
         (await one('SELECT 1 FROM coast_questions WHERE place=? AND id=?', b.place, b.question)),
       'Choose a question in this exact place.',
     )
+  if (b.recheck !== undefined) await checkRecheck(ctx, region?.question ?? b.question)
   const id = uuid(),
     key = 'els_a_' + uuid(),
     now = Date.now(),
@@ -218,6 +222,7 @@ async function start(ctx) {
       region?.question ?? b.question,
       id,
     ),
+    ...(b.recheck ? [q('INSERT INTO evidence_recheck SELECT id,? FROM runs WHERE id=?', b.recheck, id)] : []),
     ...(extended ? [q('INSERT INTO expedition_legs SELECT id,id,0,?,?,? FROM runs WHERE id=?',pace,range,+renewable,id)] : []),
     ...(b.shareChecked ? [q('INSERT INTO peer_consent SELECT id FROM runs WHERE id=?', id)] : []),
     ...(b.checkSources ? [q('INSERT INTO source_consent SELECT id FROM runs WHERE id=?', id)] : []),
@@ -266,7 +271,7 @@ async function next(ctx) {
   await run(
     `INSERT INTO coast_tasks(id,run,question,method,started)
     SELECT ?,r.id,?,lane.value,? FROM runs r,json_each(?) lane
-    WHERE r.id=? AND r.stopped=0 AND r.expires>?
+    WHERE r.id=? AND r.token=? AND r.stopped=0 AND r.expires>?
     AND (SELECT COUNT(*) FROM coast_tasks WHERE run=r.id)<r.allowance
     AND NOT EXISTS(SELECT 1 FROM coast_tasks WHERE run=r.id AND (finished IS NULL OR method=lane.value))
     AND NOT EXISTS(SELECT 1 FROM coast_tasks a JOIN runs other ON a.run=other.id
@@ -279,6 +284,7 @@ async function next(ctx) {
     now,
     JSON.stringify(lanes),
     r.id,
+    r.token,
     now,
     question,
     now,
@@ -362,6 +368,7 @@ async function next(ctx) {
         question,
       )
   return data({
+    recheck: plan && !blind && !plan.leg ? await recheckBrief(ctx, task) : undefined,
     ...(plan ? {opportunity: await opportunity(ctx,plan,task,brief,area.scope,
       dispatch?.prompt || verify?.prompt || workflow?.followUp?.prompt,blind)} : {}),
     ...(previous.length || coverage.length ? { searchHandoff: searchHandoff(previous, coverage) } : {}),
@@ -441,7 +448,7 @@ async function next(ctx) {
 }
 
 const live = `SELECT 1 FROM coast_tasks t JOIN runs r ON r.id=t.run
- WHERE t.id=? AND t.run=? AND t.finished IS NULL AND r.stopped=0 AND r.expires>?`
+ WHERE t.id=? AND t.run=? AND t.finished IS NULL AND r.stopped=0 AND r.expires>? AND r.token=?`
 const targetGuard = `(n.kind!='link' OR
  (SELECT COUNT(*) FROM coast_visible v WHERE v.id IN (n.lhs,n.rhs)
     AND (v.id=n.rhs OR v.question=t.question) AND v.kind='fact')=2)`
@@ -668,7 +675,7 @@ async function save(ctx) {
     key = await digest(JSON.stringify(note.dedup)),
     batch = []
   const now = Date.now(),
-    guard = [b.assignment, r.id, now]
+    guard = [b.assignment, r.id, now, r.token]
   if (note.passage) {
     batch.push(
       q(
@@ -835,6 +842,7 @@ async function finish(ctx) {
     b.assignment,
     r.id,
     t,
+    r.token,
     b.outcome,
     b.assignment,
     b.assignment,
@@ -941,16 +949,15 @@ export async function coast(ctx) {
   if (ctx.query) return path === '/api/coast/resolve' ? resolve(ctx) : browse(ctx)
   if (ctx.person) {
     if (path === '/api/coast/start' || path === '/api/coast/explore') return start(ctx)
+    if (path === '/api/coast/reconnect') return reconnect(ctx)
+    if (path === '/api/coast/decide') return decide(ctx)
     if (path === '/api/coast/share') return visibility(ctx)
     if (path === '/api/coast/me') return log(ctx)
   }
   if (ctx.r) {
     if (path === '/api/coast/assess') return assess(ctx)
     if (path === '/api/next') return next(ctx)
-    if (path === '/api/coast/pulse') {
-      const task = await ctx.one('SELECT id FROM coast_tasks WHERE run=? AND finished IS NULL',ctx.r.id)
-      return ctx.data({assignment:task?.id ?? null,deadline:ctx.r.expires})
-    }
+    if (path === '/api/coast/pulse') return pulse(ctx)
     if (
       path === '/api/coast/contribute' ||
       (path === '/api/coast/file' && ['reference', 'event'].includes(ctx.b.kind))

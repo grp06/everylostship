@@ -812,3 +812,111 @@
     font-size: 15px;
   }
 }
+
+/* Evidence review keeps the original expedition open behind it. */
+.journal .j-hub button {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}
+.j-review {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.j-review-bar, .j-review-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  flex-wrap: wrap;
+  background: #f6edd7;
+}
+.j-review-bar {
+  padding-bottom: 0;
+}
+.j-review-bar h3, .j-reconnect h3 {
+  margin: 0;
+  font: 600 27px/1.2 Atlas, Georgia, serif;
+}
+.j-review-tools {
+  border-bottom: 1px solid var(--rule);
+}
+.j-review-tools .j-filters {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+.j-review-tools :is(input,select) {
+  font: 14px Sans, system-ui;
+  background: #fffdf6;
+  color: var(--ink);
+  padding: 9px;
+  border: 1px solid #bcae92;
+  border-radius: 6px;
+  min-width: 0;
+}
+.j-review-pages {
+  padding: 16px max(14px, calc((100% - 740px) / 2));
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.j-review-pages > .j-note {
+  margin-bottom: 12px;
+  color: var(--faint);
+}
+.j-review-status {
+  border-top: 1px solid var(--rule);
+  padding: 9px 16px;
+  font-size: 14px;
+  color: var(--teal);
+  text-align: center;
+}
+.j-stage {
+  font-size: 13px;
+  color: var(--teal);
+  margin-left: auto;
+}
+.j-review .j-notehead {
+  flex-wrap: wrap;
+}
+.j-decisions {
+  border-top: 1px dashed var(--rule);
+  padding-top: 10px;
+}
+.j-reconnect {
+  margin: auto;
+  padding: 24px;
+  max-width: min(92vw, 430px);
+  color: var(--ink);
+  background: #fff9e9;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.j-reconnect p {
+  margin: 14px 0;
+}
+@media(max-width:730px) {
+  .j-review-bar, .j-review-tools {padding: 6px 10px;gap: 5px;}
+  .j-review-bar h3 {font-size: 22px;}
+  .j-review-tools .j-filters {width:100%;}
+  .j-review-tools .tab {padding: 6px 8px;}
+  .j-review-tools input {flex:1;}
+  .j-review-tools :is(input,select) {font-size:16px;}
+  .j-review-pages {padding: 12px;}
+  .j-review .j-actions {flex-wrap:wrap;}
+  .j-review-pages > .j-note {font-size:14px;}
+}
+.j-progress .j-line {flex-wrap:wrap;}
+.journal .j-progress button.j-rotate {
+  color: var(--teal);
+  font-size: 13px;
+  min-height: 22px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

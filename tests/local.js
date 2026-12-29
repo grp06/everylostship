@@ -30,6 +30,7 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/campaign-roots.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-lookup.sql', 'utf8'))
   db.exec(readFileSync('worker/expeditions.sql', 'utf8'))
+  db.exec(readFileSync('worker/evidence-review.sql', 'utf8'))
   db.exec(readFileSync('worker/donate/schema.sql', 'utf8'))
   db.exec(readFileSync('worker/impact/schema.sql', 'utf8'))
   db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))

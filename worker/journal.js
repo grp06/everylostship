@@ -1,3 +1,4 @@
+import { queue } from './evidence-review.js'
 import { readingLinks } from './source-links.js'
 // An owner-only read model. A grant is permission to work, not evidence of work.
 import { gaps } from './coast-evidence.js'
@@ -191,13 +192,14 @@ function page(rows, offset) {
 export async function journal({ person, b, one, all, check, data, t, sourceChecks }) {
   const { view = 'history', run = '', offset = 0, search = '' } = b
   const user = person.id
-  check(
+  if (view !== 'review') check(
     Object.keys(b).every((k) => ['view', 'run', 'offset', 'search'].includes(k)),
     'Unexpected logbook field.',
   )
   check(Number.isSafeInteger(offset) && offset >= 0 && offset <= 1000000, 'Invalid page.')
   check(typeof search === 'string' && search.length <= 80, 'Use a shorter search.')
   check(typeof run === 'string' && (!run || allowedId.test(run)), 'Invalid expedition.')
+  if (view === 'review') return queue({ person, b, all, check, data }, entry)
   if (view === 'profile') return data({ alias: person.alias, sourceChecks })
   if (view === 'history') {
     const term = search.trim().toLowerCase()
@@ -276,6 +278,7 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
     trip.grid && !!(await one('SELECT 1 FROM public_cells WHERE question=?', trip.question))
   return data({
     now: t,
+    alias: person.alias,
     trip,
     timeline,
     stats,

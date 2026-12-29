@@ -193,3 +193,120 @@ test('Ship sessions are searchable by assigned vessel in the owner logbook only'
     assert.equal((await finding()).posted, share)
   }
 })
+
+test('Evidence inbox spans expeditions, allows private triage and only hands off a chosen citation', async (t) => {
+  const { call, join, log } = setup(t)
+  const a = await owner(call, { pace: 'maximum' })
+  const other = await join()
+  const inbox = (opts = {}) => log(a.key, { view: 'review', ...opts })
+  const start = (who, options, status = 201) =>
+    call('/api/coast/start', who, { ...area, pace: 'standard', ...options }, status)
+  const partial = {
+    kind: 'attempt',
+    outcome: 'partial',
+    url: initial.url,
+    excerpt: initial.excerpt,
+    page: 'Shipping column',
+    gap: 'independent',
+    reasoning: 'Confidential note belonging only to the first reader.',
+  }
+  const lead = await a.save({ ...partial, retry: 'lead-0001' })
+  const unread = await a.save({ ...partial, retry: 'lead-0002', excerpt: undefined, outcome: 'inaccessible' })
+  const ready = await a.save(initial)
+  assert.deepEqual(
+    (await inbox()).entries.map((i) => i.id),
+    [ready.id, lead.id, unread.id],
+  )
+  assert.deepEqual(
+    (await inbox({ category: 'blocked' })).entries.map((i) => i.id),
+    [unread.id],
+  )
+  assert.equal((await inbox({ search: 'winter FINCH' })).entries.length, 2)
+  assert.equal((await inbox()).entries[1].copies, 3)
+  assert.equal((await inbox()).entries[1].shareable, false)
+  assert.equal((await log(other, { view: 'review' })).entries.length, 0)
+  await log(a.session.key, { view: 'review' }, 403)
+  await a.share(lead.id, true, 409)
+  await a.share(ready.id)
+  assert.equal((await inbox()).counts.inbox, 2)
+  await a.share(ready.id, false)
+  assert.equal((await inbox()).counts.inbox, 3)
+  const mark = (who, previous, decision, status) =>
+    call('/api/coast/decide', who, { note: lead.id, previous, decision }, status)
+  await mark(other, 'inbox', 'saved', 409)
+  await mark(a.key, 'inbox', 'saved')
+  await mark(a.key, 'inbox', 'dismissed', 409)
+  assert.deepEqual(
+    (await inbox({ group: 'saved' })).entries.map((i) => i.id),
+    [lead.id],
+  )
+  await mark(a.key, 'saved', 'dismissed')
+  await mark(a.key, 'dismissed', 'inbox')
+  const recheck = lead.id
+  await start(other, { recheck }, 409)
+  for (const bad of [{ share: true }, { shareChecked: true }, { mode: 'blind' }, { question: 'cb-modern' }])
+    await start(a.key, { recheck, ...bad }, 409)
+  const follow = await start(a.key, { recheck })
+  const next = () => call('/api/next', follow.key, {})
+  const task = await next()
+  assert.equal(task.recheck.source, partial.url)
+  assert.equal(task.share, false)
+  assert(!JSON.stringify(task).includes(partial.reasoning))
+  assert(!JSON.stringify(task).includes(partial.excerpt))
+  assert.equal((await inbox()).entries.find((x) => x.id === lead.id).recheck, follow.id)
+  const saved = await call('/api/notes', follow.key, {
+    assignment: task.assignment,
+    ...partial,
+    retry: 'second-check',
+  })
+  await call('/api/report', follow.key, saved.reportBody)
+  assert.equal((await next()).recheck, undefined)
+  const linked = (await inbox()).entries.find((e) => e.id === lead.id)
+  assert.equal(linked.recheckStatus, 'reported')
+  assert.equal(linked.readings[0].excerpt, partial.excerpt)
+  assert.equal(linked.readings[0].reasoning, undefined)
+  for (let i = 0; i < 10; i++) await a.save({ ...partial, retry: 'test-note-' + i }, i === 9 ? 409 : 200)
+  const first = await inbox()
+  assert.equal(first.next, 12)
+  const second = await inbox({ offset: first.next })
+  assert.equal(second.entries.length, 1)
+  assert(!first.entries.some((e) => e.id === second.entries[0].id))
+  assert.equal(second.next, null)
+})
+
+test('Replacement grant preserves active work and expiry, blocks prior key and cannot revive stopped access', async (t) => {
+  const { call, join, log, db } = setup(t)
+  const a = await owner(call, { pace: 'maximum', minutes: 300 })
+  const run = a.session.id
+  const replace = (key, status) => call('/api/coast/reconnect', key, { run }, status)
+  const status = (key) => call('/api/coast/pulse', key, { recovery: true })
+  const before = await status(a.session.key)
+  assert.equal(before.reportBody, null)
+  await replace(await join(), 409)
+  await replace(a.session.key, 403)
+  await a.save({
+    kind: 'attempt',
+    retry: 'cover-001',
+    gap: 'outcome',
+    reasoning: 'No account in papers so far.',
+    outcome: 'covered',
+  })
+  const saved = await a.save(initial)
+  const { key } = await replace(a.key)
+  assert.notEqual(key, a.session.key)
+  await call('/api/next', a.session.key, {}, 401)
+  await a.close('found', 401)
+  const pulse = await status(key)
+  assert.equal(pulse.expedition, before.expedition)
+  assert.equal(pulse.deadline, a.session.expires)
+  assert.deepEqual(pulse.reportBody, saved.reportBody)
+  assert(!JSON.stringify(pulse).includes('Winter Finch'))
+  await call('/api/report', key, pulse.reportBody)
+  assert.equal((await status(key)).completed, 1)
+  assert.equal((await status(key)).reportBody, null)
+  assert(!JSON.stringify(await log(a.key, { view: 'trip', run })).includes(key))
+  db.prepare('UPDATE runs SET expires=? WHERE id=?').run(Date.now() - 1, run)
+  await replace(a.key, 409)
+  await call('/api/stop', a.key, { id: run })
+  await replace(a.key, 409)
+})

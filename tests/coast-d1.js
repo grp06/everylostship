@@ -60,6 +60,7 @@ try {
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
   await apply('worker/expeditions.sql')
+  await apply('worker/evidence-review.sql')
   assert.equal((await call('/api/me', old, {})).alias, alias)
   const verify = async (key, id) => {
     const user = (await call('/api/me', key, {})).challenge.split('/').at(-1)
@@ -121,6 +122,7 @@ try {
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
   await apply('worker/expeditions.sql')
+  await apply('worker/evidence-review.sql')
   assert.deepEqual(await call(book), before)
   const a = await owner(call, { share: true })
   const receipts = await Promise.all(Array.from({ length: 4 }, () => a.save(initial)))
@@ -147,6 +149,7 @@ try {
   await apply('worker/campaign-roots.sql')
   await apply('worker/campaign-lookup.sql')
   await apply('worker/expeditions.sql')
+  await apply('worker/evidence-review.sql')
   const expedition = await owner(call, { question: 'cb-history', pace: 'maximum', minutes: 'continuous' })
   const token = expedition.session.key
   for (let number = 1; number <= 9; number++) {

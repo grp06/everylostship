@@ -79,6 +79,7 @@ window.atlasJournal = (() => {
     owner,
     focus,
     revoke,
+    forgetKey,
     link,
     refreshBackground,
     canCopy,
@@ -106,6 +107,8 @@ window.atlasJournal = (() => {
       ['Contributions', '/community.html?view=me'],
       ['Archive log', '/archive.html#log'],
     ]) add(hub, 'a', title).href = path
+    let review
+    const reviewButton = button(hub, 'Review evidence', openReview, 'plain')
     const controls = add(bar, 'div', null, 'j-tools')
     add(controls, 'span', owner.alias, 'j-alias')
     button(controls, 'Sign out', () =>
@@ -165,6 +168,226 @@ window.atlasJournal = (() => {
       busy = false,
       failures = 0
     const events = new AbortController()
+    function openReview() {
+      if (review || busy) return
+      clearTimeout(timer)
+      const panel = add(dlg, 'section', null, 'j-review')
+      review = panel
+      columns.hidden = true
+      const bar = add(panel, 'div', null, 'j-review-bar')
+      button(bar, 'Logbook', () => leave(), 'plain', 'back')
+      const title = add(bar, 'h3', 'Evidence review')
+      title.tabIndex = -1
+      title.focus()
+      const tools = add(panel, 'div', null, 'j-review-tools')
+      const groups = add(tools, 'div', null, 'j-filters')
+      const field = add(tools, 'input')
+      field.type = 'search'
+      field.placeholder = 'Ship, place or source'
+      field.setAttribute('aria-label', 'Search private evidence')
+      field.maxLength = 80
+      const select = add(tools, 'select')
+      select.setAttribute('aria-label', 'Evidence type')
+      for (const [key, label] of Object.entries({
+        all: 'All evidence',
+        ready: 'Can share',
+        lead: 'Needs checking',
+        blocked: 'Unread sources',
+      }))
+        select.add(new Option(label, key))
+      const pages = add(panel, 'div', null, 'j-review-pages')
+      add(
+        pages,
+        'p',
+        'Only you can see this queue. Check the original before sharing. Setting a lead aside keeps it in your logbook.',
+        'j-note',
+      )
+      const cards = add(pages, 'div')
+      const status = add(panel, 'div', null, 'j-review-status')
+      status.setAttribute('role', 'status')
+      let group = 'inbox',
+        offset = 0,
+        seq = 0,
+        debounce
+      const tabs = {}
+      const labels = { inbox: 'Inbox', saved: 'Saved', dismissed: 'Set aside' }
+      for (const [k, label] of Object.entries(labels)) {
+        tabs[k] = button(
+          groups,
+          label,
+          () => {
+            group = k
+            load(0)
+          },
+          'tab',
+        )
+      }
+      function leave(id) {
+        if (busy) return
+        clearTimeout(debounce)
+        review = null
+        panel.remove()
+        columns.hidden = false
+        reviewButton.focus()
+        if (id) {
+          input.value = ''
+          switchTab(false)
+          choose(id)
+        } else refresh(true)
+      }
+      async function change(fn, message) {
+        if (busy) return
+        busy = true
+        status.textContent = 'Updating…'
+        try {
+          const result = await fn()
+          if (panel.isConnected) await load(offset, typeof result === 'string' ? result : message)
+        } catch (e) {
+          fail(e)
+        } finally {
+          busy = false
+        }
+      }
+      function fail(e) {
+        if (e.status === 401 || e.status === 403) return notice(e)
+        status.textContent =
+          e.status === 409 ? e.message : 'Could not confirm the latest evidence. Check again before retrying.'
+        button(status, 'Refresh queue', () => load(offset))
+      }
+      async function load(start, message = '') {
+        const current = ++seq
+        status.textContent = 'Checking your logbook…'
+        try {
+          const resultGroup = group
+          const result = await read({
+            view: 'review',
+            group,
+            search: field.value.trim(),
+            category: select.value,
+            offset: start,
+          })
+          if (current !== seq || !panel.isConnected) return
+          if (result.alias !== owner.alias) return close()
+          if (start && !result.entries.length) return load(message ? start - 12 : 0, message)
+          offset = start
+          for (const [key, tab] of Object.entries(tabs)) {
+            tab.setAttribute('aria-pressed', String(group === key))
+            tab.textContent = labels[key] + ' ' + result.counts[key]
+          }
+          cards.replaceChildren()
+          const pos = pages.scrollTop
+          if (!result.entries.length)
+            add(
+              cards,
+              'p',
+              field.value || select.value !== 'all'
+                ? 'No matches. Try another source or filter.'
+                : group === 'inbox'
+                  ? 'Your inbox is clear. New private sources will appear here.'
+                  : 'No evidence here yet.',
+              'j-hint',
+            )
+          for (const item of result.entries) {
+            const card = finding(cards, item)
+            if (item.recheckStatus) {
+              const state = {
+                active: 'Recheck in progress',
+                ended: 'Recheck ended without a report',
+                reported: 'Recheck reported',
+              }
+              const check = add(card, 'details', null, 'j-related')
+              add(
+                check,
+                'summary',
+                state[item.recheckStatus] +
+                  ' · ' +
+                  count(item.readings.length, 'source entry', 'source entries'),
+              )
+              add(
+                check,
+                'p',
+                'Compare the first assignment with your original passage. A second reading can repeat the same account.',
+              )
+              for (const row of item.readings) {
+                const line = add(check, 'p', null, 'j-meta')
+                link(line, row.url, new URL(row.url).hostname + ' ↗')
+                line.append(
+                  ' · ' + (row.url === item.reading.url ? 'Same link · ' : '') + sentence(row.state),
+                )
+                if (row.excerpt) add(check, 'blockquote', row.excerpt)
+              }
+            }
+            const actions = add(card, 'div', null, 'j-actions j-decisions')
+            if (item.recheck) button(actions, 'View recheck', () => leave(item.recheck), 'plain', 'history')
+            if (item.recheckStatus !== 'active')
+              button(
+                actions,
+                item.recheck ? 'Check again' : 'Ask an agent to check',
+                async () => {
+                  try {
+                    const { trip, questionVisible, alias } = await read({ view: 'trip', run: item.run })
+                    if (!panel.isConnected || alias !== owner.alias) return
+                    if (!trip.scope) {
+                      status.textContent =
+                        'This older expedition has no saved circle. Open the original source to verify it.'
+                      return
+                    }
+                    close()
+                    resume({ ...trip, name: place(trip) }, questionVisible, item.next, null, item.id)
+                  } catch (e) {
+                    fail(e)
+                  }
+                },
+                'outline',
+                'compass',
+              )
+            for (const [decision, label] of Object.entries({
+              saved: 'Save for later',
+              dismissed: 'Set aside',
+              inbox: 'Return to inbox',
+            })) {
+              if (group !== decision)
+                button(actions, label, () =>
+                  change(
+                    () => api('/api/coast/decide', { note: item.id, previous: resultGroup, decision }),
+                    'Moved to ' + labels[decision] + '.',
+                  ),
+                )
+            }
+            button(actions, 'Expedition', () => leave(item.run), 'plain', 'arrow')
+          }
+          if (offset || result.next) {
+            const nav = add(cards, 'div', null, 'j-actions')
+            if (offset) button(nav, 'Previous', () => load(offset - 12), 'outline', 'back')
+            add(nav, 'span', 'Page ' + (offset / 12 + 1))
+            if (result.next) button(nav, 'Next page', () => load(result.next), 'outline', 'arrow')
+          }
+          pages.scrollTop = message ? pos : 0
+          status.textContent =
+            message ||
+            count(result.entries.length, 'entry shown', 'entries shown') +
+              (result.next ? ' · More on the next page' : '')
+        } catch (e) {
+          if (current === seq) fail(e)
+        }
+      }
+      field.oninput = () => {
+        seq++
+        clearTimeout(debounce)
+        debounce = setTimeout(() => load(0), 220)
+      }
+      select.onchange = () => load(0)
+      panel.reload = () => load(offset)
+      panel.share = (item) =>
+        change(async () => {
+          const result = await api('/api/coast/share', { id: item.id, share: true })
+          refreshBackground()
+          return result.posted
+            ? 'Shared. Open the expedition to withdraw.'
+            : 'Saved in your expedition. A duplicate or hidden dependency prevents public display.'
+        })
+      load(0)
+    }
     function place(t) {
       if (!t.grid || !t.scope) return t.name
       const coast = window.featuredCoasts?.find(([, , y, x]) => t.scope.lat === y && t.scope.lon === x)
@@ -378,7 +601,7 @@ window.atlasJournal = (() => {
     }
     function schedule() {
       clearTimeout(timer)
-      if (!data || !dlg.open || document.hidden || busy) return
+      if (review || !data || !dlg.open || document.hidden || busy) return
       const ms = failures
         ? Math.min(60000, 5000 * 2 ** failures)
         : active(data.trip)
@@ -397,6 +620,7 @@ window.atlasJournal = (() => {
     }
     async function refresh(manual = false) {
       if (!dlg.open || busy) return
+      if (review) return review.reload()
       if (manual) {
         alert.replaceChildren()
         loadHistory(false, !tripId)
@@ -585,7 +809,7 @@ window.atlasJournal = (() => {
         return [v.vessel || 'Dated reading', words(v.predicate), displayDate(v.value)].join(' · ')
       if (item.kind === 'link') return comparison(item.relation)
       if (item.kind === 'identity') return sentence(item.relation) + ' ' + words(item.event)
-      if (data.trip.mode === 'campaign' && item.state === 'private lead') return 'Unverified lead'
+      if (!item.category && data.trip.mode === 'campaign' && item.state === 'private lead') return 'Unverified lead'
       if (item.kind === 'attempt')
         return (
           v.vessel ||
@@ -636,8 +860,6 @@ window.atlasJournal = (() => {
       if (item.kind === 'link')
         return 'A comparison between records. The relationship is still open to review.'
       if (item.kind === 'identity') return 'A researcher’s assessment. The original records remain separate.'
-      if (item.state === 'unread source')
-        return 'The source link stays private. Try another collection for an independent account.'
       if (item.kind === 'attempt')
         return 'This records what your agent checked. It can save the next researcher a repeat search. A missing record doesn’t rule out a wreck.'
       if (item.source === 'item')
@@ -658,7 +880,7 @@ window.atlasJournal = (() => {
         : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     }
     function audience(n) {
-      if (data.trip.mode === 'campaign')
+      if (!n.category && data.trip.mode === 'campaign')
         return n.kind === 'attempt'
           ? 'The search outcome can appear in a public summary. Your notes stay private.'
           : 'Your contributor name, citation and matched fields can become public. The passage and your notes stay private.'
@@ -699,7 +921,12 @@ window.atlasJournal = (() => {
         when(n.created, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
         'j-meta',
       )
-      add(card, 'h4', headline(n))
+      if (n.category) {
+        const label={ready:'Can share',lead:'Needs checking',blocked:'Unread source'}[n.category]
+        add(head,'strong',label,'j-stage')
+      }
+      add(card, 'h4', (n.place ? n.place+' · ' : '')+headline(n))
+      if(n.copies>1) add(card,'p',n.copies+' entries cite this link. Look for an independent account.','j-note')
       let publisher
       try {
         publisher = new URL(v.url || n.citation).hostname.replace(/^www\./, '')
@@ -850,6 +1077,7 @@ window.atlasJournal = (() => {
               )
             )
               return
+            if(n.category) return review.share(n)
             mutate(async () => {
               const path = data.trip.mode === 'campaign' ? '/api/campaign/share' : '/api/coast/share'
               await api(path, { id: n.id, share: !n.shared })
@@ -861,6 +1089,7 @@ window.atlasJournal = (() => {
           n.shared ? null : 'link',
         )
       }
+      return card
     }
     function readingList(parent) {
       const bar = add(parent, 'div', null, 'j-heading')
@@ -940,7 +1169,7 @@ window.atlasJournal = (() => {
       }
       const details = add(box, 'details', null, 'j-resume')
       add(details, 'summary', 'Resume in the same chat')
-      add(details, 'p', 'If your agent paused, send this in the original chat. If it lost the key, stop access here and choose Continue research for a fresh prompt.')
+      add(details, 'p', 'If your agent paused, send this in the original chat. If you lost the key, use Reconnect runner below for an extended expedition.')
       const input = add(details, 'textarea')
       input.readOnly = true
       input.rows = 5
@@ -976,7 +1205,7 @@ window.atlasJournal = (() => {
       if (t.status === 'waiting')
         message = canCopy(t.id)
           ? 'Send the private prompt in your agent’s chat. Copying alone doesn’t start research.'
-          : 'No assignment yet. If you lost the prompt, stop access first. You can then create a new one here.'
+          : 'No assignment yet. If you lost the prompt, reconnect the runner or stop access and create another prompt.'
       else if (t.status === 'assigned')
         message =
           'Your agent accepted a task at ' +
@@ -1027,6 +1256,64 @@ window.atlasJournal = (() => {
         if (summary.length) add(box, 'p', (data.next ? 'Shown here · ' : '') + summary.join(' · '))
       }
       if (active(t) && t.question && t.claimed) continuation(box, t)
+      if (active(t) && t.root && t.latest === t.id) {
+        button(
+          top,
+          'Reconnect runner',
+          async () => {
+            if (
+              busy ||
+              !confirm(
+                'Replace this expedition’s key? The old key will stop working. First stop your previous agent to avoid duplicate spending. Time, area and sharing settings stay the same.',
+              )
+            )
+              return
+            try {
+              busy = true
+              const { key } = await api('/api/coast/reconnect', { run: t.id })
+              if (!dlg.open) return
+              forgetKey(t.id)
+              const dialog = add(dlg, 'dialog', null, 'j-reconnect')
+              add(dialog, 'h3', 'Resume your expedition')
+              add(
+                dialog,
+                'p',
+                'The old key is revoked. Run the same terminal command and paste the replacement at the hidden prompt. Never put a key in a command or URL.',
+              )
+              add(
+                dialog,
+                'code',
+                'node research/expeditions/run.mjs' + (location.hostname.startsWith('www.') ? ' --www' : ''),
+              )
+              add(dialog, 'p', 'This key is available only until you close this window.')
+              const copy = button(
+                dialog,
+                'Copy replacement key',
+                async () => {
+                  try {
+                    await navigator.clipboard.writeText(key)
+                    copy.textContent = 'Copied'
+                  } catch {
+                    copy.textContent = 'Allow clipboard access and retry'
+                  }
+                },
+                'action',
+              )
+              button(dialog, 'Done', () => dialog.close())
+              dialog.onclose = () => {
+                dialog.remove()
+                refresh(true)
+              }
+              dialog.showModal()
+            } catch (e) {
+              notice(e.status ? e : Error('Key replacement uncertain. Refresh before reconnecting.'))
+            } finally {
+              busy = false
+            }
+          },
+          'plain j-rotate',
+        )
+      }
       if (active(t) && !t.saved) {
         const help = add(box, 'details', null, 'j-help')
         add(help, 'summary', t.claimed ? 'No updates?' : 'Trouble connecting?')

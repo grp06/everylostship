@@ -1,21 +1,23 @@
+import { createHash } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { research } from './cli.mjs'
 import { saveNotes, report } from './file.mjs'
 
-export function connection(key, origin, signal, request = fetch) {
+export function connection(key, origin, signal, request = fetch, pause = sleep) {
   if (
     !/^els_a_[0-9a-f]{32}$/.test(key) ||
     !['https://everylostship.com', 'https://www.everylostship.com'].includes(origin)
   ) {
     throw Error('Check the grant and original atlas hostname.')
   }
-  return async (path, data = {}) => {
+  return async (path, data = {}, stop = signal) => {
+    const active = AbortSignal.any([signal, stop])
     if (!['next', 'coast/pulse', 'coast/archive', 'notes', 'report'].includes(path))
       throw Error('Unexpected project path.')
     const body = JSON.stringify(data)
     if (/els_[ap]_/i.test(body)) throw Error('Credential in payload.')
     for (let attempt = 0; attempt < 2; attempt++) {
-      signal.throwIfAborted()
+      active.throwIfAborted()
       let res
       try {
         res = await request(origin + '/api/' + path, {
@@ -23,13 +25,31 @@ export function connection(key, origin, signal, request = fetch) {
           redirect: 'manual',
           body,
           headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-          signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+          signal: AbortSignal.any([active, AbortSignal.timeout(20000)]),
         })
         if (res.ok) return await res.json()
       } catch {
-        signal.throwIfAborted()
-        if (!attempt && ['notes', 'report', 'next'].includes(path)) continue
-        throw Error('Project connection interrupted. Check your logbook.')
+        active.throwIfAborted()
+        if (!attempt && path !== 'coast/archive') {
+          await pause(1500, undefined, { signal: active })
+          continue
+        }
+        throw Object.assign(Error('Project connection interrupted.'), { transient: true })
+      }
+      if ([408, 429, 500, 502, 503, 504].includes(res.status)) {
+        const after = res.headers.get('retry-after')
+        const delay = Math.max(
+          res.status === 429 ? 60000 : 2000,
+          Number.isFinite(+after) ? +after * 1000 : Date.parse(after) - Date.now() || 0,
+        )
+        if (attempt || path === 'coast/archive' || delay > 120000)
+          throw Object.assign(Error('Temporary project error.'), {
+            transient: true,
+            delay,
+            status: res.status,
+          })
+        await pause(delay, undefined, { signal: active })
+        continue
       }
       throw Object.assign(Error('Project returned HTTP ' + res.status), { status: res.status })
     }
@@ -63,14 +83,16 @@ async function references(task, post) {
 
 function fingerprint(n) {
   const url = String(n.url || '')
-    .split(/[?#]/)[0]
+    .split('#')[0]
     .replace(/\/+$/, '')
   const quote = String(n.excerpt || '')
     .toLowerCase()
     .normalize('NFKC')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
-  return JSON.stringify([url, quote])
+  return createHash('sha256')
+    .update(JSON.stringify([url, quote]))
+    .digest('hex')
 }
 
 function tracks(task, n) {
@@ -98,17 +120,32 @@ export async function runExpedition({
   tokens = Infinity,
   log = console.log,
   work = research,
+  checkpoint = () => {},
+  progress = {},
+  pulseMs = 30000,
 }) {
+  // Keep server admission checks and retries inside the original local window.
+  const within = (path, body, limit = until) => {
+    if (limit <= Date.now()) throw Error('Local deadline reached.')
+    return post(
+      path,
+      body,
+      Number.isFinite(limit)
+        ? AbortSignal.timeout(Math.max(1, Math.min(2147483647, limit - Date.now())))
+        : signal,
+    )
+  }
   const history = []
-  const seen = new Set()
-  let used = 0,
-    completed = 0,
-    empty = 0,
+  const seen = new Set(progress.seen)
+  let used = progress.used || 0,
+    completed = progress.completed || 0,
+    empty = progress.empty || 0,
     estimate = 60000
+  const save = (pending = null) => checkpoint({ used, completed, empty, seen, pending })
   while (Date.now() < until && completed < turns && used < tokens) {
     signal.throwIfAborted()
     if (until - Date.now() < estimate + 15000) return 'Local limit reached.'
-    const task = await post('next')
+    const task = await within('next')
     if (task.done) return 'Project marked the expedition complete.'
     if (task.busy) {
       const wait = Math.max(60, task.retrySeconds || 60) * 1000
@@ -132,23 +169,32 @@ export async function runExpedition({
         jobs.length +
         ' agent(s)',
     )
-    const archive = await references(task, post)
+    const archive = await references(task, (path, body) => within(path, body, deadline))
+    if (deadline - Date.now() < 20000) return 'Time limit.'
     const { scope, assignment, ...brief } = task
     // The brief is the only place-specific data passed to the model.
     if (task.mode === 'blind') {
       history.length = 0
       seen.clear()
     }
+    save(assignment)
     const controller = new AbortController()
-    const round = AbortSignal.any([signal, controller.signal])
+    const round = AbortSignal.any([
+      signal,
+      controller.signal,
+      AbortSignal.timeout(Math.max(1, deadline - Date.now())),
+    ])
+    const send = (path, body) => post(path, body, round)
     const onEvent = ({ usage }) => {
+      if (round.aborted) return
       used += (usage?.input_tokens || 0) + (usage?.output_tokens || 0)
+      save(assignment)
     }
     // Read-only polls on an open assignment also detect owner revocation.
     const watch = (async () => {
       while (!round.aborted) {
-        await sleep(30000, undefined, { signal: round })
-        const status = await post('coast/pulse')
+        await sleep(pulseMs, undefined, { signal: round })
+        const status = await send('coast/pulse')
         if (status.assignment !== assignment) throw Error('Active assignment changed.')
       }
     })().catch((e) => {
@@ -157,8 +203,13 @@ export async function runExpedition({
     const saved = []
     const remember = (r, n) => {
       if (r.rejected) return
-      if (n.url) seen.add(fingerprint(n))
-      if (seen.size > 500) seen.delete(seen.values().next().value)
+      if (n.url) {
+        seen.add(fingerprint(n))
+        // Once read, another blocked attempt at the same page is redundant.
+        // A blocked attempt must never suppress an actual passage.
+        if (n.excerpt) seen.add(fingerprint({ url: n.url }))
+      }
+      while (seen.size > 500) seen.delete(seen.values().next().value)
       history.push({
         question: task.question,
         method: task.method,
@@ -167,43 +218,39 @@ export async function runExpedition({
         source: n.url ? new URL(n.url).hostname : undefined,
       })
       if (history.length > 24) history.shift()
+      save(assignment)
     }
     try {
       // File each reader's evidence immediately. Slow or failed siblings
       // must not hold another reader's work in memory until the deadline.
-      const pending = new Map(
-        jobs.map((track) => [
-          track,
-          Promise.resolve()
-            .then(() =>
-              work({
-                task: {
-                  ...brief,
-                  archive,
-                  track,
-                  opportunity: {
-                    ...brief.opportunity,
-                    parallelSearches: Math.max(
-                      1,
-                      Math.floor(brief.opportunity.parallelSearches / jobs.length),
-                    ),
-                  },
+      const launch = (track) =>
+        Promise.resolve()
+          .then(() =>
+            work({
+              task: {
+                ...brief,
+                archive,
+                track,
+                opportunity: {
+                  ...brief.opportunity,
+                  parallelSearches: Math.max(1, Math.floor(brief.opportunity.parallelSearches / jobs.length)),
                 },
-                protocol,
-                history: task.mode === 'blind' ? [] : history,
-                deadline: Math.min(deadline - 11000, Date.now() + 180000),
-                cwd,
-                model,
-                signal: round,
-                onEvent,
-              }),
-            )
-            .then(
-              (notes) => ({ track, notes }),
-              () => ({ track, notes: [] }),
-            ),
-        ]),
-      )
+              },
+              protocol,
+              history: task.mode === 'blind' ? [] : history,
+              deadline: Math.min(deadline - 11000, Date.now() + 180000),
+              cwd,
+              model,
+              signal: round,
+              onEvent,
+            }),
+          )
+          .then(
+            (notes) => ({ track, notes }),
+            () => ({ track, notes: [] }),
+          )
+      const pending = new Map(jobs.map((track) => [track, launch(track)]))
+      let retried = false
       let returned = false,
         duplicate = false,
         covered = false
@@ -212,6 +259,19 @@ export async function runExpedition({
         pending.delete(track)
         round.throwIfAborted()
         if (Date.now() >= deadline) return 'Time limit.'
+        if (
+          !pending.size &&
+          !retried &&
+          !returned &&
+          !notes.length &&
+          used < tokens &&
+          deadline - Date.now() > 75000
+        ) {
+          retried = true
+          log('No reader returned a batch. Retrying once on the same assignment.')
+          await sleep(2000, undefined, { signal: round })
+          pending.set(track, launch(track))
+        }
         for (const n of notes) {
           if (!n || !['attempt', 'fact'].includes(n.kind)) continue
           returned = true
@@ -222,7 +282,7 @@ export async function runExpedition({
           if (!n.url && covered) continue
           round.throwIfAborted()
           if (Date.now() >= deadline) return 'Time limit.'
-          const receipts = await saveNotes(post, task, [n], remember)
+          const receipts = await saveNotes(send, task, [n], remember)
           if (receipts.length && !n.url) covered = true
           saved.push(...receipts)
         }
@@ -231,7 +291,7 @@ export async function runExpedition({
       if (!saved.length && duplicate) {
         saved.push(
           ...(await saveNotes(
-            post,
+            send,
             task,
             [
               {
@@ -250,7 +310,7 @@ export async function runExpedition({
       await watch
       signal.throwIfAborted()
       if (Date.now() >= deadline) return 'Time limit.'
-      await report(post, saved)
+      await report((path, body) => within(path, body, deadline), saved)
     } finally {
       controller.abort()
       await watch
@@ -259,6 +319,7 @@ export async function runExpedition({
     estimate = Math.min(180000, Math.max(Date.now() - start, Math.round(estimate * 0.8)))
     const useful = saved.some((s) => s.reportBody.outcome === 'found' || s.state === 'private lead')
     empty = useful ? 0 : empty + 1
+    save()
     log(
       'Saved ' +
         saved.length +

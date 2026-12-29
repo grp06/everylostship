@@ -8,10 +8,13 @@ import { database } from '../../tests/local.js'
 import { client } from '../../tests/coast-flow.js'
 import worker from '../../worker/index.js'
 import { openIndex } from '../documents/local.js'
+import assert from 'node:assert/strict'
+import { recover } from './checkpoint.mjs'
 import { runExpedition } from './runner.mjs'
 const { values: v } = parseArgs({
   options: {
     live: { type: 'boolean' },
+    interrupt: { type: 'boolean' },
     site: { type: 'string' },
     pace: { type: 'string', default: 'intensive' },
     agents: { type: 'string', default: '1' },
@@ -63,6 +66,7 @@ const grant = await call(
 )
 const start = Date.now()
 const cwd = mkdtempSync(join(tmpdir(), 'expedition-trial-'))
+const state = mkdtempSync(join(tmpdir(), 'expedition-state-'))
 const fd = v.output ? openSync(v.output, 'wx', 0o600) : null
 const summary = { saved: 0, sourced: 0, closed: 0, archiveHits: 0 }
 async function post(path, body = {}) {
@@ -105,7 +109,7 @@ try {
   } else {
     const ctrl = new AbortController()
     process.once('SIGINT', () => ctrl.abort())
-    const result = await runExpedition({
+    const config = {
       post,
       cwd,
       model: v.model,
@@ -114,10 +118,43 @@ try {
       signal: ctrl.signal,
       protocol: readFileSync('public/coast.txt', 'utf8'),
       until: Math.min(grant.expires, start + v.seconds * 1000),
-    })
-    console.log(result, { ...summary, seconds: Math.round((Date.now() - start) / 1000) })
+    }
+    if (v.interrupt) {
+      // Simulate the host going away after a committed write and before
+      // receiving its receipt. Never send trial traffic to the hosted atlas.
+      const interrupted = Error('Simulated disconnect')
+      const stopAfterSave = async (path, body) => {
+        const result = await post(path, body)
+        if (path === 'notes') throw interrupted
+        return result
+      }
+      const initial = await recover(post, config, state)
+      await assert.rejects(
+        runExpedition({ ...config, ...initial, post: stopAfterSave }),
+        (e) => e === interrupted,
+      )
+      const original = grant.key
+      grant.key = (await call('/api/coast/reconnect', owner.key, { run: grant.id })).key
+      await call('/api/next', original, {}, 401)
+      const resumed = await recover(post, config, state)
+      assert.equal(resumed.until, initial.until)
+      assert.equal(resumed.progress.completed, 1)
+      assert.equal(summary.closed, 1)
+      assert.equal(summary.saved, 1)
+      Object.assign(config, resumed)
+    }
+    const result = await runExpedition(config)
+    const queue = await call('/api/logbook', owner.key, { view: 'review' })
+    assert.equal(queue.counts.inbox, summary.sourced)
+    assert.equal(DB.db.prepare('SELECT count(*) n FROM coast_publications').get().n, 0)
+    console.log(
+      result,
+      { inbox: queue.counts.inbox },
+      { ...summary, seconds: Math.round((Date.now() - start) / 1000) },
+    )
   }
 } finally {
   if (fd !== null) closeSync(fd)
+  rmSync(state, { recursive: true, force: true })
   rmSync(cwd, { recursive: true, force: true })
 }

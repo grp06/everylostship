@@ -1,8 +1,9 @@
+import { supervise } from './checkpoint.mjs'
 import { parseArgs } from 'node:util'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { connection, runExpedition } from './runner.mjs'
+import { connection } from './runner.mjs'
 
 async function hiddenKey() {
   if (!process.stdin.isTTY) throw Error('Enter the temporary key at an interactive terminal.')
@@ -65,20 +66,23 @@ async function main() {
   if (!protocol.startsWith('Every Lost Ship | Area research protocol'))
     throw Error('Unexpected research protocol.')
   console.log(origin + ' · Uses your signed-in Codex CLI. The sharing settings of the supplied grant apply.')
+  console.log(
+    'Recovery counters and duplicate hashes are saved under ~/.everylostship/. Keep one runner per expedition.',
+  )
   console.log('Ctrl+C ends local work. Revoke access separately in My logbook.')
   const post = connection(await hiddenKey(), origin, signal.signal)
   const cwd = await mkdtemp(join(tmpdir(), 'ship-research-'))
   try {
-    const summary = await runExpedition({
+    const summary = await supervise({
+      until: v.minutes ? Date.now() + Number(v.minutes) * 60000 : Infinity,
+      turns: Number(v.turns || Infinity),
+      tokens: Number(v.tokens || Infinity),
       post,
       protocol,
       cwd,
       signal: signal.signal,
       model: v.model,
       agents: Number(v.agents || 1),
-      until: v.minutes ? Date.now() + Number(v.minutes) * 60000 : Infinity,
-      turns: Number(v.turns || Infinity),
-      tokens: Number(v.tokens || Infinity),
     })
     console.log(summary)
   } finally {
@@ -90,6 +94,9 @@ main().catch((e) => {
     e.status
       ? 'Stopped on project HTTP ' + e.status
       : 'Stopped. Check CLI sign-in, options (--help) and your logbook.',
+  )
+  console.error(
+    'To resume a live expedition, rerun the command with the original key or use Reconnect runner in My logbook.',
   )
   process.exitCode = 1
 })
