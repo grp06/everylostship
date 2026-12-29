@@ -1,3 +1,4 @@
+import { coastalDiscovery, mappedQuestion } from './coastal.js'
 import { investigations as studies } from './questions.js'
 import { places as searchPlaces, center, geography, bands } from './world.js'
 import { nearby, cell } from './discovery.js'
@@ -34,6 +35,27 @@ export async function assignmentArea(one, run) {
           'Search area only. Verify the place in historical sources. A cell overlap cannot establish an incident location.',
       }
     : {}
+}
+
+// Only for a genuinely empty, unfiltered circle. Find one useful expansion
+// using the same public-square intersection test (including at the date line).
+// Offer a separate search. Never append outside counts, cells or ship data.
+async function widerSearch(read, scope) {
+  if (scope.radiusKm >= 250) return
+  const dy = 250 / 111
+  const cells = await read(
+    'SELECT y,x,count(*) records FROM atlas WHERE y BETWEEN ? AND ? GROUP BY y,x',
+    Math.floor((scope.lat - dy) * 4) - 1,
+    Math.floor((scope.lat + dy) * 4),
+  )
+  for (let km = scope.radiusKm * 2; ; km *= 2) {
+    const radiusKm = Math.min(250, km)
+    const search = { ...scope, radiusKm }
+    let reports = 0
+    for (const p of cells) if (overlaps(search, p.y, p.x)) reports += p.records
+    if (reports) return { radiusKm, reports }
+    if (radiusKm === 250) return
+  }
 }
 
 export async function atlas(ctx) {
@@ -140,6 +162,7 @@ export async function atlas(ctx) {
   )
   const after = number('after', 0)
   check(Number.isSafeInteger(after) && after >= 0, 'Invalid cursor.')
+  const filtered = filters.length > 0
   const dy = scope.radiusKm / 111
   filters.push('y BETWEEN ? AND ?')
   args.push(Math.floor((scope.lat - dy) * 4) - 1, Math.floor((scope.lat + dy) * 4))
@@ -211,7 +234,15 @@ export async function atlas(ctx) {
     return distance(scope.lat * radians, lat * radians, (scope.lon - lon) * radians)
   }
   questions.sort((a, b) => townDistance(a) - townDistance(b))
-  const related = env.WORLD_INDEX ? await nearby(ctx, scope) : []
+  // Editorial references have no chart geometry. Report filters and cursors
+  // continue to describe only the indexed reports, never a reading list.
+  const discover = env.WORLD_INDEX && !after && !filtered
+  const [related, area, mapped, wider] = await Promise.all([
+    env.WORLD_INDEX ? nearby(ctx, scope) : [],
+    env.WORLD_INDEX ? geography(env, scope, band) : null,
+    discover ? mappedQuestion(env, page.records) : null,
+    discover && !cells.length ? widerSearch(read, scope) : null,
+  ])
   const active = [...questions.map((q) => q.id), ...related.map((q) => q.question)]
   const published = active.length
     ? await all(
@@ -225,8 +256,9 @@ export async function atlas(ctx) {
     scope,
     ...(env.WORLD_INDEX
       ? {
-          geography: await geography(env, scope, band),
+          geography: area,
           discovery: {
+            ...(discover ? { coastal: coastalDiscovery(area, mapped, wider, scope) } : {}),
             question: cell(scope).question,
             start: '/api/coast/explore',
             nearby: related.map((row) => ({ ...row, published: count.get(row.question) || 0 })),

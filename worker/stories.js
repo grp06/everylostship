@@ -208,6 +208,34 @@ function publicView(req, path, title, kicker, description, contents, actions = '
  <div class="sea-intro"><div class="vignette" aria-hidden="true">${art}</div><div class="eyebrow">${esc(kicker)}</div><h1>${esc(title)}</h1><p class="lead">${esc(description)}</p><div class="buttons">${actions}</div></div>${contents}</article>`,
   })
 }
+function coastalHistory({ mapped, readings, regional, otherTown, archive } = {}) {
+  const comparison = mapped?.source
+  let report = mapped
+    ? `<h2>Research question</h2><a class="entry" href="/discover/ship/${esc(mapped.slug)}">${esc(mapped.question)} <span>Read the report →</span></a>`
+    : ''
+  if (comparison)
+    report += `<section class="note"><p>${esc(comparison.summary)}</p>
+      <p>${source(comparison.publisher, comparison.url)}${comparison.also ? ' · ' + source(comparison.credit, comparison.also) : ''}</p></section>`
+  if (archive)
+    report += `<h2>Try an archive search</h2><p>${source('Search ' + archive.publisher, archive.url)} for “${esc(archive.query)}”. ${esc(archive.hint)}</p>`
+  if (otherTown)
+    report += `<p>Outside this circle, ${esc(otherTown.name)} has a reference to ${esc(otherTown.vessel)}. <a href="${esc(otherTown.href)}">Explore ${esc(otherTown.name)}, about ${otherTown.km} km from the center →</a></p>`
+  if (!readings?.length && !regional?.length) return report
+  const accounts = readings.map((r) =>
+    `<section class="note"><div class="eyebrow">${r.scope === 'local' ? 'Local account' : 'Wider region'} · ${esc(r.place)}</div>
+      <h3>${esc(r.title)}</h3><p>${esc(r.vessel)} · ${r.year}</p><p>${esc(r.summary)}</p>
+      <p><a href="${esc(r.url)}" rel="noreferrer">${esc(r.publisher)} ↗</a>
+      ${r.href ? ' · <a href="' + esc(r.href) + '">Compare the catalog entry →</a>' : ''}</p></section>`,
+  )
+  const labels = { departure: 'Departure port', destination: 'Intended destination', account: 'Port reference' }
+  const leads = regional.map((r) =>
+    `<section class="note"><div class="eyebrow">${labels[r.role] || 'Regional catalog'} · ${esc(r.area)}</div>
+      <h3>${esc(r.name)} · ${r.year}</h3><p>${esc(r.basis)}</p><p>${esc(r.question)}</p>
+      <p><a href="${esc(r.url)}" rel="noreferrer">${esc(r.publisher)} ↗</a>${r.scan ? ' · ' + source('Inspect a possible match in Lloyd’s returns', r.scan) : ''} · <a href="${esc(r.href)}">Check the catalog entry →</a></p></section>`,
+  )
+  return report + '<h2>Coastal history</h2><p>Port and regional connections do not establish a wreck location.</p>' +
+    accounts.join('') + leads.join('')
+}
 function areaPage(req, path, d) {
   const { geography: g, scope, records, totalRecords } = d
   const questions = [...(d.discovery?.nearby || []).map((q) => ({ ...q, id: q.question })), ...d.questions]
@@ -218,6 +246,10 @@ function areaPage(req, path, d) {
     ? count(totalRecords, 'report') +
       ' in overlapping chart squares. Each square covers a broad area, so some wrecks may lie beyond the circle.'
     : 'There are no mapped reports in this circle yet. Local archives could help fill the gap.'
+  const wider = d.discovery?.coastal?.wider
+  const expand = wider
+    ? `<p><a href="${atlas({ ...scope, radiusKm: wider.radiusKm })}">Search ${wider.radiusKm} km · ${count(wider.reports, 'report')} in overlapping squares →</a></p>`
+    : ''
   const here = d.studies.map((s) => bySlug.get(s.slug)).filter(Boolean)
   return publicView(
     req,
@@ -225,7 +257,9 @@ function areaPage(req, path, d) {
     title,
     coord + ' · ' + scope.radiusKm + ' km radius',
     intro,
-    (here.length ? `<h2>Investigations</h2><div class="grid">${here.map(card).join('')}</div>` : '') +
+    expand +
+      coastalHistory(d.discovery?.coastal) +
+      (here.length ? `<h2>Investigations</h2><div class="grid">${here.map(card).join('')}</div>` : '') +
       (questions.length
         ? `<h2>Local questions</h2>${questions.map((q) => `<a class="entry" href="${atlas(scope, { tab: 'questions', question: q.id })}">${esc(q.prompt)} <span>${q.published ? count(q.published, 'investigation') + ' · ' : ''}Explore →</span></a>`).join('')}`
         : '') +

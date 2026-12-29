@@ -1,0 +1,111 @@
+import { mentionLeads } from './coastal-mentions.js'
+import sources from './coastal-sources.json' with { type: 'json' }
+import { regionalLeads } from './coastal-regions.js'
+import neighbors from './coastal-neighbors.json' with { type: 'json' }
+import regions from './coastal-regions.json' with { type: 'json' }
+import mentions from './coastal-mentions.json' with { type: 'json' }
+import collections from './coastal-archives.json' with { type: 'json' }
+import { distance } from './geometry.js'
+import { record } from './library.js'
+import { brief, investigations, leads, reviewed } from './questions.js'
+
+// Curated accounts have a connection to a place. Even a local connection
+// can be a landing or a rescue. None can supply a report, cell or marker.
+export function readings({ towns = [] }) {
+  const found = []
+  for (const { id, name, country } of towns) {
+    const port = sources.ports[id]
+    if (port && port.town === name && port.country === country) found.push(...port.readings)
+  }
+  // Prefer a direct local account before wider context. Stable sorting
+  // keeps the atlas's nearest-town order for readings of equal scope.
+  return found.sort((a, b) => Number(b.scope === 'local') - Number(a.scope === 'local')).slice(0, 3)
+}
+
+// Prefer reviewed questions and dated reports with named sources. Break ties
+// by the existing, stable page order. Only open the selected report and its possible matches.
+function priority({ slug, name, year, source }) {
+  if (Object.hasOwn(sources.questions, slug)) return 7
+  if (investigations.has(slug)) return 6
+  if (leads.has(slug) || reviewed.has(slug)) return 5
+  return (year ? 2 : 0) + (name ? 1 : 0) + (source === 'wiki' ? 1 : 0)
+}
+
+export async function mappedQuestion(env, reports) {
+  const pick = reports.reduce((top, r) => (!top || priority(r) > priority(top) ? r : top), null)
+  if (!pick) return
+  const source = sources.questions[pick.slug]
+  if (source?.question) return { slug: pick.slug, question: source.question, source }
+  const row = await record(env, pick.slug)
+  if (!row) return
+  const detail = JSON.parse(row.detail)
+  // Use the same background as the report page, including an unresolved
+  // comparison. Reviewed links do not establish a shared identity.
+  const candidates = await Promise.all((detail.possible || []).map((slug) => record(env, slug)))
+  const others = candidates.filter(Boolean).map((r) => ({ source: JSON.parse(r.detail).sources[0] }))
+  const { question } = brief(row, detail, others)
+  return { slug: row.slug, question }
+}
+
+// A separate place to explore when there is no in-circle reading. Restrict
+// the suggestion to the nearest town's country and to incident references
+// or reviewed accounts. Routes are excluded. No additional catalog queries.
+function nextTown(scope, { towns }) {
+  const ports = neighbors[towns?.[0]?.country]
+  if (!ports || scope.radiusKm >= 150) return
+  const rad = Math.PI / 180
+  let best
+  for (const [id, lat, lon] of ports) {
+    const km = distance(scope.lat * rad, lat * rad, (scope.lon - lon) * rad)
+    if (km <= scope.radiusKm || km > 150 || (best && km >= best.km)) continue
+    const port = sources.ports[id]
+    const town = mentions[id] || regions.towns[id]
+    best = {
+      km,
+      name: port?.town || town.town || town.place,
+      vessel: port?.readings[0].vessel || town.name,
+      href: '/atlas.html?' + new URLSearchParams({ place: id, lat, lon, radiusKm: 5 }),
+    }
+  }
+  if (best) return { ...best, km: Math.ceil(best.km) }
+}
+
+// Pre-fill a manual search. Never send a visitor's selection to a third
+// party on load, claim a match, or use a context town from outside the area.
+export function archiveSearch({ towns = [] }) {
+  const town = towns[0]
+  if (!town) return
+  const archive = collections.find((r) => r.countries.includes(town.country))
+    || collections.find((r) => r.countries.includes('*'))
+  const query = town.name + ' ' + archive.terms
+  return {
+    query,
+    publisher: archive.publisher,
+    hint: archive.hint,
+    url: archive.url.replace('{query}', encodeURIComponent(query)),
+  }
+}
+
+export function coastalDiscovery(geography, mapped, wider, scope) {
+  const accounts = readings(geography)
+  const seen = new Set(accounts.map((r) => r.href))
+  const regional = []
+  const regionalSources = regionalLeads(geography)
+  const mentions = mentionLeads(geography)
+  // Prefer incident descriptions over a vessel's intended route. If there
+  // are multiple records, do not let voyage lists crowd out regional archives.
+  const ordered = [
+    ...mentions.filter((r) => r.role === 'account'),
+    ...regionalSources,
+    ...mentions.filter((r) => r.role !== 'account'),
+  ]
+  for (const lead of ordered) {
+    if (seen.has(lead.href)) continue
+    regional.push(lead)
+    seen.add(lead.href)
+    if (regional.length === 3) break
+  }
+  const otherTown = !accounts.length && !regional.length && scope ? nextTown(scope, geography) : undefined
+  const archive = !mapped && !accounts.length && !regional.length ? archiveSearch(geography) : undefined
+  return { mapped, readings: accounts, regional, wider, otherTown, archive }
+}

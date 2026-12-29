@@ -446,26 +446,109 @@ const survey = (() => {
     add(foot, 'small', 'Use your AI agent · Private until you share', 'cost-note')
     publicLink(content, 'area?' + new URLSearchParams(scope), 'Share area')
     if (tab === 'questions') return listResearch()
+    const coastal = area.discovery?.coastal
+    const report = area.records.find((r) => r.slug === coastal?.mapped?.slug)
+    const history = coastal && (coastal.readings.length || coastal.regional.length)
+    if (report) {
+      titleLine(content, 'Research question')
+      const q = button(content, '', () => record(report, overview), 'coastal-question')
+      add(q, 'span', coastal.mapped.question)
+      add(q, 'strong', 'Open ' + (report.name || 'report') + '  →')
+    }
+    if (!area.totalRecords) section(content, 'No mapped reports here')
+    if (history) {
+      const box = add(content, 'div', null, 'coastal')
+      const first = coastal.readings[0] || coastal.regional[0]
+      const label = first.scope === 'local' ? 'Local history' : first.scope ? 'Regional history' : leadLabel(first)
+      titleLine(box, label + ' · ' + first.year)
+      const b = button(box, '', () => readingRoom(coastal), 'coastal-question')
+      add(b, 'span', first.title || first.name + ' · ' + first.area)
+      const count = coastal.readings.length + coastal.regional.length
+      add(b, 'strong', count > 1 ? 'Explore ' + count + ' sources  →' : 'Read the source  →')
+      if (!area.totalRecords) muted(content, 'These sources add context. They do not place a wreck in this circle.')
+    }
     if (area.totalRecords) {
       muted(content, 'Reports from overlapping chart squares. Locations are approximate.')
       reportList(content)
     } else {
-      section(content, 'No mapped reports here')
-      para(
-        content,
-        'This circle is still worth researching. Your agent can look for the first local account, or you can widen the search.',
-      )
-      if (radius < 250)
+      if (!history && !coastal?.archive)
+        para(
+          content,
+          'Coverage is incomplete. Look for a local shipping notice or a port register to start a new investigation.',
+        )
+      if (coastal?.archive) {
+        const { query, publisher, url, hint } = coastal.archive
+        titleLine(content, 'Try an archive search')
+        link(content, url, 'Search ' + publisher + ' ↗')
+        muted(content, '“' + query + '” · ' + hint)
+      }
+      const wider = coastal?.wider
+      if (wider) {
+        const { radiusKm, reports } = wider
+        const label = reports === 1 ? '1 report' : num(reports) + ' reports'
+        button(content, 'Search ' + radiusKm + ' km · ' + label, () => {
+          setRadius(radiusKm)
+          fit()
+        })
+      } else if (radius < 250 && !coastal)
         button(content, 'Try ' + Math.min(250, radius * 2) + ' km', () => {
           setRadius(radius * 2)
           fit()
         })
+    }
+    if (coastal?.otherTown) {
+      const { name, vessel, km, href } = coastal.otherTown
+      titleLine(content, 'Outside this circle')
+      const jump = add(content, 'a', 'Explore ' + name + '  →')
+      jump.href = href
+      muted(content, 'A reference to ' + vessel + ' is linked to ' + name + ', about ' + km + ' km from the center.')
+    }
+    const shared = [...area.questions, ...area.discovery.nearby].filter((q) => q.published)
+    if (shared.length) {
+      titleLine(content, 'Shared in this circle')
+      for (const q of shared.slice(0, 2)) questionRow(content, q)
+      if (shared.length > 2) button(content, 'All nearby investigations  →', () => el('questions').click())
     }
     const open = area.questions.find((q) => !q.published)
     if (open) {
       titleLine(content, 'Open question')
       questionRow(content, open)
     }
+  }
+  function leadLabel({ role }) {
+    if (role === 'departure') return 'Departure port'
+    if (role === 'destination') return 'Intended destination'
+    if (role === 'account') return 'Port reference'
+    return 'Regional catalog'
+  }
+  function readingRoom({ readings, regional }) {
+    const p = detail()
+    add(p, 'h2', 'Coastal history')
+    muted(p, 'These sources mention a port or the wider region. A rescue, departure or destination can connect a ship to a place far from the incident.')
+    for (const r of readings) {
+      const box = add(p, 'article', null, 'card')
+      titleLine(box, (r.scope === 'local' ? 'Local account' : 'Wider region') + ' · ' + r.place)
+      section(box, r.title)
+      para(box, r.vessel + ' · ' + r.year)
+      para(box, r.summary)
+      link(box, r.url, r.publisher + ' ↗')
+      if (r.href) link(box, location.origin + r.href, 'Compare the catalog entry ↗')
+    }
+    if (regional.length) {
+      section(p, 'From the wider catalog')
+      muted(p, 'These reports have no map squares. Check the place connection against the original account.')
+      for (const r of regional) {
+        const box = add(p, 'article', null, 'card')
+        titleLine(box, leadLabel(r) + ' · ' + r.area)
+        section(box, r.name + ' · ' + r.year)
+        para(box, r.basis)
+        para(box, r.question)
+        link(box, r.url, r.publisher + ' ↗')
+        if (r.scan) link(box, r.scan, 'Inspect a possible match in Lloyd’s returns ↗')
+        link(box, location.origin + r.href, 'Check the catalog entry ↗')
+      }
+    }
+    primary('Research this area  →', () => launch())
   }
   function cellList(cells) {
     const p = detail()
@@ -539,6 +622,16 @@ const survey = (() => {
           p,
           'The shaded square is the source area. The ship’s precise location is unknown from this map.',
         )
+        const comparison = area?.discovery?.coastal?.mapped
+        if (comparison?.slug === r.slug && comparison.source) {
+          const source = comparison.source
+          const box = add(p, 'article', null, 'card')
+          titleLine(box, 'Compare the sources')
+          section(box, comparison.question)
+          para(box, source.summary)
+          link(box, source.url, source.publisher + ' ↗')
+          if (source.also) link(box, source.also, source.credit + ' ↗')
+        }
         for (const s of d.sources || []) {
           const box = add(p, 'div', null, 'card')
           titleLine(box, sourceNames[s.id] || s.id || 'Source')

@@ -1,0 +1,2088 @@
+{
+  "ports": {
+    "gn-361058": {
+      "town": "Alexandria",
+      "country": "EG",
+      "readings": [
+        {
+          "place": "Alexandria, Egypt",
+          "vessel": "SS Cairo",
+          "year": 1905,
+          "title": "What did the violet stamp on the letters say?",
+          "summary": "Fifty-one mail bags were recovered after Cairo ran aground entering Alexandria. The surviving envelopes show how postal workers stamped the letters and sealed the wet covers.",
+          "url": "https://interpostals.com/ss-cairo/",
+          "publisher": "The Interpostal Seals of Egypt",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3369157": {
+      "town": "Cape Town",
+      "country": "ZA",
+      "readings": [
+        {
+          "place": "Cape Town, South Africa",
+          "vessel": "São José",
+          "year": 1794,
+          "title": "How did Iziko tell the story of the people aboard?",
+          "summary": "São José wrecked near Cape Town while carrying enslaved people from Mozambique to Brazil. Iziko’s exhibition pairs objects from the ship with the stories of those forced aboard.",
+          "url": "https://www.iziko.org.za/exhibitions/unshackled-history-the-wreck-of-the-slave-ship-sao-jose-1794/",
+          "publisher": "Iziko Museums of South Africa",
+          "scope": "local",
+          "href": "/wrecks/sao-jose-paquete-africa-1794-475231ee17a4"
+        }
+      ]
+    },
+    "gn-964420": {
+      "town": "Gqeberha",
+      "country": "ZA",
+      "readings": [
+        {
+          "place": "Gqeberha, South Africa",
+          "vessel": "County of Pembroke",
+          "year": 1903,
+          "title": "Was the year of the wreck also the year it sank?",
+          "summary": "County of Pembroke wrecked in Algoa Bay in 1903. A year later, the British cargo ship was towed away and sunk.",
+          "url": "https://sahistory.org.za/article/list-south-african-shipwrecks",
+          "publisher": "South African History Online",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1007311": {
+      "town": "Durban",
+      "country": "ZA",
+      "readings": [
+        {
+          "place": "Durban, South Africa",
+          "vessel": "Minerva",
+          "year": 1850,
+          "title": "Which ships sent crews to help Minerva?",
+          "summary": "Minerva lost her anchor in a gale after arriving from London. When she ran aground at Durban, sailors from Henrietta and Conquering Hero helped bring people ashore.",
+          "url": "https://www.fad.co.za/2019/05/30/commemorating-the-arrival-of-the-byrne-settlers-1849/",
+          "publisher": "Facts About Durban",
+          "scope": "local",
+          "href": "/wrecks/minerva-1850-65c56670f495"
+        }
+      ]
+    },
+    "gn-1040652": {
+      "town": "Maputo",
+      "country": "MZ",
+      "readings": [
+        {
+          "place": "Maputo, Mozambique",
+          "vessel": "Katina P",
+          "year": 1992,
+          "title": "Why did the tanker run aground on purpose?",
+          "summary": "After a wave damaged Katina P, the tanker was deliberately grounded off Maputo Bay to keep it afloat. It later broke apart under tow and sank farther out at sea.",
+          "url": "https://www.itopf.org/in-action/case-studies/katina-p-off-mozambique-1992",
+          "publisher": "ITOPF",
+          "scope": "region",
+          "href": "/wrecks/katina-p-1992-84f5fa7b1866"
+        }
+      ]
+    },
+    "gn-186301": {
+      "town": "Mombasa",
+      "country": "KE",
+      "readings": [
+        {
+          "place": "Mombasa, Kenya",
+          "vessel": "Santo Antonio de Tanna",
+          "year": 1697,
+          "title": "Which records describe the siege and the ship’s loss?",
+          "summary": "Santo Antonio de Tanna sank at Mombasa during the siege of Fort Jesus. Two accounts from that period and the later excavation reports tell the story.",
+          "url": "https://nauticalarch.org/projects/santo-antonio-de-tanna-shipwreck-excavation/",
+          "publisher": "Institute of Nautical Archaeology",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-148730": {
+      "town": "Zanzibar",
+      "country": "TZ",
+      "readings": [
+        {
+          "place": "Zanzibar, Tanzania",
+          "vessel": "Spice Islander I",
+          "year": 2011,
+          "title": "Who coordinated the ferry rescue?",
+          "summary": "Spice Islander I capsized between Unguja and Pemba in the Zanzibar archipelago. A maritime rescue centre in Dar es Salaam helped coordinate the response.",
+          "url": "https://news.un.org/en/story/2011/09/386202",
+          "publisher": "UN News",
+          "scope": "region",
+          "href": "/wrecks/spice-islander-i-2011-8af013cdf642"
+        }
+      ]
+    },
+    "gn-2253354": {
+      "town": "Dakar",
+      "country": "SN",
+      "readings": [
+        {
+          "place": "Dakar, Senegal",
+          "vessel": "Le Joola",
+          "year": 2002,
+          "title": "Which stop came between Ziguinchor and Dakar?",
+          "summary": "Senegal’s inquiry records a stop at Karabane on the ferry’s last journey to Dakar. Le Joola capsized off The Gambia before reaching its destination.",
+          "url": "https://www.bea-mer.developpement-durable.gouv.fr/IMG/pdf/RET_JOOLA_2002_Site.pdf",
+          "publisher": "Senegal’s technical commission of inquiry",
+          "scope": "region",
+          "href": "/wrecks/le-joola-2002-1c7e356a689a"
+        }
+      ]
+    },
+    "gn-2306104": {
+      "town": "Accra",
+      "country": "GH",
+      "readings": [
+        {
+          "place": "Accra, Ghana",
+          "vessel": "MV Madamfo",
+          "year": 2014,
+          "title": "How did balloons help raise a fishing vessel?",
+          "summary": "MV Madamfo capsized at Tema, east of Accra. The salvage team later described how a crane and thirteen inflated balloons helped lift the fishing vessel.",
+          "url": "https://www.ghanaweb.com/GhanaHomePage/business/Capsized-MV-Madamfo-salvaged-305787",
+          "publisher": "GhanaWeb",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2332459": {
+      "town": "Lagos",
+      "country": "NG",
+      "readings": [
+        {
+          "place": "Lagos, Nigeria",
+          "vessel": "Olokun XII",
+          "year": 2022,
+          "title": "Which trawler was under tow when the ships collided?",
+          "summary": "Olokun IV was towing Olokun XII when the latter collided with MSC Coruna in the Lagos channel and capsized. A patrol rescued ten members of the fishing crew.",
+          "url": "https://shipsandports.com.ng/fishing-trawler-sinks-after-colliding-with-msc-containership-in-lagos",
+          "publisher": "Ships & Ports",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3359638": {
+      "town": "Walvis Bay",
+      "country": "NA",
+      "readings": [
+        {
+          "place": "Walvis Bay, Namibia",
+          "vessel": "Omanda",
+          "year": 2015,
+          "title": "How long did the tug stay afloat after raising the alarm?",
+          "summary": "At about 7.40 pm, Omanda reported water in its engine room during a routine harbour operation in Walvis Bay. The tug sank at a jetty around 11 pm.",
+          "url": "https://economist.com.na/namport-tugboat-sinks-in-walvis/",
+          "publisher": "Namibia Economist",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-4171563": {
+      "town": "St. Petersburg",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Tampa Bay, Florida",
+          "vessel": "Summit Venture",
+          "year": 1980,
+          "title": "What vanished from view in the squall?",
+          "summary": "Summit Venture struck a bridge pier in Tampa Bay and part of the Sunshine Skyway fell. Investigators traced what the pilot could see by eye and on radar during the squall.",
+          "url": "https://www.ntsb.gov/investigations/Pages/DCA80AM050.aspx",
+          "publisher": "National Transportation Safety Board",
+          "scope": "local",
+          "href": "/wrecks/summit-venture-1980-ca9f6a533f7e"
+        }
+      ]
+    },
+    "gn-4160812": {
+      "town": "Key West",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Florida Keys, USA",
+          "vessel": "Valbanera",
+          "year": 1919,
+          "title": "Why did the captain turn away from Havana?",
+          "summary": "As Valbanera approached Havana, rough seas stopped harbour pilots from reaching ships offshore. NOAA recounts the search in the Florida Keys after the hurricane.",
+          "url": "https://floridakeys.noaa.gov/shipwrecks/valbanera.html",
+          "publisher": "NOAA Florida Keys National Marine Sanctuary",
+          "scope": "region",
+          "href": "/wrecks/valbanera-1919-33321be46260"
+        }
+      ]
+    },
+    "gn-4170797": {
+      "town": "Safety Harbor",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Safety Harbor, Florida",
+          "vessel": "Bouchard 155",
+          "year": 1993,
+          "title": "Why does NOAA count six vessels in a three-ship collision?",
+          "summary": "A freighter and two barges collided at the entrance to Tampa Bay. The NOAA account explains why three other vessels also figure in the accident.",
+          "url": "https://blog.response.restoration.noaa.gov/looking-back-major-spill-tampa-bay-30-years-ago-month",
+          "publisher": "NOAA Office of Response and Restoration",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-4151441": {
+      "town": "Cocoa Beach",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Cocoa Beach, Florida",
+          "vessel": "Crown Princess",
+          "year": 2006,
+          "title": "What happened after the officer took manual control?",
+          "summary": "Crown Princess suddenly leaned to one side after leaving Port Canaveral. Investigators traced the steering changes in an accident that injured 298 people.",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR0801.pdf",
+          "publisher": "National Transportation Safety Board",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-6324729": {
+      "town": "Halifax",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "Halifax, Nova Scotia",
+          "vessel": "Mont-Blanc",
+          "year": 1917,
+          "title": "Which ship was leaving Halifax before the explosion?",
+          "summary": "Mont-Blanc entered Halifax Harbour while Imo headed for New York to collect supplies for occupied Belgium. The museum traces their movements before the collision and explosion.",
+          "url": "https://museum.novascotia.ca/stories/explosion-narrows-1917-halifax-harbour-explosion",
+          "publisher": "Nova Scotia Museum",
+          "scope": "local",
+          "href": "/wrecks/ss-mont-blanc-1917"
+        }
+      ]
+    },
+    "gn-6185217": {
+      "town": "Yarmouth",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "Yarmouth, Nova Scotia",
+          "vessel": "City of Monticello",
+          "year": 1900,
+          "title": "What did the phone call to Yarmouth report?",
+          "summary": "A call for medical help brought word of the sinking to Yarmouth. A local memorial preserves the first telephone message and a survivor’s account of the voyage.",
+          "url": "https://losttothesea.ca/stories-of-the-sea/1900-steamer-city-of-monticello/",
+          "publisher": "Lost to the Sea Memorial",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-6324733": {
+      "town": "St. John's",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "St. John’s, Newfoundland",
+          "vessel": "SS Florizel",
+          "year": 1918,
+          "title": "How did the captain judge when to change course?",
+          "summary": "A little over a week after Florizel struck a reef, an inquiry opened in St. John’s. Investigators considered the ship’s speed and the captain’s decision to change course.",
+          "url": "https://www.communitystories.ca/v2/loss-ss-florizel_naufrage-ss-florizel/story/what-next/",
+          "publisher": "Admiralty House Communications Museum",
+          "scope": "region",
+          "href": "/wrecks/florizel-1918-95909f99c35d"
+        }
+      ]
+    },
+    "gn-4930956": {
+      "town": "Boston",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Boston, Massachusetts",
+          "vessel": "Snetind",
+          "year": 1936,
+          "title": "Who kept living aboard the stranded ship?",
+          "summary": "Ann Winsor Sherwin and her son lived on a schooner in Boston Harbor. A winter storm tore it loose and stranded it, but they kept living aboard into the 1940s.",
+          "url": "https://www.nps.gov/articles/000/the-snetind.htm",
+          "publisher": "National Park Service",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-4944903": {
+      "town": "Nantucket",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Nantucket, Massachusetts",
+          "vessel": "Nantucket Lightship",
+          "year": 1934,
+          "title": "What did Olympic’s crew misjudge in the fog?",
+          "summary": "The Nantucket lightship broadcast a signal to guide passing ships. In thick fog, Olympic followed that signal too closely and struck the lightship.",
+          "url": "https://eganmaritime.org/news/sinking-of-the-lv117",
+          "publisher": "Egan Maritime Institute",
+          "scope": "region"
+        },
+        {
+          "place": "Nantucket, Massachusetts",
+          "vessel": "RMS Republic",
+          "year": 1909,
+          "title": "How many ships answered the distress call?",
+          "summary": "RMS Republic collided with Florida in thick fog. Jack Binns sent the distress signal CQD. A Nantucket wireless station relayed his call. The institute counts how many ships responded.",
+          "url": "https://its.ntia.gov/this-month-in-its-history/january-1909",
+          "publisher": "Institute for Telecommunication Sciences",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-5128581": {
+      "town": "New York City",
+      "country": "US",
+      "readings": [
+        {
+          "place": "New York City, USA",
+          "vessel": "General Slocum",
+          "year": 1904,
+          "title": "Why did the captain pass up a closer landing?",
+          "summary": "The captain steered the burning General Slocum to North Brother Island in New York. The library compares his testimony about a closer landing with the story reported in the press.",
+          "url": "https://www.nypl.org/blog/2011/06/13/great-slocum-disaster-june-15-1904",
+          "publisher": "New York Public Library",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5391959": {
+      "town": "San Francisco",
+      "country": "US",
+      "readings": [
+        {
+          "place": "San Francisco, California",
+          "vessel": "City of Rio de Janeiro",
+          "year": 1901,
+          "title": "Who answered the ship’s distress calls?",
+          "summary": "In thick fog, City of Rio de Janeiro sank at the entrance to San Francisco Bay. NOAA credits fishermen with helping rescue 82 survivors.",
+          "url": "https://sanctuaries.noaa.gov/news/press/2014/pr121014.html",
+          "publisher": "NOAA",
+          "scope": "local",
+          "href": "/wrecks/city-of-rio-de-janeiro-1901-24ccc565bf4f"
+        }
+      ]
+    },
+    "gn-5809844": {
+      "town": "Seattle",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Seattle, Washington",
+          "vessel": "Alameda",
+          "year": 1912,
+          "title": "Which order did the engineer misunderstand?",
+          "summary": "The captain of Alameda ordered full speed astern. An engineer understood the opposite, and the liner struck Seattle’s dock and sank the steamer Telegraph.",
+          "url": "https://historylink.org/File/766",
+          "publisher": "HistoryLink",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-6173331": {
+      "town": "Vancouver",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "Vancouver, Canada",
+          "vessel": "Pacific Gatherer",
+          "year": 1930,
+          "title": "How long did the bridge hold after the impact?",
+          "summary": "Pacific Gatherer struck Vancouver’s Second Narrows Bridge. The Vancouver Sun pairs a photograph of the ship after impact with a short account of the bridge’s collapse.",
+          "url": "https://vancouversun.com/news/this-week-in-history-1930-the-first-second-narrows-bridge-was-a-disaster-magnet-for-ships/",
+          "publisher": "Vancouver Sun",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5391811": {
+      "town": "San Diego",
+      "country": "US",
+      "readings": [
+        {
+          "place": "San Diego, California",
+          "vessel": "Adventure Hornblower",
+          "year": 2016,
+          "title": "How did passengers reach shore after the crash?",
+          "summary": "Returning from a whale-watching trip in San Diego, Adventure Hornblower hit a passenger dock and then a seawall. A tug had to move the vessel so passengers could leave.",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB1729.pdf",
+          "publisher": "National Transportation Safety Board",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5711847": {
+      "town": "Astoria",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Astoria, Oregon",
+          "vessel": "General Warren",
+          "year": 1852,
+          "title": "Why did the pilot receive a medal after the loss?",
+          "summary": "Captain George Flavel tried to help passengers and crew when General Warren wrecked. A history of the Columbia River pilots quotes a newspaper account of his medal.",
+          "url": "https://dailyastorian.com/2025/11/13/this-nest-of-dangers/",
+          "publisher": "The Astorian",
+          "scope": "region"
+        },
+        {
+          "place": "Astoria, Oregon",
+          "vessel": "Cowslip",
+          "year": 1997,
+          "title": "Which vessel reported an injury after the collision?",
+          "summary": "The Coast Guard cutter Cowslip and the container ship Ever Grade collided in the Columbia River near Astoria. The safety board lists the crew size, damage and injuries for each vessel. Compare the two columns.",
+          "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB9901.pdf",
+          "publisher": "National Transportation Safety Board",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5879400": {
+      "town": "Anchorage",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Anchorage, Alaska",
+          "vessel": "Santa Maria",
+          "year": 1964,
+          "title": "Which tugs helped sailors escape the fire?",
+          "summary": "Two tankers collided near Anchorage in broad daylight. An Alaska historian pieces together the rescue from accounts by sailors who saw the fire spread.",
+          "url": "https://www.adn.com/alaska-life/2021/11/28/the-knik-arm-tanker-collision-of-1964-negligence-heroism-and-a-stowaway-beetle/",
+          "publisher": "Anchorage Daily News",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5856195": {
+      "town": "Honolulu",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Honolulu, Hawaii",
+          "vessel": "Yupex",
+          "year": 1991,
+          "title": "How did the Coast Guard estimate the fuel loss?",
+          "summary": "A diesel smell in Honolulu Harbor led investigators to Yupex. The crew’s fuel totals differed from the surveyor’s measurements and the supplier’s records.",
+          "url": "https://incidentnews.noaa.gov/incident/6847",
+          "publisher": "NOAA IncidentNews",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5024719": {
+      "town": "Duluth",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Duluth, Minnesota",
+          "vessel": "Mataafa",
+          "year": 1905,
+          "title": "What happened to the crew when the ship broke apart?",
+          "summary": "Mataafa broke in two during a storm at Duluth. Onlookers watched sailors try to cross the gap while heavy seas and darkness delayed the rescue.",
+          "url": "https://www.mnhs.org/mnopedia/search/index/event/mataafa-storm-1905",
+          "publisher": "Minnesota Historical Society",
+          "scope": "local",
+          "href": "/wrecks/mataafa-1905-ba8c230e02cb"
+        }
+      ]
+    },
+    "gn-5263045": {
+      "town": "Milwaukee",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Milwaukee, Wisconsin",
+          "vessel": "Milwaukee",
+          "year": 1929,
+          "title": "What cargo made this ferry a link in the rail network?",
+          "summary": "Milwaukee sank in a Lake Michigan storm during a crossing. The Wisconsin Historical Society lists its cargo and explains how ferries connected rail lines across the lake.",
+          "url": "https://www.wisconsinhistory.org/record/national-register/NR2469/redirect",
+          "publisher": "Wisconsin Historical Society",
+          "scope": "region",
+          "href": "/wrecks/milwaukee-1929-eca57aaf03c4"
+        }
+      ]
+    },
+    "gn-5992500": {
+      "town": "Kingston",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "Kingston, Ontario",
+          "vessel": "Munson",
+          "year": 1890,
+          "title": "What set Munson apart from other vessels lost near Kingston?",
+          "summary": "Munson sank under tow near Kingston. An archaeological survey names the dredge’s destination and explains why it stood out among the region’s lost vessels.",
+          "url": "https://carf.jumphost.ca/kingston-archaeology/underwater-archaeology.html",
+          "publisher": "Cataraqui Archaeological Research Foundation",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3553478": {
+      "town": "Havana",
+      "country": "CU",
+      "readings": [
+        {
+          "place": "Havana, Cuba",
+          "vessel": "Olivette",
+          "year": 1918,
+          "title": "Which tugs received the call for help?",
+          "summary": "OnCuba revisits a Havana newspaper’s account of the grounding of Olivette. The report names the two tugs that the port sent to help.",
+          "url": "https://oncubanews.com/cuba/sociedad-cuba/historia/el-vapor-olivette-sumergido-en-el-olvido/",
+          "publisher": "OnCuba News",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-3571824": {
+      "town": "Nassau",
+      "country": "BS",
+      "readings": [
+        {
+          "place": "Nassau, Bahamas",
+          "vessel": "Captain Dean V",
+          "year": 1986,
+          "title": "Which mailboat sank in the Nassau fire?",
+          "summary": "Several Bahamian mailboats shared the name Captain Dean. Eric Wiberg’s history distinguishes the vessel lost in a Nassau dock fire from others wrecked in earlier years.",
+          "url": "https://www.tribune242.com/editorial/columnists/eric-wiberg-mailboats-which-sank-in-bahamas-over-200-years/article_b6d38a39-2556-50cb-9cb7-08ab7fab89a8.html",
+          "publisher": "The Tribune (Bahamas)",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3687238": {
+      "town": "Cartagena",
+      "country": "CO",
+      "readings": [
+        {
+          "place": "Cartagena, Colombia",
+          "vessel": "Morgan",
+          "year": 2025,
+          "title": "Which boat helped the coast guard rescue passengers?",
+          "summary": "Morgan left Cartagena with 40 passengers. The Colombian maritime authority’s investigation includes the operator’s timeline of the sinking and rescue.",
+          "url": "https://www.dimar.mil.co/sites/default/files/informes/ESTADO%20010%20MORGAN.pdf",
+          "publisher": "Dirección General Marítima de Colombia",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-3514783": {
+      "town": "Veracruz",
+      "country": "MX",
+      "readings": [
+        {
+          "place": "Veracruz, Mexico",
+          "vessel": "Virgo",
+          "year": 1999,
+          "title": "What options did the port have for the stranded ship?",
+          "summary": "After Virgo spent over ten days aground in Veracruz, Mexico’s transport secretary declared it abandoned. The order lists three ways to remove the hazard.",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=4949701",
+          "publisher": "Diario Oficial de la Federación",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3712076": {
+      "town": "Colón",
+      "country": "PA",
+      "readings": [
+        {
+          "place": "Colón, Panama",
+          "vessel": "European",
+          "year": 1866,
+          "title": "How did the port explosion appear in the illustrated press?",
+          "summary": "European blew up while moored in Colón, then called Aspinwall. Dickinson College pairs its account of the explosion with period images of the damaged port.",
+          "url": "https://hd.housedivided.dickinson.edu/node/45379",
+          "publisher": "Dickinson College",
+          "scope": "local",
+          "href": "/wrecks/european-1866-303ddfe80e6f"
+        }
+      ]
+    },
+    "gn-3390760": {
+      "town": "Recife",
+      "country": "BR",
+      "readings": [
+        {
+          "place": "Recife, Brazil",
+          "vessel": "Bahia",
+          "year": 1887,
+          "title": "Which newspaper issue carried the report on Bahia?",
+          "summary": "The museum’s entry for Bahia cites an April issue of Diario de Pernambuco. It gives the title and page of an article about the survivors. What could that newspaper report add to the museum’s record?",
+          "url": "https://www.museuexea.org/naufragios-do-atlantico/bahia",
+          "publisher": "Museu EXEA",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-3451190": {
+      "town": "Rio de Janeiro",
+      "country": "BR",
+      "readings": [
+        {
+          "place": "Rio de Janeiro, Brazil",
+          "vessel": "Bateau Mouche IV",
+          "year": 1988,
+          "title": "Why was a TV crew already on the water?",
+          "summary": "A television crew was in Rio de Janeiro to cover the New Year’s fireworks. The reporters were already on the water when Bateau Mouche IV sank and filmed the aftermath.",
+          "url": "https://memoriaglobo.globo.com/jornalismo/coberturas/naufragio-do-bateau-mouche/noticia/naufragio-do-bateau-mouche.ghtml",
+          "publisher": "Memória Globo",
+          "scope": "local",
+          "href": "/wrecks/bateau-mouche-iv-1988-f1d4619b4360"
+        }
+      ]
+    },
+    "gn-3441575": {
+      "town": "Montevideo",
+      "country": "UY",
+      "readings": [
+        {
+          "place": "Montevideo, Uruguay",
+          "vessel": "Colombia",
+          "year": 1909,
+          "title": "Why did the port cancel the opening celebrations?",
+          "summary": "An outbound freighter and the incoming steamer Colombia collided in Montevideo. The port authority explains why officials called off the opening festivities.",
+          "url": "https://www.anp.com.uy/sites/default/files/archivos/parrafo-colapsable/2020-08/UN%20PASEO%20POR%20EL%20PUERTO.pdf",
+          "publisher": "Administración Nacional de Puertos, Uruguay",
+          "scope": "local",
+          "href": "/wrecks/colombia-1909-5631685d790d"
+        }
+      ]
+    },
+    "gn-3868626": {
+      "town": "Valparaíso",
+      "country": "CL",
+      "readings": [
+        {
+          "place": "Valparaíso, Chile",
+          "vessel": "Valparaíso II",
+          "year": 1940,
+          "title": "How did the crew try to save the floating dock?",
+          "summary": "A storm overturned a floating dock in Valparaíso. A photograph in Chile’s naval archive shows the emergency. Its caption explains how the crew tried to keep the dock afloat.",
+          "url": "https://arhisar.infodi.cl/items/show/23021",
+          "publisher": "Archivo y Biblioteca Histórica de la Armada de Chile",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3833367": {
+      "town": "Ushuaia",
+      "country": "AR",
+      "readings": [
+        {
+          "place": "Ushuaia, Argentina",
+          "vessel": "Saint Christopher",
+          "year": 1957,
+          "title": "What happened to the tug after its owner went bankrupt?",
+          "summary": "Saint Christopher stayed in Ushuaia with engine and steering problems. The city’s tourism office describes its owner’s bankruptcy and dates the tug’s abandonment to 1957.",
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "publisher": "Turismo Ushuaia",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2965260": {
+      "town": "Cobh",
+      "country": "IE",
+      "readings": [
+        {
+          "place": "Cobh, Ireland",
+          "vessel": "Lusitania",
+          "year": 1915,
+          "title": "Who are the children in the photograph?",
+          "summary": "The library’s photograph shows four Lusitania survivors in Queenstown, now Cobh. It credits its Flickr contributors with identifying the Riley family. Could a passenger list verify the twins’ names?",
+          "url": "https://catalogue.nli.ie/Record/vtls000682050",
+          "publisher": "National Library of Ireland",
+          "scope": "local",
+          "href": "/wrecks/rms-lusitania-1915"
+        }
+      ]
+    },
+    "gn-2651048": {
+      "town": "Dover",
+      "country": "GB",
+      "readings": [
+        {
+          "place": "Dover, England",
+          "vessel": "HMS Glatton",
+          "year": 1918,
+          "title": "Where did the salvors take the ship’s bell?",
+          "summary": "Glatton sank in Dover Harbour in 1918. When salvors moved the ship in 1926, it was still upside down. They recovered the bell and brought it ashore.",
+          "url": "https://doverhistorian.com/2015/03/07/glatton-the-catastrophe-and-the-salvage",
+          "publisher": "The Dover Historian",
+          "scope": "local",
+          "href": "/wrecks/glatton-1918-32b157d38c4a"
+        }
+      ]
+    },
+    "gn-2640377": {
+      "town": "Penzance",
+      "country": "GB",
+      "readings": [
+        {
+          "place": "Penzance, Cornwall",
+          "vessel": "Solomon Browne",
+          "year": 1981,
+          "title": "How did the inquiry reconstruct the last rescue attempt?",
+          "summary": "The Penlee lifeboat was lost trying to save those aboard Union Star. The inquiry drew on evidence from over 50 witnesses and announced its findings in Penzance.",
+          "url": "https://lifeboatmagazinearchive.rnli.org/volume/48/484/penlee-formal-investigation",
+          "publisher": "Royal National Lifeboat Institution",
+          "scope": "region",
+          "href": "/wrecks/solomon-browne-1981-b70adac451a6"
+        }
+      ]
+    },
+    "gn-2644605": {
+      "town": "Lerwick",
+      "country": "GB",
+      "readings": [
+        {
+          "place": "Lerwick, Shetland",
+          "vessel": "Green Lily",
+          "year": 1997,
+          "title": "Why couldn’t the crew restart the engine?",
+          "summary": "Green Lily left Lerwick with frozen fish aboard, then sprang a leak. The crew brought the flooding under control but lost engine power and drifted ashore.",
+          "url": "https://assets.publishing.service.gov.uk/media/547c71b7e5274a428d000131/green__lily_pub_1999.pdf",
+          "publisher": "Marine Accident Investigation Branch",
+          "scope": "region",
+          "href": "/wrecks/green-lily-1997-5b5f09533252"
+        }
+      ]
+    },
+    "gn-2965140": {
+      "town": "Cork",
+      "country": "IE",
+      "readings": [
+        {
+          "place": "Cork, Ireland",
+          "vessel": "Lusitania",
+          "year": 1915,
+          "title": "Which boats stayed behind after the tugs arrived?",
+          "summary": "After Lusitania sank off Ireland, small boats transferred survivors to larger tugs. The first rescue ships reached Queenstown in Cork Harbour around dusk.",
+          "url": "https://www.cobhmuseum.com/Exhibitions/Lusitania/Lusitania.html",
+          "publisher": "Cobh Museum",
+          "scope": "region",
+          "href": "/wrecks/rms-lusitania-1915"
+        }
+      ]
+    },
+    "gn-3030300": {
+      "town": "Brest",
+      "country": "FR",
+      "readings": [
+        {
+          "place": "Brest, France",
+          "vessel": "Ocean Liberty",
+          "year": 1947,
+          "title": "What carried the fire from the ship to the docks?",
+          "summary": "Ocean Liberty reached Brest from New York in July. Five days later yellow smoke rose from a hold and dockworkers had to leave as flames spread ashore.",
+          "url": "https://archives.finistere.fr/histoires-animees/expositions-numeriques/aff-mar-la-une/explosion-de-locean-liberty",
+          "publisher": "Archives départementales du Finistère",
+          "scope": "local",
+          "href": "/wrecks/ocean-liberty-1947-7f42074f4b10"
+        }
+      ]
+    },
+    "gn-2747891": {
+      "town": "Rotterdam",
+      "country": "NL",
+      "readings": [
+        {
+          "place": "Rotterdam, Netherlands",
+          "vessel": "MSTX 21",
+          "year": 2022,
+          "title": "How did the passengers escape the overturned water taxi?",
+          "summary": "Water taxi MSTX 21 capsized after colliding with Marco Polo in Rotterdam. Another water taxi pulled it upright briefly. The passengers and skipper escaped before it sank.",
+          "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3ARBROT%3A2025%3A3142",
+          "publisher": "Rotterdam District Court",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3161732": {
+      "town": "Bergen",
+      "country": "NO",
+      "readings": [
+        {
+          "place": "Bergen, Norway",
+          "vessel": "Voorbode",
+          "year": 1944,
+          "title": "How many buildings sustained minor damage?",
+          "summary": "The explosion aboard Voorbode in Bergen damaged thousands of buildings. The city archive preserves a photograph and a map of the damage.",
+          "url": "https://www.bergenbyarkiv.no/bergenbyleksikon/arkiv/1424148",
+          "publisher": "Bergen City Archives",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3413829": {
+      "town": "Reykjavík",
+      "country": "IS",
+      "readings": [
+        {
+          "place": "Reykjavík, Iceland",
+          "vessel": "Perla",
+          "year": 2015,
+          "title": "How long did Perla stay afloat after reaching the quay?",
+          "summary": "Perla began to list as a tug moved the dredger through Reykjavík harbour. The pilot on the tug called for pumps. The report gives the times Perla reached the quay and sank.",
+          "url": "https://www.rnsa.is/media/3383/11915-perla.pdf",
+          "publisher": "Icelandic Transportation Safety Board",
+          "scope": "local",
+          "href": "/wrecks/perla-2015-8f9d2655a317"
+        }
+      ]
+    },
+    "gn-3099434": {
+      "town": "Gdańsk",
+      "country": "PL",
+      "readings": [
+        {
+          "place": "Gdańsk, Poland",
+          "vessel": "Galar Gdański 1",
+          "year": 2022,
+          "title": "Which crews took part in the first stage of the rescue?",
+          "summary": "Galar Gdański 1 capsized on a sightseeing trip in Gdańsk harbour. The Polish report identifies the crews involved in the first stage of the rescue.",
+          "url": "https://www.gov.pl/attachment/f0d030c4-4bcb-4943-b808-fc0edc5816f6",
+          "publisher": "Polish State Marine Accident Investigation Commission",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-658225": {
+      "town": "Helsinki",
+      "country": "FI",
+      "readings": [
+        {
+          "place": "Helsinki, Finland",
+          "vessel": "Ajax",
+          "year": 1892,
+          "title": "How many passengers could Ajax legally carry?",
+          "summary": "Ajax was carrying 100 passengers home from festivities when it collided with Runeberg and sank off Helsinki. The court fined the captain for overcrowding.",
+          "url": "https://www.suomenmaa.fi/uutiset/helsingin-edustalla-tapahtui-130-vuotta-sitten-karmiva-laivaonnettomuus-tuhoa-pahensi-tulikuuma-hoyry-joka-purkautui-veteen-joutuneiden-ihmisten-paalle",
+          "publisher": "Suomenmaa",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-255721": {
+      "town": "Páros",
+      "country": "GR",
+      "readings": [
+        {
+          "place": "Cyclades, Greece",
+          "vessel": "Express Samina",
+          "year": 2000,
+          "title": "Which crews joined the fishing boats from Paros?",
+          "summary": "Local fishing boats joined the search when Express Samina sank near Paros in the Cyclades. Strong winds made the night rescue harder.",
+          "url": "https://www.theguardian.com/world/2000/sep/28/rorycarroll",
+          "publisher": "The Guardian",
+          "scope": "local",
+          "href": "/wrecks/express-samina-2000-6000c212d56c"
+        }
+      ]
+    },
+    "gn-255274": {
+      "town": "Piraeus",
+      "country": "GR",
+      "readings": [
+        {
+          "place": "Piraeus, Greece",
+          "vessel": "Agia Zoni II",
+          "year": 2017,
+          "title": "Where did the oil spread beyond the barrier?",
+          "summary": "Agia Zoni II sank in the Piraeus anchorage. Crews deployed a floating barrier around the tanker, but oil still reached several stretches of coast.",
+          "url": "https://www.itopf.org/in-action/case-studies/agia-zoni-ii-greece-2017",
+          "publisher": "ITOPF",
+          "scope": "local",
+          "href": "/wrecks/agia-zoni-ii-2017-ace0288ce433"
+        }
+      ]
+    },
+    "gn-2562305": {
+      "town": "Valletta",
+      "country": "MT",
+      "readings": [
+        {
+          "place": "Valletta, Malta",
+          "vessel": "Ohio",
+          "year": 1942,
+          "title": "What became of Ohio after the 1942 convoy?",
+          "summary": "The tanker Ohio reached Malta’s Grand Harbour badly damaged. Crews unloaded its cargo. The Times of Malta traces what happened to the hull between 1942 and 1946.",
+          "url": "https://timesofmalta.com/article/saga-tanker-ohio.973976",
+          "publisher": "Times of Malta",
+          "scope": "region",
+          "href": "/wrecks/ohio-1942-942ae62b129b"
+        }
+      ]
+    },
+    "gn-3128760": {
+      "town": "Barcelona",
+      "country": "ES",
+      "readings": [
+        {
+          "place": "Barcelona, Spain",
+          "vessel": "Barcelona harbour excursion boat",
+          "year": 1922,
+          "title": "How did salvors raise the excursion boat?",
+          "summary": "A Golondrina passenger boat sank after colliding with a steamer in Barcelona harbour. The maritime museum records how salvors raised it the next day.",
+          "url": "https://www.mmb.cat/blog/wp-content/uploads/2019/03/Identificacio-fotos-golondrinas-respostes.pdf",
+          "publisher": "Museu Marítim de Barcelona",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2520600": {
+      "town": "Cadiz",
+      "country": "ES",
+      "readings": [
+        {
+          "place": "Cádiz, Spain",
+          "vessel": "Concepción",
+          "year": 1810,
+          "title": "What did the crews do after the ships ran ashore?",
+          "summary": "A Spanish naval history tells how Concepción and San Ramón held out until noon during a storm in Cádiz. Both ships ran ashore after their last cables gave way.",
+          "url": "https://armada.defensa.gob.es/html/historiaarmada/tomo9/tomo_09_02.pdf",
+          "publisher": "Instituto de Historia y Cultura Naval",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2995469": {
+      "town": "Marseille",
+      "country": "FR",
+      "readings": [
+        {
+          "place": "Marseille, France",
+          "vessel": "Grand Saint Antoine",
+          "year": 1720,
+          "title": "How long after arrival did the ship make its final voyage?",
+          "summary": "Grand Saint Antoine arrived at Marseille in May with plague aboard. The city museum traces its quarantine and the regent’s order to burn the ship.",
+          "url": "https://musee-histoire.marseille.fr/pages/loimos-pestis-peste-regards-croises-sur-les-grands-fleaux-epidemiques",
+          "publisher": "Musée d’Histoire de Marseille",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3176219": {
+      "town": "Genoa",
+      "country": "IT",
+      "readings": [
+        {
+          "place": "Genoa, Italy",
+          "vessel": "Haven",
+          "year": 1991,
+          "title": "What happened when tugs took the tanker in tow?",
+          "summary": "The tanker Haven caught fire and broke into three parts off Genoa. One section sank at once and the other two sank under tow.",
+          "url": "https://cedre.fr/en/resources/incident-information-sheets/haven",
+          "publisher": "Cedre",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-3201047": {
+      "town": "Dubrovnik",
+      "country": "HR",
+      "readings": [
+        {
+          "place": "Dubrovnik, Croatia",
+          "vessel": "Triton",
+          "year": 1859,
+          "title": "How did the disaster change the monastery on Lokrum?",
+          "summary": "After Triton exploded off Dubrovnik, Archduke Maximilian visited and bought the island of Lokrum. He had new plans for the former monastery.",
+          "url": "https://leksikon.muzej-marindrzic.eu/lokrum",
+          "publisher": "Leksikon Marina Držića",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-745044": {
+      "town": "Istanbul",
+      "country": "TR",
+      "readings": [
+        {
+          "place": "Istanbul, Türkiye",
+          "vessel": "Independenta",
+          "year": 1979,
+          "title": "Which ship was still burning in December?",
+          "summary": "Independenta and Evrialy caught fire after a collision near Istanbul in November. The fire aboard Evrialy was under control the same day.",
+          "url": "https://cedre.fr/en/resources/incident-information-sheets/independenta",
+          "publisher": "Cedre",
+          "scope": "local",
+          "href": "/wrecks/independenta-1979-1083cb654279"
+        }
+      ]
+    },
+    "gn-3651694": {
+      "town": "San Lorenzo de Esmeraldas",
+      "country": "EC",
+      "readings": [
+        {
+          "place": "San Lorenzo de Esmeraldas, EC",
+          "vessel": "Imbabura",
+          "year": 2025,
+          "title": "Where did the tug deliver the smaller boat?",
+          "summary": "The tug Imbabura carried a boat to the port of Esmeraldas. The navy identified a unit in San Lorenzo as the intended recipient and Esmeraldas as the port of arrival.",
+          "url": "https://www.armada.mil.ec/blog/resultado-de-operaciones-1/remolcador-imbabura-arriba-a-esmeraldas-con-una-lancha-para-operaciones-riberenas-2724",
+          "publisher": "Armada del Ecuador",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-3634965": {
+      "town": "La Vela de Coro",
+      "country": "VE",
+      "readings": [
+        {
+          "place": "La Vela de Coro, VE",
+          "vessel": "Leander",
+          "year": 1806,
+          "title": "What happened after Miranda landed at La Vela?",
+          "summary": "Leander brought Francisco de Miranda’s expedition to La Vela de Coro on 3 August 1806. The following day, Miranda ordered the march toward nearby Coro.",
+          "url": "https://bibliotecadigital.bnv.gob.ve/wp-content/uploads/MDV20.pdf",
+          "publisher": "Biblioteca Digital de Venezuela",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3899361": {
+      "town": "Arica",
+      "country": "CL",
+      "readings": [
+        {
+          "place": "Arica, CL",
+          "vessel": "USS Wateree",
+          "year": 1868,
+          "title": "How did people use Wateree after the tsunami?",
+          "summary": "An earthquake triggered a tsunami that swept Wateree ashore at Arica in 1868. The stranded ship served as a hotel and a hospital for several years.",
+          "url": "https://www.monumentos.gob.cl/monumentos/monumentos-arqueologicos/restos-de-las-calderas-del-navio-norteamericano-wateree",
+          "publisher": "Consejo de Monumentos Nacionales de Chile",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1734052": {
+      "town": "Sandakan",
+      "country": "MY",
+      "readings": [
+        {
+          "place": "Sandakan, MY",
+          "vessel": "Danica Joy II",
+          "year": 2016,
+          "title": "Had the passengers left the ferry before it capsized?",
+          "summary": "Danica Joy II carried 799 passengers from Sandakan to Zamboanga City in the Philippines. A local report puts the capsize several hours after they went ashore.",
+          "url": "https://www.philstar.com/nation/2016/09/23/1626662/cargo-mishandling-eyed-zamboanga-city-ferry-mishap",
+          "publisher": "The Philippine Star",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1816858": {
+      "town": "Basuo",
+      "country": "CN",
+      "readings": [
+        {
+          "place": "Basuo, CN",
+          "vessel": "琼临渔 11639",
+          "year": 2024,
+          "title": "What kept the crew afloat until help arrived?",
+          "summary": "A fishing boat sank after a collision off Basuo, Hainan. The official inquiry describes what floated out of the cabin and how Basuo’s rescue centre coordinated the search.",
+          "url": "https://www.msa.gov.cn/public/documents/document/mdy1/odex/~edisp/20250327065811615.pdf",
+          "publisher": "Maritime Safety Administration of China",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1797595": {
+      "town": "Qinhuangdao",
+      "country": "CN",
+      "readings": [
+        {
+          "place": "Qinhuangdao, CN",
+          "vessel": "Jisong 5",
+          "year": 2009,
+          "title": "Who found the survivors of the ore carrier?",
+          "summary": "Jisong 5 sank in the Yellow Sea while carrying iron ore to Qinhuangdao. A report published during the search counts the survivors picked up by a helicopter, a rescue ship and a fishing boat.",
+          "url": "https://sisi.shmtu.edu.cn/2009/1119/c8849a109070/page.htm",
+          "publisher": "Shanghai International Shipping Institute",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-8347657": {
+      "town": "Dalap-Uliga-Dorrit",
+      "country": "MH",
+      "readings": [
+        {
+          "place": "Dalap-Uliga-Dorrit, MH",
+          "vessel": "Yap Seagull",
+          "year": 2023,
+          "title": "Why did some survivors turn back from the ladder?",
+          "summary": "Yap Seagull sank on its way to Majuro to transfer its tuna catch. A fisherman interviewed on the atoll recalled trying to climb from a lifeboat onto a passing container ship.",
+          "url": "https://islandsbusiness.com/news-break/micronesian-fishing-boat-sinks-off-majuro/",
+          "publisher": "Islands Business",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-4165565": {
+      "town": "Naples",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Naples, US",
+          "vessel": "Fearless",
+          "year": 1888,
+          "title": "How did low tide change the last leg of the journey?",
+          "summary": "Before Naples had a pier, Fearless carried passengers from Punta Gorda through Gordon Pass into Naples Bay. The Naples Daily News describes how the crew got passengers ashore at low tide.",
+          "url": "https://archive.naplesnews.com/lifestyle/family/history-the-tale-of-olde-naples-pier-ep-400396499-335099641.html",
+          "publisher": "Naples Daily News",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-6111632": {
+      "town": "Port Alberni",
+      "country": "CA",
+      "readings": [
+        {
+          "place": "Port Alberni, CA",
+          "vessel": "Lady Rose",
+          "year": 1964,
+          "title": "Why did Lady Rose swing between two landmarks?",
+          "summary": "A witness went down to the Argyle Street wharf in Port Alberni after the 1964 tsunami. The account describes Lady Rose swinging from a single line and explains why the wave grew as it travelled up Alberni Inlet.",
+          "url": "https://www.portalbernimaritimeheritage.ca/post/2018/07/02/a-different-sort-of-event-for-the-lady-rose",
+          "publisher": "Port Alberni Maritime Heritage Society",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-5364275": {
+      "town": "Laguna Beach",
+      "country": "US",
+      "readings": [
+        {
+          "place": "Laguna Beach, US",
+          "vessel": "Foss 125",
+          "year": 1958,
+          "title": "What do the records say about the date of the sinking?",
+          "summary": "Foss 125 carried Coast Guard supplies before it sank off Cleo Street in Laguna Beach. The Los Angeles Times dates the sinking to November 1958 and describes competing explanations for the loss.",
+          "url": "https://www.latimes.com/archives/la-xpm-1992-10-22-ol-966-story.html",
+          "publisher": "Los Angeles Times",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2165087": {
+      "town": "Gold Coast",
+      "country": "AU",
+      "readings": [
+        {
+          "place": "Gold Coast, AU",
+          "vessel": "Scottish Prince",
+          "year": 1887,
+          "title": "What did the three tugs try to do?",
+          "summary": "Scottish Prince ran aground near South Stradbroke Island on its voyage from Glasgow to Brisbane. Gold Coast City Libraries describes the efforts to free the ship and lists some of the cargo that washed ashore.",
+          "url": "https://www.goldcoaststories.com.au/the-scottish-prince",
+          "publisher": "Gold Coast City Libraries",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2091996": {
+      "town": "Madang",
+      "country": "PG",
+      "readings": [
+        {
+          "place": "Madang, PG",
+          "vessel": "HMAS Terka",
+          "year": 1944,
+          "title": "Why did crews return to the wreck in 1971?",
+          "summary": "A naval history records how the stores carrier HMAS Terka listed and sank at its moorings in Madang Harbour in March 1944. It also describes work carried out on the wreck decades later.",
+          "url": "https://navalinstitute.com.au/the-lost-ships-and-men-of-the-navy",
+          "publisher": "Australian Naval Institute",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2186280": {
+      "town": "Nelson",
+      "country": "NZ",
+      "readings": [
+        {
+          "place": "Nelson, NZ",
+          "vessel": "Fifeshire",
+          "year": 1842,
+          "title": "How did the wind and the ebbing tide affect the ship’s departure?",
+          "summary": "Fifeshire ran aground while leaving Nelson Harbour. The Prow describes a change of pilot, a light wind and an ebbing tide at the narrow entrance.",
+          "url": "https://www.theprow.org.nz/wreck-of-the-fifeshire",
+          "publisher": "The Prow",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3395981": {
+      "town": "Maceió",
+      "country": "BR",
+      "readings": [
+        {
+          "place": "Maceió, BR",
+          "vessel": "Mundahú",
+          "year": 1889,
+          "title": "How many days separated the departure and the loss?",
+          "summary": "A local historian traces the last voyage of the steamer Mundahú from Recife to Pajuçara in Maceió in July 1889. He lists the departure date and mentions both passengers and cargo.",
+          "url": "https://www.historiadealagoas.com.br/o-naufragio-do-vapor-mundahu-na-pajucara",
+          "publisher": "História de Alagoas",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-3467968": {
+      "town": "Camboriú",
+      "country": "BR",
+      "readings": [
+        {
+          "place": "Camboriú, BR",
+          "vessel": "Dejour",
+          "year": 2022,
+          "title": "What came loose during the storm?",
+          "summary": "The floating club Dejour broke free in a storm at Balneário Camboriú, a city separate from nearby Camboriú. The platform drifted, broke in two and sank near Ilha das Cabras.",
+          "url": "https://ndmais.com.br/seguranca/marinha-vai-investigar-naufragio-de-clube-flutuante-em-balneario-camboriu",
+          "publisher": "ND Mais",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1814087": {
+      "town": "Dalian",
+      "country": "CN",
+      "readings": [
+        {
+          "place": "Dalian, China",
+          "vessel": "Patrol boat 金平艇",
+          "year": 2022,
+          "title": "Which boat does the coast guard identify by name?",
+          "summary": "A fishing boat struck a buoy on its way back to a pier in Dalian Bay. China’s coast guard describes how a patrol crew rescued seven people. The account names the patrol boat but leaves the fishing boat unnamed.",
+          "url": "https://www.ccg.gov.cn/haijingzaixingdong/202405/t20240515_1658.html",
+          "publisher": "China Coast Guard",
+          "scope": "local"
+        },
+        {
+          "place": "Dalian, China",
+          "vessel": "Petropavlovsk",
+          "year": 1904,
+          "title": "What did the painter collect in Japan?",
+          "summary": "The Russian Museum of Ethnography traces Vasily Vereshchagin’s collecting trip to Japan before his death aboard Petropavlovsk near Port Arthur, now part of Dalian.",
+          "url": "https://ethnomuseum.ru/collections/collectors/verewagin-vasilij-vasilevich",
+          "publisher": "Russian Museum of Ethnography",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2071223": {
+      "town": "Fremantle",
+      "country": "AU",
+      "readings": [
+        {
+          "place": "Fremantle, Australia",
+          "vessel": "AAL Fremantle",
+          "year": 2014,
+          "title": "How did a single bollard connect two ships?",
+          "summary": "Grand Pioneer and AAL Fremantle broke away from their berths during the same storm at Fremantle. The investigators explain what the two ships had in common and why they thought the bollard failed.",
+          "url": "https://www.atsb.gov.au/publications/investigation_reports/2014/mair/313-mo-2014-009",
+          "publisher": "Australian Transport Safety Bureau",
+          "scope": "local"
+        },
+        {
+          "place": "Fremantle, Australia",
+          "vessel": "Carlisle Castle",
+          "year": 1899,
+          "title": "Why did Fremantle order a new pilot boat?",
+          "summary": "The Western Australian Museum links the loss of Carlisle Castle and City of York to concerns about Fremantle’s pilot service. Three years later, port authorities ordered a new pilot boat.",
+          "url": "https://museum.wa.gov.au/wa-maritime-museum-audio-tour/lady-forrest-pilot-lifeboat",
+          "publisher": "Western Australian Museum",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2193733": {
+      "town": "Auckland",
+      "country": "NZ",
+      "readings": [
+        {
+          "place": "Auckland, New Zealand",
+          "vessel": "Kapanui",
+          "year": 1905,
+          "title": "When did Kapanui first collide with a rival?",
+          "summary": "Mahurangi Magazine describes two collisions involving Kapanui. Claymore struck the steamer off Devonport Wharf in Auckland in 1905. How did the earlier accident differ?",
+          "url": "https://www.mahurangi.org.nz/2017/03/02/deadly-rivals",
+          "publisher": "Mahurangi Magazine",
+          "scope": "local"
+        },
+        {
+          "place": "Auckland, New Zealand",
+          "vessel": "HMS Orpheus",
+          "year": 1863,
+          "title": "How many people survived the voyage from Sydney?",
+          "summary": "Orpheus sank at Manukau Harbour in the Auckland region after sailing from Sydney. The national audiovisual archive records the crew size and number of lives lost.",
+          "url": "https://www.ngataonga.org.nz/explore-stories/stories/new-zealand-history/shipwrecks-of-aotearoa",
+          "publisher": "Ngā Taonga Sound & Vision",
+          "scope": "region",
+          "href": "/wrecks/orpheus-1863-33d6095e91b4"
+        }
+      ]
+    },
+    "gn-2198148": {
+      "town": "Suva",
+      "country": "FJ",
+      "readings": [
+        {
+          "place": "Suva, Fiji",
+          "vessel": "MV Suilven",
+          "year": 2015,
+          "title": "Which records could confirm a distress call?",
+          "summary": "MV Suilven sank in Suva Harbour in November 2015. Fijivillage reported in January 2016 that maritime investigators had examined whether the ferry sent a distress call and how quickly others responded.",
+          "url": "https://www.fijivillage.com/r/MSAF-carries-out-full-investigation-on-sinking-of-MV-Suilven-at-Suva-Harbour-r95k2s",
+          "publisher": "Fijivillage",
+          "scope": "local",
+          "href": "/wrecks/suilven-2015-e6255abe23ff"
+        }
+      ]
+    },
+    "gn-2135171": {
+      "town": "Port-Vila",
+      "country": "VU",
+      "readings": [
+        {
+          "place": "Port Vila, Vanuatu",
+          "vessel": "Sanyasin",
+          "year": 2015,
+          "title": "How do the two crews’ accounts compare?",
+          "summary": "The crews of Sanyasin and Marmajua spoke by radio during Cyclone Pam in Port Vila Harbour. The sailors on Marmajua saw Sanyasin break apart in the collision and later learned the family aboard had survived.",
+          "url": "https://www.yachtingmonthly.com/sailing-skills/what-all-sailors-can-learn-from-cyclone-pam-31135",
+          "publisher": "Yachting Monthly",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-287286": {
+      "town": "Muscat",
+      "country": "OM",
+      "readings": [
+        {
+          "place": "Muscat, Oman",
+          "vessel": "Nesa R3",
+          "year": 2013,
+          "title": "How long did the clean-up last?",
+          "summary": "Nesa R3 sank off Muscat in June 2013. A report to the international oil pollution funds puts the end of the clean-up a full year later.",
+          "url": "https://documentservices.iopcfunds.org/wp-content/themes/iopcfunds/scripts/download-document.php?doc=26873&lang=en&name=IOPC-APR19-3-5",
+          "publisher": "International Oil Pollution Compensation Funds",
+          "scope": "local",
+          "href": "/wrecks/nesa-r3-2013-cc350df11dd1"
+        }
+      ]
+    },
+    "gn-415189": {
+      "town": "Aden",
+      "country": "YE",
+      "readings": [
+        {
+          "place": "Aden, Yemen",
+          "vessel": "Aden",
+          "year": 1897,
+          "title": "How long did news of the loss take to reach readers?",
+          "summary": "Mayo brought survivors of the steamer Aden to the port of Aden. A June 30 newspaper printed the rescue dispatch from June 29, which gives the date of the loss.",
+          "url": "https://www.loc.gov/resource/sn85044812/1897-06-30/ed-1?sp=2",
+          "publisher": "Library of Congress, Birmingham State Herald",
+          "scope": "region",
+          "href": "/wrecks/aden-1897-2bcee4166c93"
+        }
+      ]
+    },
+    "gn-290340": {
+      "town": "Manama",
+      "country": "BH",
+      "readings": [
+        {
+          "place": "Manama, Bahrain",
+          "vessel": "Al Dana",
+          "year": 2006,
+          "title": "Whose accounts describe the dhow’s last voyage?",
+          "summary": "Al Dana left Manama on an evening cruise for employees and their guests. A newspaper account describes how passengers responded when the boat capsized.",
+          "url": "https://www.smh.com.au/world/trapped-cruise-passengers-clawed-at-windows-as-doomed-ship-sank-20060403-gdnaih.html",
+          "publisher": "The Sydney Morning Herald",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1174872": {
+      "town": "Karachi",
+      "country": "PK",
+      "readings": [
+        {
+          "place": "Karachi, Pakistan",
+          "vessel": "Tasman Spirit",
+          "year": 2003,
+          "title": "Why did the spill close schools?",
+          "summary": "After Tasman Spirit ran aground at Karachi, oil washed onto Clifton Beach. A case study records that 17 schools closed for about a week.",
+          "url": "https://www.itopf.org/in-action/case-studies/tasman-spirit-pakistan-2003",
+          "publisher": "ITOPF",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1275339": {
+      "town": "Mumbai",
+      "country": "IN",
+      "readings": [
+        {
+          "place": "Mumbai, India",
+          "vessel": "Fort Stikine",
+          "year": 1944,
+          "title": "Why does Mumbai observe Fire Service Day in April?",
+          "summary": "Fort Stikine was destroyed in the Bombay dock disaster on April 14, 1944. Mumbai Port Authority still commemorates the people who died that day.",
+          "url": "https://www.mid-day.com/mumbai/mumbai-news/article/1944-bombay-dock-explosion-anniversary-mumbai-port-authority-pays-tribute-to-martyrs-on-national-fire-service-day-23625736",
+          "publisher": "Mid-day",
+          "scope": "local",
+          "href": "/wrecks/fort-stikine-1944-679e19ffe3f2"
+        }
+      ]
+    },
+    "gn-1273874": {
+      "town": "Kochi",
+      "country": "IN",
+      "readings": [
+        {
+          "place": "Kochi, India",
+          "vessel": "MV Bharat",
+          "year": 2015,
+          "title": "What changed for ferry passengers after the collision?",
+          "summary": "A fishing boat hit MV Bharat during a crossing to Fort Kochi. Four years later, a residents’ group described delays to the new ferry service.",
+          "url": "https://www.thenewsminute.com/kerala/4-years-after-kochi-boat-tragedy-roro-ferry-services-yet-operate-full-swing-106226",
+          "publisher": "The News Minute",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1248991": {
+      "town": "Colombo",
+      "country": "LK",
+      "readings": [
+        {
+          "place": "Colombo, Sri Lanka",
+          "vessel": "X-Press Pearl",
+          "year": 2021,
+          "title": "What evidence of the spill turned up in fish?",
+          "summary": "X-Press Pearl caught fire and sank off Colombo. The UN documented tiny plastic pellets from the cargo washing onto beaches and turning up in fish.",
+          "url": "https://www.unep.org/news-and-stories/story/oil-acid-plastic-inside-shipping-disaster-gripping-sri-lanka",
+          "publisher": "UN Environment Programme",
+          "scope": "local",
+          "href": "/wrecks/x-press-pearl-2021-4b9ebd3222be"
+        }
+      ]
+    },
+    "gn-1264527": {
+      "town": "Chennai",
+      "country": "IN",
+      "readings": [
+        {
+          "place": "Chennai, India",
+          "vessel": "Pratibha Cauvery",
+          "year": 2012,
+          "title": "How did a stranded tanker return to the water?",
+          "summary": "Cyclone Nilam drove Pratibha Cauvery aground off Chennai. A salvage team reported removing nearly 7,000 tonnes of water to help turn the tanker.",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/stranded-ship-tugged-away/article4088272.ece",
+          "publisher": "The Hindu",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1205733": {
+      "town": "Chattogram",
+      "country": "BD",
+      "readings": [
+        {
+          "place": "Chattogram, Bangladesh",
+          "vessel": "MV Shah Badar-1",
+          "year": 2006,
+          "title": "Which ship rescued the crew?",
+          "summary": "A ship carrying wheat sank while entering the port at Chattogram. The Daily Star names the passing vessel that rescued all 13 crew members.",
+          "url": "https://www.thedailystar.net/2006/10/12/d61012012722.html",
+          "publisher": "The Daily Star",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1282027": {
+      "town": "Male",
+      "country": "MV",
+      "readings": [
+        {
+          "place": "Malé, Maldives",
+          "vessel": "Huvafen",
+          "year": 2025,
+          "title": "How did rescuers account for everyone aboard?",
+          "summary": "Huvafen sank on a trip from Dhigurah to Malé. Police reported 45 passengers and three crew aboard, all rescued.",
+          "url": "https://english.sun.mv/95265",
+          "publisher": "Sun Online",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1880252": {
+      "town": "Singapore",
+      "country": "SG",
+      "readings": [
+        {
+          "place": "Singapore",
+          "vessel": "Djambi",
+          "year": 1909,
+          "title": "Which other ship’s records could document the collision?",
+          "summary": "The Dutch shipping company KPM lost Djambi in Singapore Harbour in a collision with the French steamer Polynesien. Singapore’s National Library names the owners of both vessels.",
+          "url": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=5a28962c-3468-4524-8aba-ff6c5d691893",
+          "publisher": "National Library Board Singapore",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1734759": {
+      "town": "Malacca",
+      "country": "MY",
+      "readings": [
+        {
+          "place": "Malacca, Malaysia",
+          "vessel": "Diana",
+          "year": 1817,
+          "title": "How much porcelain was travelling through the strait?",
+          "summary": "Diana sank in the Strait of Malacca in 1817. The Southeast Asian Ceramic Society lists 24,000 pieces of porcelain aboard the merchant vessel.",
+          "url": "https://www.seaceramic.org.sg/resources/shipwrecks-of-southeast-asia",
+          "publisher": "Southeast Asian Ceramic Society",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1735106": {
+      "town": "George Town",
+      "country": "MY",
+      "readings": [
+        {
+          "place": "George Town, Malaysia",
+          "vessel": "Pulau Kapas",
+          "year": 2024,
+          "title": "Why did Penang’s ferry sink after retirement?",
+          "summary": "The Star pictured the retired Penang ferry Pulau Kapas sinking at Butterworth, across the strait from George Town. The Penang Port Commission wanted to remove two ferries together.",
+          "url": "https://www.thestar.com.my/news/nation/2024/07/25/urgent-need-to-remove-two-ferries",
+          "publisher": "The Star",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1151254": {
+      "town": "Phuket",
+      "country": "TH",
+      "readings": [
+        {
+          "place": "Phuket, Thailand",
+          "vessel": "Phoenix",
+          "year": 2018,
+          "title": "Why did the count of missing passengers change?",
+          "summary": "Phoenix capsized on a return trip to Phuket. Officials later discovered that five people on the missing list had already been rescued.",
+          "url": "https://www.nationthailand.com/in-focus/30349643",
+          "publisher": "The Nation Thailand",
+          "scope": "region",
+          "href": "/wrecks/phoenix-2018-e61d42876877"
+        }
+      ]
+    },
+    "gn-1642911": {
+      "town": "Jakarta",
+      "country": "ID",
+      "readings": [
+        {
+          "place": "Jakarta, Indonesia",
+          "vessel": "Zahro Express",
+          "year": 2017,
+          "title": "How many people does the first rescue report account for?",
+          "summary": "After Zahro Express caught fire on leaving Jakarta, the BBC reported 194 rescues. Its photograph shows what remained of the ferry back in port.",
+          "url": "https://www.bbc.com/news/world-asia-38482839",
+          "publisher": "BBC News",
+          "scope": "local",
+          "href": "/wrecks/zahro-express-2017-65f11ab68bdd"
+        }
+      ]
+    },
+    "gn-1622786": {
+      "town": "Makassar",
+      "country": "ID",
+      "readings": [
+        {
+          "place": "Makassar, Indonesia",
+          "vessel": "Arista",
+          "year": 2018,
+          "title": "How did officials revise the count from 43 to 73?",
+          "summary": "When Arista sank off Makassar, early reports put the passenger count at 43. ANTARA explains how local officials helped rescuers revise the figure to 73.",
+          "url": "https://www.antaranews.com/berita/718982/korban-kapal-tenggelam-di-makassar-73-orang",
+          "publisher": "ANTARA",
+          "scope": "local",
+          "href": "/wrecks/arista-2018-e4b29b858cab"
+        }
+      ]
+    },
+    "gn-1701668": {
+      "town": "Manila",
+      "country": "PH",
+      "readings": [
+        {
+          "place": "Manila, Philippines",
+          "vessel": "Doña Paz",
+          "year": 1987,
+          "title": "Whose names were missing from the manifest?",
+          "summary": "Doña Paz was carrying holiday travellers to Manila when it sank during the crossing from Tacloban. Survivors recalled far more people aboard than appeared on the passenger list.",
+          "url": "https://newsinfo.inquirer.net/327123/dona-paz-victims-waiting-for-justice-25-years-after",
+          "publisher": "Philippine Daily Inquirer",
+          "scope": "region",
+          "href": "/wrecks/dona-paz-vector-1987-2d5cb84128e4"
+        }
+      ]
+    },
+    "gn-1717512": {
+      "town": "Cebu City",
+      "country": "PH",
+      "readings": [
+        {
+          "place": "Cebu City, Philippines",
+          "vessel": "Thomas Aquinas",
+          "year": 2013,
+          "title": "What interrupted the rescue off Cebu?",
+          "summary": "Thomas Aquinas sank after a collision with a cargo ship near Cebu City. The BBC described how rough seas hampered the rescue.",
+          "url": "https://www.bbc.com/news/world-asia-23729996",
+          "publisher": "BBC News",
+          "scope": "region",
+          "href": "/wrecks/st-thomas-aquinas-2013-8b5acc852079"
+        }
+      ]
+    },
+    "gn-1583992": {
+      "town": "Da Nang",
+      "country": "VN",
+      "readings": [
+        {
+          "place": "Da Nang, Vietnam",
+          "vessel": "Thao Van 2",
+          "year": 2016,
+          "title": "What changed before night tours resumed?",
+          "summary": "After Thao Van 2 capsized on Da Nang’s Han River, the city ordered a safety review. The government news agency describes which boats could offer tours once it ended.",
+          "url": "https://en.vietnamplus.vn/da-nang-cruise-boats-in-han-river-resume-operation-post94736.vnp",
+          "publisher": "Vietnam News Agency",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1298824": {
+      "town": "Yangon",
+      "country": "MM",
+      "readings": [
+        {
+          "place": "Yangon, Myanmar",
+          "vessel": "Myan-Aung",
+          "year": 2013,
+          "title": "What does the shipping report say about the crew?",
+          "summary": "Myan-Aung sank after colliding with the car carrier Malacca Highway on the Yangon River. The trade press reported that all 17 aboard the tanker were safe.",
+          "url": "https://www.seatrade-maritime.com/tankers/myanmar-tanker-sinks-in-car-carrier-collision",
+          "publisher": "Seatrade Maritime News",
+          "scope": "region",
+          "href": "/wrecks/myan-aung-2013-b91c8ac2f71d"
+        }
+      ]
+    },
+    "gn-1819729": {
+      "town": "Hong Kong",
+      "country": "HK",
+      "readings": [
+        {
+          "place": "Hong Kong",
+          "vessel": "Queen Elizabeth",
+          "year": 1972,
+          "title": "What did the planned floating university look like?",
+          "summary": "An archival film traces Queen Elizabeth from its construction on the Clyde to the fire in Hong Kong harbour. It records a plan to turn the liner into a floating university.",
+          "url": "https://movingimage.nls.uk/film/T0419",
+          "publisher": "National Library of Scotland",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1796236": {
+      "town": "Shanghai",
+      "country": "CN",
+      "readings": [
+        {
+          "place": "Shanghai, China",
+          "vessel": "Kiangya",
+          "year": 1948,
+          "title": "How did people without tickets get aboard?",
+          "summary": "Kiangya left Shanghai crowded with refugees. TIME’s report describes people boarding from small boats and estimates how many sailed without tickets.",
+          "url": "https://time.com/archive/6601819/foreign-news-too-many-of-us",
+          "publisher": "TIME",
+          "scope": "region",
+          "href": "/wrecks/kiangya-1948-c93a982db631"
+        }
+      ]
+    },
+    "gn-1797929": {
+      "town": "Qingdao",
+      "country": "CN",
+      "readings": [
+        {
+          "place": "Qingdao, China",
+          "vessel": "A Symphony",
+          "year": 2021,
+          "title": "Who claimed the cargo after the collision?",
+          "summary": "A Symphony collided with another ship in fog off Qingdao. Reuters quoted a Hong Kong company that claimed ownership of the cargo while crews cleaned up the spill.",
+          "url": "https://www.euronews.com/2021/04/29/us-china-oil-spill",
+          "publisher": "Reuters via Euronews",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1678228": {
+      "town": "Keelung",
+      "country": "TW",
+      "readings": [
+        {
+          "place": "Keelung, Taiwan",
+          "vessel": "Taiping",
+          "year": 1949,
+          "title": "How did Keelung remember a voyage that never arrived?",
+          "summary": "Taiping left Shanghai for Keelung and sank after a collision during the crossing. A monument in Keelung has commemorated those who died since 1951.",
+          "url": "https://www.moc.gov.tw/en/News_Content2.aspx?n=501&s=18336",
+          "publisher": "Taiwan Ministry of Culture",
+          "scope": "region",
+          "href": "/wrecks/taiping-1949-159488989d0f"
+        }
+      ]
+    },
+    "gn-1838524": {
+      "town": "Busan",
+      "country": "KR",
+      "readings": [
+        {
+          "place": "Busan, South Korea",
+          "vessel": "Namyeong-ho",
+          "year": 1970,
+          "title": "How did officials check the passenger list?",
+          "summary": "Namyeong-ho sank on the crossing from Jeju to Busan. South Korea’s National Archives compares the original passenger register with the later police count.",
+          "url": "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=006943&pageFlag=&sitePage=1-2-1",
+          "publisher": "National Archives of Korea",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1843564": {
+      "town": "Incheon",
+      "country": "KR",
+      "readings": [
+        {
+          "place": "Incheon, South Korea",
+          "vessel": "Sewol",
+          "year": 2014,
+          "title": "What delayed the ferry’s departure?",
+          "summary": "Incheon was the starting port for Sewol’s overnight trip to Jeju. Fog delayed the sailing, and the ferry sank the following day far from Incheon.",
+          "url": "https://en.yna.co.kr/view/AEN20170324015000315",
+          "publisher": "Yonhap News Agency",
+          "scope": "region",
+          "href": "/wrecks/sewol-2014-85a611ed4094"
+        }
+      ]
+    },
+    "gn-1848354": {
+      "town": "Yokohama",
+      "country": "JP",
+      "readings": [
+        {
+          "place": "Yokohama, Japan",
+          "vessel": "Selma City",
+          "year": 1923,
+          "title": "How many people were aboard besides the crew?",
+          "summary": "The Washington Times reported flooding aboard Selma City after the 1923 earthquake in Yokohama. Its dispatch includes a separate count of people aboard besides the crew.",
+          "url": "https://www.loc.gov/resource/sn84026749/1923-09-03/ed-1?sp=2",
+          "publisher": "Library of Congress, The Washington Times",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-1856177": {
+      "town": "Nagasaki",
+      "country": "JP",
+      "readings": [
+        {
+          "place": "Nagasaki, Japan",
+          "vessel": "Yoshino-Maru",
+          "year": 1902,
+          "title": "Which Glasgow vessel later sailed as Yoshino-Maru?",
+          "summary": "A transport bound for Manila landed the rescued crew of Yoshino-Maru at Nagasaki after a fire at sea. The steamer had worked under another name after its construction in Glasgow.",
+          "url": "https://www.nytimes.com/1902/10/12/archives/vessel-burned-at-sea-steamer-yoshinomaru-destroyed-off-nagasaki-her.html",
+          "publisher": "The New York Times",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2130188": {
+      "town": "Hakodate",
+      "country": "JP",
+      "readings": [
+        {
+          "place": "Hakodate, Japan",
+          "vessel": "Toya Maru",
+          "year": 1954,
+          "title": "Why did investigators compare two different ferries?",
+          "summary": "A typhoon capsized five ferries in Hakodate Harbour in a single night. A later study compared the passenger ferry Toya Maru with the freighter Tokachi Maru.",
+          "url": "https://www.jstage.jst.go.jp/article/jjasnaoe1952/1957/101/1957_101_107/_article",
+          "publisher": "Society of Naval Architects of Japan",
+          "scope": "local",
+          "href": "/wrecks/toya-maru-1954-e1687e6f621e"
+        }
+      ]
+    },
+    "gn-2147714": {
+      "town": "Sydney",
+      "country": "AU",
+      "readings": [
+        {
+          "place": "Sydney, Australia",
+          "vessel": "Greycliffe",
+          "year": 1927,
+          "title": "Who helped rescue 11 people from the ferry?",
+          "summary": "A police launch was out on patrol when the ferry Greycliffe was struck in Sydney Harbour. Its officers entered the water and helped rescue 11 people.",
+          "url": "https://mhnsw.au/stories/general/tragedy-sydney-harbour",
+          "publisher": "Museums of History NSW",
+          "scope": "local",
+          "href": "/wrecks/greycliffe-1927-e753dc6596ea"
+        }
+      ]
+    },
+    "gn-2163355": {
+      "town": "Hobart",
+      "country": "AU",
+      "readings": [
+        {
+          "place": "Hobart, Australia",
+          "vessel": "Lake Illawarra",
+          "year": 1975,
+          "title": "How did residents get across Hobart after the collapse?",
+          "summary": "Lake Illawarra hit the Tasman Bridge and sank. The collapse cut Hobart’s eastern suburbs off from the city across the river.",
+          "url": "https://www.naa.gov.au/blog/divided-city-tasman-bridge-disaster",
+          "publisher": "National Archives of Australia",
+          "scope": "local",
+          "href": "/wrecks/lake-illawarra-1975-7e058990bc47"
+        }
+      ]
+    },
+    "gn-2073124": {
+      "town": "Darwin",
+      "country": "AU",
+      "readings": [
+        {
+          "place": "Darwin, Australia",
+          "vessel": "HMAS Arrow",
+          "year": 1974,
+          "title": "What did the crews remember about the storm?",
+          "summary": "Cyclone Tracy wrecked Arrow in Darwin. The Australian National Maritime Museum records how crews on two other ships experienced the same storm.",
+          "url": "https://www.sea.museum/en/article/50-years-on-remembering-cyclone-tracy",
+          "publisher": "Australian National Maritime Museum",
+          "scope": "local",
+          "href": "/wrecks/arrow-1974-d4f53d229f6c"
+        }
+      ]
+    },
+    "gn-2179537": {
+      "town": "Wellington",
+      "country": "NZ",
+      "readings": [
+        {
+          "place": "Wellington, New Zealand",
+          "vessel": "Wahine",
+          "year": 1968,
+          "title": "What delayed the response at sea and on land?",
+          "summary": "Uncertainty about the ferry Wahine delayed the rescue at Wellington. The harbour master directed the response at sea while blocked roads slowed the police on shore.",
+          "url": "https://nzhistory.govt.nz/culture/responding-to-tragedy/wahine-1968",
+          "publisher": "NZHistory",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-2088122": {
+      "town": "Port Moresby",
+      "country": "PG",
+      "readings": [
+        {
+          "place": "Port Moresby, Papua New Guinea",
+          "vessel": "Macdhui",
+          "year": 1942,
+          "title": "What does the survivors’ photograph tell us?",
+          "summary": "The Australian War Memorial holds a photograph of Macdhui survivors after the ship sank at Port Moresby. Its caption records what the sailors saved and what they wanted to do next.",
+          "url": "https://www.awm.gov.au/collection/C32488",
+          "publisher": "Australian War Memorial",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-4035413": {
+      "town": "Apia",
+      "country": "WS",
+      "readings": [
+        {
+          "place": "Apia, Samoa",
+          "vessel": "USS Trenton",
+          "year": 1889,
+          "title": "Which ship left Apia to ride out the cyclone?",
+          "summary": "Trenton’s crew cheered as Calliope fought its way out of Apia harbour during a cyclone. When Calliope returned, only one of the seven naval ships had stayed afloat.",
+          "url": "https://teara.govt.nz/en/1966/ships-famous/page-8",
+          "publisher": "Te Ara, the Encyclopedia of New Zealand",
+          "scope": "local",
+          "href": "/wrecks/trenton-1889-6f587d49186d"
+        }
+      ]
+    },
+    "gn-1056899": {
+      "town": "Sambava",
+      "country": "MG",
+      "readings": [
+        {
+          "place": "Sambava, MG",
+          "vessel": "Bemarivo passenger canoe",
+          "year": 2024,
+          "title": "Why did the crossing seem safe at first?",
+          "summary": "A passenger canoe capsized on the Bemarivo in the Sambava district. Survivors recalled calm water at the start and a strong current as the canoe approached its destination.",
+          "url": "https://www.lexpress.mg/2024/07/sambava-deux-morts-et-un-disparu-dans.html",
+          "publisher": "L’Express de Madagascar",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-1061335": {
+      "town": "Mananjary",
+      "country": "MG",
+      "readings": [
+        {
+          "place": "Mananjary, MG",
+          "vessel": "Imerina",
+          "year": 1932,
+          "title": "When did Imerina join the coastal service?",
+          "summary": "Imerina struck a reef at Manakara, south of Mananjary on Madagascar’s east coast. The shipping line had bought the vessel from a German company years earlier.",
+          "url": "https://www.lexpress.mg/2025/07/les-malheurs-des-messageries-maritimes.html",
+          "publisher": "L’Express de Madagascar",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-374290": {
+      "town": "Hala'ib",
+      "country": "EG",
+      "readings": [
+        {
+          "place": "Hala'ib, EG",
+          "vessel": "Red Sea fishing boat",
+          "year": 2020,
+          "title": "What kept the fishermen from reporting they were safe?",
+          "summary": "Four fishermen survived a wreck in the Red Sea. They spent almost a week on an island near Shalateen, north of Hala’ib, with no phone signal to call for help.",
+          "url": "https://egyptianstreets.com/2020/01/14/4-egyptian-fishermen-rescued-after-being-lost-at-sea-for-a-week/",
+          "publisher": "Egyptian Streets",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2504581": {
+      "town": "Beni Saf",
+      "country": "DZ",
+      "readings": [
+        {
+          "place": "Beni Saf, DZ",
+          "vessel": "Fishing boat off Beni Saf",
+          "year": 2025,
+          "title": "Who answered the distress call from the fishing boat?",
+          "summary": "Rescuers brought six fishermen back to Beni Saf after a distress call. The newspaper records what the divers did before they could tow the boat.",
+          "url": "https://ouest-tribune.dz/ain-temouchent-six-pecheurs-sauves-suite-au-naufrage-de-leur-embarcation/",
+          "publisher": "Ouest Tribune",
+          "scope": "local"
+        }
+      ]
+    },
+    "gn-877747": {
+      "town": "Mtwara",
+      "country": "TZ",
+      "readings": [
+        {
+          "place": "Mtwara, TZ",
+          "vessel": "Msimbati fishing boats",
+          "year": 2004,
+          "title": "What did the fishermen see as the sea withdrew?",
+          "summary": "The 2004 tsunami cost the village of Msimbati, on the wider Mtwara coast, 15 boats. Five years later, local fishermen described the changes they saw in the water.",
+          "url": "https://reliefweb.int/report/united-republic-tanzania/after-tsunami-number-one-risk-reduction-and-seamanship-tanzanias",
+          "publisher": "International Federation of Red Cross and Red Crescent Societies",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-8521418": {
+      "town": "Espargos",
+      "country": "CV",
+      "readings": [
+        {
+          "place": "Espargos, CV",
+          "vessel": "Nhô Padre Benjamim",
+          "year": 2025,
+          "title": "Which cargo was hardest to move after the sinking?",
+          "summary": "The freighter served Sal, home to Espargos. Its sinking off another island, São Nicolau, left shipping companies short of ways to move heavy equipment between islands.",
+          "url": "https://expressodasilhas.cv/pais/2025/04/19/afundamento-de-nho-padre-benjamim-causa-constrangimentos-em-varios-sectores/96621",
+          "publisher": "Expresso das Ilhas",
+          "scope": "region"
+        }
+      ]
+    },
+    "gn-2229761": {
+      "town": "Kribi",
+      "country": "CM",
+      "readings": [
+        {
+          "place": "Kribi, CM",
+          "vessel": "Oron–Port Gentil passenger boat",
+          "year": 2006,
+          "title": "Why was it hard to count the passengers?",
+          "summary": "A wooden passenger boat sank off Kribi on its way from Nigeria to Gabon. The local Red Cross coordinator described how survivors’ accounts differed from the official passenger count.",
+          "url": "https://www.aljazeera.com/news/2006/3/23/127-feared-dead-as-african-ferry-sinks",
+          "publisher": "Reuters via Al Jazeera",
+          "scope": "local"
+        }
+      ]
+    }
+  },
+  "questions": {
+    "mary-jane-1863-cb80b2d71f92": {
+      "question": "What can we learn about Mary Jane’s cargo?",
+      "summary": "Mary Jane’s crew ran the schooner ashore near Clearwater. The U.S. Naval Institute says a prize crew brought what little they salvaged to Key West. Could an inventory from 1863 identify the cargo?",
+      "publisher": "U.S. Naval Institute",
+      "url": "https://www.usni.org/magazines/naval-history/2003/february/action-florida-coast"
+    },
+    "r-12-1943-6b33885ab545": {
+      "question": "What could the five survivors tell the inquiry?",
+      "summary": "R-12 sank on 12 June 1943. All five survivors had been on the bridge. The United States Navy Memorial summarizes the inquiry. Which details could the survivors have seen or heard?",
+      "publisher": "United States Navy Memorial",
+      "url": "https://navylog.navymemorial.org/r-12"
+    },
+    "arcadian-1918-66c28d498483": {
+      "question": "Which year do the records give for Arcadian’s loss?",
+      "summary": "The catalog lists 1918. Imperial War Museums gives 15 April 1917 and names the two ports on Arcadian’s voyage. Could a contemporary casualty list help establish whether both records describe the same ship?",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/collections/item/object/30018111"
+    }
+  }
+}
