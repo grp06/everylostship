@@ -111,7 +111,28 @@ async function test() {
     await text('Your findings')
     await btn('Sign out')
     console.log('PASS home, study, map handoff, scoped prompt, revocation and logbook from home')
+    // A slow chart must not hold up the research panel or fetch the global indexes.
+    const geo = []
+    const onRequest = (r) => {
+      if (r.url().endsWith('.gz')) geo.push(new URL(r.url()).pathname)
+    }
+    page.on('request', onRequest)
+    const hold = Promise.withResolvers()
+    await page.route('**/atlas/charts/*.gz', async (route) => {
+      await hold.promise
+      await route.continue()
+    }, { times: 1 })
     const first = await change(() => page.goto(base + '/atlas.html'))
+    try {
+      await loc('#content .item').first().click({ trial: true })
+      assert(await loc('#splash').isVisible())
+    } finally {
+      hold.resolve()
+    }
+    await loc('#splash').waitFor({ state: 'detached' })
+    page.off('request', onRequest)
+    assert.equal(geo.length, 1)
+    assert.match(geo[0], /^\/atlas\/charts\/\d+\.gz$/)
     assert.equal(first.totalRecords, 5)
     assert.equal(await loc('#content .item svg').count(), 5)
     await click('#content .item')

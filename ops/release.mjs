@@ -1,3 +1,4 @@
+import { prepareCharts } from './charts.mjs'
 import { prepareGuide } from './guide.mjs'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -47,6 +48,7 @@ function build() {
       hash.update(name).update(bytes)
     }
   }
+  prepareCharts(dest, used, hash)
   prepareGuide(dir, dest, used, hash)
   for (const file of fs.readdirSync(dest, { recursive: true }))
     if (!fs.statSync(dest + file).isDirectory())

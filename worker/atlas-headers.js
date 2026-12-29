@@ -1,5 +1,11 @@
 // Only the transient sign-in frame loads Google's identity script.
 export function atlasHeaders(path) {
+  // Only public artwork, map library and static geographic data can bypass revalidation.
+  if (
+    /^\/atlas\/(?:charts\/\d+|coast\.bin|places)\.gz$/.test(path) ||
+    /^\/atlas\/(?:[a-z0-9]+\.(?:webp|ttf)|maplibre\.(?:js|css))$/.test(path)
+  )
+    return { 'Cache-Control': 'public, max-age=86400, no-transform' }
   const login = path === '/atlas/login.html' || path === '/atlas/login'
   if (!login && path !== '/atlas.html' && path !== '/atlas') return {}
   const base = "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; "

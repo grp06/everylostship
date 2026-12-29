@@ -80,7 +80,7 @@ let map,
 const canvas = by('paint'),
   boat = by('boat')
 const surface = canvas.getContext('bitmaprenderer')
-const painter = new Worker('/atlas/renderer.js')
+const painter = new Worker('/atlas/renderer.js', { type: 'module' })
 let ready = false,
   busy,
   queued,
@@ -116,6 +116,7 @@ painter.onmessage = ({ data }) => {
   }
   const job = busy
   busy = null
+  if (data.cancelled) return pump()
   if (job.generation === generation && (!queued || job.fast || !chart)) {
     chart = { ...job, ship: data.spread }
     boat.hidden = !data.spread
@@ -125,11 +126,7 @@ painter.onmessage = ({ data }) => {
     surface.transferFromImageBitmap(data.bitmap)
     canvas.hidden = false
     alignCamera()
-    if (by('splash')) {
-      by('splash').remove()
-      if ('requestIdleCallback' in window) requestIdleCallback(startFinder, { timeout: 1200 })
-      else setTimeout(startFinder, 300)
-    }
+    by('splash')?.remove()
   } else data.bitmap.close()
   if (!queued) canvas.dataset.pending = 'false'
   pump()
@@ -169,6 +166,7 @@ function render(fast = false) {
     dpr: devicePixelRatio || 1,
     fast,
   }
+  if (busy && !fast) painter.postMessage({ cancel: true })
   canvas.dataset.pending = 'true'
   pump()
 }
@@ -317,6 +315,7 @@ function showMatches(results) {
   if (!results.length) list.innerHTML = '<p>No match. Try a nearby town.</p>'
 }
 function openPicker() {
+  startFinder()
   by('picker').hidden = false
   by('where').setAttribute('aria-expanded', 'true')
   by('q').value = ''
@@ -406,6 +405,7 @@ async function init() {
   by('home').onclick = survey.fit
   by('info').onclick = () => $('dialog').showModal()
   by('close').onclick = () => $('dialog').close()
+  by('where').addEventListener('pointerenter', startFinder, { once: true })
   by('where').onclick = () => (by('picker').hidden ? openPicker() : closePicker())
   by('q').oninput = suggest
   by('q').onkeydown = (e) => {
@@ -433,5 +433,9 @@ async function init() {
   })
   survey.init()
   if (!survey.restore()) choose(0)
+  // The research panel can be used while the first chart is painting.
+  by('stage').append(by('splash'))
 }
-init().catch(fail)
+// Start the painter while the map library downloads. Bind the controls
+// once the library and the research panel scripts have run.
+document.addEventListener('DOMContentLoaded', () => init().catch(fail))

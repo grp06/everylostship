@@ -35,6 +35,7 @@ async function main() {
             { type: 'text/javascript' },
           ),
         ),
+        { type: 'module' },
       )
       window.result = () =>
         new Promise((resolve, reject) => {

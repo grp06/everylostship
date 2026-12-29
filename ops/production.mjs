@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
+import { prepareCharts } from './charts.mjs'
 import { prepareGuide } from './guide.mjs'
 
 process.umask(0o077)
@@ -32,5 +33,6 @@ for (const path of [...paths, 'ops/assets/ops.html', 'ops/assets/ops.js', 'ops/a
   fs.writeFileSync(dest + name, bytes)
   hash.update(name).update(bytes)
 }
+prepareCharts(dest, used, hash)
 prepareGuide(dir, dest, used, hash)
 console.log('Production assets checked', used.size, hash.digest('hex'))

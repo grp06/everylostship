@@ -49,6 +49,14 @@ test('Public site serves the atlas and denies raw shards, private assets and sta
   assert.equal(await status('/', { ...e, STAGING_HOST: 'private' }), 503)
   assert.equal(await status('/', { ...e, DOCUMENT_INDEX: undefined }), 503)
 })
+test('Atlas data can be reused without caching the atlas page or login frame', async () => {
+  const env = production()
+  const cache = async (path) => (await app.fetch(request(path), env)).headers.get('cache-control')
+  for (const path of ['/atlas/charts/424.gz', '/atlas/land.webp', '/atlas/maplibre.js'])
+    assert.match(await cache(path), /public, max-age=86400/)
+  for (const path of ['/atlas.html', '/atlas/login.html']) assert.match(await cache(path), /no-store/)
+  assert.match(await cache('/atlas/renderer.js'), /no-cache/)
+})
 test('Prevent provider HTML injection without weakening sign-in or public page policies', async () => {
   const e = production()
   e.ASSETS.fetch = () => new Response('<html></html>', { headers: { 'content-type': 'text/html' } })

@@ -4,6 +4,8 @@ import { readFileSync, existsSync } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { chartBuilder } from '../ops/charts.mjs'
+import { grid } from '../public/atlas/coast.js'
 import { atlasHeaders } from '../worker/atlas-headers.js'
 import { openIndex } from '../research/documents/local.js'
 import worker from '../worker/index.js'
@@ -69,6 +71,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (map) CATALOG.db.prepare('ATTACH DATABASE ? AS mapping').run(map)
   const world = process.env.WORLD_FILE || (existsSync('World.sqlite') && 'World.sqlite')
   if (world) CATALOG.db.prepare('ATTACH DATABASE ? AS world').run(world)
+  let buildChart
   createServer(async (req, res) => {
     const port = Number(process.env.PORT) || 4173
     if (!['localhost:' + port, '127.0.0.1:' + port].includes(req.headers.host)) {
@@ -129,6 +132,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const path = url.pathname === '/' ? '/index.html' : url.pathname
     try {
       if (!/^\/[a-z0-9_/.-]+$/i.test(path) || path.includes('..')) throw Error()
+      const chart = path.match(/^\/atlas\/charts\/(\d+)\.gz$/)
+      if (chart && Number(chart[1]) < grid * grid) {
+        buildChart ??= chartBuilder()
+        res.writeHead(200, { 'Content-Type': 'application/gzip', 'Cache-Control': 'private, max-age=3600' })
+        res.end(buildChart(Number(chart[1])))
+        return
+      }
       if (path.startsWith('/atlas/') && /\.(webp|gz|ttf|js|css)$/.test(path)) {
         const meta = await stat('public' + path)
         const tag = `W/"${meta.size}-${meta.mtimeMs}"`

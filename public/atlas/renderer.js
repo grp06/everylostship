@@ -1,8 +1,7 @@
-'use strict'
+import { S, indexCoast, regionFor } from '/atlas/coast.js'
 // Static shoreline, textures, place labels and chart decoration live here.
 // Never send the geographic index or a pixel array to the UI thread.
-const DEG = Math.PI / 180,
-  S = 8388608
+const DEG = Math.PI / 180
 let ringIndex, towns, sheet, sea, swatch, dot, ink, chart, vessel, spot, view
 const canvas = new OffscreenCanvas(1, 1)
 const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true })
@@ -21,23 +20,10 @@ async function init() {
   const font = new FontFace('Atlas', 'url(/atlas/f4.ttf)', { weight: '600' })
   self.fonts.add(font)
   const textures = Promise.all(['land', 'ocean', 'dots', 'ink', 'trees'].map(bitmap))
-  await Promise.all([
-    unpack('shore').then((raw) => (ringIndex = indexCoast(raw))),
-    unpack('places').then((raw) => {
-      towns = JSON.parse(new TextDecoder().decode(raw))
-      for (const t of towns) {
-        if (t[5] < 280000) break
-        const m = mercator([t[3], t[4]])
-        t.push(m.x, m.y)
-      }
-    }),
-    font.load(),
-    textures,
-  ])
+  await Promise.all([font.load(), textures])
   const [land, ocean, dots, inked, trees] = await textures
   sheet = trees
   ;[swatch, sea, dot, ink] = [land, ocean, dots, inked].map(readTexture)
-  self.postMessage({ ready: true })
 }
 function hash(a, b) {
   let n = Math.imul(a, 1597334677) ^ Math.imul(b, 3812015801)
@@ -45,8 +31,8 @@ function hash(a, b) {
   n = Math.imul(n ^ (n >>> 13), 3266489917)
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296
 }
-async function unpack(name) {
-  const file = await fetch('/atlas/' + (name === 'shore' ? 'coast.bin.gz' : 'places.gz'))
+async function unpack(name, signal) {
+  const file = await fetch('/atlas/' + name + '.gz', { signal })
   if (!file.ok) throw Error('Map data unavailable')
   const raw = await file.arrayBuffer()
   if (new Uint8Array(raw)[0] !== 31) return new Uint8Array(raw)
@@ -54,60 +40,40 @@ async function unpack(name) {
     await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
   )
 }
-function indexCoast(bytes) {
-  const xs = new Int32Array(Math.floor(bytes.length / 2)),
-    ys = new Int32Array(xs.length),
-    groups = [],
-    rings = []
-  let n = 0,
-    i = 0
-  function get() {
-    let v = 0,
-      k = 0,
-      c
-    do {
-      c = bytes[i++]
-      v |= (c & 127) << k
-      k += 7
-    } while (c > 127)
-    return (v >>> 1) ^ -(v & 1)
-  }
-  while (i < bytes.length) {
-    let count = get(),
-      end = n + count,
-      x = 0,
-      y = 0,
-      L = Infinity,
-      T = Infinity,
-      R = -Infinity,
-      B = -Infinity,
-      first = groups.length
-    while (n < end) {
-      let stop = Math.min(end, n + 64),
-        l = Infinity,
-        t = Infinity,
-        r = -Infinity,
-        b = -Infinity
-      for (; n < stop; n++) {
-        x += get()
-        y += get()
-        xs[n] = x
-        ys[n] = y
-        l = Math.min(l, x)
-        r = Math.max(r, x)
-        b = Math.max(b, y)
-        t = Math.min(t, y)
-      }
-      groups.push(l, t, r, b, n)
-      L = Math.min(L, l)
-      R = Math.max(R, r)
-      T = Math.min(T, t)
-      B = Math.max(B, b)
+// Cache a few recent regions. Once the full index is needed, it covers every view.
+const regions = new Map()
+async function geography(id, signal) {
+  if (regions.has(null)) return regions.get(null)
+  if (regions.has(id)) return regions.get(id)
+  let coast, labels
+  if (id !== null) {
+    try {
+      const data = await unpack('charts/' + id, signal)
+      const split = data.indexOf(10)
+      if (split < 0) throw Error('Incomplete chart')
+      labels = data.subarray(0, split)
+      coast = data.subarray(split + 1)
+    } catch (error) {
+      if (signal.aborted) throw error
+      // Older static hosts can still serve the original worldwide files.
+      return geography(null, signal)
     }
-    rings.push(L, T, R, B, first, groups.length)
+  } else {
+    ;[coast, labels] = await Promise.all([unpack('coast.bin', signal), unpack('places', signal)])
+    regions.clear()
   }
-  return { xs, ys, groups: new Int32Array(groups), rings: new Int32Array(rings) }
+  const towns = JSON.parse(new TextDecoder().decode(labels))
+  for (const t of towns) {
+    if (t[5] < 280000) break
+    const m = mercator([t[3], t[4]])
+    t.push(m.x, m.y)
+  }
+  const region = { towns, ringIndex: indexCoast(coast) }
+  if (regions.size >= 4) regions.delete(regions.keys().next().value)
+  regions.set(id, region)
+  return region
 }
+
 // Reject whole rings and skip offscreen runs, retaining winding around the viewport.
 
 function trim(points, axis, sign, limit) {
@@ -577,11 +543,22 @@ function drawLabels(z, pad, ox, oy, W) {
   }
 }
 
-self.onmessage = ({ data }) => {
+const texturesReady = init()
+let loading
+self.onmessage = async ({ data }) => {
+  if (data.cancel) {
+    loading?.abort()
+    return
+  }
+  loading = new AbortController()
   try {
+    const [region] = await Promise.all([geography(regionFor(data), loading.signal), texturesReady])
+    ;({ towns, ringIndex } = region)
     render(data)
   } catch (e) {
-    self.postMessage({ error: e.message })
+    self.postMessage(loading.signal.aborted ? { cancelled: true } : { error: e.message })
+  } finally {
+    loading = null
   }
 }
-init().catch((e) => self.postMessage({ error: e.message }))
+self.postMessage({ ready: true })
