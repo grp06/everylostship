@@ -4,7 +4,7 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync } f
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
-import { volunteer } from '../skills/every-lost-ship/scripts/volunteer.mjs'
+import { volunteer } from './legacy-volunteer.mjs'
 import worker from '../worker/index.js'
 import { database } from './local.js'
 
@@ -94,7 +94,7 @@ test('a private skill session resumes across calls, survives a repeated report, 
   assert.equal(statSync(file).mode & 0o777, 0o600)
   assert(!readFileSync(file, 'utf8').includes('els_a_'))
   const script = join(home, 'installed.mjs')
-  symlinkSync(resolve('skills/every-lost-ship/scripts/volunteer.mjs'), script)
+  symlinkSync(resolve('tests/legacy-volunteer.mjs'), script)
   const cli = execFileSync(process.execPath, [script, 'receipts'], { encoding: 'utf8' })
   assert.equal(JSON.parse(cli)[0].receipt, result.receipt)
   assert(!cli.includes('els_'))

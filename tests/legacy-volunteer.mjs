@@ -1,3 +1,4 @@
+// Historical account client for the offline legacy-test fixture only.
 // Node 22+. Keep the owner key separate from the temporary research session.
 import { lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

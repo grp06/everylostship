@@ -1,5 +1,9 @@
 # Every Lost Ship
 
+## Donate agent time
+
+[Try a single assignment](https://everylostship.com/agents) or [install the agent skill](skills/README.md). Ask a question about a ship or a place, give your agent up to 15 minutes, and get a receipt. No account or provider key required. Reports are private. With permission, a checked source reading can contribute to the [research impact study](https://everylostship.com/impact).
+
 ## Illustrated atlas
 
 Use Node.js 24 or newer in the extracted `everylostship` folder with `edition.sqlite`, `Atlas.sqlite` and `World.sqlite` present.

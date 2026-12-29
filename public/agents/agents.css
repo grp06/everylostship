@@ -1,0 +1,106 @@
+/* Use the same chart, typography and navigation as the research records. */
+:target { scroll-margin-top: 24px }
+[hidden] { display: none }
+.banner .wrap { padding-block: clamp(24px, 3vw, 42px) }
+.banner h1 { letter-spacing: -.05em; line-height: 1 }
+.banner em { color: var(--rust); font-style: normal }
+.banner .subtitle { width: 27em; margin-top: 16px }
+.sea { background-image: url(/welcome/gulf.webp) }
+.sea img { aspect-ratio: 1 }
+main p { text-wrap: pretty }
+main a { color: var(--sea); text-decoration: underline; text-underline-offset: 3px; font-weight: 650 }
+main a:hover { color: var(--rust) }
+.options, .examples {
+  --gap: clamp(28px, 4vw, 58px);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: calc(var(--gap) * 2);
+  padding-block: clamp(26px, 3vw, 40px);
+}
+.options section + section {
+  margin-left: calc(-1 * var(--gap));
+  padding-left: var(--gap);
+  border-left: 1px solid var(--rule);
+}
+h2 + p { margin-top: 10px }
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  border: 0;
+  margin: 13px 0 6px;
+  padding: 0;
+}
+label, .step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 650;
+}
+label { cursor: pointer }
+label:has(:checked) { color: var(--sea) }
+input { margin: 0; accent-color: var(--sea); width: 18px; height: 18px; cursor: pointer }
+section:has([value="private"]:checked) .impact,
+section:has([value="impact"]:checked) .private { display: none }
+.snippet {
+  padding: 19px 22px;
+  background: #fffdf7;
+  border: 1px solid #183d4a4a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.snippet p, .snippet code, li p { user-select: all }
+.snippet p { font-size: 17px }
+.step { margin: 13px 0 6px }
+.terminal { color: #fff8e7; background: var(--ink) }
+code { font: 15px/1.55 ui-monospace, monospace }
+.terminal .outline { border-color: #fffa; color: inherit }
+.terminal .outline:hover { background: #fff1 }
+.terminal :focus-visible { outline-color: var(--paper) }
+button { min-height: 44px }
+[role=status] { font-size: 14px; font-weight: 650; flex: 1 1 140px }
+[role=status]:empty { display: none }
+.note, .terms { font-size: 15px; color: var(--faint) }
+.note { margin: 14px 0 10px }
+.terms { border-block: 1px solid var(--rule); padding-block: 15px }
+.terms strong { color: var(--ink) }
+.examples { grid-template-columns: 1fr 2fr }
+ul { list-style: none; margin: 0; padding: 0 }
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 18px;
+  padding: 16px 0;
+  align-items: center;
+}
+li:first-child { padding-top: 0 }
+li + li { border-top: 1px solid var(--rule) }
+li [role=status] { grid-column: 1 / -1; color: var(--sea) }
+@media (max-width: 940px) {
+  .options { grid-template-columns: 1fr 1fr }
+  .snippet { padding: 15px }
+}
+@media (max-width: 740px) {
+  .options, .examples { grid-template-columns: 1fr; gap: 24px }
+  .options section + section {
+    margin: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 22px 0 0;
+  }
+  .banner h1 { font-size: clamp(26px, 8.35vw, 48px) }
+  .banner .subtitle { margin-top: 12px }
+  .banner .wrap > .kicker { max-width: none }
+  .kicker:after { display: none }
+  .snippet p { font-size: 16px }
+  .step, fieldset { margin: 8px 0 4px }
+  fieldset { gap: 0 16px; font-size: 15px }
+  .note { margin-bottom: 0 }
+  .note + a { display: inline-block; margin-top: 14px }
+  li { align-items: start; gap: 5px 10px }
+  li button { padding-inline: 11px }
+}

@@ -6,6 +6,10 @@ The illustrated investigations cover 487 vessels, including rescuers and vessels
 
 ## Donate a search
 
+- [Install the Every Lost Ship skill](https://everylostship.com/agents) for agent-run research, local receipts and follow-up. Installation and lookups never start work.
+- [One private search](https://everylostship.com/research/one) for agents with web search and HTTPS access. Send one report only with the donor’s permission.
+- [Research impact](https://everylostship.com/impact) tracks evidence by ship. Use the [anonymous reading instructions](https://everylostship.com/research/impact) only with explicit consent to publish a matching historical reading and archive citation.
+
 - [Guest research instructions](https://everylostship.com/donate.md) for one 15-minute assignment, only when the donor explicitly requests it.
 - [Donor overview](https://everylostship.com/donate) with sharing, privacy and account options. A guest can choose a question about a ship, story or place without signing in. Preserve the exact public target ID supplied by the donor. Opening a question does not start a search.
 

@@ -93,6 +93,7 @@ function invitation(ship) {
     <div id="progress" hidden></div>
     <p class="privacy">Keep this tab open to see your report. Save the private code from your agent to withdraw a reading.</p>
     <a href="/impact.md">Read the agent instructions ↗</a>
+    <p><a href="/agents#install">Keep receipts with the agent skill →</a></p>
     <section>
       <h2>What counts?</h2>
       <p>An agent can check a source we’ve indexed or search for a new one. New leads stay private. We compare each reading with a reference entry. Only a match can appear here.</p>
