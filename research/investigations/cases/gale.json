@@ -1,0 +1,289 @@
+{
+  "id": "gale",
+  "title": "The gale that crossed midnight",
+  "topic": "The November 1890 gale and the Holy Island rescue",
+  "answer": {
+    "question": "Why do records of the Holy Island wreck give two dates?",
+    "text": "Lloyd’s records Flora Ross ashore on 6 November 1890. The lifeboat journal dates the rescue of five men from Flower of Ross to 1 am on 7 November. The cargo and route match, but the ship’s identity is still uncertain.",
+    "refs": [
+      "return",
+      "feb",
+      "may"
+    ]
+  },
+  "date": "6–8 November 1890",
+  "region": "British Isles",
+  "intro": "Fourteen ships share one date in the catalog, 7 November 1890. By the time that day began, a ship was already ashore. When it ended, two men were still clinging to a single spike on a piece of deck.",
+  "sources": [
+    {
+      "id": "return",
+      "title": "Returns of vessels lost or condemned, October–December 1890",
+      "publisher": "Lloyd’s Register of British and Foreign Shipping",
+      "url": "https://archive.org/download/HECCR1890/1890.pdf#page=21",
+      "note": "The quarterly return lists Roldal on printed page 7, Flora Ross on 11 and the other sailing ship losses on 10–14."
+    },
+    {
+      "id": "feb",
+      "title": "The Life-Boat, February 1891",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnliarchive.blob.core.windows.net/media/1151/0159.pdf#page=12",
+      "note": "Compare the accounts on pages 452 and 454–455 with the awards on page 459 and the service times on pages 462–463."
+    },
+    {
+      "id": "may",
+      "title": "The Life-Boat, May 1891",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnliarchive.blob.core.windows.net/media/1152/0160.pdf#page=39",
+      "note": "Pages 503–506 and 515 give rescue and award details, repeating some of the February accounts."
+    },
+    {
+      "id": "mersey",
+      "title": "Storm of 7 November 1890",
+      "publisher": "University of Liverpool, maritime history collection",
+      "url": "https://www.liverpool.ac.uk/~cmi/books/miscWr/storm1890.html",
+      "note": "Look under James Stonard for two survivors’ accounts from the Northern Whig of 15 and 20 November, transcribed alongside lifeboat notes."
+    },
+    {
+      "id": "register",
+      "title": "Universal Register, sailing vessels, 1889–90",
+      "publisher": "Lloyd’s Register, Heritage & Education Centre",
+      "url": "https://archive.org/details/HECROS1890/page/n506/mode/1up",
+      "note": "Three consecutive entries, O 63–65 on scan 506, list Ocean Queens registered in Plymouth, Jersey and Padstow."
+    },
+    {
+      "id": "navy",
+      "title": "Mercantile Navy List, 1890",
+      "publisher": "Board of Trade, via the Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/viewimages?regtype=MNL&year=1890&name=FLORA%20ROSS&steamsail=Sail&page=394",
+      "note": "Page 394 gives Flora Ross’s official number, registered tonnage, place of construction and owner."
+    },
+    {
+      "id": "ross",
+      "title": "Flora Ross, official number 56445",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/56445",
+      "note": "The index gives 7 November as the loss date in the 1891 Mercantile Navy List closures."
+    },
+    {
+      "id": "ocean",
+      "title": "Ocean Queen, official number 19760",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/19760",
+      "note": "The Padstow entry gives 121 tons and links to the 1890 list of sailing vessels."
+    },
+    {
+      "id": "light",
+      "title": "Golden Light, official number 47287",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/47287",
+      "note": "The Penzance schooner appears in the 1890 and 1900 lists and in later Cornwall crew list holdings."
+    },
+    {
+      "id": "clark",
+      "title": "John Clark, official number 63965",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/63965",
+      "note": "This Fowey schooner appears in the 1890 and 1900 lists with crew records in Cornwall."
+    },
+    {
+      "id": "elgin",
+      "title": "Elgin, official number 51989",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/51989",
+      "note": "The index connects a Nova Scotia entry of 299 tons with a later Dublin registry under one number."
+    },
+    {
+      "id": "salt",
+      "title": "Ebenezer, official number 28403",
+      "publisher": "Crew List Index Project",
+      "url": "https://www.crewlist.org.uk/data/vesselsnum/28403",
+      "note": "The Runcorn schooner has crew list holdings in Cheshire through 1890."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "6 Nov · Morning",
+      "title": "The wind returns",
+      "text": "For days ships had waited for wind in the Dee estuary. A breeze finally took about forty of them out to sea on Thursday, according to the Flint Observer. Among the departures was a three-masted schooner carrying bricks and tiles for Belfast.",
+      "refs": ["mersey", "return"],
+      "ships": ["Bridgit Annie"]
+    },
+    {
+      "when": "6 Nov · Night",
+      "title": "A barrel burns in the dark",
+      "text": "On Holy Island someone spotted a burning tar barrel through the sleet. Rockets woke the village. The lifeboat Grace Darling could make no headway against the gale, so her crew crossed the harbour to try a second boat. Fishermen waded in up to their shoulders to help launch her.",
+      "refs": ["feb", "may"],
+      "ships": ["Flora Ross"]
+    },
+    {
+      "when": "7 Nov · 1–3 am",
+      "title": "A steamer breaks free",
+      "text": "The lifeboat table puts the Holy Island service at 1 am. At 2.20 the Gorleston crew set out for a steamer. Once her twelve men were safe, two lifeboats waited to see if Roldal would float free. She did, then drifted aground again.",
+      "refs": ["feb"],
+      "ships": ["Flora Ross", "Roldal"]
+    },
+    {
+      "when": "7 Nov · Morning",
+      "title": "A rope between boats",
+      "text": "At Fleetwood a tug took a lifeboat out before spectators could see the ship in trouble. Labora’s crew threw over a buoy with a rope attached. For more than two hours the rescuers hauled men through the water. The captain came last.",
+      "refs": ["feb", "may"],
+      "ships": ["Labora"]
+    },
+    {
+      "when": "7 Nov · 3 pm",
+      "title": "The same crew goes back",
+      "text": "The Fleetwood men put on their lifebelts again. This time they took the Edith out to New Brunswick. The barque’s fallen masts and rigging swung against her side. The rescuers had to dodge the wreckage and get close enough for eleven men to jump.",
+      "refs": ["feb", "may"],
+      "ships": ["New Brunswick"]
+    },
+    {
+      "when": "8 Nov · Morning",
+      "title": "A second midnight passes",
+      "text": "At 2.30 am five men from Golden Light reached shore. By 5.25 the four from Ebenezer had landed too. Out in the Irish Sea, George and Robert Taylor had spent the night together on what remained of James Stonard’s deck. A lifeboat reached them that morning.",
+      "refs": ["may", "mersey"],
+      "ships": ["Golden Light", "Ebenezer", "James Stonard"]
+    }
+  ],
+  "comparison": {
+    "title": "Was Flower of Ross really Flora Ross?",
+    "left": {
+      "label": "6 November · The stranding",
+      "text": "Lloyd’s lists Flora Ross, 134 net tons, stranded on Holy Island on the sixth. The voyage was London to Leith. The cargo column contains two telling words, whiting and cement.",
+      "refs": ["return"]
+    },
+    "right": {
+      "label": "7 November · The rescue",
+      "text": "The lifeboat journal names Flower of Ross, carrying cement and whiting from London to Leith. Its story starts on the night of the sixth. The table puts the service at 1 am on the seventh.",
+      "refs": ["feb", "may"]
+    },
+    "conclusion": "The route, cargo and timing make a strong case for one ship. A rescue after midnight would explain the two dates. The lifeboat journal gives no official number, so the name still needs a check against the crew list."
+  },
+  "ships": [
+    {
+      "name": "Flora Ross",
+      "slug": "flora-ross-1890-af74da533bea",
+      "area": "North Sea",
+      "role": "Two names for one voyage",
+      "story": "The Mercantile Navy List gives Flora Ross the number 56445. Built at Inverkeithing in 1867, she was registered at Borrowstounness. The Crew List Index Project dates her loss to 7 November. The Holy Island lifeboat Bombay took five men off a vessel with the same cargo and a slightly different name.",
+      "question": "Do the names in the final crew agreement for 56445 match the five men in the Holy Island station records?",
+      "refs": ["navy", "ross", "return", "feb"]
+    },
+    {
+      "name": "Roldal",
+      "slug": "roldal-1890-f789f3fb0baa",
+      "area": "North Sea",
+      "role": "A second grounding",
+      "story": "The Norwegian steamer was carrying coal for Gravelines. By the time the lifeboat Mark Lane arrived, the rescuers reckoned there were eight feet of water in her hold. The casualty return gives Methil as the departure port. The catalog gives Grangemouth.",
+      "question": "Which port issued Roldal’s last outward clearance, and where did she load the coal?",
+      "refs": ["return", "feb"]
+    },
+    {
+      "name": "Labora",
+      "slug": "labora-1890-744626008e31",
+      "area": "Irish Sea",
+      "role": "Thirteen men on a line",
+      "story": "Labora had crossed from Jamaica with logwood for Fleetwood. Hundreds of people gathered on the beach to cheer the thirteen men ashore. Lloyd’s calls the Norwegian barque a wreck. Neither account dates the sinking described in the catalog.",
+      "question": "What did the Fleetwood harbour master record about the hull after the crew came ashore?",
+      "refs": ["return", "feb"]
+    },
+    {
+      "name": "New Brunswick",
+      "slug": "new-brunswick-1890-9f959aa427d5",
+      "area": "Irish Sea",
+      "role": "A hull brought back",
+      "story": "New Brunswick carried sawn timber from Dalhousie for Glasson Dock. All eleven men reached Fleetwood exhausted. The 480-ton Norwegian barque came off the ground too, only to be condemned. Lloyd’s compresses that whole sequence into one row with a single date.",
+      "question": "When did the Glasson Dock register record the recovery, and when did a surveyor condemn the hull?",
+      "refs": ["return", "may"]
+    },
+    {
+      "name": "Undaunted",
+      "slug": "undaunted-1890-6db615130995",
+      "area": "North Wales",
+      "role": "Which boat capsized?",
+      "story": "The Penmon lifeboat was already out when Undaunted came into view without her anchors. The five men from the Plymouth schooner had boarded the lifeboat when a squall overturned it. It righted itself and everyone climbed back aboard.",
+      "question": "Does a towage or salvage report say what happened to Undaunted after the five men left?",
+      "refs": ["feb", "may"]
+    },
+    {
+      "name": "Helios",
+      "slug": "helios-1890-290e0ac13790",
+      "area": "Cornwall",
+      "role": "Too late to anchor",
+      "story": "Helios was carrying boards to Bridgwater when she turned for shelter at Padstow. The lifeboat account says her anchors were not ready when she needed them. Seven men came off the ship. Lloyd’s records that she was refloated, taken into port and condemned.",
+      "question": "Does the Padstow survey call Helios a brigantine as the lifeboat crew did, or a three-masted schooner as Lloyd’s did?",
+      "refs": ["may", "return"]
+    },
+    {
+      "name": "Ocean Queen",
+      "slug": "ocean-queen-1890-4ca9122da6c3",
+      "area": "North Wales",
+      "role": "On the eighth attempt",
+      "story": "A shore boat went out seven times without reaching Ocean Queen. On the eighth try the rescuers saved all four men. Three ships of that name sit side by side in the register. Only one matches both the 121 tons in Lloyd’s return and the Padstow home port in the rescue account.",
+      "question": "Does the Runcorn coal clearance give official number 19760 for this voyage to Padstow?",
+      "refs": ["may", "register", "return", "ocean"]
+    },
+    {
+      "name": "Planet",
+      "slug": "planet-1890-2536ba0b300f",
+      "area": "North Wales",
+      "role": "Two destinations for the coal",
+      "story": "Planet lost her sails in the gale. The lifeboat journal counts five men rescued and records a separate death on shore under the wheels of the lifeboat carriage. The journal says the coal from Runcorn was bound for Plymouth. Lloyd’s gives Calstock.",
+      "question": "Does the ship’s clearance give Plymouth as a port of call on the way to Calstock?",
+      "refs": ["feb", "may", "return"]
+    },
+    {
+      "name": "John Clark",
+      "slug": "john-clark-1890-786b617d8e99",
+      "area": "North Wales",
+      "role": "A name still in print",
+      "story": "The Fowey schooner was straining at anchor with coal aboard when the Bull Bay lifeboat took off her five men. A John Clark of Fowey appears under number 63965 in both the 1890 and 1900 lists. The later entry raises the possibility that the ship survived.",
+      "question": "Do the Fowey crew lists for 63965 show the Runcorn to Plymouth trip and a voyage after the gale?",
+      "refs": ["may", "clark"]
+    },
+    {
+      "name": "Elgin",
+      "slug": "elgin-1890-7b5fe49d3876",
+      "area": "Irish Sea",
+      "role": "Two figures for one ship",
+      "story": "Elgin sailed from Dublin for Liverpool in ballast. The casualty return lists 261 net tons. A Liverpool historian gives 299 tons, the figure indexed for number 51989 in Nova Scotia in 1866. The same number turns up in Dublin records.",
+      "question": "Does the Dublin registration transcript for 51989 explain how the two tonnage figures were calculated?",
+      "refs": ["return", "mersey", "elgin"]
+    },
+    {
+      "name": "James Stonard",
+      "slug": "james-stonard-1890-974f71e96375",
+      "area": "Irish Sea",
+      "role": "An hour out of order",
+      "story": "George Taylor, mate of the coal carrier, put his rescue at ten on Saturday morning. The Liverpool compilation gives eleven as the time the lifeboat set out. Taylor recalled standing beside Robert Taylor in water up to their shoulders with a single spike to hold on to.",
+      "question": "What launch and pickup times appear in the original Point of Ayr station book for 8 November?",
+      "refs": ["mersey", "return"]
+    },
+    {
+      "name": "Golden Light",
+      "slug": "golden-light-1890-0ca65e5f046c",
+      "area": "Cornwall",
+      "role": "A lifeboat travels overland",
+      "story": "When word came that Golden Light had lost her mainmast, horses hauled the Port Isaac lifeboat five miles overland. The crew then rowed for nearly two hours. A Penzance schooner of the same name, number 47287, appears in crew list holdings as late as 1914.",
+      "question": "Can a Newport coal clearance for Hayle connect the rescued ship to 47287 and its later voyages?",
+      "refs": ["may", "light"]
+    },
+    {
+      "name": "Ebenezer",
+      "slug": "ebenezer-1890-eb62995858c6",
+      "area": "Irish Sea",
+      "role": "The rescuers run aground",
+      "story": "Ebenezer carried salt from Runcorn for Londonderry. The gale took her sails and the men at the pumps could not keep her afloat. The St Anne’s lifeboat took all four aboard, then ran aground herself. Hours passed before they could land.",
+      "question": "Do the Cheshire crew lists for the Runcorn schooner numbered 28403 identify the four men from this voyage?",
+      "refs": ["feb", "may", "salt"]
+    },
+    {
+      "name": "Bridgit Annie",
+      "slug": "bridgit-annie-1890-f0be4fd83b65",
+      "area": "Irish Sea",
+      "role": "The last reported sighting",
+      "story": "Lloyd’s prints the name as Bridget Annie and puts her among the ships that foundered on 7 November. A report in the Barrow Herald traced the schooner only as far as Thursday night, the sixth. A boat from the ship later washed up in North Wales.",
+      "question": "Who reported the Thursday sighting, and what evidence did the Barrow registrar use to date the loss?",
+      "refs": ["mersey", "return"]
+    }
+  ]
+}

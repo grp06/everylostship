@@ -1,0 +1,26 @@
+# Every Lost Ship
+
+> A public shipwreck catalog and illustrated atlas. Researchers compare evidence about vessels, voyages and losses.
+
+The illustrated investigations cover 142 ships, including rescuers and vessels that survived. Each article links its claims to sources and compares conflicting accounts. Use the ship register for individual vessels and the source notes for provenance. A shared name alone cannot establish a ship's identity. Map locations are approximate and unsuitable for navigation.
+
+## Illustrated investigations
+
+- [All ten investigations](https://everylostship.com/investigations/): Browse by ship, place or year.
+- [November 1890 gale](https://everylostship.com/investigations/gale): The Holy Island rescue and the names Flora Ross and Flower of Ross.
+- [Great Lakes storm of 1913](https://everylostship.com/investigations/lakes): The overturned Charles S. Price and the Regina life jackets.
+- [Alaska whaling disaster of 1871](https://everylostship.com/investigations/whalers): Seven rescue ships and disputed passenger counts.
+- [Spanish Armada in Ireland, 1588](https://everylostship.com/investigations/armada): Survivors who appear in records of multiple wrecks.
+- [Calcutta cyclone of 1864](https://everylostship.com/investigations/cyclone): Two surveys of losses on the Hooghly.
+- [Samoa hurricane of 1889](https://everylostship.com/investigations/samoa): HMS Calliope and rescue attempts at Apia.
+- [Scapa Flow, 1919](https://everylostship.com/investigations/scapa): The scuttling of the German fleet in Orkney.
+- [Dunkirk evacuation, 1940](https://everylostship.com/investigations/dunkirk): Rescues during Operation Dynamo.
+- [Pearl Harbor salvage](https://everylostship.com/investigations/pearl): How destroyers returned to service after the 1941 attack.
+- [Arctic convoys, 1942](https://everylostship.com/investigations/convoy): Silver Sword on PQ 17 and QP 14.
+
+## Research tools
+
+- [Ship catalog](https://everylostship.com/wrecks): Vessel records and source links.
+- [Research library](https://everylostship.com/library): Search historical documents.
+- [Sources and data](https://everylostship.com/sources): Catalog coverage and data provenance.
+- [Archive cases](https://everylostship.com/discover): Individual cases and open questions.

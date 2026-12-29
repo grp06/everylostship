@@ -1,0 +1,32 @@
+# Illustrated investigations
+
+Open [/investigations/](http://127.0.0.1:4173/investigations/) after starting `npm run dev` with Node 24 and the usual dependencies. Start with [the gale](http://127.0.0.1:4173/investigations/gale). The trailing slash on the collection matters. The existing community page at `/investigations` links to it.
+
+The ten essays cover 142 ships across 60 timeline entries. The register includes rescues, ships that returned to service, and cases in which the outcome is still disputed. Two different ships named Comet appear in the 1864 cyclone and the 1871 whaling fleet. The 117 catalog links are specific editorial matches. The remaining 25 profiles have a document search and a brief that a reader can copy without signing in. A copied brief contains public sources and a question. It never creates an assignment or posts a finding.
+
+## Reading the evidence
+
+Start with the ship, voyage and cargo, then ask what the date actually describes. The first essay follows the 14 ships in [the 1890 study](../newspapers/reviewed/gale.json). The essays leave the earlier study, original catalog, coordinates and scoring unchanged. The Flora Ross transcription in `document.json` is a selection of cells from a single printed row. The link opens the Foundation’s scan on page 21 of the PDF. The official number found in the register still needs a match in the rescue records.
+
+We used Parallel Advanced Search to find public accounts, checked the key readings against available scans and compared surviving accounts. The 119 source entries include separate pages of the same document, later reprints and eyewitness accounts recorded years later. They are not a count of independent witnesses. Several sites limited direct access. The Armada, Great Lakes and Calcutta notes mark use of indexed excerpts. The British convoy catalogue describes an undigitized file. Check the original before proposing a correction.
+
+## Adding an investigation
+
+1. Add an essay in `cases/` using `gale.json` as the field guide. Give `topic` a descriptive title with the event and year. Use `answer` for one specific question, a short answer and the sources that support it. Keep uncertainty in the answer because it also appears in link previews. Include a source list with stable IDs, two accounts and a conclusion, dated steps, and a question for each ship. Cite the sources on each step, ship and side of the comparison. A step names its ships exactly as they appear in that essay.
+2. Match catalog slugs against the public subject index by vessel, date and distinguishing details. Omit a slug if identity is unclear. Use broad areas and keep wreck coordinates and directions out of the essay and illustrations.
+3. Give the essay a place in `collection.js` and add a region frame to `charts.mjs`. Run `node research/investigations/charts.mjs` from the repository root. Each label has an x and y in the 640 by 456 illustration, optionally followed by the end of its leader line. Numbers are group sizes. The map uses [GSHHG 2.3.6 via Basemap](https://pypi.org/project/basemap-data-hires/2.0.0/) from the existing atlas, simplified and reprojected. See [the license](../../public/atlas/COPYING.LESSER).
+4. Add a credited image to `plates.json` with an alt description, rights basis and caption. Keep the local WebP under `public/investigations/plates/`. A source with a transcript must include a rights note. An optional original page image in `public/investigations/documents/` also needs alt text. The four details in this edition come from the US Senate report, the Bombay Gazette, Scapa and a Camera and the London Gazette. Their source entries give the pages.
+5. Update the collection size on the homepage and the guide in `public/llms.txt`. The reader supplies canonical URLs, structured data, sitemap entries and links from matched ship records.
+6. Run `node --test tests/investigations.test.js` and `npm test`. For the browser checks, make `playwright-core` available, set `TEST_BROWSER` to a Chrome or Chromium executable and run `node tests/investigations-ui.cjs`. The browser suite starts its own local server unless `BASE` is set.
+
+## Checking search answers
+
+Each essay gives two repeatable checks. Ask the question in `answer.question` and compare the response with the cited evidence at `#answer`. Ask the question in `comparison.title` with the event and year for context, then check whether the response preserves the uncertainty at `#evidence`. Record the date, engine, question, whether Every Lost Ship appeared, whether the engine linked to the correct page and whether the answer was accurate. The automated tests verify the public HTML and citation links. Only a search on the engine can establish whether it actually cites a page.
+
+The reader renders the full text and citations in the Worker. Local JavaScript adds the timeline, citation viewer, filters and copy controls. It makes no research requests. All assets ship through the existing public directory. To preview the linked catalog pages as well, use a checkout with the full edition, atlas, world and document index files.
+
+## Cover art
+
+`public/investigations/storm.webp` is a modern illustration created with the built-in image generation tool. No vessel identification is implied. The original prompt follows.
+
+> An original landscape panoramic marine engraving for the cover of a historical maritime journal. Extra wide 2.5:1 composition. A two-masted 19th-century British merchant schooner under partly reefed sails in a violent North Sea gale at dusk in 1890, perilously heeling in foaming waves, a tiny open pulling lifeboat with oarsmen lower center approaching her, tear in the storm clouds behind the masts, distant faint coastline and a single speck of a lighthouse. The schooner, masts, and beam of light are about 72 percent across the image to the RIGHT, fully in frame with headroom. The left third is dark storm, waves and rain with very little contrast. Ornate authentic British Victorian engraved book plate with very fine expressive steel engraved hatching, curved white lines for the foam, intricate rigging, extraordinarily rich swirling high seas, cinematic sense of scale. Duotone print, deep midnight navy blue-black ink with ivory highlights and restrained ochre in the backlit clouds. Artwork fills entire rectangle edge to edge. NO typography, letters, border or frame, no words of any kind, no modern vessels or modern elements.

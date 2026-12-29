@@ -1,0 +1,318 @@
+{
+  "id": "pearl",
+  "title": "Pearl Harbor, hull by hull",
+  "topic": "Pearl Harbor salvage after the 1941 attack",
+  "answer": {
+    "question": "How did USS Cassin and USS Downes return to service?",
+    "text": "After the Pearl Harbor attack, the Navy scrapped both destroyers’ hulls. Workers in California installed salvaged machinery in new hulls. USS Downes returned to service in November 1943 and USS Cassin in February 1944.",
+    "refs": [
+      "wallin",
+      "fleet",
+      "downes",
+      "cassin"
+    ]
+  },
+  "date": "7 December 1941 – 25 October 1944",
+  "region": "Oʻahu",
+  "intro": "First came the tapping from inside the overturned ships. Then came decisions about the ships themselves. After Japan’s attack on Pearl Harbor, two destroyers returned to duty even though workers had cut up both hulls for scrap.",
+  "sources": [
+    {
+      "id": "witnesses",
+      "title": "Survivors of Arizona and Utah",
+      "publisher": "U.S. Navy, Naval History Division",
+      "url": "https://www.ibiblio.org/hyperwar/USN/Wallin/Wallin-9.html#page148",
+      "note": "Chapter IX of Homer Wallin’s history reproduces survivors’ accounts, including the report of Utah’s acting commander.",
+      "transcript": "They answered the knocking with knocks on the outside which in turn were answered by knocking within the ship.",
+      "rights": "U.S. public domain, official U.S. Navy report by Lt. Cmdr. S. S. Isquith, reproduced in Wallin, 1968, p. 148."
+    },
+    {
+      "id": "plans",
+      "title": "How a Booklet of General Plans Helped Save 32 Trapped Sailors",
+      "publisher": "U.S. National Archives",
+      "url": "https://unwritten-record.blogs.archives.gov/2017/12/06/how-a-booklet-of-general-plans-helped-save-32-trapped-sailors-after-the-attack-on-pearl-harbor/",
+      "note": "The drawings show which compartments held survivors and why the rescuers needed a copy of Oklahoma’s plans."
+    },
+    {
+      "id": "rescue",
+      "title": "All hands engaged in salvage work",
+      "publisher": "Homer N. Wallin, U.S. Naval History Division",
+      "url": "https://www.ibiblio.org/hyperwar/USN/Wallin/Wallin-11.html#page176",
+      "note": "Pages 176–178 describe the air pockets, the rescue crews and the sequence of escapes aboard Oklahoma."
+    },
+    {
+      "id": "damage",
+      "title": "Pacific Fleet damage report, enclosure C",
+      "publisher": "Commander in Chief, U.S. Pacific Fleet",
+      "url": "https://www.ibiblio.org/hyperwar/USN/rep/Pearl/CinCPac-Damage.html",
+      "note": "The report lists early estimates of damage and prospects for salvage, some of which later changed.",
+      "transcript": "This vessel is probably not worth salvaging but plans are being made to remove her from the berth that she now occupies.",
+      "rights": "U.S. public domain, official U.S. Navy report, 15 February 1942, enclosure C, section (d), Oglala entry."
+    },
+    {
+      "id": "memorial",
+      "title": "USS Arizona Memorial",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/places/uss-arizona-memorial.htm",
+      "note": "The memorial records the number of men lost aboard Arizona."
+    },
+    {
+      "id": "repair",
+      "title": "Getting the less damaged ships ready for action",
+      "publisher": "Homer N. Wallin, U.S. Naval History Division",
+      "url": "https://www.ibiblio.org/hyperwar/USN/Wallin/Wallin-12.html#page194",
+      "note": "Section 6 follows Vestal from the first bomb hits through the repairs her own crew undertook."
+    },
+    {
+      "id": "wallin",
+      "title": "Ships sunk at Pearl Harbor",
+      "publisher": "Homer N. Wallin, U.S. Naval History Division",
+      "url": "https://www.ibiblio.org/hyperwar/USN/Wallin/Wallin-13.html#page210",
+      "note": "The salvage officer’s retrospective covers each job separately, including the decision to scrap both destroyer hulls on pages 210–211."
+    },
+    {
+      "id": "fleet",
+      "title": "Post-attack ship salvage",
+      "publisher": "Naval History and Heritage Command",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-salv.htm",
+      "note": "This Navy overview distinguishes ships refloated, ships rebuilt and ships that never served again."
+    },
+    {
+      "id": "nevada",
+      "title": "Salvage work on USS Nevada",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-nv9.htm",
+      "note": "Photographs follow the battleship from the first patches to dry dock in February 1942."
+    },
+    {
+      "id": "california",
+      "title": "Salvage and repair of USS California",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-ca9.htm",
+      "note": "The photographs show the wooden walls built above the submerged decks."
+    },
+    {
+      "id": "west",
+      "title": "Salvage and repair of USS West Virginia",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-wv9.htm",
+      "note": "The collection records how divers fitted patches and what the remaining crew took out."
+    },
+    {
+      "id": "oglala",
+      "title": "USS Oglala salvage, 1942",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-o/cm4-m.htm",
+      "note": "The photographic history separates the attempts to turn the minelayer upright from the attempts to keep her afloat."
+    },
+    {
+      "id": "conversion",
+      "title": "USS Oglala, minelayer and repair ship",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-o/cm4.htm",
+      "note": "The ship’s history follows her conversion and return to the Pacific in 1944."
+    },
+    {
+      "id": "righting",
+      "title": "Salvage of USS Oklahoma, 1942–1944",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-ok9.htm",
+      "note": "The Navy explains why it undertook a difficult salvage job with little prospect of returning the ship to duty."
+    },
+    {
+      "id": "cassin",
+      "title": "Cassin II, DD-372",
+      "publisher": "Dictionary of American Naval Fighting Ships",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/DD/dd372.html",
+      "note": "The destroyer’s service history mentions a tow to California and her subsequent escort duties."
+    },
+    {
+      "id": "yard",
+      "title": "USS Cassin salvage, December 1941 to February 1942",
+      "publisher": "Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-c/dd372-m.htm",
+      "note": "The captioned sequence shows the hull being righted and describes its eventual disposal."
+    },
+    {
+      "id": "downes",
+      "title": "Downes II, DD-375",
+      "publisher": "Dictionary of American Naval Fighting Ships",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/DD/dd375.html",
+      "note": "The destroyer’s record covers the dry dock fire, her new commission and later rescues in the Pacific."
+    },
+    {
+      "id": "shaw",
+      "title": "Shaw II, DD-373",
+      "publisher": "Dictionary of American Naval Fighting Ships",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/DD/dd373.html",
+      "note": "The account dates the magazine explosion, repairs and first convoy work."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "7 Dec 1941 · Morning",
+      "title": "A knock from inside",
+      "text": "Arizona’s forward magazines exploded. Across the harbor, men who had escaped the capsized Utah heard tapping. Volunteers went back and knocked on the steel. Someone inside answered. A machinist borrowed a cutting torch from the cruiser Raleigh.",
+      "refs": ["damage", "witnesses"],
+      "ships": ["USS Arizona", "USS Utah"]
+    },
+    {
+      "when": "8–9 Dec 1941",
+      "title": "A ship’s plans become a lifeline",
+      "text": "The bottom of Oklahoma now faced the sky. Rescuers used the ship’s drawings to reach trapped sailors, including men in a storeroom for coats and personal effects. They cut 32 men free. The last came out in the early hours of 9 December.",
+      "refs": ["plans", "rescue"],
+      "ships": ["USS Oklahoma"]
+    },
+    {
+      "when": "Feb–Mar 1942",
+      "title": "Three ships move again",
+      "text": "On 9 February, Shaw sailed for California with a temporary bow. Three days later Nevada floated again. On 24 March, pumps finally got ahead of the leaks in California, the battleship that had taken days to sink.",
+      "refs": ["shaw", "damage", "nevada", "california"],
+      "ships": ["USS Shaw", "USS Nevada", "USS California"]
+    },
+    {
+      "when": "June–July 1942",
+      "title": "The minelayer sinks again",
+      "text": "In June the salvage crews refloated West Virginia and Oglala. Only the battleship stayed up. A pump failed aboard Oglala and the minelayer sank again. On 29 June she floated, then went down a third time when a wooden barrier gave way. On 3 July she finally entered dry dock.",
+      "refs": ["fleet", "oglala"],
+      "ships": ["USS West Virginia", "USS Oglala"]
+    },
+    {
+      "when": "Nov 1943 – Feb 1944",
+      "title": "Two names, two new hulls",
+      "text": "The Navy had scrapped the hulls of Downes and Cassin at Pearl Harbor. In California, workers fitted salvaged machinery into new hulls. Downes returned to service in November and Cassin followed in February. Each destroyer kept her old name and number.",
+      "refs": ["wallin", "fleet", "downes", "cassin"],
+      "ships": ["USS Downes", "USS Cassin"]
+    },
+    {
+      "when": "25 Oct 1944",
+      "title": "Back in the battle line",
+      "text": "At Surigao Strait in the Philippines, California and West Virginia fired their big guns against a Japanese fleet. Both battleships had spent months underwater. By then Oglala was back at work too, repairing engines for other vessels.",
+      "refs": ["wallin", "conversion", "fleet"],
+      "ships": ["USS California", "USS West Virginia", "USS Oglala"]
+    }
+  ],
+  "comparison": {
+    "title": "What crossed the Pacific under Cassin’s name?",
+    "left": {
+      "label": "The ship’s biography",
+      "text": "The Navy’s dictionary says that a tow took Cassin to Mare Island Navy Yard for rebuilding. Read literally, that would put her original hull in California.",
+      "refs": ["cassin"]
+    },
+    "right": {
+      "label": "The salvage record",
+      "text": "The Navy’s photo history says workers scrapped the hull by October 1942. Homer Wallin, who led the salvage effort, describes the care taken to label parts for shipment on several vessels.",
+      "refs": ["yard", "wallin"]
+    },
+    "conclusion": "The detailed accounts favor a new hull in California. They come from the same Navy and may share records. A yard receipt or freight manifest could tell us which parts made the crossing and on what ship."
+  },
+  "ships": [
+    {
+      "name": "USS Utah",
+      "slug": "utah-1941-427ced107fa3",
+      "area": "Oʻahu",
+      "role": "The last light below",
+      "story": "Fireman John Vaessen stayed at the switchboard to keep the lights on while his shipmates escaped the old battleship, now a target ship. When the lights failed, he climbed toward the upturned bottom with a wrench and flashlight. The volunteers cut him out. Utah never returned to service.",
+      "question": "Can the muster roll and award recommendations identify the two seamen the acting commander left unnamed on the rescue team?",
+      "refs": ["witnesses", "fleet"]
+    },
+    {
+      "name": "USS Arizona",
+      "slug": "arizona-1941-00c376d13687",
+      "area": "Oʻahu",
+      "role": "A launch turns back",
+      "story": "An Arizona survivor recalled being helped into a motor launch, then helping pick up others from the water. The explosion and sinking cost 1,177 lives. The Navy recovered equipment from the battleship and left the hull in place.",
+      "question": "Which rescue boat crews can be identified by matching Arizona’s survivor statements with the receiving station’s records?",
+      "refs": ["witnesses", "memorial", "fleet"]
+    },
+    {
+      "name": "USS Vestal",
+      "slug": "vestal-1941-aeaf34e93a55",
+      "area": "Oʻahu",
+      "role": "The repair ship repairs herself",
+      "story": "Two bombs hit Vestal alongside Arizona. With oil burning between the ships and her steering gone, Vestal needed two tugs to move. Her captain beached her, and the ship’s own tradesmen made temporary repairs before the Navy Yard finished the job in February.",
+      "question": "Which repairs did Vestal’s shop crews sign off before the yard took over in dry dock?",
+      "refs": ["repair", "damage"]
+    },
+    {
+      "name": "USS Oklahoma",
+      "slug": "oklahoma-1941-ebc097826828",
+      "area": "Oʻahu",
+      "role": "A race against rising water",
+      "story": "Some men survived in pockets of air that escaped as soon as rescuers cut into the hull. Yard worker Julio De Castro helped lead the effort to reach them. Later, 21 winches helped turn Oklahoma upright, chiefly so the Navy could clear the berth. She never fought again.",
+      "question": "Can the rescue logs match each group brought out on 8 December to the compartments shown on the ship’s drawings?",
+      "refs": ["rescue", "plans", "righting", "fleet"]
+    },
+    {
+      "name": "USS Shaw",
+      "slug": "shaw-1941-096c58bc68e7",
+      "area": "Oʻahu",
+      "role": "A bow for one crossing",
+      "story": "Shortly after the order to abandon Shaw, the destroyer’s forward magazine exploded. A temporary bow got her to the West Coast, where workers fitted a permanent one. By the end of August 1942 she was back at Pearl Harbor for convoy duty.",
+      "question": "What limits did Shaw’s trial report put on speed with the temporary bow fitted?",
+      "refs": ["shaw", "damage", "wallin"]
+    },
+    {
+      "name": "USS Sotoyomo",
+      "slug": "sotoyomo-1941-7911fdff54c1",
+      "area": "Oʻahu",
+      "role": "The tug beneath the smoke",
+      "story": "The small harbor tug shared Shaw’s floating dry dock. Burned in the destroyer’s fires and struck by fragments, Sotoyomo went under. A newly arrived repair unit took the tug as its first job and got her back to full-time harbor work.",
+      "question": "Does the yard’s tug dispatch log show Sotoyomo working before the spare parts arrived late that summer?",
+      "refs": ["wallin"]
+    },
+    {
+      "name": "USS Nevada",
+      "slug": "nevada-1941-e7066ec048e5",
+      "area": "Oʻahu",
+      "role": "Four hundred dives and counting",
+      "story": "Even after the crew grounded Nevada, water kept entering the battleship until she settled on the bottom. Navy and civilian divers made more than 400 dives to help lift her. In 1944, she took part in the invasion of Normandy.",
+      "question": "Which repairs did the diving logs record between the day Nevada floated and her entry into dry dock six days later?",
+      "refs": ["nevada", "wallin"]
+    },
+    {
+      "name": "USS California",
+      "slug": "california-1941-4a8ce2d7d152",
+      "area": "Oʻahu",
+      "role": "Wood above the steel",
+      "story": "Water covered so much of California’s deck that workers had to build wooden walls to keep the sea out while they pumped. Electricians dried out an alternator and two motors for the voyage to Puget Sound. A major rebuild there put the battleship back in combat.",
+      "question": "Which electrical tests convinced the yard that the original motors could carry California to the mainland?",
+      "refs": ["california", "wallin"]
+    },
+    {
+      "name": "USS West Virginia",
+      "slug": "west-virginia-1941-fcb5710ea2c4",
+      "area": "Oʻahu",
+      "role": "A second skin for a battleship",
+      "story": "Divers joined huge patches along the torn port side and sealed their lower edges with roughly 650 tons of concrete. Workers removed fuel, ammunition and two unexploded bombs. In July 1944, West Virginia left Puget Sound to rejoin the war.",
+      "question": "How closely did the first estimates of torpedo hits match the damage drawn on the dry dock survey?",
+      "refs": ["west", "damage", "wallin"]
+    },
+    {
+      "name": "USS Oglala",
+      "slug": "oglala-1941-1562192bb778",
+      "area": "Oʻahu",
+      "role": "The ship that sank three times",
+      "story": "A torpedo passed under Oglala and hit the cruiser Helena. The minelayer flooded and capsized, and the Pacific Fleet doubted she was worth saving. After two more sinkings during salvage, Oglala rejoined the fleet as an engine repair ship and reached New Guinea in April 1944.",
+      "question": "Which yard recommendation first proposed putting Oglala back to work instead of simply clearing the berth?",
+      "refs": ["damage", "oglala", "conversion"]
+    },
+    {
+      "name": "USS Downes",
+      "slug": "downes-1941-709e4ac1a640",
+      "area": "Oʻahu",
+      "role": "Oil on the rising water",
+      "story": "As crews flooded the dry dock to fight the fire, burning oil rose with the water. Ammunition and torpedo warheads began to explode. The rebuilt Downes took up convoy work and later rescued a pilot and four crewmen in the Pacific.",
+      "question": "Which pieces of machinery from Downes appear in both the salvage inventory and the new destroyer’s acceptance papers?",
+      "refs": ["downes", "wallin"]
+    },
+    {
+      "name": "USS Cassin",
+      "slug": "cassin-1941-6cf1278b8c8b",
+      "area": "Oʻahu",
+      "role": "A destroyer in pieces",
+      "story": "Cassin fell off her supports and leaned against Downes. Workers patched the battered hull well enough to float it out of dry dock on 18 February 1942. Two years later the destroyer was back in commission with the same number, DD-372.",
+      "question": "Can a Mare Island receiving ledger identify the first shipment of machinery marked DD-372?",
+      "refs": ["yard", "cassin", "wallin"]
+    }
+  ]
+}
