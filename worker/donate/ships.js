@@ -3,6 +3,7 @@ import redirects from '../../catalog/redirects.json' with { type: 'json' }
 import { historyFor } from '../histories/store.js'
 import { record } from '../library.js'
 import { brief, investigations, leads, reviewed } from '../questions.js'
+import { followup, resolution } from '../discovery/state.js'
 
 const method =
   'Check an original log, register or contemporary account. Match the vessel and date against independent details such as the owner, route or tonnage. Distinguish namesakes and report uncertainty.'
@@ -15,6 +16,16 @@ export async function shipTarget(env, slug, mission) {
   const profile = '/wrecks/' + slug
   const study = investigations.get(slug)
   if (mission !== undefined) {
+    const id = 'ship/' + slug + '/' + mission
+    const answer = resolution(id)
+    if (answer) return {
+      task: { id, slug, name: answer.name, year: answer.year, question: answer.question,
+        profile: profile + '#discoveries', context: answer.answer, source: answer.evidence[0].url,
+        method: 'Read the published evidence and select a follow-up question.' },
+      extended: null,
+    }
+    const next = followup(slug, mission)
+    if (next) return next
     const history = await historyFor(env, slug)
     const task = history?.tasks.find((t) => t.id === mission)
     if (!task) return null

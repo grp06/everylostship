@@ -1,4 +1,5 @@
 import { resolveTarget } from './resolve.js'
+import { resolution } from '../discovery/state.js'
 
 const valid = (value) => typeof value === 'string' && /^[a-f0-9]{32}$/.test(value)
 
@@ -18,10 +19,28 @@ export async function progress(b, origin, t, { one, digest, check, data }) {
   return data(row.expires > t ? { state: 'active', expires: row.expires } : { state: 'expired' })
 }
 
-export async function saveHere(b, owner, t, { one, digest, check, data }) {
+async function verifyTab(b, { digest, check }) {
   check(valid(b.id) && typeof b.secret === 'string' && /^[a-f0-9]{64}$/.test(b.secret), 'Invalid receipt.')
   const ticket = (await digest(b.secret)).slice(0, 32)
   check(b.id === await receiptId(ticket, digest, check), 'Use the private code from your agent.', 403)
+}
+
+// Status tickets alone never authorize reading the report. The save action
+// ends tab access even if a copy of the old secret remains in storage.
+export async function privateResult(b, t, helpers) {
+  const { one, check, data } = helpers
+  await verifyTab(b, helpers)
+  const row = await one(
+    'SELECT outcome,summary,url,locator FROM donation_runs WHERE id=? AND submitted IS NOT NULL AND owner IS NULL AND claim_until>?',
+    b.id, t,
+  )
+  check(row, 'This report is unavailable. Check your agent chat.', 403)
+  return data(row)
+}
+
+export async function saveHere(b, owner, t, helpers) {
+  const { one, check, data } = helpers
+  await verifyTab(b, helpers)
   const saved = await one(
     `UPDATE donation_runs SET owner=?,claimed=coalesce(claimed,?)
      WHERE id=? AND submitted IS NOT NULL AND claim_until>? AND (owner IS NULL OR owner=?) RETURNING id`,
@@ -35,6 +54,7 @@ export async function instructions(req, env, u, check) {
   check(['GET', 'HEAD'].includes(req.method), 'Use GET.', 405)
   const path = u.pathname.slice('/research/'.length)
   const target = path === 'heathfield' ? 'ship/heathfield-1910-e840d1e83880/lead' : path
+  check(!resolution(target), 'Already resolved. See the ship record for the evidence and choose a new question.', 410)
   const body = {}
   if (target !== 'one') {
     check(await resolveTarget(env, target), 'This research question is unavailable.', 404)

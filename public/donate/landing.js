@@ -39,8 +39,6 @@ let shareURL, watchProgress
 
 function invitation(task) {
   if (!task) return 'Help me investigate one open question about a shipwreck.'
-  if (task.id === 'ship/heathfield-1910-e840d1e83880/lead')
-    return 'Help me find the launch date of the Heathfield. Two historical records disagree about the year she was built.'
   return 'Help me investigate this question about ' + task.name + '. ' + task.question
 }
 
@@ -77,6 +75,25 @@ async function preview() {
         subject.append(' ', year)
       }
       byId('question').textContent = task.question
+      const discovery = data.discovery
+      if (discovery?.state === 'resolved') {
+        const panel = byId('resolved')
+        document.querySelector('.intro .eyebrow').textContent = 'Resolved'
+        byId('answer').textContent = discovery.answer
+        byId('evidence').href = task.profile
+        for (const item of discovery.followups) {
+          const link = document.createElement('a')
+          link.href = '/donate?target=ship/' + discovery.slug + '/' + item.id
+          link.textContent = item.question + ' →'
+          panel.append(link)
+        }
+        panel.hidden = false
+        return
+      }
+      if (discovery?.state === 'evidence' || discovery?.state === 'review') {
+        byId('prior').textContent = 'A lead is awaiting verification. Look for an independent source.'
+        byId('prior').hidden = false
+      }
       if (task.profile) {
         profile.href = task.profile
         profile.textContent = task.id.startsWith('ship/') ? 'View ship record →'
@@ -84,8 +101,8 @@ async function preview() {
       }
       if (data.extended) extended.href = data.extended
     } else {
-      byId('question').textContent = 'Your agent gets one question. For example, when did the Heathfield launch?'
-      profile.href = '/wrecks/heathfield-1910-e840d1e83880#history'
+      byId('question').textContent = 'Your agent gets one open question. See how a launch notice helped date the Heathfield.'
+      profile.href = '/wrecks/heathfield-1910-e840d1e83880#discoveries'
       profile.textContent = 'See the example →'
       extended.href = '/atlas.html'
       extended.textContent = 'Choose a ship or place on the map →'

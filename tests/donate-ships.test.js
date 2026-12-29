@@ -12,11 +12,11 @@ const malmi = 'malmi-1979-10ff53a41266'
 test('an explicit ship mission preserves the exact question, source and extended search', async () => {
   const { task, extended } = await shipTarget(history, heathfield, 'lead')
   assert.equal(task.id, 'ship/' + heathfield + '/lead')
-  assert.equal(task.profile, '/wrecks/' + heathfield)
+  assert.equal(task.profile, '/wrecks/' + heathfield + '#discoveries')
   assert.equal(task.year, 1910)
-  assert.match(task.question, /Which launch date .*Heathfield/)
-  assert.match(task.source, /^https:\/\/static1.squarespace.com\/.*#page=4$/)
-  assert.equal(extended, '/campaign/ship/' + heathfield + '?mission=lead')
+  assert.match(task.question, /When did Heathfield launch/)
+  assert.match(task.context, /19 September 1887/)
+  assert.equal(extended, null)
   const voyage = await shipTarget(history, malmi, 'voyage')
   assert.match(voyage.task.question, /Which ports did MALMI .* cargo of coke/)
   assert.match(voyage.task.method, /outward clearances/)
@@ -46,7 +46,7 @@ test('invalid ship links and unavailable assignments never silently substitute a
   for (const mission of ['identity', '', null, 'lead/extra', 'arbitrary question', '__proto__']) {
     assert.equal(await shipTarget(history, heathfield, mission), null)
   }
-  assert.equal(await shipTarget({}, heathfield, 'lead'), null)
+  assert.equal(await shipTarget({}, malmi, 'voyage'), null)
   for (const slug of [null, {}, '../data', 'unknown-' + heathfield, 'p:123', 'alondra-1916-f7e2882907ce']) {
     assert.equal(await shipTarget(history, slug, 'lead'), null)
   }

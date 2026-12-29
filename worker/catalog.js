@@ -1,4 +1,6 @@
 import { historyFor } from './histories/store.js'
+import { discoveryHistory } from './discovery/history.js'
+import { shipDiscovery } from './discovery/state.js'
 import { evidenceFor } from './campaign-brief.js'
 import { notes as studyNotes } from './story-notes.js'
 import studyAreas from './story-areas.json' with { type: 'json' }
@@ -139,7 +141,7 @@ function html(
  <title>${esc(title)} · Every Lost Ship</title><meta name="description" content="${esc(desc)}">
  <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}${esc(plate || '/clipper.png')}">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
- <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=4"><link rel="icon" href="/mark.svg">
+ <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=5"><link rel="icon" href="/mark.svg">
  ${plate ? '<script src="/welcome/count.js" defer></script>' : ''}
  ${history ? '<link rel="stylesheet" href="/histories/profile.css?v=2">' : ''}
  ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=5"></script>' : ''}</head><body>
@@ -400,13 +402,13 @@ function evidence(e) {
  <p class="quiet">Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
  <div class="routes">${more(response, 'Add evidence')}${more(response + '&verdict=challenges', 'Challenge')}</div></article>`
 }
-function contribute(ship, question, status = 'open', outcome, missions = '') {
+function contribute(ship, question, status = 'open', outcome, missions = '', anchor = 'research') {
   const link = '/contribute?ship=' + encodeURIComponent(ship)
   const label = status !== 'open' ? 'Keep investigating' : outcome === 'supported' ? 'Check our reading' : 'Open question'
   const [prompt, hint] = question.split(/(?<=\?)\s+(?=[^?]+$)/)
   const guest = ship.startsWith('w:')
   const href = guest ? '/donate?target=ship/' + ship.slice(2) : link + '&mode=agent'
-  return `<section class="open-question" id="research">
+  return `<section class="open-question" id="${anchor}">
     ${missions || `<div class="eyebrow">${label}</div><h2>${esc(prompt)}</h2>
     <a class="cta" href="${esc(href)}">${guest ? 'Help check this with AI' : 'Send your agent'} →</a>`}
     ${guest ? '<p class="quiet">Use your own AI agent for up to 15 minutes. No sign-in needed.</p>' : ''}
@@ -579,7 +581,8 @@ async function detailPage(req, env, slug, api) {
   const src = d.sources || []
   const matches = await Promise.all((d.possible || []).map((id) => record(env, id)))
   const others = matches.filter(Boolean).map((x) => ({ ...x, source: JSON.parse(x.detail).sources[0] }))
-  const research = await entries(env, keyFor(slug))
+  const [research, discovery] = await Promise.all([entries(env, keyFor(slug)), shipDiscovery(env, slug)])
+  const resolved = discovery?.state === 'resolved' ? discovery : null
   const prior = await attempts(
     async (sql, ...args) =>
       (
@@ -608,6 +611,7 @@ async function detailPage(req, env, slug, api) {
   const study = investigations.get(slug)
   const history = src.some((x) => x.id === 'ukho') ? await historyFor(env, slug) : null
   const { question: q, topic } = brief(row, d, others)
+  if (resolved && history) history.tasks = history.tasks.filter((task) => task.id !== resolved.mission)
   if (api)
     return json(req, {
       slug,
@@ -622,6 +626,7 @@ async function detailPage(req, env, slug, api) {
       experiment: check,
       lead,
       pairedWith: otherLead?.slug,
+      ...(discovery && { discovery }),
       relatedInvestigations: relatedInfo,
       relatedStudies: studyLinks.map((s) => s.slug),
       attempts: prior,
@@ -755,15 +760,21 @@ async function detailPage(req, env, slug, api) {
     .slice(0, 3)
   const [map, findings] = await Promise.all([study ? '' : atlasLink(env, slug), sharedReadings(env, slug)])
   const preferred = study && (topic === 'registry' ? 'identity' : topic)
+  const selected = new URL(req.url).searchParams.get('mission')
   const missions = history?.tasks.length
-    ? missionForm(slug, history.tasks, new URL(req.url).searchParams.get('mission') || preferred, esc)
+    ? missionForm(slug, history.tasks, selected || preferred, esc)
     : ''
-  const hook = studyNotes[slug]?.[1] || history?.lead?.text
+  // Old history links with ?mission=lead#research should show the answer.
+  const legacy = resolved && selected === resolved.mission
+  const hook = resolved ? '' : studyNotes[slug]?.[1] || history?.lead?.text
+  if (history && resolved?.disputed?.includes('built') && history.facts.built)
+    history.facts = { ...history.facts, built: history.facts.built + ' (disputed)' }
   const body = `<article class="story"><div class="crumbs"><a href="/wrecks">Shipwrecks</a>${parent ? ' / <a href="' + areaLink(parent) + '">' + esc(parent[1]) + '</a>' : ''} / ${isFeature ? 'Ship history' : study ? 'Archive study' : d.comparison ? 'Record comparison' : 'Archive entry'}</div>
- ${heading(kindLabel, name, hook || intro)}
+ ${heading(kindLabel, name, resolved ? '' : hook || intro)}
  <p class="routes"><a href="#records">Sources ↓</a>${map}${history ? '<a href="#history">Ship details ↓</a>' : ''}</p>
  ${illustrated ? more(illustrated.path, 'Read the story · ' + illustrated.title) : ''}
- ${!otherLead || research.length ? contribute(keyFor(slug), q, status, study?.outcome, missions) : ''}
+ ${legacy ? '<div id="research">' : ''}${discoveryHistory(discovery, esc, ext, more)}${legacy ? '</div>' : ''}
+ ${!otherLead || research.length ? contribute(keyFor(slug), q, status, study?.outcome, missions, legacy ? 'other-questions' : 'research') : ''}
  ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
  ${study ? report(study) : ''}
  ${history ? renderHistory(history, esc, hook) : ''}
@@ -782,7 +793,7 @@ async function detailPage(req, env, slug, api) {
  ${pastSearches(prior)}
  <section><h2>Keep looking</h2><div class="routes">${more('/wrecks?q=' + encodeURIComponent(row.search), 'Similar names')}${year ? more('/wrecks?year=' + year, 'Other entries for ' + year) : ''}</div>
  ${neighbor.length ? list(neighbor.map(titleRow)) : ''}</section></article>`
-  return html(req, title, study?.summary || intro, body, {
+  return html(req, title, resolved?.answer || study?.summary || intro, body, {
     parent: primary,
     history: !!history || !!study,
     plate: study && '/stories/' + slug + '.jpg',

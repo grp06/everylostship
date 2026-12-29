@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { resolveTarget } from '../worker/donate/resolve.js'
 import { refine } from '../worker/donate/brief.js'
 import { shipTarget } from '../worker/donate/ships.js'
 import { featured } from '../worker/donate/tasks.js'
@@ -8,17 +9,31 @@ import { featured } from '../worker/donate/tasks.js'
 const slug = 'heathfield-1910-e840d1e83880'
 const history = { localHistory: (path) => JSON.parse(readFileSync('public' + path)) }
 
-test('Heathfield asks for independent evidence of the day without seeding the proposed date', async () => {
+test('refining the published launch answer keeps the evidence and follow-up instructions', async () => {
   const { task } = await shipTarget(history, slug, 'lead')
-  const brief = refine(Object.freeze(task))
-  assert.equal(brief.id, task.id)
-  assert.equal(brief.profile, task.profile)
-  assert.match(brief.question, /launch date.*2,140-gross-ton Heathfield/)
-  assert.match(brief.source, /plimsoll\.southampton\.gov\.uk.*19915\.pdf$/)
-  assert.match(brief.context, /7403.*94332.*1887.*no launch day/)
-  assert.match(brief.method, /Northern Echo.*5482/)
-  assert.match(brief.method, /unresolved/)
-  assert.doesNotMatch(JSON.stringify(brief), /19(?:th)? September 1887/)
+  assert.equal(refine(Object.freeze(task)), task)
+  assert.equal(task.id, 'ship/' + slug + '/lead')
+  assert.equal(task.question, 'When did Heathfield launch?')
+  assert.match(task.context, /19 September 1887/)
+  assert.match(task.method, /follow-up/)
+  assert.match(task.source, /plimsoll\.southampton\.gov\.uk.*19915\.pdf$/)
+})
+
+test('each Heathfield follow-up resolves to its own question and evidence trail', async () => {
+  for (const [id, question, method] of [
+    ['length', /290.*283\.3/, /survey|plan/i],
+    ['registry', /1875/, /register/i],
+    ['yard', /yard number/i, /ledger|construction order/i],
+  ]) {
+    const target = 'ship/' + slug + '/' + id
+    const { task } = await resolveTarget(history, target)
+    assert.equal(task.id, target)
+    assert.match(task.question, question)
+    assert.match(task.source, /^https:\/\//)
+    assert.match(task.method, method)
+    assert(task.profile.startsWith('/wrecks/' + slug))
+  }
+  assert.equal(await resolveTarget(history, 'ship/' + slug + '/unknown'), null)
 })
 
 test('the general deck keeps its separate builder question, other missions stay unchanged', async () => {

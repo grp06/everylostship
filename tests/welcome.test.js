@@ -84,24 +84,27 @@ test('homepage leads to a single search and random open cases land on ships', as
   }
 })
 
-test('the homepage sends readers and guest researchers to the same historical question', () => {
+test('the homepage offers the Malmi voyage question while the featured request loads', () => {
   const html = readFileSync('public/index.html', 'utf8')
-  const leads = JSON.parse(readFileSync('research/histories/leads.json', 'utf8'))
-  const slug = 'heathfield-1910-e840d1e83880'
+  const slug = 'malmi-1979-10ff53a41266'
   const featured = html.match(/<section [^>]*aria-labelledby="mystery"[^>]*>([\s\S]+?)<\/section>/)[1]
-  assert(featured.includes('href="/wrecks/' + slug + '#history"'))
-  assert(featured.includes('href="/donate?target=ship/' + slug + '/lead"'))
-  for (const year of ['1875', '1887']) {
-    assert(leads[slug].text.includes(year))
-    assert(featured.includes(year))
-  }
+  assert(featured.includes('href="/wrecks/' + slug + '#study"'))
+  assert(featured.includes('href="/donate?target=ship/' + slug + '/voyage"'))
+  assert(!featured.includes('heathfield'))
+  for (const port of ['Gdańsk', 'Koverhar', 'Gdynia', 'Turku']) assert(featured.includes(port))
 })
 
-test('the homepage includes links to all three featured findings before scripts run', () => {
+test('the homepage leads with the resolved launch and two archive findings before scripts run', () => {
   const html = readFileSync('public/index.html', 'utf8')
-  assert.equal(examples.length, 3)
-  for (const { href, title } of examples) {
-    assert(html.includes('href="' + href + '"'))
-    assert(html.includes(title))
+  const feed = html.split('<div id="feed">')[1].split('</div>')[0]
+  assert.equal(feed.match(/<a /g).length, 3)
+  assert.match(feed.trim(), /^<a id="latest" href="\/wrecks\/heathfield-1910-e840d1e83880#discoveries">/)
+  assert.match(feed, /Heathfield · Resolved/)
+  assert.match(feed, /19 September 1887/)
+  const archive = examples.filter((item) => ['Revi', 'Yellowstone'].includes(item.name))
+  assert.equal(archive.length, 2)
+  for (const { href, title } of archive) {
+    assert(feed.includes('href="' + href + '"'))
+    assert(feed.includes(title))
   }
 })

@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import worker from '../worker/index.js'
 import { tasks } from '../worker/donate/tasks.js'
-import { fixture, origin, seed } from './staging-fixture.js'
+import { reviewDonations } from '../worker/donate/review.js'
+import { fixture, origin, request, seed } from './staging-fixture.js'
 
 const lead = {
   outcome: 'lead',
@@ -330,6 +331,52 @@ test('only a same-origin, cookie-free POST can check a valid ticket', async (t) 
   assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
 })
 
+test('a filed report is visible only to the originating tab, without saving it or changing the public receipt', async (t) => {
+  const { db, post, start, file, get, progress } = setup(t)
+  for (const report of [lead, unresolved]) {
+    const { secret, ticket } = browserTicket()
+    const { key } = await start({ ticket, target: 'story/gale/0' })
+    const { id } = db.prepare('SELECT id FROM donation_runs WHERE submitted IS NULL').get()
+    const result = () => post('result', { id, secret }, { origin })
+    await rejected(result())
+    const { receipt } = await (await file(key, report)).json()
+    const publicPage = await (await get(receipt)).text()
+    const response = await result()
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('cache-control'), /private, no-store/)
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer')
+    assert.deepEqual(await response.json(), { url: null, locator: null, ...report })
+    assert.deepEqual(await progress(ticket), { state: 'filed', receipt, outcome: report.outcome })
+    assert.equal(await (await get(receipt)).text(), publicPage)
+    assert(!publicPage.includes(report.summary))
+    const saved = db.prepare('SELECT count(*) n FROM donation_runs WHERE owner IS NOT NULL OR claimed IS NOT NULL')
+    assert.equal(saved.get().n, 0)
+    db.prepare('UPDATE donation_runs SET claim_until=? WHERE id=?').run(Date.now() - 1, id)
+    await rejected(result())
+  }
+})
+
+test('private report reads reject other credentials, tabs, sites, cookies and query parameters', async (t) => {
+  const { env, get, post, account, start, file, finish } = setup(t)
+  const { ticket, secret } = browserTicket()
+  const { key } = await start({ ticket })
+  const { receipt, claimCode } = await (await file(key)).json()
+  const id = new URL(receipt).pathname.split('/').at(-1)
+  const body = { id, secret }
+  for (const headers of [
+    {}, { origin: 'https://example.org' }, await account(1), { origin, authorization: 'Bearer ' + key },
+  ])
+    await rejected(post('result', body, headers))
+  for (const other of [
+    { id, ticket }, { id, claimCode }, { id, secret: [secret] }, { id, secret: browserTicket().secret },
+    { id: (await finish()).id, secret }, { ...body, claimCode }, { ...body, ticket },
+  ]) await rejected(post('result', other, { origin }))
+  await rejected(get(origin + '/api/donate/result?id=' + id))
+  await rejected(post('result?id=' + id, body, { origin }))
+  env.LIMIT = { limit: async () => ({ success: false }) }
+  assert.equal((await post('result', body, { origin })).status, 429)
+})
+
 test('one ticket starts at most one assignment even across different targets and after expiry', async (t) => {
   const { post, db, progress, file } = setup(t)
   const { ticket } = browserTicket()
@@ -362,7 +409,9 @@ test('only the originating browser secret or manual code can save a filed receip
   await rejected(post('claim', { ...claim, claimCode }, owner))
   for (const value of [null, [secret], ticket, 'A'.repeat(64), browserTicket().secret])
     await rejected(post('claim', { id, secret: value }, owner))
+  assert.equal((await post('result', claim, { origin })).status, 200)
   assert.equal((await post('claim', claim, owner)).status, 200)
+  assert.equal((await post('result', claim, { origin })).status, 403)
   assert.equal((await post('claim', { id, claimCode }, owner)).status, 200)
   await rejected(post('claim', claim, other))
   await rejected(post('claim', { id, claimCode }, other))
@@ -385,14 +434,109 @@ test('the browser secret expires with the manual code', async (t) => {
   assert.equal(db.prepare('SELECT owner FROM donation_runs').get().owner, null)
 })
 
+test('an open question rotates on a lead, returns after dismissal and stays under review after retention', async (t) => {
+  const { get, start, file, finish, env } = setup(t)
+  const malmi = 'malmi-1979-10ff53a41266'
+  const next = 'thistlemor-1909-9d812442a747'
+  const target = 'ship/' + malmi + '/voyage'
+  const confidential = [lead.url, lead.summary, lead.locator, unresolved.summary]
+  async function checkState(state, slug, mission, featuredState = 'open') {
+    const home = await get(origin + '/api/donate/featured')
+    const preview = await get(origin + '/api/donate/preview?target=' + target)
+    assert.equal(home.status, 200)
+    assert.equal(preview.status, 200)
+    const { current, latest } = await home.json()
+    const { discovery } = await preview.json()
+    assert.equal(current.slug, slug)
+    assert.equal(current.mission, mission)
+    assert.equal(current.state, featuredState)
+    assert.equal(latest.slug, 'heathfield-1910-e840d1e83880')
+    assert.equal(discovery.state, state)
+    assert(!discovery.answer)
+    const visible = JSON.stringify({ current, latest, discovery })
+    for (const value of confidential) assert(!visible.includes(value))
+  }
+  async function submit(report, selected = target) {
+    const { key } = await start({ target: selected })
+    const response = await file(key, report)
+    assert.equal(response.status, 201)
+    const { receipt, claimCode } = await response.json()
+    const id = new URL(receipt).pathname.split('/').at(-1)
+    confidential.push(key, claimCode, id)
+    return id
+  }
+  async function review(id, decision) {
+    const req = request('/api/ops/donations', {}, { id, decision })
+    assert.equal((await reviewDonations(req, env, 'operator')).status, 200)
+  }
+  await checkState('open', malmi, 'voyage')
+  await finish() // A general deck task has a plain-text ID, not a targeted snapshot.
+  await submit(unresolved)
+  await checkState('open', malmi, 'voyage')
+  const first = await submit(lead)
+  await checkState('evidence', next, 'lead')
+  await review(first, 'dismiss')
+  await checkState('open', malmi, 'voyage')
+  const second = await submit(lead)
+  await review(second, 'retain')
+  await checkState('review', next, 'lead')
+  await submit(lead, 'ship/' + next + '/lead')
+  await checkState('review', 'heathfield-1910-e840d1e83880', 'length')
+  await submit(lead, 'ship/heathfield-1910-e840d1e83880/length')
+  await checkState('review', malmi, 'voyage', 'review')
+})
+
+test('a resolved launch question can be read but only a chosen follow-up can start', async (t) => {
+  const { db, post, get, start } = setup(t)
+  const ship = 'ship/heathfield-1910-e840d1e83880/'
+  const target = ship + 'lead'
+  const { ticket } = browserTicket()
+  const preview = await get(origin + '/api/donate/preview?target=' + target)
+  assert.equal(preview.status, 200)
+  const { task, discovery } = await preview.json()
+  assert.equal(task.id, target)
+  assert.equal(discovery.state, 'resolved')
+  assert.match(discovery.answer, /19 September 1887/)
+  assert.deepEqual(discovery.followups.map((f) => f.id).sort(), ['length', 'registry', 'yard'])
+  for (const path of ['heathfield', target, 'heathfield?t=' + ticket]) {
+    const res = await get(origin + '/research/' + path)
+    assert.equal(res.status, 410)
+    assert(!(await res.text()).includes('/api/donate/start'))
+  }
+  for (const body of [{ target }, { target, ticket }])
+    assert.equal((await post('start', body)).status, 410)
+  assert.equal(db.prepare('SELECT count(*) n FROM donation_runs').get().n, 0)
+
+  const selected = ship + 'length'
+  const followup = await (await get(origin + '/api/donate/preview?target=' + selected)).json()
+  assert.equal(followup.task.id, selected)
+  assert.deepEqual((await start({ target: selected, ticket })).task, followup.task)
+})
+
+test('an older receipt preserves the actual assignment when the question is later resolved', async (t) => {
+  const { db, finish, get } = setup(t)
+  const { id } = await finish()
+  const slug = 'heathfield-1910-e840d1e83880'
+  const archived = {
+    id: 'ship/' + slug + '/lead', profile: '/wrecks/' + slug, name: 'Heathfield', year: 1910,
+    question: 'Which original source records the date of the launch at West Hartlepool?',
+  }
+  db.prepare('UPDATE donation_runs SET task=? WHERE id=?').run(JSON.stringify(archived), id)
+  const receipt = await get(origin + '/donate/receipt/' + id)
+  assert.equal(receipt.status, 200)
+  const html = await receipt.text()
+  assert(html.includes(archived.question))
+  for (const value of [lead.url, lead.summary, lead.locator]) assert(!html.includes(value))
+})
+
 test('research links give the agent one exact start request without issuing a grant', async (t) => {
   const { db, get, env } = setup(t)
   const { ticket } = browserTicket()
-  const target = 'ship/heathfield-1910-e840d1e83880/lead'
+  const target = 'ship/heathfield-1910-e840d1e83880/length'
   for (const [path, body] of [
     ['one', {}],
     ['one?t=' + ticket, { ticket }],
-    ['heathfield?t=' + ticket, { target, ticket }],
+    [target + '?t=' + ticket, { target, ticket }],
     ['story/gale/0', { target: 'story/gale/0' }],
   ]) {
     const r = await get(origin + '/research/' + path)

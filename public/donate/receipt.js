@@ -31,6 +31,7 @@ function manualClaim() {
   help.textContent = manualHelp
 }
 
+let removeReport
 if (tabSecret()) {
   get('thanks').textContent = 'You helped investigate'
   get('thanks').hidden = false
@@ -41,9 +42,10 @@ if (tabSecret()) {
     ? 'Your agent sent a source that could help answer this question. See your chat for the details.'
     : 'Your agent recorded what it checked. The question is still open.'
   document.querySelector('.controls a').textContent = 'Help another ship →'
-  help.textContent = 'Sign in within seven days to find this search again in My receipts. No code needed in this tab. The public receipt stays anonymous.'
+  help.textContent = 'Sign in within seven days to save this anonymous receipt. Read the private report first. Saving ends access to the report in this tab.'
   get('manual-code').hidden = code.disabled = true
   useCode.hidden = false
+  removeReport = offerReport()
 }
 useCode.onclick = () => {
   manualClaim()
@@ -106,11 +108,11 @@ if (navigator.share) {
   }
 }
 
-async function post(path, body) {
+async function post(path, body, credentials = 'same-origin') {
   const res = await fetch('/api/donate/' + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    credentials: 'same-origin',
+    credentials,
     referrerPolicy: 'no-referrer',
     redirect: 'error',
     body: JSON.stringify(body),
@@ -120,7 +122,74 @@ async function post(path, body) {
   return res.json()
 }
 
+// The shared page has no report content. Ask only on a deliberate click in
+// the original tab, and discard the text before sharing or leaving this page.
+function offerReport() {
+  const toggle = document.createElement('button')
+  toggle.id = 'show-report'
+  toggle.type = 'button'
+  toggle.setAttribute('aria-controls', 'private-report')
+  const panel = document.createElement('div')
+  panel.id = 'private-report'
+  panel.setAttribute('role', 'status')
+  document.querySelector('.result').append(toggle, panel)
+  let version = 0
+
+  function close() {
+    ++version
+    panel.hidden = true
+    panel.replaceChildren()
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.textContent = 'View private report'
+  }
+
+  function line(label, value) {
+    const row = document.createElement('p')
+    const title = document.createElement('strong')
+    title.textContent = label
+    row.append(title, document.createTextNode(value))
+    panel.append(row)
+  }
+
+  close()
+  toggle.onclick = async () => {
+    if (!panel.hidden) return close()
+    const current = ++version
+    const secret = tabSecret()
+    toggle.textContent = 'Hide private report'
+    toggle.setAttribute('aria-expanded', 'true')
+    panel.hidden = false
+    panel.textContent = 'Loading your report…'
+    try {
+      if (!secret) throw Error()
+      const result = await post('result', { id, secret }, 'omit')
+      if (current !== version || panel.hidden) return
+      if (tabSecret() !== secret || result.outcome !== outcome || !result.summary) throw Error()
+      panel.replaceChildren()
+      line(outcome === 'lead' ? 'What your agent found' : 'What your agent checked', result.summary)
+      if (result.locator) line('Where to look', result.locator)
+      if (result.url) line('Source', result.url)
+      const note = document.createElement('small')
+      note.textContent = 'Unverified agent notes. The public receipt omits these notes.'
+      panel.append(note)
+    } catch (error) {
+      if (current !== version) return
+      panel.textContent = error.status === 429
+        ? 'Too many requests. Try again in a minute.'
+        : 'Couldn’t load the private report. Check your agent’s chat for the details.'
+    }
+  }
+  get('copy-link').addEventListener('click', close)
+  get('share').addEventListener('click', close)
+  window.addEventListener('pagehide', close)
+  return () => {
+    close()
+    toggle.hidden = true
+  }
+}
+
 function showSaved() {
+  removeReport?.()
   try {
     sessionStorage.removeItem(storageKey)
   } catch {

@@ -1,4 +1,5 @@
 // Run with ELS_RUNTIME_MODULES pointing at Wrangler's node_modules.
+import { createHash, randomBytes } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
@@ -57,7 +58,14 @@ try {
       headers: { 'content-type': 'application/json', ...(key && { authorization: 'Bearer ' + key }) },
       body: JSON.stringify(body),
     })
-  const target = 'ship/heathfield-1910-e840d1e83880/lead'
+  const ship = 'ship/heathfield-1910-e840d1e83880/'
+  const resolved = ship + 'lead'
+  const past = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + resolved)
+  assert.equal(past.status, 200)
+  assert.equal((await past.json()).discovery.state, 'resolved')
+  assert.equal((await post('start', { target: resolved })).status, 410)
+
+  const target = ship + 'length'
   const preview = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + target)
   assert.equal(preview.status, 200)
   const { task } = await preview.json()
@@ -66,7 +74,9 @@ try {
   assert.equal((await post('start', { target: target + '/unknown' })).status, 404)
   assert.equal(await db.prepare('SELECT count(*) n FROM donation_runs').first('n'), 0)
 
-  const start = await post('start', { target })
+  const secret = randomBytes(32).toString('hex')
+  const ticket = createHash('sha256').update(secret).digest('hex').slice(0, 32)
+  const start = await post('start', { target, ticket })
   assert.equal(start.status, 201)
   const issued = await start.json()
   assert.deepEqual(issued.task, task)
@@ -79,9 +89,23 @@ try {
   const filed = await post('file', privateNote, issued.key)
   assert.equal(filed.status, 201)
   const { receipt, claimCode } = await filed.json()
+  const receiptId = new URL(receipt).pathname.split('/').at(-1)
+  const result = await mf.dispatchFetch(origin + '/api/donate/result', {
+    method: 'POST',
+    headers: { origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ id: receiptId, secret }),
+  })
+  assert.equal(result.status, 200)
+  assert.deepEqual(await result.json(), privateNote)
+  assert.equal(await db.prepare('SELECT owner FROM donation_runs WHERE id=?').bind(receiptId).first('owner'), null)
+  const stage = async () => {
+    const response = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + target)
+    return (await response.json()).discovery.state
+  }
+  assert.equal(await stage(), 'evidence')
   const shared = await (await mf.dispatchFetch(receipt)).text()
   assert(shared.includes(task.name))
-  for (const privateValue of [issued.key, claimCode, privateNote.url, privateNote.locator, privateNote.summary])
+  for (const privateValue of [issued.key, claimCode, secret, ticket, privateNote.url, privateNote.locator, privateNote.summary])
     assert(!shared.includes(privateValue), 'Private guest data appeared on a receipt')
 
   // The operator sees the selected question alongside the private report.
@@ -90,15 +114,16 @@ try {
   assert.equal((await reviewDonations(queue, { DB: db }, null)).status, 403)
   const { items } = await (await reviewDonations(queue, { DB: db }, 'operator')).json()
   assert.equal(items.length, 1)
-  assert.equal(items[0].id, new URL(receipt).pathname.split('/').at(-1))
+  assert.equal(items[0].id, receiptId)
   assert.deepEqual(items[0].task, task)
   assert.equal(items[0].summary, privateNote.summary)
   const audit = readFileSync('worker/ops.sql', 'utf8').match(/CREATE TABLE IF NOT EXISTS ops_audit [^;]+;/)[0]
   await db.prepare(audit).run()
   const retain = request(path, {}, { id: items[0].id, decision: 'retain' })
   assert.equal((await reviewDonations(retain, { DB: db }, 'operator')).status, 200)
+  assert.equal(await stage(), 'review')
   assert.equal(await (await mf.dispatchFetch(receipt)).text(), shared)
-  console.log('PASS targeted preview, guest filing and private review on local D1')
+  console.log('PASS resolved preview, follow-up, private guest report and operator review on local D1')
 
   for (const id of ['story/gale/0', 'place/gn-4151441', 'question/cb-barge']) {
     const response = await mf.dispatchFetch(origin + '/api/donate/preview?target=' + id)

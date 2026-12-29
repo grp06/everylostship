@@ -12,6 +12,13 @@
 }
 #progress strong { color: var(--sea); font-size: 18px }
 #progress p { grid-column: 1 }
+#progress [role="timer"] {
+  grid-column: 1;
+  font-size: 17px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+#progress[data-state="active"] button { grid-row: 1 / 4 }
 #progress button, #progress a {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -38,6 +45,7 @@
 #progress[data-state="error"], #progress[data-state="expired"] { background: var(--sand) }
 @media (max-width: 740px) {
   #progress:not([hidden]) { display: block; font-size: 15px; padding: 12px 14px }
+  #progress [role="timer"]:not([hidden]) { display: block; margin: 3px 0 }
   #progress button { margin: 0 auto }
   #progress a { margin-top: 12px }
 }
