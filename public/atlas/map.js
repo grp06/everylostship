@@ -95,7 +95,7 @@ function fail(err) {
     const info = document.createElement('small')
     info.textContent = 'Try a browser with WebGL 2, or explore without the map.'
     const link = document.createElement('a')
-    link.href = '/discover'
+    link.href = '/investigations/'
     link.textContent = 'Browse investigations →'
     msg.append(info, link)
   } else by('hint').textContent = 'Unable to update the chart. Refresh to try again.'

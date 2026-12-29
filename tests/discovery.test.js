@@ -1460,3 +1460,108 @@ test('a blocked archive leaves a private trail and the expedition continues with
   await a.share(unresolved.id, false)
   assert.equal((await refresh()).searchHandoff, undefined)
 })
+
+test('expeditions keep their grant, consent, private context and revocation across multiple rounds', async (t) => {
+  const { call, owners, DB } = await setup(t)
+  const a = await voyage(call, owners[0], {
+    share: false,
+    shareChecked: true,
+    pace: 'intensive',
+    minutes: 300,
+  })
+  const ask = () => call('/api/next', a.trip.key, {})
+  const details = () => owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+  assert(Math.abs(a.trip.expires - Date.now() - 300 * 60000) < 10000)
+  assert.equal(a.task.opportunity.parallelSearches, 3)
+  const note = {
+    kind: 'attempt',
+    gap: 'dates',
+    outcome: 'partial',
+    retry: 'lead-001',
+    reasoning: 'A private test with no date verified so far.',
+  }
+  let task = a.task
+  for (let n = 1; n <= 18; n++) {
+    assert.equal(task.opportunity.number, n)
+    assert.equal(task.shareChecked, true)
+    assert.equal(task.share, false)
+    assert.deepEqual(task.scope, scope)
+    assert.equal(task.deadline, a.trip.expires)
+    assert.deepEqual((await ask()).assignment, task.assignment)
+    if (n === 9) {
+      assert.equal(task.opportunity.previousChecks.length, 8)
+      assert(!JSON.stringify(task).includes(note.reasoning))
+    }
+    await file(call, { trip: a.trip, task }, note)
+    const [one, two] = await Promise.all([ask(), ask()])
+    assert.equal(one.assignment, two.assignment)
+    task = one
+  }
+  const d = await details()
+  assert.equal(d.stats.completed, 18)
+  assert.equal(d.stats.leads, 18)
+  assert.notEqual(d.trip.latest, d.trip.id)
+  const latest = await owners[0]('/api/logbook', { view: 'trip', run: d.trip.latest })
+  assert.equal(latest.trip.status, 'assigned')
+  assert.equal(latest.trip.began, d.trip.started)
+  assert.equal(DB.db.prepare('SELECT count(*) n FROM runs WHERE stopped=0').get().n, 1)
+  await owners[1]('/api/logbook', { view: 'trip', run: d.trip.latest }, 404)
+  await owners[1]('/api/stop', { id: d.trip.id })
+  await ask()
+  await owners[0]('/api/stop', { id: d.trip.id })
+  await call('/api/next', a.trip.key, {}, 401)
+  await file(call, { trip: a.trip, task }, note, 401)
+})
+test('renewal is opt-in and cannot revive an expired or stopped expedition', async (t) => {
+  const { call, owners, DB } = await setup(t)
+  for (const minutes of [0, 300.5, 'continuous', -10, 'forever'])
+    await owners[0](explore, { scope, minutes }, 400)
+  for (const opts of [
+    { pace: 'bogus' },
+    { pace: 'maximum', range: 'elsewhere' },
+    { pace: 'standard', range: 'world', mode: 'challenge' },
+  ])
+    await owners[0](explore, { scope, ...opts }, 400)
+  const a = await voyage(call, owners[0], { minutes: 'continuous', pace: 'maximum', share: false })
+  const set = DB.db.prepare('UPDATE runs SET expires=? WHERE id=?')
+  set.run(Date.now() + 60000, a.trip.id)
+  const renewal = await call('/api/next', a.trip.key, {})
+  assert(renewal.deadline > Date.now() + 59 * 60000)
+  assert.equal(renewal.assignment, a.task.assignment)
+  assert.equal(renewal.opportunity.continuous, true)
+  set.run(Date.now() - 1, a.trip.id)
+  await call('/api/next', a.trip.key, {}, 401)
+  const b = await voyage(call, owners[1], { minutes: 1440, pace: 'standard', mode: 'blind' })
+  assert.deepEqual(b.task.opportunity.candidates, [])
+  assert.deepEqual(b.task.opportunity.previousChecks, [])
+  set.run(Date.now() + 60000, b.trip.id)
+  assert((await call('/api/next', b.trip.key, {})).deadline <= Date.now() + 60000)
+})
+for (const range of ['expand', 'world'])
+  test('explicit ' + range + ' consent changes only the next round', async (t) => {
+    const { call, owners } = await setup(t)
+    const a = await voyage(call, owners[0], { minutes: 720, pace: 'standard', range, share: false })
+    let task = a.task
+    for (let i = 0; i < 8; i++) {
+      assert.deepEqual(task.scope, scope)
+      await file(
+        call,
+        { trip: a.trip, task },
+        {
+          kind: 'attempt',
+          gap: 'identity',
+          outcome: 'covered',
+          retry: 'leg-test',
+          reasoning: 'No named vessel could be independently verified.',
+        },
+      )
+      task = await call('/api/next', a.trip.key, {})
+    }
+    assert.equal(task.opportunity.number, 9)
+    if (range === 'expand') assert.deepEqual(task.scope, { ...scope, radiusKm: 20 })
+    else assert.equal(task.scope.radiusKm, 25)
+    const d = await owners[0]('/api/logbook', { view: 'trip', run: a.trip.id })
+    assert.deepEqual(d.trip.scope, scope)
+    await owners[0]('/api/stop', { id: d.trip.latest })
+    await call('/api/next', a.trip.key, {}, 401)
+  })

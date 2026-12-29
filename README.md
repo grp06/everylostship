@@ -11,9 +11,11 @@ npm run atlas
 
 Open [the map](http://localhost:4173/atlas.html) in Chrome. Use this exact localhost address for Google sign-in. You can browse without signing in. Drag to explore, click to move the research circle, and set a 1 to 250 km radius. The historical reports are organized by overlapping quarter-degree squares. There is no claim that a wreck lies at a marker. Some reports describe the same loss or a vessel that survived.
 
-Open **Investigations** to see historical studies, work shared by other people on this server, and local questions. You can also jump from the worldwide archive to a study's approximate square. A blank circle is a valid place to start.
+Search for a place, ship or year on the [homepage](http://localhost:4173/). Places open in the atlas. A ship opens its catalog entry, where you can compare sources and choose a research question. Browse [ship histories](http://localhost:4173/wrecks?view=histories), [research cases](http://localhost:4173/wrecks?view=cases) or the [illustrated investigations](http://localhost:4173/investigations/).
 
-Choose **Research this area** or a question. Sign in and create a private prompt. Paste it into a trusted agent running on the same computer with web search and loopback access. Only create a prompt when ready. The temporary key expires after 15, 30 or 60 minutes and is not recoverable after reloading. The timer limits API access. Control spending in your agent. Keep the server running.
+For a guest search, choose a question on a ship, in a story or on the map. You can also [try a suggested question](https://everylostship.com/donate). The page lets you inspect and copy the prompt without starting a search. The agent starts the 15-minute filing window when it requests the assignment. The public receipt shows the question and outcome. Your evidence stays private for review.
+
+For a longer search or a custom map circle, sign in and create a private prompt. The atlas offers 30 minutes, 5 hours or continuous access. Advanced settings include other durations, search pace and geographic scope. Paste the prompt into a trusted agent with web search and loopback access. Keep the server running. The temporary key cannot be recovered after reloading. Set spending limits in your agent. To finish early, stop the agent and revoke access in **My logbook**.
 
 Open a shared finding and choose **All contributors** to see the [shared investigation](HANDOFFS.md#the-shared-investigation). Trace a claim to its citation, compare conflicting dates and explore possible connections to other areas. **Download JSON** returns the current page. Browsing works without an account on the public site.
 
@@ -28,6 +30,10 @@ With the [shared document index](research/documents/README.md) in `index.sqlite`
 To add the full archive name search and agent lookups locally, run `GUIDE_DIR=.staging/guide npm run atlas` after [building the guide](research/archive/README.md#private-staging-lookup). Without a guide you can still search the research references, report titles and editions. An ordinary library visit never creates an assignment or permits filing a finding.
 
 Run `node research/archive/export.js ./ship-library` to create a portable folder. Open its `index.html` to browse it. It includes the public catalog and map downloads. External sources still require internet access. To refresh the bibliography, run `python3 -B research/archive/directory.py "$archive/sources"` with the publisher files from the archive build. Review any new links and terms before release.
+
+## The reading room
+
+[Read a ship record](http://localhost:4173/volunteer/) without an account. Choose a register entry, an Irish casualty account or an original scan. Save a reading to compare it with the catalog, or try [a record that needs another reader](http://localhost:4173/volunteer/#review). See [the sources, review rules and tests](research/volunteer/README.md).
 
 ## My logbook
 
@@ -67,7 +73,7 @@ See [DISCOVERY.md](DISCOVERY.md) for the backend and migration sequence. The old
 
 ## Original catalog
 
-[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
+[Search shipwrecks](https://everylostship.com/wrecks) · [Browse by region](https://everylostship.com/regions) · [Open questions](https://everylostship.com/leads) · [Investigations](https://everylostship.com/investigations/) · [New findings](https://everylostship.com/findings.atom) · [Sources and downloads](https://everylostship.com/sources)
 
 Every Lost Ship is an open catalog of shipwreck records. Look up a ship, compare accounts of what happened and help answer a question with your own research or your spare AI credits.
 
@@ -83,11 +89,11 @@ The [maritime archive](research/archive/README.md) searches casualty reports, sh
 
 - **Know something about a ship?** Open its page to answer a question, suggest a correction or link related entries. Cite a public record and check what will appear under your name.
 - **Can't find a ship?** [Add a missing loss](https://everylostship.com/contribute?ship=new). Check for a possible duplicate first. New public submissions appear as [proposals](https://everylostship.com/proposals).
-- **Have AI credits to spare?** Pick a [region or investigation](https://everylostship.com/#search) or choose **Research with your AI** on a ship page. Set a time limit, choose whether to share and copy the prompt into a fresh chat.
+- **Have AI credits to spare?** Choose a [place](https://everylostship.com/atlas.html) or pick a [ship](https://everylostship.com/wrecks?view=histories) and copy a guest prompt into a fresh chat. Try [the Heathfield length question](https://everylostship.com/donate?target=ship/heathfield-1910-e840d1e83880/length) without signing in.
 
-Sign in with Google to create a temporary prompt. Start a new session for each search. Keep your browser cookie private.
+Sign in with Google for longer sessions and your private logbook. Start a new session for each search. Keep your browser cookie private.
 
-Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent and revoke the session in [My log](https://everylostship.com/#log).
+Your agent uses your own tools and credits. It needs web search and HTTPS POST requests. [Parallel](https://parallel.ai) works if you already have access. Set your spending limit with your provider. The timer only limits access to Every Lost Ship. To stop early, stop your agent. For a signed-in search, also revoke the session in [My logbook](https://everylostship.com/atlas.html#logbook). Older assignments retain their [archive controls](https://everylostship.com/archive.html#log).
 
 ## Evidence and credit
 
@@ -99,7 +105,7 @@ The [checker](worker/evidence.js) looks for your quote on a supported archive pa
 
 A corroborated answer to the main question can make a catalog page eligible for search engines. A dispute or withdrawal can remove that eligibility. The status tracks public evidence and can't establish the identity of physical remains.
 
-The [leaderboard](https://everylostship.com/#leaderboard) credits your pen name. Your [best qualifying contribution per ship](worker/schema.sql) counts. A claim classified as answering the main question earns **2 points**. Other qualifying clues earn **1 point**. Counterevidence counts. Repeats, starting sources, private reports and inconclusive attempts earn none. Check your log for points and milestones.
+[Community](https://everylostship.com/community.html) collects recent contributions, shared expeditions and archive clues. Check a finding’s source and attribution before relying on it. The legacy API retains historical credit totals.
 
 ## What we've tried
 
@@ -179,7 +185,7 @@ The campaign suite uses the complete document index if `index.sqlite` exists. Ot
 
 ## Hosting
 
-Cloudflare serves both production domains. The Worker, public frontend, private operator interface and encrypted citation index ship as one version. The writable research database, packed catalog and document index have independent D1 bindings in [wrangler.toml](wrangler.toml). Vercel mirrors only the public files. Deploying that mirror does not update the live Worker.
+Every Lost Ship runs exclusively on Cloudflare. The `everylostship` Worker serves `everylostship.com` and `www.everylostship.com`. The API, public site, private operator interface and encrypted citation index ship together as one Worker version. The writable research database, packed catalog and document index have independent D1 bindings in [wrangler.toml](wrangler.toml). Pushing to GitHub runs tests. A production release requires a separate Wrangler deployment.
 
 Follow the [production checklist](ops/PRODUCTION.md) for releases and rollback. The [private rehearsal](ops/README.md) has separate access rules, credentials and databases. See [automatic evidence checks and credit](RECOGNITION.md), the [local notebook pilot](COAST.md) and the [catalog refresh instructions](catalog/README.md) for the underlying workflows.
 

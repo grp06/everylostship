@@ -1,11 +1,12 @@
-// Run separately from atlas-ui.cjs, which uses the same fixed loopback fixture.
+// Use ATLAS_TEST_PORT for an isolated loopback fixture.
 // These accounts, sources and temporary grants never leave the test process.
 const assert = require('node:assert/strict')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const { chromium } = require('playwright-core')
 const fs = require('node:fs')
-const base = 'http://localhost:48473'
+const port = process.env.ATLAS_TEST_PORT || '48473'
+const base = 'http://localhost:' + port
 const aud = 'local.apps.googleusercontent.com'
 const errors = []
 async function visit(browser, sign, phone = false) {
@@ -87,7 +88,7 @@ async function visit(browser, sign, phone = false) {
   async function open() {
     await page.goto(base)
     await shot(phone ? 'Mobile-home' : 'Home')
-    await click('#choose')
+    await click('#term')
     assert(await page.evaluate(() => document.activeElement.id === 'term'))
     if (!phone) await page.route('**/api/atlas/places?*', (r) => r.abort(), { times: 1 })
     await pick('#term').fill('Cocoa Beach')
@@ -153,7 +154,7 @@ async function desktop(v, initial) {
   await click('#questions')
   await page.getByRole('button', { name: /barge reported/ }).click()
   await page.route('**/api/auth/challenge', (r) => r.abort(), { times: 1 })
-  await click('#foot .primary')
+  await click('#foot .extended')
   await page.frameLocator('#setup iframe').getByText('Retry sign-in').click()
   await page.frameLocator('#setup iframe').getByText('Sign in with Google').waitFor()
   await shot('Sign-in')
@@ -203,7 +204,7 @@ async function desktop(v, initial) {
   await shows('.journal-watch', 'Ready to review')
   await shot('Submitted')
   await send('report', first.reportBody)
-  await shows('#setup h2', 'Research complete')
+  await shows('.journal-watch', 'Awaiting next assignment')
   await button('Open my logbook')
   await shows('.j-card', 'Winter Finch')
   assert.equal(await page.locator('.j-card').count(), 1)
@@ -250,11 +251,11 @@ async function mobile(v, first, { initial, recovery, link }) {
   await pick('#foot .primary').waitFor()
   assert.equal(await pick('#km').inputValue(), '30')
   await shot('Mobile-map')
-  await click('#foot .primary')
-  await pick('#setup select').selectOption('30')
+  await click('#foot .extended')
+  await page.getByRole('button', { name: '30 minutes', exact: true }).click()
   await signin()
   await buttonReady(page)
-  assert.equal(await pick('#setup select').inputValue(), '30')
+  assert.equal(await page.locator('#setup select').first().inputValue(), '30')
   assert.equal(await pick('#setup input').isChecked(), false)
   assert.equal(v.writes(), 0)
   await shot('Mobile-setup')
@@ -281,11 +282,12 @@ async function mobile(v, first, { initial, recovery, link }) {
   await shot('Mobile-stopped')
   await button('Continue research')
   await shows('#setup h2', '30 km')
+  assert.equal(await page.locator('#setup select').first().inputValue(), '30')
   await click('#dismiss')
   assert.equal(v.writes(), 1)
   await click('#questions')
   await page.getByRole('button', { name: /barge reported/ }).click()
-  await click('#foot .primary')
+  await click('#foot .extended')
   await button('Create private prompt')
   const send = await v.agent()
   const { assignment } = await send('next')
@@ -296,7 +298,7 @@ async function mobile(v, first, { initial, recovery, link }) {
   const found = await send('notes', { assignment, ...recovery })
   const comparison = await send('notes', { assignment, ...link(first, found.id) })
   await send('report', found.reportBody)
-  await shows('.j-status', 'Completed')
+  await shows('.j-progress', 'Your agent can request another.')
   const card = (id) => page.locator('[data-note="' + id + '"]')
   await card(found.id).evaluate((e) => e.scrollIntoView({ block: 'center' }))
   await shot('Mobile-source')
@@ -322,6 +324,8 @@ async function recovery(v) {
   await shows('.j-card', 'recovery')
   await shot('Follow-ups')
   await button('Your findings')
+  await button('Stop access')
+  await shows('.j-status', 'Stopped')
   await button('Follow this lead')
   await shows('#setup', 'Next step')
   // A committed grant with a lost HTTP response must never be retried as a read.
@@ -391,11 +395,11 @@ async function openWater(v) {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto(base)
   await shot('Small-home')
-  await pick('#choose').press('Enter')
-  await shows('#lookup', 'Where should we look?')
+  await pick('#term').fill('Cocoa Beach')
+  await shows('#results a', 'Cocoa Beach')
   await shot('Small-search')
   await page.keyboard.press('Escape')
-  assert(await page.evaluate(() => document.activeElement.id === 'choose'))
+  assert(await page.evaluate(() => document.activeElement.id === 'term'))
   // An empty circle in the Pacific needs no existing research question.
   await page.setViewportSize({ width: 768, height: 1024 })
   await page.goto(base + '/atlas.html?lat=-19.34&lon=-134.26&radiusKm=25')
@@ -403,7 +407,7 @@ async function openWater(v) {
   await shows('#content', 'No mapped reports here')
   await shows('#heading', 'South Pacific Ocean')
   await shot('Empty-water')
-  await click('#foot .primary')
+  await click('#foot .extended')
   await page.setViewportSize({ width: 320, height: 640 })
   await page.frameLocator('#setup iframe').getByText('Sign in with Google').waitFor()
   await shot('Small-sign-in')
@@ -433,7 +437,7 @@ async function openWater(v) {
     retry: 'pacific-search',
   })
   await button('Open my logbook')
-  await shows('.j-status', 'Completed')
+  await shows('.j-progress', 'Your agent can request another.')
   await shows('.j-card', 'A missing record doesn’t rule out a wreck.')
   assert.equal(v.writes(), 1)
   await page.setViewportSize({ width: 768, height: 1024 })
@@ -446,7 +450,7 @@ async function openWater(v) {
   await button('Withdraw')
   await shows('.j-state', 'Private')
   await button('Stop access')
-  await shows('.j-progress', 'Access stopped')
+  await shows('.j-status', 'Stopped')
   console.log(
     'PASS keyboard entry, small screen, tablet, blank circle, disconnected status, anonymous no-result search and withdrawal',
   )
@@ -457,7 +461,7 @@ async function run() {
   const server = spawn(process.execPath, ['--import', './tests/atlas-fixtures.js', 'tests/local.js'], {
     env: {
       ...process.env,
-      PORT: '48473',
+      PORT: port,
       RESEARCH_FILE: ':memory:',
       GOOGLE_CLIENT_ID: aud,
       TEST_PUBLIC: JSON.stringify({ ...(await exportJWK(publicKey)), kid: 'fixture', alg: 'RS256' }),

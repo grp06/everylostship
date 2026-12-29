@@ -1,0 +1,393 @@
+{
+  "id": "halifax",
+  "title": "The tug on the wharf",
+  "topic": "The 1917 Halifax Explosion and the rescue by harbour crews",
+  "date": "6 December 1917 – 1920",
+  "region": "Nova Scotia, Canada",
+  "intro": "A sailor on shore was waving at the tug Maggie. He belonged to another tug, Hilford, which the wave had lifted clean out of Halifax Harbour. Now she lay on a heap of timber above the water.",
+  "sources": [
+    {
+      "id": "harbour",
+      "title": "Source of Threat and Source of Assistance",
+      "publisher": "Joseph Scanlon, The Northern Mariner, October 2000",
+      "url": "https://cnrs-scrn.org/northern_mariner/vol10/tnm_10_4_39-50.pdf",
+      "note": "Pages 40–46 follow the ships and the people aboard them. Notes 20–31 identify the reports behind the accounts of damage and medical care."
+    },
+    {
+      "id": "maggie",
+      "title": "Halifax Explosion",
+      "publisher": "The Naval Review, account by Rear Admiral Bertram Chambers",
+      "url": "https://halifaxexplosion.net/chambersarticle.pdf",
+      "note": "Chambers describes his view from Maggie on pages 447–448. See pages 451–452 for the harbour survey and Old Colony, and page 454 for the convoy."
+    },
+    {
+      "id": "tug",
+      "title": "The Tug Stella Maris and Her Valiant Attempt to Prevent the Halifax Disaster",
+      "publisher": "Austin Dwyer, Sea History 160, Autumn 2017",
+      "url": "https://seahistory.org/www/wp-content/uploads/SH160-14-18-Halifax.pdf",
+      "note": "The inset on page 17 follows the tug from her first sight of smoke to the moment the crew tried to get a towline ready."
+    },
+    {
+      "id": "navy",
+      "title": "Heroes of the Halifax Explosion",
+      "publisher": "Royal Canadian Navy",
+      "url": "https://www.canada.ca/en/navy/services/history/heroes-halifax-explosion.html",
+      "note": "The account names the seven men in Niobe’s boat and reproduces the citation for the Albert Medal."
+    },
+    {
+      "id": "whaler",
+      "title": "Albert Medals underline heroism, horror of 1917 Halifax Explosion",
+      "publisher": "Canadian War Museum",
+      "url": "https://www.warmuseum.ca/articles/albert-medals-underline-heroism-horror-of-1917-halifax-explosion",
+      "note": "The museum distinguishes the Canadian steamboat from the British rowing boat and describes the change of plan aboard the latter."
+    },
+    {
+      "id": "fire",
+      "title": "Halifax, the Royal Canadian Navy and the First World War",
+      "publisher": "Halifax Military Heritage Preservation Society, Historical Paper 4",
+      "url": "https://hmhps.ca/pdf/HMHPS-Historical-Paper-No-4.pdf",
+      "note": "Pages 9–10 follow the attempt to help the burning freighter and the later fight to put out a fire on Musquash."
+    },
+    {
+      "id": "decision",
+      "title": "Wreck Commissioner’s Inquiry Decision, 4 February 1918",
+      "publisher": "Canadian wreck inquiry, transcription hosted by HalifaxExplosion.net",
+      "url": "https://halifaxexplosion.net/inquiry.pdf",
+      "note": "Compare the first three findings on collision and responsibility with the last recommendation on harbour regulations.",
+      "transcript": "Such a collision was caused by violation of the rules of navigation.",
+      "rights": "Finding 2, page 1. Canadian public inquiry decision, 1918. Crown copyright has expired."
+    },
+    {
+      "id": "appeal",
+      "title": "The Persecution of Pilot Mackey",
+      "publisher": "Janet Maybee, The Northern Mariner",
+      "url": "https://www.cnrs-scrn.org/northern_mariner/vol20/tnm_20_149-173.pdf",
+      "note": "See the discussion surrounding notes 25–26 on the Canadian appeal and the ruling by the Judicial Committee of the Privy Council."
+    }
+  ],
+  "answer": {
+    "question": "Which ships collided in the Halifax Explosion?",
+    "text": "On 6 December 1917 the Norwegian Imo struck the French freighter Mont-Blanc in the Narrows of Halifax Harbour. Fire broke out on Mont-Blanc. Her cargo of explosives detonated at about 9.05 am as sailors tried to take her in tow.",
+    "refs": [
+      "decision",
+      "harbour",
+      "navy",
+      "tug"
+    ]
+  },
+  "timeline": [
+    {
+      "when": "6 Dec · Morning",
+      "title": "The harbour opens",
+      "text": "Once the submarine nets opened, Mont-Blanc steamed into Halifax to join a slow convoy. Imo was heading out. On the way down from Bedford Basin she passed a ship coming in and a tug hauling barges. Then the two freighters came face to face.",
+      "refs": [
+        "harbour",
+        "maggie"
+      ],
+      "ships": [
+        "Mont-Blanc",
+        "Imo",
+        "Stella Maris"
+      ]
+    },
+    {
+      "when": "6 Dec · Before 9.05 am",
+      "title": "A tug turns back",
+      "text": "Captain Horatio Brannen saw smoke and ordered the barges anchored. He turned Stella Maris back. The French crew had taken to their boats. As the burning Mont-Blanc drifted against a wooden pier, the tug’s men worked to bring a heavy towline up from below.",
+      "refs": [
+        "tug",
+        "navy",
+        "fire"
+      ],
+      "ships": [
+        "Stella Maris",
+        "Mont-Blanc",
+        "HMCS Niobe",
+        "HMS Highflyer"
+      ]
+    },
+    {
+      "when": "6 Dec · About 9.05 am",
+      "title": "Two shores of the harbour",
+      "text": "The explosion destroyed Mont-Blanc and sent a wave through the harbour. The men in Niobe’s steamboat died. One sailor in Highflyer’s rowing boat survived. On the Halifax side Calonne still lay at the wharf. Curaca had crossed the harbour to Dartmouth.",
+      "refs": [
+        "whaler",
+        "harbour",
+        "maggie"
+      ],
+      "ships": [
+        "Mont-Blanc",
+        "HMCS Niobe",
+        "HMS Highflyer",
+        "Calonne",
+        "Curaca"
+      ]
+    },
+    {
+      "when": "6 Dec · From 9.30 am",
+      "title": "A man signals from land",
+      "text": "Rear Admiral Bertram Chambers took Maggie into Bedford Basin to check on the convoy. The ships there had suffered little damage. On the way back Chambers saw a man signalling to him. Chambers went ashore and found two survivors from Hilford, but his own convoy officer had died.",
+      "refs": [
+        "maggie",
+        "harbour"
+      ],
+      "ships": [
+        "Maggie",
+        "Hilford"
+      ]
+    },
+    {
+      "when": "6 Dec · Afternoon",
+      "title": "Two operating rooms afloat",
+      "text": "Sailors brought injured people to Old Colony. A naval surgeon from Changuinola was already at work there when two American ships arrived from sea. With help from the ships and local hospitals, the medical team fitted out two operating rooms.",
+      "refs": [
+        "harbour",
+        "maggie"
+      ],
+      "ships": [
+        "Old Colony",
+        "HMS Changuinola",
+        "USS Tacoma",
+        "USS Von Steuben",
+        "Morrill"
+      ]
+    },
+    {
+      "when": "6 Dec · Evening to 11 Dec",
+      "title": "Can ships get through?",
+      "text": "Wreckage covered the waterfront. Captain Walter Hose arranged for soundings in the Narrows to check for obstructions. The channel was clear that evening, but Highflyer needed repairs. On 11 December she sailed with Knight Templar and the delayed convoy.",
+      "refs": [
+        "harbour",
+        "maggie"
+      ],
+      "ships": [
+        "Knight Templar",
+        "HMS Highflyer"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Who did the courts blame for the collision?",
+    "left": {
+      "label": "The wreck inquiry · 1918",
+      "text": "The first inquiry placed full responsibility for breaking the navigation rules on Mont-Blanc’s pilot and master. It recommended dismissing pilot Francis Mackey and cancelling his licence.",
+      "refs": [
+        "decision",
+        "appeal"
+      ]
+    },
+    "right": {
+      "label": "The final appeal · 1920",
+      "text": "The Judicial Committee of the Privy Council found fault on both ships. Both should have reversed earlier. It also considered Mont-Blanc’s last attempt to turn out of danger excusable in the circumstances.",
+      "refs": [
+        "appeal",
+        "harbour"
+      ]
+    },
+    "conclusion": "The wreck inquiry blamed Mont-Blanc’s pilot and master alone. The later civil proceedings divided responsibility between the ships. A newspaper account of the 1918 inquiry could therefore give a very different impression from the final ruling."
+  },
+  "ships": [
+    {
+      "name": "Mont-Blanc",
+      "area": "Halifax Harbour",
+      "role": "Too slow for the convoy",
+      "story": "Mont-Blanc had picked up her cargo in New York. Her speed ruled her out of the fast convoys leaving the United States. After the collision her crew rowed towards Dartmouth. Most survived, though a gunner died from his injuries.",
+      "question": "Which sailing orders sent the ship to Halifax for a slower crossing?",
+      "refs": [
+        "harbour",
+        "whaler"
+      ],
+      "slug": "ss-mont-blanc-1917"
+    },
+    {
+      "name": "Imo",
+      "area": "Halifax Harbour",
+      "role": "The ship driven ashore",
+      "story": "Imo was bound for New York in ballast on relief work for Belgium. The blast killed her captain and pilot, while most of the people below decks survived. Chambers could see her stranded on the Dartmouth shore.",
+      "question": "Which members of the bridge watch survived to give evidence about Imo’s movements?",
+      "refs": [
+        "harbour",
+        "maggie",
+        "appeal"
+      ],
+      "slug": "imo-1917-b607686dee42"
+    },
+    {
+      "name": "Stella Maris",
+      "area": "Halifax Harbour",
+      "role": "The abandoned tow",
+      "story": "The barges Brannen left behind carried cinders from the dockyard. By the time he got back to the fire the job facing his crew was to move a freighter with a burning deck. Only five aboard Stella Maris survived.",
+      "question": "Did any survivor describe how far the crew had got with the hawser?",
+      "refs": [
+        "tug",
+        "harbour"
+      ],
+      "slug": "stella-maris-1917-3584604e8c77"
+    },
+    {
+      "name": "HMCS Niobe",
+      "area": "Halifax Harbour",
+      "role": "Seven men in a pinnace",
+      "story": "The former patrol cruiser served as a depot ship. Acting Boatswain Albert Mattison led six other volunteers into the harbour in her small steamboat. Their parent ship survived the explosion and went back to work after repairs.",
+      "question": "Which men appear in the boat crew list alongside the two Albert Medal recipients?",
+      "refs": [
+        "navy",
+        "whaler"
+      ]
+    },
+    {
+      "name": "HMS Highflyer",
+      "area": "Halifax Harbour",
+      "role": "The rowers change course",
+      "story": "The officer in charge of Highflyer’s whaler decided the burning ship was beyond saving. He turned his men towards Imo in the hope of securing a tow there. After the blast the cruiser’s engineers on shore helped search homes in Dartmouth.",
+      "question": "What did the surviving oarsman say about the order to turn towards Imo?",
+      "refs": [
+        "whaler",
+        "harbour",
+        "fire"
+      ]
+    },
+    {
+      "name": "Picton",
+      "area": "Halifax Harbour",
+      "role": "Another cargo at risk",
+      "story": "Men on the waterfront knew Picton carried ammunition. They covered the hatches as Mont-Blanc drifted closer. After the blast Picton herself caught fire and shipping manager James Harrison went aboard to arrange a tow.",
+      "question": "When does the port’s movement record first show Picton clear of the fire?",
+      "refs": [
+        "harbour"
+      ]
+    },
+    {
+      "name": "Calonne",
+      "area": "Halifax Harbour",
+      "role": "A hull still holding",
+      "story": "Calonne had been loading horses. Chambers found her listing heavily. The upper part of the steamer lay in ruins, but the hull was still intact and her moorings had held.",
+      "question": "What damage did the first surveyor record below the main deck?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    },
+    {
+      "name": "Curaca",
+      "area": "Halifax Harbour",
+      "role": "Across to Dartmouth",
+      "story": "Chambers could see the broken masts and funnel and a deep dent in Curaca’s stern. Part of the ship lay underwater. Even from his tug he could not say whether the blast or the wave had carried her across.",
+      "question": "Does a witness on the Dartmouth side give the time Curaca reached shore?",
+      "refs": [
+        "maggie",
+        "harbour"
+      ],
+      "slug": "curaca-1917-eabf8e0d6d60"
+    },
+    {
+      "name": "Hilford",
+      "area": "Halifax Harbour",
+      "role": "A tug high and dry",
+      "story": "Hilford carried people on convoy business. The wave tossed the tug onto timber on the wharf. Captain Arthur Hickey drowned. From Maggie, Chambers at first saw only a small wrecked tug high above the water.",
+      "question": "How does the convoy office list distinguish Hilford’s crew from officers travelling aboard?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    },
+    {
+      "name": "Maggie",
+      "area": "Halifax Harbour",
+      "role": "A tug ready to sail",
+      "story": "Chambers found Maggie already under steam. He went alongside Changuinola and took her relief parties with him. The little tug gave the admiral a way to move between ships while much of the waterfront burned.",
+      "question": "Which ship’s signal log records Chambers ordering the escorts to raise steam?",
+      "refs": [
+        "maggie"
+      ]
+    },
+    {
+      "name": "Musquash",
+      "area": "Halifax Harbour",
+      "role": "Ammunition in the fire",
+      "story": "Musquash broke loose and caught fire. Two sailors from Highflyer went aboard and got a line secured. Once clear of the wharves they hauled scorched ammunition away from the fire and threw it overboard.",
+      "question": "How does the medal recommendation describe the risk the two volunteers faced?",
+      "refs": [
+        "fire",
+        "harbour"
+      ]
+    },
+    {
+      "name": "W.H. Lee",
+      "area": "Halifax Harbour",
+      "role": "Hoses through the doors",
+      "story": "The tender brought firefighting equipment alongside Musquash. Closed doors stood between the hoses and the flames. The two sailors on the tug forced a way through so the tender’s crew could put the fire out.",
+      "question": "Which compartments did the sailors open for the hose crew, according to the captain’s report?",
+      "refs": [
+        "fire",
+        "harbour"
+      ]
+    },
+    {
+      "name": "HMS Changuinola",
+      "area": "Halifax Harbour",
+      "role": "A route past the fires",
+      "story": "As fires blocked movement along the railway tracks, a lieutenant gathered four cutters to take injured people by water to docks near the hospitals. The ship’s surgeon, Howard Blackburn, also went from ship to ship treating survivors.",
+      "question": "Can hospital admission times be matched to the arrival of the four cutters?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    },
+    {
+      "name": "Old Colony",
+      "area": "Halifax Harbour",
+      "role": "A hospital for the day",
+      "story": "Old Colony was a passenger vessel bound for conversion to a minelayer. A tug brought her across from Dartmouth to the naval docks. By then men from the ship had already been searching for survivors ashore.",
+      "question": "How many patients arrived before the ship moved across the harbour?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    },
+    {
+      "name": "Morrill",
+      "area": "Halifax Harbour",
+      "role": "A cutter gives supplies",
+      "story": "A steamer hit the United States Coast Guard cutter, tearing away rigging and damaging the deck. The medical team aboard Old Colony still managed to draw on supplies from Morrill while her crew tried to arrange repairs.",
+      "question": "Which supplies came from Morrill according to the hospital team’s requisitions?",
+      "refs": [
+        "harbour"
+      ]
+    },
+    {
+      "name": "USS Tacoma",
+      "area": "Halifax Harbour",
+      "role": "The shock at sea",
+      "story": "Tacoma was returning from Brest when the explosion caught the attention of the men on watch. Captain Powers Symington sent word to Washington of the change of course. That night 75 officers and men from the cruiser joined patrols in Halifax.",
+      "question": "When did the ship’s wireless staff record sending the message to Washington?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ],
+      "slug": "tacoma-1924-d376eb36c6e9"
+    },
+    {
+      "name": "USS Von Steuben",
+      "area": "Halifax Harbour",
+      "role": "A fresh night watch",
+      "story": "The troopship arrived with Tacoma. City troops had spent the day recovering bodies. That evening Von Steuben provided 150 officers and men for the night patrol, twice the number from the cruiser.",
+      "question": "How many nights did the troopship’s watch bill assign sailors to patrol ashore?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    },
+    {
+      "name": "Knight Templar",
+      "area": "Halifax Harbour",
+      "role": "An escort waits to sail",
+      "story": "Knight Templar was an armed merchant ship. Chambers went aboard to see Captain Hose about checking the channel. Even after the damage to the other escort had been repaired, bad weather delayed the convoy.",
+      "question": "How does the convoy sailing list count Knight Templar among the escorts and merchant vessels?",
+      "refs": [
+        "harbour",
+        "maggie"
+      ]
+    }
+  ]
+}

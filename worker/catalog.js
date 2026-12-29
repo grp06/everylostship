@@ -1,3 +1,11 @@
+import { historyFor } from './histories/store.js'
+import { discoveryHistory } from './discovery/history.js'
+import { shipDiscovery, shipStates } from './discovery/state.js'
+import { evidenceFor } from './campaign-brief.js'
+import { notes as studyNotes } from './story-notes.js'
+import studyAreas from './story-areas.json' with { type: 'json' }
+import { renderHistory, missionForm } from './histories/profile.js'
+import { reader, readerPaths, readingBySlug } from './reader.js'
 import { libraryPage as renderLibrary } from './directory.js'
 import experiment from '../research/prospective/results.json' with { type: 'json' }
 import { institutions, reportLinks } from './institutions.js'
@@ -7,8 +15,10 @@ import { attempts, pastSearches, claimTable } from './history.js'
 import { brief, investigations, leads, paired, reviewed } from './questions.js'
 import regions from '../catalog/regions.json' with { type: 'json' }
 import redirects from '../catalog/redirects.json' with { type: 'json' }
+import { shipImpact } from './impact/ledger.js'
+import { panel } from './impact/page.js'
 import { features, record, search, block, comparisonPage, fold } from './library.js'
-import { entries, bylines, hrefFor, listProposals, getProposal } from './contribute.js'
+import { entries, hrefFor, listProposals, getProposal } from './contribute.js'
 import { cases, fields, gaps } from '../public/cases.js'
 import { form } from './form.js'
 import collections from '../catalog/manifest.json' with { type: 'json' }
@@ -94,7 +104,7 @@ const titleRow = (x) =>
 const areaLink = (r) => '/regions/' + r[0]
 const add = more('/contribute?ship=new', 'Add a missing ship')
 const keyFor = (s) => 'w:' + s
-const css = '/style.css?v=4'
+const css = '/style.css?v=6'
 function response(req, body, type, cache = 'private, no-store', status = 200) {
   return new Response(req.method === 'HEAD' ? null : body, {
     status,
@@ -113,7 +123,7 @@ function html(
   title,
   desc,
   body,
-  { index = true, canonical, staticPage = false, parent, contribute = false } = {},
+  { index = true, canonical, staticPage = false, parent, contribute = false, history = false, plate } = {},
 ) {
   const path = canonical || new URL(req.url).pathname
   const crumbs = [['/', 'Every Lost Ship'], ...(parent ? [parent] : []), [path, title]]
@@ -131,14 +141,16 @@ function html(
     req,
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${esc(title)} · Every Lost Ship</title><meta name="description" content="${esc(desc)}">
- <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/clipper.png">
+ <meta property="og:title" content="${esc(title)} · Every Lost Ship"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}${esc(plate || '/clipper.png')}">
  ${index ? '<link rel="canonical" href="' + esc(origin + path) + '"><script type="application/ld+json">' + structured + '</script>' : '<meta name="robots" content="noindex,follow">'}
- <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=3"><link rel="icon" href="/mark.svg">
- ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=4"></script>' : ''}</head><body>
+ <link rel="alternate" type="application/atom+xml" title="New findings" href="/findings.atom"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="/catalog.css?v=5"><link rel="icon" href="/mark.svg">
+ ${plate ? '<script src="/welcome/count.js" defer></script>' : ''}
+ ${history ? '<link rel="stylesheet" href="/histories/profile.css?v=3">' : ''}
+ ${contribute ? '<link rel="stylesheet" href="/contribute.css?v=3"><script type="module" src="/contribute.js?v=5"></script>' : ''}</head><body>
  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Every Lost Ship</a>
- <nav><a href="/wrecks">Shipwrecks</a><a href="/regions">Regions</a><a href="/investigations">Investigations</a><a href="/discoveries">Discoveries</a></nav><a class="log" href="/#log">My log</a></header>
+ <nav><a href="/atlas.html">Map</a><a href="/investigations/">Stories</a><a href="/community.html">Findings</a></nav><a class="log" href="/donate">Help with research</a></header>
  <main class="${contribute ? '' : 'catalog'}">${body}</main>
- <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/contribute">Contribute</a><a href="/sources">Sources &amp; data</a><a href="/institutions">For archives</a><a href="/#leaderboard">Leaderboard</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
+ <footer><a class="brand" href="/"><img src="/mark.svg" alt="" width="27" height="27">Every Lost Ship</a><a href="/atlas.html#logbook">My logbook</a><a href="/contribute">Add evidence</a><a href="/sources">Sources &amp; data</a><a href="/institutions">For archives</a><a href="/wrecks">Ship catalog</a><a href="/library">Research library</a><a href="https://github.com/grp06/everylostship">GitHub ↗</a></footer>
  </body></html>`,
     'text/html',
     staticPage ? 'public, max-age=300, s-maxage=3600' : 'private, no-store',
@@ -215,6 +227,44 @@ function next(params, cursor, path = '/wrecks') {
   return more(path + '?' + p.toString(), 'Next records')
 }
 async function browse(req, env, u, api = false) {
+  const researchCases = more('/wrecks?view=cases', 'Research cases')
+  if (!api && u.searchParams.get('view') === 'histories') {
+    const title = 'Ship histories'
+    const desc = 'Find a ship by name, place or year. Choose a question for your agent to research.'
+    return html(
+      req,
+      title,
+      desc,
+      heading('Ship catalog', title, desc) +
+        `<div class="routes">${more('/wrecks', 'All records')}${researchCases}</div>
+        <section id="browse" aria-label="Find a ship or research task">
+          <div class="lookup lead-filters" role="search" id="filters" hidden>
+            <input type="search" id="search" aria-label="Ship, region or year" placeholder="Ship, region or year" maxlength="150">
+            <select id="task" aria-label="Research task">
+              <option value="">All histories</option>
+              <option value="lead">Featured leads</option>
+              <option value="identity">Ship identity</option>
+              <option value="voyage">Last voyage</option>
+              <option value="incident">Loss account</option>
+            </select>
+            <button id="random">Random task</button>
+          </div>
+          <div class="routes">
+            <span id="summary" role="status" tabindex="-1">Opening ship histories…</span>
+            <button class="mini" id="clear" hidden>Clear filters</button>
+          </div>
+          <noscript>Search the <a href="/wrecks">full catalog</a> without JavaScript.</noscript>
+          <div class="directory" id="results"></div>
+          <div class="routes" id="pagination" role="group" aria-label="Search results" hidden>
+            <button class="mini" id="prev">Previous</button>
+            <span id="position"></span>
+            <button class="mini" id="next">Next</button>
+          </div>
+        </section>
+        <script type="module" src="/histories/browse.js?v=2"></script>`,
+      { index: false },
+    )
+  }
   const args = parseQuery(u.searchParams)
   if (!args) return api ? json(req, { error: 'Check name, year, region or cursor.' }, 400) : missing(req)
   const { q, region, year, after } = args
@@ -225,7 +275,11 @@ async function browse(req, env, u, api = false) {
   const lead = empty ? num(counts.total) + ' catalog entries. Some ships appear in several archives.' : null
   const regionsLink = more('/regions', 'Browse by region')
   const term = [q, year].filter(Boolean).join(' ')
-  const headings = heading('Every Lost Ship', title, lead) + query(term, region)
+  const histories = new URLSearchParams({ view: 'histories' })
+  if (term || region) histories.set('q', [term, region].filter(Boolean).join(' '))
+  const headings = heading('Every Lost Ship', title, lead) +
+    '<div class="routes">' + more('/wrecks?' + histories, 'Ship histories') + researchCases + '</div>' +
+    query(term, region)
   const letters = 'abcdefghijklmnopqrstuvwxyz'
     .split('')
     .map((letter) => '<a href="/wrecks?q=' + letter + '">' + letter.toUpperCase() + '</a>')
@@ -337,25 +391,38 @@ function sourceRow(src, slug) {
     src.flag && 'Flag · ' + (flagNames[src.flag] || src.flag),
     src.status && 'Register note · ' + src.status,
   ]
-  return `<div class="citation"><div><span class="small">${esc(dateText(src.date) || 'Undated')}</span><strong>${esc(src.name)}</strong>${join(bits)}</div>
+  return `<div class="citation"><div><span class="small">${esc(dateText(src.date) || 'Undated')}</span><strong>${esc(src.name)}</strong>${join(bits)}${src.description ? '<p>' + esc(src.description) + '</p>' : ''}</div>
  <div>${ext(url, m.title)}${guide}<br><a class="quiet" href="/sources#${esc(src.id)}">${esc(m.license)} · Credits</a>
  ${slug ? '<br>' + more('/wrecks/' + slug, 'View separate entry') : ''}</div></div>`
 }
-function evidence(e, single = true) {
+function evidence(e) {
   const response = '/contribute?ship=' + encodeURIComponent(e.ship) + '&target=' + e.id
   const related = e.related ? '<p>' + more(hrefFor(e.related), 'Proposed connection') + '</p>' : ''
   return `<article class="finding" id="finding-${e.id}"><div class="small">${e.verdict === 'challenges' ? 'Challenge' : e.verdict === 'supports' ? 'Supporting clue' : 'Lead'} · ${esc(new Date(e.finished).toISOString().slice(0, 10))}</div>
- <h3>${single ? '' : '<a href="' + hrefFor(e.ship) + '">' + esc(e.name || cases.find((c) => c.id === e.ship)?.name || 'See record') + '</a> · '}${esc(fields[e.field])} · ${esc(e.val)}</h3>
+ <h3>${esc(fields[e.field])} · ${esc(e.val)}</h3>
  <p>${ext(e.record, e.archive)} mentions “${esc(e.val)}” and “${esc(e.anchor)}” together. ${esc(gaps[e.gap])}.</p>${related}
- <p class="quiet">${e.milestone ? esc(e.milestone) + ' · ' : ''}Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
- <div class="routes">${more(response, 'Add evidence')}${more(response + '&verdict=challenges', 'Challenge')}${more(response + '&mode=agent', 'Ask your agent')}</div></article>`
+ <p class="quiet">Contributed by ${e.github ? '<a href="/#researcher/' + esc(e.github) + '">@' + esc(e.github) + '</a>' : esc(e.alias)} · <a href="/finding/${e.id}">Permalink</a>${e.predecessor ? ' · <a href="/finding/' + e.predecessor + '">Earlier clue</a>' : ''}</p>
+ <div class="routes">${more(response, 'Add evidence')}${more(response + '&verdict=challenges', 'Challenge')}</div></article>`
 }
-function contribute(ship, question, rows, status = 'open', outcome) {
+function contribute(ship, question, status = 'open', outcome, missions = '', anchor = 'research') {
   const link = '/contribute?ship=' + encodeURIComponent(ship)
-  return `<section class="open-question" id="research"><div class="eyebrow">${status === 'open' ? (outcome === 'supported' ? 'Check our reading' : 'Open question') : 'Keep investigating'}</div><h2>${esc(status === 'open' ? question : status === 'disputed' ? 'Can another record settle this?' : 'Can you check this answer?')}</h2>
- <div class="routes"><a class="cta" href="${link}&amp;mode=agent">Research with your AI ↗</a>${more(link, 'Add evidence')}</div>
- <div class="routes">${more(link + '&verdict=challenges', 'Suggest a correction')}${more(link + '&mode=link', 'Link two records')}</div></section>
- ${rows.length ? '<section><h2>Community research</h2><p>Each archive contains the quoted terms. A text match alone can’t establish an identity.</p>' + rows.map((e) => evidence(e)).join('') + '</section>' : ''}`
+  const label = status !== 'open' ? 'Keep investigating' : outcome === 'supported' ? 'Check our reading' : 'Open question'
+  const [prompt, hint] = question.split(/(?<=\?)\s+(?=[^?]+$)/)
+  const guest = ship.startsWith('w:')
+  const href = guest ? '/donate?target=ship/' + ship.slice(2) : link + '&mode=agent'
+  return `<section class="open-question" id="${anchor}">
+    ${missions || `<div class="eyebrow">${label}</div><h2>${esc(prompt)}</h2>
+    <a class="cta" href="${esc(href)}">${guest ? 'Help check this with AI' : 'Send your agent'} →</a>`}
+    ${guest ? '<p class="quiet">Use your own AI agent for up to 15 minutes. No sign-in needed.</p>' : ''}
+    <details><summary>Already have evidence?</summary>
+      ${hint && !missions ? '<p>' + esc(hint) + '</p>' : ''}
+      <div class="routes">${more(link, 'Add evidence')}${more(link + '&verdict=challenges', 'Suggest a correction')}${more(link + '&mode=link', 'Link two records')}</div>
+    </details>
+  </section>`
+}
+
+function communityEvidence(rows) {
+  return rows.length ? '<section><h2>Community research</h2><p>Each archive contains the quoted terms. A text match alone can’t establish an identity.</p>' + rows.map(evidence).join('') + '</section>' : ''
 }
 const outcomes = {
   supported: 'Supported by the evidence',
@@ -406,17 +473,53 @@ function researchPage(req) {
     { staticPage: true },
   )
 }
-function report(t) {
-  if (!t) return ''
-  return (
-    '<section id="study"><div class="small">Archive study · ' +
-    outcomes[t.outcome] +
-    '</div><div class="routes">' +
-    t.links.map(([label, url]) => ext(url, label)).join('') +
-    '</div><p class="quiet">Project research · ' +
-    more('/research', 'See the full study') +
-    '</p></section>'
-  )
+function report(study) {
+  const { slug, outcome, question, links } = study
+  const [title = question, , next] = studyNotes[slug] || []
+  const { lat, lon, region } = studyAreas[slug]
+  const map = '/atlas.html?' + new URLSearchParams({ lat, lon, radiusKm: 25, study: slug })
+  return `<section id="study" class="ship-study">
+    <div><div class="small">${outcomes[outcome]}</div><h2>${esc(title)}</h2>
+    <p>${esc(study.summary)}</p>
+    ${next ? '<p><strong>Next step</strong> ' + esc(next) + '</p>' : ''}
+    <div class="routes">${links.map(([label, url]) => ext(url, label)).join('')}</div>
+    ${more('/research', 'About the archive study')}</div>
+    <a class="ship-chart" href="${esc(map)}">
+      <img src="/stories/${esc(slug)}.webp" width="640" height="336" alt="Illustrated chart of ${esc(region)}">
+      ${esc(region)} · View on map →<br>
+      <small>Approximate area only. The chart does not pinpoint a wreck.</small>
+    </a>
+  </section>`
+}
+
+async function atlasLink(env, slug) {
+  if (!env.WORLD_INDEX) return ''
+  const cell = await env.CATALOG.prepare('SELECT y,x FROM atlas WHERE slug=? ORDER BY y,x LIMIT 1')
+    .bind(slug).first()
+  if (!cell) return ''
+  const params = new URLSearchParams({ lat: cell.y / 4 + 0.125, lon: cell.x / 4 + 0.125, radiusKm: 25, ship: slug })
+  return more('/atlas.html?' + params, 'View on map')
+}
+
+async function sharedReadings(env, slug) {
+  if (!env.DOCUMENT_INDEX) return ''
+  const q = (sql, ...args) => env.DB.prepare(sql).bind(...args)
+  const row = await q('SELECT question FROM campaign_cases WHERE slug=?', slug).first()
+  if (!row) return ''
+  // Read only the existing public projection. Withdrawals, holds and eligibility
+  // changes must be reflected immediately in the uncached catalog response.
+  const { citations } = await evidenceFor({ env, q }, row.question, 3)
+  if (!citations.length) return ''
+  const path = '/campaign/ship/' + slug
+  return `<section id="findings"><h2>Sources shared by researchers</h2>
+    <p class="quiet">A source can mention a ship without confirming what happened to it.</p>
+    ${citations.map((c) => `<div class="citation">
+      <div>${ext(c.url, c.publisher)}<br><small>${esc(c.status)}</small></div>
+      <div><a href="${esc(c.contributor.profile)}">${esc(c.contributor.name)}</a><br>
+      ${more(path + '#note-' + c.id, 'See reading')}</div>
+    </div>`).join('')}
+    ${more(path + '#findings', 'All shared readings')}
+  </section>`
 }
 
 function reading(status, rows, question) {
@@ -480,7 +583,14 @@ async function detailPage(req, env, slug, api) {
   const src = d.sources || []
   const matches = await Promise.all((d.possible || []).map((id) => record(env, id)))
   const others = matches.filter(Boolean).map((x) => ({ ...x, source: JSON.parse(x.detail).sources[0] }))
-  const research = await entries(env, keyFor(slug))
+  const ukho = src.some((x) => x.id === 'ukho')
+  const [research, history, states] = await Promise.all([
+    entries(env, keyFor(slug)),
+    ukho ? historyFor(env, slug) : null,
+    ukho ? shipStates(env, slug) : null,
+  ])
+  const discovery = await shipDiscovery(env, slug, undefined, states)
+  const resolved = discovery?.state === 'resolved' ? discovery : null
   const prior = await attempts(
     async (sql, ...args) =>
       (
@@ -507,7 +617,15 @@ async function detailPage(req, env, slug, api) {
     : 'open'
   const check = reviewed.get(slug)
   const study = investigations.get(slug)
-  const { question: q } = brief(row, d, others)
+  const impact = await shipImpact(env.DB, slug)
+  const { question: q, topic } = brief(row, d, others)
+  if (history) {
+    if (resolved) history.tasks = history.tasks.filter((task) => task.id !== resolved.mission)
+    for (const task of history.tasks) {
+      const state = states.get('ship/' + slug + '/' + task.id)
+      if (state) task.state = state
+    }
+  }
   if (api)
     return json(req, {
       slug,
@@ -516,11 +634,14 @@ async function detailPage(req, env, slug, api) {
       region,
       kind,
       ...d,
+      ...(history && { history }),
+      ...(impact && { impact }),
       question: q,
       study,
       experiment: check,
       lead,
       pairedWith: otherLead?.slug,
+      ...(discovery && { discovery }),
       relatedInvestigations: relatedInfo,
       relatedStudies: studyLinks.map((s) => s.slug),
       attempts: prior,
@@ -529,6 +650,7 @@ async function detailPage(req, env, slug, api) {
       url: origin + '/wrecks/' + slug,
     })
   const parent = area(region)
+  const illustrated = readingBySlug.get(slug)
   const isFeature = features.has(slug)
   const title = isFeature
     ? name + ' shipwreck (' + year + ')'
@@ -651,30 +773,49 @@ async function detailPage(req, env, slug, api) {
     .filter((f) => regionName(f.region) === regionName(region) && f.slug !== slug)
     .sort((a, b) => Math.abs(year - a.year) - Math.abs(year - b.year))
     .slice(0, 3)
+  const [map, findings] = await Promise.all([study ? '' : atlasLink(env, slug), sharedReadings(env, slug)])
+  const preferred = study && (topic === 'registry' ? 'identity' : topic)
+  const params = new URL(req.url).searchParams
+  const selected = params.get('mission')
+  const missions = history?.tasks.length
+    ? missionForm(slug, history.tasks, selected, esc, { preferred, skip: params.get('skip') })
+    : ''
+  // Old history links with ?mission=lead#research should show the answer.
+  const legacy = resolved && selected === resolved.mission
+  const hook = resolved ? '' : studyNotes[slug]?.[1] || history?.lead?.text
+  if (history && resolved?.disputed?.includes('built') && history.facts.built)
+    history.facts = { ...history.facts, built: history.facts.built + ' (disputed)' }
   const body = `<article class="story"><div class="crumbs"><a href="/wrecks">Shipwrecks</a>${parent ? ' / <a href="' + areaLink(parent) + '">' + esc(parent[1]) + '</a>' : ''} / ${isFeature ? 'Ship history' : study ? 'Archive study' : d.comparison ? 'Record comparison' : 'Archive entry'}</div>
- ${heading(kindLabel, name, study?.summary || intro)}
- ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
- <p class="routes"><a href="#records">View sources ↓</a><a href="/library?q=${encodeURIComponent(name)}">Find original documents</a><a href="#research">Help investigate ↓</a>${env.DOCUMENT_INDEX && year ? '<a href="/campaign/ship/'+esc(slug)+'">Research log ↗</a>':''}</p>
+ ${heading(kindLabel, name, resolved ? '' : hook || intro)}
+ <p class="routes"><a href="#records">Sources ↓</a>${map}${history ? '<a href="#history">Ship details ↓</a>' : ''}</p>
+ ${illustrated ? more(illustrated.path, 'Read the story · ' + illustrated.title) : ''}
+ ${legacy ? '<div id="research">' : ''}${discoveryHistory(discovery, esc, ext, more)}${legacy ? '</div>' : ''}
+ ${!otherLead || research.length ? contribute(keyFor(slug), q, status, study?.outcome, missions, legacy ? 'other-questions' : 'research') : ''}
+ ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
+ ${study ? report(study) : ''}
+ ${history ? renderHistory(history, esc, hook) : ''}
  ${lead?.summary ? '<section><div class="small">What the dates mean</div><h2>Two attacks, a day apart</h2><p>' + esc(lead.summary) + '</p><div class="routes">' + lead.links.map(([label, url]) => ext(url, label)).join('') + '</div></section>' : ''}
  ${relatedSection}
  ${reading(status, research, q)}
  ${claimTable(research)}
- ${study ? more("/discover/" + slug, "Read the illustrated investigation") : more("/discover/ship/" + slug, "Open shareable report")}
- ${report(study)}
+ ${findings}
+ ${panel(impact)}
+ ${communityEvidence(research)}
  ${check ? '<section id="experiment"><div class="small">Blind archive study</div><h2>Can we recover the name?</h2><p>We hid the name and gave the researchers the date, flag, type and gross tonnage (' + num(check.gross) + ' tons). ' + esc(studyAnswer(check)) + '</p>' + (check.built ? '<p>Our reading of the scan gives a build year of ' + check.built + '. A register could help rule out a namesake.</p>' : '') + '<div class="routes">' + (check.url ? ext(check.url, 'Lloyd’s casualty returns · PDF p. ' + check.page) : '') + more('/experiment#test-' + check.id, 'Compare the two searches') + '</div></section>' : ''}
  ${timeline}
- <section id="records"><h2>Sources</h2>${original || d.links?.map(([t, url]) => ext(url, t)).join(' · ') || ''}
- ${othersSection}${crossCheck}${notes ? '<p class="quiet">' + esc(notes) + '</p>' : ''}<p class="quiet">For historical research only. Please keep exact locations private.</p></section>
- ${otherLead ? '<section class="open-question" id="' + (research.length ? 'compare' : 'research') + '"><h2>' + esc(otherLead.outstanding || otherLead.question) + '</h2>' + more('/wrecks/' + otherLead.slug + '#research', 'Join this investigation') + '</section>' : ''}
- ${!otherLead || research.length ? contribute(keyFor(slug), q, research, status, study?.outcome) : ''}
+ <section id="records"><h2>Sources</h2>
+ ${d.aliases?.length ? '<div class="quiet">Also listed as ' + d.aliases.map(esc).join(', ') + '</div>' : ''}
+ ${original || d.links?.map(([t, url]) => ext(url, t)).join(' · ') || ''}
+ ${othersSection}${crossCheck}${notes ? '<p class="quiet">' + esc(notes) + '</p>' : ''}<div class="routes">${more('/library?q=' + encodeURIComponent(name), 'Find original documents')}${reportLinks(keyFor(slug))}</div><p class="quiet">For historical research only. Please keep exact locations private.</p></section>
  ${pastSearches(prior)}
- ${reportLinks(keyFor(slug))}
  <section><h2>Keep looking</h2><div class="routes">${more('/wrecks?q=' + encodeURIComponent(row.search), 'Similar names')}${year ? more('/wrecks?year=' + year, 'Other entries for ' + year) : ''}</div>
  ${neighbor.length ? list(neighbor.map(titleRow)) : ''}</section></article>`
-  return html(req, title, study?.summary || intro, body, {
+  return html(req, title, resolved?.answer || study?.summary || intro, body, {
     parent: primary,
+    history: !!history || !!study,
+    plate: study && '/stories/' + slug + '.jpg',
     index:
-      isFeature || !!check?.url || !!d.comparison || !!study || !!counterpart || status === 'corroborated',
+      isFeature || !!history || !!check?.url || !!d.comparison || !!study || !!counterpart || status === 'corroborated',
   })
 }
 function sources(req) {
@@ -724,7 +865,6 @@ async function sitemaps(req, env, path) {
   if (index)
     urls = [
       '/sitemaps/pages.xml',
-      '/discover/sitemap.xml',
       ...Array.from({ length: pages }, (_, i) => '/sitemaps/matches-' + (i + 1) + '.xml'),
     ]
   else if (path === '/sitemaps/pages.xml')
@@ -732,9 +872,9 @@ async function sitemaps(req, env, path) {
       '/',
       '/wrecks',
       '/regions',
-      '/investigations',
+      '/wrecks?view=cases',
+      ...readerPaths,
       '/sources',
-      '/discoveries',
       '/research',
       '/experiment',
       '/institutions',
@@ -808,86 +948,47 @@ async function comparisons(req, env, n) {
     { canonical: link(n), staticPage: true },
   )
 }
-async function community(req, env, u) {
-  if (u.pathname === '/investigations') {
-    const title = 'Open investigations'
-    const desc =
-      'Pick a mystery and use your AI credits to check the evidence. Start with a fresh search or follow someone else’s lead.'
-    return html(
-      req,
-      title,
-      desc,
-      heading('Research together', title, desc) +
-        '<div class="routes">' +
-        more('/leads', 'Investigate conflicting records') +
-        more('/institutions', 'For archives') +
-        more('/#search', 'Get a research prompt') +
-        more('/campaign', 'Browse open questions') +
-        more('/research', 'Explore the archive study') +
-        '</div>' +
-        '<h2>From the catalog</h2>' +
-        list(allFeatures.map((f) => item('/wrecks/' + f.slug + '#research', f.name, f.question, f.year))) +
-        '<h2>Named ships</h2>' +
-        list(cases.filter((x) => !x.date).map((c) => item('/case/' + c.id, c.name, c.title, c.year))) +
-        '<h2>Unnamed losses</h2>' +
-        list(cases.filter((x) => x.date).map((c) => item('/case/' + c.id, c.name, c.region, c.date))),
-      { staticPage: true },
-    )
-  }
-  if (u.pathname === '/discoveries') {
-    const rows = (
-      await env.DB.prepare(bylines + ' ORDER BY n.finished DESC LIMIT 40')
-        .bind()
-        .all()
-    ).results
-    const title = 'Discoveries and clues'
-    const desc = 'Trace a name back to the records. A promising match can point to the next question.'
-    return html(
-      req,
-      title,
-      desc,
-      heading('Research notebook', title, desc) +
-        '<div class="routes">' +
-        more('/proposals', 'Proposed losses') +
-        more('/comparisons', 'Compare archives') +
-        more('/#leaderboard', 'Leaderboard') +
-        '</div>' +
-        '<h2>From our research</h2>' +
-        '<div class="routes">' +
-        more('/research', '100 archive investigations') +
-        more('/experiment', 'The blind study') +
-        more('/findings.atom', 'Follow new evidence') +
-        '</div>' +
-        list([
-          item(
-            '/case/loss-19831121',
-            'Dai Lung',
-            'A rescue photograph and a casualty table point to a name.',
-            'Possible match',
-          ),
-          item(
-            '/case/loss-19760712',
-            'Sleipner',
-            'The timber cargo fits. The dates still disagree.',
-            'Possible match',
-          ),
-          item(
-            '/wrecks/ss-justicia-1918',
-            'SS Justicia',
-            'The attack began one day and the ship sank the next.',
-            'Two dates',
-          ),
-          item('/wrecks/hms-curacoa-1942', 'HMS Curacoa', 'Two entries, one collision.', 'Two sections'),
-        ]) +
-        '<h2>Community clues</h2>' +
-        (rows.length
-          ? rows.map((e) => evidence(e, false)).join('')
-          : '<p>New leads appear here when we can match a passage to a public source.</p>') +
-        '<p>' +
-        more('/investigations', 'Investigate a ship') +
-        '</p>',
-    )
-  }
+function redirectTo(path) {
+  return new Response(null, { status: 308, headers: { location: path, 'cache-control': 'private, no-store' } })
+}
+
+function shipCases(req, params) {
+  const options = { all: 'All', open: 'Unsolved', conflict: 'Conflicting accounts', supported: 'Supported' }
+  const show = Object.hasOwn(options, params.get('show')) ? params.get('show') : 'all'
+  const q = (params.get('q') || '').trim().slice(0, 100)
+  const words = fold(q).split(' ')
+  const matches = [...investigations.values()].filter((s) => {
+    const text = fold([s.name, studyAreas[s.slug]?.region, s.year, s.question, s.summary, studyNotes[s.slug]?.[0]].join(' '))
+    return words.every((word) => text.includes(word))
+  })
+  const results = (filter) => matches.filter(s =>
+    filter === 'all' || filter === s.outcome || (filter === 'open' && s.outcome !== 'supported'))
+  const rows = results(show)
+  const pages = Math.max(1, Math.ceil(rows.length / 12))
+  const n = Math.min(pages, Math.max(1, parseInt(params.get('page'), 10) || 1))
+  const path = '/wrecks?view=cases'
+  const url = (filter, page = 1) => path + (q ? '&q=' + encodeURIComponent(q) : '') +
+    (filter === 'all' ? '' : '&show=' + filter) + (page === 1 ? '' : '&page=' + page)
+  const title = 'Research cases'
+  const desc = 'Compare historical accounts of 100 ships and see which questions still need evidence.'
+  return html(req, title, desc, heading('Ship catalog', title, desc) +
+    '<div class="routes">' + more('/wrecks', 'All records') + more('/wrecks?view=histories', 'Ship histories') +
+    more('/discover/random?show=' + show, 'Random case') + '</div>' +
+    `<form role="search" class="lookup" action="/wrecks"><input type="hidden" name="view" value="cases">
+    <input name="q" aria-label="Search research cases" placeholder="Ship, place or year" maxlength="100" value="${esc(q)}">
+    <select name="show" aria-label="Evidence">${Object.entries(options).map(([k, label]) =>
+      `<option value="${k}"${show === k ? ' selected' : ''}>${label} (${results(k).length})</option>`).join('')}</select>
+    <button>Search</button></form>` +
+    (rows.length ? list(rows.slice((n-1)*12, n*12).map(s =>
+      item('/wrecks/' + s.slug + '#study', studyNotes[s.slug]?.[0] || s.question,
+        join([s.name, s.year, studyAreas[s.slug]?.region]), options[s.outcome] || 'Unsolved'))) : '<p>No matches. Try another name or year.</p>') +
+    '<div class="routes">' + (n > 1 ? more(url(show, n - 1), 'Previous') : '') +
+    (pages > 1 ? 'Page ' + n + ' of ' + pages : '') + (n < pages ? more(url(show, n + 1), 'Next') : '') +
+    (q || show !== 'all' ? more(path, 'Clear filters') : '') + '</div>',
+    { canonical: path, index: !q && show === 'all' && n === 1 })
+}
+
+async function proposals(req, env, u) {
   const n = Number(u.searchParams.get('page') || 1)
   if (!Number.isInteger(n) || n < 1 || n > 10000) return missing(req)
   if (u.pathname === '/proposals') {
@@ -918,7 +1019,8 @@ async function community(req, env, u) {
     label(x),
     desc,
     heading('Proposed loss · ' + x.region, label(x), desc) +
-      contribute(x.ship, 'Can an independent account confirm what happened?', await entries(env, x.ship)),
+      contribute(x.ship, 'Can an independent account confirm what happened?') +
+      communityEvidence(await entries(env, x.ship)),
     { index: false },
   )
 }
@@ -936,12 +1038,24 @@ export async function catalog(req, env) {
   if (path === '/experiment') return experimentPage(req)
   if (path === '/api/experiment') return json(req, experiment)
   if (path === '/sources') return sources(req)
+  if (readerPaths.includes(path))
+    return response(req, reader(path), 'text/html', 'public, max-age=300, s-maxage=3600')
   if (path === '/research') return researchPage(req)
   if (path === '/regions') return directory(req)
   if (path === '/sitemap.xml' || path.startsWith('/sitemaps/')) return sitemaps(req, env, path)
   if (path === '/api/sources') return json(req, downloads)
-  if (['/discoveries', '/investigations', '/proposals'].includes(path) || path.startsWith('/proposals/'))
-    return community(req, env, u)
+  if (path === '/investigations') return redirectTo('/investigations/')
+  if (path === '/discoveries') return redirectTo('/community.html?view=findings')
+  if (['/histories', '/histories/', '/histories/index.html'].includes(path)) {
+    const params = new URLSearchParams({ view: 'histories' })
+    for (const key of ['q', 'task', 'page']) {
+      const value = u.searchParams.get(key)
+      if (value) params.set(key, value.slice(0, 150))
+    }
+    return redirectTo('/wrecks?' + params)
+  }
+  if (path === '/wrecks' && u.searchParams.get('view') === 'cases') return shipCases(req, u.searchParams)
+  if (path === '/proposals' || path.startsWith('/proposals/')) return proposals(req, env, u)
   if (path === '/wrecks' || path === '/api/wrecks') return browse(req, env, u, path === '/api/wrecks')
   if (path.startsWith('/regions/')) {
     const r = regions.find((x) => areaLink(x) === path)
@@ -1022,7 +1136,7 @@ function leadList(req, u, api) {
     '<div class="routes">' +
     (start ? step(start - 30, 'Previous leads') : '') +
     (after ? step(after, 'Next leads') : '') +
-    more('/investigations', 'All investigations') +
+    more('/wrecks?view=cases', 'Research cases') +
     '</div>' +
     '<p class="quiet">We compare the UK Hydrographic Office inventory with Wikipedia shipwreck lists. Dates can refer to the first incident, sinking or report. ' +
     ext('https://github.com/grp06/everylostship/blob/main/catalog/anomalies.py', 'How we rank leads') +

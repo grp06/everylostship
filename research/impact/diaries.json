@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "robert-morris-1917-866e7e0a5cbf",
+    "url": "https://www.uboatarchive.net/SMU-90/KTBSM90-2.htm",
+    "locator": "U-90, patrol 2, 20 November 1917, 10.12 to 11.15",
+    "method": "bomb",
+    "note": "The diary identifies the 146 GRT schooner Robert Morris by name. Gunfire stopped the ship before a demolition charge sank her.",
+    "ask": "What specific device sank the schooner after the gunfire?",
+    "anchor": "demolition charge"
+  },
+  {
+    "slug": "rowanmore-1916-eb0b4232d44f",
+    "url": "https://www.uboatarchive.net/SMU-57/KTBSM57-2.htm",
+    "locator": "U-57, patrol 2, 26 October 1916, 11.35 to 16.10",
+    "method": "torpedo",
+    "note": "The crew identified Rowanmore after taking her captain aboard. The diary records earlier shell hits, a torpedo strike in the engine room and the sinking that afternoon. Tonnage figures disagree.",
+    "ask": "What compartment did the final hit strike?",
+    "anchor": "engine room"
+  },
+  {
+    "slug": "saint-mirren-1917-c21655170585",
+    "url": "https://www.uboatarchive.net/SMU-87/KTBSM87-1.htm",
+    "locator": "U-87, patrol 1, 26 May 1917, 08.10 to 08.40 and sinking list item 8",
+    "method": "gunfire",
+    "note": "Papers from the boats identified St Mirren, 1,956 gross tons. The diary records the sinking after shellfire. The earlier torpedo attempt concerned Lucipara.",
+    "ask": "How many shells does the sinking list assign to the ship?",
+    "anchor": "39 shells"
+  }
+]

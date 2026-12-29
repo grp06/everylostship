@@ -12,7 +12,11 @@ const assignments = `SELECT t.id,t.run,t.started,t.finished,t.method,t.gap,t.out
 // The private payload is fetched for one owned trip only. List and progress
 // requests use indexed run/task relations and never fetch passages.
 const trips = `SELECT r.id,r.started,r.expires,r.stopped,r.allowance,r.area,r.ship,
+ e.pace,e.reach,e.renewable,e.leg,e.root,
+ (SELECT started FROM runs WHERE id=e.root) began,
+ (SELECT run FROM expedition_legs WHERE root=e.root ORDER BY leg DESC LIMIT 1) latest,
  p.mode,q.id AS question,q.prompt,cp.name AS town,d.anchors,s.lat,s.lon,s.radiusKm,
+ c.vessel,c.year,c.slug,cs.area AS region,
  (SELECT count(*) FROM coast_tasks WHERE run=r.id)+(SELECT count(*) FROM work WHERE run=r.id) claimed,
  (SELECT count(*) FROM coast_tasks WHERE run=r.id AND finished IS NOT NULL)+
  (SELECT count(*) FROM work WHERE run=r.id AND finished IS NOT NULL) finished,
@@ -20,22 +24,30 @@ const trips = `SELECT r.id,r.started,r.expires,r.stopped,r.allowance,r.area,r.sh
  (SELECT count(*) FROM coast_tasks t JOIN research_items i ON i.task=t.id WHERE t.run=r.id)+
  (SELECT count(*) FROM coast_tasks t JOIN identity_readings i ON i.task=t.id WHERE t.run=r.id)+
  (SELECT count(*) FROM work w WHERE w.run=r.id AND w.finished IS NOT NULL) saved
- FROM runs r LEFT JOIN preferences p ON p.run=r.id
+ FROM runs r LEFT JOIN expedition_legs e ON e.run=r.id LEFT JOIN preferences p ON p.run=r.id
  LEFT JOIN coast_questions q ON q.id=p.target AND p.mode LIKE 'coast-%'
  LEFT JOIN coast_places cp ON cp.id=q.place
  LEFT JOIN discovery_context d ON d.run=r.id LEFT JOIN expedition_scope s ON s.run=r.id
+ LEFT JOIN campaign_scopes cs ON cs.run=r.id
+ LEFT JOIN campaign_cases c ON c.brief=cs.subject AND EXISTS (
+   SELECT 1 FROM coast_tasks ct WHERE ct.run=r.id AND ct.question=c.question)
  WHERE r.person=? AND r.allowance>0`
 
 function describe(row, now) {
-  const { town, anchors, lat, lon, radiusKm, ...trip } = row
-  const grid = trip.area.startsWith('grid-')
+  const { town, anchors, lat, lon, radiusKm, vessel, year, slug, region, ...trip } = row
+  // A ship session uses the library's internal area code, not a search circle.
+  const campaign = trip.mode === 'campaign'
+  const grid = !campaign && trip.area.startsWith('grid-')
   const places = JSON.parse(anchors || '[]')
   const nearby = places.find((p) => p.role === 'town') || places.find((p) => p.role === 'waters')
   const scope = radiusKm ? { lat, lon, radiusKm } : null
-  const name = grid ? nearby?.name || 'Open water' : town || trip.area || trip.ship || 'Catalog search'
+  const name = campaign
+    ? vessel ? vessel + ' · ' + year : region || 'Ship research'
+    : grid ? nearby?.name || 'Open water' : town || trip.area || trip.ship || 'Catalog search'
+  if (campaign && slug) trip.ship = 'w:' + slug
   const access = trip.stopped ? 'stopped' : trip.expires <= now ? 'expired' : 'open'
   const status =
-    trip.finished >= trip.allowance
+    trip.finished >= trip.allowance && (!trip.root || trip.latest !== trip.id)
       ? 'complete'
       : access !== 'open'
         ? access
@@ -193,7 +205,7 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
       await all(
         trips +
           (term
-            ? ` AND (instr(lower(coalesce(cp.name,'')||' '||coalesce(q.prompt,'')||' '||r.area||' '||r.ship||' '||coalesce(d.anchors,'')),?)>0 OR EXISTS (
+            ? ` AND (instr(lower(coalesce(c.vessel,'')||' '||coalesce(c.year,'')||' '||coalesce(cs.area,'')||' '||coalesce(cp.name,'')||' '||coalesce(q.prompt,'')||' '||r.area||' '||r.ship||' '||coalesce(d.anchors,'')),?)>0 OR EXISTS (
  SELECT 1 FROM coast_tasks t JOIN coast_notes n ON n.task=t.id WHERE t.run=r.id AND instr(lower(coalesce(n.name,'')||' '||coalesce(n.event,'')),?)>0))`
             : '') +
           ' ORDER BY r.started DESC,r.id DESC LIMIT ? OFFSET ?',
@@ -222,6 +234,17 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
   check(row, 'Expedition unavailable.', 404)
   const trip = describe(row, t)
   if (view === 'pulse') return data({ now: t, trip })
+  const stats = trip.root ? await one(
+    `WITH tasks AS MATERIALIZED (SELECT t.id,t.finished FROM expedition_legs l
+       JOIN coast_tasks t ON t.run=l.run WHERE l.root=?),
+     notes AS MATERIALIZED (SELECT n.kind,n.state,n.outcome,n.citation,n.private_json FROM tasks t
+       JOIN coast_notes n ON n.task=t.id)
+     SELECT (SELECT count(finished) FROM tasks) completed,
+       count(DISTINCT coalesce(citation,json_extract(private_json,'$.url'))) sources,
+       count(*) FILTER (WHERE kind='attempt' AND outcome='inaccessible') blocked,
+       count(*) FILTER (WHERE kind='attempt' AND outcome IN ('partial','poor_ocr')) leads,
+       count(*) FILTER (WHERE kind='fact' AND state='matched') matched,
+       (SELECT max(finished) FROM tasks) lastReport FROM notes`,trip.root) : null
   const tasks = await all('SELECT * FROM (' + assignments + ') WHERE run=? ORDER BY started,id', run)
   const result = page(await all(entries, run, user, user, run, user, pageSize + 1, offset), offset)
   const findings = result.rows.map(entry)
@@ -255,6 +278,7 @@ export async function journal({ person, b, one, all, check, data, t, sourceCheck
     now: t,
     trip,
     timeline,
+    stats,
     entries: findings,
     next: result.next,
     handle: published?.handle || null,

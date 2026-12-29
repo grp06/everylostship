@@ -19,7 +19,10 @@ test('stories keep their original citations, dates, questions and distinction fr
       text = await res.text()
     assert.equal(res.status, 200)
     assert(text.includes('href="' + base + url + '"'))
-    assert(text.includes('Research with your AI'))
+    assert.equal(text.match(/Help check this with AI/g)?.length, 1)
+    assert(text.includes('href="/donate?target=ship/' + f.slug + '"'))
+    assert(text.includes('href="/contribute?ship=w%3A' + f.slug + '"'))
+    assert(text.indexOf('id="research"') < text.indexOf('id="records"'))
     assert(text.includes('Sources'))
     assert(text.includes('application/ld+json'))
     assert(!text.includes('noindex'))
@@ -28,6 +31,10 @@ test('stories keep their original citations, dates, questions and distinction fr
     const d = await (await fetch('/api' + url)).json()
     assert.equal(d.name, f.name)
     assert.equal(d.question, f.question)
+    if (f.slug === 'rms-titanic-1912') {
+      assert(text.includes('pull alongside Carpathia?</h2>'))
+      assert(text.includes('Look for a passenger’s diary'))
+    }
     assert.deepEqual(
       new Set(d.sources.map((x) => JSON.stringify([x.id, x.name, x.date || '']))),
       new Set(f.match.map((x) => JSON.stringify(x))),
@@ -54,9 +61,10 @@ test('sitemap, public API, regions and private inputs', async () => {
   for (const f of features.values()) assert(pages.includes('/wrecks/' + f.slug + '<'))
   for (const path of [
     '/sources',
-    '/investigations',
+    '/investigations/',
+    '/wrecks?view=cases',
     '/regions',
-    '/discoveries',
+    '/wrecks?view=histories',
     '/proposals',
     '/regions/great-lakes',
     '/contribute',
@@ -98,4 +106,29 @@ test('packed read crosses a key boundary, distinguishes missing slugs and advanc
   assert.equal(new Set(seen).size, 96)
   assert.equal((await record(env, 'test-95')).year, 1880)
   assert.equal(await record(env, 'test-94'), null)
+})
+
+test('retired indexes preserve public filters and point to one place per task', async () => {
+  const { fetch } = setup()
+  for (const [old, destination] of [
+    ['/investigations', '/investigations/'],
+    ['/discoveries', '/community.html?view=findings'],
+    ['/histories?q=Malmi&task=voyage&page=2&key=secret', '/wrecks?view=histories&q=Malmi&task=voyage&page=2'],
+    ['/histories/index.html', '/wrecks?view=histories'],
+    ['/histories/', '/wrecks?view=histories'],
+  ]) {
+    for (const method of ['GET', 'HEAD']) {
+      const res = await fetch(old, method)
+      assert.equal(res.status, 308)
+      assert.equal(res.headers.get('location'), destination)
+      if (destination.startsWith("/community.html")) assert(readFileSync("public/community.html").length)
+      else assert.equal((await fetch(destination)).status, 200, destination)
+    }
+  }
+  const cases = await (await fetch('/wrecks?view=cases&q=Baltic&show=open')).text()
+  assert.match(cases, /href="\/wrecks\/malmi-1979-10ff53a41266#study"/)
+  const all = await (await fetch('/wrecks?view=cases')).text()
+  assert.match(all, /Unsolved \(43\)/)
+  assert.match(all, /All \(100\)/)
+  assert.match(all, /view=cases&amp;page=2/)
 })

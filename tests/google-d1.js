@@ -59,6 +59,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-checks.sql')
     await apply(db, 'worker/campaign-roots.sql')
     await apply(db, 'worker/campaign-lookup.sql')
+    await apply(db, 'worker/expeditions.sql')
     const counter = await mf.dispatchFetch(origin + '/api/welcome/count', {
       method: 'POST',
       headers: { origin, 'content-type': 'text/plain' },
@@ -76,6 +77,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     await apply(db, 'worker/campaign-checks.sql')
     await apply(db, 'worker/campaign-roots.sql')
     await apply(db, 'worker/campaign-lookup.sql')
+    await apply(db, 'worker/expeditions.sql')
     const report = async () =>
       Object.fromEntries(
         (await db.prepare(readFileSync('worker/welcome-report.sql', 'utf8')).all()).results.map((r) => [
@@ -201,7 +203,7 @@ export async function verifyGoogle(Miniflare, convert, bundle) {
     const html = await page.text()
     assert(html.includes(initial.url) && !html.includes(initial.reasoning) && !html.includes(grant))
     const areaPage = await mf.dispatchFetch(origin + '/discover/area?lat=28.32&lon=-80.56&radiusKm=25')
-    assert((await areaPage.text()).includes('/discover/ship/demo'))
+    assert((await areaPage.text()).includes('/wrecks/demo'))
     assert.equal((await call('/api/atlas?place=cocoa-beach&focus=demo')).focus.slug, 'demo')
     assert.equal((await action('/api/coast/share', { id: saved.id, share: false }, cookie)).status, 200)
     assert.deepEqual((await call('/api/investigations')).investigations, [])

@@ -1,0 +1,52 @@
+# Every Lost Ship
+
+> A public shipwreck catalog and illustrated atlas. Researchers compare evidence about vessels, voyages and losses.
+
+The illustrated investigations cover 487 vessels, including rescuers and vessels that survived. Each article links its claims to sources and compares conflicting accounts. Use the ship register for individual vessels and the source notes for provenance. A shared name alone cannot establish a ship's identity. Map locations are approximate and unsuitable for navigation.
+
+## Donate a search
+
+- [Guest research instructions](https://everylostship.com/donate.md) for one 15-minute assignment, only when the donor explicitly requests it.
+- [Donor overview](https://everylostship.com/donate) with sharing, privacy and account options. A guest can choose a question about a ship, story or place without signing in. Preserve the exact public target ID supplied by the donor. Opening a question does not start a search.
+
+## Illustrated investigations
+
+- [All 30 investigations](https://everylostship.com/investigations/): Browse by theme, ship, place or year.
+- [November 1890 gale](https://everylostship.com/investigations/gale): The Holy Island rescue and the names Flora Ross and Flower of Ross.
+- [Great Lakes storm of 1913](https://everylostship.com/investigations/lakes): The overturned Charles S. Price and the Regina life jackets.
+- [Alaska whaling disaster of 1871](https://everylostship.com/investigations/whalers): Seven rescue ships and disputed passenger counts.
+- [Spanish Armada in Ireland, 1588](https://everylostship.com/investigations/armada): Survivors who appear in records of multiple wrecks.
+- [Calcutta cyclone of 1864](https://everylostship.com/investigations/cyclone): Two surveys of losses on the Hooghly.
+- [Samoa hurricane of 1889](https://everylostship.com/investigations/samoa): HMS Calliope and rescue attempts at Apia.
+- [Scapa Flow, 1919](https://everylostship.com/investigations/scapa): The scuttling of the German fleet in Orkney.
+- [Dunkirk evacuation, 1940](https://everylostship.com/investigations/dunkirk): Rescues during Operation Dynamo.
+- [Pearl Harbor salvage](https://everylostship.com/investigations/pearl): How destroyers returned to service after the 1941 attack.
+- [Arctic convoys, 1942](https://everylostship.com/investigations/convoy): Silver Sword on PQ 17 and QP 14.
+
+- [Titanic’s wireless calls and the Carpathia rescue in 1912](https://everylostship.com/investigations/titanic): When did Carpathia finish the rescue?
+- [The lost Franklin expedition of 1845 and the search for Erebus and Terror](https://everylostship.com/investigations/franklin): Which winter did Franklin spend at Beechey Island?
+- [The Trafalgar storm of 1805 and the recovery of Santa Ana](https://everylostship.com/investigations/trafalgar): Did Santa Ana sink after Trafalgar?
+- [When did Orient explode at the Battle of the Nile in 1798?](https://everylostship.com/investigations/nile): What time did Orient blow up?
+- [The Battle of Jutland in 1916 and the last signal from HMS Black Prince](https://everylostship.com/investigations/jutland): Did Black Prince go down alongside Defence?
+- [The battles of Coronel and the Falkland Islands in 1914](https://everylostship.com/investigations/coronel): How many men did the British save from Leipzig?
+- [The 1917 Halifax Explosion and the rescue by harbour crews](https://everylostship.com/investigations/halifax): Who did the courts blame for the collision?
+- [The 1905 Mataafa storm on Lake Superior](https://everylostship.com/investigations/mataafa): How many people went down with Ira H. Owen?
+- [The 1940 Armistice Day storm and the rescue of Novadoc](https://everylostship.com/investigations/huron): What was Anna C. Minch carrying to Chicago?
+- [The 1916 rescue of Shackleton’s men on Elephant Island and the Antarctic relief ships](https://everylostship.com/investigations/antarctic): Did the burning clothes guide Yelcho to the camp?
+- [Operation Pedestal and the Malta convoy of August 1942](https://everylostship.com/investigations/pedestal): Which ship exploded on the morning of 13 August?
+- [The 1941 evacuation of Crete by sea](https://everylostship.com/investigations/crete): How many men did Napier and Nizam bring back on 31 May?
+- [The Battle of Midway in 1942 and the two Japanese cruisers](https://everylostship.com/investigations/midway): Did the photographs show a second sinking?
+- [The Battle of Savo Island in 1942 and the loss of HMAS Canberra](https://everylostship.com/investigations/savo): Did Canberra get a shot away?
+- [The rescue of Russian sailors at Tsushima in 1905](https://everylostship.com/investigations/tsushima): Which four ships rescued men from Oslyabya?
+- [Allied ship losses in the Java Sea and Sunda Strait in 1942](https://everylostship.com/investigations/java): What stopped HMS Jupiter?
+- [The bombing of Darwin Harbour on 19 February 1942](https://everylostship.com/investigations/darwin): How many people died aboard USS Peary?
+- [The 1968 Wahine disaster and New Zealand passenger shipwrecks](https://everylostship.com/investigations/wahine): Did 72 or 75 people die when Penguin sank?
+- [Goodwin Sands shipwrecks and rescues off Kent, 1703 to 1954](https://everylostship.com/investigations/goodwin): Did anyone get off Stirling Castle alive?
+- [Sable Island shipwrecks and the origins of lifesaving in Nova Scotia, 1797 to 1898](https://everylostship.com/investigations/sable): Which ship carried the Duke of Kent’s furniture?
+
+## Research tools
+
+- [Ship catalog](https://everylostship.com/wrecks): Vessel records and source links.
+- [Research library](https://everylostship.com/library): Search historical documents.
+- [Sources and data](https://everylostship.com/sources): Catalog coverage and data provenance.
+- [Research cases](https://everylostship.com/wrecks?view=cases): Individual cases and open questions.

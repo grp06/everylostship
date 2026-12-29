@@ -68,7 +68,7 @@ export async function geography(env, scope, band) {
   const [waters, near, counts] = await Promise.all([
     read(
       env,
-      `SELECT g.name,g.kind,w.rings FROM waters w JOIN gazetteer g ON g.id=w.place
+      `SELECT g.id,g.name,g.kind,w.rings FROM waters w JOIN gazetteer g ON g.id=w.place
    WHERE w.south<=? AND w.north>=? AND w.west<=? AND w.east>=? ORDER BY g.name`,
       lat,
       lat,
@@ -102,7 +102,7 @@ export async function geography(env, scope, band) {
     .slice(0, 30)
   const named = waters
     .filter((w) => contains(JSON.parse(w.rings), lat, lon))
-    .map(({ name, kind }) => ({ name, kind }))
+    .map(({ id, name, kind }) => ({ id, name, kind }))
   // If the map has no place name at all, offer nearby archive search terms only.
   const context = []
   if (!places.length && !named.length) {

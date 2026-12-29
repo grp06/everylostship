@@ -8,15 +8,6 @@ export const types = {
   challenge: 'Challenge',
   extension: 'Further research',
 }
-export const boards = {
-  all: 'All research',
-  source: 'Sources',
-  correction: 'Corrections',
-  identification: 'Identifications',
-  discovery: 'Discoveries',
-  corroboration: 'Corroborations',
-  challenge: 'Challenges',
-}
 export const actions = {
   corroboration: 'corroborated',
   correction: 'corrected',
@@ -122,7 +113,10 @@ function entry(raw, handle) {
   return {
     id: requireField(token(raw.id)),
     title: text(raw.title),
-    summary: text(raw.summary),
+    summary:
+      raw.assessment === 'source_changed'
+        ? 'The source has changed. This citation needs checking against the original.'
+        : text(raw.summary),
     type: raw.type,
     contributor,
     status: raw.status,
@@ -188,6 +182,19 @@ export class Unavailable extends Error {
   }
 }
 export function community(request = fetch) {
+  async function read(url, signal, owner = false, mime = 'application/json') {
+    const res = await request(url, {
+      method: 'GET',
+      signal,
+      credentials: owner ? 'same-origin' : 'omit',
+      cache: 'no-store',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      headers: { Accept: mime },
+    })
+    if (!res.ok || !res.headers.get('content-type')?.includes(mime)) throw new Unavailable(res.status)
+    return res
+  }
   async function get(path, { cursor, type, area, researcher, category, signal } = {}, owner = false) {
     const params = new URLSearchParams()
     for (const [key, value] of Object.entries({ cursor, type, area, researcher, category }))
@@ -195,20 +202,59 @@ export function community(request = fetch) {
         requireField(!unsafe.test(value))
         params.set(key, value)
       }
-    const res = await request('/api/community/' + path + (params.size ? '?' + params : ''), {
-      method: 'GET',
-      signal,
-      credentials: owner ? 'same-origin' : 'omit',
-      cache: 'no-store',
-      redirect: 'error',
-      referrerPolicy: 'no-referrer',
-      headers: { Accept: 'application/json' },
-    })
-    if (!res.ok || !res.headers.get('content-type')?.includes('application/json'))
-      throw new Unavailable(res.status)
+    const res = await read('/api/community/' + path + (params.size ? '?' + params : ''), signal, owner)
     return res.json()
   }
   return {
+    async expeditions({ signal, cursor } = {}) {
+      const valid = (id) => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)
+      const after = valid(cursor) ? '?after=' + cursor : ''
+      const raw = await (await read('/api/investigations' + after, signal)).json()
+      return {
+        nextCursor: valid(raw.next) ? raw.next : null,
+        items: project(raw.investigations, (r) => {
+          if (!valid(r.id) || r.withdrawn || (r.visibility && !visible(r))) return null
+          const count = integer(r.contributions, 1)
+          return {
+            id: r.id,
+            title: text(r.prompt),
+            byline: text(r.byline),
+            type: 'extension',
+            label: 'Expedition',
+            status: 'published',
+            summary: count + (count === 1 ? ' shared contribution' : ' shared contributions'),
+            research: { label: 'View expedition', url: '/discover/shared/' + r.id },
+            evidence: [],
+          }
+        }),
+      }
+    },
+    async findings({ signal } = {}) {
+      // The public Atom feed excludes withdrawn clues. Use only text and locally built receipt links.
+      const res = await read('/findings.atom', signal, false, 'application/atom+xml')
+      const xml = new DOMParser().parseFromString(await res.text(), 'application/xml')
+      requireField(xml.documentElement.localName === 'feed')
+      return {
+        nextCursor: null,
+        items: project(Array.from(xml.querySelectorAll('entry')), (row) => {
+          const value = (key) => row.querySelector(key)?.textContent
+          const id = /^https:\/\/everylostship\.com\/finding\/([0-9a-f]{32})$/.exec(value('id'))?.[1]
+          if (!id) return null
+          return {
+            id,
+            title: text(value('title')),
+            byline: text(value('author name')?.replace(/^@/, '')),
+            timestamp: date(value('updated')),
+            type: 'source',
+            label: 'Archive clue',
+            status: 'published',
+            summary: text(value('summary')),
+            research: { label: 'Check the evidence', url: '/finding/' + id },
+            evidence: [],
+          }
+        }),
+      }
+    },
     async profile(handle, opts) {
       return profile(await get('profile/' + requireField(token(handle)), opts), handle)
     },
@@ -240,11 +286,15 @@ export function community(request = fetch) {
       return {
         profile: owner,
         unread: owner ? integer(raw.unread) : 0,
-        outcomes: project(raw.outcomes, (r) => ({
-          label: text(r.label),
-          count: integer(r.count),
-          detail: text(r.detail),
-        })),
+        outcomes: project(
+          raw.outcomes,
+          (r) =>
+            r.label !== 'Recognized' && {
+              label: text(r.label),
+              count: integer(r.count),
+              detail: text(r.detail),
+            },
+        ),
         next: project(raw.next, (r) => link(r)),
         ...page(raw, (r) => owner && entry(r, owner.handle)),
       }

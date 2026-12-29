@@ -1,3 +1,4 @@
+import { durations, lease, opportunity, paces, rotate } from './expeditions.js'
 import { verification } from './peer.js'
 import { record, eventInstructions } from './record.js'
 import { archiveQuestions, archiveState } from './archive-handoff.js'
@@ -157,18 +158,25 @@ async function start(ctx) {
   const explore = ctx.path === '/api/coast/explore'
   fields(ctx, [
     'minutes',
+    'pace',
+    'range',
     'share',
     'shareChecked',
     'mode',
     'scope',
     ...(explore ? ['join', 'checkSources'] : ['place', 'question']),
   ])
-  const { mode = 'explore', minutes = 15, share = false } = b
+  const { mode = 'explore', minutes = 15, share = false, pace, range = 'local' } = b
+  const renewable = minutes === 'continuous'
+  const extended = pace !== undefined
+  check(!extended || (typeof pace === 'string' && Object.hasOwn(paces, pace)), 'Choose a research pace.')
+  check(range === 'local' || (extended && explore && !b.join && mode === 'explore' &&
+    ['expand','world'].includes(range)), 'Choose a local expedition for a specific question.')
   check(
     ['explore', 'blind', 'extend', 'challenge'].includes(mode) &&
       (b.shareChecked === undefined || typeof b.shareChecked === 'boolean') &&
       typeof share === 'boolean' &&
-      [15, 30, 60, 120, 240, 480].includes(minutes),
+      (extended ? renewable || durations.includes(minutes) : [15, 30, 60, 120, 240, 480].includes(minutes)),
     'Invalid expedition settings.',
   )
   if (b.checkSources !== undefined)
@@ -188,7 +196,7 @@ async function start(ctx) {
   const id = uuid(),
     key = 'els_a_' + uuid(),
     now = Date.now(),
-    expires = now + minutes * 60000
+    expires = now + (renewable ? lease : minutes * 60000)
   const [insert] = await env.DB.batch([
     q(
       `INSERT INTO runs(id,token,person,area,ship,started,expires,allowance)
@@ -199,7 +207,7 @@ async function start(ctx) {
       region?.place ?? b.place,
       now,
       expires,
-      Math.min(lanes.length, minutes / 15),
+      extended ? lanes.length : Math.min(lanes.length, minutes / 15),
       person.id,
       now,
     ),
@@ -210,13 +218,14 @@ async function start(ctx) {
       region?.question ?? b.question,
       id,
     ),
+    ...(extended ? [q('INSERT INTO expedition_legs SELECT id,id,0,?,?,? FROM runs WHERE id=?',pace,range,+renewable,id)] : []),
     ...(b.shareChecked ? [q('INSERT INTO peer_consent SELECT id FROM runs WHERE id=?', id)] : []),
     ...(b.checkSources ? [q('INSERT INTO source_consent SELECT id FROM runs WHERE id=?', id)] : []),
     ...(explore ? areaWrites(ctx, region, id) : await scopeWrites(ctx, id, b.place)),
   ])
   check(insert.meta.changes === 1, 'Stop a previous search first.', 409)
   return data(
-    { id, key, expires, ...(region ? { question: region.question, place: region.place } : {}) },
+    { id, key, expires, ...(extended ? {pace,range,renewable} : {}), ...(region ? { question: region.question, place: region.place } : {}) },
     201,
   )
 }
@@ -247,6 +256,11 @@ async function next(ctx) {
   const { r, settings, one, all, run, uuid, data, check } = ctx
   const question = settings.target,
     now = Date.now()
+  const plan = await one('SELECT * FROM expedition_legs WHERE run=?',r.id)
+  if (plan?.renewable && r.expires - now < lease / 2) {
+    await run('UPDATE runs SET expires=max(expires,?) WHERE id=? AND token=? AND stopped=0 AND expires>?',now+lease,r.id,r.token,now)
+    r.expires = now + lease
+  }
   // Single conditional statement serializes lane selection even on concurrent polls.
   // A stopped or expired session immediately releases its unfinished lane.
   await run(
@@ -274,6 +288,7 @@ async function next(ctx) {
   const task = await one('SELECT id,method FROM coast_tasks WHERE run=? AND finished IS NULL', r.id)
   if (!task) {
     const count = await one('SELECT COUNT(*) n FROM coast_tasks WHERE run=?', r.id)
+    if (plan && count.n >= r.allowance) return next(await rotate(ctx,plan))
     return data(count.n >= r.allowance ? { done: true } : { done: false, busy: true, retrySeconds: 60 })
   }
   const brief = await one(questionSQL + ' WHERE c.id=?', question)
@@ -347,6 +362,8 @@ async function next(ctx) {
         question,
       )
   return data({
+    ...(plan ? {opportunity: await opportunity(ctx,plan,task,brief,area.scope,
+      dispatch?.prompt || verify?.prompt || workflow?.followUp?.prompt,blind)} : {}),
     ...(previous.length || coverage.length ? { searchHandoff: searchHandoff(previous, coverage) } : {}),
     ...(verify ? { verification: verify } : {}),
     ...(await one('SELECT 1 FROM peer_consent WHERE run=?', r.id) ? { shareChecked: true } : {}),
@@ -918,7 +935,7 @@ async function readRecord(ctx) {
   return ctx.data(result)
 }
 
-export function coast(ctx) {
+export async function coast(ctx) {
   const { path, check } = ctx
   if (path === '/api/coast/record' && (ctx.query || ctx.r)) return readRecord(ctx)
   if (ctx.query) return path === '/api/coast/resolve' ? resolve(ctx) : browse(ctx)
@@ -930,6 +947,10 @@ export function coast(ctx) {
   if (ctx.r) {
     if (path === '/api/coast/assess') return assess(ctx)
     if (path === '/api/next') return next(ctx)
+    if (path === '/api/coast/pulse') {
+      const task = await ctx.one('SELECT id FROM coast_tasks WHERE run=? AND finished IS NULL',ctx.r.id)
+      return ctx.data({assignment:task?.id ?? null,deadline:ctx.r.expires})
+    }
     if (
       path === '/api/coast/contribute' ||
       (path === '/api/coast/file' && ['reference', 'event'].includes(ctx.b.kind))

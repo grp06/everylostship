@@ -11,6 +11,6 @@ export function form() {
     <div id="review" hidden tabindex="-1"></div>
     <div id="form-error" role="alert" tabindex="-1"></div>
     <div id="form-result" hidden tabindex="-1"></div>
-    <p class="footer-links"><a href="/#log">My log</a> · <a href="/#privacy">Privacy</a> · <a href="/#credit">How points work</a></p>
+    <p class="footer-links"><a href="/archive.html#log">Manage archive searches</a> · <a href="/#privacy">Privacy</a></p>
   </div>`
 }

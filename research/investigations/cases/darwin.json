@@ -1,0 +1,367 @@
+{
+  "id": "darwin",
+  "title": "Back in port for fuel",
+  "topic": "The bombing of Darwin Harbour on 19 February 1942",
+  "answer": {
+    "question": "Which ships did the first Japanese air raid sink in Darwin Harbour?",
+    "text": "The attack on 19 February 1942 sank the destroyer Peary, the tanker British Motorist, the transports Meigs and Mauna Loa, the merchant ships Neptuna and Zealandia and the patrol boat Mavie. The often quoted figure of six counts the large vessels.",
+    "refs": [
+      "library",
+      "inquiry",
+      "list",
+      "boats"
+    ]
+  },
+  "date": "15–20 February 1942",
+  "region": "Northern Australia",
+  "intro": "USS Peary had already sailed away from Darwin. A hunt for a submarine cost her enough fuel to bring her back. Fifty years later, a man who survived the sinking found his own name on a memorial.",
+  "sources": [
+    {
+      "id": "combat",
+      "title": "The Java Sea Campaign · Japanese Air Attack on Darwin",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Java/USN-CN-JavaSea-11.html",
+      "note": "Pages 36–39 follow the Timor convoy back to Darwin, then describe the fates of its four transports.",
+      "transcript": "The Meigs and the Mauna Loa were sunk, and the Portmar beached.",
+      "rights": "U.S. public domain. Official U.S. Navy combat narrative, p. 39, paragraph beginning “The transports were also hit.”"
+    },
+    {
+      "id": "library",
+      "title": "The Bombing of Darwin",
+      "publisher": "Library & Archives NT",
+      "url": "https://lant.nt.gov.au/explore-nt-history/bombing-darwin",
+      "note": "The section “Carnage at sea” specifies six large vessels and gives the revised death toll for Peary."
+    },
+    {
+      "id": "inquiry",
+      "title": "Commission of Inquiry Concerning the Attack on Darwin, 19th February, 1942",
+      "publisher": "Commonwealth of Australia, via Library & Archives NT",
+      "url": "https://lant.nt.gov.au/system/files/uploads/stories/resources/2018-05/D11_NTL-10070-83913-3.pdf",
+      "note": "The report distinguishes losses from beachings and qualifies the likely cause of damage to Barossa."
+    },
+    {
+      "id": "nurse",
+      "title": "Bombing of 2/1st Australian Hospital Ship Manunda in Darwin",
+      "publisher": "Battle for Australia Association",
+      "url": "https://www.battleforaustralia.asn.au/Hospital_Ship.php",
+      "note": "The account names the twelve who died and describes the damage to two nurses’ wards."
+    },
+    {
+      "id": "roll",
+      "title": "Occasional Paper 131 · Destroyer doomed from the start",
+      "publisher": "Naval Historical Society of Australia",
+      "url": "https://navyhistory.au/occasional-paper-131-destroyer-doomed-from-the-start-the-rewritten-story-of-uss-pearys-final-combat-action-in-darwin-1942",
+      "note": "The section “How many Peary people died?” follows the changing count through Dallas Widick’s intervention and the Northern Territory roll of honour."
+    },
+    {
+      "id": "list",
+      "title": "Occasional Paper 74 · World War 2 Arrived on the Australian Mainland",
+      "publisher": "Naval Historical Society of Australia",
+      "url": "https://navyhistory.au/occasional-paper-74-world-war-2-arrived-on-the-australian-mainland",
+      "note": "The tables and annex give ship histories, including the repair and return to service of Portmar."
+    },
+    {
+      "id": "ships",
+      "title": "Naval Action at Darwin, 19 February 1942 · Part 2",
+      "publisher": "Naval Historical Society of Australia",
+      "url": "https://navyhistory.au/naval-action-at-darwin-19-february-1942/2",
+      "note": "This account collects reports from the transports and merchant crews. Its timing of the petrol landing differs from the U.S. Navy narrative."
+    },
+    {
+      "id": "boats",
+      "title": "Naval Action at Darwin, 19 February 1942 · Part 1",
+      "publisher": "Naval Historical Society of Australia",
+      "url": "https://navyhistory.au/naval-action-at-darwin-19-february-1942",
+      "note": "The author distinguishes seven losses inside the harbour from two to the north. The opening recalls Frank Marsh’s view from Deloraine."
+    },
+    {
+      "id": "medical",
+      "title": "Hospital Ships · The Manunda at Darwin",
+      "publisher": "Australian War Memorial, Australian official war history",
+      "url": "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1070408/document/5519696.PDF",
+      "note": "Pages 497–498 describe the damage to the hospital ship and the work of the medical staff until she sailed."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "15–18 Feb",
+      "title": "The convoy turns back",
+      "text": "Four transports set out from Darwin carrying Australian and American troops to reinforce Timor. After air attacks at sea, orders came to turn back. By the morning of the 18th all four ships were back in port.",
+      "refs": [
+        "combat"
+      ],
+      "ships": [
+        "Meigs",
+        "Mauna Loa",
+        "Tulagi",
+        "Portmar"
+      ]
+    },
+    {
+      "when": "18 Feb · Evening",
+      "title": "The escort sails again",
+      "text": "The destroyer Peary took on fuel and sailed west with the cruiser Houston, bound for Bali. After a long hunt for a submarine, Peary had to turn back to refuel again. Houston went on alone.",
+      "refs": [
+        "combat"
+      ],
+      "ships": [
+        "USS Peary"
+      ]
+    },
+    {
+      "when": "19 Feb · Just before 10 am",
+      "title": "Troops still aboard",
+      "text": "By the time Japanese aircraft appeared, Meigs and Mauna Loa had put their troops ashore. Portmar and Tulagi had been waiting for space at the dock. Both still had soldiers aboard as the bombs began to fall.",
+      "refs": [
+        "combat"
+      ],
+      "ships": [
+        "Meigs",
+        "Mauna Loa",
+        "Portmar",
+        "Tulagi"
+      ]
+    },
+    {
+      "when": "19 Feb · Morning",
+      "title": "The boats are ready",
+      "text": "Zealandia’s crew had just finished boat drill. Captain Kerr called for volunteers to take the boats out to men in the water. Then a bomb went down the ship’s own No. 3 hatch. Soon the volunteers’ ship was burning from end to end.",
+      "refs": [
+        "ships"
+      ],
+      "ships": [
+        "Zealandia"
+      ]
+    },
+    {
+      "when": "19 Feb · After the attack",
+      "title": "A second blast at the pier",
+      "text": "The aircraft had gone when Neptuna’s cargo of depth charges exploded. The blast tore apart a section of the pier. The commission investigating the raid thought it probably damaged Barossa too.",
+      "refs": [
+        "inquiry",
+        "boats"
+      ],
+      "ships": [
+        "Neptuna",
+        "Barossa"
+      ]
+    },
+    {
+      "when": "19–20 Feb",
+      "title": "The lifts have stopped",
+      "text": "On the hospital ship Manunda, staff carried patients by hand. The operating theatre was still busy after midnight. Engineers repaired the steering gear and fire mains, and at 11.30 the next night Manunda sailed for Fremantle.",
+      "refs": [
+        "medical"
+      ],
+      "ships": [
+        "Manunda"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "How many people died aboard USS Peary?",
+    "left": {
+      "label": "The inquiry · 80",
+      "text": "In its breakdown of deaths by ship, the Australian inquiry put 80 beside Peary. Historian Tom Lewis found figures of 80 or 81 in early accounts.",
+      "refs": [
+        "inquiry",
+        "roll"
+      ]
+    },
+    "right": {
+      "label": "A survivor counts again",
+      "text": "Around the fiftieth anniversary, Dallas Widick found his own name on a memorial plaque. He counted survivors and put the dead at 91. Subsequent work on the Northern Territory roll of honour brought the figure to 88.",
+      "refs": [
+        "roll",
+        "library"
+      ]
+    },
+    "conclusion": "The Northern Territory archive now gives 88. A useful check would be to compare the last muster with the names on the plaque and the hospital admission lists. Widick’s story shows how even a list of the dead can include a survivor."
+  },
+  "ships": [
+    {
+      "name": "USS Peary",
+      "slug": "peary-1942-7a3867062998",
+      "area": "Darwin Harbour",
+      "role": "A survivor on the memorial",
+      "story": "The U.S. Navy describes five bomb hits on the destroyer. One set off the forward ammunition magazines. Men on the deckhouses kept firing as the ship went down. Dallas Widick lived long enough to challenge the casualty roll.",
+      "question": "Which entries in the last muster can be matched to men treated ashore?",
+      "refs": [
+        "combat",
+        "roll"
+      ]
+    },
+    {
+      "name": "British Motorist",
+      "slug": "british-motorist-1942-f1fb6c6609d0",
+      "area": "Darwin Harbour",
+      "role": "A tanker backs away",
+      "story": "The tanker backed away from the dock during the first attack. The master and the second radio officer died. Years later salvors joined the two ends of the hull together for the tow to Japan, leaving the heavy engine room behind.",
+      "question": "What did the tanker’s last pumping record say about the fuel still aboard?",
+      "refs": [
+        "combat",
+        "list"
+      ]
+    },
+    {
+      "name": "USS William B. Preston",
+      "area": "Darwin Harbour",
+      "role": "Two officers watching Peary",
+      "story": "Lieutenants Wood and Kriloff had a clear view of Peary from this seaplane tender. Both left accounts of the sinking. Their own ship came through badly damaged and had to seek shelter at Broome.",
+      "question": "Which of Wood’s observations in his report of 21 February also appear in Kriloff’s later memoir?",
+      "refs": [
+        "combat",
+        "roll"
+      ]
+    },
+    {
+      "name": "HMAS Swan",
+      "area": "Darwin Harbour",
+      "role": "A near miss with casualties",
+      "story": "A bomb fell close to this Australian sloop. The inquiry lists four deaths, while a naval history published in 2002 counts three dead and 22 wounded.",
+      "question": "Does the sick bay register show a later death among the wounded that could explain the difference?",
+      "refs": [
+        "boats",
+        "inquiry"
+      ]
+    },
+    {
+      "name": "Neptuna",
+      "slug": "neptuna-1942-471dba71504a",
+      "area": "Darwin Harbour",
+      "role": "A dangerous cargo alongside",
+      "story": "The motor ship had started life in Kiel as Rio Panuco. At Darwin she was unloading war supplies with some 200 depth charges aboard. Fire reached them while she was still tied to the wharf.",
+      "question": "How many depth charges had the wharf tally clerks already checked off before the raid?",
+      "refs": [
+        "ships",
+        "boats",
+        "list"
+      ]
+    },
+    {
+      "name": "Barossa",
+      "slug": "barossa-1942-4a122944db7d",
+      "area": "Darwin Harbour",
+      "role": "A tow to Brisbane",
+      "story": "John Rothery, a cadet from Neptuna, remembered fire aboard the freighter on the other side of the pier. Salvors eventually recovered Barossa and sent her south under tow.",
+      "question": "Does the salvage survey separate damage from the air attack from damage caused by the explosion next door?",
+      "refs": [
+        "ships",
+        "inquiry"
+      ]
+    },
+    {
+      "name": "Zealandia",
+      "slug": "zealandia-1942-2e11847bbb66",
+      "area": "Darwin Harbour",
+      "role": "A fireman named Keith",
+      "story": "Before the war the tall funnel of this passenger and cargo steamer was familiar on Australia’s east coast. Three men from her crew died on Manunda. One was the fireman Keith Davern.",
+      "question": "Which two other Zealandia crewmen appear alongside Davern in the hospital ship’s death register?",
+      "refs": [
+        "ships"
+      ]
+    },
+    {
+      "name": "Manunda",
+      "area": "Darwin Harbour",
+      "role": "A hospital under fire",
+      "story": "Sister Margaret de Mestre was one of twelve killed on the hospital ship. Her shipmates sent out a motor lifeboat that picked up more than thirty injured men. By nightfall the ship had 76 patients.",
+      "question": "How many patients in the admission book came aboard in Manunda’s own lifeboat?",
+      "refs": [
+        "medical",
+        "nurse"
+      ]
+    },
+    {
+      "name": "HMAS Platypus",
+      "area": "Darwin Harbour",
+      "role": "A base ship immobilised",
+      "story": "The depot ship had served in Sydney under the name Penguin. She had her old name back by the time three near misses damaged her engine room in Darwin. She continued to serve as the base ship into 1943.",
+      "question": "When does the engineer’s log first report steam available for propulsion after the raid?",
+      "refs": [
+        "list"
+      ]
+    },
+    {
+      "name": "Mavie",
+      "slug": "mavie-1942-f03273612f12",
+      "area": "Darwin Harbour",
+      "role": "Four men came through",
+      "story": "This small patrol lugger lay alongside Platypus. The shock of bombs falling nearby sank her, but all four men aboard got away unhurt.",
+      "question": "Which watch list names the four men aboard Mavie that morning?",
+      "refs": [
+        "list"
+      ]
+    },
+    {
+      "name": "Meigs",
+      "area": "Darwin Harbour",
+      "role": "Room at the wharf",
+      "story": "After the failed run to Timor, the harbour had room for only two of the four transports to put troops ashore at the dock. Meigs was one of the two. Both sank in the raid.",
+      "question": "How many men had the embarkation staff recorded coming ashore from Meigs before the attack?",
+      "refs": [
+        "combat",
+        "inquiry"
+      ]
+    },
+    {
+      "name": "Mauna Loa",
+      "slug": "mauna-loa-1942-910ce5ea669c",
+      "area": "Darwin Harbour",
+      "role": "An open hatch",
+      "story": "The transport carried a crane forward and another aft. A report collected in the Australian naval history describes two bombs falling through an open hatch. The ship broke her back.",
+      "question": "Which hatch appears in the crew’s first damage reports?",
+      "refs": [
+        "ships",
+        "combat"
+      ]
+    },
+    {
+      "name": "Portmar",
+      "slug": "portmar-1942-011e95d2f851",
+      "area": "Darwin Harbour",
+      "role": "Beached to save her",
+      "story": "A near miss opened the hull of the former Centaurus. Her crew ran her ashore. Salvors refloated her on 6 April and sent her to Sydney for repairs, giving her another year of service before a torpedo sank her.",
+      "question": "What temporary patches did the salvage crew record before the tow to Sydney?",
+      "refs": [
+        "ships",
+        "list"
+      ]
+    },
+    {
+      "name": "HMAS Deloraine",
+      "area": "Darwin Harbour",
+      "role": "Steam for a rescue",
+      "story": "Stoker Frank Marsh remembered the first bombs falling between the corvette and the wharf. Once the boilers were ready, Deloraine went alongside the stricken Portmar and took troops off her.",
+      "question": "How many soldiers did the corvette’s duty officer record taking aboard from Portmar?",
+      "refs": [
+        "boats",
+        "ships",
+        "list"
+      ]
+    },
+    {
+      "name": "Tulagi",
+      "area": "Darwin Harbour",
+      "role": "Back afloat next day",
+      "story": "This coastal trader still had American troops aboard. Tulagi went ashore, and the inquiry reported that she escaped damage. She floated again on 20 February.",
+      "question": "Does the deck log record an order to beach the ship before she grounded?",
+      "refs": [
+        "combat",
+        "inquiry",
+        "list"
+      ]
+    },
+    {
+      "name": "Admiral Halstead",
+      "area": "Darwin Harbour",
+      "role": "Fourteen thousand drums of petrol",
+      "story": "One naval history says the freighter had just finished unloading aviation fuel. The U.S. Navy places the unloading after the attack and credits Army volunteers and merchant seamen with the work.",
+      "question": "Which date and shift appear on the wharf receipts for the last drums of aviation fuel?",
+      "refs": [
+        "combat",
+        "ships"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Use the invited Google account. The operator has access to Harbor watch. Reader 
 
 ## Isolation
 
-The Worker serves the project with a separate entry point, staged assets, a dedicated sign-in client, and separate catalog and research D1 databases. Staging has no live domain, Vercel binding, production research, or paid Parallel key. The catalog is a snapshot. Subsequent changes by other worktrees are independent.
+Staging runs on a separate Cloudflare Worker with its own entry point, assets, sign-in client and D1 databases. It has no production domains, live research data or paid Parallel key. The catalog is a snapshot. Subsequent changes by other worktrees are independent.
 
 Only the sign-in shell, the sign-in flow and the generic agent instructions at `/coast.txt` are intentionally readable without an invitation. The site rewrites application links to the staging origin. Research agents can only send temporary tokens to same-origin task POSTs. Static assets and read APIs pass through the access check. Smoke tests use two random secrets. A reader key alone cannot operate the dashboard or act as a signed-in researcher.
 

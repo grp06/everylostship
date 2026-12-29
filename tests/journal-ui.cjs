@@ -3,8 +3,11 @@ const { chromium } = require('playwright-core')
 const fs = require('node:fs')
 async function run() {
   const { demo } = await import('./journal-demo.mjs')
-  const { recovery } = await import('./coast-flow.js')
-  const d = await demo()
+  const { recovery, documents } = await import('./coast-flow.js')
+  const { mexico, paper, first, quote } = await import('./campaign-kit.js')
+  const { campaignIndex } = await import('./campaign-index.js')
+  const index = campaignIndex()
+  const d = await demo(0, index.binding)
   let browser
   try {
     browser = await chromium.launch({
@@ -38,6 +41,12 @@ async function run() {
         ),
         name + ' horizontal overflow',
       )
+      assert(
+        await page.locator('.j-hub').evaluate((hub) =>
+          hub.getBoundingClientRect().bottom <= hub.parentElement.getBoundingClientRect().bottom,
+        ),
+        name + ' contribution links outside the header',
+      )
       if (process.env.SHOTS) {
         fs.mkdirSync(process.env.SHOTS, { recursive: true })
         await page.screenshot({ path: process.env.SHOTS + '/' + name + '.jpg', quality: 89 })
@@ -47,6 +56,9 @@ async function run() {
     await at('.j-card').waitFor()
     await at('.j-nav b').waitFor()
     await page.locator('#splash').waitFor({ state: 'detached', timeout: 25000 })
+    const contacts = page.getByRole('navigation', { name: 'Manage contributions' })
+    assert.deepEqual(await contacts.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+      ['/community.html?view=me', '/archive.html#log'])
     await shot('History')
     await btn('Shared')
     assert.equal(await page.locator('.j-card').count(), 1)
@@ -88,6 +100,7 @@ async function run() {
     await shot('Mobile-review')
     await page.setViewportSize({ width: 320, height: 640 })
     await shot('Narrow')
+    assert(await contacts.isVisible())
     await click('.j-back')
     const search = at('.j-search input')
     await search.fill('nothing here')
@@ -181,10 +194,11 @@ async function run() {
     assert(!(await at('.j-progress').innerText()).includes('five minutes'))
     await at('.j-timeline summary').click()
     await d.send('report', auth, saved.reportBody)
-    await state('Completed')
+    await checkText('.j-progress', 'Your agent can request another.')
     await checkText('.j-timeline li', 'Report received · inaccessible')
-    assert.equal(await page.locator('.j-resume').count(), 0)
     await btn('Stop access')
+    await state('Stopped')
+    assert.equal(await page.locator('.j-resume').count(), 0)
     await page.locator('.j-foot .stop').waitFor({ state: 'detached' })
     await d.send('next', auth, {}, 401)
     assert.equal((await trips())[0].access, 'stopped')
@@ -192,13 +206,34 @@ async function run() {
     await checkText('#heading', 'Saved area')
     assert.equal(await at('#radius').inputValue(), '25')
     await click('#log')
-    await state('Completed')
+    await state('Stopped')
+    documents.set(paper, new Response('<main><p>' + first + '</p></main>', { headers: { 'content-type': 'text/html' } }))
+    const ship = await d.send('campaign/start', d.alice, { key: mexico, limit: 1 }, 201)
+    const agent = { authorization: 'Bearer ' + ship.key }
+    const plan = await d.send('next', agent)
+    const receipt = await d.send('campaign/file', agent, { ...plan.file.required, ...quote() })
+    await search.fill('Mexico')
+    await page.locator('.j-trip').filter({ hasText: /mexico/i }).click()
+    await checkText('.j-card', first)
+    assert.equal(await at('.j-public').getAttribute('href'), '/campaign#logbook')
+    assert.match(await at('.j-foot a').getAttribute('href'), /^\/wrecks\/mexico-/)
+    await shot('Ship')
+    for (const share of [true, false]) {
+      const response = page.waitForResponse('**/api/campaign/share')
+      await btn(share ? 'Share finding' : 'Withdraw')
+      const request = (await response).request()
+      assert.deepEqual(request.postDataJSON(), { id: receipt.id, share })
+      await checkText('.j-card .j-state', share ? 'Shared' : 'Private')
+    }
+    await btn('Stop access')
+    await at('.j-foot .stop').waitFor({ state: 'detached' })
+    await d.send('next', agent, {}, 401)
     await btn('Sign out')
     await at('.journal').waitFor({ state: 'detached' })
     await click('#log')
     await checkText('#setup', 'Sign in with Google')
     assert.equal(await page.locator('.j-card').count(), 0)
-    await page.goto(d.origin + '/replay')
+    await page.goto(d.origin + '/replay', { waitUntil: 'domcontentloaded' })
     await state('Waiting for agent')
     await state('Assignment accepted')
     await state('Findings saved')
@@ -213,7 +248,9 @@ async function run() {
     console.log('PASS saved scope, fresh consent, live updates, private results, revocation, map, logout')
   } finally {
     await browser?.close()
+    documents.delete(paper)
     d.close()
+    index.db.close()
   }
 }
 run().catch((e) => {

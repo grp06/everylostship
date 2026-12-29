@@ -51,7 +51,7 @@
   if (!enabled()) return
   const path = location.pathname
   if (path === '/' || path === '/index.html') window.countVisit('landing')
-  else if (/^\/discover\/[a-z0-9-]+-\d{4}-[a-f0-9]{12}$/.test(path)) window.countVisit('investigation_open')
+  else if (path.startsWith('/wrecks/') && document.getElementById('study')) window.countVisit('investigation_open')
   try {
     const today = new Date().toISOString().slice(0, 10)
     const last = localStorage.getItem(dayKey)

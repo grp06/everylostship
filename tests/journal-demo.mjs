@@ -23,9 +23,17 @@ const types = {
   '.jpg': 'image/jpeg',
   '.json': 'application/json',
 }
+import { chartBuilder } from '../ops/charts.mjs'
+import { grid } from '../public/atlas/coast.js'
+let buildChart
 const assets = {
   async fetch(url) {
     const name = new URL(url).pathname
+    const chart = name.match(/^\/atlas\/charts\/(\d+)\.gz$/)
+    if (chart && Number(chart[1]) < grid * grid) {
+      buildChart ??= chartBuilder()
+      return new Response(buildChart(Number(chart[1])),{headers:{'content-type':'application/gzip'}})
+    }
     const type = types[extname(name)]
     if (!type || name.includes('..') || !/^\/[a-zA-Z0-9_./-]+$/.test(name))
       return new Response(null, { status: 404 })
@@ -37,11 +45,12 @@ const assets = {
     }
   },
 }
-export async function demo(port = 0) {
+export async function demo(port = 0, documentIndex) {
   const { DB, CATALOG } = fixture(true)
   const env = {
     DB,
     CATALOG,
+    DOCUMENT_INDEX: documentIndex,
     PACKED: '1',
     WORLD_INDEX: '1',
     AUTH_MODE: 'google',
@@ -64,7 +73,10 @@ export async function demo(port = 0) {
   const network = globalThis.fetch
   globalThis.fetch = async (input) => {
     const url = String(input.url || input)
-    if (documents.has(url)) return new Response(documents.get(url))
+    if (documents.has(url)) {
+      const body = documents.get(url)
+      return body instanceof Response ? body.clone() : new Response(body)
+    }
     throw Error('This preview is offline')
   }
   let origin

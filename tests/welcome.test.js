@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { database } from './local.js'
 import worker from '../worker/index.js'
 import { investigations } from '../worker/questions.js'
+import { examples } from '../public/community/examples.js'
 
 const origin = 'https://everylostship.com'
 const report = readFileSync('worker/welcome-report.sql', 'utf8')
@@ -70,18 +71,40 @@ test('cross-site, opt-out, rate limited and non-allowlisted requests never incre
   assert.equal((await worker.fetch(new Request(origin + '/api/welcome/count'), {})).status, 405)
   assert.deepEqual(db.prepare(report).all(), [])
 })
-test('homepage highlights, walkthrough citations and random mysteries match the open collection', async () => {
+test('homepage leads to a single search and random open cases land on ships', async () => {
   const html = readFileSync('public/index.html', 'utf8')
-  const lesson = readFileSync('public/welcome/home.js', 'utf8')
   const open = [...investigations.values()].filter((s) => s.outcome !== 'supported')
-  assert(html.includes('See all ' + open.length))
-  const picks = [...html.matchAll(/class="case" href="\/discover\/([^"]+)"/g)]
-  assert.equal(picks.length, 3)
-  for (const [, slug] of picks) assert(open.some((s) => s.slug === slug))
-  for (const [, url] of investigations.get('malmi-1979-10ff53a41266').links) assert(lesson.includes(url))
+  assert.match(html, /<form id="query" action="\/wrecks"/)
+  assert(!html.includes('data-tour'))
+  assert(!html.includes('href="/discover/'))
   for (let i = 0; i < 10; i++) {
     const r = await worker.fetch(new Request(origin + '/discover/random?show=open'), {})
     assert.equal(r.status, 302)
-    assert(open.some((s) => '/discover/' + s.slug === r.headers.get('location')))
+    assert(open.some((s) => '/wrecks/' + s.slug + '#study' === r.headers.get('location')))
+  }
+})
+
+test('the homepage offers the Malmi voyage question while the featured request loads', () => {
+  const html = readFileSync('public/index.html', 'utf8')
+  const slug = 'malmi-1979-10ff53a41266'
+  const featured = html.match(/<section [^>]*aria-labelledby="mystery"[^>]*>([\s\S]+?)<\/section>/)[1]
+  assert(featured.includes('href="/wrecks/' + slug + '#study"'))
+  assert(featured.includes('href="/donate?target=ship/' + slug + '/voyage"'))
+  assert(!featured.includes('heathfield'))
+  for (const port of ['Gdańsk', 'Koverhar', 'Gdynia', 'Turku']) assert(featured.includes(port))
+})
+
+test('the homepage leads with the resolved launch and two archive findings before scripts run', () => {
+  const html = readFileSync('public/index.html', 'utf8')
+  const feed = html.split('<div id="feed">')[1].split('</div>')[0]
+  assert.equal(feed.match(/<a /g).length, 3)
+  assert.match(feed.trim(), /^<a id="latest" href="\/wrecks\/heathfield-1910-e840d1e83880#discoveries">/)
+  assert.match(feed, /Heathfield · Resolved/)
+  assert.match(feed, /19 September 1887/)
+  const archive = examples.filter((item) => ['Revi', 'Yellowstone'].includes(item.name))
+  assert.equal(archive.length, 2)
+  for (const { href, title } of archive) {
+    assert(feed.includes('href="' + href + '"'))
+    assert(feed.includes(title))
   }
 })

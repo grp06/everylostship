@@ -1,0 +1,241 @@
+main {
+  width: min(620px, 92%);
+  margin: clamp(15px, 3vh, 48px) auto 40px;
+}
+article {
+  background: var(--paper);
+  border: 1px solid #c9bea7;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #3e39270c, 0 2px 5px #1235470e;
+  overflow: hidden;
+}
+.chart {
+  height: clamp(84px, 13vh, 150px);
+  position: relative;
+  background: var(--sea) url('/welcome/gulf.webp') center 43% / cover;
+  border-bottom: 1px solid #12354742;
+}
+.chart .sail {
+  width: clamp(74px, 12vh, 134px);
+  height: auto;
+  aspect-ratio: 1;
+  left: 19%;
+  bottom: 9%;
+}
+.chart .sail img {
+  height: auto;
+}
+.chart .gulls {
+  left: 39%;
+  top: 32%;
+  transform: scale(.65);
+}
+article:has(#show-report) .chart {
+  display: none;
+}
+.stub {
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 3vh, 24px) clamp(18px, 6vw, 36px);
+}
+.receipt-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  text-transform: uppercase;
+  font: 12px/1.5 var(--stamp);
+  letter-spacing: .055em;
+  color: var(--quiet);
+}
+.receipt-date time {
+  letter-spacing: 0;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 54px);
+  margin: 18px 0 12px;
+}
+h1 small {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 17px/1.2 Text, system-ui, sans-serif;
+  color: var(--teal);
+  letter-spacing: 0;
+}
+h1 span {
+  font-size: .58em;
+  letter-spacing: -.04em;
+  color: var(--quiet);
+}
+.question {
+  font-size: clamp(17px, 2vw, 19px);
+  line-height: 1.45;
+}
+.profile, #saved a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--teal);
+}
+.result {
+  border-top: 2px dashed var(--line);
+  position: relative;
+}
+.result::before, .result::after {
+  content: '';
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  inset: -12px auto auto -12px;
+  background: var(--pale);
+  border: 1px solid #c9bea7;
+  border-radius: 50%;
+}
+.result::after {
+  left: auto;
+  right: -12px;
+}
+h2 {
+  font-size: clamp(23px, 4vw, 28px);
+  color: var(--teal);
+  margin: 0 0 6px;
+}
+.next {
+  padding: 0 clamp(18px, 6vw, 36px) 20px;
+}
+.next h3 {
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+.result p, .next p, #share-status, details p {
+  font-size: 15px;
+  color: var(--quiet);
+  margin: 0;
+}
+.controls, .entry, #claim-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.controls {
+  justify-content: center;
+  margin: 24px 0 12px;
+}
+#share-status {
+  text-align: center;
+  margin-inline: auto;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 8px;
+}
+details p, #claim-form, #retry {
+  margin: 10px 0;
+}
+#claim-status:empty {
+  margin: 0;
+}
+#login iframe {
+  width: 100%;
+  height: 96px;
+  border: 0;
+}
+.entry {
+  margin-top: 5px;
+}
+#claim-form {
+  align-items: end;
+}
+#use-code {
+  align-self: center;
+  text-decoration: underline;
+  color: var(--teal);
+  text-underline-offset: 4px;
+}
+#manual-code {
+  flex: 1 1 230px;
+}
+#claim-code {
+  display: block;
+  width: 100%;
+}
+.entry input, #manual-link, #claim-code {
+  padding: 10px 12px;
+  border: 1px solid var(--quiet);
+  border-radius: 7px;
+  background: var(--paper);
+  flex: 1 1 230px;
+}
+#manual-link {
+  width: 100%;
+  margin-top: 8px;
+}
+footer a {
+  width: auto;
+}
+@media (max-width: 460px) {
+  .controls .solid {
+    flex: 1 0 100%;
+  }
+  .controls .outline, .entry button, #claim-form button {
+    flex-grow: 1;
+  }
+  .receipt-date {
+    font-size: 11px;
+  }
+  .mast nav > a:last-child {
+    font-size: 13px;
+  }
+}
+#show-report {
+  display: block;
+  margin-top: 4px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--teal);
+}
+#private-report {
+  padding: 14px 16px;
+  background: #eef4ed;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: anywhere;
+}
+#private-report p {
+  color: var(--ink);
+  margin-top: 6px;
+}
+#private-report p:first-of-type {
+  font-size: 17px;
+}
+#private-report strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--teal);
+}
+#private-report code {
+  display: block;
+  margin-top: 8px;
+  font: 13px/1.5 var(--stamp);
+  color: var(--quiet);
+  -webkit-user-select: all;
+  user-select: all;
+}
+#private-report small {
+  display: block;
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 600;
+}
+@media print {
+  #show-report, #private-report {
+    display: none;
+  }
+}
+
+.continue-ship { max-width: 580px; margin: 22px auto 12px; text-align: center; }
+.continue-ship h2 { font-size: 23px; margin-bottom: 6px; }
+.continue-ship a { display: block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }

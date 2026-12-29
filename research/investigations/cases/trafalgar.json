@@ -1,0 +1,365 @@
+{
+  "id": "trafalgar",
+  "title": "The ship the admiral lost",
+  "topic": "The Trafalgar storm of 1805 and the recovery of Santa Ana",
+  "date": "21–30 October 1805",
+  "region": "Southern Spain",
+  "intro": "Vice-Admiral Collingwood had no doubt the Spanish flagship had sunk. He had seen what his own guns had done to her side. Six days after writing the news, he sent a letter to the Spanish admiral who had stayed aboard.",
+  "answer": {
+    "question": "How many ships captured at Trafalgar did the British keep?",
+    "text": "Four prizes stayed in British hands after the October 1805 gale. They were San Ildefonso, San Juan Nepomuceno, Bahama and the French Swiftsure. Some other ships sank under tow. French and Spanish crews recovered others, including Santa Ana.",
+    "refs": [
+      "fraser",
+      "plan",
+      "gazette"
+    ]
+  },
+  "sources": [
+    {
+      "id": "gazette",
+      "title": "Dispatches from Vice-Admiral Collingwood, 22 and 24 October 1805",
+      "publisher": "The London Gazette Extraordinary, 6 November 1805",
+      "url": "https://www.thegazette.co.uk/London/issue/15858/data.pdf#page=3",
+      "note": "Compare the ships claimed on printed page 1366 with the storm report on page 1367. The spelling here is Santa Anna.",
+      "transcript": "The Santa Anna, I have no doubt, is sunk, as her Side was almost entirely beat in",
+      "rights": "Public domain. Extract from the dispatch of 24 October, page 1367. Long s modernized."
+    },
+    {
+      "id": "fraser",
+      "title": "The Enemy at Trafalgar",
+      "publisher": "Edward Fraser, Hodder and Stoughton, 1906",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft/page/297/mode/2up",
+      "note": "Chapter XXIII, pages 297–312, pieces together the storm from logs and letters. See also pages 219–220 for Achille and 253–255 for the correspondence with Álava."
+    },
+    {
+      "id": "alava",
+      "title": "Biografía de don Ignacio María de Álava y Sáenz de Navarrete",
+      "publisher": "Todo a Babor",
+      "url": "https://www.todoababor.es/articulos/bio_alava.htm",
+      "note": "The Spanish biography describes Álava’s wounds and his response to Collingwood’s claim that he was still a prisoner."
+    },
+    {
+      "id": "muster",
+      "title": "The Men of HMS Temeraire at Trafalgar",
+      "publisher": "Navy Records Society",
+      "url": "https://www.navyrecords.org.uk/members_blog/the-men-of-hms-temeraire-at-trafalgar",
+      "note": "The research follows sailors across ships’ books. The prisoner list aboard the British Swiftsure draws from several French ships."
+    },
+    {
+      "id": "coast",
+      "title": "Trafalgar exhibition catalogue",
+      "publisher": "Instituto Andaluz del Patrimonio Histórico",
+      "url": "https://repositorio.iaph.es/bitstream/11532/331052/22/Exposicion_Trafalgar_catalogo.pdf",
+      "note": "The account of the wrecks distinguishes the explosion of Achille from later strandings and deliberate destruction."
+    },
+    {
+      "id": "flag",
+      "title": "Spanish naval ensign captured from San Ildefonso",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-567",
+      "note": "The museum traces the flag from its capture by Defence through Nelson’s funeral to Greenwich."
+    },
+    {
+      "id": "plan",
+      "title": "Bahama, captured in 1805",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-80556",
+      "note": "The catalogue identifies a gun deck plan drawn from the captured ship at Chatham before the ship was broken up."
+    },
+    {
+      "id": "bahama",
+      "title": "Navío Bahama (1780)",
+      "publisher": "Todo a Babor",
+      "url": "https://www.todoababor.es/historia/navio-bahama",
+      "note": "The final paragraphs compare two accounts of Bahama’s fate. The printed May 1805 arrival date precedes the battle. Check Fraser’s footnote on page 312 for the year."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "21 Oct · Afternoon",
+      "title": "A sword changes hands",
+      "text": "Royal Sovereign broke through the allied line astern of Santa Ana. When the Spanish ship surrendered, the wounded Vice-Admiral Ignacio María de Álava was too ill to move. A subordinate’s sword went to Collingwood instead.",
+      "refs": [
+        "fraser",
+        "alava"
+      ],
+      "ships": [
+        "Santa Ana"
+      ]
+    },
+    {
+      "when": "21 Oct · Dusk",
+      "title": "Boats row towards the fire",
+      "text": "A burning mast fell across the boats and spars aboard Achille. Men jumped into the water. The British ship Prince stopped shooting and lowered boats. Even as the rescuers closed in, the heat was setting off loaded guns.",
+      "refs": [
+        "fraser",
+        "gazette",
+        "coast"
+      ],
+      "ships": [
+        "Achille"
+      ]
+    },
+    {
+      "when": "22 Oct",
+      "title": "The tow ropes part",
+      "text": "Collingwood reckoned his crews had taken thirteen or fourteen captured ships in tow. Fougueux broke loose from the frigate Phoebe. Redoutable stayed on her towline until she sank, pulling so much rope down with her that her escort had to cut free.",
+      "refs": [
+        "gazette",
+        "fraser"
+      ],
+      "ships": [
+        "Fougueux",
+        "Redoutable"
+      ]
+    },
+    {
+      "when": "23 Oct",
+      "title": "A break in the gale",
+      "text": "Ships came out of Cádiz to recover the prizes. The British withdrew their men from Santa Ana and let her go. French and Spanish sailors got her back to port. A French frigate also caught up with the drifting Neptuno.",
+      "refs": [
+        "fraser",
+        "alava"
+      ],
+      "ships": [
+        "Santa Ana",
+        "Neptuno"
+      ]
+    },
+    {
+      "when": "24 Oct",
+      "title": "News travels slowly",
+      "text": "While Collingwood was reporting the loss of Santa Ana, his captains were deciding which ships to give up. Sailors ferried the prisoners off Intrépide. That evening the crew of Britannia set the empty ship on fire.",
+      "refs": [
+        "gazette",
+        "fraser",
+        "coast"
+      ],
+      "ships": [
+        "Santa Ana",
+        "Intrépide"
+      ]
+    },
+    {
+      "when": "30 Oct",
+      "title": "Two ships, two endings",
+      "text": "The log of Leviathan records the transfer of stores from San Agustín before the British set her alight. They sank Argonauta at anchor. That same day Collingwood wrote to Álava about the terms of his captivity.",
+      "refs": [
+        "fraser",
+        "coast",
+        "alava"
+      ],
+      "ships": [
+        "San Agustín",
+        "Argonauta",
+        "Santa Ana"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Did Santa Ana sink after Trafalgar?",
+    "left": {
+      "label": "24 October · The dispatch",
+      "text": "Collingwood knew how badly the Spanish ship’s side had suffered. Writing from Euryalus, he told the Admiralty he was sure she had sunk. His letter gives no account of anyone seeing her go down.",
+      "refs": [
+        "gazette"
+      ]
+    },
+    "right": {
+      "label": "30 October · The letter",
+      "text": "By the end of the month Collingwood knew Álava was recovering. He wanted the admiral to consider himself a prisoner pending exchange. Álava replied that he had been unconscious when another officer surrendered the ship.",
+      "refs": [
+        "fraser",
+        "alava"
+      ]
+    },
+    "conclusion": "Santa Ana reached Cádiz. The dispatch preserves an unusually confident mistake. The missing piece is when Collingwood learned of the recovery. An incoming letter about the wounded or an entry in the signal log of Euryalus could narrow that interval."
+  },
+  "ships": [
+    {
+      "name": "Santa Ana",
+      "area": "Gulf of Cádiz",
+      "role": "A disputed surrender",
+      "story": "Álava flew his flag aboard the Spanish three-decker. He later insisted that he still had both his sabre and his sword. Lieutenant Francisco Riquelme had surrendered the ship while the admiral lay wounded.",
+      "question": "Does the British receipt for the surrendered sword name Riquelme?",
+      "refs": [
+        "alava",
+        "fraser"
+      ]
+    },
+    {
+      "name": "Achille",
+      "area": "Gulf of Cádiz",
+      "role": "A prisoner with a name",
+      "story": "A French ship blew up near sunset. One of the men who escaped, Richard Molinos, appears as the last of 403 names on a prisoner list aboard the British Swiftsure. Those names come from several ships.",
+      "question": "Which boat’s return first records Molinos after the explosion?",
+      "refs": [
+        "gazette",
+        "fraser",
+        "muster"
+      ]
+    },
+    {
+      "name": "Fougueux",
+      "area": "Gulf of Cádiz",
+      "role": "A ship without boats",
+      "story": "Master-at-arms Pierre Servaux recalled that the dismasted French ship had no boat left that would float. When she went ashore, men from the British prize crew of Temeraire died alongside the French.",
+      "question": "Which members of the prize crew are marked lost in Temeraire’s muster?",
+      "refs": [
+        "fraser",
+        "muster"
+      ]
+    },
+    {
+      "name": "Redoutable",
+      "area": "Gulf of Cádiz",
+      "role": "The last boat returns",
+      "story": "The British Swiftsure recorded a distress signal at five. The boats came back almost empty on their final trip as the sea rose. Lucas, the French captain, appears first in the British ship’s prisoner list.",
+      "question": "Which survivors did Swiftsure enter in its books on the day after Lucas arrived?",
+      "refs": [
+        "fraser",
+        "muster"
+      ]
+    },
+    {
+      "name": "Algésiras",
+      "area": "Gulf of Cádiz",
+      "role": "The prisoners come up",
+      "story": "Lieutenant Charles Bennett needed more hands to rig temporary masts. When he let the French prisoners on deck, they took command. The two crews worked together to bring the ship into Cádiz.",
+      "question": "Do Bennett’s report and the French officers’ accounts agree on the terms of his release?",
+      "refs": [
+        "fraser"
+      ]
+    },
+    {
+      "name": "Bucentaure",
+      "area": "Gulf of Cádiz",
+      "role": "Captors become passengers",
+      "story": "Villeneuve’s flagship broke up after the British ship Conqueror let go of the tow. French boats picked up members of the British party. They went back to their own fleet under a flag of truce.",
+      "question": "Which British officers appear in the truce boat’s passenger return?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "Neptuno",
+      "area": "Gulf of Cádiz",
+      "role": "Recovered and then wrecked",
+      "story": "The Spanish ship broke away from Minotaur. Recapture gave her a second chance, but she stranded in the bay. Her name closely resembles that of the French Neptune, one of the ships sent out to help.",
+      "question": "How does the French frigate’s journal identify the Spanish ship she intercepted?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "Indomptable",
+      "area": "Gulf of Cádiz",
+      "role": "Rescued a second time?",
+      "story": "The French ship carried survivors from Bucentaure when she herself wrecked. Fraser feared everyone had died. His account leaves the rescued men especially hard to trace because they had already changed ships.",
+      "question": "Do any names from Bucentaure appear in hospital admissions after the wreck of Indomptable?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "Rayo",
+      "area": "Gulf of Cádiz",
+      "role": "A rescuer becomes a prize",
+      "story": "Rayo sailed from Cádiz to help recover captured ships. She lost her masts in the gale and surrendered to Donegal. Some of the men were still aboard when she broke away from her anchors.",
+      "question": "How many transfers from Rayo does Donegal’s muster record before the wreck?",
+      "refs": [
+        "fraser"
+      ]
+    },
+    {
+      "name": "Monarca",
+      "area": "Gulf of Cádiz",
+      "role": "Only one working pump",
+      "story": "A British account describes Spanish and British officers trying to keep the last working chain pump going. Sailors had already thrown guns and shot overboard. Leviathan took off most of the people aboard before the wreck.",
+      "question": "Do Leviathan’s boat returns support the midshipman’s estimate of the number left behind?",
+      "refs": [
+        "fraser"
+      ]
+    },
+    {
+      "name": "Intrépide",
+      "area": "Gulf of Cádiz",
+      "role": "A fire after evacuation",
+      "story": "The log of Orion records receiving prisoners, watching the fire take hold and seeing the ship explode. The entries put the last two events about an hour apart.",
+      "question": "Does Britannia’s log give the same interval between the fire and the explosion?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "San Agustín",
+      "area": "Gulf of Cádiz",
+      "role": "Two days of transfers",
+      "story": "Crews from Orion and Leviathan took nearly three hundred prisoners off this Spanish ship over two days. Stores continued to come off her even on the day of her destruction.",
+      "question": "Which warrant officers signed for stores removed from San Agustín on 30 October?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "Argonauta",
+      "area": "Gulf of Cádiz",
+      "role": "Sunk at her anchor",
+      "story": "Ajax and Leviathan took part in the deliberate sinking of this Spanish two-decker. A single log entry distinguishes her end from that of San Agustín, which exploded after catching fire.",
+      "question": "Does the log of Ajax record who went aboard to open the hull?",
+      "refs": [
+        "fraser",
+        "coast"
+      ]
+    },
+    {
+      "name": "San Ildefonso",
+      "area": "Gulf of Cádiz",
+      "role": "A flag reaches London",
+      "story": "Defence rode out the storm with her prize. The captured Spanish flag hung in St Paul’s Cathedral during Nelson’s funeral in January 1806. A century later the cathedral sent it to Greenwich.",
+      "question": "Who signed for the ensign when it first arrived at St Paul’s?",
+      "refs": [
+        "flag",
+        "fraser"
+      ]
+    },
+    {
+      "name": "San Juan Nepomuceno",
+      "area": "Gulf of Cádiz",
+      "role": "A change of duties",
+      "story": "Cosme de Churruca’s ship survived the gale. The British kept the hull at Gibraltar to receive sailors. Fraser says she briefly bore the name Berwick, a potential trap in the port books.",
+      "question": "When does the Gibraltar receiving ship first appear under the name San Juan?",
+      "refs": [
+        "fraser"
+      ]
+    },
+    {
+      "name": "Bahama",
+      "area": "Gulf of Cádiz",
+      "role": "Measured at Chatham",
+      "story": "A Spanish account preserves a report that Bahama sank soon after reaching Gibraltar. A drawing at Greenwich tells against it. Dockyard staff measured the captured ship’s lower gun deck at Chatham before she was broken up.",
+      "question": "Does the dockyard survey give the date Bahama entered the yard for measurement?",
+      "refs": [
+        "plan",
+        "bahama",
+        "fraser"
+      ]
+    },
+    {
+      "name": "Swiftsure",
+      "area": "Gulf of Cádiz",
+      "role": "Two ships sharing a name",
+      "story": "The French prize was a former British ship. A second Swiftsure, serving in the British fleet, took Redoutable in tow. The captured vessel eventually served as a prison hulk under the name Irresistible.",
+      "question": "Which entry in the Medway prison registers first uses the name Irresistible for the prize?",
+      "refs": [
+        "fraser",
+        "muster"
+      ]
+    }
+  ]
+}

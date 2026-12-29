@@ -1,0 +1,454 @@
+{
+  "id": "java",
+  "title": "Four destroyers with empty tubes",
+  "topic": "Allied ship losses in the Java Sea and Sunda Strait in 1942",
+  "date": "27 February – 4 March 1942",
+  "region": "Java and the Sunda Strait",
+  "intro": "Rodney Guidry of USS Alden remembered sailors throwing empty shell cases over the side. They wanted the Japanese lookouts to see the splash of torpedoes hitting the water. Alden had fired her last real one two days earlier.",
+  "answer": {
+    "question": "Which US destroyers escaped through Bali Strait after the Battle of the Java Sea?",
+    "text": "USS John D. Edwards, Alden, John D. Ford and Paul Jones escaped through Bali Strait early on 1 March 1942. All four had spent their torpedoes and received orders to rearm in Australia. They reached Fremantle on 4 March. The one US destroyer in Surabaya with torpedoes left, USS Pope, went out with HMS Exeter and sank on 1 March.",
+    "refs": [
+      "after",
+      "alden",
+      "chronology"
+    ]
+  },
+  "sources": [
+    {
+      "id": "ford",
+      "title": "USS John D. Ford, action report",
+      "publisher": "Lt. Cmdr. J. E. Cooper, US Navy, 4 March 1942",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/logs/DD/dd228-Java.html",
+      "note": "The commanding officer accounts for every torpedo and offers a tentative assessment of hits.",
+      "transcript": "The Ford expended eleven torpedoes, the total aboard at this time, at the enemy battle line.",
+      "rights": "US Navy action report of 4 March 1942, serial CF-5, paragraph following the return to Soerabaja. US federal work in the public domain."
+    },
+    {
+      "id": "action",
+      "title": "The Battle of the Java Sea",
+      "publisher": "Office of Naval Intelligence, The Java Sea Campaign, 1943",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Java/USN-CN-JavaSea-15.html",
+      "note": "Pages 67–76 follow the ships as they lose sight of one another. Notes 55, 67 and 70 draw on survivor accounts."
+    },
+    {
+      "id": "after",
+      "title": "Aftermath of Battle",
+      "publisher": "Office of Naval Intelligence, The Java Sea Campaign, 1943",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Java/USN-CN-JavaSea-16.html",
+      "note": "Pages 78–81 give the orders at both ports and the passage through Bali Strait. Note 75 sets four estimates of shellfire side by side."
+    },
+    {
+      "id": "chronology",
+      "title": "The Official Chronology of the U.S. Navy in World War II, 1942",
+      "publisher": "Robert J. Cressman, Naval Historical Center",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-Chron/USN-Chron-1942.html",
+      "note": "The entries for 27 February through 1 March identify the weapons and ships responsible for individual losses."
+    },
+    {
+      "id": "british",
+      "title": "The War at Sea 1939–1945, volume II",
+      "publisher": "S. W. Roskill, British official history",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-RN-II/UK-RN-II-1.html",
+      "note": "Chapter I traces Exeter’s engine repairs and the work of her two escorts on the final voyage."
+    },
+    {
+      "id": "perth",
+      "title": "The loss of HMAS Perth, 1 March 1942",
+      "publisher": "Australian War Memorial",
+      "url": "https://www.awm.gov.au/articles/encyclopedia/perth/loss",
+      "note": "The last action shows how the supply of ammunition shaped Captain Waller’s decisions."
+    },
+    {
+      "id": "evertsen",
+      "title": "Hr.Ms. Evertsen",
+      "publisher": "Cultural Heritage Agency of the Netherlands, MaSS",
+      "url": "https://mass.cultureelerfgoed.nl/hr-ms-evertsen",
+      "note": "The heritage register follows the destroyer as she arrived late to the battle."
+    },
+    {
+      "id": "kort",
+      "title": "Hr.Ms. Kortenaer",
+      "publisher": "Cultural Heritage Agency of the Netherlands, MaSS",
+      "url": "https://mass.cultureelerfgoed.nl/hrms-kortenaer",
+      "note": "Use the Dutch account for the earlier grounding and the rescue count. Its chronology of Exeter conflicts with British records."
+    },
+    {
+      "id": "witte",
+      "title": "Ons schip kreeg een voltreffer",
+      "publisher": "Geschiedenis van Zuid-Holland",
+      "url": "https://www.geschiedenisvanzuidholland.nl/verhalen/verhalen/ons-schip-kreeg-een-voltreffer",
+      "note": "A crew member remembers the bombing of Witte de With and the scramble to get away on land."
+    },
+    {
+      "id": "scuttle",
+      "title": "HNMS Witte de With",
+      "publisher": "uboat.net",
+      "url": "https://uboat.net/allies/warships/ship/2861.html",
+      "note": "The ship register distinguishes the air raid on 1 March from the scuttling on 2 March."
+    },
+    {
+      "id": "boat",
+      "title": "USS S-38 (SS-143)",
+      "publisher": "Dictionary of American Naval Fighting Ships, HyperWar transcription",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/SS/ss143.html",
+      "note": "The patrol history describes the rescue and transfer. Its tally differs from note 55 of the battle narrative."
+    },
+    {
+      "id": "rescue",
+      "title": "USS S-37 (SS-142), 1923–1945",
+      "publisher": "Naval Historical Center, Online Library of Selected Images via HyperWar",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-s/ss142.htm",
+      "note": "The patrol summary places S-37 at the rescue despite leaking oil tanks. Note 70 of the battle narrative describes the lifeboat."
+    },
+    {
+      "id": "jones",
+      "title": "USS Paul Jones (DD-230)",
+      "publisher": "Dictionary of American Naval Fighting Ships via Tin Can Sailors",
+      "url": "https://www.destroyers.org/ships/dd-230/",
+      "note": "The service history covers the state of the destroyer’s fuel and torpedo supplies and her arrival in Australia."
+    },
+    {
+      "id": "alden",
+      "title": "USS Alden, recollections of the Java Sea",
+      "publisher": "Rodney Guidry, HyperWar",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/DD/dd211-guidry.html",
+      "note": "A crew member recalls the torpedo attack and the use of empty shell cases in the strait. His timings differ from the official account."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "27 Feb · Afternoon",
+      "title": "A cruiser drops out",
+      "text": "Rear Admiral Karel Doorman’s ships had turned back out to sea to intercept the Japanese invasion convoy bound for Java. A shell burst in Exeter’s boiler room. As the cruiser sheered away, others followed her turn. A torpedo from the Japanese cruiser Haguro broke up Kortenaer.",
+      "refs": [
+        "action",
+        "chronology",
+        "perth"
+      ],
+      "ships": [
+        "HMS Exeter",
+        "HNLMS Kortenaer"
+      ]
+    },
+    {
+      "when": "27 Feb · Dusk",
+      "title": "Into the smoke",
+      "text": "Doorman ordered his British destroyers to attack. Electra vanished behind smoke and the other ships never saw her again. Four American destroyers took their turn covering the cruisers, firing torpedoes from one side and then the other. They would have none left for the night.",
+      "refs": [
+        "action",
+        "ford",
+        "alden"
+      ],
+      "ships": [
+        "HMS Electra",
+        "USS John D. Ford",
+        "USS Alden"
+      ]
+    },
+    {
+      "when": "27 Feb · Night",
+      "title": "Back past the survivors",
+      "text": "An explosion stopped Jupiter at the end of the column. Less than an hour later, men from Kortenaer watched the cruisers race past them in the dark. Encounter stopped for 113 of them. Before midnight torpedoes hit both Dutch cruisers, Java and Doorman’s flagship De Ruyter.",
+      "refs": [
+        "action",
+        "chronology"
+      ],
+      "ships": [
+        "HMS Jupiter",
+        "HMS Encounter",
+        "HNLMS Kortenaer",
+        "HNLMS Java",
+        "HNLMS De Ruyter"
+      ]
+    },
+    {
+      "when": "28 Feb · Afternoon",
+      "title": "Five destroyers, two orders",
+      "text": "Five American destroyers lay in Surabaya. Pope still had torpedoes and drew escort duty with the damaged Exeter. The other four had permission to sail for Australia. At a different port, Tanjung Priok, Perth and Houston took on what fuel they could for a run through Sunda Strait.",
+      "refs": [
+        "after",
+        "perth"
+      ],
+      "ships": [
+        "USS Pope",
+        "HMS Exeter",
+        "HMAS Perth",
+        "USS Houston"
+      ]
+    },
+    {
+      "when": "28 Feb – 1 Mar",
+      "title": "Two passages after dark",
+      "text": "Perth and Houston ran into the Japanese landing force at Sunda Strait. Both sank soon after midnight. At Bali Strait the four American destroyers had covered up anything that might catch the moonlight. Spotted anyway, they fired dummy charges to mimic a torpedo attack and pulled clear.",
+      "refs": [
+        "perth",
+        "after",
+        "alden"
+      ],
+      "ships": [
+        "HMAS Perth",
+        "USS Houston",
+        "USS John D. Edwards",
+        "USS Alden",
+        "USS John D. Ford",
+        "USS Paul Jones"
+      ]
+    },
+    {
+      "when": "1–4 Mar",
+      "title": "An arrival in Fremantle",
+      "text": "Exeter drew too much water for the passage the four destroyers had taken out of port. Japanese cruisers caught her in the Java Sea on 1 March. Neither escort survived the day. Three days later the four destroyers reached Fremantle. Ford’s commander dated his battle report that same day.",
+      "refs": [
+        "after",
+        "british",
+        "chronology",
+        "ford"
+      ],
+      "ships": [
+        "HMS Exeter",
+        "HMS Encounter",
+        "USS Pope",
+        "USS John D. Ford"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "What stopped HMS Jupiter?",
+    "left": {
+      "label": "A signal in the dark",
+      "text": "Jupiter signalled to Java that she had been torpedoed. The 1943 US account records a blast alongside the engine room. In note 67 the authors doubt a mine could have caught the last ship in a line that had passed safely.",
+      "refs": [
+        "action"
+      ]
+    },
+    "right": {
+      "label": "A Dutch minefield",
+      "text": "British historian S. W. Roskill allowed for a stray Dutch mine. The later US Navy chronology goes further and names the minelayer Gouden Leeuw, which had laid mines earlier that day.",
+      "refs": [
+        "british",
+        "chronology"
+      ]
+    },
+    "conclusion": "The best documented explanation is a Dutch mine. The signal tells us what Jupiter’s crew thought in the first moments after the blast. It leaves open how the other ships passed through unharmed."
+  },
+  "ships": [
+    {
+      "name": "HNLMS Kortenaer",
+      "role": "Hours between two sightings",
+      "story": "A grounding had kept Kortenaer out of the earlier fighting off Bali. In her first action a Japanese torpedo broke the destroyer apart. Hours later the survivors saw a British destroyer stop for them as the cruisers raced on.",
+      "question": "How many men did the Dutch account and the American battle narrative credit Encounter with saving?",
+      "refs": [
+        "kort",
+        "action",
+        "chronology"
+      ],
+      "area": "Java Sea",
+      "slug": "kortenaer-1942-598f1ba673c1"
+    },
+    {
+      "name": "HMS Electra",
+      "role": "A fight behind smoke",
+      "story": "The order to counterattack took Electra through a smoke screen and into a fight with three Japanese destroyers. Gunfire hit the boiler room and steering machinery. The account of what happened inside the smoke depended on the men a submarine found next morning.",
+      "question": "How did the editors of the 1943 narrative obtain their account of Electra’s last fight?",
+      "refs": [
+        "action",
+        "chronology",
+        "boat"
+      ],
+      "area": "Java Sea",
+      "slug": "electra-1942-bc1fa5d9f38e"
+    },
+    {
+      "name": "HMS Jupiter",
+      "role": "The last ship in line",
+      "story": "The men on Jupiter had time to launch boats after the blast stopped the destroyer. One survivor remembered the sudden quiet of a ship lying in dock. The boats had yet to return for their second load when Jupiter rolled to port and sank.",
+      "question": "Which ship received Jupiter’s signal about the explosion?",
+      "refs": [
+        "action",
+        "chronology"
+      ],
+      "area": "Java Sea",
+      "slug": "jupiter-1942-43af2498cbcb"
+    },
+    {
+      "name": "HNLMS Java",
+      "role": "A turn into fire",
+      "story": "Java was following the flagship around a turn when an explosion lit up her stern. Fire took hold within seconds. The US wartime account could only suggest the torpedo had come from a cruiser. The later chronology identifies Nachi.",
+      "question": "How did Perth describe the loss of contact with the Dutch cruisers in her report to Surabaya?",
+      "refs": [
+        "action",
+        "chronology"
+      ],
+      "area": "Java Sea",
+      "slug": "java-1942-5f49aceeed44"
+    },
+    {
+      "name": "HNLMS De Ruyter",
+      "role": "A signalman saw the track",
+      "story": "An American signalman named Sholar saw a torpedo track from the Dutch flagship. The crew gathered forward as fire spread aft and ammunition began to explode. Doorman died aboard. Sholar lived to describe the hit.",
+      "question": "What supplies did the submarine that picked up Sholar leave for his Dutch shipmates?",
+      "refs": [
+        "action",
+        "chronology",
+        "rescue"
+      ],
+      "area": "Java Sea",
+      "slug": "de-ruyter-1942-a10271e1fc16"
+    },
+    {
+      "name": "USS S-37",
+      "role": "Too many for a submarine",
+      "story": "S-37 was still on patrol despite leaking oil tanks. On 28 February she came upon a lifeboat crowded with some 60 survivors from De Ruyter. The submarine had room for just two American liaison men. Her crew left food and water for the others.",
+      "question": "How many days did the crew expect the rations left in the lifeboat to last, according to note 70?",
+      "refs": [
+        "rescue",
+        "chronology",
+        "action"
+      ],
+      "area": "Java Sea"
+    },
+    {
+      "name": "USS S-38",
+      "role": "A transfer between patrols",
+      "story": "S-38 found survivors from Electra on 28 February. The HyperWar transcription of her service history gives 64 men and the US battle narrative gives 58. The exact count remains uncertain. On 1 March the submarine passed the sailors to a surface vessel and resumed her patrol.",
+      "question": "Which of the two tallies specifies the number of badly wounded men?",
+      "refs": [
+        "boat",
+        "action"
+      ],
+      "area": "Java Sea"
+    },
+    {
+      "name": "HNLMS Witte de With",
+      "role": "A last train across Java",
+      "story": "Witte de With escorted Exeter back to port but had damaged propellers. A sailor remembered a bomb driving the destroyer’s bow into the mud. He sheltered in boilers ashore and caught the last train out. The ship register dates the scuttling to 2 March.",
+      "question": "How much time does the ship register put between the bombing and the scuttling?",
+      "refs": [
+        "witte",
+        "after",
+        "scuttle"
+      ],
+      "area": "Java Sea",
+      "slug": "witte-de-with-1942-1bea7ddaea3d"
+    },
+    {
+      "name": "HMS Exeter",
+      "role": "Too deep for the channel",
+      "story": "The British cruiser could make only 16 knots when she sailed again. Her engine room crew coaxed her back up to 23, but the shallow passage open to the American destroyers was out of the question. On 1 March another hit started a fire and brought her to a stop.",
+      "question": "When did Captain Gordon finally have a chance to send the Admiralty his account?",
+      "refs": [
+        "british",
+        "after"
+      ],
+      "area": "Java Sea",
+      "slug": "exeter-1942-aa7e13703842"
+    },
+    {
+      "name": "HMS Encounter",
+      "role": "One rescue, then another sortie",
+      "story": "After taking Kortenaer’s survivors aboard, Encounter changed her destination to Surabaya on hearing of Japanese ships to the west. Back at sea with Exeter, she helped screen the cruiser with smoke. Japanese gunfire sank Encounter and her captain became a prisoner of war.",
+      "question": "Which port had Encounter originally intended to reach with the Dutch survivors?",
+      "refs": [
+        "action",
+        "british",
+        "chronology"
+      ],
+      "area": "Java Sea",
+      "slug": "encounter-1942-426652d20a56"
+    },
+    {
+      "name": "USS Pope",
+      "role": "Still armed in Surabaya",
+      "story": "Pope had torpedoes to offer Exeter and joined Encounter on escort duty. She slipped away from the cruisers that sank both British ships, only for floatplanes to find her. Her crew had begun scuttling the damaged destroyer when two cruisers finished her with gunfire.",
+      "question": "Which carrier sent aircraft after the floatplanes had damaged Pope?",
+      "refs": [
+        "after",
+        "chronology"
+      ],
+      "area": "Java Sea",
+      "slug": "pope-1942-e1289c49624d"
+    },
+    {
+      "name": "HMAS Perth",
+      "role": "Guns under divided control",
+      "story": "Perth led Houston out of Tanjung Priok. Facing destroyers on several sides, the Australian cruiser split control of her guns to engage more than one target at a time. As ammunition dwindled Captain Waller called for full speed. Perth took four torpedo hits and sank at about 12.25 am.",
+      "question": "After which hit did Waller give the order to abandon ship?",
+      "refs": [
+        "perth",
+        "chronology"
+      ],
+      "area": "Sunda Strait",
+      "slug": "perth-1942-b37460b46a16"
+    },
+    {
+      "name": "USS Houston",
+      "role": "Two turrets still working",
+      "story": "Houston had already been rationing ammunition in the Java Sea, with only two main turrets working. In Sunda Strait she kept firing as she burned. Captain Albert Rooks died as his crew abandoned ship. Houston followed Perth to the bottom.",
+      "question": "What damage did the two shell hits on Houston in the earlier action cause, according to the 1943 account?",
+      "refs": [
+        "after",
+        "perth",
+        "chronology"
+      ],
+      "area": "Sunda Strait",
+      "slug": "houston-1942-e77ea348bb6f"
+    },
+    {
+      "name": "HNLMS Evertsen",
+      "role": "Smoke bought a little time",
+      "story": "Evertsen sailed later than the cruisers and found the battle in full swing. A smoke screen briefly hid her until two Japanese destroyers opened fire. The Dutch crew beached their burning ship and got clear before flames reached the after magazine.",
+      "question": "How long after the crew left did the Dutch heritage account place the explosion?",
+      "refs": [
+        "after",
+        "evertsen"
+      ],
+      "area": "Sunda Strait",
+      "slug": "evertsen-1942-562b8e7e2ce4"
+    },
+    {
+      "name": "USS John D. Edwards",
+      "role": "Steering by moonlight",
+      "story": "Lieutenant William Giles navigated the four destroyers through Bali Strait from Edwards. Even after the Japanese opened fire, some ships held back their forward guns to protect the navigators’ night vision. Commander Eccles of Edwards worried that the smoke from his own division would give it away.",
+      "question": "What danger did Eccles think a smoke screen might attract?",
+      "refs": [
+        "after"
+      ],
+      "area": "Bali Strait"
+    },
+    {
+      "name": "USS Alden",
+      "role": "Splashes from empty cases",
+      "story": "Rodney Guidry remembered Alden swinging round to fire the torpedoes on her other side in the Java Sea. During the escape he saw the crew imitate that attack with empty cases. Guidry could tell how hard the fireman was pushing the boilers by the shudder of the stacks.",
+      "question": "How did Guidry describe the fireman adjusting the burners when the stacks began to shake?",
+      "refs": [
+        "alden",
+        "after"
+      ],
+      "area": "Bali Strait"
+    },
+    {
+      "name": "USS John D. Ford",
+      "role": "Eleven torpedoes accounted for",
+      "story": "Lieutenant Commander Cooper reported that Ford had fired all eleven torpedoes aboard. He thought one or two might have hit. The later US chronology judges the American attack ineffective. Even the fall of Japanese shells around Ford in Bali Strait drew conflicting reports.",
+      "question": "How did Parker’s description of the first salvo at Ford differ from Binford’s in note 75?",
+      "refs": [
+        "ford",
+        "after",
+        "chronology"
+      ],
+      "area": "Bali Strait"
+    },
+    {
+      "name": "USS Paul Jones",
+      "role": "Low fuel and empty tubes",
+      "story": "Paul Jones had run through her torpedoes by 6.21 pm on 27 February and was dangerously short of fuel. She made it back to Surabaya and out through Bali Strait. Her service history pairs her with Ford on escort duty for the destroyer tender Black Hawk on the voyage to Fremantle.",
+      "question": "Which two Australian ports handled repairs before Paul Jones sailed for San Francisco?",
+      "refs": [
+        "jones",
+        "after"
+      ],
+      "area": "Bali Strait"
+    }
+  ]
+}

@@ -62,8 +62,6 @@ h1,
 h2,
 h3,
 .brand,
-.rank,
-.value,
 dd {
   font: 600 1em/1.1 var(--display);
   margin: 0;
@@ -115,7 +113,7 @@ svg {
 header .wrap,
 .brand,
 nav,
-.log,
+.help,
 .primary,
 .outline,
 .group,
@@ -123,9 +121,7 @@ nav,
 .metadata,
 .evidence,
 .research,
-.award,
 .filters,
-.board-heading,
 .kicker,
 .personal a,
 footer {
@@ -157,7 +153,7 @@ nav a[aria-current] {
   color: var(--rust);
   border-color: currentColor;
 }
-.log,
+.help,
 .primary,
 .outline {
   width: fit-content;
@@ -169,7 +165,7 @@ nav a[aria-current] {
   padding: 10px 17px;
   justify-content: center;
 }
-.log:hover,
+.help:hover,
 .outline:hover {
   background: #1739470c;
   text-decoration: none;
@@ -283,8 +279,36 @@ select {
   display: block;
   max-width: 900px;
 }
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 42px 0;
+  gap: clamp(20px, 3.5vw, 54px);
+  border-bottom: 1px solid var(--rule);
+}
+.story {
+  display: flex;
+  flex-direction: column;
+}
+.story p {
+  margin-top: 12px;
+}
+.story .links {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.feed-note {
+  color: var(--faint);
+  max-width: 39em;
+  margin: 10px 0;
+}
+.filter-panel {
+  color: var(--sea);
+  margin-top: 14px;
+}
 .filters {
-  margin-top: 20px;
+  color: var(--ink);
+  margin-top: 12px;
   flex-wrap: wrap;
 }
 select {
@@ -328,8 +352,7 @@ select:hover {
   left: 22px;
   border-left: 1px solid #15394940;
 }
-.stamp,
-.seal {
+.stamp {
   position: relative;
   display: grid;
   place-items: center;
@@ -366,10 +389,10 @@ select:hover {
   color: var(--tone);
   letter-spacing: 0.09em;
 }
-.byline {
-  font-weight: 700;
-  color: var(--ink);
-  font-size: 16px;
+.links .byline,
+.links .anonymous {
+  font-weight: 500;
+  color: var(--faint);
 }
 .status,
 .new,
@@ -408,20 +431,9 @@ aside a {
 .location {
   color: var(--faint);
 }
-.credit {
-  margin-top: 11px;
-  color: var(--faint);
-  font-size: 14px;
-}
 summary {
   width: fit-content;
   font-weight: 600;
-}
-.credit p {
-  border-left: 2px solid #c8bd9f;
-  padding-left: 12px;
-  margin-top: 7px;
-  max-width: 55ch;
 }
 aside {
   border-top: 3px double var(--ink);
@@ -439,6 +451,10 @@ aside section {
   padding-top: 23px;
   margin-top: 24px;
 }
+.archive-links {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
 .totals {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -454,27 +470,11 @@ dd {
   color: var(--sea);
 }
 dt,
-.award p,
 .outcome p {
   font-size: 14px;
   color: var(--faint);
   line-height: 1.4;
   margin-top: 3px;
-}
-.award {
-  gap: 15px;
-  margin-top: 18px;
-}
-.seal {
-  width: 48px;
-  height: 48px;
-  background: none;
-  border: 1px solid currentColor;
-  outline: 1px dashed currentColor;
-  outline-offset: -5px;
-}
-.seal svg {
-  stroke-width: 1.45;
 }
 .vessels a {
   justify-content: space-between;
@@ -490,8 +490,7 @@ dt,
 .more button {
   margin: auto;
 }
-.notice,
-.guide {
+.notice {
   line-height: 1.55;
 }
 .notice {
@@ -504,8 +503,7 @@ dt,
   max-width: 700px;
   min-height: 45vh;
 }
-.notice p,
-.guide p {
+.notice p {
   margin: 12px 0 20px;
 }
 .notice a.primary {
@@ -535,44 +533,6 @@ dt,
 }
 .outcome {
   margin: 15px 0;
-}
-.board-heading {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.leader {
-  display: grid;
-  grid-template-columns: 50px minmax(0, 1fr) auto;
-  gap: 18px;
-  border-top: 1px solid var(--rule);
-  padding: 26px 0;
-  align-items: center;
-}
-.leader .byline,
-.rank,
-.value {
-  font: 600 24px/1.15 var(--display);
-  letter-spacing: -0.03em;
-}
-.rank {
-  color: var(--rust);
-  text-align: center;
-}
-.value {
-  text-align: right;
-  color: var(--sea);
-}
-.value small {
-  display: block;
-  font: 600 14px Sans;
-  letter-spacing: 0;
-}
-.sample {
-  display: block;
-  color: var(--sea);
-  font-size: 15px;
-  margin-top: 7px;
 }
 footer {
   flex-wrap: wrap;
@@ -623,7 +583,7 @@ footer {
     font-size: 22px;
     gap: 6px;
   }
-  .log {
+  .help {
     font-size: 14px;
     padding: 7px 9px;
     gap: 5px;
@@ -668,6 +628,17 @@ footer {
   .primary {
     padding: 9px 13px;
     font-size: 14px;
+  }
+  .highlights {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .story {
+    padding: 25px 0;
+  }
+  .story + .story {
+    border-top: 1px solid var(--rule);
   }
   .layout {
     display: flex;
@@ -731,18 +702,6 @@ footer {
   .links {
     gap: 9px 16px;
   }
-  .leader {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-  .leader .byline,
-  .rank,
-  .value {
-    font-size: 20px;
-  }
-  .board-heading select {
-    font-size: 14px;
-  }
   aside {
     padding-top: 18px;
   }
@@ -760,10 +719,6 @@ footer {
 }
 .jump {
   display: none;
-}
-.award a {
-  color: var(--ink);
-  font-weight: 700;
 }
 .compare {
   color: var(--sea);
@@ -809,12 +764,9 @@ footer {
     width: 25px;
     height: 25px;
   }
-  .log {
+  .help {
     font-size: 13px;
     padding: 7px;
-  }
-  .log svg {
-    display: none;
   }
   .banner h1 {
     font-size: 31px;

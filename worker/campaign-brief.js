@@ -1,3 +1,5 @@
+import { readingSources } from './volunteer/agent.js'
+import { historyFor } from './histories/store.js'
 import { checkable } from './campaign-check.js'
 import { yearbookPointer, yearbookInstructions } from './campaign-yearbook.js'
 import { inventoryPointer, inventoryInstructions } from './campaign-inventory.js'
@@ -567,7 +569,7 @@ async function avoidPublishers(ctx, task) {
   return rows.map((x) => x.publisher).filter((s) => typeof s === 'string' && /^[a-z0-9.-]{3,112}$/.test(s))
 }
 
-export async function briefForTask(ctx, task) {
+export async function briefForTask(ctx, task, intended = '') {
   const { one, data, r } = ctx
   const known = JSON.parse(task.snapshot)
   const checks = !!(dailyLimit(ctx.env) && (await one('SELECT 1 FROM source_consent WHERE run=?', r.id)))
@@ -596,6 +598,11 @@ export async function briefForTask(ctx, task) {
       : refreshed && task.purpose !== 'follow'
         ? direction(known, record)
         : task.purpose
+  // Keep the selected lead out of the immutable case and every blind check.
+  const missionId = !task.blind && intended.startsWith('history/') && intended.slice(8)
+  const history = missionId && await historyFor(ctx.env, known.slug)
+  const mission = history && history.tasks.find(t => t.id === missionId)
+  if (missionId) ctx.check(mission, 'The history task has changed. Choose a current task.', 409)
   const goal = meaning[purpose]
   const deck = known.existing.filter((c) => c.basis !== 'catalog' || !/github\.com\//.test(c.url || ''))
   const inventory =
@@ -608,6 +615,14 @@ export async function briefForTask(ctx, task) {
     !record.citations.some((x) => x.url === yearbook.url) &&
     !avoid.some((x) => x === 'alaskashipwreck.com' || x === 'www.alaskashipwreck.com') &&
     yearbook
+  // Only offer new source lookups to informed agents. These questions
+  // neither modify a frozen assignment nor count as evidence.
+  const readings = !task.blind && !known.ambiguous && !known.uncertain &&
+    readingSources(known.slug)?.filter(({ url }) =>
+      url !== known.archiveHint?.pdf &&
+      !avoid.includes(new URL(url).hostname) &&
+      !record.citations.some((x) => x.url === url),
+    )
   const route = researchMethods[task.lane]
   const anchor = {
     vessel: known.vessel,
@@ -617,6 +632,7 @@ export async function briefForTask(ctx, task) {
       ? {}
       : {
           cause: known.cause,
+          ...(readings?.length ? { readingSources: readings } : {}),
           ...(known.archiveHint ? { archiveHint: known.archiveHint } : {}),
           ...(known.registerHint ? { registerHint: known.registerHint } : {}),
           ...(known.issueHint ? { issueHint: known.issueHint } : {}),
@@ -640,6 +656,9 @@ export async function briefForTask(ctx, task) {
       ? [
           'Two public accounts refer to the same site. Compare their bibliographies and search for a separately created contemporary record. A shared reference does not establish a common origin. Never file a summary that depends on an earlier account as original.',
         ]
+      : []),
+    ...(readings?.length
+      ? ['Use readingSources only as search leads. Verify the vessel and look for an independent account. Do not submit answers to the reading room.']
       : []),
     ...(!task.blind && known.archiveHint ? [lookupInstructions(known.archiveHint)] : []),
     ...(!task.blind && known.registerHint ? [registerInstructions(known.registerHint)] : []),
@@ -697,12 +716,19 @@ export async function briefForTask(ctx, task) {
     focus: known.focus,
     anchor,
     route: task.lane,
-    method: route,
-    question: task.blind ? phrases[known.focus] || phrases.interpretation : known.question,
+    method: mission?.method || route,
+    question: task.blind ? phrases[known.focus] || phrases.interpretation : mission ? mission.question : known.question,
+    ...(mission ? { mission: {
+      ...mission, profile: '/wrecks/' + known.slug, reportedByUKHO: history.facts,
+      ...(history.scan && {candidatePage: 'https://archive.org/download/HECCR1890/' + history.scan.year + '.pdf#page=' + history.scan.page}),
+      ...(history.lead && {reference: history.lead.url}),
+    }} : {}),
     goal,
     ...(avoid.length ? { excludePublishers: avoid } : {}),
-    aim: phrases[known.focus] || phrases.interpretation,
-    how: directions,
+    aim: mission?.question || phrases[known.focus] || phrases.interpretation,
+    how: mission ? [mission.method,
+      'Search for independent evidence about this incident. The UK Hydrographic Office may draw on Lloyd’s. Treat every profile field as a lead. File a supported incident passage or reference using the existing rules. Report extra details to the donor separately, never force them into unrelated fields.',
+      ...directions] : directions,
     ...(task.blind
       ? {}
       : {

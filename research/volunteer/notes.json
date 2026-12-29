@@ -1,0 +1,62 @@
+{
+  "sebago-1906-0c0099b9a97f": {
+    "note": "Lloyd’s gives 16 March, but the US list dates the stranding to 17 March. Could a shipping notice for a schooner carrying laths to Philadelphia explain the extra day?",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=388",
+    "label": "US merchant vessels, p. 384 (PDF, 75 MB)"
+  },
+  "jennie-wand-1906-74f88f262554": {
+    "note": "Lloyd’s only says the wreck happened before 11 January. Can shipping news from La Paz back up the US list’s more specific date of 2 January?",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=387",
+    "label": "US merchant vessels, p. 383 (PDF, 75 MB)"
+  },
+  "arendal-1906-0c002df504ba": {
+    "note": "The Norwegian Maritime Museum has a photo of Arendal under tow after the 26 March stranding. A shipyard record could tell us how much later the brig was broken up.",
+    "url": "https://digitaltmuseum.no/021016900331/brigg-arendal-b-1855-arendal-under-buksering-etter-forliset-i-sunderland",
+    "label": "Arendal under tow, Norwegian Maritime Museum"
+  },
+  "ira-d-sturgis-1906-31b230c56088": {
+    "note": "Lloyd’s prints 14 February and the US list gives 15 February. A lifesaving station log might tell us when the schooner went aground and when help arrived.",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=387",
+    "label": "US merchant vessels, p. 383 (PDF, 75 MB)"
+  },
+  "atalanta-1906-e51cc300c643": {
+    "note": "Lloyd’s describes a brig that came free and drifted onto another island. The US list puts the brig at the second island on 17 January, so which event does the date in Lloyd’s describe?",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=386",
+    "label": "US merchant vessels, p. 382 (PDF, 75 MB)"
+  },
+  "gefion-1906-f4fb172090aa": {
+    "note": "Look out for a namesake in the Danish records. The Gefion in the November collision was a paddle steamer, while Lloyd’s describes a Norwegian sailing ship carrying ice.",
+    "url": "https://www.sbib.dk/files/bibliotek/statistik/1906.pdf#page=43",
+    "label": "A different Gefion, Danish casualty report no. 223 (PDF)"
+  },
+  "sidonian-1906-3e4f42f3e3fe": {
+    "note": "The Danish report dates the grounding to 11 March and says the ship came free on 23 March. Can a towing log explain why Lloyd’s prints 13 March?",
+    "url": "https://www.sbib.dk/files/bibliotek/statistik/1906.pdf#page=65",
+    "label": "Danish casualty report no. 359, pp. 126–128 (PDF)"
+  },
+  "c-c-lane-1906-63c60173505e": {
+    "note": "Both tables give 19 March, but the tonnage looks different. Check the headings before comparing the figures, since Lloyd’s gives 243 net tons and the US list gives 321 gross.",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=386",
+    "label": "US merchant vessels, p. 382 (PDF, 75 MB)"
+  },
+  "joseph-hay-1906-b9d78fa4664b": {
+    "note": "The US list records five people aboard Joseph Hay on 11 February. Can a rescue report account for all five on this coal voyage to St. John?",
+    "url": "https://www.ibiblio.org/hyperwar/AMH/USMM/Annual_List/1906.pdf#page=387",
+    "label": "US merchant vessels, p. 383 (PDF, 75 MB)"
+  },
+  "bluenose-1946-dfa42d719103": {
+    "note": "Nova Scotia Archives lists 29 January for the schooner built in 1921. Check official number 150404 to separate her from the other vessels named Bluenose. Which date describes the grounding?",
+    "url": "https://archives.novascotia.ca/bluenose/names",
+    "label": "Ships named Bluenose, Nova Scotia Archives"
+  },
+  "loch-sloy-1899-2d716ba83903": {
+    "note": "A 15 May newspaper report describes survivor William Mitchell joining a search aboard Euro. How long after the wreck was that report published?",
+    "url": "https://nla.gov.au/nla.news-article234782163",
+    "label": "The Wreck of the Loch Sloy, 15 May 1899 (Trove)"
+  },
+  "willyama-1907-64c0c3db1446": {
+    "note": "The State Library of South Australia indexes a stranding report on page 43 of the 20 April Observer. Try page 28 of that issue and the 4 May issue for photographs. What changed between them?",
+    "url": "https://manning.collections.slsa.sa.gov.au/sa/maritime/misc.htm",
+    "label": "Manning Index, State Library of South Australia"
+  }
+}

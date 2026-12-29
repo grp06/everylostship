@@ -102,6 +102,20 @@ test('a private skill session resumes across calls, survives a repeated report, 
   await assert.rejects(volunteer(['log']), /permissions/)
 })
 
+test('ship research can use the reading room’s original sources without seeing human answers', async (t) => {
+  const { env } = setup(t)
+  const slug = 'brothers-1879-fe2e0837cffc'
+  env.CATALOG.db.prepare('INSERT INTO wrecks VALUES(?,?,?,?,?,?,?)')
+    .run(slug, 'Brothers', 1879, 'Ireland', 'Ship', 'brothers', '{}')
+  const task = await volunteer(['start', '--ship', 'w:' + slug])
+  assert.deepEqual(task.readingSources, [{
+    source: 'Wreck Inventory of Ireland',
+    url: 'https://data.gov.ie/dataset/national-monuments-service-wreck-inventory-of-ireland',
+    question: 'What happened to Brothers first?',
+  }])
+  assert.doesNotMatch(JSON.stringify(task.readingSources), /leak|abandon|answer/i)
+})
+
 test('sharing requires opt-in at both steps and supports withdrawal', async (t) => {
   const { env } = setup(t)
   const task = await volunteer(['start', '--minutes', '30', '--ship', ship, '--share'])

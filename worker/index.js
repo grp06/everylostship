@@ -1,3 +1,8 @@
+import { donate } from './donate/index.js'
+import { impact } from './impact/index.js'
+import { volunteer } from './volunteer/review.js'
+import { readingSources } from './volunteer/agent.js'
+import { instructions } from './donate/handoff.js'
 import { campaign } from './campaign.js'
 import { documentIndex } from './document-index.js'
 import { community, acknowledge } from './community.js'
@@ -495,6 +500,7 @@ async function api(req, env, path) {
                   m.ship,
                 ),
                 related: linksFor(m.ship),
+                readingSources: m.ship.startsWith('w:') ? readingSources(m.ship.slice(2)) : undefined,
                 claims: await all(
                   'SELECT * FROM claim_progress WHERE ship=? ORDER BY is_main DESC,readings DESC LIMIT 20',
                   m.ship,
@@ -770,7 +776,9 @@ async function api(req, env, path) {
   }
   if (path === '/api/stop') {
     check(typeof b.id === 'string', 'Missing run.')
-    await run('UPDATE runs SET stopped=1 WHERE id=? AND person=?', b.id, person.id)
+    await run(`UPDATE runs SET stopped=1 WHERE person=? AND (id=? OR id IN
+      (SELECT run FROM expedition_legs WHERE root=(SELECT root FROM expedition_legs WHERE run=?)))`,
+      person.id, b.id, b.id)
     return data({ stopped: true })
   }
   throw new Invalid('Unknown endpoint.', 404)
@@ -985,7 +993,7 @@ export default {
         env.LIMIT &&
         !env.READ_LIMIT_CHECKED &&
         ['GET', 'HEAD'].includes(req.method) &&
-        /^\/(api|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
+        /^\/(api|impact|case|finding|library|discover\/(?:area|ship|shared|record))(?:\/|$)/.test(u.pathname)
       )
         check(
           (await env.LIMIT.limit({ key: 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared') }))
@@ -994,6 +1002,16 @@ export default {
           429,
         )
       if (/^\/api\/(?:documents|opportunities)(?:\/|$)/.test(u.pathname)) return await documentIndex(req, env)
+      if (['/api/impact','/api/impact/withdraw','/impact','/impact/'].includes(u.pathname))
+        return await impact(req, env, u, { data, check, read, digest, ...store(env.DB) })
+      if (u.pathname.startsWith('/api/donate/') || u.pathname.startsWith('/donate/receipt/'))
+        return await donate(req, env, u, { data, check, read, digest, uuid, clean, sourceURL, ...store(env.DB) })
+      if (u.pathname.startsWith('/research/')) {
+        if (env.LIMIT)
+          check((await env.LIMIT.limit({ key: 'brief:' + (req.headers.get('CF-Connecting-IP') || 'shared') })).success, 'Try again later.', 429)
+        return await instructions(req, env, u, check)
+      }
+      if (u.pathname.startsWith('/api/volunteer/')) return await volunteer(req, env, u)
       if (u.pathname.startsWith('/api/welcome/')) return await welcome(req, env, u)
       if (['GET', 'HEAD'].includes(req.method)) {
         if (u.pathname === '/discover' || u.pathname.startsWith('/discover/')) {
@@ -1001,9 +1019,7 @@ export default {
           return await stories(req, env, async (path) => {
             const request = new Request(new URL(path, u))
             try {
-              const r = path.startsWith('/api/wrecks/')
-                ? await catalog(request, env)
-                : await api(request, env, new URL(request.url).pathname)
+              const r = await api(request, env, new URL(request.url).pathname)
               if (!r || (r.status >= 300 && r.status < 500)) return null
               if (!r.ok) throw Error('Public projection unavailable')
               return await r.json()
@@ -1050,27 +1066,32 @@ export default {
       const researchPage = /^\/campaign(?:\/(?:ship\/)?[a-z0-9][a-z0-9-]{0,124})?\/?$/.test(u.pathname)
       if (u.pathname.startsWith('/campaign/')&&!researchPage)
         return new Response('Unknown question.',{status:404})
-      const origin = new URL(env.ASSETS ? u.origin : env.FRONTEND)
-      origin.pathname = researchPage ? (env.ASSETS ? '/campaign.html':'/campaign') :
-        env.ASSETS && !u.pathname.includes('.')
-          ? u.pathname === '/'
-            ? '/index.html'
-            : u.pathname + '.html'
-          : u.pathname
-      if(researchPage) origin.search=''
-      const serve = env.ASSETS ? env.ASSETS.fetch.bind(env.ASSETS) : fetch
-      const res = await serve(env.ASSETS ? origin.href : origin, {
+      if (!env.ASSETS) return data({ error: 'Service temporarily unavailable.' }, 503)
+      const asset = new URL(u.origin)
+      const readingRoom = ['/volunteer', '/volunteer/', '/volunteer/index.html'].includes(u.pathname)
+      const donationPage = ['/donate', '/donate/', '/donate/index.html'].includes(u.pathname)
+      if (readingRoom) asset.pathname = '/volunteer/index.html'
+      else if (researchPage) asset.pathname = '/campaign.html'
+      else if (donationPage) asset.pathname = '/donate/index.html'
+      else if (u.pathname === '/') asset.pathname = '/index.html'
+      else asset.pathname = u.pathname.includes('.') ? u.pathname : u.pathname + '.html'
+      const res = await env.ASSETS.fetch(asset.href, {
         method: req.method,
         redirect: 'manual',
         headers: { Accept: req.headers.get('Accept') || '*/*' },
       })
       const h = new Headers(res.headers)
       h.delete('set-cookie')
+      if (u.pathname === '/donate.md' || u.pathname === '/impact.md') {
+        h.set('Content-Type', 'text/markdown; charset=utf-8')
+        h.set('Cache-Control', 'no-cache, no-transform')
+      }
       if (/\.(js|css|txt)$/.test(u.pathname) || u.pathname === '/')
         h.set('Cache-Control', 'no-cache, no-transform')
       h.set(
         'Content-Security-Policy',
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" +
+          (readingRoom ? "; img-src 'self' https://archive.org https://*.archive.org" : '') +
           (u.pathname === '/signin'
             ? "; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/"
             : ''),
@@ -1078,6 +1099,7 @@ export default {
       h.set('Referrer-Policy', 'no-referrer')
       for (const [k, v] of Object.entries(atlasHeaders(u.pathname))) h.set(k, v)
       h.set('X-Content-Type-Options', 'nosniff')
+      if (donationPage) h.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
       if(researchPage) {
         h.set('Cache-Control','private, no-store, no-transform')
         h.set('X-Robots-Tag','noindex, follow')

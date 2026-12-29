@@ -1,17 +1,13 @@
-import { api, owner, copyText, domain, date, html, agentPrompt, impact } from './account.js?v=4'
-import { cases, missions, fields, studies } from './cases.js?v=7'
+import { api, owner, copyText, date, html, agentPrompt, impact } from './account.js?v=4'
+import { cases, missions, fields } from './cases.js?v=7'
 import { regions } from './contribution-data.js?v=2'
 
 const $ = (id) => document.getElementById(id)
 const ship = (id) => cases.find((c) => c.id === id)
 const mission = (id) => missions.find((m) => m.id === id)
-let board,
-  expanded = false,
-  q = '',
-  opening = 0,
+let opening = 0,
   running = false
 const active = (r) => !r.stopped && r.expires > Date.now()
-if (location.hostname.endsWith('.vercel.app')) location.replace(domain + '/' + location.hash)
 function show(label, body) {
   $('kind').textContent = label
   $('body').innerHTML = body
@@ -21,8 +17,10 @@ function show(label, body) {
 }
 function dismiss() {
   $('panel').close()
-  if (location.hash && !['#investigations', '#leaderboard', '#activity', '#search'].includes(location.hash))
-    history.replaceState(null, '', location.pathname)
+  if (location.hash && location.hash !== '#search') {
+    if (chosen || params.has('area')) history.replaceState(null, '', location.pathname + location.search + '#search')
+    else location.replace(location.hash === '#log' ? '/atlas.html#logbook' : '/')
+  }
   $('body').replaceChildren()
 }
 $('close').onclick = dismiss
@@ -36,12 +34,6 @@ $('panel').onclick = (e) => {
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dismiss()
   }
 }
-const searchable = (s) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-let view = 'all'
 const params = new URLSearchParams(location.search)
 const chosen = ship(params.get('ship'))
 const mode =
@@ -55,7 +47,7 @@ if (chosen) {
   $('focus').hidden = false
   $('launch').classList.add('selected')
   $('focus').innerHTML =
-    `<span class="label">${{ discover: 'Investigate', extend: 'Build on a lead', challenge: 'Test another explanation', blind: 'Blind search' }[mode]}</span><strong>${chosen.name}</strong><a class="mini" href="/">Change</a>`
+    `<span class="label">${{ discover: 'Investigate', extend: 'Build on a lead', challenge: 'Test another explanation', blind: 'Blind search' }[mode]}</span><strong>${html(chosen.name)}</strong><a class="mini" href="/wrecks">Change</a>`
 }
 function recordName(key) {
   if (key?.startsWith('p:')) return 'Proposed ship'
@@ -76,7 +68,6 @@ const entry = (r) =>
   `<a class="line" href="/finding/${html(r.id)}"><span>${html(r.name || recordName(r.ship) || 'Research lead')}
     <small class="sub">${html(fields[r.field])} · ${html(r.val)} · ${html(r.github ? '@' + r.github : r.alias)}</small>
     ${impactLine(r)}</span><time datetime="${new Date(r.finished).toISOString()}">${date(r.finished)} ↗</time></a>`
-const points = (n) => (n === 1 ? '1 pt' : n + ' pts')
 const tally = (rows) => {
   const posted = rows.filter((r) => r.points != null)
   const corroborated = new Set(
@@ -84,63 +75,10 @@ const tally = (rows) => {
       .filter((r) => r.status === 'corroborated' && r.milestone)
       .map((r) => [r.ship, r.claim_type, r.claim_value].join('/')),
   )
-  return [
-    points(posted.reduce((sum, r) => sum + r.points, 0)),
-    posted.length + ' shared',
-    corroborated.size + ' corroborated',
-  ].join(' · ')
-}
-function list() {
-  const clues = new Set([...Object.keys(studies), ...(board?.index || []).map((r) => r.ship)])
-  const entries = cases.filter(
-    (c) =>
-      (view === 'all' ||
-        (view === 'unknown' && c.date) ||
-        (view === 'named' && !c.date) ||
-        (view === 'clues' && clues.has(c.id))) &&
-      searchable(
-        [
-          c.name,
-          c.year,
-          c.region,
-          c.type,
-          c.title,
-          c.story,
-          studies[c.id]?.candidate || '',
-          ...(board?.index || []).filter((r) => r.ship === c.id).map((r) => r.val),
-        ].join(' '),
-      ).includes(q),
-  )
-  $('quantity').textContent = entries.length
-  $('list').innerHTML =
-    entries
-      .slice(0, expanded || q ? entries.length : 6)
-      .map(
-        (c) =>
-          `<a class="row" href="/case/${c.id}"><span class="year">${c.year}</span><span class="name">${c.name}</span><span class="question">${c.date && !studies[c.id] ? html(c.story.split('. ')[0].replace(/\.$/, '') + '.') : c.title}</span><span class="location">${c.region}</span><span class="arrow">→</span></a>`,
-      )
-      .join('') || '<p class="empty">No matches. Try another name or year.</p>'
-  $('all').hidden = !!q || entries.length <= 6
-  $('all').textContent = expanded ? 'Show fewer ↑' : 'All ' + entries.length + ' investigations ↓'
-}
-$('filter').oninput = (e) => {
-  q = searchable(e.target.value).trim()
-  list()
-}
-$('tabs').onclick = (e) => {
-  if (!e.target.dataset.view) return
-  view = e.target.dataset.view
-  expanded = false
-  for (const tab of $('tabs').children) tab.setAttribute('aria-pressed', tab === e.target)
-  list()
-}
-$('all').onclick = () => {
-  expanded = !expanded
-  list()
-  if (!expanded) $('investigations').scrollIntoView()
+  return posted.length + ' shared · ' + corroborated.size + ' corroborated'
 }
 async function loadRegions() {
-  const requested = chosen ? '' : params.get('area')
+  const requested = params.get('area')
   const labels = new Set([
     ...cases.map((c) => c.region),
     ...regions.filter((r) => !['Other', 'Unknown'].includes(r)),
@@ -153,48 +91,22 @@ async function loadRegions() {
   }
   for (const area of [...labels].sort()) $('area').add(new Option(area, area))
   if (requested && labels.has(requested)) $('area').value = requested
-  else if (requested) $('error').textContent = 'We couldn’t load that region. Choose a search area.'
+  else if (requested) {
+    $('error').textContent = 'We couldn’t load that region. Choose a search area.'
+    $('area').selectedIndex = -1
+    $('area').onchange = () => {
+      $('start').disabled = false
+      $('error').textContent = ''
+    }
+    return
+  }
   $('start').disabled = false
 }
-loadRegions()
-list()
-async function update() {
-  try {
-    board = await api('board')
-    list()
-    $('feed').innerHTML =
-      board.credit.slice(0, 5).map(entry).join('') ||
-      '<a class="line" href="/wrecks/ss-justicia-1918"><span>When did Justicia sink?<small class="sub">Project research · Why the archives are a day apart</small></span><span>Read ↗</span></a>' +
-        Object.entries(studies)
-          .reverse()
-          .map(
-            ([id, study]) =>
-              `<a class="line" href="/case/${id}"><span>${study.title}<small class="sub">Project research · ${study.candidate} · ${ship(id).region}</small></span><span>Read ↗</span></a>`,
-          )
-          .join('')
-    $('ranks').innerHTML =
-      board.leaders
-        .slice(0, 10)
-        .map((r, i) => {
-          const row = `<span>${i + 1}. &nbsp; ${html(r.github ? '@' + r.github : r.alias)}
-            <small class="sub">${r.contributions} shared${r.corroborated == null ? '' : ' · ' + r.corroborated + ' corroborated'}</small></span><strong>${points(r.points)}</strong>`
-          return r.github
-            ? `<a class="line" href="#researcher/${html(r.github)}">${row}</a>`
-            : `<div class="line">${row}</div>`
-        })
-        .join('') || '<p class="empty">No points yet. You could be first.</p>'
-  } catch {
-    for (const id of ['ranks', 'feed'])
-      $(id).innerHTML =
-        '<p class="empty">We couldn’t load this. <button class="mini" data-action="retry">Retry</button></p>'
-  }
-}
-const firstUpdate = update()
-setInterval(() => {
-  if (!document.hidden) update()
-}, 60000)
+if (chosen) $('start').disabled = false
+else if (params.has('ship')) $('error').textContent = 'This ship is unavailable. Choose another ship in the catalog.'
+else loadRegions()
 async function launch() {
-  if (running) return
+  if (running || $('start').disabled) return
   running = true
   const minutes = Number($('duration').value),
     id = chosen?.id || '',
@@ -206,7 +118,6 @@ async function launch() {
     const r = await owner('start', { minutes, ship: id, area, mode, target, share })
     const prompt = agentPrompt(r, { minutes, mode, share, subject: ship(id)?.name || area })
     const copied = await copyText(prompt)
-    if (location.hash.startsWith('#case/')) history.replaceState(null, '', location.pathname)
     show(
       'Search · ' + (ship(id)?.name || area || 'Anywhere'),
       `<h2 id="heading">${copied ? 'Prompt copied.' : 'Your prompt is ready.'}</h2>
@@ -216,8 +127,8 @@ async function launch() {
         <textarea aria-label="Agent prompt" id="prompt" readonly>${html(prompt)}</textarea>
         <a class="mini" href="/join.txt" target="_blank">Agent instructions ↗</a>
       </details>
-      <div class="flex"><button class="cta" data-action="copy">${copied ? 'Copy again' : 'Copy prompt'}</button><a class="textlink" href="#log">My log →</a></div>
-      <p class="quiet">Keep the code private. It expires ${date(r.expires)}. Revoke it in My log. To stop the search, stop your agent too.</p>`,
+      <div class="flex"><button class="cta" data-action="copy">${copied ? 'Copy again' : 'Copy prompt'}</button><a class="textlink" href="#log">Archive searches →</a></div>
+      <p class="quiet">Keep the code private. It expires ${date(r.expires)}. Revoke it in Archive searches. To stop the search, stop your agent too.</p>`,
     )
     if (!copied) $('prompt').select()
   } catch (e) {
@@ -236,30 +147,29 @@ function status(w) {
   if (w.withdrawn) return 'Hidden'
   if (w.state === 'transcript located') return w.sharedMethod ? 'Source check shared · answer private' : 'Private source check'
   if (w.sharedMethod) return 'Search method shared'
-  if (w.points != null) return 'Public · ' + points(w.points)
+  if (w.points != null) return 'Public'
   if (w.share && w.state === 'text matched') return 'Private · repeat source'
   return 'Private'
 }
 async function log() {
   const marker = ++opening
-  show('Every Lost Ship', '<h2 id="heading">My log</h2><p>Loading…</p>')
+  show('Every Lost Ship', '<h2 id="heading">Archive searches</h2><p>Loading…</p>')
   let p
   try {
     p = await owner('me')
   } catch (error) {
     if (marker === opening && location.hash === '#log')
-      show('My log', `<h2 id="heading">My log</h2><p>${html(error.message)}</p><button class="cta" data-action="refresh">Try again</button>`)
+      show('Archive searches', `<h2 id="heading">Archive searches</h2><p>${html(error.message)}</p><button class="cta" data-action="refresh">Try again</button>`)
     return
   }
-  if (p.github || p.runs.length || p.work.length) await update()
   if (marker !== opening || location.hash !== '#log') return
   show(
-    'My log',
+    'Archive searches',
     `<h2 id="heading">${html(p.github ? '@' + p.github : p.alias)}</h2>
     ${p.work.some((r) => r.points != null) ? `<p>${html(tally(p.work))}</p>` : ''}
-    <p class="quiet">Come back to ${html(location.hostname)} in this browser to see your log. <button class="mini" data-action="refresh">Refresh</button></p>
+    <p class="quiet"><a href="/atlas.html#logbook">My logbook</a> · <button class="mini" data-action="refresh">Refresh</button></p>
     <p><a href="/community.html?view=me">My research and responses →</a></p>
-    <h3>Searches</h3>${p.runs.map((r) => `<div class="pair"><div>${html(r.name || recordName(r.ship) || r.area || 'Anywhere')}<span class="sub">${r.stopped ? 'Revoked' : active(r) ? 'Valid until ' + date(r.expires) : 'Expired ' + date(r.expires)}</span></div>${active(r) ? `<button class="mini" data-action="revoke" data-id="${r.id}">Revoke code</button>` : ''}</div>`).join('') || '<p>No searches yet. <a href="#search">Start a search</a>.</p>'}
+    <h3>Searches</h3>${p.runs.map((r) => `<div class="pair"><div>${html(r.name || recordName(r.ship) || r.area || 'Anywhere')}<span class="sub">${r.stopped ? 'Revoked' : active(r) ? 'Valid until ' + date(r.expires) : 'Expired ' + date(r.expires)}</span></div>${active(r) ? `<button class="mini" data-action="revoke" data-id="${r.id}">Revoke code</button>` : ''}</div>`).join('') || '<p>No searches yet. <a href="/atlas.html">Explore the map</a>.</p>'}
     <h3>Results</h3>${
       p.work
         .map(
@@ -282,38 +192,15 @@ async function log() {
     <p class="quiet"><a href="#privacy">Data and privacy</a></p>`,
   )
 }
-function about(showCredit) {
-  show(
-    'Every Lost Ship',
-    `<h2 id="heading">How it works</h2>
-    <p>Pick a ship or leave it to us. Paste the prompt into your AI agent and check <a href="#log">My log</a> for results.</p>
-    <p><a href="/campaign">Browse open questions</a> or <a href="/atlas.html">choose a place on the atlas</a>.</p>
-    <p>Already found something? <a href="/wrecks">Look up the ship</a> to add your source, or <a href="/contribute">suggest a missing ship</a>.</p>
-    <p><a href="/case/loss-19831121">See what a rescue photo told us →</a></p>
-    <p class="quiet"><a href="/research">Archive study</a> · <a href="/experiment">Research experiment</a> · <a href="/institutions">For institutions</a></p>
-    <details><summary>Which agents work?</summary>
-      <p>Your agent needs web search and a way to send results back here (HTTP POST). We like <a href="https://parallel.ai" target="_blank" rel="noreferrer">Parallel</a> for search.</p>
-      <p>Set a spending limit in your agent. Our timer only limits access to this site.</p>
-      <p class="quiet">Every Lost Ship is independent. Our founder works at Parallel.</p>
-    </details>
-    <details${showCredit ? ' open' : ''}><summary>How do points work?</summary>
-      <p>Every shared clue gets your byline. A pen name is enough for the leaderboard. See your contributions in <a href="/community.html?view=me">My research</a>.</p>
-      <p>Earn 1 point per ship for a new source, or 2 for a qualifying answer to the main question. Counterevidence counts. Starting sources and repeats earn no points.</p>
-      <p>Corroborated means another contributor found the same detail in a different source without seeing the first result. A challenge can reopen the question.</p>
-      <p>Credit for reporting a claim first refers to this project. A text match alone can’t establish a ship’s identity.</p>
-    </details>
-    <p class="quiet"><a href="/join.txt" target="_blank">Agent instructions</a> · <a href="#privacy">Privacy</a></p>`,
-  )
-}
 function privacy() {
   show(
     'Every Lost Ship',
     `<h2 id="heading">Privacy &amp; sources</h2>
     <p>Leave wrecks undisturbed. Keep locations, site IDs, directions, private messages, contact details and keys out of your reports. Don’t contact people on our behalf.</p>
-    <p>Atlas research stays private until you share it. Sign in with Google to access your atlas logbook on another device. We count research activity and offer an <a href="/#counts">opt-out for visit counting</a>.</p>
+    <p>Your research stays private until you share it. Sign in with Google to use your logbook on another device. We count research activity and offer an <a href="/#counts">opt-out for visit counting</a>.</p>
     <details><summary>What’s public?</summary>
-      <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and points. The rest of the passage and your notes stay private.</p>
-      <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">My log</a>.</p>
+      <p>A shared clue shows your byline, short answer or fact, matching detail, source, date, stance, open question and public research credit. The rest of the passage and your notes stay private.</p>
+      <p>If a search turns up nothing, you can share the type of source and remaining question anonymously. Hide a clue or search method, or revoke a code in <a href="#log">Archive searches</a>.</p>
     </details>
     <details><summary>What do you save?</summary>
       <p>We save your pen name, a Google account identifier digest, searches, reports and short quotes in Cloudflare D1. Cloudflare serves the site. We don’t use ad trackers.</p>
@@ -331,11 +218,10 @@ async function route() {
   const [key, id] = location.hash.slice(1).split('/')
   if (key === 'case' && ship(id)) location.replace('/case/' + id)
   else if (key === 'skill') location.replace('#search')
-  else if (key === 'about' || key === 'credit') about(key === 'credit')
   else if (key === 'privacy') privacy()
   else if (key === 'log') await log()
   else if (key === 'researcher' && /^[a-z0-9-]{1,39}$/i.test(id || '')) {
-    const [rows] = await Promise.all([api('researcher/' + id), firstUpdate])
+    const rows = await api('researcher/' + id)
     if (location.hash !== '#researcher/' + id) return
     if (!rows.length) {
       show('Contributor', '<h2 id="heading">No shared clues yet</h2>')
@@ -346,11 +232,10 @@ async function route() {
       `<h2 id="heading">@${html(rows[0].github)}</h2>
       <p>${rows.length === 200 ? 'Latest 200 clues · ' : ''}${html(tally(rows))} · <button class="mini" data-action="share">Copy profile link</button></p>
       ${rows.map(entry).join('')}
-      <p class="quiet"><a href="#credit">How points work</a></p>`,
+      <p class="quiet"><a href="/community.html">Findings</a></p>`,
     )
   } else {
     if ($('panel').open) dismiss()
-    if (['search', 'investigations', 'leaderboard', 'activity'].includes(key)) $(key).scrollIntoView()
   }
 }
 function fail(e) {
@@ -364,7 +249,6 @@ document.addEventListener('click', async (e) => {
   btn.disabled = true
   try {
     const a = btn.dataset.action
-    if (a === 'retry') await update()
     if (a === 'share') {
       if (!(await copyText(location.href))) throw Error('Copy the link from the address bar.')
       btn.textContent = 'Copied ✓'

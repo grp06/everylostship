@@ -3,10 +3,12 @@ const { chromium } = require('playwright-core')
 const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const fs = require('node:fs')
-const base = 'http://localhost:48586'
+const port = process.env.WELCOME_TEST_PORT || '48586'
+assert.match(port, /^\d{1,5}$/)
+const base = 'http://localhost:' + port
 async function run() {
   const server = spawn(process.execPath, ['tests/local.js'], {
-    env: { ...process.env, PORT: '48586', RESEARCH_FILE: ':memory:' },
+    env: { ...process.env, PORT: port, PARALLEL_API_KEY: '', RESEARCH_FILE: ':memory:' },
     stdio: ['ignore', 'pipe', 'inherit'],
   })
   let browser
@@ -51,84 +53,96 @@ async function run() {
         await p.screenshot({ path: process.env.SHOTS + '/' + name + '.jpg', quality: 92 })
       }
     }
-    const p = await create(1440, 1090)
+    async function guestPreview(page, target) {
+      await page.locator('#foot a.primary').click()
+      await page.waitForURL((url) => url.pathname === '/donate' && url.searchParams.get('target') === target)
+      await page.locator('#copy').waitFor()
+      assert.match(await page.innerText('#question'), /Cocoa Beach/)
+      assert((await page.textContent('#prompt')).includes(target))
+      assert.equal(await page.locator('iframe').count(), 0)
+      await page.click('#extended')
+      await page.locator('#foot button.primary.extended').waitFor()
+      assert.equal(await page.locator('#foot a.link').getAttribute('href'), '/donate?target=' + target)
+    }
+    const p = await create(1366, 768)
     await p.goto(base)
     await p.waitForSelector('#feed a')
+    await p.evaluate(() => document.querySelector('#chart').decode())
+    assert.equal(await p.locator('#feed a[href^="/wrecks/"]').count(), 3)
+    const latest = p.locator('#feed > a').first()
+    assert.equal(await latest.getAttribute('href'), '/wrecks/heathfield-1910-e840d1e83880#discoveries')
+    assert.match(await latest.innerText(), /19 September 1887/)
+    assert.equal(await p.innerText('#mystery'), 'Where was Malmi bound?')
+    assert.match(await p.innerText('.ask'), /Gdańsk.*Koverhar.*coke.*Gdynia.*Turku.*coal/i)
+    assert.equal(await p.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
     await shot(p, 'Home')
     assert(!requests.some((s) => /maplibre|places.gz|coast.bin|google|\/api\/me|cyclades|keys.webp/.test(s)))
     assert.deepEqual(events, ['landing'])
-    for (const [id, region, lat] of [
-      ['next', 'Cyclades', '36.968'],
-      ['next', 'Florida Keys', '24.57'],
-      ['next', 'Tampa Bay', '27.69'],
-      ['prev', 'Florida Keys', '24.57'],
-    ]) {
-      await p.click('#' + id)
-      await p.evaluate(() => document.querySelector('#chart').decode())
-      assert((await p.innerText('#coastName')).startsWith(region))
-      assert.equal(new URL(await p.locator('#explore').evaluate((a) => a.href)).searchParams.get('lat'), lat)
-    }
+    const help = p.locator('.assist > a')
+    assert.equal(new URL(await help.getAttribute('href'), base).searchParams.get('target'),
+      'ship/malmi-1979-10ff53a41266/voyage')
+    assert(await help.evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
     for (const a of await p
-      .locator('.case, #coastName, #explore, .example, footer a[href^="/"]')
+      .locator('.features a, .ask a, #feed a[href^="/"], #explore, header a, footer a[href^="/"]')
       .evaluateAll((list) => list.map((a) => a.href))) {
       const res = await fetch(a)
       assert.equal(res.status, 200, a)
       await res.body.cancel()
     }
-    for (const [, , lat, lon, radiusKm] of await p.evaluate(() => window.featuredCoasts)) {
-      const r = await fetch(base + '/api/atlas?' + new URLSearchParams({ lat, lon, radiusKm }))
-      assert((await r.json()).totalRecords > 0, 'each featured area opens with reports')
-    }
     await p.click('#explore')
     await p.locator('#foot .primary').waitFor()
-    assert.equal(await p.inputValue('#km'), '25')
-    assert(p.url().includes('24.57'))
-    assert.equal(await p.innerText('#heading'), 'Florida Keys')
+    assert.equal(await p.inputValue('#km'), '40')
+    assert(p.url().includes('27.69'))
+    assert.equal(await p.innerText('#heading'), 'Tampa Bay')
     await p.click('#overview')
-    await p.click('#find')
+    await p.click('#term')
     assert(await p.evaluate(() => document.activeElement.id === 'term'))
     const input = p.locator('#term')
     await input.fill('Malmi')
-    await p.locator('#results a[href*="malmi-1979-10ff"]').waitFor()
+    await p.locator('#results a[href^="/wrecks/malmi-1979-10ff"]').waitFor()
+    await p.keyboard.press('ArrowDown')
+    assert(await p.evaluate(() => document.activeElement.matches('#results a')))
+    await p.keyboard.press('Escape')
+    assert(await p.evaluate(() => document.activeElement.id === 'term'))
+    assert.equal(await p.locator('#results a').count(), 0)
     await input.fill('1979')
     await p.locator('#results a[href*="1979-"]').first().waitFor()
     await input.fill('zxyqwerzzzabc')
     await p.getByText(/No matching places/).waitFor()
     await input.fill('Cocoa Beach')
-    await p.locator('#results a[href*="/discover/area"]').first().waitFor()
+    await p.locator('#results a[href^="/atlas.html?"]').first().waitFor()
     await shot(p, 'Search')
-    await p.locator('#results a[href*="/discover/area"]').first().click()
-    assert.match(await p.innerText('h1'), /Cocoa Beach/)
-    console.log('PASS coast rotation, atlas launch, place, year, study and empty search')
+    await p.locator('#results a[href^="/atlas.html?"]').first().click()
+    await p.locator('#foot .primary').waitFor()
+    assert.equal(await p.innerText('#heading'), 'Cocoa Beach')
+    assert.equal(await p.inputValue('#km'), '25')
+    assert.match(await p.innerText('.area-pattern'), /4 of 5 reports date to 1942/)
+    await p.click('#questions')
+    await p.getByRole('button', { name: /barge reported/ }).click()
+    await guestPreview(p, 'question/cb-barge')
+    console.log('PASS featured research, atlas launch, place, year, study, empty search and guest question')
     const phone = await create(390, 844)
     await phone.goto(base)
     await shot(phone, 'Mobile')
+    assert(await phone.locator('.assist > a').evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
     await phone.tap('#toggle')
-    await phone.tap('nav [data-tour]')
-    await phone.locator('#tour[open]').waitFor()
-    assert.equal(await phone.locator('#lesson a').count(), 2)
-    await phone.tap('#move .primary')
-    assert(await phone.locator('#move .primary').isDisabled())
-    await phone.locator('#lesson button').last().tap()
-    assert.match(await phone.innerText('#lesson [role=status]'), /repeats/)
-    await phone.locator('#lesson button').first().tap()
-    await shot(phone, 'Walkthrough')
-    await phone.tap('#move .primary')
-    await phone.tap('#move a')
-    await phone.locator('.leadbox .solid').waitFor()
-    assert(phone.url().includes('malmi-1979'))
-    await phone.tap('.leadbox .solid')
-    await phone.getByText(/Which ports was Malmi/).waitFor()
+    assert.deepEqual(await phone.locator('nav a').allInnerTexts(), ['Map', 'Stories', 'Findings'])
+    await phone.tap('#toggle')
+    await phone.fill('#term', 'Cocoa Beach')
+    await phone.locator('#results a[href^="/atlas.html?"]').first().waitFor()
+    await shot(phone, 'Mobile-search')
+    await phone.locator('#results a[href^="/atlas.html?"]').first().tap()
+    await phone.locator('#foot .primary').waitFor()
     await phone.waitForSelector('#splash', { state: 'detached' })
-    await shot(phone, 'Study')
-    await phone.tap('#foot .primary')
+    assert.equal(await phone.innerText('#heading'), 'Cocoa Beach')
+    await phone.tap('#foot .extended')
     await phone.getByText(/You use your own agent/).waitFor()
     await shot(phone, 'Research')
     await phone.tap('#dismiss')
+    await guestPreview(phone, 'place/gn-4151441')
     await phone.close()
-    assert(events.includes('walkthrough_complete'))
-    assert(!requests.some((s) => /\/api\/coast\/(explore|start)/.test(s)))
-    console.log('PASS touch walkthrough, reading, map, private handoff without automatic grants')
+    assert(!requests.some((s) => /\/api\/(coast\/(explore|start)|donate\/start)/.test(s)))
+    console.log('PASS mobile search, map, private and guest handoffs without automatic grants')
     await p.goto(base)
     await p.evaluate(() => localStorage.setItem('last-visit-day', '2000-01-01'))
     await p.reload({ waitUntil: 'networkidle' })
@@ -137,9 +151,10 @@ async function run() {
     await p.click('#optout')
     const before = events.length
     await p.goto(base, { waitUntil: 'networkidle' })
-    await p.click('nav [data-tour]')
+    await p.fill('#term', 'Cocoa Beach')
+    await p.locator('#results a').first().waitFor()
     await p.keyboard.press('Escape')
-    assert.equal(await p.locator('dialog[open]').count(), 0)
+    assert.equal(await p.locator('#results a').count(), 0)
     assert.equal(events.length, before)
     await p.evaluate(() => {
       localStorage.clear()
@@ -155,18 +170,19 @@ async function run() {
     await p.locator('#focus strong').waitFor()
     assert.equal(await p.isChecked('#publish'), false)
     await p.goto(base + '/#privacy')
-    await p.waitForURL('**/archive.html#privacy')
-    await p.getByText('Privacy & sources', { exact: true }).waitFor()
+    await p.locator('#privacy[open]').waitFor()
+    assert.match(await p.innerText('#privacy'), /temporary key/)
+    assert.equal(p.url(), base + '/#privacy')
     console.log('PASS return day, opt-out, privacy signals and archive links')
     const small = await create(320, 640)
     await small.route('**/api/atlas/places?*', (route) => route.abort())
     await small.goto(base)
     await shot(small, 'Small')
-    await small.click('#find')
     await small.fill('#term', 'Malmi')
     await small.getByText(/Some results/).waitFor()
     await small.click('#results a[href*="malmi-1979-10ff"]')
-    await small.locator('.leadbox').waitFor()
+    await small.waitForURL('**/wrecks/malmi-1979-*')
+    assert.match(await small.innerText('h1'), /malmi/i)
     await small.addInitScript(() => {
       const get = HTMLCanvasElement.prototype.getContext
       HTMLCanvasElement.prototype.getContext = function (name, ...args) {
@@ -174,8 +190,30 @@ async function run() {
       }
     })
     await small.goto(base + '/atlas.html')
-    await small.click('#splash a[href="/discover"]')
-    await small.waitForSelector('.card')
+    await small.click('#splash a[href="/investigations/"]')
+    await small.waitForSelector('#collection .entry')
+    const review = await create(390, 844)
+    await review.route('**/api/donate/featured', (route) =>
+      route.fulfill({
+        json: {
+          current: {
+            slug: 'malmi-1979-10ff53a41266',
+            mission: 'voyage',
+            question: 'Where was Malmi bound?',
+            detail: 'A port record needs an independent check.',
+            region: 'Baltic',
+            year: 1979,
+            state: 'review',
+          },
+        },
+      }),
+    )
+    await review.goto(base)
+    await review.locator('#stage').filter({ hasText: 'Under review' }).waitFor()
+    assert.equal(await review.locator('.assist > a').getAttribute('href'), '/donate')
+    assert.equal(await review.locator('.ask .source').getAttribute('href'), '/wrecks/malmi-1979-10ff53a41266#study')
+    await review.close()
+    console.log('PASS a question under review retains its source and directs guests to another assignment')
     assert.deepEqual(errors, [])
     console.log('PASS small screen, partial search outage, non-WebGL fallback and first-party traffic')
   } finally {

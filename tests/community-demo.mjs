@@ -91,8 +91,8 @@ function example(index, person, offset = index) {
       i === 2
         ? 'Legal account'
         : i
-          ? ['', 'Second entry', 'Parliament', 'Incident report', 'Local account', 'Shipwreck list'][index]
-          : label,
+        ? ['', 'Second entry', 'Parliament', 'Incident report', 'Local account', 'Shipwreck list'][index]
+        : label,
       url,
     ),
   )
@@ -216,8 +216,8 @@ export function fixture(url, scenario = 'normal') {
   const data = empty
     ? []
     : scenario === 'long'
-      ? Array.from({ length: 120 }, (_, i) => example(i % 6, researchers[0], i))
-      : history
+    ? Array.from({ length: 120 }, (_, i) => example(i % 6, researchers[0], i))
+    : history
   const page = (items, n = 4) => {
     const pos = Number(q.get('cursor')?.split('=')[1] || 0)
     return {
@@ -328,9 +328,34 @@ export async function demo(port = 0, scenario = 'normal') {
         res.writeHead(typeof body === 'number' ? body : 200, { 'Content-Type': 'application/json' })
         return res.end(JSON.stringify(body))
       }
+      if (path === '/api/investigations') {
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        return res.end(
+          JSON.stringify({
+            investigations: [
+              {
+                id: 'a'.repeat(32),
+                prompt: 'What did the ship carry?',
+                byline: 'A reader',
+                contributions: 2,
+              },
+            ],
+            next: null,
+          }),
+        )
+      }
+      if (path === '/findings.atom') {
+        res.writeHead(200, { 'Content-Type': 'application/atom+xml' })
+        return res.end(`<feed xmlns="http://www.w3.org/2005/Atom">
+          <entry><id>https://everylostship.com/finding/${'b'.repeat(32)}</id>
+            <title>SS Example</title><author><name>@Reader</name></author>
+            <updated>2026-12-19T00:00:00Z</updated><summary>&lt;b&gt;Possible match&lt;/b&gt;</summary>
+            <link href="https://external.example/"/></entry>
+          <entry><id>https://external.example/private</id></entry></feed>`)
+      }
       if (path === '/discover' || /^\/discover\/[a-z0-9-]+$/.test(path)) {
         const response = await stories(new Request(url), {}, async () => null)
-        res.writeHead(response.status, { 'Content-Type': 'text/html; charset=utf-8' })
+        res.writeHead(response.status, Object.fromEntries(response.headers))
         return res.end(await response.text())
       }
       if (!/^\/[\w./-]+$/.test(path) || path.includes('..') || !mime[extname(path)]) throw Error()

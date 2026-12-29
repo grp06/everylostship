@@ -18,6 +18,11 @@ async function run() {
         errors.push('external request')
         return route.abort()
       }
+      if (u.pathname === '/findings.atom' && scenario === 'new')
+        return route.fulfill({
+          contentType: 'application/atom+xml',
+          body: '<feed xmlns="http://www.w3.org/2005/Atom"/>',
+        })
       if (u.pathname.startsWith('/api/community/') && scenario !== 'normal') {
         const data = structuredClone(fixture(u, scenario))
         if (scenario === 'retry' && u.searchParams.has('cursor'))
@@ -54,6 +59,7 @@ async function run() {
       }
     }
     async function filter(name, value) {
+      if (!(await p.locator('details.filter-panel[open]').count())) await p.locator('.filter-panel summary').click()
       await Promise.all([p.waitForNavigation(), p.locator('select[name=' + name + ']').selectOption(value)])
       await ready()
     }
@@ -75,9 +81,8 @@ async function run() {
       ),
     )
     await capture('Contributor-profile')
-    await p.locator('summary').first().focus()
-    await p.keyboard.press('Enter')
-    await check('page reference that readers can verify')
+    assert.doesNotMatch(await p.locator('main').innerText(), /Points|Milestones|Leaderboard/)
+    await check('Ships researched')
     await filter('area', 'English Channel')
     assert.equal(await count(), 2)
     await p.locator('button.primary').click()
@@ -99,11 +104,21 @@ async function run() {
     await check('No matching research')
     await p.locator('.clear').click()
     await ready()
-    await p.locator('.record h3 a').first().click()
-    assert.equal(new URL(p.url()).pathname, '/discover/margaret-smith-1978-248c9ace41ac')
-    await p.locator('article').first().waitFor()
+    const href = await p.locator('.record h3 a').first().getAttribute('href')
+    const redirect = await p.request.get(new URL(href, base).href, { maxRedirects: 0 })
+    assert.equal(redirect.status(), 308)
+    assert.equal(redirect.headers().location, '/wrecks/margaret-smith-1978-248c9ace41ac#study')
     await open()
     await capture('Community-activity')
+    await check('Findings')
+    assert.equal(await p.locator('header .help').getAttribute('href'), '/donate')
+    assert.equal(await p.locator('.highlights .story').count(), 3)
+    assert.equal(await p.locator('.highlights .evidence[rel~="noreferrer"]').count(), 3)
+    assert.equal(await p.locator('details.filter-panel[open]').count(), 0)
+    assert.equal(await p.locator('.metadata .byline').count(), 0)
+    assert(await p.locator('.links .byline').count())
+    await p.locator('a[href="#shared"]').click()
+    assert(await p.locator('#shared').evaluate((n) => n.getBoundingClientRect().top < innerHeight))
     await filter('researcher', 'q7L2kfN9')
     await filter('type', 'identification')
     assert.equal(await count(), 1)
@@ -114,14 +129,19 @@ async function run() {
     assert.equal(await anon.count(), 1)
     assert.equal(await anon.locator('.credit,.byline').count(), 0)
     await open('?view=board')
-    await capture('Recognition')
-    await filter('category', 'correction')
-    assert.equal(await p.locator('.leader').count(), 2)
-    await p.locator('.leader .byline').first().click()
+    await check('Recent contributions')
+    assert.equal(await p.locator('.leader,.credit').count(), 0)
+    await p.getByRole('link', { name: 'Expeditions', exact: true }).click()
     await ready()
-    await check('Milestones')
+    await check('2 shared contributions')
+    assert.equal(await p.locator('.record h3 a').getAttribute('href'), '/discover/shared/' + 'a'.repeat(32))
+    await p.getByRole('link', { name: 'Archive clues', exact: true }).click()
+    await ready()
+    await check('Reader')
+    await check('<b>Possible match</b>')
+    assert.equal(await p.locator('.record b').count(), 0)
+    assert.equal(await p.locator('.record h3 a').getAttribute('href'), '/finding/' + 'b'.repeat(32))
     await open('?view=me')
-    await p.locator('.credit summary').first().click()
     await check('awaiting your review')
     assert.equal(await p.locator('a.log').getAttribute('href'), '/atlas.html#logbook')
     await capture('My-research')
@@ -151,11 +171,11 @@ async function run() {
     // Return to the last document without replaying all 30 pages or keeping stale rows.
     const last = p.locator('article').last()
     const title = await last.locator('h3').textContent()
-    await last.locator('summary').click()
+    await last.locator('h3 a').focus()
     await simulateTabSwitch()
     assert.equal(await count(), 4)
     assert.equal(await last.locator('h3').textContent(), title)
-    assert.equal(await last.locator('details[open]').count(), 1)
+    assert.equal(await last.locator('h3 a').isVisible(), true)
     scenario = 'withdrawn'
     await simulateTabSwitch()
     await check('Profile unavailable')
@@ -170,7 +190,10 @@ async function run() {
     await open('', 'new')
     await check('No public contributions yet')
     await open('?view=board', 'new')
-    await check('No entries in this category')
+    await check('No public contributions yet')
+    await open('?view=findings', 'new')
+    await check('No archive clues yet')
+    assert.equal(await p.locator('.notice .links a').count(), 4)
     await open('?view=me', 'new')
     await check('Begin with one question')
     await capture('First-visit')
@@ -193,11 +216,13 @@ async function run() {
     assert.equal(await count(), 0)
     await open('', 'error')
     await check('Research unavailable')
+    assert.equal(await p.locator('.highlights .story').count(), 3)
+    assert.equal(await count(), 0)
     await capture('Unavailable')
     scenario = 'normal'
     await p.getByRole('button', { name: 'Try again' }).click()
     await ready()
-    await check('Community activity')
+    await check('Findings')
     await open('', 'xss')
     await check('<b>Literal text</b>')
     assert.equal(await p.locator('h3 b').count(), 0)
@@ -210,12 +235,12 @@ async function run() {
         ['?view=me', 'Dashboard'],
         ['?view=updates', 'Responses'],
         ['', 'Activity'],
-        ['?view=board', 'Recognition'],
+        ['?view=expeditions', 'Expeditions'],
+        ['?view=findings', 'Findings'],
       ]) {
         await open(path)
         if (width === 390) {
           if (name === 'Responses') await p.locator('.compare summary').nth(1).click()
-          if (name === 'Dashboard') await p.locator('.credit summary').first().click()
           await capture('Mobile-' + name)
         }
         assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth), name + ' ' + width)

@@ -1,6 +1,8 @@
+import { reviewDonations } from './donate/review.js'
 // This entry point is deliberately restricted to the private rehearsal host.
 import app, { digest } from './index.js'
 import { readCookie } from './accounts.js'
+import { inspect } from './volunteer/review.js'
 import { review } from './review.js'
 import { operations, metered, record } from './operations.js'
 const host = 'everylostship-staging.gpickett00.workers.dev'
@@ -88,7 +90,7 @@ async function route(req, env, u, s) {
     return error(401)
   }
   if (
-    (path === '/api/ops' || path === '/api/ops/review') &&
+    ['/api/ops', '/api/ops/review', '/api/ops/volunteer', '/api/ops/donations'].includes(path) &&
     post &&
     env.LIMIT &&
     !(await env.LIMIT.limit({ key: 'operations:' + user.person })).success
@@ -101,6 +103,8 @@ async function route(req, env, u, s) {
       return error(429)
     env.READ_LIMIT_CHECKED = true
   }
+  if (path === '/api/ops/donations') return user?.role === 'operator' ? reviewDonations(req, env, user.person) : error(403)
+  if (path === '/api/ops/volunteer') return user?.role === 'operator' ? inspect(req, env, user.person) : error(403)
   if (path === '/api/ops/review') return user?.role === 'operator' ? review(req, env, user.person) : error(403)
   if (path === '/api/ops' || path === '/ops' || path.startsWith('/ops.')) {
     if (user?.role !== 'operator') return error(403)

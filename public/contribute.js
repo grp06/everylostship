@@ -127,7 +127,7 @@ function evidenceForm() {
       <label>Private notes<textarea name="attemptNotes" required minlength="15" maxlength="1200" rows="3" placeholder="What did you try? What’s missing?"></textarea>
       <small>At least 15 characters. Only you can see this note.</small></label>
       <label><input type="checkbox" name="shareMethod">Share the search method and next step anonymously
-      <small>Other researchers will see what you tried. Inconclusive searches don’t earn points.</small></label>
+      <small>Other researchers will see the type of source you checked and what remains unclear.</small></label>
     </div>`
         : ''
     }
@@ -142,17 +142,24 @@ function agentForm() {
     : {
         discover: 'Follow the evidence',
         blind: 'Start fresh without earlier clues',
+        extend: 'Build on earlier clues',
         challenge: 'Test another explanation',
       }
-  if (target && !record.entries.some((e) => e.id === target)) throw Error('This clue is no longer visible.')
+  const role = params.get('verdict') === 'challenges' ? 'challenge' : params.get('role')
+  const selected = record.entries.find((e) => e.id === target)
+  if (target && !selected) throw Error('This clue is no longer visible.')
   return `${question()}${methods()}
-    <label>Research approach<select name="mode">${options(roles, params.get('verdict') === 'challenges' ? 'challenge' : params.get('role'))}</select></label>
-    <label>Time limit<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
-    ${share}
-    <p class="hint">If you share an inconclusive search, only the method and next step appear.</p>
-    <p class="hint">You’ll use your own AI account. Set a spending limit there. We only limit how long the code works.</p>
-    <button>Copy prompt</button>
-    <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/campaign">Browse open questions</a></p>`
+    ${selected ? `<p>Following up on <a href="/finding/${html(selected.id)}">${html(fields[selected.field])} · ${html(selected.val)}</a></p>` : ''}
+    <details id="search-settings"${target || (role && role !== 'discover') ? ' open' : ''}>
+      <summary></summary>
+      <label>Agent access<select name="minutes">${options({ 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 120: '2 hours', 480: '8 hours' }, '30')}</select></label>
+      <label>How should your agent investigate?<select name="mode">${options(roles, role)}</select></label>
+      ${share}
+      <p class="hint">Inconclusive searches share only the method and next step if you opt in.</p>
+    </details>
+    <p class="hint">Set a spending limit in your agent. This timer only limits access to the site.</p>
+    <button>Copy private prompt</button>
+    <p class="hint"><a href="/join.txt" target="_blank" rel="noopener">Read the instructions ↗</a> · <a href="/wrecks">Browse the catalog</a></p>`
 }
 
 function privateForm() {
@@ -174,7 +181,10 @@ async function setup() {
     back.textContent = '← ' + record.name + (record.year ? ' · ' + record.year : '')
   }
   const [heading, intro] = agent
-    ? ['Research this ship', 'Copy the prompt and paste it into a new chat with your AI agent.']
+    ? [
+        'Set up a private search',
+        'Sign in with Google to get a prompt. Paste it into a new chat with your AI agent.',
+      ]
     : existing
       ? [
           'Add evidence',
@@ -204,7 +214,16 @@ async function setup() {
       : '')
   $('sheet').innerHTML = agent ? agentForm() : privateOnly ? privateForm() : evidenceForm()
   form.hidden = false
-  if (adding) {
+  if (agent) {
+    const settings = $('search-settings')
+    const update = () => {
+      const { minutes, share } = form.elements
+      settings.querySelector('summary').textContent =
+        'Settings · ' + minutes.selectedOptions[0].text + (share.checked ? ' · Sharing on' : ' · Private')
+    }
+    settings.onchange = update
+    update()
+  } else if (adding) {
     form.elements.namedItem('name').addEventListener('input', findMatches)
     form.elements.year.addEventListener('input', findMatches)
   } else if (existing && !agent) {
@@ -316,7 +335,7 @@ async function launch(data) {
       <textarea id="prompt" readonly rows="8" aria-label="Agent prompt"></textarea>
     </details>
     <button id="again">Copy again</button>
-    <p class="hint">Keep the code private. Revoke it in <a href="/#log">My log</a>. To stop the research, stop your agent too.</p>`
+    <p class="hint">Keep the code private. Revoke it in <a href="/archive.html#log">Archive searches</a>. To stop the research, stop your agent too.</p>`
   $('prompt').value = prompt
   $('again').onclick = async () => {
     if (await copyText(prompt)) $('again').textContent = 'Copied'
@@ -434,7 +453,7 @@ function error(e) {
 function privateReason(response) {
   if (ship === 'collection') return 'The project has your suggestion. It won’t appear publicly.'
   if (!pending.share) return 'You can find this in your private log.'
-  if (response.duplicate) return 'This source already has a credit.'
+  if (response.duplicate) return 'This source has already been shared.'
   const explanations = {
     'manual source': 'We can’t check that archive automatically yet.',
     'answer off topic': 'We couldn’t connect that phrase to the question. Try a more specific passage.',
@@ -449,16 +468,7 @@ function privateReason(response) {
   return explanations[response.check] || html(response.check || 'Only new matching clues are shared.')
 }
 function publicResult(response) {
-  const credit = response.points
-    ? `You earned ${response.points === 1 ? '1 point' : html(response.points) + ' points'}.`
-    : response.alreadyKnown
-      ? 'This year was already recorded, so it earns no points.'
-      : response.starter
-        ? 'This source was already listed, so it earns no points.'
-        : response.points === 0
-          ? 'Your byline is public. This contribution earned no points.'
-          : 'Your byline is public. Check your score in My log.'
-  return `<p>${credit} <a href="/#credit">How points work</a></p>
+  return `<p>Your contribution shows your byline.${response.alreadyKnown ? ' The year was already recorded.' : response.starter ? ' This source was already listed.' : ''}</p>
     ${impact(response) ? `<p class="inset">${html(impact(response))}</p>` : ''}
     <p>We found the passage. Other researchers can check the interpretation.</p>
     <p><a href="/finding/${html(response.receipt)}">View your contribution →</a></p>`
@@ -477,7 +487,7 @@ async function save() {
       ${sharedMethod ? `<p>Your notes stay private. <a href="${html(recordPath(ship))}">Return to the ship →</a></p>` : response.posted ? publicResult(response) : `<p>${privateReason(response)}</p>`}
       ${revise ? '<button id="revise">Try another passage</button>' : ''}
       <p class="receipt">Receipt · ${html(response.receipt)}</p>
-      <p><a href="/#log">Open My log</a> to see your notes${response.posted ? ' or hide your clue' : ''}.</p>`
+      <p><a href="/archive.html#log">Open archive searches</a> to see your notes${response.posted ? ' or hide your clue' : ''}.</p>`
     if (revise) {
       $('revise').onclick = () => {
         requestID = null

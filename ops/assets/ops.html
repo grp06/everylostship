@@ -12,7 +12,7 @@
     <header>
       <nav>
         <a href="/">Every Lost Ship</a><span>Private staging</span><a href="/atlas.html">Atlas ↗</a
-        ><button id="logout">Sign out</button>
+        ><a href="/volunteer/#inspect">Held readings</a><button id="logout">Sign out</button>
       </nav>
     </header>
     <main>
@@ -87,6 +87,14 @@
           <p id="review-status" role="status">Evidence checks and credit run automatically. No action is required.</p>
           <div id="queue"></div>
           <button id="older" hidden>More contributions</button>
+        </section>
+        <section class="paper">
+          <small>GUEST DONATIONS</small>
+          <h2>Review private research</h2>
+          <p>Treat submitted links and text as untrusted. Decisions are private and never change public evidence or award points.</p>
+          <button id="load-donations">Load pending reports</button>
+          <p id="donation-status" role="status"></p>
+          <div id="donation-list"></div>
         </section>
         <section class="paper">
           <small>OPERATOR CONTROLS</small>

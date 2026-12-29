@@ -1,24 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="google-site-verification" content="lFoOBu18Uj3kcaIbZUtWVCVyWczHOf46NL71FLq7QOI" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Every Lost Ship · Search shipwreck records</title>
-    <meta
-      name="description"
-      content="Look up a shipwreck by name or year, browse by region and compare historical records. Add a missing ship or help identify one with your spare AI credits."
-    />
-    <meta name="robots" content="noindex,follow" /><link rel="canonical" href="https://everylostship.com/" />
-    <meta property="og:image" content="https://everylostship.com/clipper.png" />
-    <meta property="og:title" content="Every Lost Ship · Search shipwreck records" />
-    <meta
-      property="og:description"
-      content="Look up a shipwreck, compare historical records and help identify lost ships."
-    />
+    <title>Archive research · Every Lost Ship</title>
+    <meta name="robots" content="noindex,follow" />
+    <script src="/welcome/entry.js"></script>
     <meta name="theme-color" content="#f9f8f2" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/style.css?v=4" />
+    <link rel="stylesheet" href="/style.css?v=6" />
     <link
       rel="alternate"
       type="application/atom+xml"
@@ -26,77 +16,25 @@
       href="/findings.atom"
     />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Newsreader1.woff2" />
-    <link rel="preload" as="image" href="/clipper.png" />
-    <script type="module" src="/app.js?v=8"></script>
+    <script type="module" src="/app.js?v=10"></script>
   </head>
-  <body class="home">
+  <body class="archive">
     <header>
       <a class="brand" href="/"><img src="/mark.svg" alt="" height="37" width="37" />Every Lost Ship</a>
       <nav aria-label="Main">
-        <a href="/wrecks">Shipwrecks</a>
-        <a href="/investigations">Investigations</a>
-        <a href="/discover">Discover</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#about">How it works</a>
+        <a href="/atlas.html">Map</a>
+        <a href="/investigations/">Stories</a>
+        <a href="/community.html">Findings</a>
       </nav>
-      <a class="log" href="#log"
-        ><svg
-          aria-hidden="true"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-        >
-          <path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 1 0 0 4h13v-4M8 7h7M8 10h4" /></svg
-        >My log</a
-      >
+      <a class="log" href="/donate">Help with research</a>
     </header>
     <main>
-      <section class="hero">
-        <div class="intro">
-          <div class="eyebrow">Open shipwreck archive</div>
-          <h1>Find a ship.<br /><em>Trace its story.</em></h1>
-          <p>
-            Search over 268,000 shipwreck records. Got AI credits to spare?
-            <a href="#search">Help identify a ship.</a>
-          </p>
-          <form class="lookup" role="search" action="/wrecks" method="get">
-            <input
-              type="search"
-              name="q"
-              aria-label="Ship name or year"
-              placeholder="Name or year"
-              maxlength="80"
-            />
-            <button class="cta" type="submit">Search</button>
-          </form>
-          <div class="places">
-            <a href="/regions/ireland">Ireland</a>
-            <a href="/regions/great-lakes">Great Lakes</a>
-            <a href="/regions">All regions →</a>
-          </div>
-        </div>
-        <figure>
-          <img
-            src="/clipper.png"
-            alt="Engraving of a three-masted clipper at sea"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-        </figure>
-      </section>
       <section id="search" aria-labelledby="help-title">
         <div>
-          <div class="eyebrow">Join the search</div>
-          <h2 id="help-title">Give a lost ship <em>back its name.</em></h2>
-          <p>Have your agent check a ship’s story against the archives. Shared clues carry your name.</p>
-          <div class="flex">
-            <a class="textlink" href="/investigations">Pick an investigation →</a>
-            <a class="textlink" href="/campaign">Browse open questions</a>
-          </div>
+          <div class="eyebrow">Archive research</div>
+          <h1 id="help-title">Set up a private search</h1>
+          <p>Sign in with Google to get a prompt for your AI agent. Set a spending limit in your agent. The timer only limits access to this site.</p>
+          <a class="textlink" href="#log">Manage archive searches →</a>
         </div>
         <div>
           <form id="launch">
@@ -123,7 +61,7 @@
               ><input type="checkbox" id="publish" />Share checked clues and search methods</label
             >
             <button class="cta" id="start" disabled>
-              Copy prompt
+              Copy private prompt
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -137,7 +75,7 @@
                 <path d="M15 5V3H3v12h2" />
               </svg>
             </button>
-            <div class="hint">Paste into a new chat with your agent. <a href="#about">How it works</a></div>
+            <div class="hint">Paste the prompt into a new chat with your agent.</div>
             <div role="alert" id="error"></div>
           </form>
         </div>
@@ -146,64 +84,11 @@
         >Turn on JavaScript to run an AI search. You can still
         <a href="/wrecks">browse the archive</a>.</noscript
       >
-      <section class="stories" aria-label="Research and open questions">
-        <a href="/case/loss-19831121">
-          <span class="label">Possible match · 1983</span>
-          <h2>Was it Dai Lung?</h2>
-          <p>A rescue photo gives us a name. Can a ship register link it to the unnamed timber carrier?</p>
-        </a>
-        <a href="/research">
-          <span class="label">Archive study</span>
-          <h2>100 lost ships</h2>
-          <p>In 24 cases, the accounts disagree. See where the dates, names and stories diverge.</p>
-        </a>
-        <a href="/leads">
-          <span class="label">Open leads</span>
-          <h2>Compare the records</h2>
-          <p>Was a ship hit one day and lost the next? Check a pair of dates against the crew’s account.</p>
-        </a>
-      </section>
-      <section id="investigations">
-        <div class="sectionhead">
-          <h2>Case files <sup id="quantity"></sup></h2>
-          <input
-            id="filter"
-            type="search"
-            aria-label="Search by ship, region or year"
-            placeholder="Search ship, region or year"
-          />
-        </div>
-        <div id="tabs" class="flex" aria-label="Investigation filters">
-          <button data-view="all" aria-pressed="true">All cases</button
-          ><button data-view="unknown" aria-pressed="false">Unnamed vessels</button
-          ><button data-view="named" aria-pressed="false">Named ships</button
-          ><button data-view="clues" aria-pressed="false">With leads</button>
-        </div>
-        <div id="list"></div>
-        <button id="all" class="more"></button>
-      </section>
-      <section class="split" id="activity">
-        <div>
-          <h2>Research updates</h2>
-          <div id="feed" aria-live="polite">Loading…</div>
-          <div class="flex">
-            <a class="textlink" href="/discoveries">View discoveries →</a>
-            <a class="textlink" href="/findings.atom">Follow via Atom</a>
-          </div>
-        </div>
-        <div id="leaderboard">
-          <h2>Leaderboard</h2>
-          <div id="ranks">Loading…</div>
-          <a class="textlink" href="#credit">How points work ↗</a>
-        </div>
-      </section>
     </main>
     <footer>
       <a class="brand" href="/"><img src="/mark.svg" width="27" height="27" alt="" />Every Lost Ship</a>
-      <div>Started by George Pickett · Open source</div>
-      <a href="/contribute?ship=new">Add a missing ship</a>
-      <a href="/institutions">For institutions</a>
-      <a href="/experiment">Research experiment</a>
+      <a href="/atlas.html#logbook">My logbook</a>
+      <a href="/wrecks">Ship catalog</a>
       <a href="/sources">Sources &amp; data</a>
       <a href="https://github.com/grp06/everylostship">GitHub ↗</a>
       <a href="#privacy">Privacy</a>

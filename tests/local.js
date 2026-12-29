@@ -29,6 +29,10 @@ export function database(filename = ':memory:') {
   db.exec(readFileSync('worker/campaign-checks.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-roots.sql', 'utf8'))
   db.exec(readFileSync('worker/campaign-lookup.sql', 'utf8'))
+  db.exec(readFileSync('worker/expeditions.sql', 'utf8'))
+  db.exec(readFileSync('worker/donate/schema.sql', 'utf8'))
+  db.exec(readFileSync('worker/impact/schema.sql', 'utf8'))
+  db.exec(readFileSync('worker/volunteer/schema.sql', 'utf8'))
   return {
     db,
     fixtureAuth: 'legacy-test',
@@ -61,6 +65,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Optional file-backed research DB. Never point this at the catalog.
   const DB = database(process.env.RESEARCH_FILE),
     CATALOG = database()
+  const impactPreview = !!DB.db.prepare("SELECT 1 FROM sqlite_master WHERE name='impact_preview'").get()
   const file = process.env.CATALOG_FILE || (existsSync('edition.sqlite') && 'edition.sqlite')
   const documents = process.env.DOCUMENT_INDEX_FILE || (existsSync('index.sqlite') && 'index.sqlite')
   const DOCUMENT_INDEX = documents ? openIndex(documents).binding : undefined
@@ -85,6 +90,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       res.end()
       return
     }
+    if (['/donate', '/donate/'].includes(url.pathname)) url.pathname = '/donate/index.html'
+    if (['/volunteer', '/volunteer/'].includes(url.pathname)) url.pathname = '/volunteer/index.html'
+    if (/^\/campaign\/ship\/[a-z0-9][a-z0-9-]{0,124}$/.test(url.pathname)) url.pathname = '/campaign.html'
+    if (url.pathname === '/campaign') url.pathname = '/campaign.html'
     if (url.pathname === '/atlas') url.pathname = '/atlas.html'
     for (const [name, value] of Object.entries(atlasHeaders(url.pathname))) res.setHeader(name, value)
     if (
@@ -109,6 +118,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           DOCUMENT_INDEX,
           PACKED,
           WORLD_INDEX: !!world,
+          impactPreview,
+          localInstructions: path => readFile('public' + path, 'utf8'),
+          localHistory: async (file) => {
+            if (!/^\/histories\/data\/[a-f0-9]{2}\.json$/.test(file)) throw Error('Invalid history file')
+            return JSON.parse(await readFile('public' + file, 'utf8'))
+          },
           localGuide: process.env.GUIDE_DIR
             ? async (name) => {
                 if (!/^(sources|[a-f0-9]{2})$/.test(name)) throw Error('Invalid guide file')
@@ -162,6 +177,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         webp: 'image/webp',
         woff2: 'font/woff2',
         ttf: 'font/ttf',
+        md: 'text/markdown; charset=utf-8',
         js: 'text/javascript',
       }
       res.setHeader('Content-Type', mime[path.split('.').pop()] || 'text/plain')
