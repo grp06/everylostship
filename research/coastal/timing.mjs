@@ -7,14 +7,16 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { withAtlas } from './local.mjs'
 
-assert.ok(process.argv[2] && process.argv.length === 3, 'Pass the clean checkout path.')
+assert.ok(process.argv[2] && (process.argv.length === 3 || (process.argv.length === 4 && process.argv[3] === '--tail')), 'Pass the clean checkout path.')
 const original = await import(pathToFileURL(resolve(process.argv[2], 'research/coastal/local.mjs')))
 const load = (key) => JSON.parse(readFileSync('research/coastal/' + key + '.json'))
 const { samples } = load('comparison')
-const circles = Object.keys(samples).flatMap((key) =>
+const tail = process.argv.includes('--tail')
+const groups = tail ? ['fresh', 'empty', 'small'] : Object.keys(samples)
+const circles = groups.flatMap((key) =>
   load(key).map(({ lat, lon, radiusKm }, i) => ({
     url: '/api/atlas?' + new URLSearchParams({ lat, lon, radiusKm }),
-    reports: samples[key].rows[i].reports,
+    reports: samples[key]?.rows[i].reports,
   })),
 )
 const times = []
@@ -29,8 +31,9 @@ await original.withAtlas(async (base) => {
           const start = performance.now()
           const area = await call(url)
           const elapsed = performance.now() - start
-          assert.equal(area.totalRecords, reports, url)
-          assert.equal(Boolean(area.discovery.coastal), call === current, url)
+          row.reports ??= area.totalRecords
+          assert.equal(area.totalRecords, row.reports, url)
+          assert.equal(Boolean(area.discovery.coastal), tail || call === current, url)
           const bytes = Buffer.byteLength(JSON.stringify(area))
           if (call === current) Object.assign(row, { elapsed, bytes })
           else Object.assign(row, { prior: elapsed, priorBytes: bytes })

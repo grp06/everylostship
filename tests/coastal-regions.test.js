@@ -15,7 +15,7 @@ test('a named water brings a source lead without turning a broad reading into a 
   assert.match(lead.basis, /wider Gulf of Mexico/)
   assert.match(lead.basis, /different part|elsewhere/)
   assert.match(lead.question, /possible match.*26.*1920/)
-  for (const unrelated of ['North Atlantic Ocean', 'Atlantic Ocean', 'Gulf of Maine', 'Mexico', 'constructor'])
+  for (const unrelated of ['North Atlantic Ocean', 'Atlantic Ocean', 'Gulf of Nowhere', 'Mexico', 'constructor'])
     assert.deepEqual(leadFor(unrelated), [])
 })
 

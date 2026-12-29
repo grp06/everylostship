@@ -208,7 +208,7 @@ function publicView(req, path, title, kicker, description, contents, actions = '
  <div class="sea-intro"><div class="vignette" aria-hidden="true">${art}</div><div class="eyebrow">${esc(kicker)}</div><h1>${esc(title)}</h1><p class="lead">${esc(description)}</p><div class="buttons">${actions}</div></div>${contents}</article>`,
   })
 }
-function coastalHistory({ mapped, readings, regional, otherTown, archive } = {}) {
+function coastalHistory({ mapped, readings, regional, otherTown, archive, navigation, wider, outside } = {}) {
   const comparison = mapped?.source
   let report = mapped
     ? `<h2>Research question</h2><a class="entry" href="/discover/ship/${esc(mapped.slug)}">${esc(mapped.question)} <span>Read the report →</span></a>`
@@ -216,6 +216,18 @@ function coastalHistory({ mapped, readings, regional, otherTown, archive } = {})
   if (comparison)
     report += `<section class="note"><p>${esc(comparison.summary)}</p>
       <p>${source(comparison.publisher, comparison.url)}${comparison.also ? ' · ' + source(comparison.credit, comparison.also) : ''}</p></section>`
+  if (navigation?.length) {
+    report += '<h2>Maritime history</h2><p>These records describe the area. They do not establish a wreck or its location.</p>'
+    for (const r of navigation)
+      report += `<section class="note"><div class="eyebrow">${esc(r.label)}${r.year ? ' · ' + esc(r.year) : ''}</div>
+        <h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p><p>${esc(r.question)}</p>
+        <p>${source(r.title + ' · ' + r.publisher, r.url)}</p></section>`
+  }
+  if (navigation?.length) report += '<p><a href="/data/README.txt">Maritime sources and credits →</a></p>'
+  if (outside && wider)
+    report += `<h2>Outside this circle · ${wider.radiusKm} km search</h2>
+      <p><a href="${esc(outside.href)}">Read the report on ${esc(outside.name)}${outside.year ? ' · ' + esc(outside.year) : ''} →</a></p>
+      <p>This report appears only in the wider search. Chart squares give approximate locations.</p>`
   if (archive)
     report += `<h2>Try an archive search</h2><p>${source('Search ' + archive.publisher, archive.url)} for “${esc(archive.query)}”. ${esc(archive.hint)}</p>`
   if (otherTown)
@@ -227,7 +239,7 @@ function coastalHistory({ mapped, readings, regional, otherTown, archive } = {})
       <p><a href="${esc(r.url)}" rel="noreferrer">${esc(r.publisher)} ↗</a>
       ${r.href ? ' · <a href="' + esc(r.href) + '">Compare the catalog entry →</a>' : ''}</p></section>`,
   )
-  const labels = { departure: 'Departure port', destination: 'Intended destination', account: 'Port reference' }
+  const labels = { water: 'Wider waters', departure: 'Departure port', destination: 'Intended destination', account: 'Port reference' }
   const leads = regional.map((r) =>
     `<section class="note"><div class="eyebrow">${labels[r.role] || 'Regional catalog'} · ${esc(r.area)}</div>
       <h3>${esc(r.name)} · ${r.year}</h3><p>${esc(r.basis)}</p><p>${esc(r.question)}</p>

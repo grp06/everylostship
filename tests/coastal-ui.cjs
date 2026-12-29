@@ -4,6 +4,8 @@ const { spawn } = require('node:child_process')
 const { once } = require('node:events')
 const { chromium } = require('playwright-core')
 const points = require('../research/coastal/locations.json')
+const fresh = require('../research/coastal/fresh.json')
+const gaps = require('../research/coastal/empty.json')
 const validation = require('../research/coastal/validation.json')
 
 async function main() {
@@ -29,20 +31,26 @@ async function main() {
     async function open({ lat, lon, radiusKm }) {
       const query = new URLSearchParams({ lat, lon, radiusKm })
       const { discovery, totalRecords } = await (await page.request.get(base + '/api/atlas?' + query)).json()
-      const { mapped, readings, regional, archive, otherTown } = discovery.coastal
+      const { mapped, readings, regional, archive, otherTown, navigation, outside, wider } = discovery.coastal
       const share = await page.request.get(base + '/discover/area?' + query)
       assert.equal(share.status(), 200)
       const html = await share.text()
       const internal = mapped ? '/discover/ship/' + mapped.slug : null
       if (internal) assert.ok(html.includes(internal))
-      for (const r of [...readings, ...regional])
+      for (const r of [...readings, ...regional, ...navigation])
         assert.ok(html.includes(r.url.replaceAll('&', '&amp;')), r.publisher)
       for (const lead of regional) if (lead.scan) assert.ok(html.includes(lead.scan))
+      if (navigation.length) assert.ok(html.includes('/data/README.txt'))
+      if (outside) {
+        assert.equal(totalRecords, 0)
+        assert.ok(html.includes(outside.href))
+        assert.ok(html.includes('Outside this circle · ' + wider.radiusKm + ' km search'))
+      }
       if (archive) assert.ok(html.includes(archive.publisher))
       if (otherTown) assert.ok(html.includes(otherTown.name))
       await page.goto(base + '/atlas.html?' + query)
       await page.locator('#foot .primary').waitFor()
-      assert.equal(await choice.count(), Number(!!mapped) + Number(!!(readings.length || regional.length)))
+      assert.equal(await choice.count(), Number(!!mapped) + Number(!!(readings.length || regional.length)) + Number(!!navigation.length))
       assert.equal(await content.getByText('No mapped reports here').count(), Number(!totalRecords))
       assert.ok(await content.evaluate((p) => p.scrollWidth <= p.clientWidth + 1))
       return discovery.coastal
@@ -76,6 +84,23 @@ async function main() {
     await content.getByRole('link', { name: 'Explore ' + nz.otherTown.name }).click()
     await choice.first().waitFor()
     assert.equal(new URL(page.url()).searchParams.get('radiusKm'), '5')
+    const gap = await open(gaps.find((p) => p.name === 'Kerewan, GM'))
+    assert.ok(gap.outside && !gap.navigation.length && !gap.regional.length)
+    await content.getByText('Outside this circle · ' + gap.wider.radiusKm + ' km search').waitFor()
+    assert.equal(await content.locator('a[href^="/wrecks/"]').first().getAttribute('href'), gap.outside.href)
+    const harbor = await open(fresh.find((p) => p.name === 'Ensenada, MX'))
+    await choice.last().click()
+    await content.getByRole('heading', { name: 'Maritime history' }).waitFor()
+    const credits = await content.locator('a[href="/data/README.txt"]').getAttribute('href')
+    const text = await (await page.request.get(base + credits)).text()
+    assert.ok(text.includes('Maritime sources and credits') && text.includes('IBTrACS'))
+    for (const lead of harbor.navigation) {
+      await content.getByText(lead.summary, { exact: true }).waitFor()
+      assert.ok(await content.locator('a').evaluateAll((links, url) => links.some((a) => a.href === url), lead.url))
+    }
+    assert.ok(await content.evaluate((p) => p.scrollWidth <= p.clientWidth + 1))
+    await page.locator('#return').click()
+    await content.getByText('No mapped reports here').waitFor()
     assert.deepEqual(errors, [])
     console.log('Coastal discovery passed on desktop, mobile and shared pages.')
   } finally {

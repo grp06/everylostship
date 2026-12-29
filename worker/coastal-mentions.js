@@ -1,4 +1,7 @@
 import mentions from './coastal-mentions.json' with { type: 'json' }
+import linkedTowns from './coastal-town-links.json' with { type: 'json' }
+
+export const townLeads = { ...linkedTowns, ...mentions }
 
 // Adapted from Wikipedia contributors, CC BY-SA 4.0. Link the dated list
 // revision, so anyone can inspect the full voyage and its references.
@@ -39,7 +42,7 @@ export function mentionLeads({ towns = [] } = {}) {
   const accounts = new Set()
   const voyages = new Set()
   for (const { id, name, country } of towns) {
-    const row = mentions[id]
+    const row = townLeads[id]
     if (!row || row.town !== name || row.country !== country) continue
     if (row.role === 'account') accounts.add(row)
     else voyages.add(row)

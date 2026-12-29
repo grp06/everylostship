@@ -1,0 +1,802 @@
+{
+  "Aegean Sea": {
+    "slug": "santiago-1928-3b778f2f7b77",
+    "name": "Santiago",
+    "year": 1928,
+    "date": "5 January 1928",
+    "title": "List of shipwrecks in 1928",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1386278831#5_January",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Albemarle Sound": {
+    "slug": "j-daggit-1907-f0db8d228b45",
+    "name": "J. Daggit",
+    "year": 1907,
+    "date": "25 April 1907",
+    "title": "List of shipwrecks in 1907",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391706065#25_April",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Amazon River": {
+    "slug": "maria-1818-407ed417dd14",
+    "name": "Maria",
+    "year": 1818,
+    "date": "9 February 1818",
+    "title": "List of shipwrecks in 1818",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384680747#9_February",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Andaman Sea": {
+    "slug": "m-star-1-2016-048dd97a25c4",
+    "name": "M Star 1",
+    "year": 2016,
+    "date": "9 September 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#9_September",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Bahía de Campeche": {
+    "slug": "calstock-1906-bf727d64742c",
+    "name": "Calstock",
+    "year": 1906,
+    "date": "14 November 1906",
+    "title": "List of shipwrecks in 1906 (July–December)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390653068#14_November",
+    "cause": "wrecked/aground",
+    "candidate": 46
+  },
+  "Banda Sea": {
+    "slug": "sinaburg-2016-ab083889468e",
+    "name": "Sinaburg",
+    "year": 2016,
+    "date": "23 December 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#23_December",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Barents Sea": {
+    "slug": "leone-1996-02753235db2c",
+    "name": "Leone",
+    "year": 1996,
+    "date": "31 May 1996",
+    "title": "List of shipwrecks in 1996",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383849808#31_May",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Bass Strait": {
+    "slug": "unique-1895-be3c00ec69c5",
+    "name": "Unique",
+    "year": 1895,
+    "date": "24 July 1895",
+    "title": "List of shipwrecks in 1895",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390522866#24_July",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Bay of Bengal": {
+    "slug": "clan-macmillan-1924-e9a1648278c7",
+    "name": "Clan Macmillan",
+    "year": 1924,
+    "date": "21 June 1924",
+    "title": "List of shipwrecks in 1924",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1367726116#21_June",
+    "cause": "foundered",
+    "candidate": 21
+  },
+  "Bosporus": {
+    "slug": "sycamore-hill-1964-ef3f6fb1e0ed",
+    "name": "Sycamore Hill",
+    "year": 1964,
+    "date": "29 September 1964",
+    "title": "List of shipwrecks in 1964",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380817425#29_September",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Bras d'Or Lake": {
+    "slug": "belfri-1929-d9d2f858d464",
+    "name": "Belfri",
+    "year": 1929,
+    "date": "5 October 1929",
+    "title": "List of shipwrecks in 1929",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390816856#5_October",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Bristol Bay": {
+    "slug": "volant-1905-a359a763930e",
+    "name": "Volant",
+    "year": 1905,
+    "date": "21 January 1905",
+    "title": "List of shipwrecks in 1905",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392754154#21_January",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Caspian Sea": {
+    "slug": "araks-2016-b51c3dc2f23b",
+    "name": "Araks",
+    "year": 2016,
+    "date": "25 November 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#25_November",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Ceram Sea": {
+    "slug": "alcmena-1843-b18eae9a490b",
+    "name": "Alcmena",
+    "year": 1843,
+    "date": "29 January 1843",
+    "title": "List of shipwrecks in January 1843",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1350984021#29_January",
+    "cause": "aircraft",
+    "candidate": null
+  },
+  "Chukchi Sea": {
+    "slug": "helen-johnson-1910-f856ef393713",
+    "name": "Helen Johnson",
+    "year": 1910,
+    "date": "29 July 1910",
+    "title": "List of shipwrecks in 1910",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1386771878#29_July",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Columbia River": {
+    "slug": "sparna-2016-0e14baebbcb1",
+    "name": "Sparna",
+    "year": 2016,
+    "date": "21 March 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#21_March",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Cook Inlet": {
+    "slug": "virginia-1964-cebbe36498ab",
+    "name": "Virginia",
+    "year": 1964,
+    "date": "10 July 1964",
+    "title": "List of shipwrecks in 1964",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380817425#10_July",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Cook Strait": {
+    "slug": "penguin-1909-66f01e15633b",
+    "name": "Penguin",
+    "year": 1909,
+    "date": "12 February 1909",
+    "title": "List of shipwrecks in 1909",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391861581#12_February",
+    "cause": "foundered",
+    "candidate": 7
+  },
+  "Cordova Bay": {
+    "slug": "rachel-colleen-1998-27c5584629db",
+    "name": "Rachel Colleen",
+    "year": 1998,
+    "date": "30 July 1998",
+    "title": "List of shipwrecks in 1998",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421156#30_July",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Dardanelles": {
+    "slug": "manhattan-1847-a4b6f71e3498",
+    "name": "Manhattan",
+    "year": 1847,
+    "date": "10 December 1847",
+    "title": "List of shipwrecks in December 1847",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1370083189#10_December",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Davao Gulf": {
+    "slug": "avarca-1926-dffede881bab",
+    "name": "Avarca",
+    "year": 1926,
+    "date": "6 February 1926",
+    "title": "List of shipwrecks in 1926",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421059#6_February",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Davis Strait": {
+    "slug": "equestris-1819-cba1ccb6be4f",
+    "name": "Equestris",
+    "year": 1819,
+    "date": "16 July 1819",
+    "title": "List of shipwrecks in 1819",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388425891#16_July",
+    "cause": null,
+    "candidate": null
+  },
+  "Delaware Bay": {
+    "slug": "mary-a-hand-1905-001d49931e91",
+    "name": "Mary A. Hand",
+    "year": 1905,
+    "date": "3 September 1905",
+    "title": "List of shipwrecks in 1905",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392754154#3_September",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Dixon Entrance": {
+    "slug": "libby-mcneill-libby-no-1-1929-4cd9e5357731",
+    "name": "Libby, McNeill & Libby No. 1",
+    "year": 1929,
+    "date": "7 September 1929",
+    "title": "List of shipwrecks in 1929",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390816856#7_September",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Estrecho de Magellanes": {
+    "slug": "san-fraterno-1927-d4e1a9564dc5",
+    "name": "San Fraterno",
+    "year": 1927,
+    "date": "30 July 1927",
+    "title": "List of shipwrecks in 1927",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383987139#30_July",
+    "cause": "wrecked/aground",
+    "candidate": 29
+  },
+  "Flores Sea": {
+    "slug": "dharma-kencarna-viii-2016-86487669cf13",
+    "name": "Dharma Kencarna VIII",
+    "year": 2016,
+    "date": "14 October 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#14_October",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Golfo de California": {
+    "slug": "ariadne-1906-19e312942c9a",
+    "name": "Ariadne",
+    "year": 1906,
+    "date": "2 February 1906",
+    "title": "List of shipwrecks in 1906 (January–June)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392264878#2_February",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Gulf of Aden": {
+    "slug": "rigel-a-2016-b09c3f1edeca",
+    "name": "Rigel A",
+    "year": 2016,
+    "date": "14 September 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#14_September",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Gulf of Alaska": {
+    "slug": "tiderip-1953-d48e1553801f",
+    "name": "Tiderip",
+    "year": 1953,
+    "date": "13 October 1953",
+    "title": "List of shipwrecks in 1953",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1362051527#13_October",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Gulf of Aqaba": {
+    "slug": "sir-michael-1998-7c517aef899f",
+    "name": "Sir Michael",
+    "year": 1998,
+    "date": "10 April 1998",
+    "title": "List of shipwrecks in 1998",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421156#10_April",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Gulf of Bothnia": {
+    "slug": "war-fundy-1920-951af454006f",
+    "name": "War Fundy",
+    "year": 1920,
+    "date": "9 September 1920",
+    "title": "List of shipwrecks in 1920",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421041#9_September",
+    "cause": "wrecked/aground",
+    "candidate": 28
+  },
+  "Gulf of Finland": {
+    "slug": "denton-1814-c9729fc437a0",
+    "name": "Denton",
+    "year": 1814,
+    "date": "9 September 1814",
+    "title": "List of shipwrecks in 1814",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388679368#9_September",
+    "cause": null,
+    "candidate": null
+  },
+  "Gulf of Gabès": {
+    "slug": "jules-1917-dfc7bfde5b93",
+    "name": "Jules",
+    "year": 1917,
+    "date": "23 June 1917",
+    "title": "List of shipwrecks in June 1917",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380733381#23_June",
+    "cause": "mine",
+    "candidate": null
+  },
+  "Gulf of Maine": {
+    "slug": "susan-stetson-1907-ef66687256e5",
+    "name": "Susan Stetson",
+    "year": 1907,
+    "date": "5 November 1907",
+    "title": "List of shipwrecks in 1907",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391706065#5_November",
+    "cause": "foundered",
+    "candidate": 50
+  },
+  "Gulf of Riga": {
+    "slug": "johanna-emilie-1861-c94d19ce6479",
+    "name": "Johanna Emilie",
+    "year": 1861,
+    "date": "19 November 1861",
+    "title": "List of shipwrecks in November 1861",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1375068776#19_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Gulf of Saint Lawrence": {
+    "slug": "ann-1819-d9e348375386",
+    "name": "Ann",
+    "year": 1819,
+    "date": "28 April 1819",
+    "title": "List of shipwrecks in 1819",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388425891#28_April",
+    "cause": null,
+    "candidate": null
+  },
+  "Gulf of Suez": {
+    "slug": "chibine-1900-190cead722ff",
+    "name": "Chibine",
+    "year": 1900,
+    "date": "9 March 1900",
+    "title": "List of shipwrecks in 1900",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390653007#9_March",
+    "cause": "wrecked/aground",
+    "candidate": 8
+  },
+  "Hudson Bay": {
+    "slug": "stork-1908-f4e1fc4e2cdd",
+    "name": "Stork",
+    "year": 1908,
+    "date": "12 October 1908",
+    "title": "List of shipwrecks in 1908",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390420991#12_October",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Inner Sea": {
+    "slug": "kyoei-maru-no-8-1996-060c114ac30e",
+    "name": "Kyoei Maru No.8",
+    "year": 1996,
+    "date": "30 October 1996",
+    "title": "List of shipwrecks in 1996",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383849808#30_October",
+    "cause": "foundered",
+    "candidate": 30
+  },
+  "Ionian Sea": {
+    "slug": "adramantis-1920-74afe1c83091",
+    "name": "Adramantis",
+    "year": 1920,
+    "date": "5 August 1920",
+    "title": "List of shipwrecks in 1920",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421041#5_August",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Java Sea": {
+    "slug": "siaoe-1942-2744ede72b42",
+    "name": "Siaoe",
+    "year": 1942,
+    "date": "1 March 1942",
+    "title": "List of shipwrecks in March 1942",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382932729#1_March",
+    "cause": "other war",
+    "candidate": null
+  },
+  "Kattegat": {
+    "slug": "bee-1872-0a3cf310a535",
+    "name": "Bee",
+    "year": 1872,
+    "date": "9 November 1872",
+    "title": "List of shipwrecks in November 1872",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1389346381#9_November",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Kotzebue Sound": {
+    "slug": "ksl-co-barge-no-7-1910-92bda97846b7",
+    "name": "KSL Co. Barge No. 7",
+    "year": 1910,
+    "date": "17 July 1910",
+    "title": "List of shipwrecks in 1910",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1386771878#17_July",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Laccadive Sea": {
+    "slug": "selvamatha-2016-09390cf4e1aa",
+    "name": "Selvamatha",
+    "year": 2016,
+    "date": "21 March 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#21_March",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Lake Pontchartrain": {
+    "slug": "southland-1925-347dbe660096",
+    "name": "Southland",
+    "year": 1925,
+    "date": "24 August 1925",
+    "title": "List of shipwrecks in 1925",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1368066194#24_August",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Ligurian Sea": {
+    "slug": "alkelda-1917-fcd555d8ba2b",
+    "name": "Alkelda",
+    "year": 1917,
+    "date": "30 June 1917",
+    "title": "List of shipwrecks in June 1917",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380733381#30_June",
+    "cause": null,
+    "candidate": null
+  },
+  "Long Island Sound": {
+    "slug": "c-t-no-5-1904-19f0f18f963e",
+    "name": "C. T. No. 5",
+    "year": 1904,
+    "date": "13 November 1904",
+    "title": "List of shipwrecks in 1904",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390420911#13_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Makassar Strait": {
+    "slug": "sumbar-bahagia-jaya-2016-40827508ede9",
+    "name": "Sumbar Bahagia Jaya",
+    "year": 2016,
+    "date": "3 November 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#3_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Massachusetts Bay": {
+    "slug": "delawanna-1905-ed20b7d03a28",
+    "name": "Delawanna",
+    "year": 1905,
+    "date": "30 November 1905",
+    "title": "List of shipwrecks in 1905",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392754154#30_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Monterey Bay": {
+    "slug": "gipsy-1905-86142bb51d99",
+    "name": "Gipsy",
+    "year": 1905,
+    "date": "27 September 1905",
+    "title": "List of shipwrecks in 1905",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392754154#27_September",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Mozambique Channel": {
+    "slug": "baretto-junion-1859-1076d4384c1a",
+    "name": "Baretto Junion",
+    "year": 1859,
+    "date": "25 October 1859",
+    "title": "List of shipwrecks in October 1859",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1375513785#25_October",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Norwegian Sea": {
+    "slug": "defender-1929-9a3e9e1280ac",
+    "name": "Defender",
+    "year": 1929,
+    "date": "20 September 1929",
+    "title": "List of shipwrecks in 1929",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390816856#20_September",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Øresund": {
+    "slug": "torpedo-boat-no-5-1898-fa964d532eb3",
+    "name": "Torpedo boat No. 5",
+    "year": 1898,
+    "date": "26 August 1898",
+    "title": "List of shipwrecks in 1898",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1386683795#26_August",
+    "cause": "torpedo",
+    "candidate": null
+  },
+  "Pamlico Sound": {
+    "slug": "missouri-1904-b5d1a956261b",
+    "name": "Missouri",
+    "year": 1904,
+    "date": "13 November 1904",
+    "title": "List of shipwrecks in 1904",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390420911#13_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Persian Gulf": {
+    "slug": "masrour-2016-ff6f712cc46a",
+    "name": "Masrour",
+    "year": 2016,
+    "date": "7 November 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#7_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Prince William Sound": {
+    "slug": "minnie-s-1964-9db5004bcff2",
+    "name": "Minnie S",
+    "year": 1964,
+    "date": "12 July 1964",
+    "title": "List of shipwrecks in 1964",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380817425#12_July",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Qiongzhou Strait": {
+    "slug": "yahiko-maru-1924-3b04b8ac1062",
+    "name": "Yahiko Maru",
+    "year": 1924,
+    "date": "7 June 1924",
+    "title": "List of shipwrecks in 1924",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1367726116#7_June",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Red Sea": {
+    "slug": "rangoon-1863-941b7fff6b34",
+    "name": "Rangoon",
+    "year": 1863,
+    "date": "10 December 1863",
+    "title": "List of shipwrecks in December 1863",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1370843220#10_December",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Río de la Plata": {
+    "slug": "cap-arcona-1937-eeb770f61f03",
+    "name": "Cap Arcona",
+    "year": 1937,
+    "date": "21 September 1937",
+    "title": "List of shipwrecks in 1937",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421102#21_September",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Ross Sea": {
+    "slug": "southern-sea-1929-a6379e9fb31e",
+    "name": "Southern Sea",
+    "year": 1929,
+    "date": "14 December 1929",
+    "title": "List of shipwrecks in 1929",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390816856#14_December",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Saint Lawrence River": {
+    "slug": "dorchester-1810-f03b47879605",
+    "name": "Dorchester",
+    "year": 1810,
+    "date": "28 November 1810",
+    "title": "List of shipwrecks in 1810",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384825478#28_November",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "San Francisco Bay": {
+    "slug": "alton-1904-e8b406620acf",
+    "name": "Alton",
+    "year": 1904,
+    "date": "24 May 1904",
+    "title": "List of shipwrecks in 1904",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390420911#24_May",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Savu Sea": {
+    "slug": "sabuk-nusantara-49-2016-2b43d5127383",
+    "name": "Sabuk Nusantara 49",
+    "year": 2016,
+    "date": "20 January 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#20_January",
+    "cause": "fire/explosion",
+    "candidate": null
+  },
+  "Sea of Azov": {
+    "slug": "alma-1920-317842071d89",
+    "name": "Alma",
+    "year": 1920,
+    "date": "14 August 1920",
+    "title": "List of shipwrecks in 1920",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421041#14_August",
+    "cause": "mine",
+    "candidate": null
+  },
+  "Sea of Japan": {
+    "slug": "arita-maru-no-2-1927-d06664f5e0b1",
+    "name": "Arita Maru No.2",
+    "year": 1927,
+    "date": "15 January 1927",
+    "title": "List of shipwrecks in 1927",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383987139#15_January",
+    "cause": "foundered",
+    "candidate": 6
+  },
+  "Sea of Marmara": {
+    "slug": "petrolea-1890-09bbd8fd78f6",
+    "name": "Petrolea",
+    "year": 1890,
+    "date": "16 November 1890",
+    "title": "List of shipwrecks in November 1890",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384212121#16_November",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Sea of Okhotsk": {
+    "slug": "mineola-1904-9fd4a67a64b1",
+    "name": "Mineola",
+    "year": 1904,
+    "date": "5 September 1904",
+    "title": "List of shipwrecks in 1904",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390420911#5_September",
+    "cause": null,
+    "candidate": 31
+  },
+  "Skagerrak": {
+    "slug": "ekstrand-1920-83962f94bbe1",
+    "name": "Ekstrand",
+    "year": 1920,
+    "date": "11 November 1920",
+    "title": "List of shipwrecks in 1920",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421041#11_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Strait of Belle Isle": {
+    "slug": "maria-1812-2b35d021e297",
+    "name": "Maria",
+    "year": 1812,
+    "date": "25 November 1812",
+    "title": "List of shipwrecks in 1812",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388420709#25_November",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Strait of Gibraltar": {
+    "slug": "san-joseph-1812-71f3e60bc3f6",
+    "name": "San Joseph",
+    "year": 1812,
+    "date": "29 December 1812",
+    "title": "List of shipwrecks in 1812",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388420709#29_December",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Strait of Malacca": {
+    "slug": "kazan-maru-1946-092283d36276",
+    "name": "Kazan Maru",
+    "year": 1946,
+    "date": "25 January 1946",
+    "title": "List of shipwrecks in 1946",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1369214863#25_January",
+    "cause": "scuttled",
+    "candidate": null
+  },
+  "Strait of Singapore": {
+    "slug": "benvannoch-1925-ab10fdbc9020",
+    "name": "Benvannoch",
+    "year": 1925,
+    "date": "28 January 1925",
+    "title": "List of shipwrecks in 1925",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1368066194#28_January",
+    "cause": "wrecked/aground",
+    "candidate": null
+  },
+  "Taiwan Strait": {
+    "slug": "shen-zhou-33-2016-b87095eb6579",
+    "name": "Shen Zhou 33",
+    "year": 2016,
+    "date": "15 March 2016",
+    "title": "List of shipwrecks in 2016",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379045366#15_March",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Tasman Sea": {
+    "slug": "winston-churchill-1998-9986cff1f2a1",
+    "name": "Winston Churchill",
+    "year": 1998,
+    "date": "27 December 1998",
+    "title": "List of shipwrecks in 1998",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390421156#27_December",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Torres Strait": {
+    "slug": "perseverance-1810-ffa215c26a4c",
+    "name": "Perseverance",
+    "year": 1810,
+    "date": "4 November 1810",
+    "title": "List of shipwrecks in 1810",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384825478#4_November",
+    "cause": "foundered",
+    "candidate": null
+  },
+  "Tsugaru Strait": {
+    "slug": "sumino-o-maru-1927-c987fecfbbb1",
+    "name": "Sumino-o Maru",
+    "year": 1927,
+    "date": "15 June 1927",
+    "title": "List of shipwrecks in 1927",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383987139#15_June",
+    "cause": "collision",
+    "candidate": 19
+  },
+  "Tyrrhenian Sea": {
+    "slug": "scampolo-1925-2f5e104a0049",
+    "name": "Scampolo",
+    "year": 1925,
+    "date": "16 March 1925",
+    "title": "List of shipwrecks in 1925",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1368066194#16_March",
+    "cause": null,
+    "candidate": 32
+  },
+  "Vestfjorden": {
+    "slug": "haakon-jarl-1924-2944510aaee7",
+    "name": "Haakon Jarl",
+    "year": 1924,
+    "date": "17 June 1924",
+    "title": "List of shipwrecks in 1924",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1367726116#17_June",
+    "cause": "collision",
+    "candidate": 20
+  },
+  "White Sea": {
+    "slug": "narvik-1900-97c12756c805",
+    "name": "Narvik",
+    "year": 1900,
+    "date": "5 October 1900",
+    "title": "List of shipwrecks in 1900",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390653007#5_October",
+    "cause": "foundered",
+    "candidate": 42
+  },
+  "Yellow Sea": {
+    "slug": "osceola-1996-62cc477a9a58",
+    "name": "Osceola",
+    "year": 1996,
+    "date": "6 August 1996",
+    "title": "List of shipwrecks in 1996",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383849808#6_August",
+    "cause": "foundered",
+    "candidate": 37
+  }
+}

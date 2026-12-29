@@ -69,37 +69,75 @@ function coastal(city) {
 // catalog, readings, archival leads or atlas query results enter this draw.
 // Once the 22 gaps in the diagnostic set had been seen, draw a separate
 // validation set in a different stable order for measuring the final build.
-const validation = process.argv[2] === '--validation'
+// Freeze an untouched fourth draw on top of the three previously published
+// cohorts. No discovery results, atlas counts or source availability in the seed.
+// The gap audit deliberately conditions on NO prior shipped lead in the
+// previous release. Only this draw uses pinned old outcomes. It is a stress
+// test and cannot be pooled with the unconditional draws.
+// Independent check after the data freeze. Only smaller towns. No API
+// queries or conditioning on whether we found anything in these locations.
+const small = process.argv[2] === '--small'
+const gaps = process.argv[2] === '--empty'
+const fresh = small || gaps || process.argv[2] === '--fresh'
+const validation = fresh || process.argv[2] === '--validation'
 assert.ok(process.argv.length === (validation ? 3 : 2))
 const original = JSON.parse(readFileSync('research/coastal/locations.json'))
 if (validation) original.push(...JSON.parse(readFileSync('research/coastal/holdout.json')))
+if (fresh) original.push(...JSON.parse(readFileSync('research/coastal/validation.json')))
+if (gaps || small) original.push(...JSON.parse(readFileSync('research/coastal/fresh.json')))
+if (small) original.push(...JSON.parse(readFileSync('research/coastal/empty.json')))
 const candidates = JSON.parse(unpack('places'))
-  .filter((r) => r[5] >= 20000)
+  .filter((r) => small ? r[5] >= 5000 && r[5] < 20000 : r[5] >= (gaps ? 5000 : 20000))
   .map(([town, country, , lon, lat]) => ({
     name: town + ', ' + country,
     country,
     lat,
     lon,
-    rank: createHash('sha256').update(validation ? 'validation:' : '').update(JSON.stringify([town, country, lat, lon])).digest('hex'),
+    rank: createHash('sha256').update(small ? 'coastal-small:' : gaps ? 'coastal-empty:' : fresh ? 'coastal-discovery-4:' : validation ? 'validation:' : '').update(JSON.stringify([town, country, lat, lon])).digest('hex'),
   }))
   .sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0))
 
-const sample = []
-const byCountry = new Map()
-for (const [region, quota, countries] of bands) {
-  const codes = new Set(countries.split(' '))
-  let count = 0
-  for (const city of candidates) {
-    const { name, country, lat, lon } = city
-    if (!codes.has(country) || (byCountry.get(country) || 0) >= 3) continue
-    if (original.some((p) => separation(p, city) < 75)) continue
-    if (sample.some((p) => p.name === name || separation(p, city) < 75)) continue
-    if (!coastal(city)) continue
-    sample.push({ name, region, lat, lon, radiusKm: 25 })
-    byCountry.set(country, (byCountry.get(country) || 0) + 1)
-    if (++count === quota) break
+const callBaseline = gaps ? (await import('node:url')).pathToFileURL(process.env.COASTAL_BASE + '/research/coastal/local.mjs') : null
+async function draw(call) {
+  const gapBuffer = (gaps || small) ? 50 : 75
+  const sample = []
+  const byCountry = new Map()
+  for (const [region, quota, countries] of bands) {
+    const codes = new Set(countries.split(' '))
+    let count = 0
+    for (const city of candidates) {
+      const { name, country, lat, lon } = city
+      if (!codes.has(country) || (byCountry.get(country) || 0) >= 3) continue
+      if (original.some((p) => separation(p, city) < gapBuffer)) continue
+      if (sample.some((p) => p.name === name || separation(p, city) < gapBuffer)) continue
+      if (!coastal(city)) continue
+      if (call) {
+        const area = await call('/api/atlas?' + new URLSearchParams({ lat, lon, radiusKm: 25 }))
+        const d = area.discovery.coastal
+        assert.ok(!d.history)
+        if (area.totalRecords || d.readings.length || d.regional.length || area.studies.length || area.questions.length) continue
+      }
+      sample.push({ name, region, lat, lon, radiusKm: 25 })
+      byCountry.set(country, (byCountry.get(country) || 0) + 1)
+      if (++count === quota && !gaps) break
+    }
+    if (!gaps) assert.equal(count, quota, region)
   }
-  assert.equal(count, quota, region)
+  // Some bands cannot fill the original quota with blank circles. Round
+  // robin available places in the original band order, without replacement.
+  if (gaps) {
+    const pools = bands.map(([name]) => sample.filter((r) => r.region === name))
+    sample.length = 0
+    while (sample.length < 100) {
+      assert.ok(pools.some((pool) => pool.length), 'Not enough empty locations')
+      for (const pool of pools) {
+        if (pool.length) sample.push(pool.shift())
+        if (sample.length === 100) break
+      }
+    }
+  }
+  assert.equal(sample.length, 100)
+  console.log('[\n' + sample.map((p) => '  ' + JSON.stringify(p)).join(',\n') + '\n]')
 }
-assert.equal(sample.length, 100)
-console.log('[\n' + sample.map((p) => '  ' + JSON.stringify(p)).join(',\n') + '\n]')
+if (gaps) await (await import(callBaseline)).withAtlas(draw)
+else await draw()

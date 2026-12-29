@@ -1,7 +1,11 @@
+import shores from './coastal-shores.json' with { type: 'json' }
+import { nearest } from './coastal-spatial.js'
+import watersIndex from './coastal-water-links.json' with { type: 'json' }
 import regions from './coastal-regions.json' with { type: 'json' }
 
 // The atlas already selected the towns inside the circle and the waters
 // containing its center. No outside fallback towns or inferred ship geometry.
+const waterLeads = { ...watersIndex, ...regions.seas }
 const archives = new Map(regions.archives.flatMap((r) => r.towns.map((id) => [id, r])))
 
 function lead(row, area, basis) {
@@ -39,8 +43,8 @@ export function regionalLeads({ waters = [], towns = [] } = {}) {
     }
   }
   for (const { name } of waters) {
-    if (!Object.hasOwn(regions.seas, name)) continue
-    const row = regions.seas[name]
+    if (!Object.hasOwn(waterLeads, name)) continue
+    const row = waterLeads[name]
     const basis = `The shipwreck list for ${row.date} mentions the wider ${name}. The incident could have happened elsewhere in those waters.`
     leads.set(row.slug, lead(row, name, basis))
   }
@@ -52,4 +56,16 @@ export function regionalLeads({ waters = [], towns = [] } = {}) {
     }
   }
   return [...leads.values()].slice(0, 3)
+}
+
+// On land the center-in-polygon test may miss a sea intersecting the circle.
+// A boundary vertex inside is sufficient for a *regional* suggestion only.
+// Do not infer links to towns, reports, markers or voyage endpoints from it.
+export function borderingWater(scope) {
+  const match = nearest(shores.rows, scope)
+  if (!match) return
+  const area = shores.labels[match.row[2]]
+  const row = waterLeads[area]
+  const basis = `Part of the atlas boundary for the ${area} falls inside this circle. The shipwreck list for ${row.date} mentions those wider waters. The incident could have been far outside the circle.`
+  return { ...lead(row, area, basis), role: 'water' }
 }

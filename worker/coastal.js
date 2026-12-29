@@ -1,9 +1,9 @@
-import { mentionLeads } from './coastal-mentions.js'
+import { navigationHistory } from './tail-navigation.js'
+import { mentionLeads, townLeads } from './coastal-mentions.js'
 import sources from './coastal-sources.json' with { type: 'json' }
-import { regionalLeads } from './coastal-regions.js'
+import { borderingWater, regionalLeads } from './coastal-regions.js'
 import neighbors from './coastal-neighbors.json' with { type: 'json' }
 import regions from './coastal-regions.json' with { type: 'json' }
-import mentions from './coastal-mentions.json' with { type: 'json' }
 import collections from './coastal-archives.json' with { type: 'json' }
 import { distance } from './geometry.js'
 import { record } from './library.js'
@@ -59,7 +59,7 @@ function nextTown(scope, { towns }) {
     const km = distance(scope.lat * rad, lat * rad, (scope.lon - lon) * rad)
     if (km <= scope.radiusKm || km > 150 || (best && km >= best.km)) continue
     const port = sources.ports[id]
-    const town = mentions[id] || regions.towns[id]
+    const town = townLeads[id] || regions.towns[id]
     best = {
       km,
       name: port?.town || town.town || town.place,
@@ -86,7 +86,7 @@ export function archiveSearch({ towns = [] }) {
   }
 }
 
-export function coastalDiscovery(geography, mapped, wider, scope) {
+export function coastalDiscovery(geography, mapped, wider, scope, example) {
   const accounts = readings(geography)
   const seen = new Set(accounts.map((r) => r.href))
   const regional = []
@@ -105,7 +105,16 @@ export function coastalDiscovery(geography, mapped, wider, scope) {
     seen.add(lead.href)
     if (regional.length === 3) break
   }
+  if (scope && !mapped && !accounts.length && !regional.length && geography.towns?.length) {
+    const water = borderingWater(scope)
+    if (water) regional.push(water)
+  }
   const otherTown = !accounts.length && !regional.length && scope ? nextTown(scope, geography) : undefined
   const archive = !mapped && !accounts.length && !regional.length ? archiveSearch(geography) : undefined
-  return { mapped, readings: accounts, regional, wider, otherTown, archive }
+  // These entries describe the history of navigation in the search circle.
+  // Never feed them into report totals, markers or wider searches.
+  const navigation = scope && !mapped && !accounts.length ? navigationHistory(scope, geography.towns) : []
+  // A separate catalog example only when this circle lacks a ship account.
+  const outside = wider && !mapped && !accounts.length && !regional.length ? example : undefined
+  return { mapped, readings: accounts, regional, wider, otherTown, archive, navigation, outside }
 }

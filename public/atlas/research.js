@@ -467,15 +467,31 @@ const survey = (() => {
       add(b, 'strong', count > 1 ? 'Explore ' + count + ' sources  →' : 'Read the source  →')
       if (!area.totalRecords) muted(content, 'These sources add context. They do not place a wreck in this circle.')
     }
+    if (coastal?.navigation?.length) {
+      const box = add(content, 'div', null, 'coastal')
+      const [first, ...more] = coastal.navigation
+      titleLine(box, first.label + (first.year ? ' · ' + first.year : ''))
+      const b = button(box, '', () => navigationRoom(coastal.navigation), 'coastal-question')
+      add(b, 'span', first.name)
+      add(b, 'strong', more.length ? 'Explore ' + (more.length + 1) + ' maritime sources  →' : 'Check the source  →')
+      if (!history) muted(content, 'Maritime history for this area. These sources give no evidence of a wreck.')
+    }
     if (area.totalRecords) {
       muted(content, 'Reports from overlapping chart squares. Locations are approximate.')
       reportList(content)
     } else {
-      if (!history && !coastal?.archive)
+      if (!history && !coastal?.navigation?.length && !coastal?.archive)
         para(
           content,
           'Coverage is incomplete. Look for a local shipping notice or a port register to start a new investigation.',
         )
+      if (coastal?.outside) {
+        const { name, year, href } = coastal.outside
+        titleLine(content, 'Outside this circle · ' + coastal.wider.radiusKm + ' km search')
+        const jump = add(content, 'a', 'Read the report on ' + name + (year ? ' · ' + year : '') + '  →')
+        jump.href = href
+        muted(content, 'This report appears only in the wider search. Chart squares give approximate locations.')
+      }
       if (coastal?.archive) {
         const { query, publisher, url, hint } = coastal.archive
         titleLine(content, 'Try an archive search')
@@ -518,8 +534,25 @@ const survey = (() => {
   function leadLabel({ role }) {
     if (role === 'departure') return 'Departure port'
     if (role === 'destination') return 'Intended destination'
+    if (role === 'water') return 'Wider waters'
     if (role === 'account') return 'Port reference'
     return 'Regional catalog'
+  }
+  function navigationRoom(entries) {
+    const p = detail()
+    add(p, 'h2', 'Maritime history')
+    muted(p, 'These records describe the area. They do not establish a wreck or its location.')
+    for (const r of entries) {
+      const box = add(p, 'article', null, 'card')
+      titleLine(box, r.label + (r.year ? ' · ' + r.year : ''))
+      section(box, r.name)
+      para(box, r.summary)
+      para(box, r.question)
+      link(box, r.url, r.title + ' · ' + r.publisher + ' ↗')
+    }
+    const credits = add(p, 'a', 'Maritime sources and credits  →')
+    credits.href = '/data/README.txt'
+    primary('Research this area  →', () => launch())
   }
   function readingRoom({ readings, regional }) {
     const p = detail()

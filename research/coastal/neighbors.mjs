@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
-import mentions from '../../worker/coastal-mentions.json' with { type: 'json' }
+import { townLeads } from '../../worker/coastal-mentions.js'
 import sources from '../../worker/coastal-sources.json' with { type: 'json' }
 import regions from '../../worker/coastal-regions.json' with { type: 'json' }
 
@@ -12,7 +12,7 @@ const db = new DatabaseSync(process.env.WORLD_FILE || 'World.sqlite', { readOnly
 const lookup = db.prepare("SELECT name,country,lat,lon FROM gazetteer WHERE kind='city' AND id=?")
 const countries = {}
 const towns = new Map([
-  ...Object.entries(mentions).filter(([, r]) => r.role === 'account'),
+  ...Object.entries(townLeads).filter(([, r]) => r.role === 'account'),
   ...Object.entries(regions.towns).map(([id, r]) => [id, { town: r.place, country: r.country }]),
   ...Object.entries(sources.ports),
 ])

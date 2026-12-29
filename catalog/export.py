@@ -118,6 +118,49 @@ def readme(index):
         lines.extend(['', f['name'], f['source'], f['attribution'],
                       f['license'] + ' · ' + f['licenseUrl'], f['notes'],
                       f"{f['rows']:,} rows · https://everylostship.com{f['url']}"])
+    lines.extend(['', '''Maritime sources and credits for the atlas
+These selections provide context for research. They are separate from the CSV
+reports and cannot establish a loss, a port call or local weather conditions.
+Names, dates and positions were selected and normalized for geographic search.
+
+World Port Index, NGA Publication 150, via Esri WPI_Ports2017. Public domain.
+https://www.arcgis.com/home/item.html?id=b04b76b94059436e93757c301c10026c
+Use at your own risk. No US government endorsement or warranty.
+
+NOAA NCEI, accessed December 29, 2026. Global Historical Tsunami Database,
+NGDC / World Data Service. Selected instruments, eyewitnesses and surveys.
+https://doi.org/10.7289/V5PN93H7
+Gahtan, J. et al. (2024), IBTrACS v04r01. Selected track points through 2024.
+https://doi.org/10.25921/82ty-9e16
+
+Tristan Hotham (2026), Lighthouses of the World, adapted from Wikidata.
+https://doi.org/10.5281/zenodo.23857614
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Whaling History, American Offshore Whaling Logbook Data and American Offshore
+Whaling Voyages, New Bedford Whaling Museum, Nantucket Historical Association
+and Mystic Seaport Museum, Inc. Matched voyage and place names to GeoNames.
+https://whalinghistory.org/participate/download/ and https://www.geonames.org/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+CLIWOC 2.1, García-Herrera, R. (2007), PANGAEA. Selected dates and decoded
+weather observations. Voyage tables by García-Herrera, Können, Wheeler,
+Prieto, Jones and Koek (2010). Each voyage DOI gives the original credit.
+https://doi.org/10.1594/PANGAEA.743343 and https://doi.org/10.1594/PANGAEA.611088
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+UK Hydrographic Office Admiralty charts. Wikimedia Commons contributors
+cataloged and located the scans. Each chart link gives its file history and
+rights statement. Metadata adapted from Commons file descriptions.
+https://commons.wikimedia.org/wiki/Category:Admiralty_charts
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Place and voyage mentions adapted from Wikipedia contributors. Open the
+individual citations for the dated list and its history. Natural Earth marine
+geography supplies sample boundary points, not vessel positions.
+https://en.wikipedia.org/wiki/Lists_of_shipwrecks
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://www.naturalearthdata.com/ (public domain)'''])
     return '\n'.join(lines) + '\n'
 
 

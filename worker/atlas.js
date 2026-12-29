@@ -1,3 +1,4 @@
+import { widerExample } from './coastal-wider.js'
 import { coastalDiscovery, mappedQuestion } from './coastal.js'
 import { investigations as studies } from './questions.js'
 import { places as searchPlaces, center, geography, bands } from './world.js'
@@ -39,7 +40,7 @@ export async function assignmentArea(one, run) {
 
 // Only for a genuinely empty, unfiltered circle. Find one useful expansion
 // using the same public-square intersection test (including at the date line).
-// Offer a separate search. Never append outside counts, cells or ship data.
+// Keep any example separate from the wider count and all in-scope data.
 async function widerSearch(read, scope) {
   if (scope.radiusKm >= 250) return
   const dy = 250 / 111
@@ -52,8 +53,13 @@ async function widerSearch(read, scope) {
     const radiusKm = Math.min(250, km)
     const search = { ...scope, radiusKm }
     let reports = 0
-    for (const p of cells) if (overlaps(search, p.y, p.x)) reports += p.records
-    if (reports) return { radiusKm, reports }
+    const matches = []
+    for (const p of cells) {
+      if (!overlaps(search, p.y, p.x)) continue
+      reports += p.records
+      matches.push(p)
+    }
+    if (reports) return { wider: { radiusKm, reports }, outside: widerExample(matches) }
     if (radiusKm === 250) return
   }
 }
@@ -237,7 +243,7 @@ export async function atlas(ctx) {
   // Editorial references have no chart geometry. Report filters and cursors
   // continue to describe only the indexed reports, never a reading list.
   const discover = env.WORLD_INDEX && !after && !filtered
-  const [related, area, mapped, wider] = await Promise.all([
+  const [related, area, mapped, expansion] = await Promise.all([
     env.WORLD_INDEX ? nearby(ctx, scope) : [],
     env.WORLD_INDEX ? geography(env, scope, band) : null,
     discover ? mappedQuestion(env, page.records) : null,
@@ -258,7 +264,7 @@ export async function atlas(ctx) {
       ? {
           geography: area,
           discovery: {
-            ...(discover ? { coastal: coastalDiscovery(area, mapped, wider, scope) } : {}),
+            ...(discover ? { coastal: coastalDiscovery(area, mapped, expansion?.wider, scope, expansion?.outside) } : {}),
             question: cell(scope).question,
             start: '/api/coast/explore',
             nearby: related.map((row) => ({ ...row, published: count.get(row.question) || 0 })),
