@@ -18,12 +18,21 @@ h2 + p, h3 + p, p + p, .line + p, p + .line { margin-top: 10px }
 [role=alert] { color: var(--rust) }
 [role=status], [role=alert] { margin-top: 10px }
 .banner { background: #fceac6 }
-.banner::before {
-  content: '';
+/* The source illustration is a stack of three scenes. Cover this
+   area with the first 2:1 scene, even when a notice wraps. */
+.engraving {
+  container-type: size;
   position: absolute;
   inset: 0 0 0 32%;
   z-index: -1;
+  overflow: hidden;
+}
+.engraving::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: url(/welcome/ships.webp) 50% top / cover no-repeat;
+  background-size: max(100%, 203cqh) auto;
   mask-image: linear-gradient(90deg, transparent 7%, #000 46%);
 }
 .banner .wrap { padding-block: clamp(34px, 4.4vw, 72px) }
@@ -101,12 +110,12 @@ dialog::backdrop { background: #10333f99 }
 canvas { display: block; width: max(100%, 920px) }
 
 @media (min-width: 741px) and (max-width: 1120px) {
-  .banner::before { inset-inline-start: 18%; mask-image: linear-gradient(90deg, transparent 30%, #000 64%) }
+  .engraving { inset-inline-start: 18% }
+  .engraving::before { mask-image: linear-gradient(90deg, transparent 30%, #000 64%) }
 }
 @media (max-width: 740px) {
-  .banner::before {
-    inset: auto 0 0;
-    height: min(39vw, 215px);
+  .engraving { inset: auto 0 0; height: min(39vw, 215px) }
+  .engraving::before {
     mask-image: linear-gradient(transparent, #000 32%);
   }
   .banner .wrap { padding: 26px 0 min(40vw, 220px); text-align: center }
