@@ -1,0 +1,346 @@
+{
+  "id": "tsushima",
+  "title": "No room on the destroyer",
+  "topic": "The rescue of Russian sailors at Tsushima in 1905",
+  "date": "27–30 May 1905",
+  "region": "Tsushima Strait and Korea",
+  "intro": "As the destroyer rose on a wave, men lowered a wounded admiral through a gun port. A captain who followed him aboard could barely find a place to lie down. Where had all these other men come from?",
+  "answer": {
+    "question": "Which ship took Admiral Rozhestvensky off his flagship at Tsushima?",
+    "text": "The destroyer Buiny took the admiral off Knyaz Suvorov on 27 May 1905. She already carried more than 200 men from Oslyabya, according to Captain Vladimir Semenoff. The admiral changed ships again the next morning. He was aboard Bedovy when she surrendered.",
+    "refs": [
+      "memoir",
+      "history",
+      "chronicle"
+    ]
+  },
+  "sources": [
+    {
+      "id": "memoir",
+      "title": "The Battle of Tsu-shima",
+      "publisher": "Vladimir Semenoff, translated by A. B. Lindsay, 1913 edition",
+      "url": "https://www.gutenberg.org/files/57324/57324-h/57324-h.htm",
+      "note": "Pages 140–160 follow the author from Suvorov to Buiny. The translator’s note 28 explains the second transfer.",
+      "transcript": "“Hurrah! the Admiral is on board!”",
+      "rights": "Page 150 of the public domain English translation first published in 1906. Semenoff attributes the words to Kursel."
+    },
+    {
+      "id": "history",
+      "title": "Official History of the Russo-Japanese War, volume III",
+      "publisher": "Historical Section of the Committee of Imperial Defence, London, 1920",
+      "url": "https://archive.org/stream/officialhistoryn03grea/officialhistoryn03grea_djvu.txt",
+      "note": "Read the printed pages behind the imperfect transcription. Page 757 lists the rescue ships, pp. 763–769 cover the evening losses and pp. 778–787 follow the scattered survivors."
+    },
+    {
+      "id": "chronicle",
+      "title": "The Second and Third Pacific Squadrons and the Battle of Tsushima",
+      "publisher": "Russian State Naval Archive, Naval Combat Chronicle",
+      "url": "https://rgavmf.ru/biblioteka/boevaya-letopis-russkogo-flota/russko-yaponskaya-voyna-pokhod-2-y-i-3-y-tikhookeanskikh-eskadr-i-cusimskoe-srazhenie-27-28-maya-1905-g",
+      "note": "In the Russian text, the 14.20 entry for 27 May lists Oslyabya’s rescuers. The entry around 18.00 follows the handover of command."
+    },
+    {
+      "id": "straits",
+      "title": "Tsushima Straits and Mikasa, 1905",
+      "publisher": "Geoffrey Cole, Naval Officers Association of Australia",
+      "url": "https://www.navalofficer.com.au/tsushima",
+      "note": "The two perspectives use different calendars and spellings. The section on the burning flagship also follows the destroyers after dark."
+    },
+    {
+      "id": "review",
+      "title": "The Battle of Tsushima, 1905",
+      "publisher": "K. Kubata, Naval Historical Review, June 1980",
+      "url": "https://navyhistory.au/the-battle-of-tsushima-1905",
+      "note": "The account follows the loss of steering aboard the Russian flagship and the view of the turn from the Japanese line."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "27 May · Afternoon",
+      "title": "Men on the keel",
+      "text": "Japanese fire tore into the bow of Oslyabya. As the battleship rolled, men clung to the long fin on the outside of her hull. Destroyers came through the shellfire and began hauling survivors aboard.",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "ships": [
+        "Oslyabya",
+        "Buiny",
+        "Bravy",
+        "Bystry"
+      ]
+    },
+    {
+      "when": "27 May · Later that afternoon",
+      "title": "A tug in trouble",
+      "text": "The armed merchant cruiser Ural signalled that she could no longer control the flooding. The tug Rus went down trying to take her in tow. Svir now had two crews to help, one of them her fellow rescuers.",
+      "refs": [
+        "history"
+      ],
+      "ships": [
+        "Ural",
+        "Rus",
+        "Svir"
+      ]
+    },
+    {
+      "when": "27 May · About 5.30 pm",
+      "title": "A wave lifts Buiny",
+      "text": "Sailors squeezed the admiral through a jammed door after taking off his coat. They carried him along a narrow passage and let him down as the destroyer rose. Semenoff remembered the cheer. He could never quite remember getting aboard himself.",
+      "refs": [
+        "memoir",
+        "history"
+      ],
+      "ships": [
+        "Knyaz Suvorov",
+        "Buiny"
+      ]
+    },
+    {
+      "when": "27 May · Evening",
+      "title": "Pass the order on",
+      "text": "The admiral lay in a hammock on Buiny. When Semenoff asked who should command, he made out the name Nebogatov. The flags failed to get the message across, so another destroyer carried the order to the new commander’s ship.",
+      "refs": [
+        "memoir",
+        "chronicle",
+        "history"
+      ],
+      "ships": [
+        "Bezuprechny",
+        "Imperator Nikolai I",
+        "Buiny"
+      ]
+    },
+    {
+      "when": "28 May · Morning",
+      "title": "Three crews change ships",
+      "text": "By morning Buiny had caught up with the cruiser Dmitry Donskoy. The admiral went to Bedovy. Men from Oslyabya boarded the cruiser. Buiny set off again, only to return with a breakdown. Her own sailors now joined the passengers they had rescued.",
+      "refs": [
+        "history",
+        "memoir"
+      ],
+      "ships": [
+        "Buiny",
+        "Bedovy",
+        "Dmitry Donskoy",
+        "Oslyabya"
+      ]
+    },
+    {
+      "when": "28–30 May",
+      "title": "One surrender, two escapes",
+      "text": "Bedovy surrendered to Japanese destroyers. Her companion Grozny escaped pursuit and eventually reached Vladivostok. Bravy, another of the ships that had stopped for Oslyabya’s crew, also made port. Her men had fed the boilers with the ship’s wooden fittings.",
+      "refs": [
+        "history",
+        "chronicle",
+        "straits"
+      ],
+      "ships": [
+        "Bedovy",
+        "Grozny",
+        "Bravy"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Which four ships rescued men from Oslyabya?",
+    "left": {
+      "label": "Four destroyers",
+      "text": "The British official history names Buiny, Bystry, Bravy and Blestyashchy. It gives a precise tally of fourteen officers and 371 men. There is no breakdown by rescuing ship on the page.",
+      "refs": [
+        "history"
+      ]
+    },
+    "right": {
+      "label": "Three destroyers and a tug",
+      "text": "The chronicle hosted by the Russian naval archive names Bravy, Buiny and Bystry, then the tug Svir. It describes several officers and roughly half the crew coming out alive.",
+      "refs": [
+        "chronicle"
+      ]
+    },
+    "conclusion": "The lists agree on three destroyers. Semenoff saw the crowd on Buiny, but he reached her after the rescue. The missing detail is who boarded Svir and Blestyashchy, and whether either took men from another rescuer later. Both ships could have helped."
+  },
+  "ships": [
+    {
+      "name": "Oslyabya",
+      "role": "A hole under the turret",
+      "story": "On Buiny, Semenoff recognised an officer from Oslyabya. The man recalled three shells striking almost the same spot under the forward turret. He broke off the conversation and went up on deck.",
+      "question": "Does a second survivor place the first flooding under the same turret?",
+      "refs": [
+        "memoir",
+        "history"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Buiny",
+      "role": "A deck already crowded",
+      "story": "Semenoff tried resting on an engine room hatch and then on the bridge, where he was in the way of the watch. The destroyer that gave him refuge was herself short of coal and damaged. After her last transfer the Russians sank her by gunfire.",
+      "question": "How many Oslyabya sailors does Buiny’s commander list in his report?",
+      "refs": [
+        "memoir",
+        "history"
+      ],
+      "area": "Tsushima Strait",
+      "slug": "buinyi-1905-0e0a55f206f0"
+    },
+    {
+      "name": "Bravy",
+      "role": "Wood for the boilers",
+      "story": "One shell put two boilers out of action. When a third began to fail on the night of 29 May, Bravy was still at sea. The British history gives her speed on arrival as five knots.",
+      "question": "Which fittings does the engine room account list as fuel?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Bystry",
+      "role": "From rescue to pursuit",
+      "story": "After helping at Oslyabya, Bystry joined the damaged cruiser Svetlana. Two Japanese ships gave chase when the cruiser sank. Bystry ran ashore on the Korean coast and her crew destroyed her.",
+      "question": "Did any of the rescued battleship crew appear on the Japanese prisoner list for Bystry?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Korean coast",
+      "slug": "buistri-1905-8ce4e3f79a6b"
+    },
+    {
+      "name": "Blestyashchy",
+      "role": "A disputed rescue credit",
+      "story": "This destroyer appears on the British list of rescuers. By dawn she needed another destroyer to stand by her. Bodry took off her crew as she sank on 28 May.",
+      "question": "Did Bodry’s first muster include anyone from Oslyabya?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait",
+      "slug": "blestyashtchi-1905-1f1d17f90540"
+    },
+    {
+      "name": "Svir",
+      "role": "A tug on two lists",
+      "story": "The Russian chronicle puts Svir beside Oslyabya. The British history credits the tug with picking up the crew of Rus and helping the transport Anadyr save men from Ural. Svir eventually reached Shanghai.",
+      "question": "Which ships of origin appear in the accounts of the men landed at Shanghai?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Rus",
+      "role": "A tow cut short",
+      "story": "Rus and Svir went to Ural after a hit below the waterline. In the British account the attempt to take the cruiser in tow cost Rus her own hull, but Svir saved the tug’s crew.",
+      "question": "Did Svir’s report say whether Rus had secured the towing line?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Ural",
+      "role": "A call for help",
+      "story": "Ural was among the transports and their escorts as they ran short of room to turn. Her distress signal brought two tugs. The rescue eventually involved one of the transports as well.",
+      "question": "How many men from Ural did Anadyr record aboard?",
+      "refs": [
+        "history"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Knyaz Suvorov",
+      "role": "A turn without orders",
+      "story": "On the Japanese side the flagship’s turn looked deliberate. Her steering gear had jammed. Officers still aboard after the admiral left stayed with the burning battleship until she sank.",
+      "question": "When did the steering failure first appear in a surviving officer’s notes?",
+      "refs": [
+        "review",
+        "memoir",
+        "straits"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Bezuprechny",
+      "role": "A message delivered at sea",
+      "story": "The destroyer closed on Nebogatov’s battleship to relay the order from Buiny. On 28 May the Japanese cruiser Chitose and destroyer Ariake pursued her. Nobody from Bezuprechny survived to describe the chase.",
+      "question": "Which signals did Chitose log when she first sighted the destroyer?",
+      "refs": [
+        "history",
+        "chronicle",
+        "memoir"
+      ],
+      "area": "Tsushima Strait",
+      "slug": "bezuprechni-1905-54f4ce01908a"
+    },
+    {
+      "name": "Imperator Nikolai I",
+      "role": "Two sets of signals",
+      "story": "Nebogatov had already begun signalling orders from this battleship when the messenger arrived, according to the British history. Next morning Japanese observers struggled to read the surrender signal until other ships repeated it.",
+      "question": "What time did Mikasa’s signal log record recognition of the surrender?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Borodino",
+      "role": "A patch of foam",
+      "story": "When men on Buiny called out the name of the ship leading the Russian line, Semenoff propped himself up to look. All he could see was foam. A Japanese torpedo boat later picked up one man who had clung to wreckage.",
+      "question": "What time does the rescue boat give for finding the survivor?",
+      "refs": [
+        "memoir",
+        "history"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Bedovy",
+      "role": "Two trips for one admiral",
+      "story": "An order sent Bedovy to look for people left on the flagship, which she could no longer find. The following morning the admiral came aboard from Buiny. The Japanese destroyer Sazanami later took Bedovy in tow.",
+      "question": "Which staff officers appear on Sazanami’s first list of prisoners?",
+      "refs": [
+        "memoir",
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Grozny",
+      "role": "Outrunning the pursuit",
+      "story": "When Bedovy raised a white flag, Grozny increased speed. The Japanese destroyer Kagero followed. The Russian chronicle records a stop for coal on the way to Vladivostok.",
+      "question": "How long did Kagero’s log say the two ships exchanged fire?",
+      "refs": [
+        "history",
+        "chronicle"
+      ],
+      "area": "Tsushima Strait"
+    },
+    {
+      "name": "Svetlana",
+      "role": "Only one engine left",
+      "story": "Flooding had already slowed the cruiser when a shell broke a steam pipe. With the port engine disabled, her pursuers caught up. Her captain ordered the sea valves opened as the ammunition ran out.",
+      "question": "How many survivors did the auxiliary cruiser America Maru take aboard?",
+      "refs": [
+        "history",
+        "straits"
+      ],
+      "area": "Korean coast"
+    },
+    {
+      "name": "Dmitry Donskoy",
+      "role": "Refuge for two crews",
+      "story": "Even after taking in the destroyer’s passengers and crew, this cruiser had another fight ahead. With the captain badly wounded, the men landed the injured using two boats from the ship and one from shore. A small party scuttled the cruiser on 29 May.",
+      "question": "Does the landing return count the men from Oslyabya separately from the crew of Buiny?",
+      "refs": [
+        "history",
+        "straits"
+      ],
+      "area": "Korean coast"
+    }
+  ]
+}

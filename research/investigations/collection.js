@@ -8,12 +8,115 @@ import scapa from './cases/scapa.json' with { type: 'json' }
 import dunkirk from './cases/dunkirk.json' with { type: 'json' }
 import pearl from './cases/pearl.json' with { type: 'json' }
 import convoy from './cases/convoy.json' with { type: 'json' }
+import titanic from './cases/titanic.json' with { type: 'json' }
+import franklin from './cases/franklin.json' with { type: 'json' }
+import trafalgar from './cases/trafalgar.json' with { type: 'json' }
+import nile from './cases/nile.json' with { type: 'json' }
+import jutland from './cases/jutland.json' with { type: 'json' }
+import coronel from './cases/coronel.json' with { type: 'json' }
+import halifax from './cases/halifax.json' with { type: 'json' }
+import mataafa from './cases/mataafa.json' with { type: 'json' }
+import huron from './cases/huron.json' with { type: 'json' }
+import antarctic from './cases/antarctic.json' with { type: 'json' }
+import pedestal from './cases/pedestal.json' with { type: 'json' }
+import crete from './cases/crete.json' with { type: 'json' }
+import midway from './cases/midway.json' with { type: 'json' }
+import savo from './cases/savo.json' with { type: 'json' }
+import tsushima from './cases/tsushima.json' with { type: 'json' }
+import java from './cases/java.json' with { type: 'json' }
+import darwin from './cases/darwin.json' with { type: 'json' }
+import wahine from './cases/wahine.json' with { type: 'json' }
+import goodwin from './cases/goodwin.json' with { type: 'json' }
+import sable from './cases/sable.json' with { type: 'json' }
 
-export const collection = [gale, lakes, whalers, armada, cyclone, samoa, scapa, dunkirk, pearl, convoy]
+export const collection = [
+  gale,
+  titanic,
+  franklin,
+  lakes,
+  trafalgar,
+  wahine,
+  whalers,
+  pedestal,
+  sable,
+  armada,
+  darwin,
+  mataafa,
+  antarctic,
+  tsushima,
+  halifax,
+  cyclone,
+  scapa,
+  goodwin,
+  midway,
+  coronel,
+  samoa,
+  crete,
+  nile,
+  huron,
+  dunkirk,
+  savo,
+  jutland,
+  pearl,
+  java,
+  convoy,
+]
+
+export const themes = {
+  Storms: [gale, lakes, cyclone, samoa, mataafa, huron],
+  'Wrecks & rescues': [titanic, wahine, halifax, goodwin, sable],
+  'Polar voyages': [franklin, whalers, antarctic],
+  'Convoys & evacuations': [pedestal, crete, dunkirk, convoy],
+  'Naval history': [
+    trafalgar,
+    armada,
+    darwin,
+    tsushima,
+    scapa,
+    midway,
+    coronel,
+    nile,
+    savo,
+    jutland,
+    pearl,
+    java,
+  ],
+}
 
 // Label centres in the corresponding 640 × 456 outline, optional leader to a
 // broad feature. Counts refer to ships in the essay, never to chart positions.
 export const labels = {
+  titanic: { 'North Atlantic': [337, 246] },
+  halifax: { 'Halifax Harbour': [320, 221] },
+  franklin: { 'Canadian Arctic': [320, 200] },
+  antarctic: { 'Weddell Sea': [472, 163], 'Ross Sea': [157, 277], 'South Shetlands': [330, 64, 431, 84] },
+  trafalgar: { 'Gulf of Cádiz': [290, 214] },
+  nile: { 'Aboukir Bay': [314, 194] },
+  jutland: { 'North Sea': [292, 182] },
+  coronel: { Chile: [199, 75], Falklands: [462, 315] },
+  mataafa: {
+    Duluth: [121, 321],
+    'North Shore': [151, 183, 167, 213],
+    'Apostle Islands': [292, 300, 228, 298],
+    'Isle Royale': [408, 192],
+    'Thunder Bay': [326, 61, 343, 115],
+  },
+  huron: { 'Lake Superior': [155, 88], 'Lake Huron': [409, 194], 'Lake Michigan': [145, 289] },
+  pedestal: { 'Algerian coast': [144, 205], 'Sicily Channel': [387, 222], Malta: [518, 301] },
+  crete: {
+    'West Crete': [108, 75, 161, 114],
+    'East Crete': [313, 78, 260, 124],
+    Sfakia: [195, 190, 176, 134],
+    'Egyptian coast': [455, 316, 476, 377],
+  },
+  midway: { Midway: [199, 222] },
+  savo: { 'Solomon Islands': [302, 198] },
+  tsushima: { 'Tsushima Strait': [364, 240], 'Korean coast': [188, 100, 254, 145] },
+  java: { 'Java Sea': [315, 111], 'Sunda Strait': [131, 228, 157, 204], 'Bali Strait': [423, 296, 396, 269] },
+  darwin: { 'Darwin Harbour': [306, 200] },
+  wahine: { 'Northern coast': [407, 60], 'Cook Strait': [389, 199], 'South Island': [221, 299] },
+  goodwin: { 'Goodwin Sands': [325, 208] },
+  sable: { 'Sable Island': [333, 259] },
   gale: {
     'North Sea': [490, 106],
     'Irish Sea': [187, 190, 273, 190],

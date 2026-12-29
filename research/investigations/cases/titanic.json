@@ -1,0 +1,396 @@
+{
+  "id": "titanic",
+  "title": "Who was still listening?",
+  "topic": "Titanic’s wireless calls and the Carpathia rescue in 1912",
+  "date": "14 April – June 1912",
+  "region": "North Atlantic",
+  "intro": "On Virginian, the wireless operator heard the letter V twice, very faintly. Then came a broken call and silence. Other ships kept sending messages to Titanic long after she had gone down.",
+  "sources": [
+    {
+      "id": "ice",
+      "title": "The voyage and the ice messages",
+      "publisher": "British Wreck Commissioner’s Inquiry, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php",
+      "note": "The report follows five ice warnings on 14 April. Receipt in the wireless room is only part of the trail."
+    },
+    {
+      "id": "signal",
+      "title": "Wireless messages sent and received in connection with Titanic",
+      "publisher": "British Wreck Commissioner’s Inquiry, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWireless.php",
+      "note": "Read the station reports across both clock columns. The second gives approximate Titanic time. Later entries have only one time."
+    },
+    {
+      "id": "boxhall",
+      "title": "Means taken to procure assistance",
+      "publisher": "British Wreck Commissioner’s Inquiry, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAssist.php",
+      "note": "The report compares the calls for help with the fourth officer’s attempts to reach a ship by light."
+    },
+    {
+      "id": "baltic",
+      "title": "Day 14, wireless record of Baltic",
+      "publisher": "U.S. Senate, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/USInq/AmInq14PVBaltic01.php",
+      "note": "The operator records interference, the ship’s turn back towards Liverpool and an offer to take passengers."
+    },
+    {
+      "id": "british",
+      "title": "Rescue by the SS Carpathia",
+      "publisher": "British Wreck Commissioner’s Inquiry, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php",
+      "note": "The paragraph beginning with receipt of the first distress message gives the timing of the pickups and the spread of the boats."
+    },
+    {
+      "id": "senate",
+      "title": "Senate report on the rescue",
+      "publisher": "U.S. Senate, Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep08.php",
+      "note": "Compare Rostron’s preparations with the section on the scene of the rescue and his message about New York.",
+      "transcript": "The first boat was picked up at 4.10 a.m. Monday, and the last of the survivors was on board by 8.30 a.m.",
+      "rights": "Opening words of the first paragraph under “On the Scene of the Rescue” in U.S. Senate Report 806, 1912. Public domain U.S. government report."
+    },
+    {
+      "id": "museum",
+      "title": "Titanic and the Halifax connection",
+      "publisher": "Maritime Museum of the Atlantic",
+      "url": "https://maritimemuseum.novascotia.ca/titanic-halifax-connection",
+      "note": "The museum describes the search ships, the difficulty of preserving remains and the choice of a port for survivors."
+    },
+    {
+      "id": "mackay",
+      "title": "CS MacKay-Bennett, recovery list",
+      "publisher": "Nova Scotia Archives",
+      "url": "https://archives.novascotia.ca/titanic/ships/?Ship=Mackay-Bennett",
+      "note": "The introduction separates burials at sea from the number brought back to Halifax."
+    },
+    {
+      "id": "minia",
+      "title": "CS Minia, recovery list",
+      "publisher": "Nova Scotia Archives",
+      "url": "https://archives.novascotia.ca/titanic/ships/?Ship=Minia",
+      "note": "The sailing dates and the two entries for burial at sea explain the difference between 17 and 15."
+    },
+    {
+      "id": "mont",
+      "title": "CGS Montmagny, recovery list",
+      "publisher": "Nova Scotia Archives",
+      "url": "https://archives.novascotia.ca/titanic/ships/?Ship=Montmagny",
+      "note": "The introduction follows the tender from Quebec through Halifax. Four entries follow."
+    },
+    {
+      "id": "algerine",
+      "title": "SS Algerine, recovery list",
+      "publisher": "Nova Scotia Archives",
+      "url": "https://archives.novascotia.ca/titanic/ships/?Ship=Algerine",
+      "note": "The ship’s one entry names James McGrady and gives his number on the disposition list."
+    },
+    {
+      "id": "temple",
+      "title": "Mount Temple, Canadian Pacific Steamship Company",
+      "publisher": "Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/ships/mounttemple.php",
+      "note": "The ship record dates the loss of this steamer to 6 December 1916, four years after the distress call."
+    },
+    {
+      "id": "mesaba",
+      "title": "Mesaba, Atlantic Transport Line",
+      "publisher": "Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/ships/mesaba.php",
+      "note": "This ship record gives the wireless call letters and the later loss on 1 September 1918."
+    }
+  ],
+  "answer": {
+    "question": "Which ship rescued Titanic’s survivors, and how did the call reach her?",
+    "text": "Carpathia picked up Titanic’s survivors on 15 April 1912. Her wireless operator received a direct distress call. Captain Arthur Rostron turned the liner around, posted extra lookouts for ice and reached the first boat at 4.10 am.",
+    "refs": [
+      "signal",
+      "british",
+      "senate"
+    ]
+  },
+  "timeline": [
+    {
+      "when": "14 Apr · 9 am to 9.40 pm",
+      "title": "Who saw the warnings?",
+      "text": "Captain Edward Smith received Caronia’s morning report of ice. That evening Mesaba sent a warning of heavy pack ice and large bergs ahead. The British inquiry could trace that message as far as Titanic’s wireless room. It found no sign of it reaching an officer.",
+      "refs": [
+        "ice"
+      ],
+      "ships": [
+        "Caronia",
+        "Mesaba",
+        "Titanic"
+      ]
+    },
+    {
+      "when": "15 Apr · About 12.15 am",
+      "title": "The call goes out",
+      "text": "Titanic had struck ice at 11.40 pm. Now her operator sent the distress signal CQD. Mount Temple heard it. A few minutes later Carpathia heard the call and answered. Fourth Officer Boxhall tried a Morse lamp on the bridge, with no answer from the lights he could see.",
+      "refs": [
+        "ice",
+        "signal",
+        "boxhall"
+      ],
+      "ships": [
+        "Titanic",
+        "Mount Temple",
+        "Carpathia"
+      ]
+    },
+    {
+      "when": "15 Apr · About 1 am",
+      "title": "A question crosses the water",
+      "text": "Titanic tried to get Asian’s help and told Olympic she was sinking by the head. Olympic asked whether the two liners could meet. The reply described what was already happening on deck. Women were leaving Titanic in small boats.",
+      "refs": [
+        "signal"
+      ],
+      "ships": [
+        "Asian",
+        "Titanic",
+        "Olympic"
+      ]
+    },
+    {
+      "when": "15 Apr · About 2.17 am",
+      "title": "A signal breaks off",
+      "text": "On Virginian, the operator could just make out a general call. Then the signal cut off. The operator suggested switching to the emergency set. No answer came. Titanic sank at about 2.20 am. Baltic was still trying to get a message through via Virginian.",
+      "refs": [
+        "signal",
+        "ice"
+      ],
+      "ships": [
+        "Virginian",
+        "Baltic",
+        "Titanic"
+      ]
+    },
+    {
+      "when": "15 Apr · From 4.10 am",
+      "title": "Rockets answer a green flare",
+      "text": "Rostron had answered a green flare with rockets and steered around icebergs in the dark. At first light Carpathia reached Boxhall’s boat. The other boats lay scattered across several miles of ocean. It took the rest of the early morning to bring everyone aboard.",
+      "refs": [
+        "british",
+        "senate"
+      ],
+      "ships": [
+        "Carpathia",
+        "Titanic"
+      ]
+    },
+    {
+      "when": "17 Apr – June",
+      "title": "Ships sail from Halifax",
+      "text": "Carpathia headed for New York with the living. A different fleet sailed to recover the dead. Two cable ships, a government tender and a steamer from Newfoundland brought the count for the four search vessels to 328. Many of those they found were buried at sea.",
+      "refs": [
+        "museum",
+        "mackay",
+        "minia",
+        "mont",
+        "algerine"
+      ],
+      "ships": [
+        "Carpathia",
+        "Mackay-Bennett",
+        "Minia",
+        "Montmagny",
+        "Algerine"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "When did Carpathia finish the rescue?",
+    "left": {
+      "label": "The British report · 8 am",
+      "text": "The British inquiry puts the first pickup at 4.10 am. It says it was 8 am before Carpathia had picked up all the boats. The paragraph follows the boats, including those later abandoned as useless.",
+      "refs": [
+        "british"
+      ]
+    },
+    "right": {
+      "label": "The Senate report · By 8.30 am",
+      "text": "The American report gives the same time for the first boat. For the end of the operation it switches to people. It says the last survivor was on board by 8.30 am.",
+      "refs": [
+        "senate"
+      ]
+    },
+    "conclusion": "Both accounts allow for a rescue taking about four hours. The Senate gives an upper limit. The two reports alone cannot tell us whether another half hour passed between the arrival of the last boat and the last person stepping on deck."
+  },
+  "ships": [
+    {
+      "name": "Titanic",
+      "area": "North Atlantic",
+      "role": "The captain gets an answer",
+      "story": "Fourth Officer Boxhall worked out a corrected position as the calls went out. Captain Smith learned on the boat deck that Carpathia was coming. He had already received ice reports from two of the ships now trying to relay his distress call.",
+      "question": "Which of the surviving officers described taking the reply to Smith?",
+      "refs": [
+        "signal",
+        "boxhall",
+        "ice"
+      ],
+      "slug": "rms-titanic-1912"
+    },
+    {
+      "name": "Caronia",
+      "area": "North Atlantic",
+      "role": "A warning two days old",
+      "story": "Caronia passed along reports from westbound steamers. Their sightings dated from 12 April. After the collision her operator served as a relay, telling Baltic that Titanic needed help.",
+      "question": "Does Caronia’s wireless log identify the steamers behind the original warning?",
+      "refs": [
+        "ice",
+        "signal",
+        "baltic"
+      ]
+    },
+    {
+      "name": "Baltic",
+      "area": "North Atlantic",
+      "role": "A ship turns twice",
+      "story": "Baltic’s operator could hear Olympic distinctly and Titanic only faintly. The crew took their ship 134 miles west to help. After exchanging messages with Carpathia they turned back for Liverpool.",
+      "question": "When did Baltic’s captain offer to take some of the survivors aboard?",
+      "refs": [
+        "baltic"
+      ]
+    },
+    {
+      "name": "Californian",
+      "area": "North Atlantic",
+      "role": "A message for another ship",
+      "story": "Before the collision Titanic’s operators picked up a warning Californian had addressed to Antillian. By morning Californian had a different task. Rostron thought one boat might still be missing and arranged a search with her captain.",
+      "question": "How long does Captain Lord’s evidence allow for the search after contact with Rostron?",
+      "refs": [
+        "ice",
+        "senate"
+      ],
+      "slug": "californian-1915-af3970dca558"
+    },
+    {
+      "name": "Mesaba",
+      "area": "North Atlantic",
+      "role": "A clear night with ice",
+      "story": "Mesaba’s operator described a dangerous combination of heavy ice and clear weather. On Titanic, the operator receiving it was busy passing messages through Cape Race. Mesaba herself fell to a torpedo in 1918.",
+      "question": "Does Mesaba’s sending record include an acknowledgment addressed to the captain?",
+      "refs": [
+        "ice",
+        "mesaba"
+      ],
+      "slug": "mesaba-1918-0b965ab2ebf6"
+    },
+    {
+      "name": "Mount Temple",
+      "area": "North Atlantic",
+      "role": "Hearing only one side",
+      "story": "Mount Temple’s captain ordered a turn on hearing the news. Her operator could hear Titanic calling but struggled to reach her. Hours later he picked up Carpathia’s offer of a signal by rocket. A German raider sank Mount Temple in 1916.",
+      "question": "Which entry in the operator’s record first mentions alerting his own captain?",
+      "refs": [
+        "signal",
+        "temple"
+      ],
+      "slug": "mount-temple-1916-38ebf9d553d1"
+    },
+    {
+      "name": "Carpathia",
+      "area": "North Atlantic",
+      "role": "Canvas bags for children",
+      "story": "Rostron ordered chairs rigged at the gangways for people too weak to climb. The crew set out canvas ash bags to lift children. Three doctors waited in the dining rooms.",
+      "question": "Which of the gangway arrangements do survivors describe actually using?",
+      "refs": [
+        "senate"
+      ],
+      "slug": "rms-carpathia-1918"
+    },
+    {
+      "name": "SS Frankfurt",
+      "area": "North Atlantic",
+      "role": "A question left unanswered",
+      "story": "Frankfurt’s operator promised to tell the captain after hearing that Titanic was sinking. Mount Temple later heard Frankfurt asking whether any boats had reached her. The entry ends without a reply.",
+      "question": "Does Frankfurt’s own log give the time when the captain received the first warning?",
+      "refs": [
+        "signal"
+      ]
+    },
+    {
+      "name": "Asian",
+      "area": "North Atlantic",
+      "role": "A request to repeat",
+      "story": "Asian’s operator carried Titanic’s position to the bridge straight away. The captain wanted the figures repeated. Later Asian heard an SOS and called back into silence.",
+      "question": "Is there a second set of figures in Asian’s bridge records?",
+      "refs": [
+        "signal"
+      ]
+    },
+    {
+      "name": "Olympic",
+      "area": "North Atlantic",
+      "role": "More fires for the boilers",
+      "story": "Olympic asked about the weather at the scene. Titanic reported calm and clear conditions. Olympic’s operator later sent word that the crew were lighting as many boilers as possible.",
+      "question": "When did Olympic’s engine room first record an order to raise more steam?",
+      "refs": [
+        "signal"
+      ]
+    },
+    {
+      "name": "Virginian",
+      "area": "North Atlantic",
+      "role": "Two faint letters",
+      "story": "Cape Race urged Virginian to tell her captain that Olympic was farther from the casualty. As the signals grew weaker the operator heard two Vs and wondered if someone was adjusting the transmitter.",
+      "question": "How does Virginian’s original log distinguish a recognizable call sign from a familiar sounding signal?",
+      "refs": [
+        "signal"
+      ]
+    },
+    {
+      "name": "Birma",
+      "area": "North Atlantic",
+      "role": "A message of hope",
+      "story": "Birma’s operator thought Titanic might still be transmitting. He sent an estimated arrival time of six in the morning and a wish for her safety. The entry leaves the identity of the station he heard in doubt.",
+      "question": "Does the receiving log record a call sign immediately before Birma sent her estimate?",
+      "refs": [
+        "signal"
+      ]
+    },
+    {
+      "name": "Mackay-Bennett",
+      "area": "North Atlantic",
+      "role": "A cable crew’s task",
+      "story": "White Star hired a ship used to repairing Atlantic telegraph cables. She left Halifax on 17 April and returned on the 30th. Of 306 people recovered, the crew buried 116 at sea and brought 190 into port.",
+      "question": "How many of those brought ashore still lacked names on the earliest list?",
+      "refs": [
+        "mackay"
+      ]
+    },
+    {
+      "name": "Minia",
+      "area": "North Atlantic",
+      "role": "A minister and an undertaker",
+      "story": "Minia sailed with both men aboard and joined Mackay-Bennett on 26 April. Bad weather dogged the search. Of the 17 people the crew found, they brought 15 back to Halifax.",
+      "question": "Which two entries in the Minia list record burials at sea?",
+      "refs": [
+        "minia"
+      ]
+    },
+    {
+      "name": "Montmagny",
+      "area": "North Atlantic",
+      "role": "The tender from Quebec",
+      "story": "A government vessel that usually supplied lighthouses and tended buoys left Quebec in early May. After a brief stop in Halifax the crew went on to recover four people. A minister aboard later described failing life jackets.",
+      "question": "Which names in the tender’s four entries do the archivists treat as uncertain?",
+      "refs": [
+        "mont",
+        "museum"
+      ],
+      "slug": "montmagny-1914-febd00370ebb"
+    },
+    {
+      "name": "Algerine",
+      "area": "North Atlantic",
+      "role": "One name in the ledger",
+      "story": "White Star contracted this steamer from St. John’s, Newfoundland. The archives credit her with one recovery. The entry for James McGrady bears the number 330 on the larger list.",
+      "question": "Does the original fatality report for McGrady name the person who identified him?",
+      "refs": [
+        "algerine",
+        "museum"
+      ]
+    }
+  ]
+}

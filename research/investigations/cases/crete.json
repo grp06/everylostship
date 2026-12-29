@@ -1,0 +1,468 @@
+{
+  "id": "crete",
+  "title": "Room for another hundred",
+  "topic": "The 1941 evacuation of Crete by sea",
+  "date": "21 May – 1 June 1941",
+  "region": "Crete and Egypt",
+  "intro": "Four destroyers left Egypt to collect troops from a beach on Crete. Only two made it. The army counted more men coming ashore in Alexandria than the flotilla commander reported taking aboard.",
+  "answer": {
+    "question": "How many troops did the Royal Navy and its allies evacuate from Crete?",
+    "text": "Admiral Andrew Cunningham estimated that about 17,000 troops reached Egypt by sea in the evacuation of May and June 1941. Counts made on the beach and at the landing docks differ. Some of the men who boarded at Heraklion died or were captured on the way.",
+    "refs": [
+      "final",
+      "tables",
+      "assessment"
+    ]
+  },
+  "sources": [
+    {
+      "id": "cunningham",
+      "title": "The Battle of Crete, Admiral Cunningham’s dispatch",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=2",
+      "note": "Paragraph 11 describes the rescue work of Kandahar and Kingston and the last swim of Greyhound’s commander."
+    },
+    {
+      "id": "air",
+      "title": "Air attacks on the fleet, 21–23 May",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=5",
+      "note": "See paragraphs 17–19 for Juno, 30–38 for ammunition and rescues and 41 and 48–49 for Kelly and Kashmir."
+    },
+    {
+      "id": "royal",
+      "title": "Eighty years since the Royal Navy neared breaking point off Crete",
+      "publisher": "Royal Navy",
+      "url": "https://www.royalnavy.mod.uk/news/2021/may/22/20210522-hms-gloucester",
+      "note": "The navy’s retrospective brings together survivors’ recollections of the loss of Gloucester."
+    },
+    {
+      "id": "kipling",
+      "title": "HMS Kipling, loss of HMS Kelly and HMS Kashmir",
+      "publisher": "uboat.net",
+      "url": "https://www.uboat.net/allies/warships/ship/4462.html",
+      "note": "The entry for 23 May credits Kipling with two more rescues than the published British dispatch."
+    },
+    {
+      "id": "assessment",
+      "title": "Admiral Cunningham on the decision to continue",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=12",
+      "note": "In paragraphs 7–12 Cunningham weighs losses on the run from Heraklion against the prospects for the next sailings."
+    },
+    {
+      "id": "east",
+      "title": "The evacuation of Heraklion",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=13",
+      "note": "Paragraphs 6–17 trace the steering failures, the air attacks and the condition of Orion on arrival."
+    },
+    {
+      "id": "orion",
+      "title": "Orion limps to Mare Island",
+      "publisher": "Naval History, U.S. Naval Institute",
+      "url": "https://www.usni.org/magazines/naval-history-magazine/1999/august/orion-limps-mare-island",
+      "note": "The account traces the bomb’s path down through the bridge and describes the crowded mess decks."
+    },
+    {
+      "id": "west",
+      "title": "The crossings from Sfakia",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=15",
+      "note": "Paragraphs 29–32 describe the ships sent as extra cover and the landing craft left for the following nights."
+    },
+    {
+      "id": "signal",
+      "title": "The orders for the last lift",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.thegazette.co.uk/London/issue/38296/supplement/3118/data.pdf",
+      "note": "Paragraphs 33–35 follow the two Australian destroyers. Paragraphs 40–41 explain why the limit changed again.",
+      "transcript": "A signal was accordingly sent to C.S.15 ordering him to fill his ships to capacity.",
+      "rights": "British Crown copyright expired. The London Gazette, 24 May 1948, page 3118, paragraph 41."
+    },
+    {
+      "id": "final",
+      "title": "The last crossing and the loss of Calcutta",
+      "publisher": "The London Gazette, 24 May 1948",
+      "url": "https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38296.pdf#page=17",
+      "note": "Paragraphs 45–51 give the last embarkation and rescue figures. Cunningham’s summary estimates how many troops reached Egypt."
+    },
+    {
+      "id": "army",
+      "title": "Crete, chapter 9 of Royal Australian Navy, 1939–1942",
+      "publisher": "G. Hermon Gill, Australian War Memorial",
+      "url": "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1070344/document/5519632.PDF#page=25",
+      "note": "Printed page 360, footnote 7, sets out the officers and other ranks by ship beside the British Army count. The text also quotes Arliss’s signal."
+    },
+    {
+      "id": "tables",
+      "title": "British naval operations around Crete, 20 May–1 June 1941",
+      "publisher": "Manatū Taonga, NZHistory",
+      "url": "https://nzhistory.govt.nz/media/photo/british-naval-operations-around-crete",
+      "note": "The table records landings in Egypt by sailing and cautions that troops could be miscounted on arrival."
+    },
+    {
+      "id": "beach",
+      "title": "The evacuation, days 10–12",
+      "publisher": "Manatū Taonga, NZHistory",
+      "url": "https://nzhistory.govt.nz/war/the-battle-for-crete/evacuation-days-10-12",
+      "note": "The account from the shore describes the armed cordon, the place of the brigades in the queue and Peter Fraser’s intervention."
+    },
+    {
+      "id": "napier",
+      "title": "HMAS Napier",
+      "publisher": "Royal Australian Navy, Sea Power Centre",
+      "url": "https://seapower.navy.gov.au/history/units/hmas-napier",
+      "note": "The two Sfakia sailings have separate passenger counts. The history also identifies damage sustained on the second return."
+    },
+    {
+      "id": "nizam",
+      "title": "HMAS Nizam",
+      "publisher": "Royal Australian Navy, Sea Power Centre",
+      "url": "https://seapower.navy.gov.au/history/units/hmas-nizam",
+      "note": "The ship history distinguishes the landing of commandos from the two evacuation runs. Its passenger totals agree with Napier’s history."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "21–22 May",
+      "title": "Fire from above",
+      "text": "German troops had landed on Crete by air. At sea, ships trying to stop reinforcements had to survive hours of bombing. Juno sank in two minutes. The following morning Gloucester reported just 18 per cent of her ammunition for high-angle fire left.",
+      "refs": [
+        "air",
+        "army"
+      ],
+      "ships": [
+        "HMS Juno",
+        "HMS Gloucester"
+      ]
+    },
+    {
+      "when": "22 May",
+      "title": "The rescuers need help",
+      "text": "Two destroyers stopped to help the men of Greyhound. Two cruisers went to protect the destroyers. Both cruisers came under attack and sank. After dark the same destroyers came back to pull Fiji’s men from the water.",
+      "refs": [
+        "air",
+        "cunningham",
+        "royal"
+      ],
+      "ships": [
+        "HMS Greyhound",
+        "HMS Kandahar",
+        "HMS Kingston",
+        "HMS Gloucester",
+        "HMS Fiji"
+      ]
+    },
+    {
+      "when": "23 May",
+      "title": "Three hours under attack",
+      "text": "Kelly and Kashmir had been shelling the airfield at Maleme. Dive bombers caught them on the way back. Kipling stayed for three hours to collect survivors. Six more bombing attacks interrupted the rescue.",
+      "refs": [
+        "air",
+        "kipling"
+      ],
+      "ships": [
+        "HMS Kelly",
+        "HMS Kashmir",
+        "HMS Kipling"
+      ]
+    },
+    {
+      "when": "28–29 May",
+      "title": "One destroyer takes another’s load",
+      "text": "The ships carrying the Heraklion garrison had been under way for just 25 minutes when Imperial lost her steering. Hotspur went back for everyone aboard. By the time the ships turned south through the strait, the sun was rising.",
+      "refs": [
+        "east",
+        "assessment"
+      ],
+      "ships": [
+        "HMS Imperial",
+        "HMS Hotspur",
+        "HMS Hereward",
+        "HMS Orion"
+      ]
+    },
+    {
+      "when": "30–31 May",
+      "title": "Half the ships arrive",
+      "text": "Engine trouble sent Kandahar back. Bomb damage sent Kelvin after her. At Sfakia, soldiers guarded the queue as landing craft ferried men to the two ships that had made it through. The last destroyer sailed at three in the morning.",
+      "refs": [
+        "napier",
+        "signal",
+        "beach",
+        "army"
+      ],
+      "ships": [
+        "HMS Kandahar",
+        "HMAS Napier",
+        "HMAS Nizam"
+      ]
+    },
+    {
+      "when": "31 May – 1 June",
+      "title": "The last boats were full",
+      "text": "Three landing craft left at Sfakia came alongside already loaded. For a while the beach emptied faster than men could reach it. There was a rush at the end. The ships took nearly 4,000 people away and left thousands more behind.",
+      "refs": [
+        "signal",
+        "final",
+        "beach",
+        "army"
+      ],
+      "ships": [
+        "HMS Phoebe",
+        "HMS Hotspur"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "How many men did Napier and Nizam bring back on 31 May?",
+    "left": {
+      "label": "1,403 counted aboard",
+      "text": "Captain Stephen Arliss reported 68 officers and 637 other ranks on Napier, and 53 officers and 645 other ranks on Nizam. That makes 705 and 698. The two ship histories repeat these figures.",
+      "refs": [
+        "army",
+        "napier",
+        "nizam"
+      ]
+    },
+    "right": {
+      "label": "1,510 counted ashore",
+      "text": "The British Army recorded 1,510 landing at Alexandria from that sailing. The New Zealand account gives the same figure and warns that the counts at disembarkation could be wrong.",
+      "refs": [
+        "army",
+        "tables"
+      ]
+    },
+    "conclusion": "The difference is 107. Arliss also sent a signal claiming 1,700 aboard while pressing for more room on the last sailing. The message gives no breakdown. The ship returns and the army’s landing tally need checking against the unit rolls for that night."
+  },
+  "ships": [
+    {
+      "name": "HMS Juno",
+      "area": "East Crete",
+      "role": "A night fight before dawn",
+      "story": "Juno helped drive off Italian motor boats during the night. The following day her force endured roughly four hours of air attack. Bombs hit the destroyer just before one in the afternoon.",
+      "question": "Which escort first recorded the time Juno disappeared?",
+      "refs": [
+        "air",
+        "army"
+      ],
+      "slug": "juno-1941-cfafb5591b62"
+    },
+    {
+      "name": "HMS Greyhound",
+      "area": "West Crete",
+      "role": "A captain goes back",
+      "story": "Two bombs hit the destroyer as she returned to the screen after attacking a wooden boat. Kandahar rescued her commander, W. R. Marshall A’Deane. He dived back in that night to help another man and disappeared.",
+      "question": "Who aboard Kandahar reported seeing Marshall A’Deane leave the ship?",
+      "refs": [
+        "air",
+        "cunningham"
+      ],
+      "slug": "greyhound-1941-8adb4fce9b7f"
+    },
+    {
+      "name": "HMS Gloucester",
+      "area": "West Crete",
+      "role": "Star shells against aircraft",
+      "story": "The officer sending the cruisers to protect the rescue had yet to learn how little ammunition remained. The Royal Navy records Gloucester firing shells meant to light up the sky in hopes of driving the aircraft away. Bombs stopped the cruiser.",
+      "question": "When did the signal reporting Gloucester’s remaining ammunition reach the officer directing the rescue?",
+      "refs": [
+        "air",
+        "royal"
+      ],
+      "slug": "gloucester-1941-cc0173f0f188"
+    },
+    {
+      "name": "HMS Fiji",
+      "area": "West Crete",
+      "role": "A single plane breaks through",
+      "story": "After leaving the crippled Gloucester, Fiji endured repeated attacks. A bomb from a lone aircraft fell close enough to disable her engines. More bombs fell over a boiler room and the ship rolled over that evening.",
+      "question": "Which damaged machinery did the surviving engineers identify in their reports?",
+      "refs": [
+        "air",
+        "army"
+      ],
+      "slug": "fiji-1941-8fb1f961684f"
+    },
+    {
+      "name": "HMS Kandahar",
+      "area": "West Crete",
+      "role": "One rescue after another",
+      "story": "Kandahar counted 22 air attacks in less than five hours while helping the crews of Greyhound and Fiji. Eight days later she left Egypt again, this time for the men at Sfakia. Her engines cut short that voyage.",
+      "question": "How many men from Greyhound were still aboard when the rescue of Fiji began?",
+      "refs": [
+        "cunningham",
+        "signal",
+        "napier"
+      ]
+    },
+    {
+      "name": "HMS Kingston",
+      "area": "West Crete",
+      "role": "Boats left in the water",
+      "story": "Kingston and Kandahar lowered boats and rafts before pulling away from Fiji to escape further bombing. They returned after dark and left with 523 survivors between them. Both ships were running low on fuel.",
+      "question": "Does Kingston’s landing return separate the men she picked up from those rescued by Kandahar?",
+      "refs": [
+        "air",
+        "army"
+      ]
+    },
+    {
+      "name": "HMS Kashmir",
+      "area": "West Crete",
+      "role": "Two raids without damage",
+      "story": "Kashmir and Kelly engaged two small vessels during their night sweep. Both destroyers came through two air attacks on the return journey. A third attack by 24 dive bombers sank Kashmir within minutes.",
+      "question": "How many of the men rescued by Kipling belonged to Kashmir?",
+      "refs": [
+        "air",
+        "kipling"
+      ],
+      "slug": "kashmir-1941-6a03b0539482"
+    },
+    {
+      "name": "HMS Kelly",
+      "area": "West Crete",
+      "role": "A turn at speed",
+      "story": "Kelly was making thirty knots and turning hard to starboard when a bomb struck. The destroyer capsized with enough speed left to carry her forward. Her hull floated upside down for about half an hour.",
+      "question": "When did the first boat from Kipling reach Kelly’s survivors?",
+      "refs": [
+        "air",
+        "kipling"
+      ],
+      "slug": "kelly-1941-51d525c0892d"
+    },
+    {
+      "name": "HMS Kipling",
+      "area": "West Crete",
+      "role": "The rescuer runs dry",
+      "story": "The dispatch credits Kipling with picking up 279 people. A later ship history gives 281, including both captains. On the way home the destroyer exhausted her fuel and Protector had to go out to meet her.",
+      "question": "Do the two captains appear on the same survivor roll as the other officers and men?",
+      "refs": [
+        "air",
+        "kipling"
+      ]
+    },
+    {
+      "name": "HMS Imperial",
+      "area": "East Crete",
+      "role": "The wheel stops answering",
+      "story": "A bomb fell close on the outward journey but Imperial seemed unharmed. She helped take off the rearguard at Heraklion. On departure she nearly collided with both cruisers before the force commander ordered her abandoned.",
+      "question": "Did the engineers record any steering fault before the last troops embarked?",
+      "refs": [
+        "east",
+        "tables"
+      ],
+      "slug": "imperial-1941-d2ed311eb266"
+    },
+    {
+      "name": "HMS Hotspur",
+      "area": "East Crete",
+      "role": "Nine hundred aboard",
+      "story": "Hotspur took Imperial’s crew and troops aboard and then sank the disabled destroyer. She rejoined the force with about 900 people on board. Two nights later she went back for the last evacuation from Sfakia.",
+      "question": "How many troops were already on Hotspur when she went alongside Imperial?",
+      "refs": [
+        "assessment",
+        "east",
+        "tables"
+      ]
+    },
+    {
+      "name": "HMS Hereward",
+      "area": "East Crete",
+      "role": "The squadron keeps going",
+      "story": "Hereward had about 450 soldiers aboard when a bomb slowed her. The admiral decided that stopping again put the other ships at too much risk. Hereward was still firing at aircraft when the force lost sight of her. She sank, but many aboard survived.",
+      "question": "Which soldiers appear on both the Heraklion embarkation list and the prisoner returns for Hereward?",
+      "refs": [
+        "east",
+        "assessment",
+        "tables",
+        "army"
+      ],
+      "slug": "hereward-1941-6ed43791fa2c"
+    },
+    {
+      "name": "HMS Orion",
+      "area": "East Crete",
+      "role": "Orders passed by voice",
+      "story": "A bomb went through the bridge and exploded below, among decks packed with troops. The cruiser lost her steering. Sailors formed a chain to pass orders to the wheel aft. Orion reached Alexandria with ten tons of fuel left.",
+      "question": "Which steering orders reached the after wheel first, according to the surviving watchkeepers?",
+      "refs": [
+        "east",
+        "orion",
+        "army"
+      ]
+    },
+    {
+      "name": "HMS Glengyle",
+      "area": "Sfakia",
+      "role": "Three boats left behind",
+      "story": "The landing ship carried some 3,000 men away on the morning of 30 May. Three motor landing craft stayed behind to help the next ships. The crews sank or disabled the boats before the final departure.",
+      "question": "Do the boat returns give the numbers of all three craft left at Sfakia?",
+      "refs": [
+        "assessment",
+        "west",
+        "final"
+      ]
+    },
+    {
+      "name": "HMAS Napier",
+      "area": "Sfakia",
+      "role": "Two children and a dog",
+      "story": "On her first evacuation run Napier took aboard 296 soldiers, civilians, seamen, two children and a dog. On the second she embarked more than twice as many soldiers. Near misses damaged the boiler and engine rooms on the way back.",
+      "question": "Did the first passenger list count the children separately from the adults?",
+      "refs": [
+        "napier",
+        "signal"
+      ]
+    },
+    {
+      "name": "HMAS Nizam",
+      "area": "Sfakia",
+      "role": "Troops in both directions",
+      "story": "Nizam landed commandos on Crete before the withdrawal. On the first evacuation run a near miss caused minor damage. On her last night she finished loading half an hour ahead of Napier and left for Egypt.",
+      "question": "Which units of the 4th Brigade appear on Nizam’s last embarkation return?",
+      "refs": [
+        "nizam",
+        "napier",
+        "beach",
+        "army"
+      ]
+    },
+    {
+      "name": "HMS Phoebe",
+      "area": "Sfakia",
+      "role": "A plea for more room",
+      "story": "New Zealand’s prime minister Peter Fraser pressed Cunningham to send an extra ship. Phoebe returned for the final night with Admiral King aboard. During the crossing the limit on how many people he could take rose again.",
+      "question": "Which capacity order had reached Phoebe when she left Alexandria?",
+      "refs": [
+        "beach",
+        "signal",
+        "army"
+      ]
+    },
+    {
+      "name": "HMS Calcutta",
+      "area": "Egyptian coast",
+      "role": "Help from Alexandria",
+      "story": "Calcutta sailed to provide extra protection for the ships returning from Sfakia. Aircraft approached out of the sun. Two bombs hit the cruiser and she went down within minutes, while the evacuation ships reached Egypt safely.",
+      "question": "How long elapsed between the first radar warning and the order to abandon Calcutta?",
+      "refs": [
+        "final",
+        "army"
+      ],
+      "slug": "calcutta-1941-a430aa33da77"
+    },
+    {
+      "name": "HMS Coventry",
+      "area": "Egyptian coast",
+      "role": "A rescue on the last day",
+      "story": "The first aircraft’s bombs narrowly missed Coventry. The second hit Calcutta. Coventry turned back to Alexandria carrying 23 officers and 232 men from the lost cruiser.",
+      "question": "How many of the rescued men did Coventry transfer directly to hospital on arrival?",
+      "refs": [
+        "final",
+        "army"
+      ]
+    }
+  ]
+}

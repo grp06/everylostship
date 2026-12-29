@@ -14,18 +14,30 @@ const index = rows.map((row) =>
   fold(isShelf ? row.textContent + ' ' + row.dataset.names : row.querySelector('strong').textContent),
 )
 const status = one('.results')
+const themes = all('.themes button')
+let selected = []
+for (const button of themes) {
+  button.onclick = () => {
+    for (const other of themes) other.setAttribute('aria-pressed', String(button === other))
+    selected = button.dataset.theme ? button.dataset.theme.split(' ') : []
+    filter()
+  }
+}
 
 function filter() {
   const query = fold(input.value)
   let visible = 0
   rows.forEach((row, i) => {
-    row.hidden = !index[i].includes(query) || Boolean(region?.value && row.dataset.region !== region.value)
+    row.hidden =
+      !index[i].includes(query) ||
+      Boolean(region?.value && row.dataset.region !== region.value) ||
+      (selected.length > 0 && !selected.includes(row.dataset.story))
     if (row.hidden) return
     visible++
     for (const a of row.querySelectorAll('.matches a'))
       a.hidden = !query || !fold(a.textContent).includes(query)
   })
-  status.hidden = !query && !region?.value
+  status.hidden = !query && !region?.value && !selected.length
   const kind = isShelf ? 'investigation' : 'ship'
   status.textContent = visible
     ? `${visible} ${kind}${visible === 1 ? '' : 's'} found`

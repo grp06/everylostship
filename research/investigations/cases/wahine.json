@@ -1,0 +1,437 @@
+{
+  "id": "wahine",
+  "title": "Counting the people who came ashore",
+  "topic": "The 1968 Wahine disaster and New Zealand passenger shipwrecks",
+  "answer": {
+    "question": "Why do accounts of the Wahine disaster give both 51 and 53 deaths?",
+    "text": "On 10 April 1968, 51 people died when the ferry Wahine capsized in Wellington Harbour. Another person died several weeks later. A survivor died in 1990 from injuries sustained in the wreck, bringing the eventual toll to 53.",
+    "refs": [
+      "ferry",
+      "police"
+    ]
+  },
+  "date": "1865–1986",
+  "region": "New Zealand",
+  "intro": "In Wellington, a launch carrying pumps to the ferry Wahine got a message that nobody needed them now. The crew began hauling people out of the sea. In rescues like this, when could anyone be sure they had counted everyone?",
+  "sources": [
+    {
+      "id": "paddle",
+      "title": "Loss of City of Dunedin with all hands",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/page/loss-city-dunedin-all-hands",
+      "note": "The account names a possible witness and explains why her description alone cannot identify the steamer."
+    },
+    {
+      "id": "reef",
+      "title": "131 perish in worst civilian shipwreck in New Zealand waters",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/page/131-perish-worst-civilian-shipwreck-nz-waters",
+      "note": "The account separates the difficulties of rescue from the court’s findings about navigation."
+    },
+    {
+      "id": "coast",
+      "title": "Perils of the sea in the 19th century",
+      "publisher": "Te Ara, The Encyclopedia of New Zealand",
+      "url": "https://teara.govt.nz/en/shipwrecks/page-2",
+      "note": "The list of coastal wrecks gives the date and death toll for Taiaroa."
+    },
+    {
+      "id": "island",
+      "title": "SS Wairarapa wrecked on Great Barrier Island",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/page/ss-wairarapa-wrecked-great-barrier-island",
+      "note": "The account follows the survivors from the rigging to the rocks and on to rescue."
+    },
+    {
+      "id": "penguin",
+      "title": "SS Penguin wrecked in Cook Strait",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/ss-penguin-wrecked-in-cook-strait",
+      "note": "The account places a modern estimate beside the higher figures reported at the time."
+    },
+    {
+      "id": "report",
+      "title": "Marine Department annual report for 1908–09",
+      "publisher": "New Zealand House of Representatives, via Papers Past",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.4.2.20",
+      "note": "In the paragraph on wrecks, the department divides the year’s deaths among individual ships. Look for Penguin in the list.",
+      "transcript": "The number of lives lost was 119, as compared with 30 last year.",
+      "rights": "New Zealand public domain. Crown copyright expired. Marine Department annual report for 1908–09, section on wrecks. These are annual figures for all vessels."
+    },
+    {
+      "id": "paper",
+      "title": "Wreck of the S.S. Penguin · Some personal notes",
+      "publisher": "Colonist, 3 March 1909, via Papers Past",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/TC19090303.2.66.25",
+      "note": "The notes on Mrs Symons show how two parties with the same surname complicated early reporting."
+    },
+    {
+      "id": "wimmera",
+      "title": "Wimmera sunk by German mine",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/wimmera-sunk-by-german-mine",
+      "note": "The account gives the total landed across two parts of the north coast."
+    },
+    {
+      "id": "first",
+      "title": "S.S. Wimmera sunk",
+      "publisher": "Southland Times, 28 June 1918, via Papers Past",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ST19180628.2.39",
+      "note": "The naval adviser’s statement of 27 June describes one group reaching land and the difficulty of getting reliable news."
+    },
+    {
+      "id": "liner",
+      "title": "Niagara mined off Northland coast",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/niagara-mined-off-northland-coast",
+      "note": "The account gives the route, evacuation and number of lifeboats."
+    },
+    {
+      "id": "ferry",
+      "title": "Wahine wrecked in Wellington Harbour",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/wahine-wrecked-wellington-harbour",
+      "note": "The account distinguishes the deaths on 10 April from two later deaths attributed to the disaster."
+    },
+    {
+      "id": "police",
+      "title": "Beyond praise · Remembering the Wahine",
+      "publisher": "New Zealand Police",
+      "url": "https://www.police.govt.nz/news/ten-one-magazine/beyond-praise-remembering-wahine",
+      "note": "The police retrospective records when the order came to abandon ship and how the toll changed."
+    },
+    {
+      "id": "launch",
+      "title": "Beyond praise · The struggle in the waves",
+      "publisher": "New Zealand Police",
+      "url": "https://www.police.govt.nz/news/ten-one-magazine/beyond-praise-struggle-waves",
+      "note": "John Bowman describes the work aboard Arahina and the difficulty of lifting people from the sea."
+    },
+    {
+      "id": "time",
+      "title": "Wahine disaster · Timeline to tragedy",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/page/timeline-tragedy",
+      "note": "The sequence gives times for the tow, the deputy harbourmaster’s crossing and the capsize."
+    },
+    {
+      "id": "log",
+      "title": "The Log · 31 May 1968",
+      "publisher": "Nautical Association of Australia",
+      "url": "https://www.nautical-association.org/_files/ugd/e3fdf4_c17f5e2808a7449f8c3f5657fd449c3a.pdf",
+      "note": "Pages 57–58 follow the movements of Tiakina and Aramoana during the rescue."
+    },
+    {
+      "id": "court",
+      "title": "Wahine disaster · Court of inquiry",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/culture/wahine-disaster/court-of-inquiry",
+      "note": "The court examined the effect of water moving across the vehicle deck as the ship rolled."
+    },
+    {
+      "id": "cruise",
+      "title": "Sinking of the Mikhail Lermontov",
+      "publisher": "Manatū Taonga, New Zealand Ministry for Culture and Heritage",
+      "url": "https://nzhistory.govt.nz/page/sinking-mikhail-lermontov",
+      "note": "The account gives the total aboard and identifies the engineer who died."
+    },
+    {
+      "id": "radio",
+      "title": "1986 · Mysterious sinking of cruise ship Mikhail Lermontov",
+      "publisher": "Maritime Radio",
+      "url": "https://maritimeradio.org/in-distress/mikhail-lermontov",
+      "note": "Read the transfer totals alongside the account of the man picked up by Taupo. A rescued person could move between ships."
+    },
+    {
+      "id": "night",
+      "title": "The last cruise of Mikhail Lermontov",
+      "publisher": "New Zealand Geographic",
+      "url": "https://www.nzgeo.com/stories/the-last-cruise-of-mikhail-lermontov",
+      "note": "The narrative follows the response to the distress call and the use of the ferry’s boats as lifts."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "1865–1886",
+      "title": "When the coast was in sight",
+      "text": "City of Dunedin vanished after leaving Wellington. At two later South Island wrecks people knew just where the ships had come to grief. That knowledge could do little for Tararua’s passengers while heavy seas kept help away.",
+      "refs": [
+        "paddle",
+        "reef",
+        "coast"
+      ],
+      "ships": [
+        "City of Dunedin",
+        "Tararua",
+        "Taiaroa"
+      ]
+    },
+    {
+      "when": "1894–1909",
+      "title": "A line through the surf",
+      "text": "People clung to Wairarapa’s rigging until a steward swam ashore with a line. In 1909, the lifeboats from Penguin capsized in Cook Strait. Families waiting for news faced days of uncertainty about who had even boarded the ship.",
+      "refs": [
+        "island",
+        "penguin",
+        "paper"
+      ],
+      "ships": [
+        "Wairarapa",
+        "Penguin"
+      ]
+    },
+    {
+      "when": "1918–1940",
+      "title": "Mines before dawn",
+      "text": "Both Wimmera and Niagara struck German mines after leaving Auckland, a world war apart. Wimmera’s boats landed survivors in two places. All 349 people aboard Niagara got away in eighteen lifeboats.",
+      "refs": [
+        "wimmera",
+        "liner"
+      ],
+      "ships": [
+        "Wimmera",
+        "Niagara"
+      ]
+    },
+    {
+      "when": "10 Apr 1968 · Morning",
+      "title": "A line parts under strain",
+      "text": "The Lyttelton ferry Wahine struck a reef in a storm at 6.40 am. More than five hours passed before the tug Tapuhi secured a line. It soon broke. The deputy harbourmaster made the crossing from a pitching launch to the ferry’s ladder.",
+      "refs": [
+        "time",
+        "ferry",
+        "log"
+      ],
+      "ships": [
+        "Wahine",
+        "Tapuhi",
+        "Tiakina"
+      ]
+    },
+    {
+      "when": "10 Apr 1968 · Afternoon",
+      "title": "Two hands were rarely enough",
+      "text": "The order to abandon ship came around 1.20 pm. Aboard the pilot launch Arahina it took two people to pull one survivor from the water. Wind and tide were carrying others away from the ferry towards the rocky eastern shore.",
+      "refs": [
+        "police",
+        "launch",
+        "time"
+      ],
+      "ships": [
+        "Arahina",
+        "Wahine",
+        "Aramoana"
+      ]
+    },
+    {
+      "when": "16 Feb 1986",
+      "title": "Lifeboats become lifts",
+      "text": "In the Marlborough Sounds, boats from Mikhail Lermontov drew alongside a tanker and a ferry in the dark. The ferry lowered its own boats to the water. Survivors stepped across and the crew winched them up to the boat deck.",
+      "refs": [
+        "radio",
+        "night"
+      ],
+      "ships": [
+        "Mikhail Lermontov",
+        "Tarihiko",
+        "Arahura"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Did 72 or 75 people die when Penguin sank?",
+    "left": {
+      "label": "The department’s count · 75",
+      "text": "The Marine Department reported 75 lives lost on Penguin in its annual return. That matches the contemporary figure of 105 aboard if 30 survived.",
+      "refs": [
+        "report",
+        "penguin"
+      ]
+    },
+    "right": {
+      "label": "A smaller passenger list · 72",
+      "text": "NZ History gives 102 people leaving Picton and 30 reaching shore alive. That leaves 72 dead. In 1909 the Colonist reported that confusion over two parties named Symons had led to a mistaken report about one family’s travel plans.",
+      "refs": [
+        "penguin",
+        "paper"
+      ]
+    },
+    "conclusion": "The difference lies in the number aboard. The Symons story shows how a mistake could arise, but it cannot account for the three by itself. A comparison of tickets used at Picton, through passengers from Nelson and the crew agreement could identify any duplicated or missing names."
+  },
+  "ships": [
+    {
+      "name": "City of Dunedin",
+      "slug": "city-of-dunedin-1865-9d73b2451c9e",
+      "area": "Cook Strait",
+      "role": "One possible last sighting",
+      "story": "The paddle steamer left Wellington for Nelson and Hokitika on 20 May 1865. Toward dusk a young woman saw a steamer apparently circling helplessly. No one aboard City of Dunedin returned to confirm what she saw.",
+      "question": "Which other steamers appear in the Wellington departures for that evening?",
+      "refs": [
+        "paddle"
+      ]
+    },
+    {
+      "name": "Tararua",
+      "slug": "tararua-1881-dd2aabde8410",
+      "area": "South Island",
+      "role": "A reef close to land",
+      "story": "The Melbourne-bound steamer ran aground in Southland on 29 April 1881. Of 151 aboard, only twenty survived. The court questioned both the lookout and Captain Francis Garrard’s efforts to establish his position.",
+      "question": "What times did the surviving watchkeepers give for the last check of the ship’s position?",
+      "refs": [
+        "reef",
+        "coast"
+      ]
+    },
+    {
+      "name": "Taiaroa",
+      "slug": "taiaroa-1886-04a3004fc911",
+      "area": "South Island",
+      "role": "Thirty-four lost off Kaikōura",
+      "story": "On 11 April 1886 the steamer struck rocks on the east coast of the South Island. The wreck cost 34 lives, five years after the much larger loss on Tararua.",
+      "question": "How many of the dead can be identified as crew from the final articles of agreement?",
+      "refs": [
+        "coast"
+      ]
+    },
+    {
+      "name": "Wairarapa",
+      "area": "Northern coast",
+      "role": "Waiting on the rocks",
+      "story": "Wairarapa struck Great Barrier Island in thick fog in October 1894. Even those who made it ashore waited more than thirty hours on the rocks before local Māori came to their aid.",
+      "question": "Which witnesses at the inquiry named the people who reached the survivors first?",
+      "refs": [
+        "island"
+      ]
+    },
+    {
+      "name": "Penguin",
+      "slug": "penguin-1909-66f01e15633b",
+      "area": "Cook Strait",
+      "role": "The list keeps changing",
+      "story": "The steamer sailed from Picton for Wellington on 12 February 1909 in fine weather. By the time the weather closed in, the captain could no longer see the light he expected. Only one woman survived and no children.",
+      "question": "Did the Picton departure list distinguish through tickets from passengers joining there?",
+      "refs": [
+        "penguin",
+        "paper"
+      ]
+    },
+    {
+      "name": "Wimmera",
+      "slug": "wimmera-1918-475a558e6c1e",
+      "area": "Northern coast",
+      "role": "News from a single landing",
+      "story": "The steamer sank on 26 June 1918 on the run to Sydney. A naval statement reported 85 people ashore in one bay, many still in night clothes. Later accounts put the total saved at 125.",
+      "question": "Which of the survivors listed at the second landing were missing from the first published roll?",
+      "refs": [
+        "wimmera",
+        "first"
+      ]
+    },
+    {
+      "name": "Niagara",
+      "area": "Northern coast",
+      "role": "Eighteen boats got away",
+      "story": "The liner was bound for Suva and Vancouver when two mines struck on 19 June 1940. She went down bow first. The crew got every person off the ship but lost Aussie, the ship’s cat.",
+      "question": "Do the boat assignments in the crew muster match the numbers landed by each boat?",
+      "refs": [
+        "liner"
+      ]
+    },
+    {
+      "name": "Wahine",
+      "area": "Cook Strait",
+      "role": "Water crosses the car deck",
+      "story": "The inquiry traced the ferry’s final loss of stability to water moving across a vehicle deck that could take more than 200 cars. Each roll shifted the weight of that water. People heading for the lower lifeboats added a final shift.",
+      "question": "Which witness first described water moving across the vehicle deck?",
+      "refs": [
+        "court"
+      ]
+    },
+    {
+      "name": "Tapuhi",
+      "area": "Cook Strait",
+      "role": "One line briefly held",
+      "story": "The tug reached Wahine around 11 am. After the first tow parted, the crews tried to establish another connection. They could never get a second line to hold.",
+      "question": "How many further attempts did the tug’s master record before giving up the tow?",
+      "refs": [
+        "time"
+      ]
+    },
+    {
+      "name": "Tiakina",
+      "area": "Cook Strait",
+      "role": "A leap for the ladder",
+      "story": "The pilot launch swept clear of Wahine’s anchor cables and came around again. Captain Galloway had to judge the rise of the launch as he jumped to a ladder hanging from the ferry.",
+      "question": "Which approach does Galloway’s own statement identify as the one that got him aboard?",
+      "refs": [
+        "log",
+        "time"
+      ]
+    },
+    {
+      "name": "Arahina",
+      "area": "Cook Strait",
+      "role": "Pumps gave way to people",
+      "story": "The pilot launch was carrying pumps when word came that Wahine no longer needed them. Captain Doug Newey took the boat so close to the shallows that she scraped the bottom. All 55 people the launch took to Seatoun survived.",
+      "question": "Can the Seatoun reception records distinguish people landed by Arahina from those arriving in lifeboats?",
+      "refs": [
+        "launch"
+      ]
+    },
+    {
+      "name": "Aramoana",
+      "area": "Cook Strait",
+      "role": "A second ferry responds",
+      "story": "The rail ferry normally worked the Wellington to Picton crossing. A contemporary account says she arrived around 1.50 pm with a fractured crankshaft. Her crew launched two lifeboats, both later smashed on the shore.",
+      "question": "When did the crews report the loss of Aramoana’s lifeboats?",
+      "refs": [
+        "log",
+        "launch"
+      ]
+    },
+    {
+      "name": "Mikhail Lermontov",
+      "area": "South Island",
+      "role": "A missing engineer",
+      "story": "The Soviet cruise liner struck rocks in the Marlborough Sounds on 16 February 1986. More than five hours passed before she sank. Of 738 people aboard, only refrigeration engineer Pavel Zaglyadimov died.",
+      "question": "When did the crew first report the engineer missing during the evacuation?",
+      "refs": [
+        "cruise",
+        "night"
+      ]
+    },
+    {
+      "name": "Arahura",
+      "area": "South Island",
+      "role": "The radio officer joins in",
+      "story": "As the ferry brought survivors aboard, radio officer David Hopgood left his watch to help with the transfers. The Maritime Radio account credits Arahura with taking aboard 381 people.",
+      "question": "Which breaks in the radio log coincide with Hopgood helping at the boats?",
+      "refs": [
+        "radio",
+        "night"
+      ]
+    },
+    {
+      "name": "Tarihiko",
+      "area": "South Island",
+      "role": "A tanker changes course",
+      "story": "The gas tanker turned at full power in response to the distress call. By the time the lifeboats began arriving alongside, crews had to contend with driving rain and darkness. The reported tally aboard the tanker was 356.",
+      "question": "At what time did the tanker send its first passenger total to the rescue coordinators?",
+      "refs": [
+        "radio",
+        "night"
+      ]
+    },
+    {
+      "name": "HMNZS Taupo",
+      "area": "South Island",
+      "role": "One man between counts",
+      "story": "The patrol vessel picked up an Australian who had fallen from a lifeboat. The reported numbers transferred to Arahura and Tarihiko already add up to 737. Counting this rescue separately risks counting one person twice.",
+      "question": "Does Taupo’s log record where the man went after his rescue?",
+      "refs": [
+        "radio",
+        "cruise"
+      ]
+    }
+  ]
+}

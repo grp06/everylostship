@@ -1,0 +1,425 @@
+{
+  "id": "jutland",
+  "title": "A signal after the sinking",
+  "topic": "The Battle of Jutland in 1916 and the last signal from HMS Black Prince",
+  "date": "31 May – 1 June 1916",
+  "region": "North Sea",
+  "intro": "One German account put the loss of Black Prince in the same few minutes as the explosion of Defence. But more than two hours later, Black Prince sent a wireless message reporting a submarine.",
+  "answer": {
+    "question": "When did HMS Black Prince sink at the Battle of Jutland?",
+    "text": "Black Prince survived the afternoon fighting on 31 May 1916. A wireless report timed at 8.48 pm places her afloat that evening. Admiral Jellicoe concluded that she ran into German battleships in the dark and sank under their fire.",
+    "refs": [
+      "dispatch",
+      "nightloss"
+    ]
+  },
+  "sources": [
+    {
+      "id": "dispatch",
+      "title": "The Grand Fleet, 1914–1916",
+      "publisher": "Admiral John Jellicoe · Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/75323/pg75323-images.html#Page_336",
+      "note": "Chapter XII, pp. 323–326 and 335–337, follows the early losses and compares accounts of Black Prince.",
+      "transcript": "None of the ships of this class was present during the engagement, but the Black Prince might well have been mistaken for a ship of this type in the circumstances.",
+      "rights": "Page 337, on the identification of a cruiser as a ship of the Cressy class. Published in New York in 1919 and in the US public domain."
+    },
+    {
+      "id": "nightloss",
+      "title": "The night action off Jutland",
+      "publisher": "British Battles",
+      "url": "https://www.britishbattles.com/first-world-war/the-battle-of-jutland-part-iv-the-night-action-31st-may-to-1st-june-1916",
+      "note": "The section on Black Prince describes the loss of the cruiser and her entire crew."
+    },
+    {
+      "id": "time",
+      "title": "Battle of Jutland timeline",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/history/battle-of-jutland-timeline",
+      "note": "The afternoon entries identify the ships shooting at Lion and Indefatigable and time the loss of Queen Mary."
+    },
+    {
+      "id": "farmer",
+      "title": "Voices from the Battle of Jutland",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/history/first-world-war/jutland/voices-from-the-battle-of-jutland",
+      "note": "Signaller Charles Farmer describes the piece of wood he clung to after the explosion."
+    },
+    {
+      "id": "bingham",
+      "title": "Commander Barry Bingham VC and the Battle of Jutland",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/history/first-world-war/jutland/barry-bingham",
+      "note": "The account follows Bingham from the bridge of Nestor to a German prison camp."
+    },
+    {
+      "id": "shark",
+      "title": "A guide to British ships at the Battle of Jutland",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/history/first-world-war/jutland/a-guide-to-british-ships",
+      "note": "The destroyer section follows the survivors of Shark from the gun deck to the rafts."
+    },
+    {
+      "id": "signal",
+      "title": "The Battle of Jutland, a magnificent spectacle",
+      "publisher": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/sites/default/files/press-release/Battle%20of%20Jutland%20Press%20Release.pdf",
+      "note": "The recollections of a signalman on Warrior describe hand pumps, signal flags and the rescue of a wounded shipmate."
+    },
+    {
+      "id": "survey",
+      "title": "Scuttled in the Morning",
+      "publisher": "International Journal of Nautical Archaeology",
+      "url": "https://www.tandfonline.com/doi/full/10.1111/1095-9270.12302",
+      "note": "The section on Warrior draws on Captain Molteno’s report and distinguishes abandonment from sinking. Full access may require a subscription."
+    },
+    {
+      "id": "museum",
+      "title": "The discovery of HMS Warrior",
+      "publisher": "Sea War Museum Jutland",
+      "url": "https://www.seawarmuseum.dk/en/Archive",
+      "note": "The release of 8 September 2016 describes the evacuation and the century that passed before the wreck was identified."
+    },
+    {
+      "id": "night",
+      "title": "British Destroyers at Jutland",
+      "publisher": "British Journal for Military History",
+      "url": "https://journals.gold.ac.uk/index.php/bjmh/article/download/757/pdf/980",
+      "note": "Volume 3, issue 3, pp. 47–49, reconstructs torpedo tracks and collisions from reports on both sides."
+    },
+    {
+      "id": "damage",
+      "title": "The Lützow’s Trial by Fire",
+      "publisher": "Naval History · U.S. Naval Institute",
+      "url": "https://www.usni.org/magazines/naval-history-magazine/2016/june/lutzows-trial-fire",
+      "note": "The final section describes the disabled pumps, the evacuation and the orders to G38."
+    },
+    {
+      "id": "fleet",
+      "title": "The Grand Fleet, the night action and the search",
+      "publisher": "Admiral John Jellicoe · Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/75323/pg75323-images.html#Page_386",
+      "note": "In the same memoir, pp. 370–387 cover the destroyer actions and the order to search for Warrior. Appendix I reproduces the dispatch."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "31 May · 4 pm",
+      "title": "A turret loses its roof",
+      "text": "A shell from Lützow tore the roof off a gun turret on Lion. The British flagship survived. Within half an hour two more British battlecruisers had exploded, leaving men in the water among the scattered pieces of their ships.",
+      "refs": [
+        "time",
+        "dispatch",
+        "farmer"
+      ],
+      "ships": [
+        "HMS Lion",
+        "HMS Indefatigable",
+        "HMS Queen Mary",
+        "SMS Lützow"
+      ]
+    },
+    {
+      "when": "31 May · Late afternoon",
+      "title": "Stopped between the fleets",
+      "text": "Two British destroyers lost the speed they needed to escape. With the German battle fleet coming up, the crews of Nomad and Nestor still had torpedoes to fire. Admiral Jellicoe recorded that both ships used them before they sank.",
+      "refs": [
+        "dispatch",
+        "bingham"
+      ],
+      "ships": [
+        "HMS Nomad",
+        "HMS Nestor"
+      ]
+    },
+    {
+      "when": "31 May · 6.16 pm",
+      "title": "Two salvoes in quick succession",
+      "text": "Defence blew up in sight of Warrior. The battered Warrior escaped when a jammed helm sent the battleship Warspite turning into the line of fire. The men watching from another cruiser had already seen Black Prince turn away.",
+      "refs": [
+        "dispatch"
+      ],
+      "ships": [
+        "HMS Defence",
+        "HMS Warrior",
+        "HMS Black Prince"
+      ]
+    },
+    {
+      "when": "31 May · 8.48 pm",
+      "title": "A warning survives",
+      "text": "In the gathering dark, someone aboard Black Prince reported a submarine. The signal gave Jellicoe a time for the ship’s survival. By then Engadine had taken Warrior in tow and her crew were trying to keep the water down with hand pumps.",
+      "refs": [
+        "dispatch",
+        "survey",
+        "signal"
+      ],
+      "ships": [
+        "HMS Black Prince",
+        "HMS Engadine",
+        "HMS Warrior"
+      ]
+    },
+    {
+      "when": "31 May · After 10 pm",
+      "title": "Torpedoes in the dark",
+      "text": "Southampton fired into a group of searchlights. Later, fire swept the front of the flotilla leader Tipperary. Her replacement at the head of the line lost steering and drove into Sparrowhawk. Behind them, another destroyer struck Sparrowhawk a second time.",
+      "refs": [
+        "fleet",
+        "night"
+      ],
+      "ships": [
+        "HMS Southampton",
+        "SMS Frauenlob",
+        "HMS Tipperary",
+        "HMS Sparrowhawk"
+      ]
+    },
+    {
+      "when": "1 June · Morning",
+      "title": "A search for an empty ship",
+      "text": "By morning German torpedo boats had taken men off Lützow and sunk her on orders from her captain. The British left Warrior adrift after taking off her surviving crew. Fearing the Germans might capture her, Jellicoe sent cruisers back to search. They found nothing.",
+      "refs": [
+        "fleet",
+        "damage",
+        "survey"
+      ],
+      "ships": [
+        "SMS Lützow",
+        "HMS Warrior",
+        "HMS Engadine"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Did Black Prince go down alongside Defence?",
+    "left": {
+      "label": "Two cruisers at dusk",
+      "text": "In his memoir Jellicoe described German reports that placed the loss of Black Prince alongside that of Defence. The British officers who saw Black Prince turn away had lost track of her. None of their ships reported seeing her fight at that moment.",
+      "refs": [
+        "dispatch"
+      ]
+    },
+    "right": {
+      "label": "A ship of the wrong class",
+      "text": "The wireless message rules out an afternoon sinking if the sender and time are right. A German account placed a cruiser of the Cressy class under heavy fire that night. No ship of that class was at Jutland. Jellicoe suspected the observers had seen Black Prince.",
+      "refs": [
+        "dispatch",
+        "nightloss"
+      ]
+    },
+    "conclusion": "The signal makes a stronger case for survival into the evening than the silhouette makes for a particular ship. A receiving ship’s original wireless log could confirm the call sign and time. The German gunnery logs could then narrow the window of the loss."
+  },
+  "ships": [
+    {
+      "name": "HMS Black Prince",
+      "area": "North Sea",
+      "role": "A warning about a submarine",
+      "story": "A turn to port was among the last movements anyone on Duke of Edinburgh could describe. Black Prince disappeared with her entire crew, leaving other ships’ records to account for her last hours.",
+      "question": "Which receiving station copied the submarine warning, and what call sign did it enter?",
+      "refs": [
+        "dispatch",
+        "nightloss"
+      ],
+      "slug": "black-prince-1916-20fa3aad213c"
+    },
+    {
+      "name": "HMS Defence",
+      "area": "North Sea",
+      "role": "Smoke where a flagship stood",
+      "story": "Rear Admiral Arbuthnot’s flagship led Warrior into action against a light cruiser. When heavy shells reached Defence, her magazines exploded and she disappeared before the observers could follow what happened below decks.",
+      "question": "Which of Warrior’s action diagrams shows the last turn of Defence before the explosion?",
+      "refs": [
+        "dispatch"
+      ],
+      "slug": "defence-1916-e19da48ab5f0"
+    },
+    {
+      "name": "HMS Warrior",
+      "area": "North Sea",
+      "role": "Propellers still turning",
+      "story": "Word reached the bridge that both engine rooms were disabled. The propellers kept turning long enough to get Warrior clear. On leaving, the crew closed the watertight doors in the hope of another attempt to tow her.",
+      "question": "How long after the engine room reports did the bridge first signal Engadine?",
+      "refs": [
+        "survey",
+        "dispatch"
+      ],
+      "slug": "warrior-1916-2d1e154461e0"
+    },
+    {
+      "name": "HMS Engadine",
+      "area": "North Sea",
+      "role": "A carrier alongside",
+      "story": "Lieutenant Commander Robinson brought his seaplane carrier alongside the rolling cruiser. During the transfer Lieutenant Rutland went over the side to help a wounded man at risk of being crushed between the two hulls.",
+      "question": "What does the recommendation for Rutland’s Albert Medal say about the gap between the ships?",
+      "refs": [
+        "fleet",
+        "signal",
+        "museum"
+      ]
+    },
+    {
+      "name": "HMS Lion",
+      "area": "North Sea",
+      "role": "A wounded officer’s last orders",
+      "story": "A hit on Q turret nearly cost the British their flagship. Major Francis Harvey, mortally wounded in the turret, received the Victoria Cross after his death for his part in saving Lion.",
+      "question": "What orders from Harvey did the magazine crew record in their statements?",
+      "refs": [
+        "time",
+        "dispatch"
+      ]
+    },
+    {
+      "name": "HMS Indefatigable",
+      "area": "North Sea",
+      "role": "A handhold in the dark",
+      "story": "Signaller Charles Farmer remembered being thrown clear from high above the deck. He shared a piece of wood with another man, lost his companion to shellfire and was still struggling to hold on long after dark.",
+      "question": "Which rescue report gives the time Farmer finally left the water?",
+      "refs": [
+        "farmer",
+        "time"
+      ],
+      "slug": "indefatigable-1916-faea582c1551"
+    },
+    {
+      "name": "HMS Queen Mary",
+      "area": "North Sea",
+      "role": "Wreckage on the next ship",
+      "story": "Tiger followed close behind Queen Mary and passed through the cloud left by her explosion. Pieces of the battlecruiser came down on Tiger’s decks. More than 1,200 men had died.",
+      "question": "What debris from Queen Mary did Tiger’s officers identify in their damage returns?",
+      "refs": [
+        "dispatch",
+        "time"
+      ],
+      "slug": "queen-mary-1916-bf702edba652"
+    },
+    {
+      "name": "HMS Nomad",
+      "area": "North Sea",
+      "role": "Out of line early",
+      "story": "Shellfire forced Nomad out of the attack before she could get within torpedo range of the German battlecruisers. The line of heavy ships that followed gave her crew a second target.",
+      "question": "How many torpedoes did Nomad’s survivors report firing during the second encounter?",
+      "refs": [
+        "dispatch",
+        "bingham"
+      ],
+      "slug": "nomad-1916-cf6f27590a29"
+    },
+    {
+      "name": "HMS Nestor",
+      "area": "North Sea",
+      "role": "Cheers from the boats",
+      "story": "Commander Barry Bingham recalled his men cheering and singing as they watched Nestor sink. A German destroyer rescued them. Bingham learned of his Victoria Cross while a prisoner in Germany.",
+      "question": "Which prisoners from Nestor appear on the first lists sent home from Wilhelmshaven?",
+      "refs": [
+        "bingham",
+        "dispatch"
+      ],
+      "slug": "nestor-1916-2540d0ee9a41"
+    },
+    {
+      "name": "HMS Shark",
+      "area": "North Sea",
+      "role": "One gun left",
+      "story": "With two guns knocked out, the wounded commander Loftus Jones helped work the remaining gun. Thirty men reached rafts. A Danish steamer found just six still alive that night.",
+      "question": "How many rafts did the Danish master report seeing when he stopped to rescue the men?",
+      "refs": [
+        "shark"
+      ],
+      "slug": "shark-1916-8d98cb0bab3e"
+    },
+    {
+      "name": "SMS Lützow",
+      "area": "North Sea",
+      "role": "A flagship loses her pumps",
+      "story": "A torpedo boat took Admiral Hipper and his staff off the crippled battlecruiser. Forward, the pumps had failed and pipes had been shot through. The captain eventually left in another boat and gave the order to sink his ship.",
+      "question": "Which compartments had lost their pumping connections by the time Hipper left?",
+      "refs": [
+        "damage",
+        "time"
+      ],
+      "slug": "lutzow-1916-a2a5ce38f821"
+    },
+    {
+      "name": "HMS Southampton",
+      "area": "North Sea",
+      "role": "Fire hoses cut to pieces",
+      "story": "Shells cut through the light cruiser’s hoses during a night engagement that lasted about fifteen minutes. Her crew put out three fires while the squadron took casualties at close range.",
+      "question": "Which fire did the damage control report say was extinguished first?",
+      "refs": [
+        "fleet",
+        "night"
+      ]
+    },
+    {
+      "name": "SMS Frauenlob",
+      "area": "North Sea",
+      "role": "A shot at searchlights",
+      "story": "Jellicoe could only say it was probable that Frauenlob had gone down in the fight with his light cruisers. A later reconstruction identifies Southampton’s shot at a group of lights as the torpedo that sank her.",
+      "question": "How closely does the time in Southampton’s torpedo report match the last German sighting of Frauenlob?",
+      "refs": [
+        "fleet",
+        "night"
+      ],
+      "slug": "frauenlob-1916-7cb5eccbf4c3"
+    },
+    {
+      "name": "HMS Tipperary",
+      "area": "North Sea",
+      "role": "A change of leader",
+      "story": "Captain Wintour led the Fourth Flotilla into a close encounter with German cruisers. With the forward part of Tipperary burning, Broke took over the lead. Some of Tipperary’s crew survived to be picked up.",
+      "question": "Which destroyers listed survivors from Tipperary in their returns?",
+      "refs": [
+        "fleet",
+        "night"
+      ],
+      "slug": "tipperary-1916-f4c31273937a"
+    },
+    {
+      "name": "HMS Sparrowhawk",
+      "area": "North Sea",
+      "role": "Hit at both ends",
+      "story": "After Broke rammed Sparrowhawk, Contest cut into her stern and jammed the rudder. The crew remained afloat long enough to see a German light cruiser sink. Marksman later sank the wrecked destroyer.",
+      "question": "When did Marksman record the decision to give up towing Sparrowhawk?",
+      "refs": [
+        "night",
+        "fleet"
+      ],
+      "slug": "sparrowhawk-1916-3e42443078a4"
+    },
+    {
+      "name": "HMS Spitfire",
+      "area": "North Sea",
+      "role": "A piece of another ship",
+      "story": "Spitfire came back with a length of plating torn from a German ship in a collision. Jellicoe described a light cruiser. A later study identifies the battleship Nassau and says Spitfire reached the Tyne under her own power.",
+      "question": "Did a dockyard survey record the thickness of the plating brought home by Spitfire?",
+      "refs": [
+        "fleet",
+        "night"
+      ]
+    },
+    {
+      "name": "SMS Rostock",
+      "area": "North Sea",
+      "role": "A cruiser with four funnels",
+      "story": "Several British destroyers claimed hits. The four funnels in Spitfire’s target description point to Rostock, hit on the port side and scuttled early on 1 June. The match is probable.",
+      "question": "Which German damage sketch could test the direction of the torpedo run reported by Spitfire?",
+      "refs": [
+        "night",
+        "fleet"
+      ],
+      "slug": "rostock-1916-1e15280b1c6b"
+    },
+    {
+      "name": "HMS Ardent",
+      "area": "North Sea",
+      "role": "Five hours in the water",
+      "story": "Ardent managed to send a torpedo away under fire but no one could see what it hit. Jellicoe reported that Lieutenant Commander Marsden and one other man survived five hours in the water before a destroyer picked them up.",
+      "question": "What time did the rescuing destroyer enter for the recovery of Marsden and his shipmate?",
+      "refs": [
+        "fleet",
+        "night"
+      ],
+      "slug": "ardent-1916-6974f8fe4323"
+    }
+  ]
+}

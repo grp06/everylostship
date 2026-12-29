@@ -1,0 +1,416 @@
+{
+  "id": "savo",
+  "title": "A signal to stop firing",
+  "topic": "The Battle of Savo Island in 1942 and the loss of HMAS Canberra",
+  "answer": {
+    "question": "Why did American destroyers sink HMAS Canberra?",
+    "text": "Japanese gunfire had left Canberra without power. The Allied force had orders to withdraw on the morning of 9 August 1942. When the cruiser could not steam away, destroyers took off her crew. Selfridge tried to sink her and Ellet fired the final torpedo.",
+    "refs": [
+      "australia",
+      "canberra"
+    ]
+  },
+  "date": "7–9 August 1942",
+  "region": "Solomon Islands",
+  "intro": "The destroyer Ellet opened fire on what her crew took for a Japanese cruiser. A signal reached them. Their target was Australian. They stopped shooting. A little later they received orders to sink her.",
+  "sources": [
+    {
+      "id": "canberra",
+      "title": "The Battle of Savo Island, End of the Canberra",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "Pages 38–40 follow the interrupted evacuation and explain why Ellet first stopped firing and then returned to sink the cruiser.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-8.html"
+    },
+    {
+      "id": "australia",
+      "title": "The Battle of Savo Island",
+      "publisher": "Royal Australian Navy",
+      "note": "The account distinguishes the cruisers sunk in the night from those still afloat at dawn. It gives the order for Canberra’s destruction.",
+      "url": "https://www.navy.gov.au/about-navy/history/history-milestones/battle-savo-island"
+    },
+    {
+      "id": "southern",
+      "title": "The Battle of Savo Island, Attack on Our Southern Group",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "Pages 5–11 compare reports from the four ships in the southern group. The footnotes flag disagreements over times and identification.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-4.html",
+      "transcript": "Warning, warning, strange ships entering harbor.",
+      "rights": "USS Patterson’s warning as printed on page 6 of the Office of Naval Intelligence combat narrative. U.S. federal work, public domain in the United States."
+    },
+    {
+      "id": "memorial",
+      "title": "Remembering 1942, The Loss of HMAS Canberra",
+      "publisher": "Chris Clark, Australian War Memorial",
+      "note": "The anniversary address sets out the case that Canberra lost power before she could reply. A possible friendly torpedo hit remains a hypothesis.",
+      "url": "https://www.awm.gov.au/articles/blog/1942-hmas-canberra"
+    },
+    {
+      "id": "gregory",
+      "title": "HMAS Canberra and the Battle of Savo Island",
+      "publisher": "Mackenzie Jesse Gregory, Naval Historical Society of Australia",
+      "note": "Gregory recalls the action from Canberra’s fore control and his transfer to Blue. He explicitly distinguishes the sinking, which he did not see.",
+      "url": "https://navyhistory.au/occasional-paper-14-lcdr-mackenzie-jesse-gregory/"
+    },
+    {
+      "id": "damage",
+      "title": "War Damage Report No. 29, Quincy, Astoria and Vincennes",
+      "publisher": "Bureau of Ships, U.S. Navy, 21 June 1943",
+      "note": "Paragraphs 9–23 reconstruct the three losses. The authors had to infer the paths of some hits from survivors’ accounts.",
+      "url": "https://ibiblio.org/hyperwar/NHC/WarDamageReports/WarDamageReportCA34-CA39-CA44/WarDamageReportCA34-CA39-CA44.html"
+    },
+    {
+      "id": "northern",
+      "title": "The Battle of Savo Island, The Northern Group",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "The closing pages trace Blue’s watch and the destroyers’ encounters at night.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-5.html"
+    },
+    {
+      "id": "rescue",
+      "title": "The Battle of Savo Island, Our Destroyers",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "Pages 37–38 trace different readings of the order to assemble and Ellet’s rescue work before sunrise.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-7.html"
+    },
+    {
+      "id": "astoria",
+      "title": "The Battle of Savo Island, End of the Astoria",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "Pages 40–43 follow the crew at both ends of the cruiser and the ships that tried to save her. This and the other chapters belong to one narrative.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-9.html"
+    },
+    {
+      "id": "talbot",
+      "title": "Down but Not Out, USS Ralph Talbot at Savo Island",
+      "publisher": "National Park Service",
+      "note": "The section After the Battle identifies men from two destroyers and describes a patch assembled on deck.",
+      "url": "https://www.nps.gov/articles/000/uss-ralph-talbot-at-savo-island.htm"
+    },
+    {
+      "id": "chronology",
+      "title": "The official chronology of the U.S. Navy in World War II, 1942",
+      "publisher": "Robert J. Cressman, Naval Historical Center",
+      "note": "The Pacific entries for 7–9 August cover the air raids and the loss of Jarvis. The brief Canberra entry credits Selfridge alone.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-Chron/USN-Chron-1942.html"
+    }
+  ],
+  "comparison": {
+    "title": "Did Canberra get a shot away?",
+    "left": {
+      "label": "Seen from two ships",
+      "text": "Bagley reported that Canberra opened fire with her main guns as she turned. Chicago also reported seeing her fire. The American narrative says Canberra’s own report left open the possibility that one gun in X turret and some smaller guns fired.",
+      "refs": [
+        "southern"
+      ]
+    },
+    "right": {
+      "label": "Seconds short of firing",
+      "text": "In his Australian War Memorial address, Chris Clark described a crew still trying to pick out a target when the shells arrived. In his account Canberra lost power before she fired a shot.",
+      "refs": [
+        "memorial"
+      ]
+    },
+    "conclusion": "The reports agree that Canberra lost the use of her guns almost immediately. The first flashes remain hard to assign. A statement from the men loading X turret about a spent charge or an unfired round could distinguish an order to fire from a shot."
+  },
+  "timeline": [
+    {
+      "when": "7–8 Aug",
+      "title": "A sailor changes ships",
+      "text": "An air attack knocked Walter Cobb overboard from Mugford. Sailors on Ralph Talbot pulled him from the water. By the next night another attack had crippled Jarvis and left the transport George F. Elliott burning off Guadalcanal.",
+      "refs": [
+        "talbot",
+        "chronology"
+      ],
+      "ships": [
+        "USS Mugford",
+        "USS Ralph Talbot",
+        "USS Jarvis",
+        "USS George F. Elliott"
+      ]
+    },
+    {
+      "when": "9 Aug · About 1.45 am",
+      "title": "A warning in the dark",
+      "text": "Patterson broadcast a warning and flashed a signal as Japanese ships approached. On Canberra, Mackenzie Gregory hurried to his station. By the time he looked across the deck, the ship’s aircraft was burning on its catapult. Chicago took a torpedo in the bow.",
+      "refs": [
+        "southern",
+        "gregory",
+        "australia"
+      ],
+      "ships": [
+        "USS Patterson",
+        "HMAS Canberra",
+        "USS Chicago"
+      ]
+    },
+    {
+      "when": "About 2 am",
+      "title": "Three cruisers under searchlights",
+      "text": "The Japanese ships swept on to a second patrol. Smoke drove men from Astoria’s forward engine room. Quincy lost the use of every boiler room. Vincennes lost steering control on the bridge. Within the hour Quincy and Vincennes had both gone down.",
+      "refs": [
+        "damage",
+        "australia"
+      ],
+      "ships": [
+        "USS Astoria",
+        "USS Quincy",
+        "USS Vincennes"
+      ]
+    },
+    {
+      "when": "Before dawn",
+      "title": "A rescue breaks off",
+      "text": "Patterson brought hoses to Canberra and began taking off the wounded. A contact on radar drew closer. Patterson broke away and turned a searchlight on the stranger. Both ships opened fire before they recognised each other. It was Chicago coming back.",
+      "refs": [
+        "canberra",
+        "gregory"
+      ],
+      "ships": [
+        "USS Patterson",
+        "HMAS Canberra",
+        "USS Chicago"
+      ]
+    },
+    {
+      "when": "Dawn to 8 am",
+      "title": "A mistaken target",
+      "text": "Blue and Patterson finished evacuating Canberra. Selfridge fired shells and torpedoes to sink her. When Ellet arrived, her crew mistook the scene for a fight. They learned their target’s identity only after their first salvo. The torpedo that followed came on orders.",
+      "refs": [
+        "canberra",
+        "australia",
+        "rescue"
+      ],
+      "ships": [
+        "USS Blue",
+        "USS Patterson",
+        "USS Selfridge",
+        "USS Ellet",
+        "HMAS Canberra"
+      ]
+    },
+    {
+      "when": "By 12.15 pm",
+      "title": "The towline holds",
+      "text": "For a time Hopkins had Astoria moving under tow. Then the minesweeper was called away. Wilson supplied water until she too had to leave. Shell holes that had been above water began admitting the sea. At a quarter past noon the last of the four cruisers went under.",
+      "refs": [
+        "astoria",
+        "damage"
+      ],
+      "ships": [
+        "USS Hopkins",
+        "USS Astoria",
+        "USS Wilson"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "HMAS Canberra",
+      "area": "Solomon Islands",
+      "role": "The aircraft on fire",
+      "story": "Gregory remembered the Walrus ablaze and a hit on the plotting office. Captain Frank Getting was mortally wounded. Commander Walsh took over, organised bucket brigades and tried to keep the ship afloat.",
+      "question": "What did the engineer’s first report to Walsh say about the prospects for raising steam?",
+      "refs": [
+        "gregory",
+        "canberra"
+      ],
+      "slug": "canberra-1942-29f5446c9700"
+    },
+    {
+      "name": "USS Patterson",
+      "area": "Solomon Islands",
+      "role": "The destroyer comes back",
+      "story": "Gregory recalled hearing the destroyer’s captain promise to return as the ships parted in the dark. At daybreak Patterson came back to take men off the stern. The wounded captain of Canberra had already been moved aboard.",
+      "question": "Which wounded men appear on Patterson’s first transfer list before the ships separated?",
+      "refs": [
+        "gregory",
+        "canberra"
+      ]
+    },
+    {
+      "name": "USS Blue",
+      "area": "Solomon Islands",
+      "role": "The way off the bow",
+      "story": "Blue had been on patrol when the Japanese force slipped by undetected. By daylight the destroyer was alongside the forward part of Canberra. Gregory went aboard with a group he remembered transferring to the transport Fuller.",
+      "question": "Can Fuller’s embarkation return confirm the American estimate of about 250 people aboard Blue from Canberra?",
+      "refs": [
+        "gregory",
+        "canberra",
+        "northern"
+      ],
+      "slug": "blue-1942-5f922c96dcf3"
+    },
+    {
+      "name": "USS Chicago",
+      "area": "Solomon Islands",
+      "role": "A familiar ship under fire",
+      "story": "Despite losing part of her bow, the cruiser could still steam. Her officers later described guns firing at a searchlight in spite of orders to hold fire. The identification signal they saw from Patterson looked wrong to them.",
+      "question": "What challenge and reply did Chicago’s signal watch enter for the encounter with Patterson?",
+      "refs": [
+        "canberra",
+        "gregory",
+        "southern"
+      ],
+      "slug": "chicago-1943-6d094dc1b418"
+    },
+    {
+      "name": "USS Selfridge",
+      "area": "Solomon Islands",
+      "role": "Four torpedoes fired",
+      "story": "Her crew understood a concentration order differently from the men on Henley. Later, ordered to sink Canberra, Selfridge fired 263 five-inch rounds and four torpedoes. The American narrative describes one torpedo exploding in Ellet’s wake.",
+      "question": "Which torpedo tracks could the gunnery officer follow from Selfridge after launch?",
+      "refs": [
+        "rescue",
+        "canberra",
+        "australia"
+      ]
+    },
+    {
+      "name": "USS Ellet",
+      "area": "Solomon Islands",
+      "role": "Hundreds aboard before breakfast",
+      "story": "Ellet arrived too late to join the first exchange of fire. She took men from the water near Astoria and Quincy. The naval narrative credits her with picking up nearly 500 before seven that morning.",
+      "question": "How many of the men on Ellet’s transfer list came from Quincy?",
+      "refs": [
+        "rescue",
+        "canberra"
+      ]
+    },
+    {
+      "name": "USS Bagley",
+      "area": "Solomon Islands",
+      "role": "A flash from the stern",
+      "story": "Bagley carried people off Astoria’s bow. As the destroyer pulled away, a light flashed from the cruiser’s stern. The men cut off there had survived too. Bagley signalled that she had seen them and came back in daylight.",
+      "question": "What message did Bagley’s signalmen record from the stern of Astoria?",
+      "refs": [
+        "astoria",
+        "damage"
+      ]
+    },
+    {
+      "name": "USS Quincy",
+      "area": "Solomon Islands",
+      "role": "Two engine rooms intact",
+      "story": "Both engine rooms survived the barrage, according to the damage report. The ship had lost the boilers that supplied them. Men threw nets, rafts and anything else that would float into the water as the port side went under.",
+      "question": "How did the surviving engineering watch establish which rooms were still intact?",
+      "refs": [
+        "damage"
+      ],
+      "slug": "quincy-1942-4f460477167f"
+    },
+    {
+      "name": "USS Vincennes",
+      "area": "Solomon Islands",
+      "role": "Control passes aft",
+      "story": "An early hit struck the bridge of the leading cruiser. When the pilot house lost control, men tried to steer from aft. Within minutes the list became too severe to save her. Mugford later took survivors aboard.",
+      "question": "Which orders reached the after steering station before steam failed?",
+      "refs": [
+        "damage",
+        "canberra"
+      ],
+      "slug": "vincennes-1942-febf64ca5f44"
+    },
+    {
+      "name": "USS Astoria",
+      "area": "Solomon Islands",
+      "role": "A second boarding",
+      "story": "After the evacuation, about 325 people went back aboard to try to save the cruiser. The engineers believed they might raise steam with outside power. By noon the men were tying empty powder cans together to help them float.",
+      "question": "How many men on the salvage roster had already left Astoria once aboard Bagley?",
+      "refs": [
+        "astoria",
+        "damage"
+      ],
+      "slug": "astoria-1942-9b9473133355"
+    },
+    {
+      "name": "USS Hopkins",
+      "area": "Solomon Islands",
+      "role": "A cable from the cruiser",
+      "story": "The first line broke. A cable passed from Astoria held, though the cruiser kept swinging sideways. Hopkins also rescued Larry Trudeau, a wounded man from Ralph Talbot who had spent more than nine hours in the water.",
+      "question": "Where in the sequence of towing orders did Hopkins log Trudeau’s rescue?",
+      "refs": [
+        "astoria",
+        "talbot"
+      ]
+    },
+    {
+      "name": "USS Wilson",
+      "area": "Solomon Islands",
+      "role": "An hour with the pumps",
+      "story": "A message from Astoria held out hope if the cruiser could get power and water. Wilson pumped water onto the forward fire for about an hour. After she left the fire grew again.",
+      "question": "What did the pump watch record about water pressure aboard Astoria while the two ships lay together?",
+      "refs": [
+        "astoria",
+        "damage"
+      ]
+    },
+    {
+      "name": "USS Buchanan",
+      "area": "Solomon Islands",
+      "role": "A search beneath the rescue",
+      "story": "When Buchanan reached Astoria the cruiser was settling. The destroyer began picking up survivors but broke off to investigate a possible submarine. She returned to help Alchiba recover the salvage party.",
+      "question": "How long did the sound contact interrupt Buchanan’s rescue work?",
+      "refs": [
+        "astoria",
+        "damage"
+      ]
+    },
+    {
+      "name": "USS Mugford",
+      "area": "Solomon Islands",
+      "role": "A coxswain swept overboard",
+      "story": "An air raid damaged Mugford on the day of the landings. In the night action the destroyer raised steam in two more boilers and nearly collided with Henley in the confusion. Coxswain Walter Cobb was by then aboard another ship.",
+      "question": "When did Mugford receive word that Ralph Talbot had rescued Cobb?",
+      "refs": [
+        "chronology",
+        "talbot",
+        "rescue"
+      ]
+    },
+    {
+      "name": "USS Ralph Talbot",
+      "area": "Solomon Islands",
+      "role": "A patch of mattresses",
+      "story": "Cobb helped crew the fourth gun on the destroyer that had saved him. He died when a shell hit the mount. Below, a hole in the berthing compartment threatened the ship. Sailors used timber and mattresses to make a patch.",
+      "question": "Which materials did the carpenter’s report list for the temporary repair?",
+      "refs": [
+        "talbot"
+      ]
+    },
+    {
+      "name": "USS Jarvis",
+      "area": "Solomon Islands",
+      "role": "A ship sailing alone",
+      "story": "A torpedo had crippled Jarvis on 8 August. She sailed alone, unable to use her radio. Japanese airmen mistook the destroyer for a cruiser the following day. Nobody left aboard survived the attack.",
+      "question": "Which wounded members of the crew had transferred ashore or to another ship before Jarvis sailed?",
+      "refs": [
+        "talbot",
+        "chronology"
+      ],
+      "slug": "jarvis-1942-8b712214b41a"
+    },
+    {
+      "name": "USS George F. Elliott",
+      "area": "Solomon Islands",
+      "role": "A transport lights the night",
+      "story": "A Japanese aircraft crashed into the transport during the air raid on 8 August. Her fire lit the waters where Ralph Talbot began the night patrol. The destroyer Hull eventually sank the abandoned transport.",
+      "question": "What time did Hull’s deck log record receiving orders to sink the transport?",
+      "refs": [
+        "chronology",
+        "talbot"
+      ],
+      "slug": "george-f-elliott-1942-74bf0827f42f"
+    },
+    {
+      "name": "USS Barnett",
+      "area": "Solomon Islands",
+      "role": "A damaged ship takes survivors",
+      "story": "An aircraft crashing during the 8 August raid damaged Barnett. Gregory records that the transport received the Australians from Patterson. He himself went by a different route to Fuller.",
+      "question": "How many Australians were admitted directly to Barnett’s sick bay from Patterson?",
+      "refs": [
+        "chronology",
+        "gregory"
+      ]
+    }
+  ]
+}

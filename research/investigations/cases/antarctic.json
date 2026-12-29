@@ -1,0 +1,375 @@
+{
+  "id": "antarctic",
+  "title": "The fourth ship got through",
+  "topic": "The 1916 rescue of Shackleton’s men on Elephant Island and the Antarctic relief ships",
+  "answer": {
+    "question": "Which ship rescued Shackleton’s men from Elephant Island?",
+    "text": "On 30 August 1916, Luis Pardo brought the Chilean tug Yelcho through a temporary opening in the ice. All 22 men on Elephant Island got away. Three earlier attempts with other vessels had failed.",
+    "refs": [
+      "rescue",
+      "south",
+      "pardo"
+    ]
+  },
+  "date": "1903–1917",
+  "region": "Antarctica",
+  "intro": "When the men on Elephant Island heard someone shout that a ship was coming, they thought he was calling them to lunch. Ernest Shackleton had already tried three times to reach them. On the far side of Antarctica another party was still waiting.",
+  "sources": [
+    {
+      "id": "relief",
+      "title": "Antarctic relief expeditions, 1902–04",
+      "publisher": "Scott Polar Research Institute, University of Cambridge",
+      "url": "https://www.spri.cam.ac.uk/picturelibrary/catalogue/are1902-04",
+      "note": "The catalogue history explains why the second voyage needed two ships and who came home on the first."
+    },
+    {
+      "id": "discovery",
+      "title": "British National Antarctic Expedition",
+      "publisher": "Dundee Heritage Trust",
+      "url": "https://www.dundeeheritagetrust.co.uk/story/1901-expedition",
+      "note": "The account of December 1903 describes the distance between Discovery and open water."
+    },
+    {
+      "id": "sweden",
+      "title": "Svenska Antarktisexpeditionen 1901–1903",
+      "publisher": "University of Gothenburg Library",
+      "url": "https://soa.ub.gu.se/polarportalen/svenska-antarktisexpeditionen-1901-1903",
+      "note": "The Swedish account follows three parties over the winter and describes the message left for Frithjof."
+    },
+    {
+      "id": "argentina",
+      "title": "La hazaña antártica de la corbeta ARA “Uruguay”",
+      "publisher": "Argentine Ministry of Defence",
+      "url": "https://www.argentina.gob.ar/noticias/la-hazana-antartica-de-la-corbeta-ara-uruguay",
+      "note": "This Spanish account identifies the ship that José María Sobral recognised and describes the storm on the return voyage."
+    },
+    {
+      "id": "shelter",
+      "title": "Historic shelters",
+      "publisher": "Museo Marítimo de Ushuaia",
+      "url": "https://museomaritimo.com/en/historic-shelters",
+      "note": "Compare the stone huts built by the separate parties from Antarctic."
+    },
+    {
+      "id": "drift",
+      "title": "The Filchner expedition to the Antarctic, a century later",
+      "publisher": "Alfred Wegener Institute",
+      "url": "https://www.awi.de/en/about-us/service/press/single-view/100-jahrestag-vom-start-der-filchner-expedition-in-die-antarktis-bedeutende-entdeckungen-im-bevorzugten-gebiet-der-modernen-deutschen-polarforschung.html",
+      "note": "The institute describes the loss of the winter station and the observations taken during the drift."
+    },
+    {
+      "id": "hull",
+      "title": "Why did Endurance sink?",
+      "publisher": "Polar Record, Cambridge University Press",
+      "url": "https://www.cambridge.org/core/journals/polar-record/article/why-did-endurance-sink/6CC2C2D56087035A94DEB50930B81980",
+      "note": "A study of the hull and ice pressure follows the damage from the start of the drift to the loss of the ship."
+    },
+    {
+      "id": "parties",
+      "title": "Endurance expedition parties",
+      "publisher": "Manatū Taonga, New Zealand History",
+      "url": "https://nzhistory.govt.nz/media/interactive/shackleton-sea-parties",
+      "note": "The two parties had different jobs. The Ross Sea men went on laying supplies for a crossing that never began."
+    },
+    {
+      "id": "aurora",
+      "title": "Imperial Trans-Antarctic Expedition, Aurora",
+      "publisher": "Scott Polar Research Institute, University of Cambridge",
+      "url": "https://www.spri.cam.ac.uk/museum/shackleton/expeditions/aurora",
+      "note": "The account records the loss of two men on the ice and the eventual rescue of seven survivors."
+    },
+    {
+      "id": "rudder",
+      "title": "Aurora and the Otago Museum",
+      "publisher": "Polar Record, Cambridge University Press",
+      "url": "https://www.cambridge.org/core/journals/polar-record/article/aurora-and-the-otago-museum-the-boundary-between-antarctic-science-and-seamanship/984F27C04AC780A39299394A0A6FEBC8",
+      "note": "The crew offered their temporary rudder to a museum. The paper explains how they steered with ropes."
+    },
+    {
+      "id": "tow",
+      "title": "Aurora’s final years",
+      "publisher": "Australian Antarctic Division, Home of the Blizzard",
+      "url": "https://mawsonshuts.antarctica.gov.au/the-voyages/postscript-auroras-final-years/",
+      "note": "The history describes the failure of the anchor cables, the long drift and the tow to dry dock."
+    },
+    {
+      "id": "south",
+      "title": "South, the story of Shackleton’s last expedition, 1914–1917",
+      "publisher": "Ernest Shackleton, via Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/5199/pg5199-images.html",
+      "note": "Chapters VIII–IX cover the boats. Chapters XI–XII give the accounts from the rescue ship and the camp.",
+      "transcript": "As a matter of fact, we saw the Yelcho before we heard any gun.",
+      "rights": "Public domain. Ernest Shackleton, South (1919), chapter XI, Frank Wild’s account of the rescue. Italics on the vessel name omitted."
+    },
+    {
+      "id": "rescue",
+      "title": "The Endurance expedition and the rescue",
+      "publisher": "Scott Polar Research Institute, University of Cambridge",
+      "url": "https://www.spri.cam.ac.uk/museum/exhibitions/endurance/essay.html",
+      "note": "The final attempts are distinguished by vessel, engine trouble, pack ice and Pardo’s command of Yelcho."
+    },
+    {
+      "id": "whaler",
+      "title": "Centenary of Shackleton’s Antarctic Rescue by the Chilean Navy",
+      "publisher": "Naval Historical Society of Australia",
+      "url": "https://navyhistory.au/centenary-of-shackletons-antarctic-rescue-by-the-chilean-navy",
+      "note": "The account gives the tonnage of Southern Sky and explains the diversion to the Falklands for fuel."
+    },
+    {
+      "id": "pardo",
+      "title": "Pardo and Shackleton, Parallel Lives, Shared Values",
+      "publisher": "UK Antarctic Heritage Trust, Antarctic Times",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7f5c46e5274a2e87db562c/Pardo_and_Shackleton_Article__UKAHT__Antarctic_Times.pdf",
+      "note": "The article describes Yelcho’s role on the third attempt as well as her construction and ordinary duties."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "1903",
+      "title": "Three camps in one winter",
+      "ships": [
+        "Antarctic",
+        "ARA Uruguay",
+        "Frithjof"
+      ],
+      "text": "The Swedish expedition sent three men ahead on foot. Then the ice crushed their ship. The men on foot built a stone hut, the shipwrecked crew built another, and the party they had come to collect waited in a third camp. Argentina sent a corvette to bring them home.",
+      "refs": [
+        "sweden",
+        "argentina",
+        "shelter"
+      ]
+    },
+    {
+      "when": "January–February 1904",
+      "title": "Leave the ship behind?",
+      "ships": [
+        "Morning",
+        "Terra Nova",
+        "Discovery"
+      ],
+      "text": "A year after her first attempt, Morning came back with Terra Nova. Between them they could carry everyone if Robert Scott had to leave Discovery. Explosions, work by the ships and storms finally broke up the ice. All three ships got away.",
+      "refs": [
+        "relief",
+        "discovery"
+      ]
+    },
+    {
+      "when": "March 1912",
+      "title": "A station floats away",
+      "ships": [
+        "Deutschland"
+      ],
+      "text": "Wilhelm Filchner’s party had built a winter station on an ice shelf. A spring tide broke off the piece that held it. The men abandoned the station and tried to get away by sea, only to spend nearly nine months drifting with the ice.",
+      "refs": [
+        "drift"
+      ]
+    },
+    {
+      "when": "January–November 1915",
+      "title": "Both ships adrift",
+      "ships": [
+        "Endurance",
+        "Aurora"
+      ],
+      "text": "Shackleton meant to cross Antarctica. In January the ice held Endurance fast before he could land. In May a storm tore Aurora from her moorings on the other side of the continent. By November Endurance had sunk and Aurora was still drifting.",
+      "refs": [
+        "hull",
+        "parties",
+        "tow"
+      ]
+    },
+    {
+      "when": "April–May 1916",
+      "title": "Two boats become a roof",
+      "ships": [
+        "Endurance"
+      ],
+      "text": "The 28 men from Endurance reached Elephant Island in James Caird, Dudley Docker and Stancomb Wills. Six sailed for South Georgia in James Caird, strengthened with a mast from Stancomb Wills. The 22 who stayed turned the other two boats upside down to roof their shelter.",
+      "refs": [
+        "south",
+        "hull"
+      ]
+    },
+    {
+      "when": "May 1916 – January 1917",
+      "title": "One more party waiting",
+      "ships": [
+        "Southern Sky",
+        "Instituto de Pesca No. 1",
+        "Emma",
+        "Yelcho",
+        "Aurora"
+      ],
+      "text": "Ice stopped two attempts to reach Elephant Island. A schooner with an unreliable engine failed too. In August Pardo brought the men off in Yelcho. Seven survivors of the Ross Sea shore party waited until January, when their own ship returned for them.",
+      "refs": [
+        "rescue",
+        "south",
+        "aurora"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Did the burning clothes guide Yelcho to the camp?",
+    "left": {
+      "label": "From the beach",
+      "text": "The men ashore had agreed to make smoke. Their flag had frozen solid. Alexander Macklin tied his jersey to the flagpole and Frank Wild set clothes alight. For a dreadful moment the men thought the ship was turning away.",
+      "refs": [
+        "south"
+      ]
+    },
+    "right": {
+      "label": "From the ship",
+      "text": "Shackleton wrote that Frank Worsley spotted the snow-covered camp at 11.40 am. He saw men running down to the beach. Wild later told him the coat he lit had flared up instead of making smoke, and Yelcho was already turning in.",
+      "refs": [
+        "south"
+      ]
+    },
+    "conclusion": "Both versions appear in Shackleton’s book. The shore chapter draws on diaries and later conversations. The signals could have confirmed the camp’s position, but the account from the ship credits Worsley with finding it. A timed entry in Yelcho’s log might settle the order."
+  },
+  "ships": [
+    {
+      "name": "Antarctic",
+      "area": "Weddell Sea",
+      "role": "A rendezvous missed",
+      "story": "Captain Carl Anton Larsen was trying to collect Otto Nordenskjöld’s party when the ice closed on his ship. The crew reached Paulet Island and wintered there. In November a party from the wreck reached Snow Hill on the very day the rescuers arrived.",
+      "question": "What did the first entries in the Snow Hill journal say about the two arrivals?",
+      "refs": [
+        "sweden",
+        "argentina",
+        "shelter"
+      ]
+    },
+    {
+      "name": "ARA Uruguay",
+      "area": "Weddell Sea",
+      "role": "A familiar silhouette",
+      "story": "The Argentine officer José María Sobral recognised the ship on which he had trained. After collecting the survivors, Uruguay ran into a storm so fierce that men had to cut away broken spars with axes.",
+      "question": "Which spars did the crew list as lost in the damage report?",
+      "refs": [
+        "argentina",
+        "sweden"
+      ]
+    },
+    {
+      "name": "Frithjof",
+      "area": "Weddell Sea",
+      "role": "A note at the station",
+      "story": "Sweden sent a relief expedition of its own. When the ship reached Snow Hill, someone had left word of the rescue. By then the party it had come to find was back in Buenos Aires.",
+      "question": "Whose handwriting appears on the notice Frithjof’s crew found at the station?",
+      "refs": [
+        "sweden"
+      ]
+    },
+    {
+      "name": "Morning",
+      "area": "Ross Sea",
+      "role": "A passenger named Shackleton",
+      "story": "The Norwegian whaler Morgenen acquired a new name for the expedition. In 1903 her crew could see the masts of Discovery across ten miles of ice. Morning carried an ailing Shackleton back to New Zealand.",
+      "question": "How did the surgeon describe Shackleton’s fitness for the return voyage?",
+      "refs": [
+        "relief"
+      ]
+    },
+    {
+      "name": "Terra Nova",
+      "area": "Ross Sea",
+      "role": "Berths for an evacuation",
+      "story": "Morning had too little space to take everyone off Discovery. The organisers bought another whaler and put Henry MacKay in command. The two relief ships sailed together from Hobart in December 1903.",
+      "question": "How many men was each captain instructed to take if Scott abandoned Discovery?",
+      "refs": [
+        "relief"
+      ]
+    },
+    {
+      "name": "Discovery",
+      "area": "Ross Sea",
+      "role": "Another year in harbour",
+      "story": "Scott’s ship stayed through a second winter after Morning’s crew failed to break a passage. In December 1903 about twenty miles of ice still lay between her and open water. By mid February she was free.",
+      "question": "What change in the ice did Discovery’s deck log record on the day she floated clear?",
+      "refs": [
+        "discovery",
+        "relief"
+      ]
+    },
+    {
+      "name": "Deutschland",
+      "area": "Weddell Sea",
+      "role": "A drifting observatory",
+      "story": "Ice carried Filchner’s ship west and north, sometimes more than ten nautical miles in a day. The scientists kept measuring the sea and weather throughout the drift. Their observations survived the loss of the winter station.",
+      "question": "Which daily observations show the fastest change in the drift?",
+      "refs": [
+        "drift"
+      ]
+    },
+    {
+      "name": "Endurance",
+      "area": "Weddell Sea",
+      "role": "A camp beside the ship",
+      "story": "Frank Worsley commanded the expedition ship in the Weddell Sea. By October 1915 the pressure had opened such serious leaks that the party made camp on the ice. The ship stayed afloat for weeks after they left her.",
+      "question": "When did the pump crews first record water rising faster than they could clear it?",
+      "refs": [
+        "parties",
+        "hull",
+        "south"
+      ],
+      "slug": "endurance-1915-96a01b407704"
+    },
+    {
+      "name": "Aurora",
+      "area": "Ross Sea",
+      "role": "A rudder for a museum",
+      "story": "The men steered their damaged ship with ropes on a makeshift rudder. After a tug helped them reach Port Chalmers they offered the rudder to the Otago Museum. The museum declined it.",
+      "question": "What did the museum’s correspondence say about accepting other objects from Aurora?",
+      "refs": [
+        "rudder",
+        "tow"
+      ]
+    },
+    {
+      "name": "Southern Sky",
+      "area": "South Shetlands",
+      "role": "Ten days of coal",
+      "story": "Shackleton’s first rescue ship was a steam whaler with little room for coal. He reckoned she could carry enough for ten days. With the ice ahead too thick to enter, he had to turn towards the Falklands for fuel.",
+      "question": "How many tons did the engineer report left when the whaler changed course?",
+      "refs": [
+        "south",
+        "whaler"
+      ]
+    },
+    {
+      "name": "Instituto de Pesca No. 1",
+      "area": "South Shetlands",
+      "role": "The island in sight",
+      "story": "Uruguay lent a trawler. On the third morning her crew saw the peaks of Elephant Island, but the propeller risked losing its blades in the pack. The engineer reported just three days of coal left.",
+      "question": "How did the June voyage’s daily coal consumption compare with the estimate made in port?",
+      "refs": [
+        "south",
+        "rescue"
+      ]
+    },
+    {
+      "name": "Emma",
+      "area": "South Shetlands",
+      "role": "A charter in three days",
+      "story": "In Punta Arenas supporters raised £1,500 in three days to charter and equip this oak schooner. Yelcho gave her a tow for part of the journey. Frozen spray thickened the ropes until the crew could scarcely handle the sails.",
+      "question": "Which repairs to the auxiliary engine appear in Worsley’s log of the third attempt?",
+      "refs": [
+        "south",
+        "pardo",
+        "rescue"
+      ]
+    },
+    {
+      "name": "Yelcho",
+      "area": "South Shetlands",
+      "role": "A promise about ice",
+      "story": "The Chilean tug had a steel hull but lacked the strength to break heavy ice. Shackleton promised the government he would keep her clear of it. A gale opened a way through and the men brought their expedition records aboard with them.",
+      "question": "Does the Chilean log time the lowering of the rescue boat or the arrival of the last passenger?",
+      "refs": [
+        "pardo",
+        "rescue",
+        "south"
+      ]
+    }
+  ]
+}

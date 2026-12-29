@@ -1,0 +1,398 @@
+{
+  "id": "goodwin",
+  "title": "A light goes missing",
+  "topic": "Goodwin Sands shipwrecks and rescues off Kent, 1703 to 1954",
+  "date": "November 1703 – November 1954",
+  "region": "Kent, England",
+  "intro": "For generations a gun from a lightship told the boatmen of Deal that a ship was on the sands. One November night the coastguard looked out and saw a gap in the lights. The lightship itself had gone adrift.",
+  "sources": [
+    {
+      "id": "air",
+      "title": "Rescue by American Helicopter",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://lifeboatmagazinearchive.rnli.org/volume/34/371/rescue-by-american-helicopter",
+      "note": "The Life-Boat, March 1955, issue 371, follows the calls to three stations and the two aircraft searches."
+    },
+    {
+      "id": "storm",
+      "title": "The Great Storm of 1703",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://rmg.co.uk/stories/maritime-history/library-archive/great-storm-1703",
+      "note": "The Caird Library reproduces Miles Norcliffe’s letter as printed by Daniel Defoe, then an Admiralty order concerning wages.",
+      "transcript": "These Ships fired their Guns all Night and Day long, poor Souls, for help, but the Storm being so fierce and raging, could have none to save them.",
+      "rights": "Public domain. From the Miles Norcliffe letter in Daniel Defoe’s The Storm, published in 1704. Transcribed as quoted by Royal Museums Greenwich, with the terminal ellipsis omitted."
+    },
+    {
+      "id": "deal",
+      "title": "Deal and the Great Storm of 1703",
+      "publisher": "Goodwin Sands Conservation Trust",
+      "url": "https://goodwinsands.org.uk/deal-and-the-great-storm-of-1703",
+      "note": "The account from shore describes a failed longboat launch and the rescue on the following morning."
+    },
+    {
+      "id": "castle",
+      "title": "Stirling Castle",
+      "publisher": "Historic England",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1000056",
+      "note": "The documentary history gives the crew strength and lists some of the survivors by occupation."
+    },
+    {
+      "id": "north",
+      "title": "Northumberland",
+      "publisher": "Historic England",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1000058",
+      "note": "The documentary history identifies the master and describes what passenger James Adams witnessed."
+    },
+    {
+      "id": "restoration",
+      "title": "Restoration",
+      "publisher": "Historic England",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1000057",
+      "note": "The history records the rebuild and the loss of the crew. The summary cautions that the wreck identification remains open."
+    },
+    {
+      "id": "heroes",
+      "title": "Heroes of the Goodwin Sands",
+      "publisher": "Thomas Stanley Treanor, 1904",
+      "url": "https://www.gutenberg.org/cache/epub/24685/pg24685-images.html",
+      "note": "The Deal chaplain draws on local accounts and his own experience. Chapters III, IV, VI, VII, VIII, X and XI follow seven rescues. His racial judgments about the crew of Ganges are his own."
+    },
+    {
+      "id": "leda",
+      "title": "Services of the life-boats, 28 December",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnliarchive.blob.core.windows.net/media/1099/0116.pdf",
+      "note": "Issue 116 describes three vessels in trouble when the lightship signalled. The wording overlaps Treanor’s later account."
+    },
+    {
+      "id": "gold",
+      "title": "The North Deal lifeboat and Golden Island",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnliarchive.blob.core.windows.net/media/1140/0148.pdf",
+      "note": "The Life-Boat, May 1888, pages 484–485, records seven people landed and the loss of the schooner."
+    },
+    {
+      "id": "twice",
+      "title": "Newsletter 69, the two Mahrattas",
+      "publisher": "Adkins History",
+      "url": "https://www.adkinshistory.com/newsletters/newsletter-69",
+      "note": "The authors compare two Brocklebank steamers and reproduce press accounts of the groundings and the rescue by motorboats."
+    },
+    {
+      "id": "pilot",
+      "title": "SS Mahratta 1939",
+      "publisher": "Goodwin Sands Conservation Trust",
+      "url": "https://goodwinsands.org.uk/ss-mahratta-1939",
+      "note": "The pilot’s connection to the steamer gives a second perspective on the difficulties of boarding in a crowded wartime anchorage."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "27–28 Nov 1703",
+      "title": "Guns through the storm",
+      "text": "The men at Deal could see four warships in distress. A longboat from Prince George could not reach them. By the following morning the only wreck still visible above the sea was Stirling Castle. Boats reached her with people still alive.",
+      "refs": [
+        "storm",
+        "deal",
+        "castle"
+      ],
+      "ships": [
+        "Mary",
+        "Northumberland",
+        "Restoration",
+        "Stirling Castle",
+        "Prince George"
+      ]
+    },
+    {
+      "when": "17 Dec 1872",
+      "title": "An old cork fender",
+      "text": "On Sorrento’s bridge, sailors and lifeboatmen waited together. Someone tied a light line to a cork fender and let it drift. It floated past the Kingsdown boat, then an eddy swung it back within reach of a boat hook. The heavier rope followed.",
+      "refs": [
+        "heroes"
+      ],
+      "ships": [
+        "Sorrento"
+      ]
+    },
+    {
+      "when": "1879–1886",
+      "title": "Signals in the dark",
+      "text": "A gun alerted Deal when Leda stranded. Blue lights guided the rescuers to Ganges. Salvors came back to Fredrik Carl a day after her rescue and one died. In 1886 the alarm came from someone spotting a man running on the sand.",
+      "refs": [
+        "leda",
+        "heroes"
+      ],
+      "ships": [
+        "Leda",
+        "Ganges",
+        "Fredrik Carl",
+        "Auguste Hermann Francke"
+      ]
+    },
+    {
+      "when": "1887–1889",
+      "title": "One cargo could go",
+      "text": "The weight of glass sand held Golden Island fast. All seven aboard got away. In December 1889 the men aboard Mandalay threw railway sleepers overboard until the weather stopped them. A tug eventually brought the ship out on a towline already partly cut through.",
+      "refs": [
+        "heroes",
+        "gold"
+      ],
+      "ships": [
+        "Golden Island",
+        "Mary Somerville",
+        "Mandalay"
+      ]
+    },
+    {
+      "when": "1909 and 1939",
+      "title": "The same name returns",
+      "text": "On two voyages from Calcutta, thirty years apart, a Brocklebank steamer named Mahratta ran onto the Goodwins. The second ship had gone to sea under the old name in 1917. When her hull split, the men in a motorboat alongside disappeared into a cloud of spray and steam.",
+      "refs": [
+        "twice",
+        "pilot"
+      ],
+      "ships": [
+        "Mahratta (1909)",
+        "Mahratta (1939)",
+        "Lady Haig"
+      ]
+    },
+    {
+      "when": "27–29 Nov 1954",
+      "title": "The empty patch of sea",
+      "text": "A coastguard at Deal missed the familiar light. The wind drowned out the signal to summon the Ramsgate crew, so a mechanic went round on his motorcycle. Daylight revealed the wreck. A helicopter found Murton among the twisted pipes, but the divers who followed could find nobody alive.",
+      "refs": [
+        "air"
+      ],
+      "ships": [
+        "South Goodwin lightship",
+        "Vestal"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "Mary",
+      "area": "Goodwin Sands",
+      "role": "The admiral next door",
+      "story": "Norcliffe placed Mary next to his own vessel and watched men crowd her mast. Rear Admiral Beaumont went down with her. James Adams, a passenger on a merchant ship, also saw Mary disappear.",
+      "question": "Which members of the admiral’s household appear in Mary’s final pay book?",
+      "refs": [
+        "storm",
+        "north"
+      ]
+    },
+    {
+      "name": "Northumberland",
+      "area": "Goodwin Sands",
+      "role": "Two estimates of loss",
+      "story": "James Greenway was master of a warship rebuilt at Chatham just a year earlier. Norcliffe guessed that about 500 died aboard her. Historic England gives 253.",
+      "question": "How many men had joined or left since Northumberland’s last muster?",
+      "refs": [
+        "north",
+        "storm"
+      ],
+      "slug": "northumberland-probably-1703-ba9763cbe191"
+    },
+    {
+      "name": "Restoration",
+      "area": "Goodwin Sands",
+      "role": "A recently rebuilt warship",
+      "story": "Built at Harwich in 1678, Restoration underwent a rebuild in 1702. Historic England records the deaths of all 386 aboard. The identification of physical remains is less certain.",
+      "question": "What changes to Restoration’s fittings appear in the 1702 dockyard accounts?",
+      "refs": [
+        "restoration"
+      ],
+      "slug": "restoration-possibly-1703-f49d8091ceed"
+    },
+    {
+      "name": "Stirling Castle",
+      "area": "Goodwin Sands",
+      "role": "A gun every half minute",
+      "story": "Even after losing her masts, the warship kept firing at half-minute intervals until she struck. Four marine captains were among those who lived. The Admiralty soon faced the problem of paying families whose relatives’ papers had gone down with their ships.",
+      "question": "Which of the four captains signed a return of surviving marines?",
+      "refs": [
+        "castle",
+        "storm"
+      ],
+      "slug": "stirling-castle-probably-1703-78725609cfff"
+    },
+    {
+      "name": "Prince George",
+      "area": "Goodwin Sands",
+      "role": "A boat turns back",
+      "story": "Prince George carried a longboat large enough to attempt a rescue. Even with a warship as a launching platform, the men could get nowhere near the ships on the sands.",
+      "question": "Who commanded the longboat according to the ship’s log?",
+      "refs": [
+        "deal"
+      ]
+    },
+    {
+      "name": "Sorrento",
+      "area": "Goodwin Sands",
+      "role": "Forty-six on the bridge",
+      "story": "The steamer carried barley from the Mediterranean for Lynn. Men from two lifeboats boarded to help lighten her. The Kingsdown boat eventually took off 46 people, including rescuers, before Sorrento broke in two.",
+      "question": "How does the Kingsdown service return divide the 46 between sailors and lifeboatmen?",
+      "refs": [
+        "heroes"
+      ],
+      "slug": "sorrento-1872-5fdf444680c1"
+    },
+    {
+      "name": "Leda",
+      "area": "Goodwin Sands",
+      "role": "A barque for Hamburg",
+      "story": "A gale caught this German barque with 17 aboard in December 1879. One of the men holding the lines for the transfer had himself tied to the lifeboat’s mast so that he could use both hands.",
+      "question": "What date did the German consul enter for the landing of Leda’s crew?",
+      "refs": [
+        "leda",
+        "heroes"
+      ],
+      "slug": "leda-1879-1ae207919ce4"
+    },
+    {
+      "name": "Ganges",
+      "area": "Goodwin Sands",
+      "role": "The sound of torn canvas",
+      "story": "Both anchor cables parted and trailed from the bows, preventing Ganges from turning. Four died when a boat capsized alongside. In the noise of sails whipping overhead, Deal men took off 17 and the Ramsgate boat took another 12.",
+      "question": "How does the crew agreement reconcile those numbers with Treanor’s figure of 35 aboard?",
+      "refs": [
+        "heroes"
+      ]
+    },
+    {
+      "name": "Fredrik Carl",
+      "area": "Goodwin Sands",
+      "role": "Dry sand at low tide",
+      "story": "The Ramsgate lifeboat took off the crew of this Danish schooner in October 1885. At low tide the next day she looked almost intact. Her oats attracted salvors and the return to the wreck cost a Deal boatman named Marsh his life.",
+      "question": "How did the inquest describe Marsh’s work aboard the schooner?",
+      "refs": [
+        "heroes"
+      ]
+    },
+    {
+      "name": "Auguste Hermann Francke",
+      "area": "Goodwin Sands",
+      "role": "Ice for San Sebastián",
+      "story": "The Norwegian brig was carrying ice to Spain in April 1886. Her captain survived alone. Rescuers had to cut off his gloves and boots because his hands and feet had swollen so badly.",
+      "question": "Which crew names did the Norwegian consul record when the captain landed?",
+      "refs": [
+        "heroes"
+      ]
+    },
+    {
+      "name": "Golden Island",
+      "area": "Goodwin Sands",
+      "role": "The captain comes last",
+      "story": "This three-masted Fleetwood schooner was taking glass sand from Antwerp to Liverpool. The captain’s thirteen-year-old son went first. He had to wait in the lifeboat until the very last transfer to see his father safely aboard.",
+      "question": "Does the Fleetwood crew list record the boy as an apprentice?",
+      "refs": [
+        "gold",
+        "heroes"
+      ],
+      "slug": "golden-island-1887-fa22711d2eb2"
+    },
+    {
+      "name": "Mary Somerville",
+      "area": "Goodwin Sands",
+      "role": "Out before first light",
+      "story": "The North Deal crew launched Mary Somerville around half past two on 15 May 1887. Signals came from the lightships and from the burning flares on Golden Island. The lifeboat landed everyone from the schooner.",
+      "question": "Which entries on the station’s expense sheet account for the cost of that launch?",
+      "refs": [
+        "gold"
+      ]
+    },
+    {
+      "name": "Mandalay",
+      "area": "Goodwin Sands",
+      "role": "A towline survives the axe",
+      "story": "Railway iron for the River Plate filled Mandalay on her voyage from Middlesbrough. Treanor dates her passage by the lightship to just after midnight on 13 December 1889. The catalog gives the previous day. Cambria towed her back to the Downs.",
+      "question": "What time does Cambria’s log give for making fast to Mandalay?",
+      "refs": [
+        "heroes"
+      ],
+      "slug": "mandalay-1889-af36b26b75bb"
+    },
+    {
+      "name": "Mahratta (1909)",
+      "area": "Goodwin Sands",
+      "role": "Tea, coffee and rubber",
+      "story": "A pilot boarded this Belfast-built steamer at Portland. Adkins History dates her grounding to early on Good Friday, 9 April, one day later than the catalog. The inquiry faulted the pilot, master and second mate.",
+      "question": "What time and date did the second mate give in the Board of Trade inquiry?",
+      "refs": [
+        "twice"
+      ],
+      "slug": "mahratta-1909-fa84faf7dcf5"
+    },
+    {
+      "name": "Mahratta (1939)",
+      "area": "Goodwin Sands",
+      "role": "A familiar deck",
+      "story": "Pilot Tod Carlton had served his apprenticeship aboard this Port Glasgow steamer. Searching for her in the blackout on 6 October, he found that she had already grounded. Tugs tried to pull her clear before the hull gave way.",
+      "question": "When did the pilot boat’s log first record contact with Captain Hill?",
+      "refs": [
+        "twice",
+        "pilot"
+      ],
+      "slug": "mahratta-ii-1939-3f72c832f832"
+    },
+    {
+      "name": "Lady Haig",
+      "area": "Goodwin Sands",
+      "role": "Alongside as the hull splits",
+      "story": "The Deal motorboat was standing by the second Mahratta when the steamer broke apart. The Liverpool Echo reported that baggage thrown aboard injured 77-year-old David Pritchard. It credited motorboats collectively with the rescue.",
+      "question": "Did the Deal boatmen record how many people Lady Haig herself landed?",
+      "refs": [
+        "twice"
+      ]
+    },
+    {
+      "name": "South Goodwin lightship",
+      "area": "Goodwin Sands",
+      "role": "The missing warning light",
+      "story": "Another lightship, East Goodwin, confirmed the drift by radio. Murton had reached the rail in bare feet, with a cardigan and overcoat over his pyjamas. He held on through the night until the airmen could reach him.",
+      "question": "What was the last message from South Goodwin in East Goodwin’s radio log?",
+      "refs": [
+        "air"
+      ],
+      "slug": "south-goodwin-lightship-1954-e034c89a844f"
+    },
+    {
+      "name": "Vestal",
+      "area": "Goodwin Sands",
+      "role": "Tools from the air",
+      "story": "After landing Murton, the helicopter came back carrying diving gear and cutting equipment. The airmen dropped it to a boat from the Trinity House vessel Vestal. Conditions kept the gear out of use until the next day.",
+      "question": "Which tools did Vestal’s log record transferring to the divers?",
+      "refs": [
+        "air"
+      ]
+    }
+  ],
+  "answer": {
+    "question": "Who survived the loss of the South Goodwin lightship in 1954?",
+    "text": "Ronald Murton, a 22-year-old bird observer, was the sole survivor. On 27 November a US Air Force helicopter lifted him from the wreck after a search plane had passed without seeing anyone. Seven men died.",
+    "refs": [
+      "air"
+    ]
+  },
+  "comparison": {
+    "title": "Did anyone get off Stirling Castle alive?",
+    "left": {
+      "label": "A witness in the anchorage",
+      "text": "Miles Norcliffe wrote that all aboard had drowned, putting the toll above 500. From his own ship he could see men climbing the masts of nearby Mary. His letter describes the signals and the failure of anyone to reach the wrecks.",
+      "refs": [
+        "storm"
+      ]
+    },
+    "right": {
+      "label": "The rescue from shore",
+      "text": "The Deal account puts the rescue on the next morning, when boats could finally launch. Historic England records 70 people saved out of 349 aboard Stirling Castle. They included the cook, chaplain and surgeon’s mate.",
+      "refs": [
+        "deal",
+        "castle"
+      ]
+    },
+    "conclusion": "Seventy survivors are recorded. Norcliffe could see a disaster unfolding, but he could hardly count everyone aboard from another deck. His letter does not say when he last saw Stirling Castle. A dated muster and the Navy’s wage payments could help put names to the people who came ashore."
+  }
+}

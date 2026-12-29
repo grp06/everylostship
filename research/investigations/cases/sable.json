@@ -1,0 +1,360 @@
+{
+  "id": "sable",
+  "title": "A roof on the sand",
+  "topic": "Sable Island shipwrecks and the origins of lifesaving in Nova Scotia, 1797 to 1898",
+  "date": "November 1797 – 1898",
+  "region": "Nova Scotia, Canada",
+  "intro": "Thomas Cunningham saw more than thirty men signalling from Sable Island. A storm drove his schooner away. By the time he could get word to the authorities, he and his own crew needed help.",
+  "sources": [
+    {
+      "id": "parks",
+      "title": "Sable Island Humane Establishment (1801–1958) National Historic Event",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/culture/designation/evenement-event/sable-island",
+      "note": "The designation history dates the first superintendent’s appointment and describes the government’s role in rescue and salvage."
+    },
+    {
+      "id": "map",
+      "title": "Joseph Darby’s map of the Isle of Sable",
+      "publisher": "Nova Scotia Archives",
+      "url": "https://archives.novascotia.ca/sable/archives/?ID=2438&Page=201526023&Transcript=1",
+      "note": "The notes and lettered wreck list survive in a public transcription that may contain copying errors.",
+      "transcript": "M Ship Princess Amelia lost with Duke of Kents furniture",
+      "rights": "Public domain. Joseph Darby’s nineteenth-century chart, Table of Reference, entry M. Spelling follows the Nova Scotia Archives transcription."
+    },
+    {
+      "id": "book",
+      "title": "Sable Island, Its History and Phenomena",
+      "publisher": "George Patterson, 1894",
+      "url": "https://electriccanadian.com/history/novascotia/sable_island.pdf",
+      "note": "Pages 12–16 examine the Duke of Kent story, page 21 lists ships and the appendix on page 48 describes later losses."
+    },
+    {
+      "id": "dig",
+      "title": "Excavating a shipwreck on Sable Island",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/pn-np/ns/sable/culture/archeologie-archaeology/epave-shipwreck",
+      "note": "The team describes the convoy of 1812 and weighs the evidence for naming a hull excavated in 2024 and 2025."
+    },
+    {
+      "id": "letter",
+      "title": "Stories from the Archives, Wreck of the A.S.H.",
+      "publisher": "Friends of Sable Island",
+      "url": "https://sableislandfriends.ca/stories-from-the-archives-wreck-of-the-a-s-h",
+      "note": "The superintendent’s report of 22 December 1884 survives here in an edited transcription with gaps."
+    },
+    {
+      "id": "cbc",
+      "title": "Sable Island, Shipwrecks at the graveyard of the Atlantic",
+      "publisher": "CBC News",
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/sable-island-shipwrecks-at-the-graveyard-of-the-atlantic-1.2755063",
+      "note": "The 1898 entry for Crofton Hall shows the Maritime Museum’s photograph and describes the line-throwing gun used for the rescue."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "9 Nov 1797 – 28 Jan 1798",
+      "title": "A note left on shore",
+      "text": "A hut and provisions from Princess Amelia kept the survivors alive. The master of Hero spotted them in December and left a written account at Cole Harbour around New Year. The government hired Black Snake to bring them back.",
+      "refs": [
+        "book"
+      ],
+      "ships": [
+        "Princess Amelia",
+        "Hero",
+        "Black Snake"
+      ]
+    },
+    {
+      "when": "1799–1804",
+      "title": "Help takes up residence",
+      "text": "Francis went down with everyone aboard. By the time Stark Odder came to grief, a superintendent was living on Sable Island. Parks Canada dates his appointment to 1801. Darby’s chart gives 1803 for the founding of the establishment.",
+      "refs": [
+        "parks",
+        "map",
+        "book"
+      ],
+      "ships": [
+        "Francis",
+        "Stark Odder"
+      ]
+    },
+    {
+      "when": "27 Sep 1812",
+      "title": "One ship carries the news",
+      "text": "A windstorm caught four vessels on their way from Bermuda to Newfoundland. Three went aground together. The fourth sailed for Halifax, and two relief ships reached the stranded crews a fortnight later.",
+      "refs": [
+        "dig"
+      ],
+      "ships": [
+        "HMS Barbadoes",
+        "Emeline",
+        "Swift"
+      ]
+    },
+    {
+      "when": "1822–1823",
+      "title": "Feeding hundreds of survivors",
+      "text": "Joseph Darby reckoned that 429 people escaped the surf from three ships in two years. His chart explains what stood between them and starvation. The island had a superintendent, four men and provisions brought out from Halifax.",
+      "refs": [
+        "map"
+      ],
+      "ships": [
+        "L’Africaine",
+        "Hope",
+        "Marshal Wellington"
+      ]
+    },
+    {
+      "when": "1879–1884",
+      "title": "The last crossing",
+      "text": "The lifeboat landed one load of passengers from State of Virginia and overturned with the next. People from Gondolier and Amsterdam drowned in the surf too. In December 1884 a French mate reached a lighthouse on foot in a blizzard.",
+      "refs": [
+        "book",
+        "letter"
+      ],
+      "ships": [
+        "State of Virginia",
+        "Gondolier",
+        "Yorkshire",
+        "Amsterdam",
+        "A.S.H."
+      ]
+    },
+    {
+      "when": "1892–1898",
+      "title": "Two ways off a wreck",
+      "text": "Six sailors from Henry got away in a longboat. The six who stayed aboard died. Six years later the lifesavers had a new way to reach Crofton Hall. A Lyle gun fired a light rope out to the wreck so the crew could haul across a heavier line for a breeches buoy.",
+      "refs": [
+        "book",
+        "cbc"
+      ],
+      "ships": [
+        "Henry",
+        "Crofton Hall"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "Princess Amelia",
+      "area": "Sable Island",
+      "role": "Canvas over the longboat",
+      "story": "Captain Wyatt’s brig from London wrecked on 9 November 1797. Passengers recovered baggage and food. Wyatt, Lieutenant Cochrane and four sailors made a deck of canvas over the longboat and escaped to the mainland.",
+      "question": "Which harbour first recorded the arrival of Wyatt’s longboat?",
+      "refs": [
+        "book"
+      ]
+    },
+    {
+      "name": "Hero",
+      "area": "Sable Island",
+      "role": "A lookout in trouble",
+      "story": "Thomas Cunningham sighted the stranded men on 4 December. His own schooner reached Cole Harbour so short of food that a local man named Mundy gave the crew his family’s winter provisions. Cunningham left his report behind when he put to sea again.",
+      "question": "Does the governor’s correspondence preserve Cunningham’s original memorandum?",
+      "refs": [
+        "book"
+      ]
+    },
+    {
+      "name": "Black Snake",
+      "area": "Sable Island",
+      "role": "Blankets from Halifax",
+      "story": "Residents gave clothing, food and blankets for Captain Thomas Parker to carry on the relief schooner. Black Snake sailed on 12 January 1798 and returned sixteen days later with the remaining passengers and crew. Some men stayed to help other vessels and salvage property.",
+      "question": "Who signed on to stay through the winter in Parker’s expedition accounts?",
+      "refs": [
+        "book"
+      ]
+    },
+    {
+      "name": "Francis",
+      "area": "Sable Island",
+      "role": "The missing household",
+      "story": "Patterson reports a valuation of £11,000 for the Duke of Kent’s shipment. His account includes two people who would have known that household well, the Duke’s coachman and gardener. Neither survived the wreck.",
+      "question": "Do the Duke’s payrolls name the coachman and gardener who sailed on Francis?",
+      "refs": [
+        "book"
+      ]
+    },
+    {
+      "name": "Stark Odder",
+      "area": "Sable Island",
+      "role": "Five out of seventy",
+      "story": "Patterson identifies Stark Odder as a ship of Copenhagen. Darby gives the scale of the 1804 loss in just a few words beside the letter R on his chart. Of seventy aboard, five men survived.",
+      "question": "Can a Danish crew roll identify the five men in the island’s returns?",
+      "refs": [
+        "book",
+        "map"
+      ],
+      "slug": "stark-odder-1804-4cffeb11f682"
+    },
+    {
+      "name": "HMS Barbadoes",
+      "area": "Sable Island",
+      "role": "The escort goes aground",
+      "story": "The Royal Navy frigate was responsible for three other vessels. Parks Canada places her grounding on 27 September 1812, a day earlier than the Nova Scotia record linked here. Small fragments of the frigate helped archaeologists connect a second hull to the convoy.",
+      "question": "What date did the officers give for the first impact in the loss inquiry?",
+      "refs": [
+        "dig"
+      ],
+      "slug": "barbadoes-1812-ec567804786a"
+    },
+    {
+      "name": "Emeline",
+      "area": "Sable Island",
+      "role": "A schooner in company",
+      "story": "Emeline was the schooner among the three vessels lost in the windstorm. Her crew shared the wait for help from Halifax. The description of her rig matters today because the buried hull under investigation shows evidence of only one mast.",
+      "question": "How many masts does Emeline’s registry certificate list?",
+      "refs": [
+        "dig"
+      ]
+    },
+    {
+      "name": "Swift",
+      "area": "Sable Island",
+      "role": "Two pieces of one hull",
+      "story": "Excavators made two visits a year apart before establishing that two great sections of timber belonged to one vessel. A single deck, one mast, old maps and what appears to be Bermuda cedar point to the sloop Swift. Parks Canada still treats the name as provisional.",
+      "question": "Will a wood identification report confirm the suspected Bermuda cedar?",
+      "refs": [
+        "dig"
+      ]
+    },
+    {
+      "name": "L’Africaine",
+      "area": "Sable Island",
+      "role": "A frigate on the chart",
+      "story": "Darby gives L’Africaine a separate entry as a frigate lost in 1822. In his note about feeding survivors he shortens the name and combines her people with those of two brigs lost the following year.",
+      "question": "How many survivors from the frigate appear in the superintendent’s 1822 provision accounts?",
+      "refs": [
+        "map"
+      ],
+      "slug": "l-africaine-1822-27a64fa35e16"
+    },
+    {
+      "name": "Hope",
+      "area": "Sable Island",
+      "role": "An uncertain rescue count",
+      "story": "The chart lists 160 aboard this brig in 1823. A plus sign appears in the public transcription of the number saved. Reading that figure as fifteen would give a misleading impression of certainty.",
+      "question": "What numeral appears on the original chart beside Hope in entry T?",
+      "refs": [
+        "map"
+      ],
+      "slug": "hope-1823-fe57676ee4dc"
+    },
+    {
+      "name": "Marshal Wellington",
+      "area": "Sable Island",
+      "role": "The third ship in Darby’s total",
+      "story": "Entry W dates the loss of this brig to 1823. Darby includes her survivors in his total of 429 but gives no separate figure alongside the name. An independent passenger list would help divide the total among the ships.",
+      "question": "How many people from Marshal Wellington were carried back to Halifax according to the transport returns?",
+      "refs": [
+        "map"
+      ]
+    },
+    {
+      "name": "State of Virginia",
+      "area": "Sable Island",
+      "role": "A second load of passengers",
+      "story": "The State Line steamer was bound from New York to Glasgow in July 1879. Patterson records nine deaths when the lifeboat capsized on its second trip with passengers. The first group had already landed safely.",
+      "question": "Did the inquiry distinguish passengers from boat crew among the nine who drowned?",
+      "refs": [
+        "book"
+      ],
+      "slug": "state-of-virginia-1879-cc7a74a1120e"
+    },
+    {
+      "name": "Gondolier",
+      "area": "Sable Island",
+      "role": "A ship’s boat in surf",
+      "story": "Captain Atkins had sailed from Holland for New York in this Prince Edward Island ship. On 3 June 1880 three men drowned trying to get ashore from Gondolier’s own boat.",
+      "question": "Which men did Atkins report missing from the boat in his protest?",
+      "refs": [
+        "book"
+      ],
+      "slug": "gondolier-1880-131ae90b9aff"
+    },
+    {
+      "name": "Yorkshire",
+      "area": "Sable Island",
+      "role": "A name far from home",
+      "story": "Despite the English county name, Patterson lists Yorkshire as a Norwegian barque. She was sailing from Barbados to Montreal under Captain Jacobson when two men were lost on 4 July 1882.",
+      "question": "What does Jacobson’s sea protest say about when the two men were lost?",
+      "refs": [
+        "book"
+      ],
+      "slug": "yorkshire-1882-3d5ef143f6e7"
+    },
+    {
+      "name": "Amsterdam",
+      "area": "Sable Island",
+      "role": "A landing in July",
+      "story": "The steamship carried passengers and crew from Rotterdam towards New York in July 1884. Patterson places three deaths in the breaking water as people tried to land in the steamer’s boats.",
+      "question": "Which boats did the station log record reaching the beach?",
+      "refs": [
+        "book"
+      ],
+      "slug": "amsterdam-1884-a3bc3f371e1d"
+    },
+    {
+      "name": "A.S.H.",
+      "area": "Sable Island",
+      "role": "A box of papers",
+      "story": "The French brigantine carried fish from St Pierre for Boston. Only the first mate survived, reaching the lighthouse with one foot bare. A box washed up with papers inside, and the superintendent packed the captain’s letters and four hundred francs on top.",
+      "question": "Does a receipt survive for the box described in the report of 22 December 1884?",
+      "refs": [
+        "book",
+        "letter"
+      ],
+      "slug": "a-s-h-1884-6bf57b2ec457"
+    },
+    {
+      "name": "Henry",
+      "area": "Sable Island",
+      "role": "A chance to refloat",
+      "story": "The Norwegian barque was sailing in ballast when she stranded in May 1892. Six sailors boarded a fishing schooner from their longboat. The captain hoped to save Henry, but she broke up the next morning with him, the mate, carpenter, cook and two boys still aboard.",
+      "question": "Which fishing schooner landed the six survivors according to the station journal?",
+      "refs": [
+        "book"
+      ],
+      "slug": "henry-1892-7edd3aaba274"
+    },
+    {
+      "name": "Crofton Hall",
+      "area": "Sable Island",
+      "role": "A visitor with a diary",
+      "story": "A photograph shows the iron barque on the sand with her back broken. Alexander Graham Bell visited with his family soon after the stranding and wrote about the wreck. Crofton Hall was the third wreck at which islanders used their new Lyle gun in a rescue.",
+      "question": "What did Bell record about the condition of the hull in his diary?",
+      "refs": [
+        "cbc"
+      ],
+      "slug": "crofton-hall-1898-ffa46cc6fb0e"
+    }
+  ],
+  "answer": {
+    "question": "Why did Nova Scotia set up a rescue station on Sable Island?",
+    "text": "People who survived a wreck could go hungry for weeks while word travelled to Halifax. After the losses of Princess Amelia and Francis, Lieutenant Governor John Wentworth sent keepers and livestock to the island. In 1801 James Rainstorpe Morris took charge of a permanent service that rescued people and recovered cargo.",
+    "refs": [
+      "parks",
+      "book",
+      "map"
+    ]
+  },
+  "comparison": {
+    "title": "Which ship carried the Duke of Kent’s furniture?",
+    "left": {
+      "label": "A name on a chart",
+      "text": "Darby’s map puts the furniture aboard Princess Amelia. The entry is short enough to fit on a single line and gives no year for the loss.",
+      "refs": [
+        "map"
+      ]
+    },
+    "right": {
+      "label": "Two voyages in print",
+      "text": "George Patterson dates the loss of Princess Amelia to 1797. He places the Duke’s furniture, silver plate and library on Francis, delayed by an embargo in England and lost in 1799.",
+      "refs": [
+        "book"
+      ]
+    },
+    "conclusion": "Patterson’s chronology gives the stronger case for Francis. Darby’s chart preserves a different tradition, without explaining where it came from. A shipping invoice for the Duke’s effects could settle which vessel took them aboard."
+  }
+}

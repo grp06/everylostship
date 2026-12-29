@@ -1,4 +1,4 @@
-import { collection, labels } from '../research/investigations/collection.js'
+import { collection, labels, themes } from '../research/investigations/collection.js'
 import plates from '../research/investigations/plates.json' with { type: 'json' }
 import register from '../research/investigations/document.json' with { type: 'json' }
 
@@ -28,6 +28,7 @@ for (const story of collection) {
   }
 }
 const art = (s) => base + 'plates/' + s.id + '.webp'
+const preview = (s) => base + 'previews/' + s.id + '.webp'
 const arrow =
   '<svg width="22" height="18" aria-hidden="true" viewBox="0 0 22 18"><path d="M1 9h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
 const field = (placeholder) =>
@@ -55,15 +56,24 @@ function shelf() {
       <div class="filters js">${field('Search a ship, place or year')}</div>
     </div>
     <p class="scope">The ${count} ships include rescuers and ships that survived. Each investigation compares accounts and links to the records behind them.</p>
+    <div class="themes js" role="group" aria-label="Filter investigations by theme">
+      <button type="button" aria-pressed="true" data-theme="">All ${collection.length}</button>
+      ${Object.entries(themes)
+        .map(
+          ([name, entries]) =>
+            `<button type="button" aria-pressed="false" data-theme="${entries.map((e) => e.id).join(' ')}">${esc(name)}</button>`,
+        )
+        .join('')}
+    </div>
     <p role="status" class="results" hidden></p>
     <div class="grid">${collection
       .map(
         (
           s,
           i,
-        ) => `<article class="card" data-names="${esc([s.topic, s.comparison.title, ...s.ships.map((v) => v.name + ' ' + v.area)].join('|'))}">
+        ) => `<article class="card" data-story="${s.id}" data-names="${esc([s.topic, s.answer.question, s.comparison.title, ...s.ships.map((v) => v.name + ' ' + v.area)].join('|'))}">
       <a class="entry" href="${pathFor(s)}">
-        <div class="frame"><img src="${art(s)}" alt="${esc(plates[s.id].alt)}" class="${s.id}" loading="lazy"><span>${num(i + 1)}</span></div>
+        <div class="frame"><img src="${preview(s)}" alt="${esc(plates[s.id].alt)}" class="${s.id}" loading="lazy"><span>${num(i + 1)}</span></div>
         <div class="meta">${esc(s.region)} · ${s.ships.length} ships</div>
         <h3>${esc(s.title)} ${arrow}</h3>
         <p>${esc(s.intro)}</p>
@@ -227,7 +237,7 @@ function sources(s) {
       .join('')}</ol>
     <div id="plate"><h3>Image &amp; chart</h3>
       <a href="${esc(plate.url)}" rel="noreferrer" target="_blank">${esc(plate.title)} ↗</a>
-      <p>${esc(plate.creator)}. ${esc(plate.rights)} ${esc(plate.caption)}</p>
+      <p>${esc(plate.creator)}. ${esc(plate.rights)} ${plate.license ? `<a href="${esc(plate.license)}" rel="license">License</a> ` : ''}${esc(plate.caption)}</p>
       <p>Charts show modern regional outlines simplified from <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a> 2.3.6 via <a href="https://pypi.org/project/basemap-data-hires/2.0.0/">Basemap</a> under <a href="/atlas/COPYING.LESSER">LGPL 3.0 or later</a>. Shorelines can change over time.</p>
     </div>
   </section>`
@@ -260,7 +270,7 @@ function story(s) {
   </article>
   <dialog aria-labelledby="reference-heading"><form method="dialog"><h2 id="reference-heading">Source</h2><button aria-label="Close" autofocus>×</button></form><div class="reading"></div><a class="all-notes" href="#sources">All sources ↓</a></dialog>
   <a class="continue" href="${pathFor(next)}"><div class="wrap">
-    <img loading="lazy" src="${art(next)}" alt=""><div><div class="eyebrow">Next investigation</div><h2>${esc(next.title)} ${arrow}</h2></div>
+    <img loading="lazy" src="${preview(next)}" alt=""><div><div class="eyebrow">Next investigation</div><h2>${esc(next.title)} ${arrow}</h2></div>
   </div></a>`
 }
 

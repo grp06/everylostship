@@ -1,0 +1,403 @@
+{
+  "id": "midway",
+  "title": "Three nights on a raft",
+  "topic": "The Battle of Midway in 1942 and the two Japanese cruisers",
+  "answer": {
+    "question": "Which Japanese heavy cruiser sank at Midway?",
+    "text": "American carrier planes sank Mikuma on 6 June 1942. The U.S. Pacific Fleet reported that her sister ship Mogami had sunk too. Japanese records trace the damaged Mogami back to Truk for repairs.",
+    "refs": [
+      "fleet",
+      "photos",
+      "monograph"
+    ]
+  },
+  "date": "4–19 June 1942",
+  "region": "Central Pacific",
+  "intro": "Kenichi Ishikawa watched his cruiser roll over. After three nights on a raft, he could tell his questioners which ship had gone down. Then they showed him photographs of a burning cruiser. He said it wasn’t his.",
+  "sources": [
+    {
+      "id": "interview",
+      "title": "Interrogation of Japanese prisoners taken after Midway",
+      "publisher": "U.S. Pacific Fleet, 21 June 1942",
+      "note": "Paragraphs 1, 3 and 5 separate the fireman’s memories from his interrogators’ reconstruction.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/rep/Midway/Midway-Interrogations.html",
+      "transcript": "Ishikawa saw the Mikuma turn over and sink. He did not know if the Mogami had been sunk or not.",
+      "rights": "U.S. federal government work, public domain in the United States. Paragraph 5 of the 21 June report, transcribed by HyperWar. This is the officer’s summary of Ishikawa’s testimony."
+    },
+    {
+      "id": "fleet",
+      "title": "Battle of Midway, Pacific Fleet action report",
+      "publisher": "Admiral Chester W. Nimitz, U.S. Navy",
+      "note": "Compare the submarine report in paragraphs 37–38 and the assessments in 55–61 with the evidence gathered after the battle.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/rep/Midway/Midway-CinCPac.html"
+    },
+    {
+      "id": "camera",
+      "title": "Task Force 16 action report",
+      "publisher": "Rear Admiral Raymond A. Spruance, U.S. Navy",
+      "note": "In his discussion of 6 June, Spruance distinguishes one sinking from one abandonment and describes questioning the camera pilots.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/rep/Midway/Midway-Carriers.html"
+    },
+    {
+      "id": "photos",
+      "title": "Sinking of the Japanese cruiser Mikuma, 6 June 1942",
+      "publisher": "U.S. Naval Historical Center",
+      "note": "The introduction identifies the damaged ship photographed from an Enterprise aircraft as Mikuma.",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/midway/mid-10a.htm"
+    },
+    {
+      "id": "monograph",
+      "title": "Japanese Monograph No. 93, Midway Operations",
+      "publisher": "Japanese postwar historical staff, translated by the Allied Translator and Interpreter Section",
+      "note": "The 8 June entry on page 81 describes Mogami in heavy weather. Later entries cover repairs at Truk. The preface cautions that some records were reconstructed.",
+      "url": "https://www.ibiblio.org/hyperwar/Japan/Monos/pdfs/JM-93_MidwayOperations,May-June42/JM-93.htm"
+    },
+    {
+      "id": "movement",
+      "title": "IJN Mogami, tabular record of movement",
+      "publisher": "Bob Hackett and Sander Kingsepp, Combined Fleet",
+      "note": "The entries from 4 June to 1 September follow the collision, air attacks, rescue work and conversion at Sasebo.",
+      "url": "https://www.combinedfleet.com/mogami_t.htm"
+    },
+    {
+      "id": "chronology",
+      "title": "The official chronology of the U.S. Navy in World War II, 1942",
+      "publisher": "Robert J. Cressman, Naval Historical Center",
+      "note": "See the Pacific entries for 4–7, 9 and 19 June. The timeline here follows American dates. Japanese accounts can place the same action a day later.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-Chron/USN-Chron-1942.html"
+    },
+    {
+      "id": "carrier",
+      "title": "USS Yorktown action report",
+      "publisher": "Commanding officer of USS Yorktown, U.S. Navy",
+      "note": "The account of returning on 6 June lists the work done before the submarine struck.",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/logs/CV/cv5-Midway.html"
+    },
+    {
+      "id": "salvage",
+      "title": "The Battle of Midway, End of the Yorktown",
+      "publisher": "Office of Naval Intelligence, U.S. Navy",
+      "note": "Pages 51–54 describe the tow and the destroyers. Footnote 61 qualifies the second cruiser loss.",
+      "url": "https://ibiblio.org/hyperwar/USN/USN-CN-Midway/USN-CN-Midway-13.html"
+    },
+    {
+      "id": "lifeboat",
+      "title": "Rescue of Japanese survivors of Hiryu and Mikuma",
+      "publisher": "U.S. Naval Historical Center",
+      "note": "Photographs show Trout’s return and the men aboard Ballard. The caption for Trout and the interrogation report spell Yoshida’s first name differently.",
+      "url": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/midway/mid-10l.htm"
+    }
+  ],
+  "comparison": {
+    "title": "Did the photographs show a second sinking?",
+    "left": {
+      "label": "The pilot’s identification",
+      "text": "One camera pilot persuaded Spruance that a ship thought to be a battleship was a cruiser of the Mogami class. The fleet report went further. Paragraph 61 named both Mogami and Mikuma as sunk.",
+      "refs": [
+        "camera",
+        "fleet"
+      ]
+    },
+    "right": {
+      "label": "The fireman’s objection",
+      "text": "The interviewers described photographs of a cruiser torn up amidships and aft. Ishikawa remembered Mikuma’s worst damage forward and near the bridge. He had seen Mogami burning but could say nothing about her fate.",
+      "refs": [
+        "interview",
+        "photos",
+        "monograph"
+      ]
+    },
+    "conclusion": "The Japanese account of the repairs settles Mogami’s fate. The Navy’s photo collection identifies the wreck in its close views as Mikuma. The interrogation report supplies no print numbers, so we still need the actual set shown to Ishikawa to understand his objection."
+  },
+  "timeline": [
+    {
+      "when": "4 Jun · Morning",
+      "title": "The fourth flight deck",
+      "text": "Dive bombers from Enterprise and Yorktown hit three Japanese carriers. From the submarine Nautilus, four columns of smoke appeared over the horizon. The crew closed on the nearest. One Japanese carrier still had a flight deck in action.",
+      "refs": [
+        "chronology",
+        "fleet"
+      ],
+      "ships": [
+        "USS Enterprise",
+        "USS Yorktown",
+        "Kaga",
+        "Akagi",
+        "Soryu",
+        "Hiryu",
+        "USS Nautilus"
+      ]
+    },
+    {
+      "when": "4 Jun · Afternoon",
+      "title": "An abandoned carrier",
+      "text": "Hiryu sent dive bombers against Yorktown. The Americans restored enough steam to get moving again, only for a second attack to stop them. The crew abandoned ship. Aircraft from Enterprise, including displaced Yorktown flyers, struck Hiryu.",
+      "refs": [
+        "chronology",
+        "carrier"
+      ],
+      "ships": [
+        "Hiryu",
+        "USS Yorktown",
+        "USS Enterprise"
+      ]
+    },
+    {
+      "when": "Night of 4–5 Jun",
+      "title": "Two turns in the dark",
+      "text": "Four Japanese cruisers had orders to bombard Midway. The order was cancelled. As they turned away from the submarine Tambor, two ships took different angles. Mogami drove her bow into Mikuma’s port side. Two destroyers stayed with the damaged pair.",
+      "refs": [
+        "movement",
+        "photos"
+      ],
+      "ships": [
+        "USS Tambor",
+        "Mogami",
+        "Mikuma"
+      ]
+    },
+    {
+      "when": "5–6 Jun",
+      "title": "A tow barely moves",
+      "text": "Vireo took Yorktown in tow. Men went back aboard, put out a stubborn fire and tipped a gun into the sea. Hammann supplied power for the pumps. A submarine fired four torpedoes at the two ships together. The destroyer sank in minutes.",
+      "refs": [
+        "salvage",
+        "carrier",
+        "chronology"
+      ],
+      "ships": [
+        "USS Vireo",
+        "USS Yorktown",
+        "USS Hammann",
+        "I-168"
+      ]
+    },
+    {
+      "when": "6–7 Jun",
+      "title": "Two cameras go up",
+      "text": "On 6 June, American aircraft attacked the damaged cruisers three times. Enterprise then launched two planes, one carrying a still camera and one a movie camera. Mikuma sank that evening. The next morning Yorktown rolled over too.",
+      "refs": [
+        "photos",
+        "camera",
+        "carrier"
+      ],
+      "ships": [
+        "USS Enterprise",
+        "USS Hornet",
+        "Mikuma",
+        "Mogami",
+        "USS Yorktown"
+      ]
+    },
+    {
+      "when": "9–19 Jun",
+      "title": "A raft and a boat",
+      "text": "Trout found two men from Mikuma among oil and debris on 9 June. A flying boat later spotted a small craft under sail. When Ballard reached it on the nineteenth, the men aboard turned out to be engineers from Hiryu, given up for dead two weeks before.",
+      "refs": [
+        "lifeboat",
+        "chronology",
+        "interview"
+      ],
+      "ships": [
+        "USS Trout",
+        "USS Ballard",
+        "Mikuma",
+        "Hiryu"
+      ]
+    }
+  ],
+  "ships": [
+    {
+      "name": "Mikuma",
+      "area": "Midway",
+      "role": "Three nights adrift",
+      "story": "Fireman Kenichi Ishikawa had joined Mikuma in April. Two months later he was adrift on a raft. Intelligence officers counted backwards from the day Trout picked him up to work out when the cruiser sank.",
+      "question": "When did the first rescue log record Ishikawa’s estimate of time adrift?",
+      "refs": [
+        "interview",
+        "lifeboat"
+      ]
+    },
+    {
+      "name": "Mogami",
+      "area": "Midway",
+      "role": "A bow crushed inwards",
+      "story": "Mogami’s crew threw her torpedoes overboard after the collision. Even after the air attacks she helped take men off Mikuma. At Sasebo, workers removed two after turrets to make room for aircraft.",
+      "question": "Which Sasebo yard drawings distinguish battle repairs from the conversion work?",
+      "refs": [
+        "movement",
+        "monograph"
+      ]
+    },
+    {
+      "name": "USS Trout",
+      "area": "Midway",
+      "role": "Two men in the oil",
+      "story": "Chief Radioman Yoshida came aboard with broken ribs. He went to hospital in Hawaii, leaving his companion to supply the account sent to Washington on 21 June. A photograph shows the submarine returning to Pearl Harbor.",
+      "question": "How did the hospital admission register spell Yoshida’s given name?",
+      "refs": [
+        "interview",
+        "lifeboat"
+      ],
+      "slug": "trout-1944-b1b9a0a3735c"
+    },
+    {
+      "name": "USS Ballard",
+      "area": "Midway",
+      "role": "A tender reaches the boat",
+      "story": "A patrol plane saw a small boat on 14 June. Five days later a second sighting brought this seaplane tender to the men. She picked up 35, one of whom died soon afterwards.",
+      "question": "Does the tender’s medical log identify the man who died after rescue?",
+      "refs": [
+        "lifeboat",
+        "chronology"
+      ]
+    },
+    {
+      "name": "Hiryu",
+      "area": "Midway",
+      "role": "Engineers below decks",
+      "story": "The last Japanese carrier to launch attacks had men trapped below when the crew left her. A group from the engine spaces reached the upper decks and found a boat. They spent two weeks trying to sail home.",
+      "question": "Which engineering watches appear together on the list of prisoners from Ballard?",
+      "refs": [
+        "lifeboat",
+        "chronology"
+      ]
+    },
+    {
+      "name": "Kaga",
+      "area": "Midway",
+      "role": "A torpedo that failed",
+      "story": "Enterprise dive bombers struck Kaga on the morning of 4 June. A later Navy chronology identifies her as the carrier attacked by Nautilus and says the submarine’s torpedoes failed to explode. The wartime report names a different ship.",
+      "question": "What features of the target did the submarine’s patrol report describe before officers assigned a name?",
+      "refs": [
+        "chronology",
+        "fleet"
+      ]
+    },
+    {
+      "name": "Soryu",
+      "area": "Midway",
+      "role": "A second name in smoke",
+      "story": "Yorktown’s dive bombers struck Soryu. The first Pacific Fleet account also credited Nautilus with three hits on her. The later chronology puts the submarine alongside a different carrier, Kaga.",
+      "question": "Which intelligence summary first revised the submarine’s target identification?",
+      "refs": [
+        "chronology",
+        "fleet"
+      ]
+    },
+    {
+      "name": "Akagi",
+      "area": "Midway",
+      "role": "A flagship left behind",
+      "story": "Vice Admiral Nagumo’s flagship survived the initial bombing long enough for Japanese destroyers to finish her the following day by the American calendar. The operational history records the order of events on Japanese dates.",
+      "question": "What time did each escort record leaving the flagship’s side?",
+      "refs": [
+        "chronology",
+        "monograph"
+      ]
+    },
+    {
+      "name": "USS Nautilus",
+      "area": "Midway",
+      "role": "Following the smoke",
+      "story": "Before the carrier attack, Nautilus had already endured a depth charge attack. After the ships disappeared, smoke gave her crew a new bearing. The later fleet report tried to reconstruct what they could see through the periscope.",
+      "question": "Does the patrol log separate the sound of explosions from visible torpedo hits?",
+      "refs": [
+        "fleet",
+        "chronology"
+      ]
+    },
+    {
+      "name": "USS Tambor",
+      "area": "Midway",
+      "role": "A submarine in sight",
+      "story": "The flagship of the Japanese cruiser formation spotted Tambor on the surface. A single turn signal started a sequence that left two cruisers struggling to keep pace. The American submarine had influenced the chase without needing a hit.",
+      "question": "In what order did Tambor’s watch record the cruisers changing course?",
+      "refs": [
+        "movement",
+        "photos"
+      ]
+    },
+    {
+      "name": "USS Enterprise",
+      "area": "Midway",
+      "role": "The stills and the film",
+      "story": "Enterprise took aircraft from another carrier into the strike against Hiryu. Two days later her photographers went out to document the damage to the cruisers. The still photographs went forward while the film awaited development.",
+      "question": "Can the photographic unit’s shot list tie the stills to frames in the movie?",
+      "refs": [
+        "camera",
+        "chronology"
+      ]
+    },
+    {
+      "name": "USS Hornet",
+      "area": "Midway",
+      "role": "The last strike returns",
+      "story": "Hornet’s planes opened the carrier attacks against the damaged pair on 6 June. They also made the last strike, leaving an impression of a cruiser beyond saving that made its way into the fleet report.",
+      "question": "Which pilot debriefings distinguish the two cruisers by damage to their bows?",
+      "refs": [
+        "fleet",
+        "movement"
+      ],
+      "slug": "hornet-1942-955b97103fb6"
+    },
+    {
+      "name": "USS Yorktown",
+      "area": "Midway",
+      "role": "A gun goes overboard",
+      "story": "Salvage crews dropped one heavy gun from the port side and nearly freed a second. They also flooded tanks on the other side to bring the carrier closer to level. After the submarine attack she stayed afloat until morning.",
+      "question": "Which compartment soundings show how much the list changed before the submarine attack?",
+      "refs": [
+        "carrier",
+        "salvage"
+      ],
+      "slug": "yorktown-1942-c5a9e5661eb7"
+    },
+    {
+      "name": "USS Hughes",
+      "area": "Midway",
+      "role": "Two men left behind",
+      "story": "Hughes kept watch after the other escorts sailed. In daylight her crew found two wounded men overlooked in the dark aboard Yorktown. They also rescued a fighter pilot in a rubber boat.",
+      "question": "Do the destroyer’s sick bay records name both men found aboard the carrier?",
+      "refs": [
+        "salvage"
+      ]
+    },
+    {
+      "name": "USS Vireo",
+      "area": "Midway",
+      "role": "An impossible tow",
+      "story": "The former minesweeper got Yorktown moving towards Pearl Harbor at about three knots. By the following day the tug could barely hold her on course. Later the carrier’s captain conducted a burial service aboard Vireo for three men from Hammann.",
+      "question": "What speeds did the tug’s engineers record during the first watch under tow?",
+      "refs": [
+        "salvage",
+        "carrier",
+        "chronology"
+      ]
+    },
+    {
+      "name": "USS Hammann",
+      "area": "Midway",
+      "role": "A destroyer tied fast",
+      "story": "Hammann tried to supply water and electricity while standing clear of the carrier. The hoses and cables needed a steadier platform. With the ships secured together, the destroyer’s captain had only moments to try to pull free when torpedoes appeared.",
+      "question": "When did the engine room acknowledge the order to go astern?",
+      "refs": [
+        "salvage",
+        "carrier"
+      ],
+      "slug": "hammann-1942-49830fbe438d"
+    },
+    {
+      "name": "I-168",
+      "area": "Midway",
+      "role": "Through the screen",
+      "story": "The Japanese submarine had shelled Midway without inflicting damage. Her next target was under tow. After hitting both ships she survived the destroyers’ prolonged hunt, though the Americans saw oil in the water.",
+      "question": "Does the submarine’s damage report explain the oil the escorts recorded?",
+      "refs": [
+        "photos",
+        "chronology",
+        "salvage"
+      ]
+    }
+  ]
+}

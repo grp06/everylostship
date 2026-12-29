@@ -1,0 +1,483 @@
+{
+  "id": "franklin",
+  "title": "A message in the margin",
+  "topic": "The lost Franklin expedition of 1845 and the search for Erebus and Terror",
+  "answer": {
+    "question": "When did the Franklin expedition abandon its ships?",
+    "text": "On 22 April 1848, 105 survivors left HMS Erebus and HMS Terror after a second winter trapped in the ice. Three days later Francis Crozier and James Fitzjames signed a report of the retreat in the margin of an earlier message.",
+    "refs": [
+      "note",
+      "search"
+    ]
+  },
+  "date": "1845–2016",
+  "region": "Canadian Arctic",
+  "intro": "The first searchers found a winter camp. Others found a message from a ship that needed rescuing itself. Fourteen years after Franklin sailed, a lieutenant opened a metal tube and read two reports on the same sheet of paper.",
+  "sources": [
+    {
+      "id": "note",
+      "title": "A very special piece of paper",
+      "publisher": "Canadian Museum of History",
+      "url": "https://www.historymuseum.ca/blog/a-very-special-piece-of-paper",
+      "note": "The transcript keeps the puzzling year in the opening message and the corrections in the margin.",
+      "transcript": "Sir John Franklin commanding the Expedition.\nAll well",
+      "rights": "Public domain. Victory Point Note, 28 May 1847, lines immediately above the account of the sledging party. Transcription from the Canadian Museum of History."
+    },
+    {
+      "id": "search",
+      "title": "Searching for Franklin",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/suivant-next",
+      "note": "Follow Hobson’s discovery, the deaths reported on the sheet and the plan for the march south."
+    },
+    {
+      "id": "oral",
+      "title": "Inuit traditional knowledge",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/inuit/qaujimajatuqangit",
+      "note": "John Rae recorded accounts of men travelling on foot and acquired objects from the expedition."
+    },
+    {
+      "id": "austin",
+      "title": "Sir Horatio Thomas Austin",
+      "publisher": "Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/bio/austin_horatio_thomas_9E.html",
+      "note": "The account of 1850–51 separates the first discoveries from the arrival of the flagship."
+    },
+    {
+      "id": "sizes",
+      "title": "Journal of a Voyage in Baffin’s Bay and Barrow Straits, 1850–51",
+      "publisher": "Peter C. Sutherland, via Internet Archive",
+      "url": "https://archive.org/details/journalavoyagei00suthgoog",
+      "note": "The introduction, pp. xx–xxi, describes Penny buying two vessels in Scotland and gives their tonnages."
+    },
+    {
+      "id": "penny",
+      "title": "William Penny fonds",
+      "publisher": "Library and Archives Canada",
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?IdNumber=103962&app=fonandcol",
+      "note": "The catalogue describes two field records. One names both whaling brigs and the other records provisions."
+    },
+    {
+      "id": "collinson",
+      "title": "Sir Richard Collinson",
+      "publisher": "Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/bio/collinson_richard_11E.html",
+      "note": "Compare the two captains’ choices in the Pacific and their arrival times in the ice."
+    },
+    {
+      "id": "belcher",
+      "title": "Sir Edward Belcher",
+      "publisher": "Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/bio/belcher_edward_10E.html",
+      "note": "Use this account for the division of the fleet. For the rescue sequence see the biography of Kellett and the Parks Canada account."
+    },
+    {
+      "id": "kellett",
+      "title": "Sir Henry Kellett",
+      "publisher": "Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/bio/kellett_henry_10E.html",
+      "note": "The biography describes the discovery of McClure’s record and Kellett’s objection to leaving the ships."
+    },
+    {
+      "id": "cache",
+      "title": "The history of HMS Investigator and McClure’s Cache",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/pn-np/nt/aulavik/investigator/hms-investigator",
+      "note": "The account follows the crew’s stores into the lives of Inuit families after the abandonment."
+    },
+    {
+      "id": "bread",
+      "title": "Wreck of Breadalbane National Historic Site of Canada",
+      "publisher": "Parks Canada",
+      "url": "https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=11250",
+      "note": "The site history records the voyage with Phoenix and the loss of the ship on the night of 20–21 August 1853."
+    },
+    {
+      "id": "store",
+      "title": "The Last of the Arctic Voyages",
+      "publisher": "Royal Collection Trust",
+      "url": "https://www.rct.uk/collection/1140967/the-last-of-the-arctic-voyages-being-a-narrative-of-the-expedition-in-h-m-s",
+      "note": "The catalogue entry for Belcher’s narrative identifies the five ships and the fate of North Star."
+    },
+    {
+      "id": "table",
+      "title": "The Type and Number of Expeditions in the Franklin Search, 1847–1859",
+      "publisher": "Arctic, Arctic Institute of North America",
+      "url": "https://pubs.aina.ucalgary.ca/arctic/Arctic55-1-57.pdf",
+      "note": "The table of supply voyages puts Phoenix alongside a different companion each year."
+    },
+    {
+      "id": "relief",
+      "title": "HMS North Star Crushes It in the Arctic and Saves the Searchers!",
+      "publisher": "The Searchers",
+      "url": "https://warsearcher.com/2024/07/20/hms-north-star-crushes-it-in-the-arctic-and-saves-the-searchers",
+      "note": "The entry for 26 August 1854 describes the encounter with Phoenix and Talbot."
+    },
+    {
+      "id": "whaler",
+      "title": "James Monroe Buddington",
+      "publisher": "Mystic Seaport Museum",
+      "url": "https://research.mysticseaport.org/new-london-whaling-masters/am0710",
+      "note": "The entry for George Henry compares whaling records and explains the change of master."
+    },
+    {
+      "id": "salvage",
+      "title": "The Salvage of the HMS Resolute",
+      "publisher": "New London County Historical Society",
+      "url": "https://www.nlchs.org/the-salvage-of-the-hms-resolute",
+      "note": "The two ships reached New London a week apart. Look for the number of men who worked on Resolute."
+    },
+    {
+      "id": "yacht",
+      "title": "The Voyage of the “Fox” in the Arctic Seas",
+      "publisher": "Royal Collection Trust",
+      "url": "https://www.rct.uk/collection/1024368/the-voyage-of-the-fox-in-the-arctic-seas-a-narrative-of-the-discovery-of-the-fate",
+      "note": "This catalogue entry explains who paid for the 1857 voyage and how the sledge party got the record."
+    },
+    {
+      "id": "report",
+      "title": "McClintock reports finding the Cairn and Bodies",
+      "publisher": "Great Unsolved Mysteries in Canadian History",
+      "url": "https://canadianmysteries.ca/sites/franklin/archive/text/McClintockFox_en.htm",
+      "note": "The 1860 publication reproduces the message before McClintock explains his correction to the year."
+    },
+    {
+      "id": "erebus",
+      "title": "Finding HMS Erebus",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/erebus",
+      "note": "Read the account of the two objects brought to the icebreaker and the change to the next morning’s survey."
+    },
+    {
+      "id": "terror",
+      "title": "Finding HMS Terror",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/terror",
+      "note": "The section on the breakthrough recounts Sammy Kogvik’s observation and the voyage of Martin Bergmann."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "1845–48",
+      "title": "Two winters in the ice",
+      "ships": [
+        "HMS Erebus",
+        "HMS Terror"
+      ],
+      "text": "Franklin’s crews spent their first winter at Beechey Island. By September 1846 ice held both ships fast again. In May 1847 a party left a cheerful report. When officers added to it in April 1848, Franklin and 23 others were dead.",
+      "refs": [
+        "note",
+        "report",
+        "search"
+      ]
+    },
+    {
+      "when": "August 1850",
+      "title": "The searchers split up",
+      "ships": [
+        "HMS Resolute",
+        "HMS Assistance",
+        "HMS Intrepid",
+        "HMS Enterprise"
+      ],
+      "text": "Ice kept Horatio Austin’s flagship outside Lancaster Sound. Erasmus Ommanney pressed on with two ships and found traces of Franklin’s camp on 23 August. Far to the west, Richard Collinson was trying to get through the pack from the Pacific.",
+      "refs": [
+        "austin",
+        "collinson"
+      ]
+    },
+    {
+      "when": "1852–53",
+      "title": "A different crew needs help",
+      "ships": [
+        "HMS Investigator",
+        "HMS Resolute",
+        "HMS Intrepid"
+      ],
+      "text": "A sledge party from Henry Kellett’s expedition found a message from Robert McClure. It told them where to look for Investigator. McClure’s hungry crew made it across the ice to Kellett’s ships, only to spend another winter trapped.",
+      "refs": [
+        "kellett",
+        "cache"
+      ]
+    },
+    {
+      "when": "August 1854",
+      "title": "Three ships for the journey home",
+      "ships": [
+        "HMS North Star",
+        "HMS Phoenix",
+        "HMS Talbot"
+      ],
+      "text": "Edward Belcher ordered four crews to leave their ships. North Star, the supply ship, faced the prospect of carrying the men home. As she was leaving Beechey Island two more vessels arrived to share the load.",
+      "refs": [
+        "store",
+        "relief",
+        "table",
+        "kellett"
+      ]
+    },
+    {
+      "when": "May 1859",
+      "title": "Two reports in one tube",
+      "ships": [
+        "Fox",
+        "HMS Terror",
+        "HMS Erebus"
+      ],
+      "text": "Inuit had already told John Rae of exhausted men heading south. Now Lieutenant William Hobson of the yacht Fox found the order of events in the officers’ own words. A report in the margin gave the number who had left the ships alive.",
+      "refs": [
+        "oral",
+        "search",
+        "note",
+        "yacht",
+        "report"
+      ]
+    },
+    {
+      "when": "September 2014 and 2016",
+      "title": "A fork and a memory",
+      "ships": [
+        "CCGS Sir Wilfrid Laurier",
+        "Martin Bergmann",
+        "HMS Erebus",
+        "HMS Terror"
+      ],
+      "text": "A helicopter pilot spotted what looked like a bicycle fork. It matched a fitting on plans of Erebus. Two years after searchers found that ship, Sammy Kogvik told a crewmate about wood he had seen sticking through the ice. Their detour led to Terror.",
+      "refs": [
+        "erebus",
+        "terror"
+      ]
+    }
+  ],
+  "comparison": {
+    "title": "Which winter did Franklin spend at Beechey Island?",
+    "left": {
+      "label": "The date on the form",
+      "text": "The report dated 28 May 1847 gives the Beechey winter as 1846–47. But it also says the ships spent a winter in the ice somewhere else. The two statements leave very little room in the calendar.",
+      "refs": [
+        "note"
+      ]
+    },
+    "right": {
+      "label": "The date in the margin",
+      "text": "The margin says the ships had been stuck since 12 September 1846. When Francis McClintock published the note he assigned the Beechey stay to 1845–46, the winter after Franklin sailed.",
+      "refs": [
+        "note",
+        "report",
+        "austin"
+      ]
+    },
+    "conclusion": "The sequence supports 1845–46. Keeping the original date visible lets us see how McClintock spotted the error. The later entry tells us when the crews walked away, but neither message tells us when the ships sank."
+  },
+  "ships": [
+    {
+      "name": "HMS Erebus",
+      "area": "Canadian Arctic",
+      "role": "An entry three years early",
+      "story": "The catalog puts Erebus in April 1845. The expedition’s own note still has Franklin in command in May 1847. In 2014 a fitting used to raise or lower a boat helped archaeologists find the wreck.",
+      "question": "Where did the April 1845 date enter the shipwreck list?",
+      "refs": [
+        "note",
+        "erebus"
+      ],
+      "slug": "erebus-1845-f059dfa0d9b5"
+    },
+    {
+      "name": "HMS Terror",
+      "area": "Canadian Arctic",
+      "role": "A room still in place",
+      "story": "Terror shares the catalog’s early date for Erebus. After the discovery in 2016 a camera revealed crew quarters, a mess hall and a room for storing food. The condition of the rooms alone cannot tell us who last used them.",
+      "question": "Which fittings in the camera survey match the Navy’s last plans for Terror?",
+      "refs": [
+        "terror",
+        "note"
+      ],
+      "slug": "terror-1845-37b6df8723a3"
+    },
+    {
+      "name": "HMS Enterprise",
+      "area": "Canadian Arctic",
+      "role": "A costly detour",
+      "story": "Richard Collinson sailed around the western end of the Aleutians to avoid the dangerous channels between islands. His second in command took a shorter route. Enterprise had to turn back and try again the following year.",
+      "question": "How many days did the two logs put between their arrivals in the ice?",
+      "refs": [
+        "collinson"
+      ]
+    },
+    {
+      "name": "HMS Investigator",
+      "area": "Canadian Arctic",
+      "role": "Stores outlive the expedition",
+      "story": "Robert McClure sailed ahead of Enterprise but eventually had to leave his ship. His crew put supplies ashore. Inuit families made use of the stores, and objects from the ship turned up across the western Arctic.",
+      "question": "Which entries in the crew’s inventory describe tools later recorded at Inuit sites?",
+      "refs": [
+        "collinson",
+        "cache",
+        "kellett"
+      ],
+      "slug": "investigator-1853-56f9bd815ab3"
+    },
+    {
+      "name": "HMS Lady Franklin",
+      "area": "Canadian Arctic",
+      "role": "A whaler’s search",
+      "story": "William Penny took two whaling brigs into the search. Peter Sutherland gives their sizes as 200 and 100 tons. A record he left in a cairn reported the discovery of Franklin’s winter quarters and placed his own ships on the west side of Wellington Channel.",
+      "question": "Which observations in Penny’s first field record came from his own crew?",
+      "refs": [
+        "penny",
+        "austin",
+        "sizes"
+      ]
+    },
+    {
+      "name": "HMS Sophia",
+      "area": "Canadian Arctic",
+      "role": "A spring spent on foot",
+      "story": "Sophia wintered near Austin’s squadron. By spring the search had spread well beyond the ships. Penny’s party took Wellington Channel while Austin’s crews covered ground to the west and south.",
+      "question": "Which of Sophia’s men appear on the spring sledge lists?",
+      "refs": [
+        "austin",
+        "penny"
+      ]
+    },
+    {
+      "name": "HMS Assistance",
+      "area": "Canadian Arctic",
+      "role": "The first traces",
+      "story": "In 1850 Ommanney reached the traces of Franklin’s camp five days before Austin joined him. Assistance sailed again under Belcher in 1852. This time the ice kept her.",
+      "question": "How did Ommanney describe the camp in his first dispatch to Austin?",
+      "refs": [
+        "austin",
+        "belcher",
+        "store"
+      ],
+      "slug": "assistance-1854-bfebb7f4c02f"
+    },
+    {
+      "name": "HMS Pioneer",
+      "area": "Canadian Arctic",
+      "role": "A pilot overruled",
+      "story": "Sherard Osborn commanded this screw steamer on two searches. In 1852 Pioneer accompanied Assistance north. Belcher’s biographer faults him for ignoring advice from experienced ice navigators including Osborn.",
+      "question": "How did Osborn record his advice in the steamer’s journal?",
+      "refs": [
+        "austin",
+        "belcher"
+      ]
+    },
+    {
+      "name": "HMS Intrepid",
+      "area": "Canadian Arctic",
+      "role": "Two ships change partners",
+      "story": "The little steamer went into Lancaster Sound with Assistance in 1850. Two years later she accompanied Resolute west. This put her crew in the division that had to accommodate the men of Investigator.",
+      "question": "How did the victualling returns divide McClure’s men between the two ships?",
+      "refs": [
+        "austin",
+        "belcher",
+        "kellett"
+      ]
+    },
+    {
+      "name": "HMS Resolute",
+      "area": "Canadian Arctic",
+      "role": "A ship sails again",
+      "story": "Kellett protested the order to leave his ships but obeyed it. In 1855 a whaling crew found Resolute adrift. Thirteen men put her in sailing order in less than a week.",
+      "question": "What repairs did the whalers record before they set sail for New London?",
+      "refs": [
+        "kellett",
+        "salvage"
+      ],
+      "slug": "resolute-1854-9d6982f517ab"
+    },
+    {
+      "name": "HMS North Star",
+      "area": "Canadian Arctic",
+      "role": "A depot that could sail",
+      "story": "Belcher left North Star at Beechey Island as a supply depot. Of his five ships she was the only one whose crew sailed her home. She carried men who had spent years trying to get back to that depot.",
+      "question": "Whose names did the purser add to North Star’s books in August 1854?",
+      "refs": [
+        "store",
+        "relief",
+        "kellett"
+      ]
+    },
+    {
+      "name": "Breadalbane",
+      "area": "Canadian Arctic",
+      "role": "Provisions in the pack",
+      "story": "Ten years after her launch on the Clyde, this merchant vessel sailed with Phoenix to resupply Belcher’s search. The ice broke through her hull during the night of 20–21 August 1853.",
+      "question": "How much cargo had the crews transferred before the hull gave way?",
+      "refs": [
+        "bread",
+        "table"
+      ]
+    },
+    {
+      "name": "HMS Phoenix",
+      "area": "Canadian Arctic",
+      "role": "A second supply run",
+      "story": "Phoenix made the supply voyage twice. The first time she lost her companion Breadalbane. The next year she arrived in time to carry some of the searchers back to Britain.",
+      "question": "Which survivors from the first voyage signed on again in 1854?",
+      "refs": [
+        "bread",
+        "table",
+        "relief"
+      ]
+    },
+    {
+      "name": "HMS Talbot",
+      "area": "Canadian Arctic",
+      "role": "Room for extra men",
+      "story": "Talbot joined Phoenix on the 1854 voyage under Edward Inglefield. The stores were bound for a squadron whose crews were already leaving. Space for passengers now mattered as much as provisions.",
+      "question": "Which of the abandoned ships supplied most of Talbot’s passengers?",
+      "refs": [
+        "table",
+        "relief"
+      ]
+    },
+    {
+      "name": "George Henry",
+      "area": "Canadian Arctic",
+      "role": "A mate becomes master",
+      "story": "Captain James Buddington took charge of the salvaged Resolute and left his mate John Quayle in command of the whaler. Quayle reached New London a week after his captain.",
+      "question": "Which men did Quayle keep aboard when Buddington divided the crew?",
+      "refs": [
+        "whaler",
+        "salvage"
+      ]
+    },
+    {
+      "name": "Fox",
+      "area": "Canadian Arctic",
+      "role": "A search by subscription",
+      "story": "Lady Franklin contributed heavily to the public subscription for McClintock’s yacht. His men travelled by sledge. While Hobson found the paper, McClintock recovered silverware and wooden objects at Inuit camps.",
+      "question": "Which pieces did McClintock identify by initials or marks in his field notes?",
+      "refs": [
+        "yacht",
+        "search",
+        "report"
+      ]
+    },
+    {
+      "name": "CCGS Sir Wilfrid Laurier",
+      "area": "Canadian Arctic",
+      "role": "A workshop on the icebreaker",
+      "story": "On the evening before the discovery of Erebus, archaeologist Douglas Stenton brought two objects to the search headquarters aboard this ship. One was the metal fitting and the other was a wooden plug for a deck opening.",
+      "question": "Which measurements of the fitting did the team compare with the ship plans?",
+      "refs": [
+        "erebus"
+      ]
+    },
+    {
+      "name": "Martin Bergmann",
+      "area": "Canadian Arctic",
+      "role": "One day aboard",
+      "story": "Sammy Kogvik had only just joined the research vessel when he told the crew what he had seen on a hunting trip years before. Others in Gjoa Haven had long spoken of a ship there. The sonar showed three masts.",
+      "question": "How does Kogvik’s account compare with earlier descriptions collected in Gjoa Haven?",
+      "refs": [
+        "terror",
+        "oral"
+      ]
+    }
+  ]
+}

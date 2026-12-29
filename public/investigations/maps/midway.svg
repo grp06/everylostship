@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 456">
+<defs>
+ <pattern id="paper" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f5edd9"/><path d="M-1 1l2 -2M0 5l5 -5M4 6l2 -2" stroke="#ae9a72" stroke-opacity=".34" stroke-width=".55"/></pattern>
+ <pattern id="sea" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#cadfe0"/><path d="M4 15q3 2 6 0t6 0m9 21q3 2 6 0t6 0" stroke="#729fa0" stroke-opacity=".38" fill="none" stroke-width=".65"/></pattern>
+ <pattern id="grid" width="80" height="76" patternUnits="userSpaceOnUse"><path d="M0 76V0H80" fill="none" stroke="#45667a" stroke-opacity=".4"/></pattern>
+ <path id="shore" d="M553 389 552 389 551 388 551 386 551 385 551 383 551 382 550 380 550 379 549 378 549 377 549 375 550 374 551 374 552 373 553 372 552 370 551 369 552 368 553 367 554 368 555 369 556 370 558 370 559 370 560 371 561 371 562 372 563 373 564 374 565 375 565 377 566 377 567 378 568 379 569 380 569 381 568 382 567 383 566 384 564 384 563 385 561 385 560 386 559 386 558 387 557 388 557 389 556 390 555 391 554 390ZM550 360 549 360 548 361 546 361 545 362 543 362 542 361 542 359 542 358 540 358 539 357 538 356 539 354 540 354 541 354 542 356 543 356 544 355 546 355 547 356 548 357 549 358 550 358ZM517 349 515 349 515 348 514 347 513 346 513 345 514 344 515 343 516 342 517 342 518 343 519 344 520 345 520 346 521 346 522 348 522 349 522 350 520 350 519 349 518 349 517 348ZM488 337 488 335 489 334 490 333 491 333 493 333 494 333 495 334 495 335 495 337 494 338 493 339 492 339 490 338 489 337 488 337ZM533 353 532 353 530 353 529 353 529 351 530 350 531 351 533 351 534 351 536 351 537 351 537 353 536 353 534 353ZM533 357 532 356 533 356 535 356 536 356 537 358 536 359 534 359 533 358ZM483 337 483 338 482 339 481 340 480 339 481 338 482 337ZM540 362 541 362 540 363 538 362 539 362Z" fill-rule="evenodd"/>
+</defs>
+<rect width="640" height="456" fill="url(#sea)"/>
+<g stroke-linejoin="round" fill="none"><use href="#shore" stroke="#94bcbd" stroke-width="12"/><use href="#shore" stroke="#e6f0eb" stroke-width="9"/><use href="#shore" stroke="#85a9ae" stroke-width="6"/><use href="#shore" stroke="#b4ccca" stroke-width="4"/><use href="#shore" fill="url(#paper)" stroke="#46646b" stroke-width="1.3"/></g>
+<rect width="640" height="456" fill="url(#grid)"/>
+</svg>
