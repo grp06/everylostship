@@ -2,8 +2,12 @@ const $ = (id) => document.getElementById(id)
 function menu(open) {
   $('menu').classList.toggle('open', open)
   $('toggle').setAttribute('aria-expanded', String(open))
+  if (open) $('menu').querySelector('a').focus({ preventScroll: true })
 }
 $('toggle').onclick = () => menu(!$('menu').classList.contains('open'))
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('header') && $('menu').classList.contains('open')) menu(false)
+})
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#toggle')) menu(false)
 })
@@ -13,6 +17,20 @@ document.addEventListener('keydown', (e) => {
     $('toggle').focus()
   }
 })
+// Use the same stories, titles and destinations as the illustrated shelf.
+const stories = document.querySelectorAll('.features a')
+const controls = document.querySelector('.turn')
+let current = 0
+function turn(step) {
+  current = (current + step + stories.length) % stories.length
+  const link = stories[current]
+  $('story').href = link.href
+  $('story').querySelector('span').textContent = link.querySelector('h3').textContent
+}
+controls.firstElementChild.onclick = () => turn(-1)
+controls.lastElementChild.onclick = () => turn(1)
+controls.hidden = false
+
 function openDetails() {
   if (!['#help', '#counts', '#privacy'].includes(location.hash)) return
   $('help').open = true

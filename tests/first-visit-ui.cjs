@@ -232,12 +232,16 @@ async function test() {
     assert(!(await desktop.content()).includes('private test clipping'))
     console.log('PASS featured desktop prefill, live progress, private receipt and rotation after a lead')
 
-    // A longer follow-up question still fits before scrolling on a short phone.
+    // The cover and the featured follow-up both work without JavaScript on a short phone.
     const basic = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } })
     await basic.goto(origin)
     await basic.evaluate(() => document.fonts.ready)
     const direct = basic.locator('.assist > a')
     assert.equal(await direct.getAttribute('href'), '/donate?target=ship/thistlemor-1909-9d812442a747/log')
+    assert(await basic.locator('header .help').evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
+    assert.equal(await basic.locator('#story').getAttribute('href'), '/investigations/gale')
+    assert.equal(await basic.locator('.turn').isVisible(), false)
+    await direct.scrollIntoViewIfNeeded()
     assert(await direct.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
     await basic.close()
 

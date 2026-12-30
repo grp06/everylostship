@@ -69,7 +69,7 @@ async function run() {
     assert((await original.text()).includes('Where was Malmi bound?'))
     assert(!requests.includes(base + '/api/donate/featured'))
     await p.waitForSelector('#feed a')
-    await p.evaluate(() => document.querySelector('#chart').decode())
+    await p.evaluate(() => document.querySelector('#seascape').decode())
     assert.equal(await p.locator('#feed a[href^="/wrecks/"]').count(), 3)
     const latest = p.locator('#feed > a').first()
     assert.equal(await latest.getAttribute('href'), '/wrecks/thistlemor-1909-9d812442a747#discoveries')
@@ -83,7 +83,29 @@ async function run() {
     const help = p.locator('.assist > a')
     assert.equal(new URL(await help.getAttribute('href'), base).searchParams.get('target'),
       'ship/malmi-1979-10ff53a41266/voyage')
-    assert(await help.evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
+    async function checkCover(page, variant) {
+      assert.equal(await page.getByRole('heading', { level: 1, name: 'Every Lost Ship' }).count(), 1)
+      assert((await page.locator('#seascape').evaluate((img) => img.currentSrc)).endsWith(variant))
+      const contribute = page.getByRole('link', { name: 'Contribute', exact: true })
+      assert.equal(await contribute.getAttribute('href'), '/donate')
+      for (const element of [contribute, page.locator('#story'), page.locator('.turn')]) {
+        assert(await element.evaluate((node) => {
+          const r = node.getBoundingClientRect()
+          return r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1
+        }))
+      }
+      const story = page.locator('#story')
+      assert.equal(await story.getAttribute('href'), '/investigations/gale')
+      await page.getByRole('button', { name: 'Previous story' }).click()
+      assert.match(await story.innerText(), /The search for Franklin/)
+      assert.equal(new URL(await story.getAttribute('href')).pathname, '/investigations/franklin')
+      await page.getByRole('button', { name: 'Next story' }).click()
+      assert.match(await story.innerText(), /One storm, fourteen ships/)
+      await page.getByRole('button', { name: 'Next story' }).click()
+      assert.match(await story.innerText(), /Who heard Titanic/)
+      assert.equal(new URL(await story.getAttribute('href')).pathname, '/investigations/titanic')
+    }
+    await checkCover(p, 'swell.webp')
     for (const a of await p
       .locator('.features a, .ask a, #feed a[href^="/"], #explore, header a, footer a[href^="/"]')
       .evaluateAll((list) => list.map((a) => a.href))) {
@@ -126,10 +148,13 @@ async function run() {
     const phone = await create(390, 844)
     await phone.goto(base)
     await shot(phone, 'Mobile')
-    assert(await phone.locator('.assist > a').evaluate((a) => a.getBoundingClientRect().bottom <= innerHeight))
+    await checkCover(phone, 'swell-portrait.webp')
     await phone.tap('#toggle')
-    assert.deepEqual(await phone.locator('nav a').allInnerTexts(), ['Map', 'Stories', 'Findings'])
-    await phone.tap('#toggle')
+    assert.deepEqual(await phone.locator('nav a').allInnerTexts(), ['Atlas', 'Stories', 'Research'])
+    assert(await phone.locator('nav a').first().evaluate((a) => document.activeElement === a))
+    await phone.keyboard.press('Escape')
+    assert.equal(await phone.getAttribute('#toggle', 'aria-expanded'), 'false')
+    assert(await phone.evaluate(() => document.activeElement.id === 'toggle'))
     await phone.fill('#term', 'Cocoa Beach')
     await phone.locator('#results a[href^="/atlas.html?"]').first().waitFor()
     await shot(phone, 'Mobile-search')
@@ -180,6 +205,7 @@ async function run() {
     await small.route('**/api/atlas/places?*', (route) => route.abort())
     await small.goto(base)
     await shot(small, 'Small')
+    await checkCover(small, 'swell-portrait.webp')
     await small.fill('#term', 'Malmi')
     await small.getByText(/Some results/).waitFor()
     await small.click('#results a[href*="malmi-1979-10ff"]')

@@ -24,10 +24,10 @@
     <meta property="og:url" content="https://everylostship.com/" />
     <meta property="og:image" content="https://everylostship.com/stories/atlas.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#fff7e2" />
+    <meta name="theme-color" content="#efe7db" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="/mark.svg" />
-    <link rel="preload" as="font" href="/atlas/f4.ttf" type="font/ttf" crossorigin />
+    <link rel="icon" href="/welcome/barque.svg" />
+    <link rel="preload" as="font" href="/fonts/InstrumentSans0.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/welcome/home.css" />
     <script src="/welcome/entry.js"></script>
     <script defer src="/welcome/count.js"></script>
@@ -39,6 +39,7 @@
         <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
       <symbol id="search" viewBox="0 0 24 24">
         <circle cx="10" cy="10" r="7" />
         <path d="m15 15 6 6" />
@@ -47,14 +48,14 @@
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap">
-        <a class="brand" href="/"><img src="/mark.svg" alt="" width="45" height="45" />Every Lost Ship</a>
+        <a class="brand" href="/"><img src="/welcome/barque.svg" alt="" width="100" height="70" />Every Lost Ship</a>
         <nav id="menu">
-          <a href="/atlas.html">Map</a>
+          <a href="/atlas.html">Atlas</a>
           <a href="/investigations/">Stories</a>
-          <a href="/community.html">Findings</a>
+          <a href="/community.html">Research</a>
         </nav>
         <div class="tools">
-          <a href="/donate" class="help">Help with research</a>
+          <a href="/donate" class="help">Contribute <svg aria-hidden="true"><use href="#out" /></svg></a>
           <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
             <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
@@ -62,39 +63,15 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero" aria-label="Explore the illustrated atlas">
-        <div class="water" aria-hidden="true">
-          <img id="chart" width="1450" height="845" src="/welcome/gulf.webp" fetchpriority="high" alt="" />
-          <svg class="route" viewBox="0 0 1160 676" fill="none">
-            <path
-              d="M497 415C430 468 308 467 309 533C310 595 407 582 416 533C426 478 327 484 267 521Q235 532 205 584"
-              stroke="#224956"
-              stroke-width="3.3"
-              stroke-dasharray="8 11"
-              stroke-linecap="round"
-            />
-            <path d="m181 570 44 41m-44-5 43-41" stroke="#af371c" stroke-width="8" stroke-linecap="round" />
-            <g stroke="#fff6cf" stroke-width="3" stroke-linecap="round">
-              <path d="M395 418Q465 414 528 386M425 428Q492 417 529 392M498 409l51-11" />
-              <path
-                d="M790 528q38 6 53-5 17 10 43 5m-140 18q20 7 41-4 19 11 33 4M340 214q22 4 37-5 16 9 36 5"
-              />
-            </g>
-            <g stroke="#27404a" fill="#fff8da" stroke-width="1.7">
-              <path id="gull" d="M346 141q17-16 32 0 10-20 36-12-25 0-34 20l-12 2 4-4q-11-13-26-6Z" />
-              <use href="#gull" transform="translate(124 70) scale(.68)" />
-              <use href="#gull" transform="translate(227 54) scale(.61)" />
-            </g>
-          </svg>
-          <img class="boat" alt="" width="300" height="300" src="/atlas/boat.webp" />
-        </div>
-        <div class="wrap copy">
-          <div class="kicker"><span></span>268,000+ historical records</div>
-          <h1>Explore the world’s <br /><em>shipwrecks.</em></h1>
-          <p>
-            Look up a ship or explore a stretch of coast. See what happened, read the original accounts and
-            help fill in the gaps.
-          </p>
+      <section class="hero" aria-label="Explore the archive">
+        <picture>
+          <source media="(max-aspect-ratio: 2/3)" srcset="/welcome/swell-portrait.webp" />
+          <source media="(max-aspect-ratio: 6/5)" srcset="/welcome/swell-tablet.webp" />
+          <img id="seascape" width="1585" height="992" src="/welcome/swell.webp" fetchpriority="high" alt="" />
+        </picture>
+        <div class="copy">
+          <h1><img src="/welcome/title.svg" alt="Every Lost Ship" width="652" height="308" /></h1>
+          <p>Search over 268,000 shipwreck records.</p>
           <form id="query" action="/wrecks" role="search">
             <div class="field">
               <svg aria-hidden="true"><use href="#search" /></svg>
@@ -104,18 +81,32 @@
                 maxlength="80"
                 id="term"
                 name="q"
-                placeholder="Town, ship or year"
-                aria-label="Search by town, ship or year"
+                placeholder="Ship, place or year"
+                aria-label="Search by ship, place or year"
                 aria-controls="results"
                 required
               />
-              <button>Search</button>
+              <button aria-label="Search"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
             </div>
             <div id="results" aria-live="polite"></div>
           </form>
           <a id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40">
-            <svg aria-hidden="true"><use href="#map" /></svg>Browse the map
+            <svg aria-hidden="true"><use href="#map" /></svg>Explore the atlas
+            <svg aria-hidden="true"><use href="#out" /></svg>
           </a>
+        </div>
+        <div class="archive" role="group" aria-label="Featured stories">
+          <div>
+            <span>From the archive</span>
+            <a href="/investigations/gale" id="story" aria-live="polite" aria-atomic="true">
+              <span>One storm, fourteen ships</span>
+              <svg aria-hidden="true"><use href="#out" /></svg>
+            </a>
+          </div>
+          <div class="turn" hidden>
+            <button aria-label="Previous story"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+            <button aria-label="Next story"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+          </div>
         </div>
       </section>
       <section class="wrap ask" aria-labelledby="mystery">
@@ -261,7 +252,7 @@
         </div>
       </details>
       <div class="wrap links">
-        <a class="brand" href="/"><img src="/mark.svg" alt="" width="34" height="34" />Every Lost Ship</a>
+        <a class="brand" href="/"><img src="/welcome/barque.svg" alt="" width="50" height="35" />Every Lost Ship</a>
         <a href="/atlas.html#logbook" class="log">My logbook</a>
         <a href="/wrecks">Ship catalog</a>
         <a href="/library">Research library</a>
