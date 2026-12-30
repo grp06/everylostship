@@ -1,0 +1,24 @@
+[
+  {
+    "place": "Cobh, Ireland",
+    "vessel": "Lusitania",
+    "year": 1915,
+    "title": "Who are the children in the photograph?",
+    "summary": "The library’s photograph shows four Lusitania survivors in Queenstown, now Cobh. It credits its Flickr contributors with identifying the Riley family. Could a passenger list verify the twins’ names?",
+    "url": "https://catalogue.nli.ie/Record/vtls000682050",
+    "publisher": "National Library of Ireland",
+    "evidence": "Research by our Flickr community identified these survivors",
+    "scope": "local"
+  },
+  {
+    "place": "Nantucket, Massachusetts",
+    "vessel": "RMS Republic",
+    "year": 1909,
+    "title": "How many ships answered the distress call?",
+    "summary": "RMS Republic collided with Florida in thick fog. Jack Binns sent the distress signal CQD. A Nantucket wireless station relayed his call. The institute counts how many ships responded.",
+    "url": "https://its.ntia.gov/this-month-in-its-history/january-1909",
+    "publisher": "Institute for Telecommunication Sciences",
+    "evidence": "wireless station and relayed to nearby vessels",
+    "scope": "region"
+  }
+]

@@ -497,26 +497,175 @@ const survey = (() => {
     if (tab === 'ships') yearPattern()
     publicLink(content, '/discover/area?' + new URLSearchParams(scope), 'Share area')
     if (tab === 'questions') return listResearch()
+    const coastal = area.discovery?.coastal
+    const report = area.records.find((r) => r.slug === coastal?.mapped?.slug)
+    const history = coastal && (coastal.readings.length || coastal.regional.length)
+    if (report) {
+      titleLine(content, 'Research question')
+      const q = button(content, '', () => record(report, overview), 'coastal-question')
+      add(q, 'span', coastal.mapped.question)
+      add(q, 'strong', 'Open ' + (report.name || 'report') + '  →')
+    }
+    if (!area.totalRecords) section(content, 'No mapped reports here')
+    if (coastal?.account) {
+      const r = coastal.account
+      const box = add(content, 'div', null, 'coastal')
+      titleLine(box, r.label + ' · ' + r.date)
+      const b = button(box, '', () => incidentRoom(r), 'coastal-question')
+      add(b, 'span', r.ship + ' · ' + r.place)
+      add(b, 'strong', 'Read the account  →')
+      para(box, r.summary)
+      muted(box, 'The circle includes the place named in this source. The incident may have been farther away.')
+    }
+    if (history) {
+      const box = add(content, 'div', null, 'coastal')
+      const first = coastal.readings[0] || coastal.regional[0]
+      const label = first.scope === 'local' ? 'Local history' : first.scope ? 'Regional history' : leadLabel(first)
+      titleLine(box, label + ' · ' + first.year)
+      const b = button(box, '', () => readingRoom(coastal), 'coastal-question')
+      add(b, 'span', first.title || first.name + ' · ' + first.area)
+      const count = coastal.readings.length + coastal.regional.length
+      add(b, 'strong', count > 1 ? 'Explore ' + count + ' sources  →' : 'Read the source  →')
+      if (!area.totalRecords) muted(content, 'These sources add context. They do not place a wreck in this circle.')
+    }
+    if (coastal?.navigation?.length) {
+      const box = add(content, 'div', null, 'coastal')
+      const [first, ...more] = coastal.navigation
+      titleLine(box, first.label + (first.year ? ' · ' + first.year : ''))
+      const b = button(box, '', () => navigationRoom(coastal.navigation), 'coastal-question')
+      add(b, 'span', first.name)
+      add(b, 'strong', more.length ? 'Explore ' + (more.length + 1) + ' maritime sources  →' : 'Check the source  →')
+      if (!history) muted(content, 'Maritime history for this area. These sources give no evidence of a wreck.')
+    }
     if (area.totalRecords) {
       muted(content, 'Locations are approximate. Tap a ship for sources.')
       reportList(content)
     } else {
-      section(content, 'No mapped reports here')
-      para(
-        content,
-        'This circle is still worth researching. Your agent can look for the first local account, or you can widen the search.',
-      )
-      if (radius < 250)
+      if (!history && !coastal?.account && !coastal?.navigation?.length && !coastal?.archive)
+        para(
+          content,
+          'Coverage is incomplete. Look for a local shipping notice or a port register to start a new investigation.',
+        )
+      if (coastal?.outside) {
+        const { name, year, href } = coastal.outside
+        titleLine(content, 'Outside this circle · ' + coastal.wider.radiusKm + ' km search')
+        const jump = add(content, 'a', 'Read the report on ' + name + (year ? ' · ' + year : '') + '  →')
+        jump.href = href
+        muted(content, 'This report appears only in the wider search. Chart squares give approximate locations.')
+      }
+      if (coastal?.archive) {
+        const { query, publisher, url, hint } = coastal.archive
+        titleLine(content, 'Try an archive search')
+        link(content, url, 'Search ' + publisher + ' ↗')
+        muted(content, '“' + query + '” · ' + hint)
+      }
+      const wider = coastal?.wider
+      if (wider) {
+        const { radiusKm, reports } = wider
+        const label = reports === 1 ? '1 report' : num(reports) + ' reports'
+        button(content, 'Search ' + radiusKm + ' km · ' + label, () => {
+          setRadius(radiusKm)
+          fit()
+        })
+      } else if (radius < 250 && !coastal)
         button(content, 'Try ' + Math.min(250, radius * 2) + ' km', () => {
           setRadius(radius * 2)
           fit()
         })
+    }
+    if (coastal?.otherTown) {
+      const { name, vessel, km, href } = coastal.otherTown
+      titleLine(content, 'Outside this circle')
+      const jump = add(content, 'a', 'Explore ' + name + '  →')
+      jump.href = href
+      muted(content, 'A reference to ' + vessel + ' is linked to ' + name + ', about ' + km + ' km from the center.')
+    }
+    const shared = [...area.questions, ...area.discovery.nearby].filter((q) => q.published)
+    if (shared.length) {
+      titleLine(content, 'Shared in this circle')
+      for (const q of shared.slice(0, 2)) questionRow(content, q)
+      if (shared.length > 2) button(content, 'All nearby investigations  →', () => el('questions').click())
     }
     const open = area.questions.find((q) => !q.published)
     if (open) {
       titleLine(content, 'Open question')
       questionRow(content, open)
     }
+  }
+  function leadLabel({ role }) {
+    if (role === 'departure') return 'Departure port'
+    if (role === 'destination') return 'Intended destination'
+    if (role === 'water') return 'Wider waters'
+    if (role === 'account') return 'Port reference'
+    return 'Regional catalog'
+  }
+  function navigationRoom(entries) {
+    const p = detail()
+    add(p, 'h2', 'Maritime history')
+    muted(p, 'These records describe the area. They do not establish a wreck or its location.')
+    for (const r of entries) {
+      const box = add(p, 'article', null, 'card')
+      titleLine(box, r.label + (r.year ? ' · ' + r.year : ''))
+      section(box, r.name)
+      para(box, r.summary)
+      para(box, r.question)
+      link(box, r.url, r.title + ' · ' + r.publisher + ' ↗')
+    }
+    const credits = add(p, 'a', 'Maritime sources and credits  →')
+    credits.href = '/data/README.txt'
+    primary('Research this area  →', () => launch())
+  }
+  function incidentRoom(r) {
+    const p = detail()
+    titleLine(p, r.label + ' · ' + r.date)
+    add(p, 'h2', r.ship)
+    section(p, r.place)
+    para(p, r.summary)
+    muted(p, 'This reference follows a named place. It gives no map position for the vessel.')
+    const box = add(p, 'article', null, 'card')
+    titleLine(box, r.publisher)
+    section(box, r.title)
+    para(box, r.locator)
+    link(box, r.url, 'Open the source ↗')
+    primary('Research this area  →', () => launch())
+  }
+  function readingRoom({ readings, regional }) {
+    const p = detail()
+    add(p, 'h2', 'Coastal history')
+    muted(p, 'These sources mention a port or the wider region. A rescue, departure or destination can connect a ship to a place far from the incident.')
+    for (const r of readings) {
+      const box = add(p, 'article', null, 'card')
+      titleLine(box, (r.scope === 'local' ? 'Local account' : 'Wider region') + ' · ' + r.place)
+      section(box, r.title)
+      para(box, r.vessel + ' · ' + r.year)
+      para(box, r.summary)
+      link(box, r.url, r.publisher + ' ↗')
+      if (r.href) link(box, location.origin + r.href, 'Compare the catalog entry ↗')
+    }
+    if (regional.length) {
+      section(p, 'From the wider catalog')
+      muted(p, 'These reports have no map squares. Check the place connection against the original account.')
+      for (const r of regional) {
+        const box = add(p, 'article', null, 'card')
+        titleLine(box, leadLabel(r) + ' · ' + r.area)
+        section(box, r.name + ' · ' + r.year)
+        para(box, r.basis)
+        if (r.notice && !r.notice.url) {
+          para(box, 'Library reference from the list. Check the vessel and port in this issue.')
+          para(box, r.notice.label)
+        } else if (r.notice) {
+          para(box, 'The list cites this issue. Check the vessel and port in the original. Library access may be needed.')
+          link(box, r.notice.url, r.notice.label + ' ↗')
+        } else if (r.loss) {
+          para(box, r.loss.detail)
+          link(box, r.loss.url, r.loss.label + ' ↗')
+        } else para(box, r.question)
+        link(box, r.url, r.publisher + ' ↗')
+        if (r.scan) link(box, r.scan, 'Inspect a possible match in Lloyd’s returns ↗')
+        link(box, location.origin + r.href, 'Check the catalog entry ↗')
+      }
+    }
+    primary('Research this area  →', () => launch())
   }
   function cellList(cells) {
     const p = detail()
@@ -590,6 +739,16 @@ const survey = (() => {
           p,
           'The shaded square is the source area. The ship’s precise location is unknown from this map.',
         )
+        const comparison = area?.discovery?.coastal?.mapped
+        if (comparison?.slug === r.slug && comparison.source) {
+          const source = comparison.source
+          const box = add(p, 'article', null, 'card')
+          titleLine(box, 'Compare the sources')
+          section(box, comparison.question)
+          para(box, source.summary)
+          link(box, source.url, source.publisher + ' ↗')
+          if (source.also) link(box, source.also, source.credit + ' ↗')
+        }
         for (const s of d.sources || []) {
           const box = add(p, 'div', null, 'card')
           titleLine(box, sourceNames[s.id] || s.id || 'Source')

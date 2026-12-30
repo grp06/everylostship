@@ -1,0 +1,151 @@
+[
+  {
+    "countries": [
+      "US"
+    ],
+    "publisher": "Georgia Historic Newspapers",
+    "url": "https://gahistoricnewspapers.galileo.usg.edu/search/pages/results/list/?andtext={query}",
+    "terms": "shipwreck",
+    "hint": "Look for a dated shipping dispatch. Scans may ask you to verify access. Check the article for the town’s role in the voyage."
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "publisher": "Canadiana newspapers",
+    "url": "https://www.canadiana.ca/search/?collection=news&q0={query}",
+    "terms": "shipwreck",
+    "hint": "Check the shipping columns. Try the historical port name and verify the province, date and vessel in the scan."
+  },
+  {
+    "countries": [
+      "BR"
+    ],
+    "publisher": "Jornal do Brasil, 1900–1909 · Biblioteca Nacional",
+    "url": "https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=030015_02&pesq={query}",
+    "terms": "naufrágio",
+    "hint": "Use Ocorrências to step through scanned pages. Check the issue date and look for a ship’s name in the shipping column."
+  },
+  {
+    "countries": [
+      "GB",
+      "IE"
+    ],
+    "publisher": "RNLI Lifeboat Magazine Archive",
+    "url": "https://lifeboatmagazinearchive.rnli.org/search-results?searchterm={query}&page=1",
+    "terms": "shipwreck",
+    "hint": "Look for the town in the rescue account. Use the date of the callout, which may precede the issue date."
+  },
+  {
+    "countries": [
+      "NL",
+      "FR"
+    ],
+    "publisher": "Delpher",
+    "url": "https://www.delpher.nl/nl/kranten/results?query={query}&coll=ddd",
+    "terms": "schipbreuk",
+    "hint": "Open the newspaper image and check whether the port is the ship’s home or the scene of the loss."
+  },
+  {
+    "countries": [
+      "NO"
+    ],
+    "publisher": "National Library of Norway",
+    "url": "https://www.nb.no/search?q={query}&mediatype=aviser&fromDate=18000101&toDate=19201231",
+    "terms": "skipsforlis",
+    "hint": "Open a newspaper marked Tilgang for alle. Check the dated column against the highlighted text."
+  },
+  {
+    "countries": [
+      "AT",
+      "DE",
+      "CH",
+      "BE",
+      "DK",
+      "SE",
+      "IS",
+      "PL",
+      "FI",
+      "GR",
+      "MT",
+      "ES",
+      "IT",
+      "HR",
+      "TR",
+      "SI",
+      "PT",
+      "EE",
+      "LT",
+      "LV",
+      "RO",
+      "BG",
+      "RU",
+      "UA",
+      "CY",
+      "ME",
+      "AL"
+    ],
+    "publisher": "Austrian National Library ANNO",
+    "url": "https://anno.onb.ac.at/anno-suche/simple?query={query}",
+    "terms": "Schiffbruch",
+    "hint": "Open a dated shipping report and check both words on the scan. Try an older German port name if the match is weak."
+  },
+  {
+    "countries": [
+      "NZ"
+    ],
+    "publisher": "National Museum of the Royal New Zealand Navy",
+    "url": "https://navymuseum.co.nz/?s={query}",
+    "terms": "sinking",
+    "hint": "Check whether the town names a port or a ship. Look for a dated account in the museum’s oral histories."
+  },
+  {
+    "countries": [
+      "AU",
+      "PG",
+      "ID",
+      "JP",
+      "SG",
+      "PH",
+      "MY",
+      "TW",
+      "IN",
+      "LK",
+      "TH",
+      "HK",
+      "KH",
+      "VN",
+      "MM",
+      "CN",
+      "KR",
+      "PK"
+    ],
+    "publisher": "Australian War Memorial",
+    "url": "https://www.awm.gov.au/advanced-search?query={query}",
+    "terms": "shipping",
+    "hint": "Look for a ship in the photograph or film results. Compare the caption date with a dated shipping notice."
+  },
+  {
+    "countries": [
+      "FJ",
+      "WS",
+      "VU",
+      "SB",
+      "TO",
+      "NC"
+    ],
+    "publisher": "Radio New Zealand",
+    "url": "https://www.rnz.co.nz/search/results?q={query}",
+    "terms": "shipwreck",
+    "hint": "Check the original broadcast date and distinguish a vessel’s home port from where the incident happened."
+  },
+  {
+    "countries": [
+      "*"
+    ],
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?search={query}&title=Special:MediaSearch&type=image",
+    "terms": "port",
+    "hint": "Try the historical port name or a local spelling. Check the date and credit on a harbor photograph or chart before using a ship’s name to search the catalog. Results can be unrelated."
+  }
+]

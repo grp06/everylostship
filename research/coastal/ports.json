@@ -1,0 +1,617 @@
+{
+  "Tampa Bay, Florida": {
+    "id": "gn-4171563",
+    "town": "St. Petersburg",
+    "country": "US"
+  },
+  "Florida Keys, USA": {
+    "id": "gn-4160812",
+    "town": "Key West",
+    "country": "US"
+  },
+  "Safety Harbor, Florida": {
+    "id": "gn-4170797",
+    "town": "Safety Harbor",
+    "country": "US"
+  },
+  "Cocoa Beach, Florida": {
+    "id": "gn-4151441",
+    "town": "Cocoa Beach",
+    "country": "US"
+  },
+  "Halifax, Nova Scotia": {
+    "id": "gn-6324729",
+    "town": "Halifax",
+    "country": "CA"
+  },
+  "Yarmouth, Nova Scotia": {
+    "id": "gn-6185217",
+    "town": "Yarmouth",
+    "country": "CA"
+  },
+  "St. John’s, Newfoundland": {
+    "id": "gn-6324733",
+    "town": "St. John's",
+    "country": "CA"
+  },
+  "Boston, Massachusetts": {
+    "id": "gn-4930956",
+    "town": "Boston",
+    "country": "US"
+  },
+  "Nantucket, Massachusetts": {
+    "id": "gn-4944903",
+    "town": "Nantucket",
+    "country": "US"
+  },
+  "New York City, USA": {
+    "id": "gn-5128581",
+    "town": "New York City",
+    "country": "US"
+  },
+  "San Francisco, California": {
+    "id": "gn-5391959",
+    "town": "San Francisco",
+    "country": "US"
+  },
+  "Seattle, Washington": {
+    "id": "gn-5809844",
+    "town": "Seattle",
+    "country": "US"
+  },
+  "Vancouver, Canada": {
+    "id": "gn-6173331",
+    "town": "Vancouver",
+    "country": "CA"
+  },
+  "San Diego, California": {
+    "id": "gn-5391811",
+    "town": "San Diego",
+    "country": "US"
+  },
+  "Astoria, Oregon": {
+    "id": "gn-5711847",
+    "town": "Astoria",
+    "country": "US"
+  },
+  "Anchorage, Alaska": {
+    "id": "gn-5879400",
+    "town": "Anchorage",
+    "country": "US"
+  },
+  "Honolulu, Hawaii": {
+    "id": "gn-5856195",
+    "town": "Honolulu",
+    "country": "US"
+  },
+  "Duluth, Minnesota": {
+    "id": "gn-5024719",
+    "town": "Duluth",
+    "country": "US"
+  },
+  "Milwaukee, Wisconsin": {
+    "id": "gn-5263045",
+    "town": "Milwaukee",
+    "country": "US"
+  },
+  "Kingston, Ontario": {
+    "id": "gn-5992500",
+    "town": "Kingston",
+    "country": "CA"
+  },
+  "Dover, England": {
+    "id": "gn-2651048",
+    "town": "Dover",
+    "country": "GB"
+  },
+  "Penzance, Cornwall": {
+    "id": "gn-2640377",
+    "town": "Penzance",
+    "country": "GB"
+  },
+  "Lerwick, Shetland": {
+    "id": "gn-2644605",
+    "town": "Lerwick",
+    "country": "GB"
+  },
+  "Cork, Ireland": {
+    "id": "gn-2965140",
+    "town": "Cork",
+    "country": "IE"
+  },
+  "Brest, France": {
+    "id": "gn-3030300",
+    "town": "Brest",
+    "country": "FR"
+  },
+  "Rotterdam, Netherlands": {
+    "id": "gn-2747891",
+    "town": "Rotterdam",
+    "country": "NL"
+  },
+  "Bergen, Norway": {
+    "id": "gn-3161732",
+    "town": "Bergen",
+    "country": "NO"
+  },
+  "Reykjavík, Iceland": {
+    "id": "gn-3413829",
+    "town": "Reykjavík",
+    "country": "IS"
+  },
+  "Gdańsk, Poland": {
+    "id": "gn-3099434",
+    "town": "Gdańsk",
+    "country": "PL"
+  },
+  "Helsinki, Finland": {
+    "id": "gn-658225",
+    "town": "Helsinki",
+    "country": "FI"
+  },
+  "Cyclades, Greece": {
+    "id": "gn-255721",
+    "town": "Páros",
+    "country": "GR"
+  },
+  "Piraeus, Greece": {
+    "id": "gn-255274",
+    "town": "Piraeus",
+    "country": "GR"
+  },
+  "Valletta, Malta": {
+    "id": "gn-2562305",
+    "town": "Valletta",
+    "country": "MT"
+  },
+  "Barcelona, Spain": {
+    "id": "gn-3128760",
+    "town": "Barcelona",
+    "country": "ES"
+  },
+  "Cádiz, Spain": {
+    "id": "gn-2520600",
+    "town": "Cadiz",
+    "country": "ES"
+  },
+  "Marseille, France": {
+    "id": "gn-2995469",
+    "town": "Marseille",
+    "country": "FR"
+  },
+  "Genoa, Italy": {
+    "id": "gn-3176219",
+    "town": "Genoa",
+    "country": "IT"
+  },
+  "Dubrovnik, Croatia": {
+    "id": "gn-3201047",
+    "town": "Dubrovnik",
+    "country": "HR"
+  },
+  "Istanbul, Türkiye": {
+    "id": "gn-745044",
+    "town": "Istanbul",
+    "country": "TR"
+  },
+  "Alexandria, Egypt": {
+    "id": "gn-361058",
+    "town": "Alexandria",
+    "country": "EG"
+  },
+  "Havana, Cuba": {
+    "id": "gn-3553478",
+    "town": "Havana",
+    "country": "CU"
+  },
+  "Nassau, Bahamas": {
+    "id": "gn-3571824",
+    "town": "Nassau",
+    "country": "BS"
+  },
+  "Cartagena, Colombia": {
+    "id": "gn-3687238",
+    "town": "Cartagena",
+    "country": "CO"
+  },
+  "Veracruz, Mexico": {
+    "id": "gn-3514783",
+    "town": "Veracruz",
+    "country": "MX"
+  },
+  "Colón, Panama": {
+    "id": "gn-3712076",
+    "town": "Colón",
+    "country": "PA"
+  },
+  "Recife, Brazil": {
+    "id": "gn-3390760",
+    "town": "Recife",
+    "country": "BR"
+  },
+  "Rio de Janeiro, Brazil": {
+    "id": "gn-3451190",
+    "town": "Rio de Janeiro",
+    "country": "BR"
+  },
+  "Montevideo, Uruguay": {
+    "id": "gn-3441575",
+    "town": "Montevideo",
+    "country": "UY"
+  },
+  "Valparaíso, Chile": {
+    "id": "gn-3868626",
+    "town": "Valparaíso",
+    "country": "CL"
+  },
+  "Ushuaia, Argentina": {
+    "id": "gn-3833367",
+    "town": "Ushuaia",
+    "country": "AR"
+  },
+  "Cape Town, South Africa": {
+    "id": "gn-3369157",
+    "town": "Cape Town",
+    "country": "ZA"
+  },
+  "Gqeberha, South Africa": {
+    "id": "gn-964420",
+    "town": "Gqeberha",
+    "country": "ZA"
+  },
+  "Durban, South Africa": {
+    "id": "gn-1007311",
+    "town": "Durban",
+    "country": "ZA"
+  },
+  "Maputo, Mozambique": {
+    "id": "gn-1040652",
+    "town": "Maputo",
+    "country": "MZ"
+  },
+  "Mombasa, Kenya": {
+    "id": "gn-186301",
+    "town": "Mombasa",
+    "country": "KE"
+  },
+  "Zanzibar, Tanzania": {
+    "id": "gn-148730",
+    "town": "Zanzibar",
+    "country": "TZ"
+  },
+  "Dakar, Senegal": {
+    "id": "gn-2253354",
+    "town": "Dakar",
+    "country": "SN"
+  },
+  "Accra, Ghana": {
+    "id": "gn-2306104",
+    "town": "Accra",
+    "country": "GH"
+  },
+  "Lagos, Nigeria": {
+    "id": "gn-2332459",
+    "town": "Lagos",
+    "country": "NG"
+  },
+  "Walvis Bay, Namibia": {
+    "id": "gn-3359638",
+    "town": "Walvis Bay",
+    "country": "NA"
+  },
+  "Muscat, Oman": {
+    "id": "gn-287286",
+    "town": "Muscat",
+    "country": "OM"
+  },
+  "Aden, Yemen": {
+    "id": "gn-415189",
+    "town": "Aden",
+    "country": "YE"
+  },
+  "Manama, Bahrain": {
+    "id": "gn-290340",
+    "town": "Manama",
+    "country": "BH"
+  },
+  "Karachi, Pakistan": {
+    "id": "gn-1174872",
+    "town": "Karachi",
+    "country": "PK"
+  },
+  "Mumbai, India": {
+    "id": "gn-1275339",
+    "town": "Mumbai",
+    "country": "IN"
+  },
+  "Kochi, India": {
+    "id": "gn-1273874",
+    "town": "Kochi",
+    "country": "IN"
+  },
+  "Colombo, Sri Lanka": {
+    "id": "gn-1248991",
+    "town": "Colombo",
+    "country": "LK"
+  },
+  "Chennai, India": {
+    "id": "gn-1264527",
+    "town": "Chennai",
+    "country": "IN"
+  },
+  "Chattogram, Bangladesh": {
+    "id": "gn-1205733",
+    "town": "Chattogram",
+    "country": "BD"
+  },
+  "Malé, Maldives": {
+    "id": "gn-1282027",
+    "town": "Male",
+    "country": "MV"
+  },
+  "Singapore": {
+    "id": "gn-1880252",
+    "town": "Singapore",
+    "country": "SG"
+  },
+  "Malacca, Malaysia": {
+    "id": "gn-1734759",
+    "town": "Malacca",
+    "country": "MY"
+  },
+  "George Town, Malaysia": {
+    "id": "gn-1735106",
+    "town": "George Town",
+    "country": "MY"
+  },
+  "Phuket, Thailand": {
+    "id": "gn-1151254",
+    "town": "Phuket",
+    "country": "TH"
+  },
+  "Jakarta, Indonesia": {
+    "id": "gn-1642911",
+    "town": "Jakarta",
+    "country": "ID"
+  },
+  "Makassar, Indonesia": {
+    "id": "gn-1622786",
+    "town": "Makassar",
+    "country": "ID"
+  },
+  "Manila, Philippines": {
+    "id": "gn-1701668",
+    "town": "Manila",
+    "country": "PH"
+  },
+  "Cebu City, Philippines": {
+    "id": "gn-1717512",
+    "town": "Cebu City",
+    "country": "PH"
+  },
+  "Da Nang, Vietnam": {
+    "id": "gn-1583992",
+    "town": "Da Nang",
+    "country": "VN"
+  },
+  "Yangon, Myanmar": {
+    "id": "gn-1298824",
+    "town": "Yangon",
+    "country": "MM"
+  },
+  "Hong Kong": {
+    "id": "gn-1819729",
+    "town": "Hong Kong",
+    "country": "HK"
+  },
+  "Shanghai, China": {
+    "id": "gn-1796236",
+    "town": "Shanghai",
+    "country": "CN"
+  },
+  "Qingdao, China": {
+    "id": "gn-1797929",
+    "town": "Qingdao",
+    "country": "CN"
+  },
+  "Dalian, China": {
+    "id": "gn-1814087",
+    "town": "Dalian",
+    "country": "CN"
+  },
+  "Keelung, Taiwan": {
+    "id": "gn-1678228",
+    "town": "Keelung",
+    "country": "TW"
+  },
+  "Busan, South Korea": {
+    "id": "gn-1838524",
+    "town": "Busan",
+    "country": "KR"
+  },
+  "Incheon, South Korea": {
+    "id": "gn-1843564",
+    "town": "Incheon",
+    "country": "KR"
+  },
+  "Yokohama, Japan": {
+    "id": "gn-1848354",
+    "town": "Yokohama",
+    "country": "JP"
+  },
+  "Nagasaki, Japan": {
+    "id": "gn-1856177",
+    "town": "Nagasaki",
+    "country": "JP"
+  },
+  "Hakodate, Japan": {
+    "id": "gn-2130188",
+    "town": "Hakodate",
+    "country": "JP"
+  },
+  "Sydney, Australia": {
+    "id": "gn-2147714",
+    "town": "Sydney",
+    "country": "AU"
+  },
+  "Fremantle, Australia": {
+    "id": "gn-2071223",
+    "town": "Fremantle",
+    "country": "AU"
+  },
+  "Hobart, Australia": {
+    "id": "gn-2163355",
+    "town": "Hobart",
+    "country": "AU"
+  },
+  "Darwin, Australia": {
+    "id": "gn-2073124",
+    "town": "Darwin",
+    "country": "AU"
+  },
+  "Auckland, New Zealand": {
+    "id": "gn-2193733",
+    "town": "Auckland",
+    "country": "NZ"
+  },
+  "Wellington, New Zealand": {
+    "id": "gn-2179537",
+    "town": "Wellington",
+    "country": "NZ"
+  },
+  "Suva, Fiji": {
+    "id": "gn-2198148",
+    "town": "Suva",
+    "country": "FJ"
+  },
+  "Port Moresby, Papua New Guinea": {
+    "id": "gn-2088122",
+    "town": "Port Moresby",
+    "country": "PG"
+  },
+  "Apia, Samoa": {
+    "id": "gn-4035413",
+    "town": "Apia",
+    "country": "WS"
+  },
+  "Port Vila, Vanuatu": {
+    "id": "gn-2135171",
+    "town": "Port-Vila",
+    "country": "VU"
+  },
+  "Cobh, Ireland": {
+    "id": "gn-2965260",
+    "town": "Cobh",
+    "country": "IE"
+  },
+  "San Lorenzo de Esmeraldas, EC": {
+    "id": "gn-3651694",
+    "town": "San Lorenzo de Esmeraldas",
+    "country": "EC"
+  },
+  "La Vela de Coro, VE": {
+    "id": "gn-3634965",
+    "town": "La Vela de Coro",
+    "country": "VE"
+  },
+  "Arica, CL": {
+    "id": "gn-3899361",
+    "town": "Arica",
+    "country": "CL"
+  },
+  "Sandakan, MY": {
+    "id": "gn-1734052",
+    "town": "Sandakan",
+    "country": "MY"
+  },
+  "Basuo, CN": {
+    "id": "gn-1816858",
+    "town": "Basuo",
+    "country": "CN"
+  },
+  "Qinhuangdao, CN": {
+    "id": "gn-1797595",
+    "town": "Qinhuangdao",
+    "country": "CN"
+  },
+  "Dalap-Uliga-Dorrit, MH": {
+    "id": "gn-8347657",
+    "town": "Dalap-Uliga-Dorrit",
+    "country": "MH"
+  },
+  "Naples, US": {
+    "id": "gn-4165565",
+    "town": "Naples",
+    "country": "US"
+  },
+  "Port Alberni, CA": {
+    "id": "gn-6111632",
+    "town": "Port Alberni",
+    "country": "CA"
+  },
+  "Laguna Beach, US": {
+    "id": "gn-5364275",
+    "town": "Laguna Beach",
+    "country": "US"
+  },
+  "Gold Coast, AU": {
+    "id": "gn-2165087",
+    "town": "Gold Coast",
+    "country": "AU"
+  },
+  "Madang, PG": {
+    "id": "gn-2091996",
+    "town": "Madang",
+    "country": "PG"
+  },
+  "Nelson, NZ": {
+    "id": "gn-2186280",
+    "town": "Nelson",
+    "country": "NZ"
+  },
+  "Maceió, BR": {
+    "id": "gn-3395981",
+    "town": "Maceió",
+    "country": "BR"
+  },
+  "Camboriú, BR": {
+    "id": "gn-3467968",
+    "town": "Camboriú",
+    "country": "BR"
+  },
+  "Sambava, MG": {
+    "id": "gn-1056899",
+    "town": "Sambava",
+    "country": "MG"
+  },
+  "Mananjary, MG": {
+    "id": "gn-1061335",
+    "town": "Mananjary",
+    "country": "MG"
+  },
+  "Hala'ib, EG": {
+    "id": "gn-374290",
+    "town": "Hala'ib",
+    "country": "EG"
+  },
+  "Beni Saf, DZ": {
+    "id": "gn-2504581",
+    "town": "Beni Saf",
+    "country": "DZ"
+  },
+  "Mtwara, TZ": {
+    "id": "gn-877747",
+    "town": "Mtwara",
+    "country": "TZ"
+  },
+  "Espargos, CV": {
+    "id": "gn-8521418",
+    "town": "Espargos",
+    "country": "CV"
+  },
+  "Kribi, CM": {
+    "id": "gn-2229761",
+    "town": "Kribi",
+    "country": "CM"
+  }
+}

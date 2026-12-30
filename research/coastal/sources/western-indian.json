@@ -1,0 +1,79 @@
+[
+  {
+    "place": "Sambava, MG",
+    "vessel": "Bemarivo passenger canoe",
+    "year": 2024,
+    "title": "Why did the crossing seem safe at first?",
+    "summary": "A passenger canoe capsized on the Bemarivo in the Sambava district. Survivors recalled calm water at the start and a strong current as the canoe approached its destination.",
+    "url": "https://www.lexpress.mg/2024/07/sambava-deux-morts-et-un-disparu-dans.html",
+    "publisher": "L’Express de Madagascar",
+    "evidence": "La traversée initiale semblait calme",
+    "scope": "region"
+  },
+  {
+    "place": "Mananjary, MG",
+    "vessel": "Imerina",
+    "year": 1932,
+    "title": "When did Imerina join the coastal service?",
+    "summary": "Imerina struck a reef at Manakara, south of Mananjary on Madagascar’s east coast. The shipping line had bought the vessel from a German company years earlier.",
+    "url": "https://www.lexpress.mg/2025/07/les-malheurs-des-messageries-maritimes.html",
+    "publisher": "L’Express de Madagascar",
+    "evidence": "Le 1er décembre 1932",
+    "scope": "region"
+  },
+  {
+    "place": "Hala'ib, EG",
+    "vessel": "Red Sea fishing boat",
+    "year": 2020,
+    "title": "What kept the fishermen from reporting they were safe?",
+    "summary": "Four fishermen survived a wreck in the Red Sea. They spent almost a week on an island near Shalateen, north of Hala’ib, with no phone signal to call for help.",
+    "url": "https://egyptianstreets.com/2020/01/14/4-egyptian-fishermen-rescued-after-being-lost-at-sea-for-a-week/",
+    "publisher": "Egyptian Streets",
+    "evidence": "stranded on a Red Sea island near Shalateen",
+    "scope": "region"
+  },
+  {
+    "place": "Beni Saf, DZ",
+    "vessel": "Fishing boat off Beni Saf",
+    "year": 2025,
+    "title": "Who answered the distress call from the fishing boat?",
+    "summary": "Rescuers brought six fishermen back to Beni Saf after a distress call. The newspaper records what the divers did before they could tow the boat.",
+    "url": "https://ouest-tribune.dz/ain-temouchent-six-pecheurs-sauves-suite-au-naufrage-de-leur-embarcation/",
+    "publisher": "Ouest Tribune",
+    "evidence": "secourus et évacués vers le port de Beni Saf",
+    "scope": "local"
+  },
+  {
+    "place": "Mtwara, TZ",
+    "vessel": "Msimbati fishing boats",
+    "year": 2004,
+    "title": "What did the fishermen see as the sea withdrew?",
+    "summary": "The 2004 tsunami cost the village of Msimbati, on the wider Mtwara coast, 15 boats. Five years later, local fishermen described the changes they saw in the water.",
+    "url": "https://reliefweb.int/report/united-republic-tanzania/after-tsunami-number-one-risk-reduction-and-seamanship-tanzanias",
+    "publisher": "International Federation of Red Cross and Red Crescent Societies",
+    "evidence": "At Msimbati, where 15 boats were lost in 2004",
+    "scope": "region"
+  },
+  {
+    "place": "Espargos, CV",
+    "vessel": "Nhô Padre Benjamim",
+    "year": 2025,
+    "title": "Which cargo was hardest to move after the sinking?",
+    "summary": "The freighter served Sal, home to Espargos. Its sinking off another island, São Nicolau, left shipping companies short of ways to move heavy equipment between islands.",
+    "url": "https://expressodasilhas.cv/pais/2025/04/19/afundamento-de-nho-padre-benjamim-causa-constrangimentos-em-varios-sectores/96621",
+    "publisher": "Expresso das Ilhas",
+    "evidence": "fazia a viagem entre o Sal e São Nicolau",
+    "scope": "region"
+  },
+  {
+    "place": "Kribi, CM",
+    "vessel": "Oron–Port Gentil passenger boat",
+    "year": 2006,
+    "title": "Why was it hard to count the passengers?",
+    "summary": "A wooden passenger boat sank off Kribi on its way from Nigeria to Gabon. The local Red Cross coordinator described how survivors’ accounts differed from the official passenger count.",
+    "url": "https://www.aljazeera.com/news/2006/3/23/127-feared-dead-as-african-ferry-sinks",
+    "publisher": "Reuters via Al Jazeera",
+    "evidence": "some survivors said twice that number were on board",
+    "scope": "local"
+  }
+]

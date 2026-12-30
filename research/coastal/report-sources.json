@@ -1,0 +1,23 @@
+{
+  "mary-jane-1863-cb80b2d71f92": {
+    "question": "What can we learn about Mary Jane’s cargo?",
+    "summary": "Mary Jane’s crew ran the schooner ashore near Clearwater. The U.S. Naval Institute says a prize crew brought what little they salvaged to Key West. Could an inventory from 1863 identify the cargo?",
+    "publisher": "U.S. Naval Institute",
+    "url": "https://www.usni.org/magazines/naval-history/2003/february/action-florida-coast",
+    "evidence": "What little was saved was taken by the prize crew"
+  },
+  "r-12-1943-6b33885ab545": {
+    "question": "What could the five survivors tell the inquiry?",
+    "summary": "R-12 sank on 12 June 1943. All five survivors had been on the bridge. The United States Navy Memorial summarizes the inquiry. Which details could the survivors have seen or heard?",
+    "publisher": "United States Navy Memorial",
+    "url": "https://navylog.navymemorial.org/r-12",
+    "evidence": "three enlisted men were the only survivors"
+  },
+  "arcadian-1918-66c28d498483": {
+    "question": "Which year do the records give for Arcadian’s loss?",
+    "summary": "The catalog lists 1918. Imperial War Museums gives 15 April 1917 and names the two ports on Arcadian’s voyage. Could a contemporary casualty list help establish whether both records describe the same ship?",
+    "publisher": "Imperial War Museums",
+    "url": "https://www.iwm.org.uk/collections/item/object/30018111",
+    "evidence": "whilst bound from Salonika to Alexandria"
+  }
+}

@@ -262,6 +262,31 @@ h3 {
   font: 20px Sans;
   color: #8e7855;
 }
+.coastal {
+  clear: both;
+  border-left: 3px solid #b94729;
+  padding: 1px 0 1px 13px;
+  margin: 16px 0;
+}
+#content .coastal .group {
+  margin: 0 0 5px;
+}
+.coastal-question {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 500 17px/1.35 Atlas, Georgia, serif;
+  color: var(--ink);
+}
+.coastal-question strong {
+  display: block;
+  margin-top: 6px;
+  font: 600 14px Sans;
+  color: var(--accent);
+}
+.coastal-question:hover strong {
+  text-decoration: underline;
+}
 .card {
   background: #f8e6bf88;
   padding: 15px;
