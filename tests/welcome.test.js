@@ -4,7 +4,6 @@ import assert from 'node:assert/strict'
 import { database } from './local.js'
 import worker from '../worker/index.js'
 import { investigations } from '../worker/questions.js'
-import { examples } from '../public/community/examples.js'
 
 const origin = 'https://everylostship.com'
 const report = readFileSync('worker/welcome-report.sql', 'utf8')
@@ -144,7 +143,7 @@ test('without a guest queue the map, guest link and checked finding remain avail
     assert(!html.includes('/donate?target='))
     assert(html.includes('href="/donate">Try a question with AI'))
     assert(html.includes('href="/atlas.html">Explore the map'))
-    assert.match(html, /Thistlemor · Resolved/)
+    assert.match(html, /The ninth survivor/)
   }
 })
 
@@ -156,19 +155,15 @@ test('a read limit preserves the homepage without touching the guest queue', asy
   assert.equal(query.mock.callCount(), 0)
   assert(!html.includes('/donate?target='))
   assert(html.includes('href="/donate">Try a question with AI'))
-  assert.match(html, /Thistlemor · Resolved/)
+  assert.match(html, /The ninth survivor/)
 })
 
-test('the homepage leads with the resolved rescue count and two archive findings before scripts run', async () => {
-  const feed = (await render()).split('<div id="feed">')[1].split('</div>')[0]
-  assert.equal(feed.match(/<a /g).length, 3)
-  assert.match(feed.trim(), /^<a id="latest" href="\/wrecks\/thistlemor-1909-9d812442a747#discoveries">/)
-  assert.match(feed, /Thistlemor · Resolved/)
-  assert.match(feed, /nine.*Clement Busher/)
-  const archive = examples.filter((item) => ['Revi', 'Yellowstone'].includes(item.name))
-  assert.equal(archive.length, 2)
-  for (const { href, title } of archive) {
-    assert(feed.includes('href="' + href + '"'))
-    assert(feed.includes(title))
-  }
+test('the homepage shows current archive counts and a sourced finding before scripts run', async () => {
+  const { records, mappedRecords } = JSON.parse(readFileSync('public/data/atlas/index.json'))
+  const html = await render()
+  for (const n of [records, mappedRecords]) assert(html.includes('<b>' + n.toLocaleString('en-US') + '</b>'))
+  assert(html.includes('href="/wrecks/thistlemor-1909-9d812442a747#discoveries"'))
+  assert(html.includes('Devon%20Newspapers%201909.pdf#page=3'))
+  assert(html.includes('/welcome/bideford.webp'))
+  assert.match(html, /nine[\s\S]*eight others, including Clement Busher/)
 })

@@ -37,13 +37,14 @@ let removeReport
 if (tabSecret()) {
   get('thanks').textContent = 'You helped investigate'
   get('thanks').hidden = false
-  summary.textContent = 'Save without a code'
+  summary.textContent = 'Save to my account'
   if (!document.querySelector('[data-impact], [data-answered]')) {
     const lead = outcome === 'lead'
-    document.querySelector('.result h2').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
-    document.querySelector('.result p').remove()
+    document.querySelector('.result h1').textContent = lead ? 'Your agent found a lead' : 'You helped narrow the search'
+    document.querySelector('.outcome').textContent = lead
+      ? 'Thank you for contributing a source. It needs review before we can confirm the finding.'
+      : 'Your search notes help the next researcher see where to look. Thank you for contributing.'
   }
-  document.querySelector('.controls a').textContent = 'Help another ship →'
   help.textContent = 'Sign in within seven days to save this receipt. You can also keep the private report. The public link stays anonymous.'
   get('manual-code').hidden = code.disabled = true
   useCode.hidden = false
@@ -134,10 +135,7 @@ function offerReport() {
   const panel = document.createElement('div')
   panel.id = 'private-report'
   panel.setAttribute('role', 'status')
-  document.querySelector('.receipt-date').append(toggle)
-  const section = document.querySelector('.result')
-  section.prepend(panel)
-  if (!section.hasAttribute('data-impact')) section.append(document.querySelector('.stub > .profile'))
+  document.querySelector('.result').append(toggle, panel)
   let version = 0
 
   function close() {

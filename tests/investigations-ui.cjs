@@ -44,10 +44,9 @@ async function run() {
       }
       const get = (s) => page.locator(s)
       await page.goto(base + '/')
-      if (width < 900) await get('#toggle').click()
-      const entrance = get('#menu a[href="/investigations/"]')
+      const entrance = get('footer a[href="/investigations/"]')
       assert(await entrance.isVisible())
-      assert((await entrance.boundingBox()).y < page.viewportSize().height)
+      assert.equal(await entrance.innerText(), 'Stories')
       await entrance.click()
       await page.waitForURL(base + '/investigations/')
       await page.locator('html.live').waitFor()

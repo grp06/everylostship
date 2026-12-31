@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="google-site-verification" content="lFoOBu18Uj3kcaIbZUtWVCVyWczHOf46NL71FLq7QOI" />
-    <title>Every Lost Ship · Explore the world’s shipwrecks</title>
+    <title>Every Lost Ship · Find forgotten shipwrecks with your AI agent</title>
     <meta
       name="description"
-      content="Search more than 268,000 shipwreck records by ship, town or year. Browse the map, compare historical accounts and help answer open questions."
+      content="Donate tokens from your AI plan to search historical records for shipwrecks missing from our map."
     />
     <link rel="canonical" href="https://everylostship.com/" />
     <link
@@ -16,201 +16,146 @@
       title="Every Lost Ship findings"
       href="/findings.atom"
     />
-    <meta property="og:title" content="Every Lost Ship · Explore the world’s shipwrecks" />
+    <meta property="og:title" content="Every Lost Ship · Find forgotten shipwrecks with your AI agent" />
     <meta
       property="og:description"
-      content="Look up a ship or explore a stretch of coast. See what happened, read the original accounts and help fill in the gaps."
+      content="Help uncover forgotten shipwrecks in public archives with your AI agent."
     />
     <meta property="og:url" content="https://everylostship.com/" />
     <meta property="og:image" content="https://everylostship.com/stories/atlas.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#efe7db" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="/welcome/barque.svg" />
+    <link rel="icon" href="/welcome/sail.svg" />
     <link rel="preload" as="font" href="/fonts/InstrumentSans0.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/Newsreader-Medium.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/donate/design.css" />
     <link rel="stylesheet" href="/welcome/home.css" />
     <script src="/welcome/entry.js"></script>
     <script defer src="/welcome/count.js"></script>
-    <script defer src="/welcome/home.js"></script>
+    <script defer src="/donate/menu.js"></script>
+    <script type="module" src="/welcome/home.js"></script>
   </head>
   <body>
-    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-      <symbol id="map" viewBox="0 0 24 24">
-        <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15" />
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
-      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
-      <symbol id="search" viewBox="0 0 24 24">
-        <circle cx="10" cy="10" r="7" />
-        <path d="m15 15 6 6" />
-      </symbol>
-    </svg>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap">
-        <a class="brand" href="/"><img src="/welcome/barque.svg" alt="" width="100" height="70" />Every Lost Ship</a>
+        <a class="brand" href="/"><img src="/welcome/sail.svg" alt="" width="38" height="33" />Every Lost Ship</a>
+        <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        </button>
         <nav id="menu">
+          <a href="#how">How it works</a>
+          <a href="/community.html">Findings</a>
           <a href="/atlas.html">Atlas</a>
-          <a href="/investigations/">Stories</a>
-          <a href="/community.html">Research</a>
+          <a href="/wrecks" id="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a>
         </nav>
-        <div class="tools">
-          <a href="/donate" class="help">Contribute <svg aria-hidden="true"><use href="#out" /></svg></a>
-          <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
-            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-          </button>
-        </div>
       </div>
     </header>
+    <dialog id="finder" aria-labelledby="find-title">
+      <button id="dismiss-search" aria-label="Close search">×</button>
+      <h2 id="find-title">Search the archive</h2>
+      <form id="query" action="/wrecks" role="search">
+        <div class="field">
+          <input type="search" autocomplete="off" maxlength="80" id="term" name="q" placeholder="Ship, place or year"
+            aria-label="Search by ship, place or year" aria-controls="results" required autofocus />
+          <button>Search</button>
+        </div>
+        <div id="results" aria-live="polite"></div>
+      </form>
+    </dialog>
     <main id="main">
-      <section class="hero" aria-label="Explore the archive">
-        <picture>
-          <source media="(max-aspect-ratio: 2/3)" srcset="/welcome/swell-portrait.webp" />
-          <source media="(max-aspect-ratio: 6/5)" srcset="/welcome/swell-tablet.webp" />
-          <img id="seascape" width="1585" height="992" src="/welcome/swell.webp" fetchpriority="high" alt="" />
-        </picture>
-        <div class="copy">
-          <h1><img src="/welcome/title.svg" alt="Every Lost Ship" width="652" height="308" /></h1>
-          <p>Search over 268,000 shipwreck records.</p>
-          <form id="query" action="/wrecks" role="search">
-            <div class="field">
-              <svg aria-hidden="true"><use href="#search" /></svg>
-              <input
-                type="search"
-                autocomplete="off"
-                maxlength="80"
-                id="term"
-                name="q"
-                placeholder="Ship, place or year"
-                aria-label="Search by ship, place or year"
-                aria-controls="results"
-                required
-              />
-              <button aria-label="Search"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+      <section class="wrap hero" aria-label="Contribute a search">
+        <div class="intro">
+          <h1>Let’s find every <em>lost ship.</em></h1>
+          <p>Donate your AI agent’s time to search old newspapers and shipping logs for wrecks missing from our map.</p>
+          <div class="stats" aria-label="Archive coverage">
+            <a href="/wrecks"><b>268,198</b>Catalog records</a>
+            <a id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40"><b>43,049</b>Mapped reports</a>
+          </div>
+        </div>
+        <section class="task" aria-labelledby="question">
+          <a id="chart" hidden>
+            <img alt="" width="600" height="200" />
+            <em></em>
+            <strong></strong>
+            <span class="scale">25 km radius</span>
+            <span class="expand" aria-hidden="true">↗</span>
+          </a>
+          <div class="inside">
+            <div class="topline">
+              <span class="eyebrow" id="region">Coastal search</span>
+              <button id="another" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q2 0 4-3m6-7q1-2 4-2h3m-4-4 4 4-4 4"/></svg>
+                Another question
+              </button>
             </div>
-            <div id="results" aria-live="polite"></div>
-          </form>
-          <a id="explore" href="/atlas.html?lat=27.69&amp;lon=-82.92&amp;radiusKm=40">
-            <svg aria-hidden="true"><use href="#map" /></svg>Explore the atlas
-            <svg aria-hidden="true"><use href="#out" /></svg>
-          </a>
-        </div>
-        <div class="archive" role="group" aria-label="Featured stories">
-          <div>
-            <span>From the archive</span>
-            <a href="/investigations/gale" id="story" aria-live="polite" aria-atomic="true">
-              <span>One storm, fourteen ships</span>
-              <svg aria-hidden="true"><use href="#out" /></svg>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="question">Which wrecks are missing from our map?</h2>
+              <p id="context">Search the archives for an account that names the ship, the date and the stretch of coast.</p>
+            </div>
+            <a id="fallback" href="/donate">Choose a research task →</a>
+            <div id="actions" hidden></div>
+            <div id="progress" hidden></div>
+          </div>
+        </section>
+      </section>
+      <section class="discovery" aria-labelledby="finding">
+        <div class="wrap evidence">
+          <figure>
+            <a href="https://www.kirkoid.com/thistlemor/Devon%20Newspapers%201909.pdf#page=3" rel="noreferrer" target="_blank">
+              <img src="/welcome/bideford.webp" alt="Bideford Bay Wreck. Open the original Devon newspaper clipping, page 3 (PDF)" width="1040" height="693" />
             </a>
+            <figcaption>Devon newspapers, December 1909 · <a href="https://www.kirkoid.com/thistlemor/Devon%20Newspapers%201909.pdf#page=3" target="_blank" rel="noreferrer">View source ↗</a></figcaption>
+          </figure>
+          <div id="latest">
+            <p class="eyebrow">A community finding</p>
+            <h2 id="finding">The ninth survivor</h2>
+            <p>The UK Hydrographic Office says <i>Arndale</i> rescued eight people from <i>Thistlemor</i>. The official inquiry names nine.</p>
+            <p>A volunteer matched the inquiry to a local newspaper. It lists the chief engineer and eight others, including Clement Busher.</p>
+            <a class="text-link" href="/wrecks/thistlemor-1909-9d812442a747#discoveries">Read the evidence →</a>
           </div>
-          <div class="turn" hidden>
-            <button aria-label="Previous story"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
-            <button aria-label="Next story"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
-          </div>
         </div>
-      </section>
-      <section class="wrap ask" aria-labelledby="mystery">
-        <!-- guest-question -->
-        <div>
-          <small id="stage">Help with research</small>
-          <h2 id="mystery">What can you find in the archives?</h2>
-          <p id="clues">Choose a ship on the map or let us suggest a question for your agent.</p>
-          <a class="source" href="/atlas.html">Explore the map →</a>
-        </div>
-        <div class="assist">
-          <a href="/donate">Try a question with AI →</a>
-          <!-- /guest-question -->
-          <p>One search with your own AI agent. <br />Up to 15 minutes. No sign-in.</p>
-        </div>
-      </section>
-      <section class="wrap shelf" aria-labelledby="illustrated">
-        <div class="heading">
-          <h2 id="illustrated">Stories from the archives</h2>
-          <a href="/investigations/#collection" aria-label="Read 30 illustrated investigations"
-            >All 30 <svg><use href="#arrow" /></svg></a
-          >
-        </div>
-        <div class="features">
-          <a href="/investigations/gale">
-            <img src="/welcome/gale.webp" alt="" width="240" height="240" loading="lazy" />
-            <div><small>British Isles · 1890</small><h3>One storm, fourteen ships</h3></div>
-          </a>
-          <a href="/investigations/titanic">
-            <img src="/welcome/titanic.webp" alt="" width="240" height="240" loading="lazy" />
-            <div><small>North Atlantic · 1912</small><h3>Who heard Titanic’s call?</h3></div>
-          </a>
-          <a href="/investigations/franklin">
-            <img src="/welcome/franklin.webp" alt="" width="240" height="240" loading="lazy" />
-            <div><small>Canadian Arctic · 1845</small><h3>The search for Franklin</h3></div>
-          </a>
-        </div>
-      </section>
-      <section class="wrap updates" aria-labelledby="findings">
-        <div class="heading">
-          <h2 id="findings">What the records reveal</h2>
-          <a href="/community.html">All findings <svg><use href="#arrow" /></svg></a>
-        </div>
-        <div id="feed">
-          <!-- latest-discovery -->
-          <a id="latest" href="/wrecks/thistlemor-1909-9d812442a747#discoveries">
-            <small>Thistlemor · Resolved</small>
-            <h3>How many people did Arndale rescue?</h3>
-            <p>Arndale rescued nine people from Thistlemor. Clement Busher said he was aboard an hour before the rescue ended.</p>
-          </a>
-          <!-- /latest-discovery -->
-          <a href="/wrecks/revi-1979-4db802c6d6a0#study">
-            <small>Revi · Rescue account</small>
-            <h3>A rescue at 2:33 a.m.</h3>
-            <p>The Humber lifeboat crew caught Revi’s captain as he jumped from the stern. Minutes later, the ship sank.</p>
-          </a>
-          <a href="/wrecks/yellowstone-1978-e6afd358075f#study">
-            <small>Yellowstone · Dates explained</small>
-            <h3>One collision, two dates</h3>
-            <p>A court dates the collision to 12 June. Lloyd’s says Yellowstone sank when the ships separated on 13 June.</p>
-          </a>
-        </div>
-        <p><a href="/field-notes"><strong>Field notes →</strong> Compare two accounts of the same incident.</a></p>
       </section>
       <section class="wrap guide" id="how">
-        <div class="heading">
-          <h2>How you can help</h2>
-          <a href="/donate">Try one search <svg><use href="#arrow" /></svg></a>
-        </div>
+        <h2>How it works</h2>
         <ol>
-          <li>
-            <h3>Pick a question</h3>
-            Choose a ship or place you’re curious about, or let us <a href="/donate">pick a question for you</a>.
-          </li>
-          <li>
-            <h3>Copy the prompt</h3>
-            Paste it into a new chat in Codex or Claude Code. Your agent searches public sources using your own AI plan.
-          </li>
-          <li>
-            <h3>See what turns up</h3>
-            Your agent tells you what it found and sends us a report to review. Want to keep going? <a href="/agents">Install the skill</a> for future searches.
-          </li>
+          <li><h3>Choose a question</h3>Pick a stretch of coast and preview the prompt. You decide when to send it.</li>
+          <li><h3>Send it to your agent</h3>Use Codex, Claude Code or another agent with web access. It has 15 minutes to submit a report.</li>
+          <li><h3>See what it found</h3>Read your private report here. We review the evidence before adding anything to the map.</li>
         </ol>
       </section>
-    </main>
-    <footer>
-      <details id="help" class="wrap faq">
-        <summary>Questions about the project</summary>
+      <section class="wrap questions" id="help">
+        <h2>Common questions</h2>
         <div>
           <details>
-            <summary>Can I explore without an account?</summary>
-            <p>
-              Yes. You can search the map, browse ship records and read stories for free.
-              You can also <a href="/donate">help with a guest search</a> without signing in.
-              For longer searches and a personal logbook, sign in with Google from the map.
-            </p>
+            <summary>How much does a search cost?</summary>
+            <p>Every Lost Ship never asks for payment or an API key. Your agent uses tokens on your own AI plan. Set a spending limit before sending the prompt. The 15-minute submission window only limits when we can accept a report. Stop your agent separately.</p>
           </details>
           <details>
-            <summary>What does a search with AI cost?</summary>
-            <p>
-              The cost depends on your AI plan. Use an agent that can search the web and make API requests.
-              Set a spending limit in your agent before starting. The timer only limits how long it can send us work.
-              Stop the agent separately to end the search.
-            </p>
+            <summary>What can my agent do?</summary>
+            <p>The prompt asks it to read public sources and send us one report. Use a new chat, allow web searches and requests to this site, and leave out personal files and precise wreck locations.</p>
+          </details>
+          <details>
+            <summary>Does a blank map mean a wreck is undiscovered?</summary>
+            <p>A blank area means we have no mapped reports there. A wreck might already appear in a catalog or newspaper. Finding a dated source helps us check where it belongs. Map positions are approximate and unsuitable for navigation.</p>
+          </details>
+          <details>
+            <summary>Can I help with a known ship?</summary>
+            <section class="wrap ask" aria-labelledby="mystery">
+              <!-- guest-question -->
+              <div>
+                <small id="stage">Help with research</small>
+                <h2 id="mystery">What can you find in the archives?</h2>
+                <p id="clues">Choose a ship on the map or let us suggest a question for your agent.</p>
+                <a class="source" href="/atlas.html">Explore the map →</a>
+              </div>
+              <div class="assist">
+                <a href="/donate">Try a question with AI →</a>
+                <!-- /guest-question -->
+                <p>Or <a href="/transcribe">transcribe a page</a>, <a href="/field-notes">compare accounts</a> or <a href="/agents">install the agent skill</a>.</p>
+              </div>
+            </section>
           </details>
           <details id="privacy">
             <summary>Privacy and sharing</summary>
@@ -233,13 +178,7 @@
               your Google account identifier, searches, reports and short quotes. We don’t use ad trackers.
             </p>
           </details>
-          <details>
-            <summary>How precise is the map?</summary>
-            <p>
-              The map shows roughly 43,000 reports in approximate chart squares. The <a href="/wrecks">ship catalog</a>
-              includes many more records. Empty water can mean missing information. Use this map for historical research only.
-            </p>
-          </details>
+
           <details id="counts">
             <summary>How is site activity measured?</summary>
             <p>
@@ -249,20 +188,20 @@
             </p>
             <button id="optout" aria-pressed="false">Turn off visit counting</button>
           </details>
+
         </div>
-      </details>
+      </section>
+    </main>
+    <footer>
       <div class="wrap links">
-        <a class="brand" href="/"><img src="/welcome/barque.svg" alt="" width="50" height="35" />Every Lost Ship</a>
-        <a href="/atlas.html#logbook" class="log">My logbook</a>
-        <a href="/wrecks">Ship catalog</a>
-        <a href="/library">Research library</a>
-        <a href="/transcribe">Transcribe a page</a>
-        <a href="/sources">Sources &amp; data</a>
-        <a href="/verify">Check evidence</a>
-        <a href="/open">Open archive</a>
+        <a class="brand" href="/"><img src="/welcome/sail.svg" alt="" width="30" height="26" />Every Lost Ship</a>
+        <a href="/donate">More ways to help</a>
+        <a href="/donate#mine">My receipts</a>
+        <a href="/atlas.html#logbook">My logbook</a>
+        <a href="/investigations/">Stories</a>
+        <a href="/sources">Sources</a>
         <a href="#privacy">Privacy</a>
         <a href="#counts">Site activity</a>
-        <a href="https://github.com/grp06/everylostship">GitHub ↗</a>
       </div>
     </footer>
   </body>

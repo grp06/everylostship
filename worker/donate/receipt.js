@@ -1,3 +1,5 @@
+import { nextCoast } from '../../public/welcome/searches.js'
+
 const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -12,6 +14,7 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
   const profile = task.profile
   const link = profile === '/folio' ? 'Open the document reader' : profile.startsWith('/atlas.html') ? 'Explore the map'
     : profile.startsWith('/investigations/') ? 'Read the story' : 'View the ship record'
+  const isCoast = task.id?.startsWith('place/') && task.id.endsWith('/wreck')
   const isShipMission = task.id?.startsWith('ship/') && task.id.split('/').length === 3
   const skip = isShipMission ? '?skip=' + encodeURIComponent(task.id.split('/')[2]) : ''
   const question = escape(task.question)
@@ -47,42 +50,42 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
   <meta property="og:type" content="website">
   <meta property="og:image" content="${escape(origin)}/stories/atlas.jpg">
   <link rel="canonical" href="${url}">
-  <link rel="icon" href="/mark.svg">
-  <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/campaign.css">
+  <link rel="icon" href="/welcome/sail.svg">
+  <link rel="preload" href="/fonts/Newsreader-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/donate/design.css">
   <link rel="stylesheet" href="/donate/receipt.css">
   <link rel="stylesheet" href="/donate/report.css">
+  <script defer src="/donate/menu.js"></script>
   <script defer src="/donate/report.js"></script>
   <script type="module" src="/donate/receipt.js"></script>
   ${impact?.active ? '<script type="module" src="/impact-withdraw.js"></script>' : ''}
 </head>
 <body>
-  <header class="mast">
-    <nav class="wrap" aria-label="Site">
-      <a class="home" href="/"><img src="/mark.svg" width="34" height="34" alt="">Every Lost Ship</a>
-      <div class="destinations">
-        <a href="/atlas.html">Map</a>
-        <a href="/investigations/">Stories</a>
-        <a href="/community.html">Findings</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/welcome/sail.svg" alt="" width="38" height="33" />Every Lost Ship</a>
+        <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        </button>
+        <nav id="menu">
+          <a href="/#how">How it works</a>
+          <a href="/community.html">Findings</a>
+          <a href="/atlas.html">Atlas</a>
+          <a href="/wrecks" id="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a>
+        </nav>
       </div>
-      <a href="/donate">Help with research</a>
-    </nav>
-  </header>
-  <main>
-    <article data-id="${escape(id)}" data-outcome="${lead ? 'lead' : 'unresolved'}" data-name="${name}">
-      <div class="chart" aria-hidden="true">
-        <div class="sail"><img src="/atlas/boat.webp" width="320" height="320" alt=""><div class="wake"><i></i><i></i><i></i><i></i></div></div>
-        <div class="gulls"><i></i><i></i><i></i></div>
-      </div>
-      <div class="stub">
-        <div class="receipt-date"><span>Research receipt</span> <time datetime="${escape(day)}">${date}</time></div>
-        <h1><small id="thanks" hidden></small>${name}${year ? ' <span>' + year + '</span>' : ''}</h1>
+    </header>
+  <main id="main" class="wrap">
+    <div class="receipt">
+        <article data-id="${escape(id)}" data-outcome="${lead ? 'lead' : 'unresolved'}" data-name="${name}">
+      <div class="stub result"${task.reading ? ' data-impact' : ''}${answer ? ' data-answered' : ''}>
+        <div class="receipt-date"><span>Research receipt</span> · <time datetime="${escape(day)}">${date}</time></div>
+        <h1>${status}</h1>
+        <p class="outcome">${escape(description)}</p>
+        <div class="subject"><span id="thanks" hidden></span> ${name}${year ? ' · <span>' + year + '</span>' : ''}</div>
         <p class="question">${question}</p>
         <a class="profile" href="${escape(profile)}">${link} →</a>
-      </div>
-      <div class="stub result"${task.reading ? ' data-impact' : ''}${answer ? ' data-answered' : ''}>
-        <h2>${status}</h2>
-        <p>${escape(description)}</p>
         ${task.reading ? '<a class="profile" href="/impact?ship=' + escape(task.slug) + '">Follow the evidence →</a>' : ''}
       </div>
       ${answer ? `<div class="next">
@@ -95,7 +98,6 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
           ? 'Reviewers check the source against the historical record. Revisit this receipt for a published answer or save it to follow review in My receipts.'
           : 'Reviewers can use the search notes to see which sources were checked and where to look next.'}</p>
       </div>`}
-    </article>
     ${next ? `<section class="continue-ship">
       <h2>Continue investigating ${escape(record.name)}</h2>
       ${answer ? '' : `<a href="/wrecks/${escape(record.slug)}#discoveries">Read the evidence →</a>`}
@@ -103,13 +105,8 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
     </section>` : isShipMission ? `<section class="continue-ship">
       <a href="/wrecks/${escape(task.slug)}${skip}#research">Explore other questions about ${name} →</a>
     </section>` : ''}
-    <div class="controls">
-      <a class="solid" href="${task.id?.startsWith('impact/') ? '/impact#contribute' : '/donate'}">Donate again →</a>
-      <button type="button" id="copy-link" class="outline" hidden>Copy link</button>
-      <button type="button" id="share" class="outline" hidden>Share</button>
-    </div>
-    <p id="share-status" role="status">Anyone with this link can see the question and outcome. ${impact ? 'The donor stays anonymous and notes stay private. Shared readings cite the public archive.' : 'This receipt keeps the donor’s name, sources and notes private.'}</p>
-    <input id="manual-link" readonly aria-label="Public receipt link" hidden>
+    </article>
+    <aside aria-label="Save and share">
     <details id="claim" hidden>
       <summary>Save this receipt</summary>
       <p id="claim-help">Find this search again in My receipts. Sign in and use the private code from your agent within seven days. The public receipt stays anonymous.</p>
@@ -143,9 +140,26 @@ export function renderReceipt({ id, task, outcome, day, impact, answer, record, 
         <p id="withdraw-status" role="status"></p>
       </form>
     </details>` : ''}
+    <section class="public">
+      <h2>Share the public receipt</h2>
+    <div class="controls">
+      <button type="button" id="copy-link" class="outline" hidden>Copy public link</button>
+      <button type="button" id="share" class="outline" hidden>Share</button>
+    </div>
+    <p id="share-status" role="status">Anyone with this link can see the question and outcome. ${impact ? 'The donor stays anonymous and notes stay private. Shared readings cite the public archive.' : 'This receipt keeps the donor’s name, sources and notes private.'}</p>
+    <input id="manual-link" readonly aria-label="Public receipt link" hidden>
+    </section>
+    <div class="again">
+      <h2>Keep investigating</h2>
+      ${isCoast ? '<a href="/donate?target=' + escape(task.id) + '">Search this area again →</a>' : ''}
+      <a href="${task.id?.startsWith('impact/') ? '/impact#contribute' : isCoast ? nextCoast(task.id) : '/donate'}">${isCoast ? 'Choose another coast' : 'Donate again'} →</a>
+    </div>
+    </aside>
+    </div>
     <noscript>Copy the public link from your address bar. Turn on JavaScript to save this receipt to your account.</noscript>
   </main>
   <footer class="wrap">
+    <a href="/donate">More ways to help</a>
     <a href="/donate#mine">My receipts</a>
     <a href="/atlas.html#logbook">My logbook</a>
     <a href="/#privacy">Privacy</a>

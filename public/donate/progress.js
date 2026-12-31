@@ -9,6 +9,14 @@ export async function prepare(target) {
   const key = 'els-guest:' + (target || '')
   let session, ticket
   const box = document.getElementById('progress')
+  const controller = new AbortController()
+  const { signal } = controller
+  function disconnect() {
+    controller.abort()
+    box.hidden = true
+    box.removeAttribute('data-state')
+    box.replaceChildren()
+  }
   try {
     session = JSON.parse(sessionStorage.getItem(key))
     const age = Date.now() - session?.created
@@ -22,8 +30,9 @@ export async function prepare(target) {
   } catch {
     // The agent can still file and return a receipt with a manual claim code.
     return {
-      url: base,
+      url: base, disconnect,
       watch() {
+        if (signal.aborted) return
         box.hidden = false
         box.textContent = 'Live updates are unavailable in this tab. Your agent can still send you the receipt in chat.'
       },
@@ -54,7 +63,7 @@ export async function prepare(target) {
     function update() {
       const seconds = Math.max(0, Math.ceil((end - Date.now()) / 1000))
       const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
-      clock.textContent = seconds ? time + ' left to submit' : 'Checking for a report…'
+      clock.textContent = seconds ? 'Submission window · ' + time + ' left' : 'Checking for a report…'
       if (seconds && !document.hidden) tick = setTimeout(update, 1000)
     }
     clearTimeout(tick)
@@ -76,6 +85,11 @@ export async function prepare(target) {
     if (note.textContent !== detail) note.textContent = detail
   }
 
+  function hideActions() {
+    document.getElementById('message')?.close?.()
+    document.getElementById('actions').hidden = true
+  }
+
   function finish(data) {
     const filed = data.state === 'filed'
     let id
@@ -93,7 +107,7 @@ export async function prepare(target) {
       // The claim code in chat works even if storage became unavailable.
     }
     done = true
-    document.getElementById('actions').hidden = true
+    hideActions()
     check.remove()
     if (filed) {
       const link = document.createElement('a')
@@ -130,20 +144,22 @@ export async function prepare(target) {
         credentials: 'omit',
         redirect: 'error',
         cache: 'no-store',
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(10000)]) : AbortSignal.timeout(10000),
       })
       if (!res.ok) throw Error()
       const data = await res.json()
+      if (signal.aborted) return
       if (data.state === 'filed' || data.state === 'expired') return finish(data)
       if (data.state === 'active') {
-        document.getElementById('actions').hidden = true
+        hideActions()
         if (box.dataset.state !== 'active') delay = 3000
-        show('active', 'Your agent connected', 'You can leave this page. Your agent will send the receipt in chat after filing. Keep this tab open to see your private report automatically and save the receipt without a code.')
+        show('active', 'Your agent is researching', 'Keep this tab open to see your report automatically. Your agent also sends a receipt in chat. Stop it separately to limit spending.')
         if (Number.isFinite(data.expires)) countdown(data.expires, res.headers.get('date'))
       } else if (data.state === 'waiting') {
-        show('waiting', 'Waiting for your agent', 'The 15 minutes begin when your agent requests the question.')
+        show('waiting', 'No agent connected yet', '')
       } else throw Error()
     } catch {
+      if (signal.aborted) return
       show('error', 'Couldn’t check progress', 'Check your chat before sending the prompt again.')
     } finally {
       check.disabled = false
@@ -157,20 +173,25 @@ export async function prepare(target) {
   }
 
   function watch() {
-    if (done || stopAt) return
+    if (done || stopAt || signal.aborted) return
     session.watching = true
     try { sessionStorage.setItem(key, JSON.stringify(session)) } catch {}
     stopAt = Date.now() + 20 * minute
     show('checking', 'Checking progress…', '')
-    document.addEventListener('visibilitychange', poll)
+    document.addEventListener('visibilitychange', poll, { signal })
     window.addEventListener('pagehide', () => {
       clearTimeout(timer)
       clearTimeout(tick)
-    })
-    window.addEventListener('pageshow', event => { if (event.persisted) poll() })
+    }, { signal })
+    window.addEventListener('pageshow', event => { if (event.persisted) poll() }, { signal })
     poll()
   }
 
+  signal.addEventListener('abort', () => {
+    done = true
+    clearTimeout(timer)
+    clearTimeout(tick)
+  })
   if (session.watching) watch()
-  return { url: base + '?t=' + ticket, watch }
+  return { url: base + '?t=' + ticket, watch, disconnect }
 }

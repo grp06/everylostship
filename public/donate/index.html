@@ -4,105 +4,97 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#fff8e7" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Help with research · Every Lost Ship</title>
     <meta name="description" content="Use your own AI agent to check one historical question in up to 15 minutes. No sign-in needed." />
     <link rel="canonical" href="https://everylostship.com/donate" />
     <meta property="og:image" content="https://everylostship.com/stories/atlas.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/mark.svg" />
-    <link rel="preload" href="/atlas/f4.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" href="/welcome/sail.svg" />
+    <link rel="preload" href="/fonts/Newsreader-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/donate/design.css" />
     <link rel="stylesheet" href="/donate/landing.css" />
-    <link rel="stylesheet" href="/donate/progress.css" />
+    <script src="/donate/menu.js" defer></script>
     <link rel="stylesheet" href="/donate/report.css" />
     <script src="/donate/report.js" defer></script>
     <script src="/donate/landing.js" type="module"></script>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-      <nav class="wrap" aria-label="Site">
-        <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="" />Every Lost Ship</a>
-        <a href="/atlas.html">Map</a>
-        <a href="/investigations/">Stories</a>
-        <a href="/community.html">Findings</a>
-        <a href="/donate" aria-current="page">Help with research</a>
-      </nav>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/welcome/sail.svg" alt="" width="38" height="33" />Every Lost Ship</a>
+        <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        </button>
+        <nav id="menu">
+          <a href="/#how">How it works</a>
+          <a href="/community.html">Findings</a>
+          <a href="/atlas.html">Atlas</a>
+          <a href="/wrecks" id="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <section class="hero">
-        <div class="wrap">
-          <div class="scene" aria-hidden="true"></div>
-          <div class="intro">
-            <div class="eyebrow">Up to 15 minutes · No sign-in</div>
-            <h1 id="subject">Help solve a<br /><em>shipwreck mystery.</em></h1>
-            <p id="question" aria-live="polite">Your AI agent gets one question to check against historical records.</p>
-            <p id="context" hidden></p>
-            <a id="profile" hidden>See the evidence →</a>
+    <main class="wrap" id="main">
+      <section class="invitation">
+        <div class="intro">
+          <p class="eyebrow">Volunteer research</p>
+          <h1 id="subject">Help find a lost ship.</h1>
+          <p>Give your AI agent one question. It searches public records and sends a private report for review.</p>
+          <a class="text-link" id="profile" hidden>See the evidence →</a>
+        </div>
+        <div class="task">
+          <a id="chart" hidden>
+            <img alt="" width="600" height="200" />
+            <em></em>
+            <strong></strong>
+            <span class="scale">25 km radius</span>
+            <span class="expand" aria-hidden="true">↗</span>
+          </a>
+          <div class="inside">
+            <noscript>Enable JavaScript to preview a question and copy the instructions. You can also <a href="/investigations/">read the stories</a>.</noscript>
+            <div id="loading" hidden role="status">Loading your question…</div>
+            <div id="unavailable" hidden>
+              <h2>We couldn’t load this question</h2>
+              <p role="alert" id="error"></p>
+              <div class="control">
+                <button id="retry">Try again</button>
+                <a href="/donate">Help with a different question →</a>
+              </div>
+            </div>
+            <div id="resolved" hidden>
+              <h2>What the records show</h2>
+              <p id="answer"></p>
+              <a id="evidence">Read the evidence →</a>
+              <h3>What’s still open?</h3>
+              <p>Choose a follow-up question for your agent.</p>
+            </div>
+            <div id="ready" hidden>
+              <div class="topline">
+                <span id="region" class="eyebrow">Research question</span>
+                <a id="another" href="/">Another question →</a>
+              </div>
+              <h2 id="question" aria-live="polite">What can we learn from a shipwreck?</h2>
+              <p id="context" hidden></p>
+              <p id="prior" hidden></p>
+              <div id="actions"></div>
+              <div id="progress" hidden></div>
+            </div>
           </div>
         </div>
       </section>
-      <section aria-labelledby="invite" class="wrap invitation">
-        <noscript>Enable JavaScript to preview a question and copy the instructions. You can also <a href="/investigations/">read the stories</a>.</noscript>
-        <div id="loading" hidden role="status">Loading your question…</div>
-        <div id="unavailable" hidden>
-          <h2>We couldn’t load this question</h2>
-          <p role="alert" id="error"></p>
-          <div class="control">
-            <button id="retry">Try again</button>
-            <a href="/donate">Help with a different question →</a>
-          </div>
-        </div>
-        <div id="resolved" hidden>
-          <h2>What the records show</h2>
-          <p id="answer"></p>
-          <a id="evidence">Read the evidence →</a>
-          <h3>What’s still open?</h3>
-          <p>Choose a follow-up question for your agent.</p>
-        </div>
-        <div id="ready" hidden>
-          <p id="prior" hidden></p>
-          <h2 id="invite">Check the archives with your AI</h2>
-          <div id="actions">
-            <p class="sub">Review the prompt and send it in a new chat. Your agent searches public records and sends us a private report.</p>
-            <div class="control">
-              <a id="open">Open in Codex ↗</a>
-              <button id="copy">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
-                Copy prompt for Claude&nbsp;Code or another agent
-              </button>
-              <details id="by-hand">
-                <summary>I don’t have an AI agent</summary>
-                <p id="method">Choose a ship and check its original records for a detail you can confirm or correct.</p>
-                <div id="sources"><a href="/wrecks">Browse ship records →</a></div>
-                <a id="add-clue" hidden>Add evidence to the ship record (sign-in required) →</a>
-              </details>
-            </div>
-            <p id="status" role="status"></p>
-            <button id="select-prompt" hidden>Nothing pasted? Select the prompt to copy by hand</button>
-            <div class="tools">
-              <details id="message">
-                <summary>Preview prompt</summary>
-                <div id="prompt"></div>
-              </details>
-              <button id="handoff"></button>
-            </div>
-            <input id="manual-link" readonly aria-label="Link to this question" hidden />
-          </div>
-          <div id="progress" hidden></div>
-          <div class="notice">
-            <p><strong>Uses your own AI plan.</strong> Charges may apply. We accept reports for 15 minutes. Only you can stop your agent.</p>
-            <p><strong>Anonymous public receipt.</strong> Others can see the subject, question, date and outcome. Keep this tab open to read and download your private report.</p>
-          </div>
-        </div>
-      </section>
-      <div class="wrap more">
-        <a href="/impact">See what agents have added or share a checked reading →</a>
-        <a href="/agents">Install the agent skill →</a>
+      <div class="more">
+        <details id="by-hand">
+          <summary>I don’t have an AI agent</summary>
+          <p id="method">Choose a ship and check its original records for a detail you can confirm or correct.</p>
+          <div id="sources"><a href="/wrecks">Browse ship records →</a></div>
+          <a id="add-clue" hidden>Add evidence to the ship record (sign-in required) →</a>
+        </details>
         <a id="extended" hidden>More research options with an account →</a>
       </div>
-      <section class="wrap questions" aria-labelledby="details">
+      <section class="questions" aria-labelledby="details">
         <div>
-          <h2 id="details">How it works</h2>
+          <h2 id="details">Common questions</h2>
           <a href="/donate.md">Read the agent instructions ↗</a>
         </div>
         <div>
@@ -126,9 +118,10 @@
       </section>
     </main>
     <footer class="wrap">
-      <a href="/">Every Lost Ship</a>
-      <a href="/atlas.html#logbook">My logbook</a>
+      <a class="brand" href="/"><img src="/welcome/sail.svg" alt="" width="30" height="26" />Every Lost Ship</a>
       <button id="receipts" hidden>My receipts</button>
+      <a href="/agents">Agent skill</a>
+      <a href="/impact">Research impact</a>
       <a href="/sources">Sources</a>
       <a href="/#privacy">Privacy</a>
     </footer>

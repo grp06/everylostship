@@ -39,7 +39,7 @@ async function test() {
     const errors = []
     const reportRequests = []
     async function visit(width) {
-      const page = await browser.newPage({ viewport: { width, height: 844 } })
+      const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: width < 600, hasTouch: width < 600 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', (error) => errors.push(error.message))
       await page.route('**/*', (route) => {
@@ -65,7 +65,6 @@ async function test() {
       assert.equal(preview.status(), 200)
       const { task, extended } = await preview.json()
       assert.equal(task.id, target)
-      const action = page.locator(launch ? '#open' : '#copy')
       if (target === featured) {
         assert.equal(task.question, 'Where was Malmi bound?')
         const manual = page.getByText('I don’t have an AI agent', { exact: true })
@@ -79,6 +78,14 @@ async function test() {
         assert.equal(link.searchParams.get('ship'), 'w:' + slug)
         await manual.click()
       }
+      if (extended) assert.equal(await page.locator('#extended').getAttribute('href'), extended)
+      else assert(await page.locator('#extended').isHidden())
+      return send(page, task, path, launch)
+    }
+
+    async function send(page, task, path, launch) {
+      const target = task.id
+      const action = page.locator(launch ? '#open' : '#copy')
       if (launch) {
         // Exercise the real click handler, never invoke an external application.
         await action.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }))
@@ -99,8 +106,6 @@ async function test() {
       const ticket = url.searchParams.get('t')
       assert.deepEqual(waiting.request().postDataJSON(), { ticket })
       assert.equal(await page.locator('#question').innerText(), task.question)
-      if (extended) assert.equal(await page.locator('#extended').getAttribute('href'), extended)
-      else assert(await page.locator('#extended').isHidden())
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 
       // The agent receives only this prompt and has no browser credentials.
@@ -117,11 +122,12 @@ async function test() {
 
     async function complete(page, { task, request }, report) {
       const { task: issued, key } = await agent('start', request)
-      assert.deepEqual(issued, task)
+      const { profile, ...area } = task
+      assert.deepEqual(issued, task.id.startsWith('place/') ? area : task)
       await page.locator('#progress[data-state="active"]').waitFor({ timeout: 16000 })
       const timer = page.locator('#progress [role="timer"]')
-      assert.match(await timer.innerText(), /^(?:15:00|14:[0-5]\d) left to submit$/)
-      assert.match(await page.innerText('#progress'), /leave this page.*receipt in chat/i)
+      assert.match(await timer.innerText(), /^Submission window · (?:15:00|14:[0-5]\d) left$/)
+      assert.match(await page.innerText('#progress'), /Keep this tab open.*receipt in chat.*limit spending/i)
       // Reload while the agent is away. The same assignment must still be tracked.
       await page.reload()
       await page.locator('#progress[data-state="active"]').waitFor()
@@ -202,11 +208,94 @@ async function test() {
       assert(await other.locator('#show-report').isHidden())
       assert.equal(reportRequests.length, before + 1)
       checkPrivate(await other.content())
+      if (task.id.endsWith('/wreck')) {
+        await other.getByRole('link', { name: 'Choose another coast' }).click()
+        await other.locator('#copy').waitFor()
+        assert.notEqual(await other.innerText('#question'), task.question)
+        assert(await other.locator('#progress').isHidden())
+      }
       await other.close()
     }
 
+    // Take both homepage handoffs all the way to a filed report. The browser
+    // may only poll progress. The agent has just the brief in the prompt.
+    for (const width of [1366, 390]) {
+      const page = await visit(width)
+      await page.goto(origin)
+      const mobile = width === 390
+      if (mobile) {
+        await page.click('#preview')
+        await page.click('#preview-copy')
+        await page.locator('#progress[data-state="waiting"]').waitFor()
+        const first = await page.evaluate(() => window.copied)
+        await page.click('#another')
+        await page.locator('#copy').waitFor()
+        assert(await page.locator('#progress').isHidden())
+        assert.notEqual(await page.textContent('#prompt'), first)
+        await page.reload()
+        await page.locator('#copy').waitFor()
+        assert(await page.locator('#progress').isHidden())
+        await page.evaluate(() => Object.defineProperty(navigator, 'share', {
+          value: async ({ url }) => { window.shared = url },
+        }))
+        await page.click('#handoff')
+        const shared = await page.evaluate(() => window.shared)
+        assert.equal(shared, origin + '/donate?target=place/gn-4588682/wreck')
+        const other = await visit(1366)
+        await other.goto(shared)
+        await other.locator('#copy').waitFor()
+        assert.equal(await other.innerText('#question'), await page.innerText('#question'))
+        const forwarded = await other.textContent('#prompt')
+        const original = await page.textContent('#prompt')
+        assert.equal(forwarded.split('?t=')[0], original.split('?t=')[0])
+        assert.notEqual(forwarded, original)
+        await other.close()
+      }
+      const target = mobile ? 'place/gn-4588682/wreck' : 'place/gn-2144157/wreck'
+      const { task } = await (await fetch(api + 'preview?target=' + target)).json()
+      assert.equal(task.id, target)
+      await page.click('#preview')
+      await page.locator('#message[open]').waitFor()
+      assert((await page.textContent('#prompt')).includes(task.question))
+      await page.click('#back')
+      const assignment = await send(page, task, '/research/' + target, !mobile)
+      await complete(page, assignment, mobile ? {
+        outcome: 'unresolved',
+        summary: 'A private test search checked two newspaper issues without finding a named ship.',
+      } : {
+        outcome: 'lead',
+        summary: 'A private test account describes a wreck. Its date needs another source.',
+        url: 'https://archive.org/details/wreck-test-fixture',
+        locator: 'Private fixture page 3',
+      })
+      await page.close()
+      console.log('PASS homepage', width, 'prompt, agent connection, reload, report, download and public receipt')
+    }
+
+    // A lost connection can be retried without preparing or spending on a second assignment.
+    const interrupted = await visit(390)
+    await interrupted.goto(origin)
+    await interrupted.route(api + 'progress', route => route.abort(), { times: 1 })
+    await interrupted.click('#copy')
+    await interrupted.locator('#progress[data-state="error"]').waitFor()
+    const original = await interrupted.textContent('#prompt')
+    await interrupted.click('#progress button')
+    await interrupted.locator('#progress[data-state="waiting"]').waitFor()
+    assert.equal(await interrupted.textContent('#prompt'), original)
+    await interrupted.route(api + 'progress', route => route.fulfill({ json: { state: 'expired' } }))
+    await interrupted.click('#progress button')
+    await interrupted.locator('#progress[data-state="expired"]').waitFor()
+    assert(await interrupted.locator('#copy').isHidden())
+    await interrupted.unroute(api + 'progress')
+    await interrupted.getByRole('button', { name: 'Try again', exact: true }).click()
+    await interrupted.locator('#copy').waitFor()
+    assert.notEqual(await interrupted.textContent('#prompt'), original)
+    await interrupted.close()
+    console.log('PASS connection retry, expired submission window and fresh prompt')
+
     const desktop = await visit(1366)
     await desktop.goto(origin)
+    await desktop.click('details:has(.ask) > summary')
     const lead = await handoff(
       desktop, 'a[href="/donate?target=' + featured + '"]', featured, '/research/' + featured, true,
     )
@@ -223,12 +312,13 @@ async function test() {
 
     // An unreviewed lead pauses the featured question. It doesn't publish an answer.
     const fresh = await desktop.goto(origin)
+    await desktop.click('details:has(.ask) > summary')
     const html = await fresh.text()
     assert(!html.includes('Where was Malmi bound?'))
     assert(html.includes('href="/donate?target=ship/thistlemor-1909-9d812442a747/log"'))
     await desktop.locator('.assist > a[href="/donate?target=ship/thistlemor-1909-9d812442a747/log"]').waitFor()
     assert.match(await desktop.innerText('#mystery'), /Arndale/)
-    assert.match(await desktop.innerText('#latest'), /nine.*Clement Busher/)
+    assert.match(await desktop.innerText('#latest'), /nine[\s\S]*Clement Busher/)
     assert(!(await desktop.content()).includes('private test clipping'))
     console.log('PASS featured desktop prefill, live progress, private receipt and rotation after a lead')
 
@@ -236,11 +326,12 @@ async function test() {
     const basic = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } })
     await basic.goto(origin)
     await basic.evaluate(() => document.fonts.ready)
-    const direct = basic.locator('.assist > a')
+    const direct = basic.locator('.assist > a:first-child')
     assert.equal(await direct.getAttribute('href'), '/donate?target=ship/thistlemor-1909-9d812442a747/log')
-    assert(await basic.locator('header .help').evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
-    assert.equal(await basic.locator('#story').getAttribute('href'), '/investigations/gale')
-    assert.equal(await basic.locator('.turn').isVisible(), false)
+    assert(await basic.locator('#fallback').evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
+    assert.equal(await basic.locator('#fallback').getAttribute('href'), '/donate')
+    assert.equal(await basic.locator('#copy').isVisible(), false)
+    await basic.click('details:has(.ask) > summary')
     await direct.scrollIntoViewIfNeeded()
     assert(await direct.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight))
     await basic.close()

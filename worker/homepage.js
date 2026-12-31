@@ -21,14 +21,6 @@ function questionCard({ slug, mission, state, region, year, question, detail }) 
           <a href="${escape(href)}">${open ? 'Help check this with AI' : 'Try another question'} →</a>`
 }
 
-function discoveryCard({ slug, name, question, answer }) {
-  return `<a id="latest" href="/wrecks/${escape(slug)}#discoveries">
-            <small>${escape(name)} · Resolved</small>
-            <h3>${escape(question)}</h3>
-            <p>${escape(answer)}</p>
-          </a>`
-}
-
 async function readFeature(req, env) {
   if (env.LIMIT && !env.READ_LIMIT_CHECKED) {
     const key = 'read:' + (req.headers.get('CF-Connecting-IP') || 'shared')
@@ -55,8 +47,5 @@ export async function homepage(req, env, asset, headers) {
   let html = template
   if (feature?.current)
     html = html.replace(/<!-- guest-question -->[^]*?<!-- \/guest-question -->/, () => questionCard(feature.current))
-  const latest = records.at(-1)
-  if (latest)
-    html = html.replace(/<!-- latest-discovery -->[^]*?<!-- \/latest-discovery -->/, () => discoveryCard(latest))
   return new Response(html, { headers })
 }

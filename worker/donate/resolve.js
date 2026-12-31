@@ -1,3 +1,4 @@
+import { searches } from '../../public/welcome/searches.js'
 import { folioTarget } from './folio.js'
 import { assignment, privateIds } from '../impact/questions.js'
 import { resolution } from '../discovery/state.js'
@@ -30,7 +31,18 @@ export async function resolveTarget(env, id) {
   let result
   if (kind === 'ship') result = await shipTarget(env, slug, choice)
   else if (kind === 'story') result = storyTarget(slug, choice)
-  else if (!choice && (kind === 'place' || kind === 'question'))
+  else if (kind === 'place' && choice === 'wreck') {
+    const search = searches.find(item => item.id === id)
+    if (!search) return null
+    result = await areaTarget(env, kind, slug)
+    if (!result) return null
+    Object.assign(result.task, {
+      id,
+      question: search.question,
+      context: search.region + '. ' + search.context,
+      method: 'Find one documented shipwreck in a public newspaper, maritime inquiry or loss register. Verify the vessel name, date and broad locality in the original passage. A home port, dateline or rescue alone does not establish a wreck. Cite the source and flag uncertainty. Omit coordinates and directions.',
+    })
+  } else if (!choice && (kind === 'place' || kind === 'question'))
     result = await areaTarget(env, kind, slug)
   return result?.task.id === id ? { ...result, task: refine(result.task) } : null
 }

@@ -180,13 +180,10 @@ test('story assignments reject ambiguous indexes and unknown vessels', () => {
   assert.equal(storyTarget('titanic', '0').task.name, 'Titanic')
 })
 
-test('homepage links directly to the illustrated shelf and featured stories alongside community research', () => {
+test('the homepage keeps the story shelf and community research discoverable', () => {
   const home = readFileSync('public/index.html', 'utf8')
-  assert.match(home, /<nav id="menu">[^]*?href="\/investigations\/"/)
-  assert(home.includes('Read ' + collection.length + ' illustrated investigations'))
-  for (const s of collection.slice(0, 3)) {
-    assert(home.includes('href="/investigations/' + s.id + '"'))
+  assert.match(home, /<footer>[^]*?href="\/investigations\/"/)
+  assert.match(home, /<nav id="menu">[^]*?href="\/community.html"/)
+  for (const s of collection.slice(0, 3))
     assert(readFileSync('public/welcome/' + s.id + '.webp').length > 0)
-  }
-  assert(home.includes('href="/community.html"'))
 })

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { resolveTarget } from '../worker/donate/resolve.js'
+import { searches } from '../public/welcome/searches.js'
 import { areaTarget } from '../worker/donate/areas.js'
 import { database } from './local.js'
 
@@ -62,4 +64,23 @@ test('never resolve a private research cell, malformed key, or unsafe gazetteer 
     ['ship', 'gn-4151441'],
   ])
     assert.equal(await areaTarget(env, kind, key), null)
+})
+
+test('the homepage only issues curated wreck searches and keeps ordinary place requests intact', async t => {
+  const env = setup(t)
+  const id = 'place/gn-2144157/wreck'
+  assert.equal(await resolveTarget(env, id), null)
+  env.DB.db.exec(`INSERT INTO gazetteer VALUES
+    ('gn-2144157','Wellington Point','AU','04','city',-27.48,153.25,1000)`)
+  const { task } = await resolveTarget(env, id)
+  assert.equal(task.id, id)
+  assert.equal(task.question, searches.find(item => item.id === id).question)
+  assert.match(task.context, /Queensland, Australia/)
+  assert.match(task.method, /Omit coordinates/)
+  assert.equal(task.source, 'https://trove.nla.gov.au/')
+  assert.equal(await resolveTarget(env, 'place/gn-4151441/wreck'), null)
+  assert.equal(await resolveTarget(env, id + '/other'), null)
+  assert.equal(await resolveTarget(env, 'place/gn-2144157/custom'), null)
+  const regular = await resolveTarget(env, 'place/gn-2144157')
+  assert.match(regular.task.question, /dated account/)
 })

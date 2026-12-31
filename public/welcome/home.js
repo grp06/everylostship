@@ -1,39 +1,67 @@
+import { mountActions, showChart } from '../donate/card.js'
+import { connectPrompt } from '../donate/prompt.js'
+import { searches } from './searches.js'
+
 const $ = (id) => document.getElementById(id)
-function menu(open) {
-  $('menu').classList.toggle('open', open)
-  $('toggle').setAttribute('aria-expanded', String(open))
-  if (open) $('menu').querySelector('a').focus({ preventScroll: true })
-}
-$('toggle').onclick = () => menu(!$('menu').classList.contains('open'))
-document.addEventListener('focusin', (e) => {
-  if (!e.target.closest('header') && $('menu').classList.contains('open')) menu(false)
-})
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('#toggle')) menu(false)
-})
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('menu').classList.contains('open')) {
-    menu(false)
-    $('toggle').focus()
+// Keep the same question across a reload while this tab tracks the agent.
+mountActions()
+const another = $('another')
+let disconnect
+async function showSearch(index) {
+  disconnect?.()
+  const search = searches[index]
+  showChart(search.id)
+  $('select-prompt').hidden = true
+  another.setAttribute('aria-disabled', 'true')
+  $('actions').hidden = true
+  $('message').close()
+  $('manual-link').hidden = true
+  $('status').textContent = ''
+  $('region').textContent = search.region
+  $('question').textContent = search.question
+  $('context').textContent = search.context
+  $('fallback').href = '/donate?target=' + search.id
+  try {
+    sessionStorage.setItem('els-coast', search.id)
+  } catch {
+    // Browsers without tab storage can still use the prompt and manual receipt code.
   }
-})
-// Use the same stories, titles and destinations as the illustrated shelf.
-const stories = document.querySelectorAll('.features a')
-const controls = document.querySelector('.turn')
-let current = 0
-function turn(step) {
-  current = (current + step + stories.length) % stories.length
-  const link = stories[current]
-  $('story').href = link.href
-  $('story').querySelector('span').textContent = link.querySelector('h3').textContent
+  try {
+    disconnect = await connectPrompt(search.id, search)
+    $('actions').hidden = false
+    $('fallback').hidden = true
+  } catch {
+    $('fallback').hidden = false
+  }
+  another.hidden = false
+  another.removeAttribute('aria-disabled')
+  another.onclick = () => {
+    if (!another.hasAttribute('aria-disabled')) showSearch((index + 1) % searches.length)
+  }
 }
-controls.firstElementChild.onclick = () => turn(-1)
-controls.lastElementChild.onclick = () => turn(1)
-controls.hidden = false
+let selected
+try {
+  selected = sessionStorage.getItem('els-coast')
+} catch {}
+showSearch(Math.max(0, searches.findIndex(s => s.id === selected)))
+
+const finder = $('finder')
+$('lookup').onclick = (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  $('menu').classList.remove('open')
+  $('toggle').setAttribute('aria-expanded', 'false')
+  finder.showModal()
+  $('term').focus()
+}
+$('dismiss-search').onclick = () => finder.close()
+finder.onclose = () => {
+  clearSearch()
+  if ($('toggle').offsetWidth) $('toggle').focus()
+}
 
 function openDetails() {
   if (!['#help', '#counts', '#privacy'].includes(location.hash)) return
-  $('help').open = true
   const section = $(location.hash.slice(1))
   section.open = true
   section.scrollIntoView()
@@ -138,18 +166,16 @@ async function search() {
 }
 
 // Only a back/forward cache restore skips the server’s choice of question.
-// Refresh just these cards so a returning guest keeps their search and scroll.
+// Refresh just the featured question so the guest keeps their search and scroll.
 window.addEventListener('pageshow', async (event) => {
   if (!event.persisted) return
   try {
     const response = await fetch(location.pathname, { cache: 'no-store', credentials: 'omit' })
     if (!response.ok) return
     const fresh = new DOMParser().parseFromString(await response.text(), 'text/html')
-    for (const selector of ['.ask', '#latest']) {
-      const card = fresh.querySelector(selector)
-      if (card) document.querySelector(selector).replaceWith(card)
-    }
+    const card = fresh.querySelector('.ask')
+    if (card) document.querySelector('.ask').replaceWith(card)
   } catch {
-    // Keep the cached cards during a temporary outage.
+    // Keep the cached question during a temporary outage.
   }
 })

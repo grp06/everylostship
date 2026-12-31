@@ -65,7 +65,7 @@ async function test() {
     const events = []
     const requests = []
     async function visit(width, height, privateMode = false) {
-      const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' })
+      const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 600, isMobile: width < 600, serviceWorkers: 'block' })
       page.setDefaultTimeout(8000)
       page.on('pageerror', (err) => errors.push(err.message))
       await page.addInitScript((optOut) => {
@@ -126,7 +126,7 @@ async function test() {
     const desktop = await visit(1360, 890)
     const phone = await visit(375, 812, true)
     await desktop.goto(origin + '/')
-    await desktop.locator('.tools a[href="/donate"]').click()
+    await desktop.locator('footer .links a[href="/donate"]').click()
     await desktop.waitForURL(origin + '/donate')
     await desktop.locator('#copy').click()
     await desktop.waitForFunction(() => window.copied)
@@ -138,6 +138,7 @@ async function test() {
     // An agent may see an empty clipboard even after writeText appeared to succeed.
     await desktop.locator('#select-prompt').click()
     assert.equal(await desktop.evaluate(() => getSelection().toString()), prompt)
+    await desktop.click('#back')
     assert(await desktop.locator('#open').isVisible())
     // The desktop shortcut only prefills a chat. Never launch the external app in tests.
     assert.equal(
@@ -270,6 +271,7 @@ async function test() {
     })
     await phone.locator('#copy').click()
     assert.equal(await phone.evaluate(() => getSelection().toString()), secondPrompt)
+    await phone.click('#back')
     await fits(phone, 'Mobile repeat donation')
     // Leave the landing page before this filing, with no matching save credential.
     await phone.goto('about:blank')

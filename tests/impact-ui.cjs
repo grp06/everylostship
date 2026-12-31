@@ -109,7 +109,7 @@ async function test() {
     await fits(390)
     assert.match(await page.locator('.result').innerText(), /Two independent accounts/)
     assert(await page.locator('#private-report').isHidden())
-    await page.locator('.result a').click()
+    await page.locator('.result a[href^="/impact?ship="]').click()
     assert.equal(await page.locator('section.source').count(), 2)
     await fits(320)
     await page.locator('a[href="/wrecks/' + slug + '"]').click()

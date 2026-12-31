@@ -90,6 +90,7 @@ async function test() {
       if (r.url() === base + '/api/welcome/count') counts.push(r.postData())
     })
     await page.goto(base)
+    await click('#lookup')
     await loc('#term').fill('Malmi')
     await click('#query a[href="/wrecks/malmi-1979-10ff53a41266"]')
     await change(() => click('a[href*="study=malmi-1979-10ff53a41266"]'))

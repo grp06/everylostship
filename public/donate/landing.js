@@ -1,49 +1,17 @@
-import { prepare } from './progress.js'
+import { mountActions, showChart } from './card.js'
+import { searches, nextCoast } from '../welcome/searches.js'
+import { connectPrompt, count } from './prompt.js'
 
 const byId = (id) => document.getElementById(id)
-const prompt = byId('prompt')
-const copy = byId('copy')
-const status = byId('status')
-const selectPrompt = byId('select-prompt')
 const mine = byId('mine')
 const entries = byId('entries')
 const receipts = byId('receipts')
 
-function count(event) {
-  try {
-    if (
-      navigator.globalPrivacyControl ||
-      navigator.doNotTrack === '1' ||
-      window.doNotTrack === '1' ||
-      localStorage.getItem('visits-off')
-    )
-      return
-    fetch('/api/donate/event', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'omit',
-      redirect: 'error',
-      keepalive: true,
-      body: JSON.stringify({ event }),
-    }).catch(() => {})
-  } catch {
-    // Browsers with blocked storage can still send a prompt.
-  }
-}
-
 const query = new URLSearchParams(location.search)
 const profile = byId('profile')
 const extended = byId('extended')
-const handoff = byId('handoff')
-const manual = byId('manual-link')
-let shareURL, watchProgress
 
 const reviewLabel = state => state === 'review' ? 'Under review' : 'Awaiting review'
-
-function invitation(task) {
-  if (!task) return 'Help me investigate one open question about a shipwreck.'
-  return 'Help me investigate this question about ' + task.name + '. ' + task.question
-}
 
 // Never copy a progress link, an imported query or a fragment into the share URL.
 // Reject stale and ambiguous links rather than silently picking another ship.
@@ -141,7 +109,9 @@ async function preview() {
       }
       if (data.extended) extended.href = data.extended
     } else {
-      byId('question').textContent = 'Your agent gets one open question. See how a launch notice helped date the Heathfield.'
+      byId('question').textContent = 'Take the next open question'
+      byId('context').textContent = 'Your agent gets one assignment when it connects. Check a date, find a source or compare two accounts.'
+      byId('context').hidden = false
       profile.href = '/wrecks/heathfield-1910-e840d1e83880#discoveries'
       profile.textContent = 'See the example →'
       extended.href = '/atlas.html'
@@ -149,17 +119,17 @@ async function preview() {
     }
     profile.hidden = !profile.href
     extended.hidden = !extended.href
-    const { url, watch } = await prepare(target)
-    watchProgress = watch
-    prompt.textContent = [
-      automatic ? 'Help me check one open question independently. Use only the assignment returned at start.'
-        : invitation(task),
-      'Spend up to 15 minutes searching public archives. Submit a private report to Every Lost Ship and tell me what you find. Use the instructions below.',
-      url,
-    ].join('\n\n')
-    shareURL = location.origin + '/donate' + (target ? '?target=' + target : '')
-    byId('open').href = 'codex://threads/new?prompt=' + encodeURIComponent(prompt.textContent)
-    handoff.textContent = navigator.share ? 'Send to another device' : 'Copy page link'
+    mountActions()
+    const coastal = searches.find(item => item.id === target)
+    if (coastal) {
+      showChart(target)
+      byId('region').textContent = coastal.region
+      byId('subject').textContent = 'Investigate ' + coastal.place
+      byId('context').textContent = coastal.context
+      byId('context').hidden = false
+      byId('another').href = nextCoast(target)
+    }
+    await connectPrompt(target, task)
     byId('ready').hidden = false
   } catch {
     byId('unavailable').hidden = false
@@ -177,64 +147,6 @@ async function preview() {
 }
 byId('retry').onclick = preview
 preview()
-
-// Some browsers report success even when the next paste is empty. Offer the
-// same fallback without asking for permission to read the donor’s clipboard.
-function highlightPrompt() {
-  byId('message').open = true
-  prompt.scrollIntoView({ block: 'nearest' })
-  window.getSelection()?.selectAllChildren(prompt)
-  status.textContent = 'Copy the highlighted text, then paste it into a new chat with your agent.'
-  selectPrompt.hidden = true
-}
-
-selectPrompt.onclick = highlightPrompt
-copy.onclick = async () => {
-  manual.hidden = true
-  try {
-    await navigator.clipboard.writeText(prompt.textContent)
-    status.textContent = 'Copied. Paste into a new chat with your agent, review the prompt and send it.'
-    selectPrompt.hidden = false
-    count('copy')
-  } catch {
-    highlightPrompt()
-  }
-  watchProgress()
-}
-prompt.oncopy = () => watchProgress()
-
-byId('open').onclick = () => {
-  manual.hidden = true
-  selectPrompt.hidden = true
-  status.textContent = 'Review and send the prompt in the desktop app. If nothing opens, use Copy prompt.'
-  count('handoff')
-  watchProgress()
-}
-handoff.onclick = async () => {
-  selectPrompt.hidden = true
-  status.textContent = ''
-  manual.hidden = true
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: document.title, url: shareURL })
-      count('handoff')
-      return
-    } catch (error) {
-      if (error.name === 'AbortError') return
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(shareURL)
-    status.textContent = 'Page link copied. Open it on your computer to get the prompt.'
-    count('handoff')
-  } catch {
-    manual.value = shareURL
-    manual.hidden = false
-    manual.focus()
-    manual.select()
-    status.textContent = 'Copy this link to open the page on another device.'
-  }
-}
 
 receipts.hidden = false
 

@@ -88,7 +88,8 @@ async function visit(browser, sign, phone = false) {
   async function open() {
     await page.goto(base)
     await shot(phone ? 'Mobile-home' : 'Home')
-    await click('#term')
+    if (await pick('#toggle').isVisible()) await click('#toggle')
+    await click('#lookup')
     assert(await page.evaluate(() => document.activeElement.id === 'term'))
     if (!phone) await page.route('**/api/atlas/places?*', (r) => r.abort(), { times: 1 })
     await pick('#term').fill('Cocoa Beach')
@@ -395,6 +396,8 @@ async function openWater(v) {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto(base)
   await shot('Small-home')
+  await click('#toggle')
+  await click('#lookup')
   await pick('#term').fill('Cocoa Beach')
   await shows('#results a', 'Cocoa Beach')
   await shot('Small-search')
